@@ -1,0 +1,160 @@
+Return-Path: <Alexander.Jung@CV-Offenbach.de>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy2.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id UNAFJYAvCWtl6QAAePqFYg
+	(envelope-from <Alexander.Jung@CV-Offenbach.de>)
+	for <lorenz@leutgeb.xyz>; Fri, 27 Nov 2026 08:21:36 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from nsp-mail.caritas.social (81.89.198.203)
+	by mizu2.migadu.com with ESMTPS id e68353d0c11cf4a1;
+	Fri, 27 Nov 2026 07:21:36 +0000
+X-Mizu-Trace-ID: e68353d0c11cf4a1
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1795764096; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=4Raylar681B67jdXmhQct8r80UrZRdQ1I81BOnWhKRo=;
+	b=tuSCewdmwOTTC4xwIvv2tGKtliqy0vzzgO4TN68OUerHIoDfuaCUJ/v5v3nhsho+dkODit
+	QGZr+5Zmj7UssKNaxmiL7WTmZuawG5n5RhlhPePQjaHOo8hfjedGi+rwAqck/YZLk0dkud
+	EcClsgBNkOdpUSH3JW13MPqc6Hulc08=
+X-Migadu-Spam-Score: 6.58
+X-Migadu-Country: DE
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=cv-offenbach.de header.s=cv-offenbach.der header.b=eYas7ap+;
+	dkim=pass header.d=cv-offenbach.de header.s=cv-offenbach.dee header.b="ZN/qrdQm";
+	spf=pass (mx13.migadu.com: domain of Alexander.Jung@CV-Offenbach.de designates 81.89.198.203 as permitted sender) smtp.mailfrom=Alexander.Jung@CV-Offenbach.de;
+	dmarc=pass (policy=quarantine) header.from=cv-offenbach.de
+X-Migadu-Flow: FLOW_IN
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1795764096; a=rsa-sha256; cv=none;
+	b=KeczvoICKIrvf51Mj7MI9EvwnftfHzFq1tI2b3YJY6chzsGUpZmcDUfLbbsuBGHmuy0NMV
+	yuZndc24/GtW0U+Xutg7FL8PpBqbynKzBB+zaEIWhKrsO8J1I3d24+z4V86Dm/PlskuX7k
+	QwGitNaM5S47nquj/ZbGMSPcefqGSD4=
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=cv-offenbach.de header.s=cv-offenbach.der header.b=eYas7ap+;
+	dkim=pass header.d=cv-offenbach.de header.s=cv-offenbach.dee header.b="ZN/qrdQm";
+	spf=pass (mx13.migadu.com: domain of Alexander.Jung@CV-Offenbach.de designates 81.89.198.203 as permitted sender) smtp.mailfrom=Alexander.Jung@CV-Offenbach.de;
+	dmarc=pass (policy=quarantine) header.from=cv-offenbach.de
+X-Spam-Score: 6.58
+X-Migadu-Queue-Id: e68353d0c11cf4a1
+DKIM-Signature: v=1; c=relaxed/relaxed; d=cv-offenbach.de; 
+ s=cv-offenbach.der; t=1795742053; 
+ bh=4Raylar681B67jdXmhQct8r80UrZRdQ1I81BOnWhKRo=; h=
+ Subject:Subject:From:From:Date:Date:ReplyTo:ReplyTo:Cc:Cc:Message-Id:Message-Id; 
+ a=rsa-sha256; b=
+ eYas7ap+gt6E2yS8SLWjvkSdkAjSVbNZBlCYKszR1NJdAAteCIXMXwBQmV7iZk5///JlOM0hnOed1DulbDaNq2Ke5FFeKLv721/3fDciBC2XLMlzp7vdPnhy5zKW8Bc5MNGJxXNrZotivqwGhhrp5n4KPom5BEwpom/dFxB00jw=
+DKIM-Signature: v=1; c=relaxed/relaxed; d=cv-offenbach.de; 
+ s=cv-offenbach.dee; t=1795742053; 
+ bh=4Raylar681B67jdXmhQct8r80UrZRdQ1I81BOnWhKRo=; h=
+ Subject:Subject:From:From:Date:Date:ReplyTo:ReplyTo:Cc:Cc:Message-Id:Message-Id; 
+ a=ed25519-sha256; b=
+ ZN/qrdQmZh72GoY0IY/JATpbnjxr5u6iByh/+6Jj72R7sb6c+OV2wTGec/sTfED2x29dGKzncGz+Gnb4M4kGAg==
+From: Alexander Jung <Alexander.Jung@cv-offenbach.de>
+To: Alexander Jung <Alexander.Jung@cv-offenbach.de>
+Subject: RE
+Thread-Topic: RE
+Thread-Index: Ad1+DKVXP4QQYOSXJUCt7cwTKRCIeQ==
+Date: Fri, 27 Nov 2026 01:14:26 +0000
+Message-ID: <3e2c13d2a213495a8419316976d3c9a7@cv-offenbach.de>
+Reply-To: "rafaeladiamant6@gmail.com" <rafaeladiamant6@gmail.com>
+Accept-Language: en-US, de-DE
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: multipart/alternative;
+	boundary="_000_3e2c13d2a213495a8419316976d3c9a7cvoffenbachde_"
+MIME-Version: 1.0
+X-TUID: 87RaPBLx3SIy
+
+--_000_3e2c13d2a213495a8419316976d3c9a7cvoffenbachde_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+Redeem your gift of 3.5M from Mrs Rafaela.
+
+
+--_000_3e2c13d2a213495a8419316976d3c9a7cvoffenbachde_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#0563C1;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:#954F72;
+	text-decoration:underline;}
+p.msonormal0, li.msonormal0, div.msonormal0
+	{mso-style-name:msonormal;
+	mso-margin-top-alt:auto;
+	margin-right:0in;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+p.xmsonormal, li.xmsonormal, div.xmsonormal
+	{mso-style-name:x_msonormal;
+	mso-margin-top-alt:auto;
+	margin-right:0in;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+span.EmailStyle19
+	{mso-style-type:personal-compose;
+	font-family:"Calibri",sans-serif;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	font-family:"Calibri",sans-serif;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"#0563C1" vlink=3D"#954F72">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-size:=
+12.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#212121;background:wh=
+ite">Redeem your gift of 3.5M from Mrs Rafaela.</span><span style=3D"font-s=
+ize:12.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#222222"><o:p></o=
+:p></span></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+</body>
+</html>
+
+--_000_3e2c13d2a213495a8419316976d3c9a7cvoffenbachde_--

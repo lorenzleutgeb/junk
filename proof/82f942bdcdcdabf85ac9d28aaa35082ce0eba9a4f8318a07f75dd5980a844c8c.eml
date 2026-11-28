@@ -1,0 +1,306 @@
+Return-Path: <Brianmillerlkj@outlook.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id UFXnIjAblGrBswAAvAYmHA
+	(envelope-from <Brianmillerlkj@outlook.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Sun, 30 Aug 2026 13:59:44 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from AM0PR83CU005.outbound.protection.outlook.com (52.103.33.0)
+	by mizu1.migadu.com with ESMTPS id d8ea43d9e0910955;
+	Sun, 30 Aug 2026 11:59:44 +0000
+X-Migadu-Scanner: mx13.migadu.com
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=amuSkdSJ;
+	spf=pass (mx13.migadu.com: domain of Brianmillerlkj@outlook.com designates 52.103.33.0 as permitted sender) smtp.mailfrom=Brianmillerlkj@outlook.com;
+	dmarc=pass (policy=none) header.from=outlook.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+X-Migadu-Country: US
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1788091184;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:to:
+	 cc:mime-version:mime-version:content-type:content-type:dkim-signature;
+	bh=MS7jQHAN6rE9XSh0b43cacP+SsYS+AbPDLNsfd0GhDg=;
+	b=CzL9UWbGAXkW6WwYgHnV3w2Q4fBEBrR9ba+ooU6v6bzPQ5fEWDYnOHZpeP1qmyACyG13Hr
+	2v402HnCJhuEy7PWo3y+vXwaFlsrHLRt5SYKjPrbLIzfljhDluBNuys1n5NqsMhkAG9NAb
+	tG0Vug9YZca4+DiQ0SLc/n/ygkWQuTY0uXmW72WWNra3xzOowxANB/rnqhCcDHVHho+P1A
+	7Iz9Lwl9Sc1zfNuy79dAknxY03okQlE/AKixQTLdoBPrk09CNqhfA2ju0jDGN5nt1hInm8
+	eNaTc7ft/B9zaZiDFp1SnYGIOQfNqv6fJPvtD+cXJjWqFA46OfA2RA94MU0nlw==
+X-Migadu-Flow: FLOW_IN
+X-Spam-Score: 4.08
+ARC-Authentication-Results: i=2;
+	mx13.migadu.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=amuSkdSJ;
+	spf=pass (mx13.migadu.com: domain of Brianmillerlkj@outlook.com designates 52.103.33.0 as permitted sender) smtp.mailfrom=Brianmillerlkj@outlook.com;
+	dmarc=pass (policy=none) header.from=outlook.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; s=key1; d=htlwienwest-alumni.at; t=1788091184; a=rsa-sha256;
+	cv=pass;
+	b=X1TdjOeM0tYbR2a+nFRwsl/lKhA/ZWwC5pt5/QK/2q75R3T4wzI342ouuOz8TtQ1RUKi4j
+	HveUfanD2SSo1bheyRuyefeXvGIYzYsQ7LWYln0H1Tcc8NJz0ySdLmStv8Law0GcO4VFo9
+	dE7GS9Jc1Ii8tT+bzBFhv3iDRM0F9zB80AY355oQVXBCeb2DOSVhIFqsNFq4+vF3j6DnUm
+	tnq7dtTNUx+cK6+xmDCfARhTYeBlmC7U+2pSiRw9kOncXIwlmwJKucvSjXvf/a6igmtyny
+	y7YqYWBaW8iCvRO5ifhrt1fUPpXEYhtLUBIoANXNhNNgtCghhZThZiMWa3VPXg==
+X-Migadu-Spam-Score: 4.08
+X-Migadu-Queue-Id: d8ea43d9e0910955
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VigIc9bXtmHXQChMhgaPk9U5YjRJLls/wGRYWmJmIyXczT6PddRCEKVK4fE1ruH81SsjLCsz+etMcF47bO99rCEV73xrvrAjFGsA5qUuunWNWr0/y7tm9ZyPEd0/WYtL6ufM6OVRWPlc3gGgOxrDYOPRzxLqKyG22YV5U6Set2YE+RHFLX5waglsnWc2cgqX2PWVkA4sz+OPhLy8GG2zND0EqfsJMFk8FAoENijxbaQ26PxQQVNl7ZgIRkpzwUbuq5yqAFahGY8UymhP/OBTSBxeKpHIt/wzEC0JeNDHEQLLOBMlSUmdGo/h1APj+GdKY8HR2H2phfynXsVD0348Xg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MS7jQHAN6rE9XSh0b43cacP+SsYS+AbPDLNsfd0GhDg=;
+ b=N+rjTOZHQSyZcqRcODLUQvEMRMw0vzJHXAmsTYdVJPH3rDrm1UB5iNyLC0ISnlmL7h8hEZaUHxmUPRXzjtpk1huaE296lN4NnmW1jAEG4iQvyl5DfexVdP5uJKhryd3ifZqifk1PHICRpbKfQ1eJTil3AAJEtjs/4uYu/ui1/1aCbvDMSBhbEiMf7zsI3QW4Q4oGtLrNM85sxojHk/JDgZutNLKrfaRLuIQs6iRg1ESXzKk1tIMwbodPkKHZc4EEz6rR08xtosuq3L1SrUbSosUZX9If9sorKjcQ0pLcqDi9jK69zbliFAywo10ZhpzeZXtH3xSg/S/UfTWyU4nUFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MS7jQHAN6rE9XSh0b43cacP+SsYS+AbPDLNsfd0GhDg=;
+ b=amuSkdSJU/oQ3YgR4PWauu5hwkq2tX0gZaMX03K1KFxjX006IZt/SZ+Zy/B0dY+46czdRt688zgrnUhJGfRhhiq6KE+bnfQNLP5wlzkeDFiaCrsJT6lw/7D6ZZOZ/qFDSx87Gi/FegrNKoqGthiIP4Ilk0kmFqONpfiIoZr3WOcdgm7aZtcFqeMMBqAmj5YVwUHbU6otshtvg33cv2AzEO9Kw3/hhOuUAZO+eUMoQaUd+CgeC+BYbbvlwONYA0SRUh3tniDKfdVok8vkubg7+vFeBMJ+FvYJJHLf9vfDAP9Deexe6nL0rdjMJSRy5naAJKC1aool6XrA/ZY3BzFazw==
+Received: from GV2PR02MB8723.eurprd02.prod.outlook.com (2603:10a6:150:7c::7)
+ by PA4PR02MB6560.eurprd02.prod.outlook.com (2603:10a6:102:d5::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.360.13; Sun, 30 Aug
+ 2026 11:59:36 +0000
+Received: from GV2PR02MB8723.eurprd02.prod.outlook.com
+ ([fe80::2fdc:a8cb:245e:f7e7]) by GV2PR02MB8723.eurprd02.prod.outlook.com
+ ([fe80::2fdc:a8cb:245e:f7e7%6]) with mapi id 15.21.0360.008; Sun, 30 Aug 2026
+ 11:59:36 +0000
+From: Brian miller <Brianmillerlkj@outlook.com>
+Subject: Re- homepage design//
+Thread-Topic: Re- homepage design//
+Thread-Index: AQHdOHbdfo1+SlgMVUCnAEHbITRMBQ==
+Date: Sun, 30 Aug 2026 11:59:35 +0000
+Message-ID:
+ <GV2PR02MB87233022D74B4C9F36F76EE1D4AA2@GV2PR02MB8723.eurprd02.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: GV2PR02MB8723:EE_|PA4PR02MB6560:EE_
+x-ms-office365-filtering-correlation-id: 11a77d37-b2fc-4012-2af0-08df068e291b
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|24121999003|8062599012|2604032031799003|19110799012|22091999003|15030799006|20031999006|31061999003|39105399006|7071999006|55001999006|24021099003|15080799012|24071999003|8060799015|4140399003|25010399006|43065399003|40105399003|31055399003|26121999007|260806224601699006|2607281247196008|102099032|440099028|3412199025;
+x-microsoft-antispam-message-info:
+ =?Windows-1252?Q?aCb+VXvPOvnzHqU8/lUkDNzdi5ZWOBLtZVUt3G8Ts5J6Yi0YvV4Yzzew?=
+ =?Windows-1252?Q?4lmHpNp7QlYLhfbNJ0VvJ1TZgkD2M1+io0h+p0SJleYTI89hAh55Jvbb?=
+ =?Windows-1252?Q?7PmUlz2Oad4CLebAUL+rZzK0My3RXr1nicpHzP8DBNYnWf5hI83kyV6d?=
+ =?Windows-1252?Q?XOu7fmBcUOnl51g8FdiKN9V4g+yDrKGtwZL8KXR3M3OpLlRvhLxKxz6W?=
+ =?Windows-1252?Q?XGkTplok3grs/gG2ggHLDnZ9K7lvFFb4vPPddaOw/x3SJkaGuqpd3Sa5?=
+ =?Windows-1252?Q?tdLtr0YV+sJ8dak6QtepiXRKUYpu8eyzkGX68HHhdT0Ha+HLIV7jL+BY?=
+ =?Windows-1252?Q?w2guIqUcerDNabi2OzjRN3k9XyJVhedavbozVxE0Mv/6s+oujA8h8MKM?=
+ =?Windows-1252?Q?liFCj/Yw7Od8ANJMQxF7PSeH+8XeepZ82+h6htfaukiVSMeaPIUN5hr5?=
+ =?Windows-1252?Q?o9HIOanRzNJ4k53yCBcVGTrzS5kYRSzw+YxQvv2wfuNYz1jbd/PfcR5V?=
+ =?Windows-1252?Q?VPOrM8hgYTSl7W4PwXs9cvDrnmwDf+hg3OMxVjQ1SuXlPf2jnXmnwNHI?=
+ =?Windows-1252?Q?K3D6mI14sd7CBKh007a0fhS2rZTuaUdsAapEkJ9UGYNTYgKnjaljTEyA?=
+ =?Windows-1252?Q?pW+z0hS4sBV1GLwWwhgLVcTtQu4gEg5Ue1PUD9wiSt4Xc5G6ils8D6cf?=
+ =?Windows-1252?Q?Ab/b3QeWWrXABKi9SLLxdJGYekJlA1jHrCajKNbp/BKOqLChVr2uHXd4?=
+ =?Windows-1252?Q?7TRTnhKoHQ/qy0eS1vnozkejF/GXHwbi+GD3XdfUv8aRLJyqkR+RRPO7?=
+ =?Windows-1252?Q?82/cTROS07fXnowkU697L2/JkqftZ985jwxMzXX48nk1YspYrvJs8JZu?=
+ =?Windows-1252?Q?hM7Jcj7evUOYCQsmbj8l8ERAKXTa1r+goKhN5BEqUTE+V+SpQ1CCsFTb?=
+ =?Windows-1252?Q?wkSDGrIbdHbEJBWoCUQCcSOJqJE+UAgq8eUhN0pCJWFiNc6c2eBLo5hT?=
+ =?Windows-1252?Q?+4+mEw87kN9GuqIUES3SeUPAPhtTe38AVVYnuEhbcdzrTMOzpyWPzDRW?=
+ =?Windows-1252?Q?ydhVI2HVIei2VjL97XSYwxDs8XkUn4r/sJK57/bj6c/mGoz1ehdy5Ut3?=
+ =?Windows-1252?Q?Scpu2zNddY92JwW6hSj6nxrhVl5x0+TrIVfk+IXBDvrPByNKUNSls0cV?=
+ =?Windows-1252?Q?lpF8xapd5vrOeQ5BM9Tx80KwAaB6rbMjkY5k/2mzHYWkuTCqfB0ux6zf?=
+ =?Windows-1252?Q?772rJ4V/CBClnmHHm6XQglT4r3PnEq7ks6n/nBDSIv2z5eNMHUSJZ8eH?=
+ =?Windows-1252?Q?BasVcpFwPj09pULKTzlp+r5/IICRB+fXu0F0fvTDjVr5yzsTEuYHANzL?=
+ =?Windows-1252?Q?th05ywt7YxW4TtL3DneGo26PDWI1Z4PYdV2scwqo8jEs9k/6jpfDslHM?=
+ =?Windows-1252?Q?khduxoAxvWl7SvRQctK4Nw=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?Windows-1252?Q?lJ2jeh7MtfwINRU14OP6wBo7y5nCbiFggu3akb1FtJfpQfRRXPgaOuen?=
+ =?Windows-1252?Q?yzcR8peH76Hs50hLdE13BiaaU3po/dzvA+6sNJL3SzwHR9pkz7t+I+Aa?=
+ =?Windows-1252?Q?6h/t1PdxlAC1VCCooMVvmpL6NzFDB8mn+30pwRYuMNyGQnQSjJbb2FRs?=
+ =?Windows-1252?Q?7iZafkeLqviEBTGR10w5tVdIw9LhAemE4wKi88f2rF+TxfHvUa25ysvS?=
+ =?Windows-1252?Q?9ACaCYunTz5MFJiONRVaIeRiggnEgkSau1GvAQVHaPBJ16MD1dAc6IO5?=
+ =?Windows-1252?Q?drxkWokqB3UuA4MGv74mcBQGeVyfcMGgnXk73mGJxZBR/so2oDLZhIwg?=
+ =?Windows-1252?Q?wY5j1x5k+duKPC8j2hWZpbMGGrdxjGAvSxQuhCk5A03mBBXcHGipv09N?=
+ =?Windows-1252?Q?BwD7/nlLhNXn7IrYeeIlK3KRO+JxtI6F34H9uKEpKLvLrYw53lzBfWiV?=
+ =?Windows-1252?Q?sFOhdtU33rD9g2whatEw7bUu2AMgx+HhuFNmUtYP44x8UAjU9raZYouz?=
+ =?Windows-1252?Q?jobRcssUk2h+A6EEBzna9pg+KgBlEaOLA1mICbh9q1boZHliHMczQTpB?=
+ =?Windows-1252?Q?bEDl75aIMD8jm1+MayuMM/hWX4a9kCaJ6o8JcrJ/Mtt7aRX/L4Py34FP?=
+ =?Windows-1252?Q?uhguJZnXCbczR/qnKu2frK5l3AoRMGqjXcPKjgRY1K3/pPduZ5bOp4lB?=
+ =?Windows-1252?Q?IFDcEeiH55P7MCsKA+GzdmJUxyjxTVliPqYii37i5xY6KsF9q9MSNWyf?=
+ =?Windows-1252?Q?31Hq7jCQXFwv/po0vFwlmm7mV32Wq2imbQ6LgjjzXccxPuVXGFua+zQc?=
+ =?Windows-1252?Q?59Ooa9eUAWKMzzHnnkwp/2/GtFNU3HeyFR1MnbaRmxp2hPRpks5GfOcn?=
+ =?Windows-1252?Q?N7Zv+higLzj8Opl2rpnvd/5kbmdhzaLd44SxplSAwEby07b08An1vqCc?=
+ =?Windows-1252?Q?MjDeD7x1aI6NG27/bKY9dczro51lTojpA3JFuVi9wfe7G28pWnFxoRkz?=
+ =?Windows-1252?Q?9sHAdUSGA6msHmB+lE7gY7fM7qo5r7n7RnphqrQE2fWZw8ar0tMbZE5d?=
+ =?Windows-1252?Q?tA7wQ+BvVYthPzafsaGhjSm7sHuiP8++Vj7gB7bp0JITBjmQCleLHZYB?=
+ =?Windows-1252?Q?qpJuNyLD0U5LLZOHNvx4NJds54FfNLjeaaLbER9PcPImJ9wPS8XvfUNR?=
+ =?Windows-1252?Q?HD1pmU1xuwuNsGFII2ykBKFnl5NLK4QTIwLM+inoULqINocbloXCwBwJ?=
+ =?Windows-1252?Q?soVTU9F4/5CbXfOCDcMWHQRdyd2JTPOyX/jtX+Cvxbh7Gpa0gGocAhSW?=
+ =?Windows-1252?Q?1DAXHulQItdhI6QBaTXszP6eBjL7tGzgJANQOu8VUbCtp1cVtvU7mf8j?=
+ =?Windows-1252?Q?Frs62iZTTCuwdbpnmRqfXV6/1doWiD5s2cNDlI8fvGmYNTbVQ9Y1Y1EB?=
+ =?Windows-1252?Q?K9zbIFEetAOZcAeRK+V0W8F0A7Yq1/lMRHNdpKLQm060KnWobHL58S60?=
+ =?Windows-1252?Q?R7qRvM4b49dQ3/s5SFuFPxve+RwdkIgW98qV9w4/XTei3b4/3MXKB3s/?=
+ =?Windows-1252?Q?xMkQ4FjtIDoknltx?=
+Content-Type: multipart/alternative;
+	boundary="_000_GV2PR02MB87233022D74B4C9F36F76EE1D4AA2GV2PR02MB8723eurp_"
+MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR02MB8723.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 11a77d37-b2fc-4012-2af0-08df068e291b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Aug 2026 11:59:35.4543
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR02MB6560
+X-TUID: CFCFZT3UExEt
+
+--_000_GV2PR02MB87233022D74B4C9F36F76EE1D4AA2GV2PR02MB8723eurp_
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+Hallo,
+
+ich hoffe, es geht Ihnen gut.
+
+D=FCrfte ich Ihnen einige von mir erstellte Beispiel-Websites sowie eine Pr=
+eis=FCbersicht zusenden?
+
+Vielen Dank!
+
+From:Brain Miller
+Sent: Tuesday, August 25, 2026 10:59 PM
+Subject:Re- homepage design//
+
+Hallo,
+
+ich hoffe, es geht Ihnen gut.
+
+Ich habe mich erkundigt, ob ich Ihre Website zu einem sehr vern=FCnftigen P=
+reis reparieren, neu gestalten, =FCberarbeiten oder von Grund auf neu erste=
+llen kann =96 mit zus=E4tzlichen Funktionen, die die allgemeine Benutzerfre=
+undlichkeit und das Benutzererlebnis verbessern, was in der Regel zu h=F6he=
+ren Ums=E4tzen f=FChrt.
+
+Wir sind Experten f=FCr: neues Webdesign, WordPress, Shopify, WooCommerce, =
+BigCommerce, Grafikdesign sowie benutzerdefinierte PHP-Entwicklung.
+
+Hinweis: Wenn Sie an unseren Dienstleistungen interessiert sind, teilen Sie=
+ mir bitte Ihre genauen Anforderungen mit, und ich werde mich mit den beste=
+n Vorschl=E4gen bei Ihnen melden.
+
+Mit freundlichen Gr=FC=DFen
+
+Brain Miller
+
+--_000_GV2PR02MB87233022D74B4C9F36F76EE1D4AA2GV2PR02MB8723eurp_
+Content-Type: text/html; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DWindows-1=
+252">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+Hallo,</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+ich hoffe, es geht Ihnen gut.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+D=FCrfte ich Ihnen einige von mir erstellte Beispiel-Websites sowie eine Pr=
+eis=FCbersicht zusenden?</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Vielen Dank!</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt;">
+<span style=3D"color: rgb(0, 0, 0);">From:</span><span style=3D"color: blac=
+k;">Brain Miller</span></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Sent: Tuesday, August 25, 2026 10:59 PM</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Subject:Re- homepage design//</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Hallo,</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+ich hoffe, es geht Ihnen gut.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Ich habe mich erkundigt, ob ich Ihre Website zu einem sehr vern=FCnftigen P=
+reis reparieren, neu gestalten, =FCberarbeiten oder von Grund auf neu erste=
+llen kann =96 mit zus=E4tzlichen Funktionen, die die allgemeine Benutzerfre=
+undlichkeit und das Benutzererlebnis verbessern,
+ was in der Regel zu h=F6heren Ums=E4tzen f=FChrt.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Wir sind Experten f=FCr: neues Webdesign, WordPress, Shopify, WooCommerce, =
+BigCommerce, Grafikdesign sowie benutzerdefinierte PHP-Entwicklung.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Hinweis: Wenn Sie an unseren Dienstleistungen interessiert sind, teilen Sie=
+ mir bitte Ihre genauen Anforderungen mit, und ich werde mich mit den beste=
+n Vorschl=E4gen bei Ihnen melden.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Mit freundlichen Gr=FC=DFen</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: black;">
+Brain Miller</div>
+</body>
+</html>
+
+--_000_GV2PR02MB87233022D74B4C9F36F76EE1D4AA2GV2PR02MB8723eurp_--

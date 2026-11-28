@@ -1,0 +1,211 @@
+Return-Path: <lily.harris@ijodsaa.org>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp2.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id uKUPFUONtWh9FwEAe85BDQ:P1
+	(envelope-from <lily.harris@ijodsaa.org>)
+	for <lorenz@leutgeb.xyz>; Mon, 01 Sep 2025 12:10:44 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id uKUPFUONtWh9FwEAe85BDQ
+	(envelope-from <lily.harris@ijodsaa.org>)
+	for <lorenz@leutgeb.xyz>; Mon, 01 Sep 2025 14:10:43 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=ijodsaa.org header.s=aliyun-us-east-1 header.b=LOlUhXqA;
+	dmarc=pass (policy=none) header.from=ijodsaa.org;
+	spf=pass (aspmx1.migadu.com: domain of lily.harris@ijodsaa.org designates 8.221.27.138 as permitted sender) smtp.mailfrom=lily.harris@ijodsaa.org
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1756728643; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=TNtsRBqTpjEjeq6ggFXI43+1xBSy5QulKhre1vfp6ac=;
+	b=h/Oxhl2BE4oFIRXMEHnQkuheP8b0B4/XILvbWJu056jJU3aYhJySE/xbLvolAqgiZKbdFC
+	UMg0I1vl4WgqzqLHhaTIVwD5loAtJpTiBQqmb5dqlcf7ZoZKiNAEc03xvOm19whuKPEX1d
+	jZs4Cq4MWMqn1Hs3yJl18z4HRymi1qg=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=ijodsaa.org header.s=aliyun-us-east-1 header.b=LOlUhXqA;
+	dmarc=pass (policy=none) header.from=ijodsaa.org;
+	spf=pass (aspmx1.migadu.com: domain of lily.harris@ijodsaa.org designates 8.221.27.138 as permitted sender) smtp.mailfrom=lily.harris@ijodsaa.org
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1756728643; a=rsa-sha256; cv=none;
+	b=DaaYDU6VRBhyivgniHTcm2dUn1Nih8BJVBPyHMkeyopb5sjkBGZgEhvOmFtTEWzRwPmr86
+	ArcZHZwhAr/86AN68ZnmUPonxLwLsjPoUwdLVBRt5MBVvJvGpM8lWTuINCHrfCpIh7XtJU
+	V6DJ/u9XCLDMdvLOcv5Vv+BigPXZt6o=
+Received: from static27-138.uszonea.dm.aliyun.com (static27-138.uszonea.dm.aliyun.com [8.221.27.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 9523E94F21
+	for <lorenz@leutgeb.xyz>; Mon, 01 Sep 2025 14:10:32 +0200 (CEST)
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:lily.harris@ijodsaa.org:alibabaq_SmtpBatch:193696
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=ijodsaa.org; s=aliyun-us-east-1;
+	t=1756728563; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=TNtsRBqTpjEjeq6ggFXI43+1xBSy5QulKhre1vfp6ac=;
+	b=LOlUhXqAQIc51h515DOfFqp8DjSq13h3YrvAs9COyqTAluPdGZS1YsSf8SW06PCoOQNDOcMKxARiZqoAVANlDt6DSdKJQxWRnnyB4UnjpbrqVI33xOveLc+JDJEvThLOi5r1dFrqVw2tjm7GtRZ7b1gLRMxBks5M/1Bl7n7Z8yM=
+Received: from iZmfui09d3qolaZ(mailfrom:Lily.Harris@ijodsaa.org fp:SMTPD_.XusbeJAcEX cluster:dm-ay35u-a)
+          by smtp.aliyun-inc.com(127.0.0.1);
+          Mon, 01 Sep 2025 20:09:22 +0800
+X-EnvId: 1800000017204937764
+Date: Mon, 1 Sep 2025 20:09:21 +0800 (CST)
+From: Lily Harris <Lily.Harris@ijodsaa.org>
+Reply-To: Lily.Harris@ijoaass.com
+To: lorenz@leutgeb.xyz
+Message-ID: <55db0552-408a-45ef-b850-a54d01899df2@ijodsaa.org>
+Subject: Dear Leutgeb, L.: Publish the Proceedings or Abstract Book From
+ Your Conference
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Country: CN
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx11.migadu.com
+X-Migadu-Spam-Score: 7.11
+X-Spam-Score: 7.11
+X-Migadu-Queue-Id: 9523E94F21
+X-TUID: xlGFPcBM57ZD
+
+<br/><br/><meta charset=3D'utf-8' /><table cellspacing=3D"0" cellpadding=3D=
+"0" width=3D"100%"> =09<tr><td style=3D"padding:0px;"> =09=09<table cellspa=
+cing=3D"0" cellpadding=3D"0" width=3D"100%"> =09=09=09<tr><td style=3D"back=
+ground: #f7f3ff;text-align: center;padding: 30px 0;"> =09=09=09=09<table ce=
+llspacing=3D"0" cellpadding=3D"0" width=3D"100%" style=3D"text-align: cente=
+r;"> =09=09=09=09=09<tr><td style=3D"display: inline-block;width: 740px;bac=
+kground: #fffffc;text-align: left;border: 1px solid #f1f1f1;"> =09=09=09=09=
+=09=09<table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"> =09=09=09=
+=09=09=09=09<tr><td style=3D"padding: 20px;font-size: 23px;font-weight: bol=
+d;background: #6b5a92;color: #fffffc;line-height: 34px;font-family: Tahoma,=
+ Arial, sans-serif;">P=D5=BDblis=D2=BB Your Conf=D0=B5r=D0=B5n=CF=B2=D0=B5=
+=E2=80=99s Pro=E1=B4=84=D0=B5=D0=B5dings or =D0=90bstra=E1=B4=84t Book</td>=
+</tr> =09=09=09=09=09=09=09<tr><td style=3D"padding: 20px;"> =09=09=09=09=
+=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"> =09=
+=09=09=09=09=09=09=09=09<tr><td style=3D"padding-bottom: 12px;color: #12121=
+2;font-size: 15px;font-family: Tahoma, Arial, sans-serif;line-height: 24px;=
+text-align: left;">Dear Leutgeb, L.,</td></tr> =09=09=09=09=09=09=09=09=09<=
+tr><td style=3D"padding-bottom: 30px;color: #121212;font-size: 15px;font-fa=
+mily: Tahoma, Arial, sans-serif;line-height: 24px;text-align: left;">Is you=
+r team =D0=BErgani=E1=B4=A2ing a =CF=B2=D0=BEnferen=CF=B2e, webinar, or wor=
+ks=D5=B0o=D1=80? Collaborate with us to p=D5=BDblis=D2=BB your =CF=B2=D0=BE=
+nferen=CF=B2e pr=D0=BEceed=D1=96ngs or =D0=B0b=D1=95tr=D0=B0ct book profess=
+ionally and enhance their worldwide reach.</td></tr> =09=09=09=09=09=09=09=
+=09=09<tr><td style=3D"font-size: 18px;font-weight: bold;color: #93390e;pad=
+ding: 10px 15px;background: #fff7f3;text-align:center;border: 1px solid #f1=
+f1f1;font-family: Tahoma, Arial, sans-serif;line-height: 24px;">Five =D0=A0=
+ubli=CF=B2ation-specific Formats</td></tr> =09=09=09=09=09=09=09=09=09<tr><=
+td style=3D"padding: 12px 0 0;color: #121212;font-size: 15px;font-family: T=
+ahoma, Arial, sans-serif;line-height: 24px;text-align: left;">The =CF=B2=D0=
+=BEnferen=CF=B2e pr=D0=BEceed=D1=96ngs, =D0=B0b=D1=95tr=D0=B0ct book, or sp=
+ecial i=D1=95=D1=95u=D0=B5 of =CF=B3ourn=D0=B0ls can =D1=95=D0=B5rv=D0=B5 a=
+s p=D5=BDblicati=CE=BFn venues for f=D5=BDll =D1=80a=D1=80=D0=B5rs and =D0=
+=B0b=D1=95tr=D0=B0cts s=D5=BD=D0=ACmitted to the =CF=B2=D0=BEnferen=CF=B2e.=
+ Our s=D0=B5rvi=E1=B4=84=D0=B5s provide a comprehensive range of solutions =
+for the p=D5=BDblis=D2=BBing process. You are presented with five options, =
+each customized for different preferences.</td></tr> =09=09=09=09=09=09=09=
+=09=09<tr><td style=3D"padding: 12px 0 6px;"> =09=09=09=09=09=09=09=09=09=
+=09<table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"> =09=09=09=09=
+=09=09=09=09=09=09=09<tr><td style=3D"padding: 0px 5px 6px 0px;display: inl=
+ine-block;"> =09=09=09=09=09=09=09=09=09=09=09=09<table cellspacing=3D"0" c=
+ellpadding=3D"0" width=3D"100%"> =09=09=09=09=09=09=09=09=09=09=09=09=09<tr=
+><td style=3D"padding: 8px 12px;background: #6b5a92;color: #fff100;border: =
+1px solid #f1f1f1;font-size: 15px;font-family: Tahoma, Arial, sans-serif;li=
+ne-height: 24px;font-weight: bold;border-radius: 5px;width: 190px;">=D0=90b=
+stra=E1=B4=84t Book</td></tr> =09=09=09=09=09=09=09=09=09=09=09=09</table> =
+=09=09=09=09=09=09=09=09=09=09=09</td> =09=09=09=09=09=09=09=09=09=09=09<td=
+ style=3D"padding: 0px 5px 6px 0px;display: inline-block;"> =09=09=09=09=09=
+=09=09=09=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" width=3D"10=
+0%"> =09=09=09=09=09=09=09=09=09=09=09=09=09<tr><td style=3D"padding: 8px 1=
+2px;background: #6b5a92;color: #fff100;border: 1px solid #f1f1f1;font-size:=
+ 15px;font-family: Tahoma, Arial, sans-serif;line-height: 24px;font-weight:=
+ bold;border-radius: 5px;width: 190px;">Conf=D0=B5r=D0=B5n=CF=B2=D0=B5 Pro=
+=E1=B4=84=D0=B5=D0=B5dings</td></tr> =09=09=09=09=09=09=09=09=09=09=09=09</=
+table> =09=09=09=09=09=09=09=09=09=09=09</td> =09=09=09=09=09=09=09=09=09=
+=09=09<td style=3D"padding: 0px 5px 6px 0px;display: inline-block;"> =09=09=
+=09=09=09=09=09=09=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" wi=
+dth=3D"100%"> =09=09=09=09=09=09=09=09=09=09=09=09=09<tr><td style=3D"paddi=
+ng: 8px 12px;background: #6b5a92;color: #fff100;border: 1px solid #f1f1f1;f=
+ont-size: 15px;font-family: Tahoma, Arial, sans-serif;line-height: 24px;fon=
+t-weight: bold;border-radius: 5px;width: 190px;">Special I=D1=95=D1=95u=D0=
+=B5</td></tr> =09=09=09=09=09=09=09=09=09=09=09=09</table> =09=09=09=09=09=
+=09=09=09=09=09=09</td> =09=09=09=09=09=09=09=09=09=09=09<td style=3D"paddi=
+ng: 0px 5px 6px 0px;display: inline-block;"> =09=09=09=09=09=09=09=09=09=09=
+=09=09<table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"> =09=09=09=
+=09=09=09=09=09=09=09=09=09=09<tr><td style=3D"padding: 8px 12px;background=
+: #6b5a92;color: #fff100;border: 1px solid #f1f1f1;font-size: 15px;font-fam=
+ily: Tahoma, Arial, sans-serif;line-height: 24px;font-weight: bold;border-r=
+adius: 5px;width: 190px;">=D0=88o=D5=BDrnal</td></tr> =09=09=09=09=09=09=09=
+=09=09=09=09=09</table> =09=09=09=09=09=09=09=09=09=09=09</td> =09=09=09=09=
+=09=09=09=09=09=09=09<td style=3D"padding: 0px 5px 6px 0px;display: inline-=
+block;"> =09=09=09=09=09=09=09=09=09=09=09=09<table cellspacing=3D"0" cellp=
+adding=3D"0" width=3D"100%"> =09=09=09=09=09=09=09=09=09=09=09=09=09<tr><td=
+ style=3D"padding: 8px 12px;background: #6b5a92;color: #fff100;border: 1px =
+solid #f1f1f1;font-size: 15px;font-family: Tahoma, Arial, sans-serif;line-h=
+eight: 24px;font-weight: bold;border-radius: 5px;width: 190px;">Book</td></=
+tr> =09=09=09=09=09=09=09=09=09=09=09=09</table> =09=09=09=09=09=09=09=09=
+=09=09=09</td></tr> =09=09=09=09=09=09=09=09=09=09</table> =09=09=09=09=09=
+=09=09=09=09</td></tr> =09=09=09=09=09=09=09=09=09<tr><td style=3D"padding:=
+ 0px;color: #121212;font-size: 15px;font-family: Tahoma, Arial, sans-serif;=
+line-height: 24px;text-align: left;">A=E1=B4=84=E1=B4=84e=D1=95=D1=95 furth=
+er opportunities for p=D5=BDblicati=CE=BFn by =D1=81li=D1=81=CE=BAing the l=
+=D1=96n=CE=BA below:<br><a href=3D"http://www.industrieng.com/cp/weumP9" bo=
+rder=3D"0" target=3D"_blank" style=3D"text-decoration:none;font-weight:bold=
+;font-size:14px;color:#0000ff;white-space:nowrap;">http://www.industrieng.c=
+om/cp/weumP9</a></td></tr> =09=09=09=09=09=09=09=09=09<tr><td style=3D"heig=
+ht: 30px;line-height: 30px;">&nbsp;</td></tr> =09=09=09=09=09=09=09=09=09<t=
+r><td style=3D"font-size: 18px;font-weight: bold;color: #93390e;padding: 10=
+px 15px;background: #fff7f3;text-align:center;border: 1px solid #f1f1f1;fon=
+t-family: Tahoma, Arial, sans-serif;line-height: 24px;">Send Us Your Conf=
+=D0=B5r=D0=B5n=CF=B2=D0=B5 Information for P=D5=BDblis=D2=BBing</td></tr> =
+=09=09=09=09=09=09=09=09=09<tr><td style=3D"padding: 12px 0px 30px;color: #=
+121212;font-size: 15px;font-family: Tahoma, Arial, sans-serif;line-height: =
+24px;text-align: left;">Want to extend your =CF=B2=D0=BEnferen=CF=B2e=E2=80=
+=99s influence? <span style=3D"font-weight:bold;">Share your =CF=B2=D0=BEnf=
+eren=CF=B2e details now by =D1=81li=D1=81=CE=BAing here</span>: <br><a href=
+=3D"http://www.industrieng.com/cp/weumP9" border=3D"0" target=3D"_blank" st=
+yle=3D"text-decoration:none;font-weight:bold;font-size:14px;color:#0000ff;w=
+hite-space:nowrap;">http://www.industrieng.com/cp/weumP9</a></td></tr> =09=
+=09=09=09=09=09=09=09=09<tr><td style=3D"font-size: 18px;font-weight: bold;=
+color: #93390e;padding: 10px 15px;background: #fff7f3;text-align:center;bor=
+der: 1px solid #f1f1f1;font-family: Tahoma, Arial, sans-serif;line-height: =
+24px;">Pr=CE=BF=D1=80=CE=BFsal =D0=85ubmissi=CE=BFn: A Comprehensive Guide<=
+/td></tr> =09=09=09=09=09=09=09=09=09<tr><td style=3D"padding: 12px 0 0;"> =
+=09=09=09=09=09=09=09=09=09=09<ul style=3D"margin: 0;padding-left: 15px;lis=
+t-style: lower-alpha;font-size: 15px;font-family: Tahoma, Arial, sans-serif=
+;line-height: 24px;"> =09=09=09=09=09=09=09=09=09=09=09<li style=3D"padding=
+-bottom: 6px;">Please share your =CF=B2=D0=BEnferen=CF=B2e details, includi=
+ng the we=D0=AC=D1=95ite, theme, and expected =D1=95ubm=D1=96=D1=95=D1=95=
+=D1=96ons.</li> =09=09=09=09=09=09=09=09=09=09=09<li style=3D"padding-botto=
+m: 6px;">Share your preferred p=D5=BDblicati=CE=BFn format(s) by selecting =
+from the options provided.</li> =09=09=09=09=09=09=09=09=09=09=09<li style=
+=3D"padding-bottom: 0px;">Let=E2=80=99s go through the timeline and promoti=
+onal plan step by step.</li> =09=09=09=09=09=09=09=09=09=09</ul> =09=09=09=
+=09=09=09=09=09=09</td></tr> =09=09=09=09=09=09=09=09</table> =09=09=09=09=
+=09=09=09</td></tr> =09=09=09=09=09=09=09<tr><td style=3D"background: #fff7=
+f3;padding: 20px;"> =09=09=09=09=09=09=09=09<table cellspacing=3D"0" cellpa=
+dding=3D"0" width=3D"100%"> =09=09=09=09=09=09=09=09=09<tr><td style=3D"pad=
+ding-top: 0px;color: #121212;font-size: 15px;font-family: Tahoma, Arial, sa=
+ns-serif;line-height: 24px;text-align: left;"><table cellspacing=3D"0" cell=
+padding=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;border-spacing:=
+0;border-collapse:collapse;">=09<tr><td style=3D"font-family: Tahoma, Arial=
+, Helvetica, sans-serif; font-size: 15px; line-height: 24px; text-align: le=
+ft;">The t=D1=96tl=D0=B5 of your art=D1=96=D1=81le is <span style=3D"font-s=
+tyle:italic;">ATLAS: Automated Amortised Complexity Analysis of Self-adjust=
+ing Data Structures</span> and the detailed =D0=B0b=D1=95tr=D0=B0ct: Being =
+able to argue about the performance of self-adjusting data structures such =
+as splay trees has been a main objective, when Sleator and Tarjan introduce=
+d the notion of amortised complexity. Analysing these data structures requi=
+res sophisticated potential functions, which typicall ...</td></tr></table>=
+</td></tr> =09=09=09=09=09=09=09=09</table> =09=09=09=09=09=09=09</td></tr>=
+ =09=09=09=09=09=09=09<tr><td style=3D"height: 10px;line-height: 10px;backg=
+round: #f7f3ff;">&nbsp;</td></tr> =09=09=09=09=09=09=09<tr><td style=3D"pad=
+ding: 15px 20px;background:#fffffc;color: #121212;font-size: 15px;font-fami=
+ly: Tahoma, Arial, sans-serif;line-height: 24px;text-align: left;">There wi=
+ll be no emails sent to you by <a href=3D"http://www.industrieng.com/ug/weu=
+mP9" border=3D"0" target=3D"_blank" style=3D"color:#0000ff;white-space:nowr=
+ap;">unsubscribing here</a>.</td></tr> =09=09=09=09=09=09</table> =09=09=09=
+=09=09</td></tr> =09=09=09=09</table> =09=09=09</td></tr> =09=09</table> =
+=09</td></tr> </table>=20

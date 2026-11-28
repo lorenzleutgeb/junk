@@ -1,0 +1,194 @@
+Return-Path: <asish@seoserviceweb.com>
+Received: from mp1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id KNI5A7wcpme7NwEA62LTzQ:P1
+	(envelope-from <asish@seoserviceweb.com>); Fri, 07 Feb 2025 15:46:20 +0100
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id KNI5A7wcpme7NwEA62LTzQ
+	(envelope-from <asish@seoserviceweb.com>); Fri, 07 Feb 2025 15:46:20 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=seoserviceweb.com header.s=mail header.b=QRoqeS8j;
+	spf=pass (aspmx1.migadu.com: domain of asish@seoserviceweb.com designates 51.68.197.254 as permitted sender) smtp.mailfrom=asish@seoserviceweb.com;
+	dmarc=pass (policy=quarantine) header.from=seoserviceweb.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1738939580;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=8B/x2hl5REo7wJ3g8uhMSHjv2IchgwVIHQkPj119VFs=;
+	b=qDT3bq9SxdjynIIqKnrrrMJ5ceULYalJaUxTw2SPEi4RIvPWIy6B0MfW2ggAeLu9AXw++I
+	3XKDEiv8IkFiXXPsF9IRR9Z4faagMTJ3JYt1gjZBncVvwtIVxziUSTrEC7t4dMOAHpGxhT
+	FizL+Tst16a0XMz7HdE3m+LNUwm7IY/Qk3AVzEU+rD1L4zt9o3ra9iuZTcAv5t50fP4clF
+	dFC3mapzcbd6C7CPgnsKbbFbXW5Z4LmqyM4OIheKm3c5toNuJfp68JDFzwtjVKxRF/Bbr7
+	miStwhhCQEEbP2sVG81dyZfJxo/25ILqtp0wHV5Lv1so6kpPoHo0jGXOmt4C9A==
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1738939580; a=rsa-sha256;
+	cv=none;
+	b=aHT0734b6uKABSDwff81zByZn1FKZ28/KlP9zCwjvXFiNJUDdcRolrLFwiSzcEScCL4o3k
+	8CuuAivI8XHUlQuFbEZN+vGmsQw/dQdF67ZxEjjpPgnrVxBoIFH6KFr/P7BFCvTxDVQVTr
+	oeHdD300snZEYbRPjrcmxT2QZI/JRPmS7xkynvCKyUueGM94gA0kWGMyVK4jTsJ0nsdjN4
+	tNgpCuvKy5JmjV+rJm76IExwZqHQoUmN6Ih+ZBYr+C33ALjgaIUSqgo9raeEtS1gMgw/PD
+	EhB8DuyHJOuD5eoNpS4lI0kzHsP+8zdv+ytnt4NV5gqYb607mP86VUu3gVXypQ==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=seoserviceweb.com header.s=mail header.b=QRoqeS8j;
+	spf=pass (aspmx1.migadu.com: domain of asish@seoserviceweb.com designates 51.68.197.254 as permitted sender) smtp.mailfrom=asish@seoserviceweb.com;
+	dmarc=pass (policy=quarantine) header.from=seoserviceweb.com
+Received: from seoserviceweb.com (seoserviceweb.com [51.68.197.254])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id D09587E6E9
+	for <kontakt@htlwienwest-alumni.at>; Fri, 07 Feb 2025 15:46:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=seoserviceweb.com; s=mail; h=List-Id:List-Unsubscribe:Content-Type:
+	MIME-Version:To:Reply-To:From:Subject:Date:Message-ID:Sender:Cc:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Help:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=8B/x2hl5REo7wJ3g8uhMSHjv2IchgwVIHQkPj119VFs=; b=QRoqeS8jJd8KG7EKKABIJa7O5l
+	Ihbtupg9Estn51ho98LyUqURfUUUuMBpE6kxzuBs6UBaJkkScXoxVbSGbssni4PMQIh+abjvbRVyk
+	lvUcihgaxFuh9mAE66rekbkGNCCQBrevlJue++bkL8jIat5+bxcHCMY/OJ3uHK16O5H8=;
+Received: from mail.seoserviceweb.com ([127.0.0.1] helo=seoserviceweb.com)
+	by mail.seoserviceweb.com with esmtpa (Exim 4.93)
+	(envelope-from <asish@seoserviceweb.com>)
+	id 1tgPcU-000FTF-Q5
+	for kontakt@htlwienwest-alumni.at; Fri, 07 Feb 2025 14:46:15 +0000
+Message-ID: <6964448cca345cb722dcf232d60af0e3a094c80e@seoserviceweb.com>
+Date: Fri, 07 Feb 2025 14:46:14 +0000
+Subject: Why your competitor is out ranking you
+From: Asish Sahoo <asish@seoserviceweb.com>
+Reply-To: Asish Sahoo <ask.asishsahoo@gmail.com>
+To: "kontakt@htlwienwest-alumni.at" <kontakt@htlwienwest-alumni.at>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1738939574_9e5773768d22eb84616c9b9be7c5acfd_=_"
+X-Tracking-Did: 0
+X-Subscriber-Uid: xd477oa4pg982
+X-Report-Abuse: Please report abuse for this campaign here:
+ http://seoserviceweb.com/index.php/campaigns/vx482rspss266/report-abuse/tp5618qho5ea2/xd477oa4pg982
+X-Mailer: SwiftMailer - 5.4.x
+X-EBS: http://seoserviceweb.com/index.php/lists/block-address
+X-Delivery-Sid: 1
+X-Customer-Uid: om079fwqnc605
+X-Customer-Gid: 0
+X-Campaign-Uid: vx482rspss266
+Precedence: bulk
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <http://seoserviceweb.com/index.php/lists/tp5618qho5ea2/unsubscribe/xd477oa4pg982/vx482rspss266?source=email-client-unsubscribe-button>,
+ <mailto:ask.asishsahoo@gmail.com?subject=Campaign-Uid:vx482rspss266 /
+ Subscriber-Uid:xd477oa4pg982 - Unsubscribe request&body=Please unsubscribe
+ me!>
+List-Id: tp5618qho5ea2 <seo>
+Feedback-ID: vx482rspss266:xd477oa4pg982:tp5618qho5ea2:om079fwqnc605
+X-Migadu-Country: FR
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 2.00
+X-Spam-Score: 2.00
+X-Migadu-Queue-Id: D09587E6E9
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: 0SqItU/LoyYC
+
+
+--_=_swift_1738939574_9e5773768d22eb84616c9b9be7c5acfd_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello Team,
+I am Asish, a Search Engine Optimization (SEO) expert. I sear=
+ched
+keywords for your website=C2=A0htlwienwest.at on Google and noticed =
+that
+you aren=E2=80=99t on the first page. Your website looks pretty good=
+, but
+you are missing out on many calls and business by being back on a g=
+ood
+Page Rank. I=E2=80=99ve had lots of good rankings and generated addit=
+ional
+leads for others worldwide.
+Because as per your website keywords =
+and design, you are a prime
+candidate to outrank your competitors, and I=
+=E2=80=99ve made a plan for how
+you can do that.
+If you=E2=80=99re the =
+right person to send this plan to, and you would like
+to speak, just resp=
+ond to this email that you=E2=80=99re interested and
+I=E2=80=99ll send it=
+ over to you right away.
+If I need to be talking to someone else, let me =
+know!
+Asish Sahoo
+Building No - 430
+Bhubaneswar 751006
+India
+http=
+s://linktr.ee/asish.sahoo
+=C2=A0
+Unsubscribe=C2=A0me=C2=A0[http://seose=
+rviceweb.com/index.php/campaigns/vx482rspss266/track-url/xd477oa4pg982/63a4=
+d3a80516355724767f5e68a9b52f255908d1]
+
+--_=_swift_1738939574_9e5773768d22eb84616c9b9be7c5acfd_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html>
+<head><meta charset=3D"utf-8"/>
+=09<title>Why your competitor is out ranking you</title>
+</head>
+<body>Hello Team,<br clear=3D"none" />
+<br clear=3D"none" />
+<br clear=3D"none" />
+I am Asish, a Search Engine Optimization (SEO) expert. I searched keywords =
+for your website=C2=A0htlwienwest.at on Google and noticed that you aren=
+=E2=80=99t on the first page. Your website looks pretty good, but you are m=
+issing out on many calls and business by being back on a good Page Rank. I=
+=E2=80=99ve had lots of good rankings and generated additional leads for ot=
+hers worldwide.<br clear=3D"none" />
+<br clear=3D"none" />
+Because as per your website keywords and design, you are a prime candidate =
+to outrank your competitors, and I=E2=80=99ve made a plan for how you can d=
+o that.<br clear=3D"none" />
+<br clear=3D"none" />
+If you=E2=80=99re the right person to send this plan to, and you would like=
+ to speak, just respond to this email that you=E2=80=99re interested and I=
+=E2=80=99ll send it over to you right away.<br clear=3D"none" />
+<br clear=3D"none" />
+If I need to be talking to someone else, let me know!<br />
+<br />
+<br />
+<br />
+<br />
+Asish Sahoo<br />
+Building No - 430 <br />
+Bhubaneswar  751006<br />
+=
+India<br />
+https://linktr.ee/asish.sahoo<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+=C2=A0
+<pre data-lang=3D"" data-xf-init=3D"code-block" dir=3D"ltr">
+<code><a data-unsubtag=3D"_UNSUBSCRIBE_URL_" href=3D"http://seoserviceweb.c=
+om/index.php/campaigns/vx482rspss266/track-url/xd477oa4pg982/63a4d3a8051635=
+5724767f5e68a9b52f255908d1">Unsubscribe me</a></code></pre>
+<img width=3D"1" height=3D"1" src=3D"http://seoserviceweb.com/index.php/cam=
+paigns/vx482rspss266/track-opening/xd477oa4pg982" alt=3D"" />
+</body>
+</html>
+
+--_=_swift_1738939574_9e5773768d22eb84616c9b9be7c5acfd_=_--
+

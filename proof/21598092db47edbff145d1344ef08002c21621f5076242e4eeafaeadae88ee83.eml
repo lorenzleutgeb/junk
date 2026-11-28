@@ -1,0 +1,90 @@
+Return-Path: <rieko@raritanjournal.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id kBcYE4Uo82pSsgAAePqFYg
+	(envelope-from <rieko@raritanjournal.com>)
+	for <lorenz@leutgeb.xyz>; Tue, 10 Nov 2026 15:21:57 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail.jsunaturalscience.com (178.104.97.134)
+	by mizu2.migadu.com with ESMTPS id 80d2d3470e024f2c;
+	Tue, 10 Nov 2026 14:21:57 +0000
+X-Mizu-Trace-ID: 80d2d3470e024f2c
+X-Migadu-Country: DE
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=raritanjournal.com header.s=dkim header.b=ZH3z1805;
+	spf=pass (mx13.migadu.com: domain of rieko@raritanjournal.com designates 178.104.97.134 as permitted sender) smtp.mailfrom=rieko@raritanjournal.com;
+	dmarc=pass (policy=quarantine) header.from=raritanjournal.com
+X-Migadu-Spam-Score: 7.11
+X-Migadu-Scanner: mx13.migadu.com
+X-Spam-Score: 7.11
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1794320516; a=rsa-sha256; cv=none;
+	b=GTH4SpOM2A6+DPvJlCD25wE/O4VdJ9xKPV7JHLDU34uAKgOv3VMiwvR9Q8eDKAZrduD861
+	ea57LXimYGw09YJk1iLlaJpXmIUSyq/+v9CIqxgFjE+aJNREjil6/J0Rv4tDODmQuxpr42
+	9B5bdRsFpOq48rAGw9TwcrSfQo1c6Nw=
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=raritanjournal.com header.s=dkim header.b=ZH3z1805;
+	spf=pass (mx13.migadu.com: domain of rieko@raritanjournal.com designates 178.104.97.134 as permitted sender) smtp.mailfrom=rieko@raritanjournal.com;
+	dmarc=pass (policy=quarantine) header.from=raritanjournal.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1794320516;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:to:
+	 cc:mime-version:mime-version:content-type:content-type:dkim-signature;
+	bh=YkVOHBXx6ArLLEZfM3b4ZfMoOJmG1zIuXmVt0qcbORI=;
+	b=iOg+ErVjEwTtncR/6CeNyv5vfDbiOkKm8AlGdhYgBqDpfAn8oXc8AWqH1lzCnmdug8fFxE
+	dfEHANTIMiTbkI2GcdaYxcU6txwCHEUAiuAnH/WIbg73lW2cPSp640SAluNzLGcABN7c6r
+	n21Vuw7J8ckTb0oBi+YvtpcBqzqiNUw=
+X-Migadu-Queue-Id: 80d2d3470e024f2c
+X-Migadu-Flow: FLOW_IN
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPA id EE80ECCC33;
+	Tue, 10 Nov 2026 19:48:05 +0530 (IST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raritanjournal.com;
+	s=dkim; t=1794320453; h=from:subject:date:message-id:mime-version:content-type;
+	bh=YkVOHBXx6ArLLEZfM3b4ZfMoOJmG1zIuXmVt0qcbORI=;
+	b=ZH3z1805hpxHAvgkCRSkqtYh25s5YnqLuEHK15GyTCn8Sl4HAdnN1qsQGqHRkWakKq2cgx
+	+MgqeVoKPbUaWsbMAEQJPWozeRyaSruywNNmYGn7btSGsSsNF6wZrgQNwpYjn2A4dr4xoH
+	vFL4b9Et86CojMOf9sAX0X4pUTLZMTkNTg0Dd+0n/lr+PkDLqey+4Tqab8qhPXudp3urpy
+	7foMFHQ0v1wmd90K8tv0EdFfnRDH9cGotJdcqWQG7ymnqA7LcqQ3L8+UTMjmlqiE0tUZ5+
+	NMSkbg8ZdYcZNRYtpA6Ku9f02OwiJifsx0uCSh5cpEvOrEgLnre6xowbhMA2iw==
+From: "Rieko Ohki" <rieko@raritanjournal.com>
+User-Agent: SOGoMail 5.12.11
+MIME-Version: 1.0
+Date: Tue, 10 Nov 2026 19:48:05 +0530
+Subject: Call For =?utf-8?q?Papers=3A?= Metafora Journal [Scopus Indexed]
+Message-ID: <32875138-7713-b808-4666-bc41faa72186@raritanjournal.com>
+Content-Type: multipart/alternative; boundary="----=_=-_OpenGroupware_org_NGMime-65-1794320285.451881-193------"
+X-Last-TLS-Session-Version: None
+X-TUID: AB5W1sGjGh0s
+
+------=_=-_OpenGroupware_org_NGMime-65-1794320285.451881-193------
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Length: 319
+
+
+Dear Author,
+We invite you to submit your manuscript to Metafora Journal for publica=
+tion.
+Every published paper will be indexed with Scopus.
+Please visit our website online through https://metaforajournal.net/
+Submit your paper to this email: editor@metaforajournal.net
+Best Regards,
+Editorial Team
+Metafora Journal
+
+------=_=-_OpenGroupware_org_NGMime-65-1794320285.451881-193------
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Length: 386
+
+<html><p>Dear Author,</p><p>We invite you to submit your manuscript to =
+Metafora Journal for publication.</p><p>Every published paper will be i=
+ndexed with Scopus.</p><p>Please visit our website online through https=
+://metaforajournal.net/</p><p>Submit your paper to this email: editor@m=
+etaforajournal.net</p><p>Best Regards,<br>Editorial Team<br>Metafora Jo=
+urnal</p></html>
+
+------=_=-_OpenGroupware_org_NGMime-65-1794320285.451881-193--------
+

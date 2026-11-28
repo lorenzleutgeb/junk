@@ -1,0 +1,295 @@
+Return-Path: <fathur.forbusiness@gmail.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id kESiGqvgOWY9TisAPvvapA:P1
+	(envelope-from <fathur.forbusiness@gmail.com>)
+	for <lorenz>; Tue, 07 May 2024 10:04:59 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id kESiGqvgOWY9TisAPvvapA
+	(envelope-from <fathur.forbusiness@gmail.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Tue, 07 May 2024 10:04:59 +0200
+Received: from mail-lf1-f53.google.com ([209.85.167.53]:57577)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <fathur.forbusiness@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.97) id 1s4Foh-0000000Dljh-2DPj
+	for lorenz@mpi-inf.mpg.de;
+	Tue, 07 May 2024 10:04:59 +0200
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-51f99f9e0faso3232657e87.2
+        for <lorenz@mpi-inf.mpg.de>; Tue, 07 May 2024 01:04:51 -0700 (PDT)
+X-Notes-Item: [BB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_UNDISC_RCPT  R_SPF_ALLOW  ASN  MISSING_XM_UA  DKIM_TRACE  DMARC_POLICY_ALLOW  TAGGED_FROM  RCVD_TLS_LAST  R_DKIM_ALLOW  RCPT_COUNT_TWO  ARC_NA  MIME_TRACE  TO_DN_SOME  FREEMAIL_FROM  FREEMAIL_ENVFROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  
+    [H] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_SIGNED DKIM_VALID DKIM_VALID_EF FREEMAIL_FROM RCVD_IN_MSPIKE_H2 HTML_FONT_LOW_CONTRAST HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1715069091; x=1715673891; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=VKwtlI4KAwZFhbgz/J5Z2kb2efQz0XBz2l7HfbPHKwM=;
+        b=Nww+n8x/fYLEUamoETqbfmf+kWB8RQES86Z7bKOGpUGHthEoEZi6efpmidWiHpWMQb
+         794/7/GJzUCFKazxywogSTNnJzLYbhg/E0T2NT65XUQvNghmI3XAlQEBSnz3eSFC6mlI
+         Z/3MIlGqs6p4oYcUSeEC5Nf0qPJn4QxY8dWHsmFISmhSNikThENerU+Sg8Ud9l0v5Vnl
+         VDwqoGA92MLfCPGfkoGiJ6ClcKIw787brrE8X1KVFRfsWMf1VHaKbdK+2QMLq6mGZDTk
+         Pf3yMqEusSRIGti0gHweYefEP2fty7PoWdElWmPjp9A3W6nMqrV3x1vjlM8c88l1D1/B
+         zAXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1715069091; x=1715673891;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=VKwtlI4KAwZFhbgz/J5Z2kb2efQz0XBz2l7HfbPHKwM=;
+        b=wpvmg/GbrgEHpcLP6qBhprOhLtPD718rc184A7mPx28REX8iXOBZr+XoUTrQeyfRdJ
+         6vfCulp0g19fiX4EWqv2FZPIN5vC+nvTvNEgkj6Neh4drHYuxy+d67kYfezk9WT0nptO
+         7BE8jIYVLh1w+D5eJD3FuTBzC5d0TUpDqovOdhSTzgNMr7E+HNc+72xm4lqvgb+rARL5
+         IFEy/uMblwtBgTtFt7gWV7n/rJnSTwqjh6Bmt+lYD22jXjDjAY2tRleyhtItBBHZSSRT
+         r/v5xZ3Pox3GEqvZswVG/U5PKRD6UW6cNwcK31ze08dT6U+i5d+J2BTHhxZzWe/TtSJD
+         Hy+w==
+X-Forwarded-Encrypted: i=1; AJvYcCWoDIRPiWWU2HrfWP0R52Z4t/laeTWfIVsSR4HZFpRM2YL+eMnk89AVew89rRvTDvCG7Nw/YuAXxITuy5wBY0P2WpFTEy8=
+X-Gm-Message-State: AOJu0YzuLV67kRhqM0ArIRpoJV0ZkI5CtyevEfgxQhROj7/Y7guzuRxh
+	A7LgPAVLPrJXtV5WV8oZswIY+6Brg2hxMgC6D0CR+RVV0wajf4w+6yKtp816H0xyMfVTu7ykaJz
+	hmZCBjoKr2s7LYjL7Z7uW7Y6Z+oFoGQYCm9s=
+X-Google-Smtp-Source: AGHT+IGcwUHyBzGoVDRqJOV5oxJngg82SiwnIwmj58hEAjDNA04lN76BdIu1Ej8fISJBjbB6HAfpdx5mbxG3zkBA5VY=
+X-Received: by 2002:a17:907:3f9a:b0:a59:c9ce:338b with SMTP id
+ hr26-20020a1709073f9a00b00a59c9ce338bmr4803659ejc.35.1715068630187; Tue, 07
+ May 2024 00:57:10 -0700 (PDT)
+MIME-Version: 1.0
+From: Fathur Rahmawan <fathur.forbusiness@gmail.com>
+Date: Tue, 7 May 2024 14:56:57 +0700
+Message-ID: <CACvog20sFymVOqt6sQFweW-KiGgOKOONUOFp==zOOEwPuG68pw@mail.gmail.com>
+Subject: Let's Publish Your Latest Research Paper with IJEECS Journal (Scopus Indexed)
+To: undisclosed-recipients:;
+Content-Type: multipart/alternative; boundary="00000000000077cab50617d888a0"
+Bcc: lorenz@mpi-inf.mpg.de
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 2.1 (++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: MANY_INVISIBLE_PARTS(0.10)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_MATCH_ENVRCPT_SOME(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_UNDISC_RCPT(3.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: RCPT_COUNT_TWO(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: TO_DN_SOME(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Message-ID: CACvog20sFymVOqt6sQFweW-KiGgOKOONUOFp==zOOEwPuG68pw@mail.gmail.com
+X-RSPAMD-Bar: ++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.167.53 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [fathur.forbusiness(at)gmail.com]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.167.53 listed in wl.mailspike.net]
+ *  0.0 HTML_FONT_LOW_CONTRAST BODY: HTML font color similar or identical to
+ *       background
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -1.2 Total Score
+X-Spam-MPI-Level: [BB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_UNDISC_RCPT  R_SPF_ALLOW  ASN  MISSING_XM_UA  DKIM_TRACE  DMARC_POLICY_ALLOW  TAGGED_FROM  RCVD_TLS_LAST  R_DKIM_ALLOW  RCPT_COUNT_TWO  ARC_NA  MIME_TRACE  TO_DN_SOME  FREEMAIL_FROM  FREEMAIL_ENVFROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  
+    [H] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_SIGNED DKIM_VALID DKIM_VALID_EF FREEMAIL_FROM RCVD_IN_MSPIKE_H2 HTML_FONT_LOW_CONTRAST HTML_MESSAGE 
+X-MPI-Decontamination: 342C4C4481252F806E1D87EEB6D1DE3CDBC49776
+X-TUID: ZMQNxvvmxm7L
+
+--00000000000077cab50617d888a0
+Content-Type: text/plain; charset="UTF-8"
+
+Call For Paper
+
+The Indonesian Journal of Electrical Engineering and Computer Science
+(IJEECS)
+is a *monthly* peer-reviewed international journal in English,
+indexed by *SCOPUS.*
+
+
+
+                    Our Subject Area:
+
+                        Control and Optimization
+
+                        Information System
+
+                        Electrical and Electronic Engineering
+
+                        Signal Processing
+
+                        Hardware and Architecture
+
+                        Computer Networks and communications
+                              Submit
+<https://ijeecs.iaescore.com/index.php/IJEECS/pages/view/submit>
+
+                    Our Latest Edition:
+
+                          Vol 34, No 3:
+<https://ijeecs.iaescore.com/index.php/IJEECS/issue/view/612>
+<https://ijeecs.iaescore.com/index.php/IJEECS/issue/view/612>June 2024
+<https://ijeecs.iaescore.com/index.php/IJEECS/issue/view/615>
+
+                          Vol 34, No 2: May 2024
+
+                          Vol 34, No 1: April 2024
+
+                          Vol 33, No 3: March 2024
+
+                          Vol 33, No 2: February 2024
+                              Current
+<https://ijeecs.iaescore.com/index.php/IJEECS/issue/view/615>
+                                         Join Now!
+<https://www.jotform.com/form/232692210037044>
+
+--00000000000077cab50617d888a0
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><table align=3D"center" width=3D"100%" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"font-family:&q=
+uot;Times New Roman&quot;"><tbody><tr><td><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"600"=
+ style=3D"background-repeat:no-repeat;color:rgb(0,0,0);background-image:url=
+(&quot;https://e7bf61a23a.imgdist.com/pub/bfra/4y63maga/0xg/os3/caq/fea5356=
+0-82a3-4cf2-8122-2464c77bf601.png&quot;);border-radius:0px;width:600px;marg=
+in:0px auto"><tbody><tr><td width=3D"100%" style=3D"padding-bottom:5px;padd=
+ing-top:5px;vertical-align:top;border-width:0px;border-style:initial;border=
+-color:initial"><div style=3D"height:60px;line-height:60px;font-size:1px">=
+=E2=80=8A</div></td></tr></tbody></table></td></tr></tbody></table><table a=
+lign=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"font-family:&quot;Times New Roman&quo=
+t;"><tbody><tr><td></td><td><table align=3D"center" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"600" style=3D"back=
+ground-repeat:no-repeat;color:rgb(0,0,0);background-image:url(&quot;https:/=
+/e7bf61a23a.imgdist.com/pub/bfra/4y63maga/pbx/xja/l4r/3fd7827b-b0db-4dff-8d=
+1b-1cd7e669b87c.png&quot;);width:600px;margin:0px auto"><tbody><tr><td widt=
+h=3D"100%" style=3D"padding-bottom:5px;padding-top:5px;vertical-align:top;b=
+order-width:0px;border-style:initial;border-color:initial"><table width=3D"=
+100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation=
+"><tbody><tr><td style=3D"text-align:center;width:600px"><h1 style=3D"margi=
+n:0px;color:rgb(32,97,158);direction:ltr;font-family:Arial,Helvetica,sans-s=
+erif;font-size:43px;line-height:64.5px">Call For Paper</h1></td></tr></tbod=
+y></table><table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"word-break:break-word"><tbody><tr><td=
+><div style=3D"color:rgb(16,17,18);direction:ltr;font-family:Arial,Helvetic=
+a,sans-serif;font-size:15px;letter-spacing:0px;line-height:27px;text-align:=
+center"><p style=3D"margin:0px">The Indonesian Journal of Electrical Engine=
+ering and Computer Science (IJEECS)<br>is a=C2=A0<strong>monthly</strong>=
+=C2=A0peer-reviewed international journal in English,<br>indexed by=C2=A0<s=
+pan style=3D"color:rgb(255,85,0)"><strong>SCOPUS.</strong></span></p></div>=
+</td></tr></tbody></table><div style=3D"height:60px;line-height:60px;font-s=
+ize:1px">=E2=80=8A</div><div style=3D"height:60px;line-height:60px;font-siz=
+e:1px">=E2=80=8A</div><table width=3D"100%" border=3D"0" cellpadding=3D"15"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"word-break:break-word"><t=
+body><tr><td><div style=3D"color:rgb(16,17,18);direction:ltr;font-family:Ar=
+ial,Helvetica,sans-serif;font-size:16px;letter-spacing:0px;line-height:19.2=
+px"><p style=3D"margin:0px 0px 4px">=C2=A0</p><p style=3D"margin:0px">=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0<sp=
+an style=3D"color:rgb(255,255,255)">Our Subject Area:=C2=A0</span></p></div=
+></td></tr></tbody></table><table width=3D"100%" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"word-break:break-wo=
+rd"><tbody><tr><td style=3D"padding-top:2px"><div style=3D"color:rgb(16,17,=
+18);direction:ltr;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;l=
+etter-spacing:0px;line-height:13.8px"><p style=3D"margin:0px 0px 3px">=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 Control and Optimization</p><p style=3D"margin:0px 0px 3px">=C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 Information System</p><p style=3D"margin:0px 0px 3px">=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Electric=
+al and Electronic Engineering</p><p style=3D"margin:0px 0px 3px">=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 S=
+ignal Processing</p><p style=3D"margin:0px 0px 3px">=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Hardware and=
+ Architecture</p><p style=3D"margin:0px">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Computer Networks and com=
+munications</p></div></td></tr></tbody></table><table width=3D"100%" border=
+=3D"0" cellpadding=3D"20" cellspacing=3D"0" role=3D"presentation"><tbody><t=
+r><td><div align=3D"left">=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0<a href=3D"https:/=
+/ijeecs.iaescore.com/index.php/IJEECS/pages/view/submit" target=3D"_blank" =
+style=3D"color:rgb(255,255,255);text-decoration-line:none;display:inline-bl=
+ock;background-color:rgb(63,183,243);border-radius:4px;width:auto;border-wi=
+dth:0px;border-style:solid;border-color:transparent;padding-top:5px;padding=
+-bottom:5px;font-family:Arial,Helvetica,sans-serif;font-size:16px;text-alig=
+n:center;word-break:keep-all"><span style=3D"padding-left:20px;padding-righ=
+t:20px;display:inline-block"><span style=3D"word-break:break-word;line-heig=
+ht:24px">Submit</span></span></a></div></td></tr></tbody></table><table wid=
+th=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" style=3D"word-break:break-word"><tbody><tr><td style=3D"padding:20p=
+x 25px 15px"><div style=3D"color:rgb(16,17,18);direction:ltr;font-family:Ar=
+ial,Helvetica,sans-serif;font-size:16px;letter-spacing:0px;line-height:19.2=
+px"><p style=3D"margin:0px">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0<span s=
+tyle=3D"color:rgb(255,255,255)">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Our Late=
+st Edition:</span></p></div></td></tr></tbody></table><table width=3D"100%"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" sty=
+le=3D"word-break:break-word"><tbody><tr><td style=3D"padding-bottom:10px"><=
+div style=3D"color:rgb(16,17,18);direction:ltr;font-family:Arial,Helvetica,=
+sans-serif;font-size:11px;letter-spacing:0px;line-height:13.2px"><p style=
+=3D"margin:0px 0px 7px">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0<a href=3D"https://ijeecs.ia=
+escore.com/index.php/IJEECS/issue/view/612" rel=3D"noopener" target=3D"_bla=
+nk" style=3D"color:rgb(119,71,255)">Vol 34, No 3:=C2=A0</a><a href=3D"https=
+://ijeecs.iaescore.com/index.php/IJEECS/issue/view/612" rel=3D"noopener" ta=
+rget=3D"_blank" style=3D"color:rgb(119,71,255)"></a><a href=3D"https://ijee=
+cs.iaescore.com/index.php/IJEECS/issue/view/615" rel=3D"noopener" target=3D=
+"_blank" style=3D"color:rgb(119,71,255)">June 2024</a></p><p style=3D"margi=
+n:0px 0px 7px">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Vol 34, No 2: May 2024</p><p style=3D"margi=
+n:0px 0px 7px">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Vol 34, No 1: April 2024</p><p style=3D"mar=
+gin:0px 0px 7px">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Vol 33, No 3: March 2024</p><p style=3D"=
+margin:0px">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 Vol 33, No 2: February 2024</p></div></td></tr>=
+</tbody></table><table width=3D"100%" border=3D"0" cellpadding=3D"20" cells=
+pacing=3D"0" role=3D"presentation"><tbody><tr><td><div align=3D"left">=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0<a href=3D"https://ijeecs.iaescore.com/index.php=
+/IJEECS/issue/view/615" target=3D"_blank" style=3D"color:rgb(255,255,255);t=
+ext-decoration-line:none;display:inline-block;background-color:rgb(255,136,=
+71);border-radius:4px;width:auto;border-width:0px;border-style:solid;border=
+-color:transparent;padding-top:5px;padding-bottom:5px;font-family:Arial,Hel=
+vetica,sans-serif;font-size:16px;text-align:center;word-break:keep-all"><sp=
+an style=3D"padding-left:20px;padding-right:25px;display:inline-block"><spa=
+n style=3D"word-break:break-word;line-height:24px">Current</span></span></a=
+>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0<a href=3D"https://www.jotform.com/form/23269221003=
+7044" target=3D"_blank" style=3D"color:rgb(255,255,255);text-decoration-lin=
+e:none;display:inline-block;background-color:rgb(255,71,169);border-radius:=
+4px;width:auto;border-width:0px;border-style:solid;border-color:transparent=
+;padding-top:5px;padding-bottom:5px;font-family:Arial,Helvetica,sans-serif;=
+font-size:16px;text-align:center;word-break:keep-all"><span style=3D"paddin=
+g-left:20px;padding-right:25px;display:inline-block"><span style=3D"word-br=
+eak:break-word;line-height:24px">Join Now!</span></span></a></div></td></tr=
+></tbody></table><div style=3D"height:60px;line-height:60px;font-size:1px">=
+=E2=80=8A</div></td></tr></tbody></table></td></tr></tbody></table></div>
+
+--00000000000077cab50617d888a0--

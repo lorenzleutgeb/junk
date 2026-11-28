@@ -1,0 +1,249 @@
+Return-Path: <stella.king@jopsci.org>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id KJ58HHO5fGioggAAqHPOHw:P1
+	(envelope-from <stella.king@jopsci.org>)
+	for <lorenz@leutgeb.xyz>; Sun, 20 Jul 2025 09:40:03 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id KJ58HHO5fGioggAAqHPOHw
+	(envelope-from <stella.king@jopsci.org>)
+	for <lorenz@leutgeb.xyz>; Sun, 20 Jul 2025 11:40:03 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=jopsci.org header.s=aliyun-eu-central-1 header.b=HpSGEPuM;
+	dmarc=pass (policy=none) header.from=jopsci.org;
+	spf=pass (aspmx1.migadu.com: domain of stella.king@jopsci.org designates 47.245.195.33 as permitted sender) smtp.mailfrom=stella.king@jopsci.org
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1753004403; a=rsa-sha256; cv=none;
+	b=RhMkwj8+6eRrWkXLIH4ARuqTnWMOKhEhypeyn+83pQowWZE8NyVQh5RSWf5/9d/7VLawqj
+	sNST/rXnvzQrpqtUFRhi9B7iPVcYUsgRvgSGFI+ZhHDi/yB34EnfCrfWNrFR3vrSxeXq8T
+	Gt7BnvPPLz18iN2eH8BIXfFgufYf7wo=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=jopsci.org header.s=aliyun-eu-central-1 header.b=HpSGEPuM;
+	dmarc=pass (policy=none) header.from=jopsci.org;
+	spf=pass (aspmx1.migadu.com: domain of stella.king@jopsci.org designates 47.245.195.33 as permitted sender) smtp.mailfrom=stella.king@jopsci.org
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1753004403; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=FOdKPZYlbbf9VrE9eW8bKvdvIuShqZFNSMg7VIV2sXc=;
+	b=UunvDSppQFa0dlSQsLq17aTVHB3a5rYzIZsbNrkbcDFX6UD1xcsPdlpcJwRsZhVy8bxQpq
+	GC03vkXFIMvwIue0ur5NNzI6YQc3QIN6m7dnn3nxIls88RLe1EXVg0j+1YRYe/J2C3rD7l
+	FF9SWeDEixqAOkxVNo/ksXrm3Wa+hFY=
+Received: from static195-33.de.dm.aliyun.com (static195-33.de.dm.aliyun.com [47.245.195.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id A99F57B002
+	for <lorenz@leutgeb.xyz>; Sun, 20 Jul 2025 11:39:52 +0200 (CEST)
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:stella.king@jopsci.org:alibabak_SmtpBatch:45117
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=jopsci.org; s=aliyun-eu-central-1;
+	t=1753004386; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=FOdKPZYlbbf9VrE9eW8bKvdvIuShqZFNSMg7VIV2sXc=;
+	b=HpSGEPuMvo3OgSolbbt/BxNKgyKt9p67O87d23YLCnGVn1zumrORRFeKUi1cYoouwNoYQRBk37nh3jzIwK7VKy4QibqrKj8/dydQIAPxuzIVTw12FwUmLu2Q0E9rPZTfXUWQwNc6+q0cDOZDCXPsUhQtJzwV1d52pZ7xp+IGpLc=
+Received: from iZxg3z5xg1gx3pZ(mailfrom:Stella.King@jopsci.org fp:SMTPD_-----BOgn7s cluster:dm-ay35de-a)
+          by smtp.aliyun-inc.com(33.27.100.233);
+          Sun, 20 Jul 2025 17:39:46 +0800
+X-EnvId: 14406595193
+Date: Sun, 20 Jul 2025 17:39:45 +0800 (CST)
+From: Stella King <Stella.King@jopsci.org>
+Reply-To: Stella.King@jopsir.org
+To: lorenz@leutgeb.xyz
+Message-ID: <57e823e8-777b-4238-9e61-140a30fbf19b@jopsci.org>
+Subject: Dear Leutgeb, L.: An Invitation for You: Article/Abstract
+ Submissions
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: CN
+X-Migadu-Scanner: mx13.migadu.com
+X-Spam-Score: 7.42
+X-Migadu-Queue-Id: A99F57B002
+X-Migadu-Spam-Score: 7.42
+X-TUID: mbE0yJqgmQ1a
+
+<br/><br/><meta charset=3D'utf-8' /><div style=3D"padding: 26px 27px;backgr=
+ound: #eceded;color: #242424;font-size: 14px;line-height:24px;font-family:T=
+ahoma, Arial, Helvetica, sans-serif;text-align:left;">     <div style=3D"wi=
+dth: 740px;padding-bottom:19px;">There will be no emails sent to you by <a =
+href=3D"http://www.amjcst.net/us/MSFv7" border=3D"0" target=3D"_blank" styl=
+e=3D"text-decoration:none;color:#864200;background:#fffffd;padding:5px 1px;=
+white-space:nowrap;font-size: 14px;line-height:19px;">cl=D1=96<span style=
+=3D"letter-spacing:-0.4px;">c=CE=BA</span>ing here</a> to un=D1=95=D5=BDb<s=
+pan style=3D"letter-spacing:-0.7px;">=D1=95cr</span>ibe.</div>     <div sty=
+le=3D"width: 740px;background: #f6ffff;">         <div style=3D"background:=
+ #024746;color: #fffffd;font-family: Tahoma, Arial, Helvetica, sans-serif;t=
+ext-align: center;padding: 25px 0px;"><span style=3D"font-size:22px;"><font=
+ face=3D"Times New Roman">American Jou<span style=3D"padding-left:1px;">rna=
+</span>l of Computer Science and Technology (AJCST)</font></span></div>    =
+     <div style=3D"background: #024746;">             <div style=3D"display=
+: table-cell;vertical-align: top;width: 10px;">&nbsp;</div>             <di=
+v style=3D"display: table-cell;vertical-align: top;width: 232px;text-align:=
+ center;color: #024746;background: #fbdf9b;font-size: 14px;">e-=CE=99S<span=
+ style=3D"letter-spacing:0.2px;">S=CE=9D</span>: 2640-012X</div>           =
+  <div style=3D"display: table-cell;vertical-align: top;width: 10px;">&nbsp=
+;</div>             <div style=3D"display: table-cell;vertical-align: top;w=
+idth: 232px;text-align: center;color: #024746;background: #fbdf9b;font-size=
+: 14px;">Gold Open =CE=91cc<span style=3D"padding-right:0.7px;">e=D1=95=D1=
+=95</span> Policy (=D0=9E=D0=90<span style=3D"letter-spacing:-0.6px;"></spa=
+n>)</div>             <div style=3D"display: table-cell;vertical-align: top=
+;width: 10px;">&nbsp;</div>             <div style=3D"display: table-cell;v=
+ertical-align: top;width: 232px;text-align: center;color: #024746;backgroun=
+d: #fbdf9b;font-size: 14px;">Rapid P=D5=BDbl<span style=3D"letter-spacing:1=
+px;">i=E1=B4=84at</span>ion</div>             <div style=3D"display: table-=
+cell;vertical-align: top;width: 10px;">&nbsp;</div>         </div>         =
+<div style=3D"height: 25px;line-height: 25px;background: #024746;">&nbsp;</=
+div> =09=09<div style=3D"padding: 20px 15px 0px;"> =09=09=09<div style=3D"p=
+adding-bottom: 10px;">Dear Leutgeb, L.,</div> =09=09=09<div style=3D"paddin=
+g:0px 0px 10px;">Reach a global audience with your research through this pl=
+atform's <span style=3D"font-weight: bold;">300+ open-=D0=B0cc<span style=
+=3D"letter-spacing:-0.3px;">e=D1=95=D1=95</span> =D1=98=CE=BFu<span style=
+=3D"padding-left:1px;">rna</span>ls</span>, which cover an extensive range =
+of disciplines. For a span of <span style=3D"font-weight: bold;">10 years</=
+span>, more than 180 j=CE=BF=D5=BD<span style=3D"padding-left:0.2px;">rna</=
+span>ls have been consistently pub<span style=3D"padding-right:0.8px;">l=D1=
+=96s</span>=D2=BBed.</div><div style=3D"padding:0px;"><span style=3D"font-s=
+tyle:italic;font-weight:bold;">AJCST</span> s=D0=B5r<span style=3D"padding-=
+left:0.1px;">=CE=BD=D0=B5</span>s as a forum for intellectual exchange, fac=
+ilitating the dissemination of impactful ideas among a=D1=81a<span style=3D=
+"padding-right:0.5px;">d=D0=B5m</span>i=D1=81s and practitioners.</div> =09=
+=09</div>         <div style=3D"padding: 20px 0 0px;text-align: center;">  =
+           <div style=3D"display: inline-block;font-size: 17px;font-weight:=
+ bold;padding: 6px 10px;background: #024746;color: #fffffd;text-align: cent=
+er;">Send Art<span style=3D"letter-spacing:0.3px;">i=D1=81l</span>=D0=B5s/=
+=CE=91=D0=ACs<span style=3D"letter-spacing:-0.2px;">tra</span>cts and Disse=
+minate Your Study Achievements Wider</div>         </div>         <div styl=
+e=3D"padding: 10px 15px;">             <div style=3D"padding:0px 0px 10px;t=
+ext-align:left;">Having noticed that your =D1=80=D5=BDb<span style=3D"lette=
+r-spacing:-0.6px;">lis</span>hed work <span style=3D"font-style:italic;">"A=
+TLAS: Automated Amortised Complexity Analysis of Self-adjusting Data Struct=
+ures"</span> has caught great attention,  your contributions of original ar=
+t<span style=3D"letter-spacing:-0.5px;">=D1=96=E1=B4=84l</span>es on hot to=
+pics in your specialized/interested =D0=B0=D1=81=D0=B0<span style=3D"letter=
+-spacing:0.1px;">dem</span>i=D1=81 areas are w=D0=B5l<span style=3D"padding=
+-right:0.9px;">c=D0=BEm</span>=D0=B5.</div>             <div style=3D"paddi=
+ng:  0;">Contribute a man<span style=3D"letter-spacing:0.4px;">u=D1=95c</sp=
+an>ri=D1=80t/an =D0=B0=D0=ACs<span style=3D"padding-right:0.4px;">tr=D0=B0<=
+/span>ct:<br/><a href=3D"http://www.amjcst.net/sd/MSFv7" target=3D"_blank" =
+style=3D"text-decoration: none;color: #0000ff; font-weight: bold; white-spa=
+ce: nowrap;">http://www.amjcst.net/sd/MSFv7</a></div>         </div>       =
+  <div style=3D"padding: 10px 0 0;text-align: center;">             <div st=
+yle=3D"display: inline-block;font-size: 17px;font-weight: bold;padding: 6px=
+ 10px;background: #024746;color: #fffffd;text-align: center;">Becoming the =
+=D0=95=D4=81i<span style=3D"padding-right:0.7px;">tor</span>ial B=CE=BF=D0=
+=B0<span style=3D"letter-spacing:-0.5px;">rd</span> =CE=9C=D0=B5m<span styl=
+e=3D"padding-left:1px;">b=D0=B5r</span>/R=D0=B5v<span style=3D"padding-left=
+:0.4px;">=D1=96=D0=B5w</span>er</div>         </div>         <div style=3D"=
+padding: 10px 15px;">             <div style=3D"padding:0px;text-align:left=
+;"><i>AJCST</i> is looking for experienced and active scientists and resear=
+chers to j=D0=BE<span style=3D"padding-right:0.8px;">=D1=96n</span> as Ed=
+=D1=96<span style=3D"padding-right:0.7px;">t=CE=BFr</span>ial B=D0=BE=D0=B0=
+<span style=3D"padding-right:0.3px;">rd</span> =CE=9Cem<span style=3D"lette=
+r-spacing:1px;">=D0=ACer</span>s (and R=D0=B5v<span style=3D"letter-spacing=
+:-1px;">=D1=96=D0=B5w</span>ers). =D0=85ch<span style=3D"letter-spacing:-0.=
+5px;">ol=D0=B0</span>rs interested in j=CE=BF<span style=3D"letter-spacing:=
+0.6px;">=D1=96n</span>ing our =D0=B5di<span style=3D"letter-spacing:-0.9px;=
+">t=CE=BFr</span>ial b=CE=BFa<span style=3D"padding-right:0.8px;">r=D4=81</=
+span> or r=D0=B5v<span style=3D"letter-spacing:-0.5px;">i=D0=B5=D4=9D</span=
+>er team are invited to do so if they meet the eligibility criteria.</div><=
+div style=3D"font-size: 14px;padding-top:10px;">By the following l=D1=96<sp=
+an style=3D"letter-spacing:-0.3px;">n=CE=BA</span>, you can get more detail=
+s to =CF=B3o<span style=3D"letter-spacing:-0.2px;">=D1=96n</span> the Rev<s=
+pan style=3D"letter-spacing:1px;">=D1=96e=D4=9D</span>er Team/=CE=95=D4=81i=
+<span style=3D"letter-spacing:-0.9px;">tor</span>ial Bo=D0=B0<span style=3D=
+"letter-spacing:0.9px;">r=D4=81</span>:<br><a href=3D"http://www.amjcst.net=
+/jy/MSFv7" target=3D"_blank" style=3D"text-decoration: none;color: #0000ff;=
+ font-weight: bold; white-space: nowrap;">http://www.amjcst.net/jy/MSFv7</a=
+></div>         </div>         <div style=3D"padding: 20px 15px;">         =
+    <div style=3D"border: 1px solid #024746;">                 <div style=
+=3D"padding: 15px;background: #fffffd;">To advance continuously, an Ed=D1=
+=96<span style=3D"padding-left:0.1px;">t=CE=BFr</span>ial/R=D0=B5=E1=B4=A0<=
+span style=3D"letter-spacing:-0.6px;">i=D0=B5w</span>er Team of high qualit=
+y is important. We list some of the =CE=95d=D1=96<span style=3D"padding-lef=
+t:0.9px;">tor</span>ial =CE=9C=D0=B5m<span style=3D"letter-spacing:-0.1px;"=
+>b=D0=B5r</span>s and R=D0=B5v<span style=3D"letter-spacing:-0.3px;">i=D0=
+=B5=D4=9D</span>ers of <i>AJCST</i> for your reference.</div>              =
+   <div style=3D"padding: 0px;">                     <div style=3D"backgrou=
+nd: #fffffd;">                         <div style=3D"font-size: 14px;font-w=
+eight: bold;padding: 5px 10px;background: #024746;color: #fffffd;display: i=
+nline-block;"><i>AJCST</i>: E=D4=81i<span style=3D"letter-spacing:-0.4px;">=
+t=CE=BFr</span>ial =D0=9C=D0=B5m<span style=3D"padding-left:0.6px;">b=D0=B5=
+r</span>s</div>                         <div style=3D"padding: 10px 15px;bo=
+rder-bottom: 1px solid #eceded;"><span style=3D"padding-right: 12px;color: =
+#9e2022;color:#242424">Prof. Tarun Kumar Vashishth</span>School of Computer=
+ Science and Appl<span style=3D"padding-left:0.6px;">=D1=96=CF=B2at</span>=
+=D1=96ons, IIMT University, Meerut, India</div>                         <di=
+v style=3D"padding: 10px 15px;border-bottom: 1px solid #eceded;"><span styl=
+e=3D"padding-right: 12px;color: #9e2022;color:#242424">Prof. Yongwei Miao</=
+span>School of Information Science and Technology, Hangzhou Normal Universi=
+ty, Hangzhou, China</div>                         <div style=3D"padding: 10=
+px 15px;border-bottom: 1px solid #eceded;"><span style=3D"padding-right: 12=
+px;color: #9e2022;color:#242424">Assoc. Prof. Rajamohan Parthasarathy</span=
+>Faculty of Engineering, Built Environment and Information Technology, SEGi=
+ University, Kota Damansara, Malaysia</div>                         <div st=
+yle=3D"padding: 10px 15px;border-bottom: 1px solid #eceded;"><span style=3D=
+"padding-right: 12px;color: #9e2022;color:#242424">Mohan H.S.</span>Departm=
+ent of Information Science and Engineering, New Horizon College of Engineer=
+ing,, Bangalore, India</div>                     </div>                    =
+ <div style=3D"height: 10px;line-height: 10px;">&nbsp;</div>               =
+      <div style=3D"background: #fffffd;">                         <div sty=
+le=3D"font-size: 14px;font-weight: bold;padding: 5px 10px;background: #0247=
+46;color: #fffffd;display: inline-block;"><i>AJCST</i> | R=D0=B5v<span styl=
+e=3D"letter-spacing:0.6px;">=D1=96=D0=B5w</span>ers</div>                  =
+       <div style=3D"padding: 10px 15px;border-bottom: 1px solid #eceded;">=
+<span style=3D"padding-right: 12px;color: #9e2022;color:#242424">Dr. Liang =
+Zhang</span>Institute for Intelligent Systems, University of Memphis, Memph=
+is, United States</div>                         <div style=3D"padding: 10px=
+ 15px;border-bottom: 1px solid #eceded;"><span style=3D"padding-right: 12px=
+;color: #9e2022;color:#242424">Dr. Olusanya Agunbiade</span>Department of I=
+nformation Systems, Faculty of Economics and Management Sciences, Universit=
+y of the Western Cape, Bellville, South Africa</div>                       =
+  <div style=3D"padding: 10px 15px;border-bottom: 1px solid #eceded;"><span=
+ style=3D"padding-right: 12px;color: #9e2022;color:#242424">Assist. Prof. C=
+hester Cofino</span>College of Computer Studies, Central Philippines State =
+University, Kabankalan City, Philippines</div>                         <div=
+ style=3D"padding: 10px 15px;border-bottom: 1px solid #eceded;"><span style=
+=3D"padding-right: 12px;color: #9e2022;color:#242424">Assoc. Prof. Trinathb=
+asu Miriyala</span>Department of Computer Science and Engineering, KL Unive=
+rsity Hyderabad, Hyderabad, India</div>                     </div>         =
+        </div>             </div>         </div>         <div style=3D"padd=
+ing: 0 15px 15px;">             <div style=3D"padding: 0px;">=CE=91=D0=ACs<=
+span style=3D"padding-left:0.8px;">tra</span>ct of the previous p=D5=BDb<sp=
+an style=3D"letter-spacing:0.6px;">l=D1=96s</span>hed =D0=B0rt<span style=
+=3D"padding-left:0.7px;">icl</span>=D0=B5 (<span style=3D"font-style:italic=
+;">ATLAS: Automated Amortised Complexity Analysis of Self-adjusting Data St=
+ructures</span>): Being able to argue about the performance of self-adjusti=
+ng data structures such as splay trees has been a main objective, when Slea=
+tor and Tarjan introduced the notion of amortised complexity. Analysing the=
+se data structures requires sophisticated potential functions, which typica=
+lly contain logarithmic expressions. Possibly for these reasons, and despit=
+e the recent progress in automated resource analysis, they have so far elud=
+ed automation. In this =D1=80a=D1=80<span style=3D"letter-spacing:0.9px;">=
+=D0=B5r</span>, we r=D0=B5p<span style=3D"letter-spacing:-0.4px;">=D0=BErt<=
+/span> on the first f<span style=3D"letter-spacing:-0.8px;">=D5=BDl</span>l=
+y-automated amortised complexity analysis of self-adjusting data structures=
+. Following earlier work, our analysis is based on potential function templ=
+ates with unknown coefficients. We make the following contributions: 1) We =
+encode the search for concrete potential function coefficients as an optimi=
+sation problem over a suitable constraint system. Our target function steer=
+s the search towards coefficients that minimise the inferred amortised comp=
+lexity. 2) Automation is achieved by using a linear constraint system in co=
+njunction with suitable lemmata schemes that encapsulate the required non-l=
+inear facts about the logarithm. We discuss our choices that achieve a scal=
+able analysis. 3) We present our tool ATLAS and re=D1=80<span style=3D"lett=
+er-spacing:1px;">=CE=BFrt</span> on experimental results for splay trees, s=
+play heaps and pairing heaps. We completely automatically infer complexity =
+estimates that match previous results (obtained by sophisticated pen-and-=
+=D1=80a=D1=80<span style=3D"padding-left:0.1px;">=D0=B5r</span> proofs), an=
+d in some cases even infer better complexity estimates than previously pub<=
+span style=3D"padding-left:0.2px;">l=D1=96s</span>=D2=BBed. ? 2021, The A=
+=D5=BDt<span style=3D"padding-right:0.1px;">=D5=B0or</span>(s).</div>      =
+   </div>     </div> </div> =20

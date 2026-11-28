@@ -1,0 +1,110 @@
+Return-Path: <editor-8010@ukscip.net>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id EJuZBtjC1GnISgAAePqFYg
+	(envelope-from <editor-8010@ukscip.net>)
+	for <lorenz@leutgeb.xyz>; Tue, 07 Apr 2026 10:39:52 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=ukscip.net header.s=google header.b=E8uJdQ+5;
+	spf=pass (aspmx1.migadu.com: domain of editor-8010@ukscip.net designates 2607:f8b0:4864:20::831 as permitted sender) smtp.mailfrom=editor-8010@ukscip.net;
+	dmarc=pass (policy=none) header.from=ukscip.net
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1775551192; a=rsa-sha256; cv=none;
+	b=dXqke47nUsOK1XQgGAzod8uQsA8awZUDtn516j+ivgtFzUSxdOlEcGBpiDUaH7ZnsOlC+1
+	rAeubDkp7FVxI99WEPEz2ijyBNMIk1YAkZ+2lZhQwiuEA7/3bfvAuRlr6FF0C7E7fRIuca
+	TGvBbr4zH/JQSwZCwEhYUBWZzhmHPJc=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=ukscip.net header.s=google header.b=E8uJdQ+5;
+	spf=pass (aspmx1.migadu.com: domain of editor-8010@ukscip.net designates 2607:f8b0:4864:20::831 as permitted sender) smtp.mailfrom=editor-8010@ukscip.net;
+	dmarc=pass (policy=none) header.from=ukscip.net
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1775551192; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=4ExPKeezoT8AoXCyPbQp2e8WePsWTsLxXH5JhxIC8xw=;
+	b=E8LZiSaY63CZpJgj611sv3XPmKT2tZnlYeW+5NtsDCOXrCz7v/Kw9hzxFPo9WKj40pxwJE
+	wvvJ2DCxbfdE3tLAInrjkgrIMt99QxndaHiOR05f259NJEH9ZARgRKplzgCY7VEOC9Tl1m
+	wI+R0GSeZQpFxvBfDMCnDELjhpKMU1o=
+Received: from mail-qt1-x831.google.com (mail-qt1-x831.google.com [IPv6:2607:f8b0:4864:20::831])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 31141E4831
+	for <lorenz@leutgeb.xyz>; Tue, 07 Apr 2026 10:39:40 +0200 (CEST)
+Received: by mail-qt1-x831.google.com with SMTP id d75a77b69052e-50baf2df711so48613301cf.2
+        for <lorenz@leutgeb.xyz>; Tue, 07 Apr 2026 01:39:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ukscip.net; s=google; t=1775551176; x=1776155976; darn=leutgeb.xyz;
+        h=date:reply-to:content-transfer-encoding:to:subject:from:message-id
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=4ExPKeezoT8AoXCyPbQp2e8WePsWTsLxXH5JhxIC8xw=;
+        b=E8uJdQ+5ufr5qfN8B80V5f/fOxj04hBfXoPfMVi6NcCIyBE5044kNBGWnASOoGzltt
+         1FyY7kiygrh+Q5RD3zW+XYMa6Dr0R7NT8eQdF9O04GGlZyCy82L3hwUdYQB670pr+eyB
+         YmmSY6rV5PbaT9/sViS93j1EkDKPFYiNtD7ew=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1775551176; x=1776155976;
+        h=date:reply-to:content-transfer-encoding:to:subject:from:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=4ExPKeezoT8AoXCyPbQp2e8WePsWTsLxXH5JhxIC8xw=;
+        b=ohcme7vKS9o1I6zWl/3M0dE/R38bLDFWNWmZ9k371FLYlNh/fx6GNTqQy4HG68H3Mg
+         Q2YTiiWQMOa8eHFM+5kUj9XUCkx7KRe5LIv4fTAmazZFeFZsmhPZIoQO+CAHA5raJP3T
+         Ak+bdEJHpAxsxVrblJcv/iFqiuXanSGufL3kDNRz3xmXwPUTD8M+g2djxkgubf0+FdwF
+         3gyCAOf9RcO3d48xSUou2miF6k7Yp4JklpohEcKr9bdGFaY4SakBjXXVbfYhGhwvkBSh
+         U1Hu6dZIc93MR0t8FZE5RUpfJbPKYsSe5u1fcCP3GxxJH6OZ9P7aT3oBzKKCx0Cv9gUP
+         Xm5A==
+X-Gm-Message-State: AOJu0Yx/sjECz2xOoUSzhXSX2HY5Nl6p+tk9PoPIoqWnbIAJih4WLfnT
+	zXoNotc/24Dm6OzvPCJ9oOGmIFSPF8HDtgonUnt7HYaJI4wlY+4fJoDEjb/ULkS4JF7CPnwdLM5
+	oHW4nQg==
+X-Gm-Gg: AeBDiesJuoi7ujH1JVz2hOswIILkUV+bQFlyAxyQLqv+keDU+TTiXD+ieqFgIJ5t0kn
+	U8aqTgK2/8Gi+lDKgQ9Ay2rDp32XYRu6yg28/GZZ6Uu62tCIjaHuCAa+ZlRYef/VZCwQcKhXioQ
+	bvcjxvm7OFdUNOLKSo57VRT7BNKfqNRMOLyAElfiT7NCen1AscLkIFwHvr1i0nFKiQcTlKVvdR1
+	MIzumenuvwHadeGMb5QJgSrdmjxSvbFBOA8lWDORMbF1XSbduLd60XdqPVCLALGI9/HdbukrrAK
+	AmN4UsK1fthQXUXyidEC2SVBUvxz1ptsIbRKVF3gUtmWIiuUxNW+dExa6jIdw2+Igs/n7Y/MM8a
+	kGY5yXxcNZYWfpstVVO4Qf9ThvYPLKqfrcJsiZ2jD/IqQ5ohxK65rA3UO8EGS6qSKsYQywBBO4t
+	f5k4nOFz/GT1uzbN3afXce5zjVGieB8inpgsgW
+X-Received: by 2002:a05:622a:51:b0:50d:9e36:f95e with SMTP id d75a77b69052e-50d9e370192mr61899671cf.39.1775551176286;
+        Tue, 07 Apr 2026 01:39:36 -0700 (PDT)
+Received: from editor-8010 ([23.138.188.138])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-50d4b93dd10sm131934551cf.7.2026.04.07.01.39.34
+        for <lorenz@leutgeb.xyz>
+        (version=TLS1 cipher=ECDHE-ECDSA-AES128-SHA bits=128/128);
+        Tue, 07 Apr 2026 01:39:35 -0700 (PDT)
+Message-ID: <69d4c2c7.050a0220.168328.4739@mx.google.com>
+From: "8010" <editor-8010@ukscip.net>
+Subject: Warm Reminder-Hoping Your Research Achievements Will Be Indexed by
+ Scopus
+To: lorenz@leutgeb.xyz
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Base64
+Reply-To: "8010" <may@ukscip.com>
+Date: Tue, 7 Apr 2026 16:39:18 +0800
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 1.42
+X-Spam-Score: 1.42
+X-Migadu-Queue-Id: 31141E4831
+X-TUID: WYAJ/xxo95I1
+
+RGVhciBEci4gTGV1dGdlYiwgTG9yZW56LA0KDQpHb29kIERhee+8gSBJIHByZXZpb3VzbHkgc2Vu
+dCB5b3UgYW4gZW1haWwsIGFuZCBpZiBpdCBkaWQgbm90IHJlYWNoIHlvdSwgSSBzaW5jZXJlbHkg
+YXBvbG9naXplLiBJIGFtIHdyaXRpbmcgYWdhaW4gdG8gZnVydGhlciBkaXNjdXNzIHRoZSBzdWJt
+aXNzaW9uIG9wcG9ydHVuaXR5IEkgbWVudGlvbmVkIGVhcmxpZXIuIA0KR2l2ZW4gdGhlIHN0cm9u
+ZyByZWxldmFuY2Ugb2YgeW91ciB3b3JrIHRvIG91ciBqb3VybmFsJ3Mgc2NvcGUsIHdlIGFyZSB2
+ZXJ5IGVhZ2VyIHRvIGZlYXR1cmUgeW91ciByZXNlYXJjaC4gT3VyIGpvdXJuYWwgaGFzIGEgYnJv
+YWQgYWNhZGVtaWMgcmVhY2ggYW5kIGlzIGluZGV4ZWQgaW4gU0NPUFVTLCB3aGljaCB3aWxsIHNp
+Z25pZmljYW50bHkgZW5oYW5jZSB0aGUgdmlzaWJpbGl0eSBhbmQgaW1wYWN0IG9mIHlvdXIgd29y
+ay4gVG8gYXNzaXN0IHdpdGggeW91ciBzdWJtaXNzaW9uLCBJIHdpbGwgcHJvdmlkZSB5b3Ugd2l0
+aCBkZXRhaWxlZCBpbmZvcm1hdGlvbiBvbiB0aGUgc3VibWlzc2lvbiBwcm9jZXNzLCBqb3VybmFs
+IHNjb3BlLCBhbmQgcGVlciByZXZpZXcgcmVxdWlyZW1lbnRzLg0KDQpBcyBvdXIgcHVibGljYXRp
+b24gc2xvdHMgYXJlIGxpbWl0ZWQsIHdlIHNpbmNlcmVseSBob3BlIHlvdSB3aWxsIGNvbnNpZGVy
+IHN1Ym1pdHRpbmcgYXQgeW91ciBlYXJsaWVzdCBjb252ZW5pZW5jZS4gU2hvdWxkIHlvdSBoYXZl
+IGFueSBxdWVzdGlvbnMgb3IgbmVlZCBmdXJ0aGVyIGluZm9ybWF0aW9uLCBwbGVhc2UgZmVlbCBm
+cmVlIHRvIGNvbnRhY3QgbWUuIEkgYW0gaGFwcHkgdG8gYXNzaXN0IGluIGFueSB3YXkgSSBjYW4u
+DQoNCkkgbG9vayBmb3J3YXJkIHRvIGhlYXJpbmcgZnJvbSB5b3UgYW5kIGhvcGUgZm9yIHRoZSBv
+cHBvcnR1bml0eSB0byBjb2xsYWJvcmF0ZSB3aXRoIHlvdSBpbiBhY2FkZW1pYyBwdWJsaXNoaW5n
+Lg0KDQpCZXN0IHJlZ2FyZHMsDQpNYXkNClJlY2VpdmluZyBFZGl0b3INCg==

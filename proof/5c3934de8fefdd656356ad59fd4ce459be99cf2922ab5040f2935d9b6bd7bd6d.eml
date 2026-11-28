@@ -1,0 +1,113 @@
+Return-Path: <arilitweb34@gmail.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp2.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id aINjBhJFsWiIQwAAe85BDQ:P1
+	(envelope-from <arilitweb34@gmail.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 29 Aug 2025 08:13:38 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id aINjBhJFsWiIQwAAe85BDQ
+	(envelope-from <arilitweb34@gmail.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 29 Aug 2025 08:13:38 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=idsLTOb4;
+	spf=pass (aspmx1.migadu.com: domain of arilitweb34@gmail.com designates 2a00:1450:4864:20::22a as permitted sender) smtp.mailfrom=arilitweb34@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1756448017;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=erdCsXNH5WsxGp6HTE8WyoOIP66XH0E6gtm3589HLkM=;
+	b=DAcEMLAU12dybCiw21xZ3UBoj79OKogjEE+Fc9Er2k5pF+KBI9sd2cJHhlbyATpAs9HQ5T
+	IlNEDQNk/Vb29emIY/MsuM1xE6RhQ5t3aJwl01yBOWrxnFo7mm52+NK8LkkJGYxos1RcAD
+	f0jAmNHqDrRZeyUf5wwNXPew3lkvK4be5aowHclmrxZJNBhcrIEDxjgyNwaSxNaCt8pXUs
+	lxyN5cgcbkS/LRidR6UBMfKJpBQsr2DYqU22UcXJlWID2pK1wq+DNo+e1caluwvojl1sAD
+	G84E1VWE8wMxlR/A1HyUfGxe+hQ7G+Rzo5rFui4gTlCTtsLTDiuTgFD355tZEQ==
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1756448017; a=rsa-sha256;
+	cv=none;
+	b=izU9MH2T8R5zW8ZEbx0CGwZa1RPnZOEbE1omfVv4gHlK59xCi8KyMx6AWNMm3KdUbjDMOP
+	ETBsHEoYK+PVUnmVgZ0WiSWtMqj3ObgulZiOHThU0XRoRoCMjTuIV+E8lB8LcL/8b408s6
+	B5WyNDBjDX4doo3a4tWqIpHuX8JxhxlfN5UNEnyISmuSfDxf3tukUvtNYCxomE88Y1wq6b
+	sHdBi90XgfJ1NcCZT/8ka9iMOyMsirDhpc3bsiv8d8HUT8Jq/gnlHZ4FQQUabxVFmEdKYs
+	9UXtPpgfPnPNO4dnzGLRiu9aNiDd66P95zFnoue6hXS3ea094L7OgOiCiKzjxQ==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=idsLTOb4;
+	spf=pass (aspmx1.migadu.com: domain of arilitweb34@gmail.com designates 2a00:1450:4864:20::22a as permitted sender) smtp.mailfrom=arilitweb34@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: from mail-lj1-x22a.google.com (mail-lj1-x22a.google.com [IPv6:2a00:1450:4864:20::22a])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 9764683224
+	for <kontakt@htlwienwest-alumni.at>; Fri, 29 Aug 2025 08:13:27 +0200 (CEST)
+Received: by mail-lj1-x22a.google.com with SMTP id 38308e7fff4ca-3369bf9524dso12477011fa.2
+        for <kontakt@htlwienwest-alumni.at>; Thu, 28 Aug 2025 23:13:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1756448006; x=1757052806; darn=htlwienwest-alumni.at;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=erdCsXNH5WsxGp6HTE8WyoOIP66XH0E6gtm3589HLkM=;
+        b=idsLTOb49NpzbF9+obbIv/P1p9Abg+OlBv7rwyopKEi0Cx6JS6W8VVhu00R1DNLWhW
+         leJBjC9q+7UuXH+DJkTfFUdacUww3KqUnRoxn3InqsT7vl8Wjy2lpePhWSAmhBeKVoCp
+         OP6IBhSuh2WiU7Ghwuo1YlMEKthD5a4eGN+elxx+iTFr7K1zt9oTLgwDCriARa6l6ice
+         CT5Ox1ge39TKBvKeLi9xufIekrvORtbuAdpD2erIGv76Mf6mbbfevPdLhl80UlNg9ZPW
+         hfPpyDPFCWokU4BZo0FoTGkHbn/OHsAETASP+NLNn32QmFid3SN/rZ5ZoJxwQLp/emGe
+         0kDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1756448006; x=1757052806;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=erdCsXNH5WsxGp6HTE8WyoOIP66XH0E6gtm3589HLkM=;
+        b=F08Z1ECHc4iYbjai8lRD1THR/N/Fx42dCGU7+vUgdx5DP3u0mlZUsZ2kfl0CqCZevB
+         h4xP+Wpdc0RaMA7YndsGveBsZ/r+4m+ifLAZUW+9/ARRRtZtpnAYz4MC1YyhzLhlpPHo
+         JMYq7wjThwbNHuaH0kGT6cU2pta8iitnu59IjBlfnSkSHO0p2j5RpGwAhkxnI+FwDqse
+         d7YKM6y6KU8TdDo+YiDTtsuIwtGdrVJUZsi9wB9ILKYU3/mZKEEECJATlAMCfKlPWf3B
+         MDeJ1YwI8BsnQwUXTqRaCvY8aQ98AbjVFqk/b6M7HpBQzVGV5amtotCzWPAbOqFS9P0M
+         ohtw==
+X-Forwarded-Encrypted: i=1; AJvYcCXTML5n9Jm8arNVGr8a5kNoOJLhpSDa6IjSDYSbJqB6fIEYlXdyXnsLg1nXhDmpUiilO8oMXZuM@htlwienwest-alumni.at
+X-Gm-Message-State: AOJu0YzLKPYCOrf+AL09HtgLoqxs5b4pHjndkt410nxt28aqpiqas51Y
+	tBNtXPE0jjHbeXmlrm1fPOn1uWQBNT4Y0PLrp9KJ8RKEif91kjyzGNwKpDJw7g3WloxudQykQZD
+	+vxZT6wOZu/9zRX7I1s/5HUsm7QFpyEkR93wx
+X-Gm-Gg: ASbGncttaz3NFn4ArbGNTfhjt4pqVm1/F87xsddF8SUA1W6CEYq0B+UgcdfTqyebYUM
+	8FBg4jWPzLb4Za0hsDcVRRXU0kGxaDp5FjJfpoJ6h40d6zq8LdwN4SX1zu2SqJpezaYnnk7pzrN
+	SIy1Wbg3yYak/vCVpbHyoLV63H6ypZP8gQMEOSUuGq6bVJtGocDxD7jjYLqSkYEO0sAsrtUGtaX
+	+WOqyU7F4CGbdCwqf9ylDtWu1u7VB9nONs8EBUf8mCf8tFeAFXCytz/fL+xeXTbiRGnla/VT7Tn
+	h/7lppubRqt6i2I4xtQJVBIX
+X-Google-Smtp-Source: AGHT+IF4XiBc2Xn+EAkDt6o3H77p3YruqW14bWQhzmSYGF5xzVMibcxBPi8pS0Fv2SlbEyMdZQbrCrnaFUgJeSk0GZs=
+X-Received: by 2002:a05:651c:221c:b0:336:718f:75ac with SMTP id
+ 38308e7fff4ca-336719ebb36mr44864841fa.4.1756448005975; Thu, 28 Aug 2025
+ 23:13:25 -0700 (PDT)
+MIME-Version: 1.0
+From: Michelle Toulouse <arilitweb34@gmail.com>
+Date: Fri, 29 Aug 2025 06:13:14 +0000
+X-Gm-Features: Ac12FXzVdolLH9VtM6-4EAgm3_GbcC58kEH8nfFOC0Qg-9V9TJvGeV6dbwHEyyY
+Message-ID: <CAJ+rgTxCpKd=_-jEx4HKZ4BO9O2ky-sdZ9QhaHoYe9oJBN3Ddg@mail.gmail.com>
+Subject: Trying to find out about your products
+To: undisclosed-recipients:;
+Content-Type: multipart/alternative; boundary="0000000000007675bb063d7aeb93"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: 6.17
+X-Spam-Score: 6.17
+X-Migadu-Queue-Id: 9764683224
+X-Migadu-Scanner: mx10.migadu.com
+X-TUID: UvxpOyyHDhDN
+
+--0000000000007675bb063d7aeb93
+Content-Type: text/plain; charset="UTF-8"
+
+Interested in your offerings, we prefer to get your product details by
+Whatsapp below: .
+https://wa.me/12042728230?text=hello229
+
+--0000000000007675bb063d7aeb93
+Content-Type: text/html; charset="UTF-8"
+
+<div dir="ltr">Interested in your offerings, we prefer to get your product details by Whatsapp below: .<div><a href="https://wa.me/12042728230?text=hello229">https://wa.me/12042728230?text=hello229</a><br></div></div>
+
+--0000000000007675bb063d7aeb93--

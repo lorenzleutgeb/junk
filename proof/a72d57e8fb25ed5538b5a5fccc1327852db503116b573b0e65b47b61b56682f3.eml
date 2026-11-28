@@ -1,0 +1,261 @@
+Return-Path: <doettling@cispa.de>
+Received: from zak ([139.19.205.192])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u18imap-inf1.mpi-inf.mpg.de with LMTPS
+	id QAstAEFaMWpMSw4AQ6f/oA:P1
+	(envelope-from <doettling@cispa.de>); Tue, 16 Jun 2026 16:14:25 +0200
+Received: from poseidon.mpi-klsb.mpg.de ([139.19.205.192])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id QAstAEFaMWpMSw4AQ6f/oA
+	(envelope-from <doettling@cispa.de>); Tue, 16 Jun 2026 16:14:25 +0200
+Received: from mx-2023-1.gwdg.de ([134.76.10.21]:32965)
+	by poseidon.mpi-klsb.mpg.de (envelope-from <doettling@cispa.de>) 
+	with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wZUYL-000000093JA-3mLS
+	for talk-announcement@mpi-sws.org;
+	Tue, 16 Jun 2026 16:14:12 +0200
+X-Notes-Item: [GGGGGG]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_FIVE  TO_MATCH_ENVRCPT_SOME  HAS_XOIP  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  R_SPF_ALLOW  ASN  RCPT_COUNT_THREE  DKIM_TRACE  DMARC_POLICY_ALLOW  TO_DN_EQ_ADDR_ALL  BAYES_HAM  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_BASE64_TEXT  RCVD_IN_DNSWL_MED  MPI_GWDG_WHITELIST  SUSPICIOUS_AUTH_ORIGIN  ARC_NA  MIME_TRACE  RCVD_DKIM_ARC_DNSWL_MED                            
+    [HHHHH] RCVD_IN_DNSWL_MED DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 RCVD_IN_MSPIKE_H5 HTML_MESSAGE RCVD_IN_MSPIKE_WL ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
+	s=2023-rsa; h=MIME-Version:Content-Type:Message-ID:Date:Subject:To:From:
+	Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=WN/L3gOhH6P5gDuEDGWIf6YBMLWIEvQZ5fctfYusTH8=; b=iiUDiQFgJMYl5Uysbn15hTr/CP
+	3V/4MMp44I0FWy2K9UcZC6EPmC7iqw005UipNEP8E9uhNJ4KsgnFI2lzBPUnjuCqKt+8iTrPCxD93
+	w+tBnlfqKpE0OLzpcbTFwZNd6JUOdBc192luoCDd634ybyce083lkTIPDoIwC9F9JSHA3+VsMj6sg
+	C1mTM9qXCNhnraXmP5y1ZI2EEfgN+84uTR9I+eoN6e7HgGQjgwDaNiEiVPyd6vNMNP3p3nL9P1m5D
+	JMEpLh+WV2MOeW5rz8tFyb7etwPdvtrsni13yFeGJQvJWV4vuTxsP+/nDfAajVVcBmSIPMj5JIOZH
+	3I9rSUZQ==;
+Received: from mailer.gwdg.de ([134.76.10.26]:60482)
+	by mailer.gwdg.de with esmtp (GWDG Mailer)
+	(envelope-from <doettling@cispa.de>)
+	id 1wZUYL-00Fcvi-1M;
+	Tue, 16 Jun 2026 16:14:09 +0200
+Received: from mbx19-gwd-08.um.gwdg.de ([10.108.142.61] helo=email.gwdg.de)
+	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(GWDG Mailer)
+	(envelope-from <doettling@cispa.de>)
+	id 1wZUYL-000SFN-1B;
+	Tue, 16 Jun 2026 16:14:09 +0200
+Received: from MBX19-SUB-06.um.gwdg.de (10.108.142.71) by
+ MBX19-GWD-08.um.gwdg.de (10.108.142.61) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.43; Tue, 16 Jun 2026 16:14:09 +0200
+Received: from MBX19-SUB-06.um.gwdg.de ([10.108.142.71]) by
+ MBX19-SUB-06.um.gwdg.de ([10.108.142.71]) with mapi id 15.02.2562.043; Tue,
+ 16 Jun 2026 16:14:09 +0200
+From: =?utf-8?B?TmljbyBEw7Z0dGxpbmc=?= <doettling@cispa.de>
+To: "researchers@lists.cispa.saarland" <researchers@lists.cispa.saarland>,
+	"talk-announcement@mpi-sws.org" <talk-announcement@mpi-sws.org>,
+	"vortraege25@cs.uni-sb.de" <vortraege25@cs.uni-sb.de>
+Subject: Talk by Ran Canetti (Boston University) on program obfuscation via
+ local mixing
+Thread-Topic: Talk by Ran Canetti (Boston University) on program obfuscation
+ via local mixing
+Thread-Index: AQHc/ZplsHhEcsEvaUy8C//w8AGfSw==
+Date: Tue, 16 Jun 2026 14:14:08 +0000
+Message-ID: <7723A604-7D8E-4A98-94EE-9A37ACE5F4FE@cispa.de>
+Accept-Language: de-DE, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-mailer: Apple Mail (2.3864.600.51.1.1)
+x-originating-ip: [10.250.9.206]
+Content-Type: multipart/alternative;
+	boundary="_000_7723A6047D8E4A9894EE9A37ACE5F4FEcispade_"
+MIME-Version: 1.0
+X-Virus-Scanned: (clean) by clamav
+X-Spam-Level: -
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -6.0 (------)
+X-RSPAMD-Report: Action: no action
+ Symbol: RWL_MAILSPIKE_EXCELLENT(-0.40)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_FIVE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_SOME(0.00)
+ Symbol: HAS_XOIP(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ASN(0.00)
+ Symbol: RCPT_COUNT_THREE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: TO_DN_EQ_ADDR_ALL(0.00)
+ Symbol: BAYES_HAM(-1.80)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: MIME_BASE64_TEXT(0.10)
+ Symbol: RCVD_IN_DNSWL_MED(-0.40)
+ Symbol: MPI_GWDG_WHITELIST(-2.00)
+ Symbol: SUSPICIOUS_AUTH_ORIGIN(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCVD_DKIM_ARC_DNSWL_MED(-0.50)
+ X-Symbol: RWL_MAILSPIKE_EXCELLENT(-0.40); From address is listed in Mailspike RWL - excellent reputation [134.76.10.21:from]
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_FIVE(0.00); Message has 5-7 Received headers [5]
+ X-Symbol: TO_MATCH_ENVRCPT_SOME(0.00); Some of the recipients match the envelope
+ X-Symbol: HAS_XOIP(0.00); Has X-Originating-IP header
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:134.76.10.0/23]
+ X-Symbol: ASN(0.00) [asn:207592, ipnet:134.76.0.0/16, country:DE]
+ X-Symbol: RCPT_COUNT_THREE(0.00); 3-5 recipients [3]
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [cispa.de:+]
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [cispa.de, none]
+ X-Symbol: TO_DN_EQ_ADDR_ALL(0.00); All of the recipients have display names that are the same as their address
+ X-Symbol: BAYES_HAM(-1.80); Message probably ham, probability:  [93.85%]
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [cispa.de:s=2023-rsa]
+ X-Symbol: MIME_BASE64_TEXT(0.10); Has text part encoded in base64
+ X-Symbol: RCVD_IN_DNSWL_MED(-0.40); Sender listed at https://www.dnswl.org, medium trust [134.76.10.21:from, 134.76.10.26:received]
+ X-Symbol: MPI_GWDG_WHITELIST(-2.00); whitelist GWDG in general
+ X-Symbol: SUSPICIOUS_AUTH_ORIGIN(0.00); Message authenticated, but from a suspicios origin (potentially an injector)
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: RCVD_DKIM_ARC_DNSWL_MED(-0.50); Sufficiently DKIM/ARC signed and received from IP with medium trust at DNSWL
+ Message-ID: 7723A604-7D8E-4A98-94EE-9A37ACE5F4FE@cispa.de
+ X-Milter-Del: X-Spam
+X-Spam-MPI-Report: Content analysis details:
+ * -2.3 RCVD_IN_DNSWL_MED RBL: Sender listed at https://www.dnswl.org/,
+ *      medium trust
+ *      [134.76.10.21 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ * -1.0 RCVD_IN_MSPIKE_H5 RBL: Excellent reputation (+5)
+ *      [134.76.10.21 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ -------------------------------------------------------------------------------
+ * -5.4 Total Score
+X-Spam-MPI-Level: [GGGGGG]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_FIVE  TO_MATCH_ENVRCPT_SOME  HAS_XOIP  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  R_SPF_ALLOW  ASN  RCPT_COUNT_THREE  DKIM_TRACE  DMARC_POLICY_ALLOW  TO_DN_EQ_ADDR_ALL  BAYES_HAM  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_BASE64_TEXT  RCVD_IN_DNSWL_MED  MPI_GWDG_WHITELIST  SUSPICIOUS_AUTH_ORIGIN  ARC_NA  MIME_TRACE  RCVD_DKIM_ARC_DNSWL_MED                            
+    [HHHHH] RCVD_IN_DNSWL_MED DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 RCVD_IN_MSPIKE_H5 HTML_MESSAGE RCVD_IN_MSPIKE_WL 
+X-MPI-Decontamination: F466E1C8AF1FCFDFC125A0F373C0066675A49119
+X-TUID: h7WQXZW1fLmu
+
+--_000_7723A6047D8E4A9894EE9A37ACE5F4FEcispade_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+RGVhciBhbGwsDQoNCllvdSBhcmUgYWxsIGNvcmRpYWxseSBpbnZpdGVkIHRvIHRoZSB0YWxrIGJ5
+IFJhbiBDYW5ldHRpIG9mIEJvc3RvbiBVbml2ZXJzaXR5Lg0KDQpUaW1lOiBUaHVyc2RheSwgSnVu
+ZSAxOHRoLCAyMDI1OyAxNDoxNQ0KV2hlcmU6IENJU1BBIEMwIEJ1aWxkaW5nLCBSb29tIDAuMDUN
+Cg0KKFNvcnJ5IGlmIHlvdSByZWNlaXZlIHRoaXMgbWVzc2FnZSB0d2ljZSkNCg0KVGl0bGU6IFRv
+d2FyZHMgZ2VuZXJhbC1wdXJwb3NlIHByb2dyYW0gb2JmdXNjYXRpb24gdmlhIGxvY2FsIG1peGlu
+Zw0KDQpBYnN0cmFjdDogV2UgZXhwbG9yZSB0aGUgcG9zc2liaWxpdHkgb2Ygb2J0YWluaW5nIGdl
+bmVyYWwtcHVycG9zZSBvYmZ1c2NhdGlvbiBmb3IgYWxsIGNpcmN1aXRzIGJ5IHdheSBvZiBtYWtp
+bmcgb25seSBzaW1wbGUsIGxvY2FsLCBmdW5jdGlvbmFsaXR5IHByZXNlcnZpbmcgcmFuZG9tIHBl
+cnR1cmJhdGlvbnMgaW4gdGhlIGNpcmN1aXQgc3RydWN0dXJlLiBUb3dhcmRzIHRoaXMgZ29hbCwg
+d2UgdXNlIHRoZSBhZGRpdGlvbmFsIHN0cnVjdHVyZSBwcm92aWRlZCBieSByZXZlcnNpYmxlIGNp
+cmN1aXRzLCBidXQgbm8gYWRkaXRpb25hbCBhbGdlYnJhaWMgc3RydWN0dXJlLg0KDQpXZSBmaXJz
+dCB1c2UgdGhlIHN0cnVjdHVyZSBvZiByZXZlcnNpYmxlIGNpcmN1aXRzIHRvIHNob3cgdGhhdCB0
+aGUgYWJpbGl0eSB0byBvYmZ1c2NhdGUgcmVsYXRpdmVseSBzaG9ydCByYW5kb20gY2lyY3VpcnRz
+IHN1ZmZpY2VzIGZvciBnZW5lcmFsLXB1cnBvc2Ugb2JmdXNjYXRpb24gIGZvciBhbGwgY2lyY3Vp
+dHMuIEhlcmUgc2VjdXJpdHkgaXMgcHJvdmVuIHVuZGVyIGEgbmV3IGFzc3VtcHRpb24gcmVnYXJk
+aW5nIHRoZSBwc2V1ZG9yYW5kb21uZXNzIG9mIHN1ZmZpY2llbnRseS1sb25nIHJhbmRvbSByZXZl
+cnNpYmxlIGNpcmN1aXRzLiBOZXh0LCAgd2UgcHJlc2VudCBzb21lIHNpbXBsZSBhbmQgcmVsYXRp
+dmVseSBlZmZpY2llbnQgY2FuZGlkYXRlIG9iZnVzY2F0b3JzLiAgT3VyIGFwcHJvYWNoIGlzIHJv
+b3RlZCBpbiBzdGF0aXN0aWNhbCBtZWNoYW5pY3MgYW5kIGNhbiBiZSB0aG91Z2h0IG9mIGFzIGxv
+Y2FsbHkg4oCcdGhlcm1hbGl6aW5n4oCdIGEgY2lyY3VpdCB3aGlsZSBwcmVzZXJ2aW5nIGl0cyBm
+dW5jdGlvbmFsaXR5Lg0KDQpJIHdpbGwgcHJlc2VudCBhbmFseXRpY2FsIGFuZCBleHBlcmltZW50
+YWwgcmVzdWx0cyB0b3dhcmRzIHVuZGVyc3RhbmRpbmcgdGhlIHNlY3VyaXR5IG9mIHRoaXMgYXBw
+cm9hY2gsIGFuZCB3aWxsIHNob3cgaG9lIGl0IGxlYWRzIHRvIG5ldyBhbmQgcmVsYXRpdmVseSBl
+ZmZpY2llbnQgcHVibGljLWtleSBlbmNyeXB0aW9uIHNjaGVtZXMgd2l0aCAgc3Ryb25nIHNlY3Vy
+aXR5IGFuZCBmdW5jdGlvbmFsaXR5IHByb3BlcnRpZXMuDQpCYXNlZCBvbiBKb2ludCB3b3JrcyB3
+aXRoIEVsaSBCYXVtLCBDbGF1ZGlvIENoYW1vbiwgTmljaG9sYXMgSG8sICBKaSBMdW8sIEVkdWFy
+ZG8gUi4gTXVjY2lvbG8sIEFuZHJlaSBFLiBSdWNrZW5zdGVpbiwgYW5kIFlpZGluZyBaaGFuZy4N
+Cg0KDQpCaW86IFJhbiBDYW5ldHRpIGlzIHRoZSBXYW5nIHByb2Zlc3NvciBvZiBDb21wdXRlciBT
+Y2llbmNlIGluIEJvc3RvbiBVbml2ZXJzaXR5LCB3aGVyZSBoZSBkaXJlY3RzIHRoZSBjZW50ZXIg
+Zm9yIFJlbGlhYmxlIEluZm9ybWF0aW9uIFN5c3RlbSBhbmQgQ3liZXIgU2VjdXJpdHkuIEhlIGlz
+IGEgRmVsbG93IG9mIHRoZSBBc3NvY2lhdGlvbiBmb3IgQ29tcHV0aW5nIE1hY2hpbmVyeSBhbmQg
+dGhlIEludGVybmF0aW9uYWwgQXNzb2NpYXRpb24gZm9yIENyeXB0b2xvZ2ljIFJlc2VhcmNoLCBh
+biBpbmN1bWJlbnQgb2YgdGhlIFJTQSBBd2FyZCBpbiBNYXRoZW1hdGljcyAyMDE4Lg0KDQpDYW5l
+dHRp4oCZcyByZXNlYXJjaCBpbnRlcmVzdHMgc3BhbiBtdWx0aXBsZSBhc3BlY3RzIG9mIGNyeXB0
+b2dyYXBoeSBhbmQgaW5mb3JtYXRpb24gc2VjdXJpdHksIHdpdGggZW1waGFzaXMgb24gdGhlIGRl
+c2lnbiwgYW5hbHlzaXMgYW5kIHVzZSBvZiBjcnlwdG9ncmFwaGljIHByb3RvY29scy4gSGlzIGNv
+bnRyaWJ1dGlvbnMgaW5jbHVkZSwgYW1vbmcgb3RoZXJzLCB0aGUgZnJhbWV3b3JrIG9mIFVuaXZl
+cnNhbGx5IENvbXBvc2FibGUgc2VjdXJpdHkgYW5kIHRoZSBITUFDIG1lc3NhZ2UgYXV0aGVudGlj
+YXRpb24gcHJvdG9jb2wuICBIZSBhbHNvIHdvcmtlZCBvbiB0aGUgY28tZGVzaWduIG9mIExhdywg
+cG9saWN5IGFuZCBhbGdvcml0aG1zLCB3aXRoIGZvY3VzIG9uIGFjY291bnRhYmlsaXR5IGFuZCB0
+cmFuc3BhcmVuY3kgb2YgYWxnb3JpdGhtcy4gUmVjZW50bHkgaGUgaGFzIGJlZW4gaW52ZXN0aWdh
+dGluZyB0aGUgY29tbW9uIGZvdW5kYXRpb25zIG9mIGNyeXB0b2dyYXBoeSwgcXVhbnR1bSBtZWNo
+YW5pY3MgYW5kIHRoZXJtb2R5bmFtaWNzLg0KDQoNCg==
+
+--_000_7723A6047D8E4A9894EE9A37ACE5F4FEcispade_
+Content-Type: text/html; charset="utf-8"
+Content-ID: <A811019EAAA7B7418479C499A3119EAA@um.gwdg.de>
+Content-Transfer-Encoding: base64
+
+PGh0bWwgYXJpYS1sYWJlbD0ibWVzc2FnZSBib2R5Ij4NCjxoZWFkPg0KPG1ldGEgaHR0cC1lcXVp
+dj0iQ29udGVudC1UeXBlIiBjb250ZW50PSJ0ZXh0L2h0bWw7IGNoYXJzZXQ9dXRmLTgiPg0KPC9o
+ZWFkPg0KPGJvZHkgc3R5bGU9Im92ZXJmbG93LXdyYXA6IGJyZWFrLXdvcmQ7IC13ZWJraXQtbmJz
+cC1tb2RlOiBzcGFjZTsgbGluZS1icmVhazogYWZ0ZXItd2hpdGUtc3BhY2U7Ij4NCkRlYXIgYWxs
+LA0KPGRpdj48YnI+DQo8L2Rpdj4NCjxkaXY+WW91IGFyZSBhbGwgY29yZGlhbGx5IGludml0ZWQg
+dG8gdGhlIHRhbGsgYnkgUmFuIENhbmV0dGkgb2YgQm9zdG9uIFVuaXZlcnNpdHkuPC9kaXY+DQo8
+ZGl2Pjxicj4NCjwvZGl2Pg0KPGRpdj48Yj5UaW1lOjwvYj4mbmJzcDtUaHVyc2RheSwgSnVuZSAx
+OHRoLCAyMDI1OyAxNDoxNTwvZGl2Pg0KPGRpdj48Yj5XaGVyZTombmJzcDs8L2I+Q0lTUEEgQzAg
+QnVpbGRpbmcsIFJvb20gMC4wNTwvZGl2Pg0KPGRpdj48YnI+DQo8L2Rpdj4NCjxkaXY+KFNvcnJ5
+IGlmIHlvdSByZWNlaXZlIHRoaXMgbWVzc2FnZSB0d2ljZSk8L2Rpdj4NCjxkaXY+PGJyPg0KPC9k
+aXY+DQo8ZGl2PjxiPlRpdGxlOjwvYj4mbmJzcDtUb3dhcmRzIGdlbmVyYWwtcHVycG9zZSBwcm9n
+cmFtIG9iZnVzY2F0aW9uIHZpYSBsb2NhbCBtaXhpbmc8L2Rpdj4NCjxkaXY+PGJyPg0KPC9kaXY+
+DQo8ZGl2PjxiPkFic3RyYWN0OjwvYj4mbmJzcDtXZSBleHBsb3JlIHRoZSBwb3NzaWJpbGl0eSBv
+ZiBvYnRhaW5pbmcgZ2VuZXJhbC1wdXJwb3NlIG9iZnVzY2F0aW9uIGZvciBhbGwgY2lyY3VpdHMg
+Ynkgd2F5IG9mIG1ha2luZyBvbmx5IHNpbXBsZSwgbG9jYWwsIGZ1bmN0aW9uYWxpdHkgcHJlc2Vy
+dmluZyByYW5kb20gcGVydHVyYmF0aW9ucyBpbiB0aGUgY2lyY3VpdCBzdHJ1Y3R1cmUuIFRvd2Fy
+ZHMgdGhpcyBnb2FsLCB3ZSB1c2UgdGhlIGFkZGl0aW9uYWwNCiBzdHJ1Y3R1cmUgcHJvdmlkZWQg
+YnkgcmV2ZXJzaWJsZSBjaXJjdWl0cywgYnV0IG5vIGFkZGl0aW9uYWwgYWxnZWJyYWljIHN0cnVj
+dHVyZS4mbmJzcDs8L2Rpdj4NCjxkaXY+PGJyPg0KPC9kaXY+DQo8ZGl2PldlIGZpcnN0IHVzZSB0
+aGUgc3RydWN0dXJlIG9mIHJldmVyc2libGUgY2lyY3VpdHMgdG8gc2hvdyB0aGF0IHRoZSBhYmls
+aXR5IHRvIG9iZnVzY2F0ZSByZWxhdGl2ZWx5IHNob3J0IHJhbmRvbSBjaXJjdWlydHMgc3VmZmlj
+ZXMgZm9yIGdlbmVyYWwtcHVycG9zZSBvYmZ1c2NhdGlvbiAmbmJzcDtmb3IgYWxsIGNpcmN1aXRz
+LiBIZXJlIHNlY3VyaXR5IGlzIHByb3ZlbiB1bmRlciBhIG5ldyBhc3N1bXB0aW9uIHJlZ2FyZGlu
+ZyB0aGUgcHNldWRvcmFuZG9tbmVzcw0KIG9mIHN1ZmZpY2llbnRseS1sb25nIHJhbmRvbSByZXZl
+cnNpYmxlIGNpcmN1aXRzLiBOZXh0LCAmbmJzcDt3ZSBwcmVzZW50IHNvbWUgc2ltcGxlIGFuZCBy
+ZWxhdGl2ZWx5IGVmZmljaWVudCBjYW5kaWRhdGUgb2JmdXNjYXRvcnMuICZuYnNwO091ciBhcHBy
+b2FjaCBpcyByb290ZWQgaW4gc3RhdGlzdGljYWwgbWVjaGFuaWNzIGFuZCBjYW4gYmUgdGhvdWdo
+dCBvZiBhcyBsb2NhbGx5IOKAnHRoZXJtYWxpemluZ+KAnSBhIGNpcmN1aXQgd2hpbGUgcHJlc2Vy
+dmluZyBpdHMgZnVuY3Rpb25hbGl0eS48L2Rpdj4NCjxkaXY+PGJyPg0KPC9kaXY+DQo8ZGl2Pkkg
+d2lsbCBwcmVzZW50IGFuYWx5dGljYWwgYW5kIGV4cGVyaW1lbnRhbCByZXN1bHRzIHRvd2FyZHMg
+dW5kZXJzdGFuZGluZyB0aGUgc2VjdXJpdHkgb2YgdGhpcyBhcHByb2FjaCwgYW5kIHdpbGwgc2hv
+dyBob2UgaXQgbGVhZHMgdG8gbmV3IGFuZCByZWxhdGl2ZWx5IGVmZmljaWVudCBwdWJsaWMta2V5
+IGVuY3J5cHRpb24gc2NoZW1lcyB3aXRoICZuYnNwO3N0cm9uZyBzZWN1cml0eSBhbmQgZnVuY3Rp
+b25hbGl0eSBwcm9wZXJ0aWVzLiZuYnNwOzwvZGl2Pg0KPGRpdj5CYXNlZCBvbiBKb2ludCB3b3Jr
+cyB3aXRoIEVsaSBCYXVtLCBDbGF1ZGlvIENoYW1vbiwgTmljaG9sYXMgSG8sICZuYnNwO0ppIEx1
+bywgRWR1YXJkbyBSLiBNdWNjaW9sbywgQW5kcmVpIEUuIFJ1Y2tlbnN0ZWluLCBhbmQgWWlkaW5n
+IFpoYW5nLjwvZGl2Pg0KPGRpdj48YnI+DQo8L2Rpdj4NCjxkaXY+PGJyPg0KPC9kaXY+DQo8ZGl2
+PjxiPkJpbzombmJzcDs8L2I+UmFuIENhbmV0dGkgaXMgdGhlIFdhbmcgcHJvZmVzc29yIG9mIENv
+bXB1dGVyIFNjaWVuY2UgaW4gQm9zdG9uIFVuaXZlcnNpdHksIHdoZXJlIGhlIGRpcmVjdHMgdGhl
+IGNlbnRlciBmb3IgUmVsaWFibGUgSW5mb3JtYXRpb24gU3lzdGVtIGFuZCBDeWJlciBTZWN1cml0
+eS4gSGUgaXMgYSBGZWxsb3cgb2YgdGhlIEFzc29jaWF0aW9uIGZvciBDb21wdXRpbmcgTWFjaGlu
+ZXJ5IGFuZCB0aGUgSW50ZXJuYXRpb25hbCBBc3NvY2lhdGlvbg0KIGZvciBDcnlwdG9sb2dpYyBS
+ZXNlYXJjaCwgYW4gaW5jdW1iZW50IG9mIHRoZSBSU0EgQXdhcmQgaW4gTWF0aGVtYXRpY3MgMjAx
+OC48L2Rpdj4NCjxkaXY+Jm5ic3A7PC9kaXY+DQo8ZGl2PkNhbmV0dGnigJlzIHJlc2VhcmNoIGlu
+dGVyZXN0cyBzcGFuIG11bHRpcGxlIGFzcGVjdHMgb2YgY3J5cHRvZ3JhcGh5IGFuZCBpbmZvcm1h
+dGlvbiBzZWN1cml0eSwgd2l0aCBlbXBoYXNpcyBvbiB0aGUgZGVzaWduLCBhbmFseXNpcyBhbmQg
+dXNlIG9mIGNyeXB0b2dyYXBoaWMgcHJvdG9jb2xzLiBIaXMgY29udHJpYnV0aW9ucyBpbmNsdWRl
+LCBhbW9uZyBvdGhlcnMsIHRoZSBmcmFtZXdvcmsgb2YgVW5pdmVyc2FsbHkgQ29tcG9zYWJsZSBz
+ZWN1cml0eQ0KIGFuZCB0aGUgSE1BQyBtZXNzYWdlIGF1dGhlbnRpY2F0aW9uIHByb3RvY29sLiAm
+bmJzcDtIZSBhbHNvIHdvcmtlZCBvbiB0aGUgY28tZGVzaWduIG9mIExhdywgcG9saWN5IGFuZCBh
+bGdvcml0aG1zLCB3aXRoIGZvY3VzIG9uIGFjY291bnRhYmlsaXR5IGFuZCB0cmFuc3BhcmVuY3kg
+b2YgYWxnb3JpdGhtcy4gUmVjZW50bHkgaGUgaGFzIGJlZW4gaW52ZXN0aWdhdGluZyB0aGUgY29t
+bW9uIGZvdW5kYXRpb25zIG9mIGNyeXB0b2dyYXBoeSwgcXVhbnR1bSBtZWNoYW5pY3MNCiBhbmQg
+dGhlcm1vZHluYW1pY3MuPC9kaXY+DQo8ZGl2Pjxicj4NCjwvZGl2Pg0KPGRpdj48YnI+DQo8L2Rp
+dj4NCjwvYm9keT4NCjwvaHRtbD4NCg==
+
+--_000_7723A6047D8E4A9894EE9A37ACE5F4FEcispade_--

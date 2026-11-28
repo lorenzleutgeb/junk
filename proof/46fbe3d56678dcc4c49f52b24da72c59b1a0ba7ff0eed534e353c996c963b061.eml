@@ -1,0 +1,126 @@
+Return-Path: <premalal963@gmail.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp2.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id WDjxGd1rQmjYagAAe85BDQ:P1
+	(envelope-from <premalal963@gmail.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 06 Jun 2025 06:17:33 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id WDjxGd1rQmjYagAAe85BDQ
+	(envelope-from <premalal963@gmail.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 06 Jun 2025 06:17:33 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=enAKyLUp;
+	spf=pass (aspmx1.migadu.com: domain of premalal963@gmail.com designates 2a00:1450:4864:20::534 as permitted sender) smtp.mailfrom=premalal963@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1749183453;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=gETYiH4EAGTpDNwBZedvGsIOO7UQQbzaHQ6ESiI7pRo=;
+	b=dWvHzArYAPOVnFte4slgpt80CpPnByet1F96+Mo2JARgMk2EO02I228hmSepZuJHyRJBLa
+	Oe0Q9egaoFR7K/P8pg/ATNcMIt/06sRabW1vrG+Rw5ltIhvYqB+xqsEi3W8tdHAzvW9hQO
+	xPSxxI1Xi7k8qN6QsXgWPuLF21jZgYI/JCYZnSPUYtzVKvx+5KySZzpgNAtGsKgGFHtH2p
+	Zrh686xXoCwHHnl3gdnETPyZMLfAYZIh4r6hvGqzJJNdrGxDAWqbhk1/AziLBnep9AW5YP
+	9YKBDeamhpsohHWAPN3C+MuSCHPjQKQOEwcDYM/jk5XWMuQYC9oQm3WYrftq2w==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=enAKyLUp;
+	spf=pass (aspmx1.migadu.com: domain of premalal963@gmail.com designates 2a00:1450:4864:20::534 as permitted sender) smtp.mailfrom=premalal963@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1749183453; a=rsa-sha256;
+	cv=none;
+	b=bZrcS4IusiTwmbpp4s54ieyQgvkB9GEuN4aP+p8cKfu67SN4xh3aES/nQFMFLEfe4xXeZG
+	4hGXPIPSFyRxxuHRfQQ68/9mqv2zpB6xXVmAb9F65Z0jP8f8kz9yC4jum/ELVUuSXoxeej
+	hUOHkG2sy7zwqpqT/JSwQwsCrmcIX2Cdk477LI1IjJrT/muqNcXR8ip1aqDPbtZQTW4TQi
+	sADFCimYRV/yfzzTFDm9C1j8YfpUy/xvXgFZ7TrgCFgryw9/Pv+ae+lbT+3s9h4EDbwMfb
+	UjiSHR3jhLnpEAqYb57INLkBgjCv2cOUvyPKan+k4kjXMSwteUaI7QjD7mdEkA==
+Received: from mail-ed1-x534.google.com (mail-ed1-x534.google.com [IPv6:2a00:1450:4864:20::534])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 8BEC379C00
+	for <kontakt@htlwienwest-alumni.at>; Fri, 06 Jun 2025 06:17:32 +0200 (CEST)
+Received: by mail-ed1-x534.google.com with SMTP id 4fb4d7f45d1cf-6020ff8d54bso3024842a12.2
+        for <kontakt@htlwienwest-alumni.at>; Thu, 05 Jun 2025 21:17:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1749183451; x=1749788251; darn=htlwienwest-alumni.at;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=gETYiH4EAGTpDNwBZedvGsIOO7UQQbzaHQ6ESiI7pRo=;
+        b=enAKyLUpz5hhchHnDgK8hZssg8Q72Cs7pOOXZySP6eB+QwmsoVn/leMJ3L455NFDJ/
+         FlC6IKQZQetB8G5Blb8rZoiG9QfgYBdjQKDFh3RVX5MUVnk3JKrbvtle3HTGIIs89o2C
+         ZH/zjNhl/JSqso7gBe79Jefn5gfEJ0K7Eb3IcwDFZvqPD+xwmLPTiOgXOIRsWz9Psw37
+         OY1IS117JSr5Q8GlYLrWA6qnVFZew0hVOlVSZNerM/qEkxCLyN7ijVD/bZagXgDAFssU
+         Ayxw9TOsu+L7VwV6b0Qw/GqNoKbBENIbO1BOjXFXRQbeYc8Z4PgVvCuNU/2ELD++qkrs
+         J+nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1749183451; x=1749788251;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=gETYiH4EAGTpDNwBZedvGsIOO7UQQbzaHQ6ESiI7pRo=;
+        b=ue7ZcgFLZ42W9YB5j/bhJiDV3mhzWfDyJX5eiZdy7BKG2WWPR3EKFFtiZrZJILkeP0
+         mZmaFr/U7d+pMbooPOv4/zXQL7JJSxcSpJPJZa/lbboxJM056odSQJxesUC8kNLUHVXe
+         PpRS21A9M1IPutGmmJ1tlthF5Bzu8mb5r3FtC05/zMfqYiR1ntdsMJbHJqll1vrp3967
+         XyjXkv3hqbLjG12a0MJrysuBANqEPF25Q3aC/L0vUqDUDN72kHq2qc+/kILmqMHBK8pt
+         hzUOKSBq+deqpBD3UqTCY18/Rh729+zqtI7MhCXUeFDAuPJxwKU8vKS9iPg37h7jb6TO
+         7n7Q==
+X-Forwarded-Encrypted: i=1; AJvYcCU7E5RVsB3oZmP7O7Vr4fbSZ9gNdtmPjIOHjaS8G0MlL8uazDiQB7m7uGSwqakiKwv3UsD6ROmf@htlwienwest-alumni.at
+X-Gm-Message-State: AOJu0YyPbHOjBZVr+63Qsp2CRFFuIj7WNS4asqyTA59dx16rrMSBiz+A
+	WMlwJoP9fR5F5J7ZL4b8F5HTzTFwfLZUmL7ANq3mVxf7RnNmXGP2NM0P3jnCfonx27EwR+yjlSj
+	EX1laD8q/6p4/lFZJySAydFTHBJDj5fE=
+X-Gm-Gg: ASbGncsJvPEohHl60MWIEN8f42dnccI8qXlQ3m5prPA99K1e0QgxwliAUyYIjI3eqxE
+	R8MluhIdrhSrQ9I1e+cZLqtwWUmKtH9WQIlAGWvsjlrzkjkaS3qOFPFq27LFCenGOrsM6BL5p32
+	I0Wym+EmOAXj0M+uiwMbIws5mBnLeWC99XDsmODcHraQ8Z
+X-Google-Smtp-Source: AGHT+IHYtOFgl1Nz2nC7rhPsPUwGxt9Gp0OeZOV73LEIuzkUBvfV7fcHeq2R9/iOiK5lbon9cHURVh+Mmzy4CMTQW3U=
+X-Received: by 2002:a17:907:c22:b0:add:ee2c:7313 with SMTP id
+ a640c23a62f3a-ade1a9074e8mr152071366b.22.1749183451060; Thu, 05 Jun 2025
+ 21:17:31 -0700 (PDT)
+MIME-Version: 1.0
+From: Wilma Haage <premalal963@gmail.com>
+Date: Fri, 6 Jun 2025 06:17:19 +0200
+X-Gm-Features: AX0GCFueJP4JSvF9RZ4XHFrcA_yObL_CGGO9jr_hSGCd3CTCVQeJCdtpltA4ZVs
+Message-ID: <CA+DDze=68Ew8Zt3sK6cj3Up5ABhtvjWYZuBShJ9QzRdV5LLBGA@mail.gmail.com>
+Subject: =?UTF-8?Q?=F0=9F=98=98I_am_online_to_find_a_man_like_you_so_if_you_are?=
+	=?UTF-8?Q?_ready_for_a_relationship_then_you_should_be_chatting_with_m?=
+	=?UTF-8?Q?e=2E=F0=9F=92=9E?=
+To: undisclosed-recipients:;
+Content-Type: multipart/alternative; boundary="0000000000003f5ee10636df8254"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: 7.24
+X-Spam-Score: 7.24
+X-Migadu-Queue-Id: 8BEC379C00
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: j+VFNDhVISsg
+
+--0000000000003f5ee10636df8254
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+=F0=9F=92=98I am a petite  gorgeous  local lady that is great at a lot. I'l=
+l like to
+find a man that is in my  region  and begin a relationship with him.=F0=9F=
+=92=8B=E2=9D=A3=E2=9D=A4
+If you're curious I'm here <http://surl.li/glboes>
+
+To unsubscribe, choose in the URL mentioned above, subsequently one will
+discover an opt-out button positioned under continue location
+
+--0000000000003f5ee10636df8254
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">=F0=9F=92=98I am a petite =C2=A0gorgeous =C2=A0local lady =
+that is great at a lot. I&#39;ll like to find a man that is in my =C2=A0reg=
+ion =C2=A0and begin a relationship with him.=F0=9F=92=8B=E2=9D=A3=E2=9D=A4<=
+div><a href=3D"http://surl.li/glboes">If you&#39;re curious  I&#39;m here</=
+a><br></div><div><br></div><div>To unsubscribe, choose in the URL mentioned=
+ above, subsequently one will discover an opt-out button positioned under c=
+ontinue location=C2=A0</div><div><br></div></div>
+
+--0000000000003f5ee10636df8254--

@@ -1,0 +1,228 @@
+Return-Path: <noreply-2fa@name-a0d1c.firebaseapp.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id eHK/FG2rOmkQFwAAvAYmHA
+	(envelope-from <noreply-2fa@name-a0d1c.firebaseapp.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Thu, 11 Dec 2025 12:30:53 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=j2PO4k4+;
+	spf=pass (aspmx1.migadu.com: domain of noreply-2fa@name-a0d1c.firebaseapp.com designates 2607:f8b0:4864:20::346 as permitted sender) smtp.mailfrom=noreply-2fa@name-a0d1c.firebaseapp.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1765452652;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=VSylq8L+WUXx7n9ZdcKC+1JD0m/Zs95kHN7HmO5HC/U=;
+	b=w4i34LKRftzqsjuAwsJlW5J8TzHLHvE6M69mSvLhoXx+YrdsOjfJDfUaMPFdXR3JGzRENn
+	6Qv3xVdERvU8jRvcpnyHjfE+ewaaVf9AVB499s9pQSHSAn98tsPkVdUakzP9G6nRYVIG0h
+	XjA06tTI0BhUQAGsG93KkaGTr0Su8gi4EpYL47eCbAKqq0u6dApDFWzmwYaI1tJZlmZqI7
+	Yqzt+dsMBLD85TdzRtvqX/OFUDM1dlOhLxC8I2rI3foz57tyzhbm2Og2adiHck8tbf+z2f
+	i08oCySbGaue1gzNu9OAbLJXARZOOovAf7JV+/L4IE9pxOyZdIXC1xX2be81HA==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=j2PO4k4+;
+	spf=pass (aspmx1.migadu.com: domain of noreply-2fa@name-a0d1c.firebaseapp.com designates 2607:f8b0:4864:20::346 as permitted sender) smtp.mailfrom=noreply-2fa@name-a0d1c.firebaseapp.com;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1765452652; a=rsa-sha256;
+	cv=none;
+	b=SR2YUymrC/JHWcQGEthvYff8+tlIEm1zg4CKnEJxUbg5xAdl3dHlivxR0imov1+BCZJ+tO
+	75ZKj3W1tL60ufISKjOlHjUT0tqLKxS0S6y2j5pjt/pt9ceke79+utJuwE2T7qT1oUE7Ei
+	LOv1OiYBw5AZ3TWRBx3cpWju8hFbk6kTt29kbtw8T7oeFZABm7O4r22aNUe/aUKkM3DUlH
+	kVs7MDFxqc3ubfmls2pMuvVqmpSUjdR1heJa9yPOM1JSPBi65kD0DfX8ScrIwC1n3MWOXK
+	WjS1UNTy+JXqLdfjtOjrh3aa0/IaaM0j9Q8LTyRNMnwcBn9pybLYw4BiHg2B4A==
+Received: from mail-ot1-x346.google.com (mail-ot1-x346.google.com [IPv6:2607:f8b0:4864:20::346])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 14B24EAB6E
+	for <kontakt@htlwienwest-alumni.at>; Thu, 11 Dec 2025 12:30:41 +0100 (CET)
+Received: by mail-ot1-x346.google.com with SMTP id 46e09a7af769-7c7032a5b40so889985a34.1
+        for <kontakt@htlwienwest-alumni.at>; Thu, 11 Dec 2025 03:30:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=firebaseapp.com; s=20230601; t=1765452641; x=1766057441; darn=htlwienwest-alumni.at;
+        h=to:from:subject:date:message-id:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=VSylq8L+WUXx7n9ZdcKC+1JD0m/Zs95kHN7HmO5HC/U=;
+        b=j2PO4k4+pYhgWfSkw292gwWgod7blbkbzynbNQnXtGHioGm1RUOd4Vh10ftkWZUngX
+         LbzRTrCspbmucvshni4zyH347kk4qHk9odnvHyWd7jMnM/LJ49oPn6V2W9fdSbUFY38U
+         hB5+xK24mdgbjQgg3wNeyTiP8jUqGzoPm0jt64WEp+dF4bgJ9vxEgSYMwQI2/Egxf7rJ
+         G9nGmRkS+0RpMzMlDl3TrxP1HSUN8jVpJ6yVUUFX7NE4IbQ3Dd1AKFtLKSG5OLvyy26U
+         L2AJqFOIlZx10f9n97+9jE0HSxCiFLolpgSqXpDE93zUJc80zy68p6fa5jqn/yreXrvz
+         5xCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1765452641; x=1766057441;
+        h=to:from:subject:date:message-id:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=VSylq8L+WUXx7n9ZdcKC+1JD0m/Zs95kHN7HmO5HC/U=;
+        b=wj+btqyLZdhIoZegtEmXC6Bxjha3sxjjNRTuu/xxBYj6w7UP4Ae+rUbFYgXXLPPUyz
+         OETZnahDjaaNOY1/Fezf736i8iydznMZWAtYXryG+qetH4Z/sS2FCQZc5MrefAAyZjFt
+         PFR0NkIVx2Gqtfc7r4PODB1Chb89tFQoQkrNNXPztFC36Mc2IwjAv8z9WQtjqySSBRvX
+         ChJ+IB/WSCsh0HwuSI2RQyJ5b6LIfkEkqGIt6q/qRRXYOqqa710cw036hQRrFZ66aB3y
+         oZWjApOLtNiUsM4sxqQO7AdkjfpUU2aPXhkvEbI7z1vlvDFBwp0mDOmD6JiAhXUPZn6o
+         2peQ==
+X-Gm-Message-State: AOJu0YxJ7OV5yp6f48fNQNXJExjW1p2wTS+A78rG0abfKsYMgowgWMQb
+	RAHfHzi68v96yxdoFKg3QIrw2sGgQvJbPxAqXpB9k9IrTdabdaAk7xMAJbiCsRcNNQns5cOPDLW
+	emKx4zFnKmw==
+X-Google-Smtp-Source: AGHT+IGeevU6TopWNyIjeFcuaNxyIcClXcFM9FuKdhQSt6cg7/lo2ZqxEkEiKGiFZ6jGHZgE2d/N1gQaQZt4nsM=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6820:98c:b0:657:3e43:130d with SMTP id
+ 006d021491bc7-65b2abb33c8mr3323670eaf.5.1765452640714; Thu, 11 Dec 2025
+ 03:30:40 -0800 (PST)
+Message-ID: <0000000000008483ec0645ab79bc@google.com>
+Date: Thu, 11 Dec 2025 11:30:40 +0000
+Subject: =?UTF-8?Q?Neuer_Kauf_und_Bezahlung_=C3=BCber_Ihr_Konto?=
+From: Support Info <noreply-2fa@name-a0d1c.firebaseapp.com>
+To: kontakt@htlwienwest-alumni.at
+Content-Type: multipart/alternative; boundary="0000000000008483d20645ab79b9"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: 2.63
+X-Spam-Score: 2.63
+X-Migadu-Queue-Id: 14B24EAB6E
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: 9NwsSqNDJ4nK
+
+--0000000000008483d20645ab79b9
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+TmV1ZXIgS2F1ZiDDvGJlciBJaHIgS29udG8gZ2V0w6R0aWd0IQ0KDQpIYWxsbywNCg0Kdm9yIGt1
+cnplbSB3dXJkZSDDvGJlciBJaHIgUGF5UGFsLUtvbnRvIGVpbiBLYXVmIGdldMOkdGlndC4gRGll
+IFRyYW5zYWt0aW9uICANCnd1cmRlIGF1cyBTaWNoZXJoZWl0c2dyw7xuZGVuIGdlc3BlcnJ0Lg0K
+DQpXZW5uIFNpZSBkaWVzZW4gS2F1ZiBnZXTDpHRpZ3QgaGFiZW4sIGlnbm9yaWVyZW4gU2llIGRp
+ZXNlIEUtTWFpbCBiaXR0ZS4NCg0KQW5kZXJuZmFsbHMgbcO8c3NlbiBTaWUgc2ljaCB1bWdlaGVu
+ZCBpbiBJaHIgS29udG8gZWlubG9nZ2VuIHVuZCBkaWUgIA0KVHJhbnNha3Rpb24gYmVzdMOkdGln
+ZW4uDQoNCkhpZXIgYW5tZWxkZW4NCg0KwqkgMjAyNSBQYXlQYWwg4oCTIEt1bmRlbnNlcnZpY2UN
+Cg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0K
+DQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoN
+Cg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0K
+DQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoN
+Cg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0K
+DQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoN
+Cg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0K
+DQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoN
+Cg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0K
+aHR0cHM6Ly9uYW1lLWEwZDFjLmZpcmViYXNlYXBwLmNvbS9fXy9hdXRoL2FjdGlvbj9tb2RlPXJl
+c2V0UGFzc3dvcmQmb29iQ29kZT1UTnF3M1hCampNOGN4ZGNGMl9ZQ3NpMnNGbG5lbXRsRGtITEFx
+RVFVSk53QUFBR2JEUzF3M2cmYXBpS2V5PUFJemFTeUJ3TEdzaThadHVYWWM1MW0ydXIyd1ZUYlZK
+LVJVQzU4VSZsYW5nPWVuDQo=
+--0000000000008483d20645ab79b9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+	<title></title>
+</head>
+<body>
+<h2 style=3D"box-sizing: border-box; margin: 0px 0px 15px; line-height: 2.2=
+5rem; font-size: 20px; background-color: rgb(255, 255, 255); font-family: H=
+elvetica, Arial, sans-serif; --tw-border-spacing-x: 0; --tw-border-spacing-=
+y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x=
+: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-scroll-snap-str=
+ictness: proximity; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #f=
+ff; --tw-ring-color: #3b82f680; --tw-ring-offset-shadow: 0 0 #0000; --tw-ri=
+ng-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #000=
+0; border: 0px solid rgb(231, 229, 235); letter-spacing: -0.025em; color: r=
+gb(13, 30, 64); text-align: center;">Neuer Kauf &uuml;ber Ihr Konto get&aum=
+l;tigt!</h2>
+
+<p style=3D"box-sizing: border-box; margin: 0px; background-color: rgb(255,=
+ 255, 255); color: rgb(9, 3, 18); font-family: Helvetica, Arial, sans-serif=
+; font-size: 16px; --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw=
+-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-=
+skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-scroll-snap-strictness: p=
+roximity; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-r=
+ing-color: #3b82f680; --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow:=
+ 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; border:=
+ 0px solid rgb(231, 229, 235); text-align: center;"><span style=3D"box-sizi=
+ng: border-box; font-family: georgia, serif;"><span style=3D"box-sizing: bo=
+rder-box; font-size: 14px;">Hallo,</span></span></p>
+
+<p style=3D"box-sizing: border-box; margin-top: 0px; margin-bottom: 1rem; b=
+ackground-color: rgb(255, 255, 255); color: rgb(9, 3, 18); font-family: Hel=
+vetica, Arial, sans-serif; font-size: 16px; text-align: center;"><span styl=
+e=3D"box-sizing: border-box; font-family: georgia, serif;"><span style=3D"b=
+ox-sizing: border-box; font-size: 14px;">vor kurzem wurde &uuml;ber Ihr Pay=
+Pal-Konto ein Kauf get&auml;tigt. Die Transaktion wurde aus Sicherheitsgr&u=
+uml;nden gesperrt. </span></span></p>
+
+<p style=3D"box-sizing: border-box; margin-top: 0px; margin-bottom: 1rem; b=
+ackground-color: rgb(255, 255, 255); color: rgb(9, 3, 18); font-family: Hel=
+vetica, Arial, sans-serif; font-size: 16px; text-align: center;"><span styl=
+e=3D"box-sizing: border-box; font-family: georgia, serif;"><span style=3D"b=
+ox-sizing: border-box; font-size: 14px;">Wenn Sie diesen Kauf get&auml;tigt=
+ haben, ignorieren Sie diese E-Mail bitte.</span></span></p>
+
+<p style=3D"box-sizing: border-box; margin-top: 0px; margin-bottom: 1rem; b=
+ackground-color: rgb(255, 255, 255); color: rgb(9, 3, 18); font-family: Hel=
+vetica, Arial, sans-serif; font-size: 16px; text-align: center;"><span styl=
+e=3D"box-sizing: border-box; font-family: georgia, serif;"><span style=3D"b=
+ox-sizing: border-box; font-size: 14px;">Andernfalls m&uuml;ssen Sie sich u=
+mgehend in Ihr Konto einloggen und die Transaktion best&auml;tigen.</span><=
+/span></p>
+
+<div style=3D"box-sizing: border-box; background-color: rgb(255, 255, 255);=
+ color: rgb(9, 3, 18); font-family: Helvetica, Arial, sans-serif; font-size=
+: 16px; --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-=
+x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; =
+--tw-scale-x: 1; --tw-scale-y: 1; --tw-scroll-snap-strictness: proximity; -=
+-tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: =
+#3b82f680; --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000;=
+ --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; border: 0px solid =
+rgb(231, 229, 235); margin: 25px 0px; text-align: center;"><span style=3D"b=
+ox-sizing: border-box; font-weight: bolder;"><span style=3D"box-sizing: bor=
+der-box; font-family: georgia, serif;"><a href=3D"https://rebrand.ly/vsk69j=
+h" rel=3D"noreferrer" style=3D"box-sizing: border-box; color: white; text-d=
+ecoration-line: none; text-decoration-thickness: inherit; text-decoration-s=
+tyle: inherit; text-decoration-color: inherit; background: rgb(31, 79, 178)=
+; --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; =
+--tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-s=
+cale-x: 1; --tw-scale-y: 1; --tw-scroll-snap-strictness: proximity; --tw-ri=
+ng-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: #3b82f=
+680; --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-=
+shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; border: 0px solid rgb(23=
+1, 229, 235); display: inline-block; width: 384px; padding: 15px 0px; borde=
+r-radius: 29px;" target=3D"_blank">Hier anmelden</a></span></span></div>
+
+<p style=3D"box-sizing: border-box; margin: 10px 0px 0px; background-color:=
+ rgb(255, 255, 255); font-family: Helvetica, Arial, sans-serif; --tw-border=
+-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translat=
+e-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --=
+tw-scale-y: 1; --tw-scroll-snap-strictness: proximity; --tw-ring-offset-wid=
+th: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-rin=
+g-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #=
+0000; --tw-shadow-colored: 0 0 #0000; border: 0px solid rgb(231, 229, 235);=
+ font-size: 12px; color: rgb(108, 122, 153); text-align: center;"><span sty=
+le=3D"box-sizing: border-box; font-family: georgia, serif;">&copy; 2025 Pay=
+Pal &ndash;</span>&nbsp;Kundenservice</p>
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br=
+><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><b=
+r><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><=
+br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>=
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br=
+><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><b=
+r><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><=
+br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>=
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br=
+><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><b=
+r><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><=
+br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>=
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br=
+><br><br><br><br><br><br><br><br><br><br><br>
+<p><a href=3D'https://name-a0d1c.firebaseapp.com/__/auth/action?mode=3Drese=
+tPassword&amp;oobCode=3DTNqw3XBjjM8cxdcF2_YCsi2sFlnemtlDkHLAqEQUJNwAAAGbDS1=
+w3g&amp;apiKey=3DAIzaSyBwLGsi8ZtuXYc51m2ur2wVTbVJ-RUC58U&amp;lang=3Den'>htt=
+ps://name-a0d1c.firebaseapp.com/__/auth/action?mode=3DresetPassword&amp;oob=
+Code=3DTNqw3XBjjM8cxdcF2_YCsi2sFlnemtlDkHLAqEQUJNwAAAGbDS1w3g&amp;apiKey=3D=
+AIzaSyBwLGsi8ZtuXYc51m2ur2wVTbVJ-RUC58U&amp;lang=3Den</a></p>
+
+</body>
+</html>
+
+
+--0000000000008483d20645ab79b9--

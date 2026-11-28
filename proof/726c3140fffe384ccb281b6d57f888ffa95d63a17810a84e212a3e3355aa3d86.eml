@@ -1,0 +1,91 @@
+Return-Path: <contact@chatlab.at>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp2.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id gGbrMuyhB2khrwAAe85BDQ:P1
+	(envelope-from <contact@chatlab.at>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Sun, 02 Nov 2025 19:24:45 +0100
+Received: from aspmx1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id gGbrMuyhB2khrwAAe85BDQ
+	(envelope-from <contact@chatlab.at>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Sun, 02 Nov 2025 19:24:44 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=chatlab.at header.s=mail header.b=NPdJCaoQ;
+	dmarc=pass (policy=quarantine) header.from=chatlab.at;
+	spf=pass (aspmx1.migadu.com: domain of contact@chatlab.at designates 158.220.106.241 as permitted sender) smtp.mailfrom=contact@chatlab.at
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1762107884;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=4FC4exME8s8nTMt6NHpkgHveSVpjFparNQnMV8Du2UI=;
+	b=UXxbz2oukfwrw3gTrZ2zSo1IreJo43fX0TUL8FXfEKQaLUxwzW1XWc2OxoKbjhoUSADkmD
+	7poQCJdZDIxWBhkX+wneAxcIYmjBfMzbILAW+GK/I2jZcQS3rMQj530lrmTz/4+npt8hjy
+	yOhst62qO70/cXp76a8yDJcNUih+7ooWbMcA0M2Ltu+7EPNEx5/7k6aAC7UYbWtE2rh6Vt
+	iDh+Kpvn9eYNjeMqas854WhqawzpmC0ZyxbKb+zdXcb7STV9As9YFmK1KH8XDBv0K/A6H9
+	PdXHgATsEfRzayhaf4R9xeuyUtOPEW/wFVh5Uf1QX101esKsRJDewMv4hMLfXg==
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1762107884; a=rsa-sha256;
+	cv=none;
+	b=AjBJJKRyP7LnxVE3c28nHY1QbldVCSuA16YZjndB3RbqtMY8XakhifPgA6Rheah2CA2QJQ
+	7VHVF7zvZgFYBfri1U3+NXXDt2pWLoLXLfYJ3scL6PtkCxq8LzjawmRgKqBrvHVztgBpNI
+	guhywWQ8I/34QYpXL7Le8+LM5uDrq7/YVlCK9aJ3J7jccHOIW6VLn2lBmavlYGPQtVsu5i
+	+bLDSISkHd8vY5EDeY8/cNjDtIe0J8GYm5voJr0bBFKxGTXnwzEhnfOQNHFcszQheatiPC
+	03dm4MTpf7C1kSkobCfMDV32wRuFrQkKU4R35vNb7ABsFbrLo3IFc6OVXSrPGw==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=chatlab.at header.s=mail header.b=NPdJCaoQ;
+	dmarc=pass (policy=quarantine) header.from=chatlab.at;
+	spf=pass (aspmx1.migadu.com: domain of contact@chatlab.at designates 158.220.106.241 as permitted sender) smtp.mailfrom=contact@chatlab.at
+Received: from vmi2849411.contaboserver.net (datacenter4.ulteh.lt [158.220.106.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 5B358C45D0
+	for <kontakt@htlwienwest-alumni.at>; Sun, 02 Nov 2025 19:24:34 +0100 (CET)
+Received: by vmi2849411.contaboserver.net
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=chatlab.at; s=mail;
+	t=1762107868; bh=4FC4exME8s8nTMt6NHpkgHveSVpjFparNQnMV8Du2UI=;
+	h=To:Subject:From:Reply-To:List-Unsubscribe:Date;
+	b=NPdJCaoQyKUIFKpcwWwOLPG8ktUsxhwSFTiAOrpGPwGbk6YpgR1TOZ7W9Cu+KeIzd
+	 fz4CuyaQRdvz4dhGj1Ax1UW+GWBOrB8PHrY4UdmxpNPZJkAWjqsgxs2snm6Nm6ES6l
+	 kitdVb6jO6MsDxGA4fnQrVcvtmGOSjgOx+Zi81dc=
+To: kontakt@htlwienwest-alumni.at
+Subject: =?UTF-8?B?R3V0ZW4gQWJlbmQ=?=
+From: Valentina Gruber <contact@chatlab.at>
+Reply-To: contact@chatlab.at
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Message-Id: <20251102182428.336242410331@chatlab.at>
+Origin-messageId: <20251102182428.336242410331@chatlab.at>
+List-Unsubscribe: <https://chatlab.at/unsubscribe/tr/un/li/IYQKNpcV9mJBWt3kV7uwIbss2LsWcBsTcU9P5o50eW4iFm8Ux-aIBnAYSfvtH4sb>
+X-Mailin-EID: NjkwN2ExZGM0ZWVlNX5ZMmhoZEd4aFlpNWhkQT09fjIwMjUxMTAyMTgyNDI4flkyaGhkR3hoWWk1aGRBPT0=
+X-CSA-Complaints: csa-complaints@chatlab.at
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-ID: 127.0.0.1:9639680_-1:9639680:Chatlab
+X-sib-id: YirRsAxz6cO1HQ52AxUY4HxIPf5KuhDS3pg4MsejYbvL4lt8ZsDyUwXx8Yb8E9XsbgQ3JK9Gb1HFxaqI6trDDtZpe902uVQp94-10zrXBb8SbUJuFSACYwtrnEHuF8Gp
+X-Api-Version: v3
+Date: Sun, 02 Nov 2025 18:24:28 +0000
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: DE
+X-Migadu-Spam-Score: 3.71
+X-Spam-Score: 3.71
+X-Migadu-Queue-Id: 5B358C45D0
+X-Migadu-Scanner: mx11.migadu.com
+X-TUID: wOOJ6lZs0whB
+
+Guten Abend
+
+Mein Name ist Valentina, ich bin Teil des chatlab.at Teams und betreue Kunden aus Österreich.
+
+Ich habe Ihre Website, htlwienwest-alumni.at, analysiert und wir schlagen Ihnen einen Live-Agent-Support (Live-Agent-KI, basierend auf ChatGPT) vor, der sich schnell auf Ihrer Website installieren lässt. Er funktioniert wie ein virtueller menschlicher Agent – er basiert auf den Informationen Ihrer Website oder den von Ihnen hochgeladenen Dateien, antwortet Kunden 24/7 auf natürliche und freundliche Weise, und alle Gespräche gehen direkt an die E-Mail. Sie haben die vollständige Kontrolle über die Konfiguration, sodass Sie ihn genau nach Ihren Wünschen anpassen können.
+
+Ich lade Sie ein, eine Demo des Agenten zu testen, die für Ihr Unternehmen angepasst ist, und die Natürlichkeit zu sehen, die unsere KI erreicht hat, direkt auf chatlab.at. Zum Start bieten wir Ihnen kostenlos ein Testpaket an, und bei Bedarf können wir auch maßgeschneiderte KI-Lösungen erstellen, die auf Ihr Unternehmen zugeschnitten sind.
+
+Vielen Dank, Valentina Gruber, chatlab.at

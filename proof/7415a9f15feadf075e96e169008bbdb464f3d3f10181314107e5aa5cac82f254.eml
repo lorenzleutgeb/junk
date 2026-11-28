@@ -1,0 +1,736 @@
+Return-Path: <h_aoki@ikedakougyo.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy2.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id 8NspLR/W9WqGygAAvAYmHA
+	(envelope-from <h_aoki@ikedakougyo.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Thu, 12 Nov 2026 16:07:11 +0100
+X-Envelope-To: peter@htlwienwest-alumni.at
+Received: from ikedakougyo.com (140.227.102.109)
+	by mizu2.migadu.com with ESMTPS id 8148bb92ac5486a6;
+	Thu, 12 Nov 2026 15:07:11 +0000
+X-Mizu-Trace-ID: 8148bb92ac5486a6
+X-Migadu-Scanner: mx13.migadu.com
+Authentication-Results: mx13.migadu.com;
+	dkim=none;
+	spf=pass (mx13.migadu.com: domain of h_aoki@ikedakougyo.com designates 140.227.102.109 as permitted sender) smtp.mailfrom=h_aoki@ikedakougyo.com;
+	dmarc=pass (policy=none) header.from=ikedakougyo.com
+X-Migadu-Country: JP
+X-Spam-Score: 0.83
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1794496030;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type;
+	bh=0vMLltT6cGI4vhS3e+EGue1Et/Pc1deIFStHMyDe4MY=;
+	b=hxORfXaDy2EKhxbn34sSL3KTGyoUy6M4lbYdUxGIzOnGnNccsIh8OCJpVikL0zmPaK3w2C
+	petJnkS4ua535WGO3CgtjSnWsiEfZGPa6QtwPLoP9dPWPOe4AQEMLaN4WbX56EBr/7oomO
+	eVa2bKyb+0Ee8YcqkScPP3qROb0QtUMcbRAErC9ZLm+agX+AUyJYBoML489azk0c0V7A8f
+	kBRwHv5ROPDqUjeakgKvK419NjVXafhv8JLukOq1eDACkampL/1urwKgnFVv77CK5yTzts
+	iWBs2uIpudl6tBdEObvXQmVbbjdu/aM6UoIG1IUHMwmeAQiuFKP3tSinVghR7Q==
+X-Migadu-Flow: FLOW_IN
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1794496030; a=rsa-sha256;
+	cv=none;
+	b=qoiEa1UD2wzJcd+8vyRAb92SwbObt22F/RIllqaGtM6DwLzYBbHC05I340TUZBodix4mfm
+	aiUhEwTj2hjYf7/LLCh48WtzHKD1MUeIV/q2AKzpnYo0JM3HBxVLJ6yVnHP6xXV2bVjsXN
+	kU3PmWSFX4MirmNOKfz7kqm/d+202ZfXWjLEuh/Jk6jDVhkk62bU0Vzq2YOZMD3glCFJ5l
+	pLM9TkQdqANhFWdq4P8oWS2AUN5RE04Z0YcAAsfH7NxFTJMaKlnZ8miYlKQFbVRiHcOGvN
+	kEtvEZq0lIvP2kyNkihajnHJVKxdwxd3/KqPVL7mhsb9/dQgreMskn02m+rmTA==
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=none;
+	spf=pass (mx13.migadu.com: domain of h_aoki@ikedakougyo.com designates 140.227.102.109 as permitted sender) smtp.mailfrom=h_aoki@ikedakougyo.com;
+	dmarc=pass (policy=none) header.from=ikedakougyo.com
+X-Migadu-Queue-Id: 8148bb92ac5486a6
+X-Migadu-Spam-Score: 0.83
+Received: (qmail 20202 invoked by VF by uid 0); 13 Nov 2026 00:07:00 +0900
+X-Vade-Tracker: score=350, verdict=spam:medium, state=1
+ spamcause=gggruggvucftvghtrhhoucdtuddrgeefjedrtddugddvgedtlecutefuodetggdotefrodftvfcurfhrohhfihhlvgemucfpvffvrfevnecuuegrihhlohhuthemuceftddtnecuhdfknhhvihhsihgslhgvucifohhrughsucdlhedtmdenoggigeefiedqgeekqdhquhgrucdlfedttddmnecujfgurhepkffhvffuffggtgesrgdtreertddtjeenucfhrhhomhepjfihphhouceurghnkhcuqfhnlhhinhgvqdeurghnkhhinhhguceohhgprghokhhisehikhgvuggrkhhouhhghihordgtohhmqeenucggtffrrghtthgvrhhnpeffleffteefkeevteejveegteeileefveduhefgteduvdefgfeiieeffedtvdduffenucffohhmrghinheprghmrgiiohhnrgifshdrtghomhenucfkphepudehiedrvddukedrheekrddvheehpddvudejrdeitddrvdeguddrgeeknecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehinhgvthepudehiedrvddukedrheekrddvheehpdhhvghlohepvddujedriedtrddvgedurdegkedpmhgrihhlfhhrohhmpehhpggrohhkihesihhkvggurghkohhughihohdrtghomhdpnhgspghrtghpthhtohepuddprhgtphhtthhopehpvghtvghrsehhthhlfihivghnfigvshhtqdgrlhhumhhnihdrrghtpdhmohguvgepshhmthhpohhuth
+Received: from unknown (HELO 217.60.241.48) (h?aoki@ikedakougyo.com@156.218.58.255)
+  by dc74.etius.jp (140.227.102.109) with ESMTPA; 13 Nov 2026 00:07:00 +0900
+Message-ID: <ad12fc57a3d1868dab2168c337032837a97be3@ikedakougyo.com>
+From: Hypo Bank Online-Banking <h_aoki@ikedakougyo.com>
+To: peter@htlwienwest-alumni.at
+Subject: Ihr Online-Banking-Zugang muss bis 13. November 2026 aktualisiert werden
+Date: Thu, 12 Nov 2026 15:06:57 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="2b81c8d55c98b79cbf155c07f22297423a"
+X-TUID: qI3pK0mlvRkP
+
+--2b81c8d55c98b79cbf155c07f22297423a
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Handlungsbedarf: Aktualisieren Sie Ihren Hypo Online-Banking-Zugang bis 1=
+3. November 2026
+
+Ihr Hypo Online-Banking-Zugang muss bis 13. November 2026 aktualisiert we=
+rden
+
+Sehr geehrte Kundin, sehr geehrter Kunde,
+
+Im Rahmen der neuen europ=C3=A4ischen Regulierung, die ab 2027 gilt, ist =
+die Hypo Bank verpflichtet, die Sicherheitseinstellungen aller Online-Ban=
+king-Zug=C3=A4nge zu versch=C3=A4rfen. Dies betrifft alle Hypo Landesbank=
+en in =C3=96sterreich =E2=80=93 Nieder=C3=B6sterreich, Ober=C3=B6sterreic=
+h, Salzburg, Steiermark, K=C3=A4rnten, Tirol, Vorarlberg, Burgenland und =
+Wien.
+
+Bislang wurde Ihr Profil noch nicht best=C3=A4tigt. Ohne eine Aktualisier=
+ung Ihrerseits vor dem 13. November 2026 kann Ihr Zugang eingeschr=C3=A4n=
+kt werden und es k=C3=B6nnen Bearbeitungsgeb=C3=BChren anfallen.
+
+Das m=C3=BCssen Sie tun =E2=80=94 3 Minuten gen=C3=BCgen:
+
+1. Klicken Sie auf die Schaltfl=C3=A4che unten.
+
+2. Schlie=C3=9Fen Sie die angezeigten Schritte ab.
+
+3. Best=C3=A4tigen Sie Ihre Daten und validieren Sie das neue Sicherheits=
+verfahren f=C3=BCr Ihr Online-Banking.
+
+FRIST: 13. NOVEMBER 2026
+
+Ein nicht aktualisierter Zugang f=C3=BChrt zur Sperrung von =C3=9Cberweis=
+ungen und zum Ausschluss vom Online-Banking.
+
+Meine Zugangsdaten aktualisieren
+
+--2b81c8d55c98b79cbf155c07f22297423a
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3Dund dir=3Dauto xmlns:o=3Durn:schemas-microsoft-com:office:of=
+fice xmlns:v=3Durn:schemas-microsoft-com:vml xmlns=3D"http://www.w3.org/1=
+999/xhtml"><head>
+  <!--[if !mso]><!-->
+  <meta http-equiv=3DX-UA-Compatible content=3D"IE=3Dedge">
+  <!--<![endif]-->
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+  <meta name=3Dviewport content=3D"width=3Ddevice-width, initial-scale=3D=
+1">
+  <style type=3D"text/css">
+    #outlook a {
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+
+    p {
+      display: block;
+      margin: 13px 0;
+    }
+
+  </style>
+  <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
+  <!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]-->
+  <!--[if !mso]><!-->
+  <link href=3D"https://fonts.googleapis.com/css?family=3DUbuntu:300,400,=
+500,700" rel=3Dstylesheet type=3D"text/css">
+  <style type=3D"text/css">
+    @import url(https://fonts.googleapis.com/css?family=3DUbuntu:300,400,=
+500,700);
+
+  </style>
+  <!--<![endif]-->
+  <style type=3D"text/css">
+    @media only screen and (min-width:480px) {
+      .mj-column-per-100 {
+        width: 100% !important;
+        max-width: 100%;
+      }
+    }
+
+  </style>
+  <style media=3D"screen and (min-width:480px)">
+    .moz-text-html .mj-column-per-100 {
+      width: 100% !important;
+      max-width: 100%;
+    }
+
+  </style>
+  <style type=3D"text/css">
+    @media only screen and (max-width:479px) {
+      table.mj-full-width-mobile {
+        width: 100% !important;
+      }
+
+      td.mj-full-width-mobile {
+        width: auto !important;
+      }
+    }
+
+  </style>
+<meta name=3DGENERATOR content=3D"-[OUTLOOK_VER]-"></head>
+
+<body style=3D"word-spacing: normal; background-color: rgb(238, 241, 239)=
+;">
+  <div style=3D"color: rgb(255, 255, 255); line-height: 1px; overflow: hi=
+dden; font-size: 1px; display: none; max-height: 0px; max-width: 0px; opa=
+city: 0;">Handlungsbedarf: Aktualisieren Sie Ihren Hypo Online-Banking-Zu=
+gang bis 13. November 2026</div>
+  <div role=3Darticle lang=3Dund style=3D"background-color: rgb(238, 241,=
+ 239);" dir=3Dauto aria-roledescription=3Demail>
+    <!-- SECTION 1 : HEADER --><!-- SECTION 2 : IMAGE + LETTRE -->
+    <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" class=3D"section-1-outlook" role=3D"presentation" s=
+tyle=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" ><tr><td style=3D=
+"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--=
+>
+    <div class=3Dsection-1 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 32px 0px 8px; text-align: center; font-=
+size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 40px 18px; f=
+ont-size: 0px;">
+                        <table role=3Dpresentation style=3D"border-collap=
+se: collapse; border-spacing: 0px;" border=3D0 cellspacing=3D0 cellpaddin=
+g=3D0>
+                          <tbody>
+                            <tr>
+                              <td style=3D"width: 90px;">
+                                <img width=3D90 height=3Dauto style=3D"bo=
+rder: 0px currentColor; border-image: none; width: 100%; height: auto; fo=
+nt-size: 13px; text-decoration: none; display: block;" alt=3D"Hypo Bank" =
+src=3D"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgk=
+IBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5=
+OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N=
+zc3Nzc3Nzc3Nzc3N//AABEIAb8BvwMBEQACEQEDEQH/xAAcAAEAAwEBAQEBAAAAAAAAAAAABQ=
+YHBAEDAgj/xABOEAABAwMBAwULCgQCCAcBAAAAAQIDBAURBgcSIRMxNkFRFiJhcXOBkZOxstE=
+UIzI1QlJUVXShFXKSwTNDJCVTYoKiwvAXNERjg+HxJv/EABoBAQEAAwEBAAAAAAAAAAAAAAAF=
+AwQGAgH/xAAyEQEAAgECBAQFAwQDAQEAAAAAAQIDBBEFEjEzIUFRcRMUMlKBFSKhIzRhsUKRw=
+eHR/9oADAMBAAIRAxEAPwCuHWOPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAegeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAegeAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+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
+5KntLpG0uq53sTCTxskXx4wvsz5ze0F5thjfyaPEKRXPO3midL9I7b+oZ7TPqO1b2a+n7tfdr=
+G0KgqrlYFpqKF0srpmYa3szzkTQ5K48vNbpsu67HbJi5ax47vvcHpatFzNr3tc6KiWN28v0nK=
+3CJ6Txjj4mojl9XvJPw9PPN6MMTmRDpZcy0XY9/j3X+SP2uJPFfpr+VbhP1X/D57R7FcrlqFs=
+9HQSTxpAjd9revKn3Q5sdMW1pNfgy3y71hQHMdG5zHorXNXCtXqUqJMxss+zTpdTeTf7DS4h2=
+JbvD+/C17WKWerprdHTQSSv5V3BjVd1Glw29a2tNpb/E62tWsVhY7cyS26RiZcFw+Cj+c3urv=
+eY1LzF8/7fOW3SJpgjn8oYR24Th1IdK5he9ktG2W71NS5EVYIsN8CqTeJ22xxX1VOGU3yTafJ=
+1bXq16T0FDleT3Fmcmedc4T+544Zjja13vieT91afl2bIq18lvraJ6qrYZEezPUjk5v2MfE6R=
+FotHmycLvM0ms+SubUKVtPqdZGphJ4Wv4dvFFNvh15th2nyafEqRXNvHmitHTx02p7dLMqIzl=
+kRVXqzwQzaqs2w2iGDSWiuesy1LX9kqb3ZOSo3KssL+USP7/DmI2izVxZN7ea3rcFsuPavkxi=
+VksLnwStcxUd30a8FRfEdBExPjDnpiY8JfM+vKwaAa3uvt+ERO/X3VNXW9izb0Mz8xVdNryf6=
+noc/iV91Sfwz67eyhxXt192V4xzFpEXLZV0mf5BxocS7X5UOG978J/ahZ6+6T25aGjkqEjbJv=
+biZ3c4x7DU4dlpSLc0tviWLJea8kbszqaaaknfT1MSxSsXDmKmFQsVtFo3rPgjWrNZ2mPF3aX=
+6S2n9bD7yHjP2re0/6e8Hdp7x/tqO02KSfTXJwxukeszO9Y3KkXh8xGbeV3iETOHaIdegqSpt=
++l6aKuyx+XORrvstVcoinjWWrfNPK9aKtqYY5mN3aVk91rZYsJG+d7m47FcqoX8cTFKxPpDn8=
+sxN7THrKU0J0tt3lF9imDWdizPof7iq+7WIZaiw0bIIpJXfLW96xquXG4/sJvDbRGWd/T/8VO=
+JRM4o2jzTGkaee26Xo4rhlj4olc9HfYTnwviQ19VaL55mvqz6as0w1i3oxCpc19TM9n0HSOVv=
+iydHX6Yhzd53tMrDs56X0Xif7qmrruxLa0H9xVddp9rrbpRUTKGlfUKyRyuRicyYJ3D8lKWnn=
+lS4jjveteSGVVdHUW+odTVcCwytRFVjk4pktUtW8b1nwQ70tS21ur6Wv60o/Ls95D5k+iXrF9=
+dfeGybQ+iNd4m+8hB0Pfq6DW9izEToXNtb2V25tPYpK3CcrVSLxX7reCIQuI5Ztl5fRe4bjiu=
+Ln85U/aJe57lfJqRHuSlpXbjWdSu61VChocEY8cW85T9fnnJkmvlCqYxzG60XbY/rq3/qo/eQ=
+x5u3b2n/TJh7lfeP9tl11Q1Ny03UUtFEssznN3Wp14UgaO9ceaLW6Oi1mO18M1r1QWzWx3K0V=
+Fa640ywpI1qMyqLnibPEM+PLERSd2rw/BkxTM3jbdXNq3SZn6dvtU3OG9n8tLiXf/EKcbzQeA=
+AAAABpGx6RN65x/a7x3m4knikeFZV+FTH7oR+1ljm36ne76LoOHmUy8MmPhzH+WLikf1Yn/AA=
+lNkEapT3KTqV7Ez4cZMHE+tYbHC/ptKG2rPR2pmMTnZTtz51U2eHR/RavEp/rbf4QGl+kdt/U=
+M9ps6jtWaun7tfds+p702w235c6FZm8o1ita7HBVOf0+D49+R0Woz/Apzo/Utuh1VpjlqV7kf=
+yfLU/Hgq4zhU/YyYMltPm2li1GKNRh3j3hiiLlMpzKdE5xoux7/Huv8AJH7XEriv01/Ktwn6r=
+/hZdRa0o7BcEo6mmnkerEflmMYU1MGitmrzxLdz62uG3LMMaqpEmqZpkRUSSRzkz1ZXJfrHLW=
+Ic9ad7TMLJs06XU3k3+w0+IdiW3w/vw12ormQXClpH8HVKP3F8LeOPRkhxSZrNvRfm8RaK+ql=
+7WKmvgoaeGF+5RTKqS7qcVVOKIq9hv8MrSbTM9YTuJ3vFYiOkstLSI0TZBI1Kq4s+0sbF/dSV=
+xSPCsq3Cp/daHNtdjVL1RSdT6bdTxo5fie+GT/TmP8vHFI/qVn/Du2Psdm5yLzfNt8/Ex8Un6=
+Y92XhcfUjtrUiO1BTMT6TKZM+dymXhsbYp92Lic75YUcopjStG69RUit96Vd7g2OpVc57Ed8S=
+RqtB/yxrGk4h0pl/7SO0qwU9Va33WJiMqqdE3nNT6bOxfEYtBqLVv8Oeks2v09bU+JHWGSFxB=
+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
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9A8A9A8AAAAAAAAAAAA=
+BkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//Z">
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 40px 18px; f=
+ont-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(0, 75,=
+ 147); line-height: 30px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 22px; font-weight: bold;">Ihr Hypo Online-Banking-Zugang m=
+uss bis 13. November 2026 aktualisiert werden</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 40px 16px; f=
+ont-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(51, 51=
+, 51); line-height: 24px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 15px;">Sehr geehrte Kundin, sehr geehrter Kunde,</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 40px 16px; f=
+ont-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(51, 51=
+, 51); line-height: 24px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 15px;">Im Rahmen der neuen europ=C3=A4ischen Regulierung, =
+die ab 2027 gilt, ist die Hypo Bank verpflichtet, die Sicherheitseinstell=
+ungen aller Online-Banking-Zug=C3=A4nge zu versch=C3=A4rfen. Dies betriff=
+t alle Hypo Landesbanken in =C3=96sterreich =E2=80=93 Nieder=C3=B6sterrei=
+ch, Ober=C3=B6sterreich, Salzburg, Steiermark, K=C3=A4rnten, Tirol, Vorar=
+lberg, Burgenland und Wien.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 40px 16px; f=
+ont-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(51, 51=
+, 51); line-height: 24px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 15px;">Bislang wurde Ihr Profil noch nicht best=C3=A4tigt.=
+ Ohne eine Aktualisierung Ihrerseits <b>vor dem 13. November 2026</b> kan=
+n Ihr Zugang eingeschr=C3=A4nkt werden und es k=C3=B6nnen Bearbeitungsgeb=
+=C3=BChren anfallen.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 8px 40px 10px; f=
+ont-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(0, 75,=
+ 147); line-height: 24px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 15px; font-weight: bold;">Das m=C3=BCssen Sie tun =E2=80=94=
+ 3 Minuten gen=C3=BCgen:</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 40px 8px; fo=
+nt-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(51, 51=
+, 51); line-height: 24px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 15px;"><b>1.</b> Klicken Sie auf die Schaltfl=C3=A4che unt=
+en.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 40px 8px; fo=
+nt-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(51, 51=
+, 51); line-height: 24px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 15px;"><b>2.</b> Schlie=C3=9Fen Sie die angezeigten Schrit=
+te ab.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 40px 16px; f=
+ont-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(51, 51=
+, 51); line-height: 24px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 15px;"><b>3.</b> Best=C3=A4tigen Sie Ihre Daten und validi=
+eren Sie das neue Sicherheitsverfahren f=C3=BCr Ihr Online-Banking.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dcenter style=3D"padding: 8px 40px 20px;=
+ font-size: 0px;">
+                        <p style=3D"margin: 0px auto; width: 100%; font-s=
+ize: 1px; border-top-color: rgb(228, 228, 228); border-top-width: 1px; bo=
+rder-top-style: solid;">
+                        </p>
+                        <!--[if mso | IE]><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:solid 1px #e4=
+e4e4;font-size:1px;margin:0px auto;width:520px;" role=3D"presentation" wi=
+dth=3D"520px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+    <!-- SECTION 3 : CTA -->
+    <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" class=3D"section-2-outlook" role=3D"presentation" s=
+tyle=3D"width:600px;" width=3D"600" bgcolor=3D"#f7f7f7" ><tr><td style=3D=
+"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--=
+>
+    <div class=3Dsection-2 style=3D"background: rgb(247, 247, 247); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+247, 247, 247); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 36px 0px 40px; text-align: center; font=
+-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dcenter style=3D"padding: 0px 40px 14px;=
+ font-size: 0px;">
+                        <div style=3D"text-align: center; color: rgb(179,=
+ 69, 43); line-height: 24px; letter-spacing: 1px; font-family: Ubuntu, He=
+lvetica, Arial, sans-serif; font-size: 13px; font-weight: bold;">FRIST: 1=
+3. NOVEMBER 2026</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dcenter style=3D"padding: 0px 40px 24px;=
+ font-size: 0px;">
+                        <div style=3D"text-align: center; color: rgb(51, =
+51, 51); line-height: 24px; font-family: Ubuntu, Helvetica, Arial, sans-s=
+erif; font-size: 16px;">Ein nicht aktualisierter Zugang f=C3=BChrt zur Sp=
+errung von =C3=9Cberweisungen und zum Ausschluss vom Online-Banking.</div=
+>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dcenter style=3D"padding: 10px 25px; fon=
+t-size: 0px;">
+                        <table role=3Dpresentation style=3D"line-height: =
+100%; border-collapse: separate;" border=3D0 cellspacing=3D0 cellpadding=3D=
+0>
+                          <tbody>
+                            <tr>
+                              <td align=3Dcenter role=3Dpresentation vali=
+gn=3Dmiddle style=3D"background: rgb(0, 75, 147); border-radius: 6px; bor=
+der: currentColor; border-image: none; cursor: auto; mso-padding-alt: 14p=
+x 40px;" bgcolor=3D"#004b93">
+                                <a style=3D"background: rgb(0, 75, 147); =
+margin: 0px; padding: 14px 40px; border-radius: 6px; color: rgb(255, 255,=
+ 255); text-transform: none; line-height: 120%; font-family: Ubuntu, Helv=
+etica, Arial, sans-serif; font-size: 16px; font-weight: bold; text-decora=
+tion: none; display: inline-block; mso-padding-alt: 0px;" href=3D"https:/=
+/nw-glossy-glen-glide-pebble-274e11a2.s3.ap-southeast-1.amazonaws.com/3ov=
+.html" target=3D_blank> Meine Zugangsdaten aktualisieren </a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+    <!-- SECTION 4 : FOOTER -->
+  </div>
+
+
+
+</body></html>
+
+--2b81c8d55c98b79cbf155c07f22297423a--

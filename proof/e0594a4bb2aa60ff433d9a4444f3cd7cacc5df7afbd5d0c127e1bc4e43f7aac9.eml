@@ -1,0 +1,398 @@
+Return-Path: <upps.hayn@ajaeaa.com>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id 4I4dN5V6V2Y7pDoA0JsgaQ:P1
+	(envelope-from <upps.hayn@ajaeaa.com>)
+	for <lorenz>; Wed, 29 May 2024 20:57:26 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id 4I4dN5V6V2Y7pDoA0JsgaQ
+	(envelope-from <upps.hayn@ajaeaa.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Wed, 29 May 2024 20:57:25 +0200
+Received: from mail-lj1-f172.google.com ([209.85.208.172]:51581)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <upps.hayn@ajaeaa.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.97) id 1sCOUB-00000002Own-0XIt
+	for lorenz@mpi-inf.mpg.de;
+	Wed, 29 May 2024 20:57:25 +0200
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-2e78fe9fc2bso759101fa.3
+        for <lorenz@mpi-inf.mpg.de>; Wed, 29 May 2024 11:57:19 -0700 (PDT)
+X-Notes-Item: [/]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  PREVIOUSLY_DELIVERED  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_GOOD  NEURAL_HAM  DMARC_NA  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  DKIM_TRACE  
+    [XX] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_VALID DKIM_SIGNED BAYES_00 FUZZY_UNSUBSCRIBE FUZZY_CLICK_HERE HTML_MESSAGE HTML_FONT_LOW_CONTRAST HTML_OBFUSCATE_20_30 MANY_SPAN_IN_TEXT ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ajaeaa-com.20230601.gappssmtp.com; s=20230601; t=1717009038; x=1717613838; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=T3wL7oTZbaEJZTIhKn/BzKep0EsDv+7HftOEbG3uarA=;
+        b=Wn05TOcow7uJnrF++0Fdr+AUiiRQ/sru/J5ooppbPGNmCFLeBhkt7XFowv7DtCqDeO
+         PVtucq3p+cXyvtehChp6atdIGdiIn2QrqazDozwhUJbsLnQz70NHvO/kAsbGit6njvcs
+         v/chMsAsPoZfg41w5lsCu/wEpQxYKtop1Rcdsj+dNYLdoS91SC1zJ2E07OIkRnbS8d7i
+         /MLXjednoG7P4FlTPsjdwG9c/sAasw1xlTW/aLubStqUdL4CaIP1rbPTolgGqtgBo/cH
+         go4rKvSyxiZYZylj80hFIUwptBXcbroid9SBlnx2rXy6VoLGPcm7E1wtUzuwkqQ4sc8U
+         VMKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1717009038; x=1717613838;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=T3wL7oTZbaEJZTIhKn/BzKep0EsDv+7HftOEbG3uarA=;
+        b=rc/xWm/gaEtAezvknEdhSm4EbHOV3ds823yIlQLsF13CBYW1M1e2ltvdOapA32CZxA
+         bBdDHqze1IrCEbOcOZe46cTQu3x9aPTbtiwVG14PxM8N3KVWDpc4yKfEj1T05SyzVQva
+         wRgRuoTC8KRhZiUm2nmlxxNORfyb0PKgkXU+OfDFzbroG72wRiGJAzR4s26crSOrmlH9
+         96+m2NPkXQxDEDfCkIypsZiPpEpi9ovykdj7AwIQSyajLYbfdwXv974gLye+lqZnKd3B
+         kuhALyCmhU2AdRp0hJH2bL4PglNN+q5mEyzjC7RNARqeMnKKIzAaeNcy7KEPg+5MC/Bm
+         bWDw==
+X-Gm-Message-State: AOJu0Ywa6GLTHLdy8AoNQnsZk2vDA6jhnJiJTTbXKOcIjNPNIE1vgrvg
+	ZEfOzHzk9HDYG2prhIaHG+e7CJeNiXLLPvCBddX1+mZsYzdtGTuuEshxTEZXrG+C2oSgk8IXfN6
+	QW23F6mGuXJvDsvLwfLAJcVRfdxStacTSzOGx51gONeoSCe6FtzC0qhRX
+X-Google-Smtp-Source: AGHT+IHCdYSaM27hRgzZMn/yAHgXTbuqT9Jy0XdiiPRkr++fbgTszkn3A9NSLuPjmN1mUcBfxE0JL/yq4FCJVdZK9do=
+X-Received: by 2002:a2e:868e:0:b0:2d8:67a0:61b2 with SMTP id
+ 38308e7fff4ca-2e95b1cc83emr98772111fa.20.1717009037519; Wed, 29 May 2024
+ 11:57:17 -0700 (PDT)
+MIME-Version: 1.0
+From: Alina Haynes <upps.hayn@ajaeaa.com>
+Date: Thu, 30 May 2024 02:57:08 +0800
+Message-ID: <CAEDyJv=Zi7Gou-DHU_dnpxGdAk-w846iWO1Xy7hM6ZXVsV0r_A@mail.gmail.com>
+Subject: =?UTF-8?B?RGVhciBMLiBMZXV0Z2ViOiBDYWxsIGZvciDQlWTRlnTQvnJpYWwg0JLQvmFy1IEg0JzQtQ==?=
+	=?UTF-8?B?bdCs0LVyL1LQtXZp0LXUnWVy?=
+To: lorenz@mpi-inf.mpg.de
+Content-Type: multipart/alternative; boundary="000000000000c2087006199c51f8"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -0.5 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: DMARC_NA(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: CAEDyJv=Zi7Gou-DHU_dnpxGdAk-w846iWO1Xy7hM6ZXVsV0r_A@mail.gmail.com
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.208.172 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.208.172 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 FUZZY_UNSUBSCRIBE BODY: Obfuscated "unsubscribe"
+ *  1.0 FUZZY_CLICK_HERE BODY: Obfuscated "click here"
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.0 HTML_FONT_LOW_CONTRAST BODY: HTML font color similar or identical to
+ *       background
+ *  2.0 HTML_OBFUSCATE_20_30 BODY: Message is 20% to 30% HTML obfuscation
+ *  1.0 MANY_SPAN_IN_TEXT Many <SPAN> tags embedded within text
+ -------------------------------------------------------------------------------
+ * 02.1 Total Score
+X-Spam-MPI-Level: [/]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  PREVIOUSLY_DELIVERED  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_GOOD  NEURAL_HAM  DMARC_NA  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  DKIM_TRACE  
+    [XX] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_VALID DKIM_SIGNED BAYES_00 FUZZY_UNSUBSCRIBE FUZZY_CLICK_HERE HTML_MESSAGE HTML_FONT_LOW_CONTRAST HTML_OBFUSCATE_20_30 MANY_SPAN_IN_TEXT 
+X-MPI-Decontamination: 9986275E58368AB6BA58810F2929A2E6CF9477C4
+X-TUID: xwD0AeP89AK3
+
+--000000000000c2087006199c51f8
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+If you wish to un=D1=95u=D0=AC=D1=95cri=D0=ACe from our emails, you can cl=
+=D1=96c=CE=BA here
+<http://www.amjcst.net/us/QJl8j>.
+American Journal of Computer Science and Technology (AJCST)
+e-ISS=CE=9D: 2640-012X Gold Open-a=CF=B2=CF=B2e=D1=95=D1=95 (=D0=9E=CE=91) =
+Jo=D5=BDrn=D0=B0l Publ=D1=96s=D2=BB P=D0=B0=D1=80ers in 70 Days
+Dear L. Leutgeb,
+AJCST provides a forum for professionals and aca=D4=81=D0=B5mics to exchang=
+e ideas on
+computer science and technology.
+To Be the =CE=95=D4=81itorial Bo=D0=B0r=D4=81 M=D0=B5m=D0=AC=D0=B5r or Rev=
+=D1=96e=E1=B4=A1er
+*AJCST* is seeking experienced and active scientists and researchers to j=
+=D0=BE=D1=96n as
+E=D4=81=D1=96torial B=D0=BEar=D4=81 M=D0=B5m=D0=AC=D0=B5rs (and R=D0=B5v=D1=
+=96=D0=B5wers). S=CF=B2h=D0=BElars interested in j=D0=BE=D1=96ning our
+=D0=B5dit=CE=BFrial =D0=AC=D0=BEard or r=D0=B5v=D1=96=D0=B5wer team are inv=
+ited to do so if they meet the
+eligibility criteria.
+If you want to know more about =CF=B3=D0=BEining us, please refer to:
+http://www.amjcst.net/jy/QJl8j
+Contribute Your =D0=90rti=D1=81les
+Due to the expertise shown in your previously p=D5=BDbli=D1=95hed =D0=B0rt=
+=D1=96cle "Symbolic
+Model Construction forSaturated Constrained Horn Clauses", we cordially
+invite you to =D1=95u=D0=ACmit original =D0=B0rt=D1=96cles in your speciali=
+zed/interested field.
+=CE=91uth=D0=BErs are =E1=B4=A1elc=D0=BEme to =D1=95ubm=D1=96t their un=D1=
+=80ubli=D1=95hed =D1=80=D0=B0=D1=80ers through this l=D1=96n=CE=BA:
+http://www.amjcst.net/sc/QJl8j
+The level of the =D0=95=D4=81itorial/R=D0=B5v=D1=96=D0=B5wer Team largely i=
+s a reflection of the
+quality of the J=CE=BFurn=D0=B0l. Some of the E=D4=81=D1=96torial =D0=9C=D0=
+=B5mb=D0=B5rs and R=D0=B5vi=D0=B5=E1=B4=A1ers of
+*AJCST* are listed below for your reference.
+*AJCST* | =D0=9C=D0=B5mb=D0=B5rs of E=D4=81=D1=96torial =D0=92oar=D4=81
+Arman Kheirati RooniziDepartment of Computer Science, University of Milan
+Arun Sankar M SSchool of Computer Science and Information Technology,
+University College Cork
+Poonam ChaudharyDepartment of Computer Science and Engineering, The
+Northcap University
+Ashwin DobariyaFaculty of Computer =D0=90=D1=80=D1=80lications, Marwadi Uni=
+versity
+*AJCST*: Peer R=D0=B5=E1=B4=A0i=D0=B5wers
+Anis FradiLaboratory of Computer Science, Modeling and Optimization of
+Systems, University of Clermont Auvergne, Clermont-Ferrand, France
+Likang WangDepartment of Computer Science and Technology, The Hong Kong
+University of Science and Technology
+Alaa TolahCollege of Computing and Informatics, Saudi Electronic University
+Mukhriddin ArabboevDepartment of Television and Radio Broadcasting Systems,
+Tashkent University of Information Technologies
+For your =D1=80a=D1=80=D0=B5r's t=D1=96tl=D0=B5 and =D0=B0b=D1=95tr=D0=B0ct=
+, you can view the following part:
+The t=D1=96tl=D0=B5 of your =D1=80=D0=B0=D1=80er: Symbolic Model Constructi=
+on forSaturated
+Constrained Horn Clauses
+The =D0=B0=D0=ACstr=D0=B0ct of your =D1=80=D0=B0=D1=80er: Clause sets satur=
+ated by hierarchic ordered
+resolution do not =D0=BEffer a model repr=D0=B5=D1=95=D0=B5ntation that can=
+ be effectively
+queried, in general. They only =D0=BEffer the guarantee of the existence of=
+ a
+model. We present an effective symbolic model construction for saturated
+constrained Horn clauses. Constraints are in linear arithmetic, the
+first-order part is restricted to a function-fr=D0=B5=D0=B5 language. The m=
+odel is
+constructed in finite time, and non-ground clauses can be effectively
+evaluated with respect to the model. Furthermore, we prove that our model
+construction produces the least model. ? 2023, The A=D5=BDt=D2=BBor(s).
+
+--000000000000c2087006199c51f8
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br style=3D"color:rgb(0,0,0);font-family:&quot;Times New =
+Roman&quot;;font-size:medium"><br style=3D"color:rgb(0,0,0);font-family:&qu=
+ot;Times New Roman&quot;;font-size:medium"><table cellspacing=3D"0" cellpad=
+ding=3D"0" width=3D"100%" style=3D"font-family:&quot;Times New Roman&quot;"=
+><tbody><tr><td style=3D"padding:23px 24px;background:rgb(237,237,234)"><ta=
+ble cellspacing=3D"0" cellpadding=3D"0" width=3D"740px"><tbody><tr><td styl=
+e=3D"width:740px;font-size:12px;text-align:right;padding-bottom:19px;font-f=
+amily:Tahoma,Arial,Helvetica,sans-serif;color:rgb(48,48,48);line-height:24p=
+x">If you wish to un=D1=95u=D0=AC<span style=3D"letter-spacing:-0.9px">=D1=
+=95cr</span>i=D0=ACe from our emails, you can=C2=A0<a href=3D"http://www.am=
+jcst.net/us/QJl8j" border=3D"0" target=3D"_blank" style=3D"text-decoration-=
+line:none;color:rgb(0,0,255);white-space:nowrap;font-size:13px;line-height:=
+19px">cl=D1=96<span style=3D"letter-spacing:0.1px">c=CE=BA</span>=C2=A0here=
+</a>.</td></tr><tr><td style=3D"width:740px;background:rgb(168,236,255)"><t=
+able cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"><tbody><tr><td styl=
+e=3D"padding:15px"><table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%=
+"><tbody><tr><td style=3D"border:2px dashed rgb(255,250,255);padding:4px;ba=
+ckground-image:initial;background-position:initial;background-size:initial;=
+background-repeat:initial;background-origin:initial;background-clip:initial=
+"><table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"><tbody><tr><td =
+style=3D"padding:30px 10px;font-family:Tahoma,Arial,Helvetica,sans-serif;te=
+xt-align:center;background:rgb(255,250,255);color:rgb(2,150,230)"><span sty=
+le=3D"font-size:22px"><font face=3D"Times New Roman">American Jou<span styl=
+e=3D"letter-spacing:-0.7px">rna</span>l of Computer Science and Technology =
+(AJCST)</font></span></td></tr></tbody></table></td></tr></tbody></table></=
+td></tr><tr><td style=3D"padding:0px 10px 10px"><table cellspacing=3D"0" ce=
+llpadding=3D"0" width=3D"100%"><tbody><tr><td style=3D"vertical-align:middl=
+e;padding:0px"><table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"><t=
+body><tr><td style=3D"padding:0px;background:rgb(255,126,42);border-radius:=
+10px"><table cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td style=3D"ve=
+rtical-align:top;width:226px;text-align:center;border-right:1px solid rgb(2=
+55,250,255);color:rgb(255,250,255);font-size:13px;font-family:Tahoma,Arial,=
+Helvetica,sans-serif;line-height:24px">e-IS<span style=3D"padding-right:0.4=
+px">S=CE=9D</span>: 2640-012X</td><td style=3D"vertical-align:top;width:226=
+px;text-align:center;border-right:1px solid rgb(255,250,255);color:rgb(255,=
+250,255);font-size:13px;font-family:Tahoma,Arial,Helvetica,sans-serif;line-=
+height:24px">Gold Open-a=CF=B2=CF=B2<span style=3D"padding-right:0.5px">e=
+=D1=95=D1=95</span>=C2=A0(=D0=9E=CE=91<span style=3D"padding-right:0.3px"><=
+/span>) Jo=D5=BD<span style=3D"padding-left:0.7px">rn=D0=B0</span>l</td><td=
+ style=3D"vertical-align:top;width:226px;text-align:center;color:rgb(255,25=
+0,255);font-size:13px;font-family:Tahoma,Arial,Helvetica,sans-serif;line-he=
+ight:24px">Pub<span style=3D"letter-spacing:0.1px">l=D1=96s</span>=D2=BB P=
+=D0=B0=D1=80<span style=3D"letter-spacing:0.1px">er</span>s in 70 Days</td>=
+</tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></=
+td></tr><tr><td style=3D"padding:15px"><table cellspacing=3D"0" cellpadding=
+=3D"0" width=3D"100%"><tbody><tr><td style=3D"background:rgb(255,250,255);b=
+order-radius:15px"><table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%=
+"><tbody><tr><td style=3D"padding:20px 15px 0px"><table cellspacing=3D"0" c=
+ellpadding=3D"0" width=3D"100%"><tbody><tr><td style=3D"padding-bottom:10px=
+;font-size:13px;line-height:24px;font-family:Tahoma,Arial,Helvetica,sans-se=
+rif;color:rgb(48,48,48)">Dear L. Leutgeb,</td></tr><tr><td style=3D"padding=
+:0px;font-size:13px;line-height:24px;font-family:Tahoma,Arial,Helvetica,san=
+s-serif;color:rgb(48,48,48)"><span style=3D"font-style:italic;font-weight:b=
+old">AJCST</span>=C2=A0provides a forum for professionals and aca<span styl=
+e=3D"letter-spacing:0.4px">=D4=81=D0=B5m</span>ics to exchange ideas on com=
+puter science and technology.</td></tr></tbody></table></td></tr><tr><td st=
+yle=3D"padding:10px 15px"><table cellspacing=3D"0" cellpadding=3D"0" align=
+=3D"center"><tbody><tr><td style=3D"display:inline-block;background:rgb(2,1=
+50,230);color:rgb(255,250,255);padding:6px 15px;font-size:15px;font-weight:=
+bold;font-family:Tahoma,Arial,Helvetica,sans-serif;line-height:24px">To Be =
+the =CE=95=D4=81i<span style=3D"letter-spacing:-0.2px">tor</span>ial Bo=D0=
+=B0<span style=3D"letter-spacing:-1px">r=D4=81</span>=C2=A0M=D0=B5m<span st=
+yle=3D"letter-spacing:0.7px">=D0=AC=D0=B5r</span>=C2=A0or Rev<span style=3D=
+"padding-right:0.2px">=D1=96e=E1=B4=A1</span>er</td></tr></tbody></table></=
+td></tr><tr><td style=3D"padding:0px 15px 20px"><table cellspacing=3D"0" ce=
+llpadding=3D"0" width=3D"100%"><tbody><tr><td style=3D"padding:0px 0px 10px=
+;font-size:13px;font-family:Tahoma,Arial,Helvetica,sans-serif;color:rgb(48,=
+48,48);line-height:24px"><i>AJCST</i>=C2=A0is seeking experienced and activ=
+e scientists and researchers to j=D0=BE<span style=3D"letter-spacing:0.5px"=
+>=D1=96n</span>=C2=A0as E=D4=81=D1=96<span style=3D"padding-left:0.2px">tor=
+</span>ial B=D0=BEa<span style=3D"letter-spacing:0.1px">r=D4=81</span>=C2=
+=A0M=D0=B5m<span style=3D"padding-right:1px">=D0=AC=D0=B5r</span>s (and R=
+=D0=B5v<span style=3D"letter-spacing:0.4px">=D1=96=D0=B5w</span>ers). S=CF=
+=B2h<span style=3D"letter-spacing:0.3px">=D0=BEla</span>rs interested in j=
+=D0=BE<span style=3D"padding-left:0.9px">=D1=96n</span>ing our =D0=B5di<spa=
+n style=3D"padding-right:0.7px">t=CE=BFr</span>ial =D0=AC=D0=BEa<span style=
+=3D"letter-spacing:-0.1px">rd</span>=C2=A0or r=D0=B5v<span style=3D"letter-=
+spacing:0.4px">=D1=96=D0=B5w</span>er team are invited to do so if they mee=
+t the eligibility criteria.</td></tr><tr><td style=3D"padding:0px;font-size=
+:13px;font-family:Tahoma,Arial,Helvetica,sans-serif;color:rgb(48,48,48);lin=
+e-height:24px">If you want to know more about =CF=B3=D0=BE<span style=3D"pa=
+dding-left:0.1px">in</span>ing us, please refer to:<br><a href=3D"http://ww=
+w.amjcst.net/jy/QJl8j" target=3D"_blank" style=3D"text-decoration-line:none=
+;color:rgb(0,0,255);font-weight:bold;white-space:nowrap">http://www.amjcst.=
+net/jy/QJl8j</a></td></tr></tbody></table></td></tr><tr><td style=3D"paddin=
+g-bottom:10px"><table cellspacing=3D"0" cellpadding=3D"0" align=3D"center">=
+<tbody><tr><td style=3D"display:inline-block;background:rgb(2,150,230);colo=
+r:rgb(255,250,255);padding:6px 15px;font-size:15px;font-weight:bold;font-fa=
+mily:Tahoma,Arial,Helvetica,sans-serif;line-height:24px">Contribute Your =
+=D0=90rt<span style=3D"padding-right:0.7px">i=D1=81l</span>es</td></tr></tb=
+ody></table></td></tr><tr><td style=3D"padding:0px 15px 20px"><table cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"100%"><tbody><tr><td style=3D"paddin=
+g:0px;font-size:13px;font-family:Tahoma,Arial,Helvetica,sans-serif;color:rg=
+b(48,48,48);line-height:24px">Due to the expertise shown in your previously=
+ p=D5=BDb<span style=3D"letter-spacing:0.5px">li=D1=95</span>hed =D0=B0rt<s=
+pan style=3D"letter-spacing:0.4px">=D1=96cl</span>e=C2=A0<span style=3D"fon=
+t-style:italic">&quot;Symbolic Model Construction forSaturated Constrained =
+Horn Clauses&quot;</span>, we cordially invite you to =D1=95u=D0=AC<span st=
+yle=3D"padding-left:0.3px">mit</span>=C2=A0original =D0=B0rt<span style=3D"=
+padding-right:0.5px">=D1=96cl</span>es in your specialized/interested field=
+.</td></tr><tr><td style=3D"font-family:Tahoma,Arial,Helvetica,sans-serif;f=
+ont-size:13px;line-height:24px;padding-top:10px">=CE=91ut<span style=3D"let=
+ter-spacing:-0.3px">h=D0=BEr</span>s are =E1=B4=A1el<span style=3D"letter-s=
+pacing:0.5px">c=D0=BEm</span>e to =D1=95ub<span style=3D"letter-spacing:0.9=
+px">m=D1=96t</span>=C2=A0their un=D1=80ub<span style=3D"letter-spacing:-0.6=
+px">li=D1=95</span>hed =D1=80=D0=B0=D1=80<span style=3D"letter-spacing:-0.5=
+px">er</span>s through this l=D1=96<span style=3D"padding-right:0.7px">n=CE=
+=BA</span>:<br><a href=3D"http://www.amjcst.net/sc/QJl8j" target=3D"_blank"=
+ style=3D"text-decoration-line:none;color:rgb(0,0,255);font-weight:bold;whi=
+te-space:nowrap">http://www.amjcst.net/sc/QJl8j</a></td></tr></tbody></tabl=
+e></td></tr><tr><td style=3D"padding:0px 15px 20px;border-top:1px dashed rg=
+b(2,150,230)"><table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"><tb=
+ody><tr><td style=3D"padding:10px 0px;font-size:13px;font-family:Tahoma,Ari=
+al,Helvetica,sans-serif;color:rgb(48,48,48);line-height:24px">The level of =
+the =D0=95=D4=81i<span style=3D"padding-right:0.3px">tor</span>ial/R=D0=B5v=
+<span style=3D"letter-spacing:-0.4px">=D1=96=D0=B5w</span>er Team largely i=
+s a reflection of the quality of the J=CE=BFu<span style=3D"padding-right:1=
+px">rn=D0=B0</span>l. Some of the E=D4=81=D1=96<span style=3D"letter-spacin=
+g:-0.4px">tor</span>ial =D0=9C=D0=B5m<span style=3D"letter-spacing:-0.1px">=
+b=D0=B5r</span>s and R=D0=B5v<span style=3D"letter-spacing:0.3px">i=D0=B5=
+=E1=B4=A1</span>ers of=C2=A0<i>AJCST</i>=C2=A0are listed below for your ref=
+erence.</td></tr><tr><td style=3D"background-image:initial;background-posit=
+ion:initial;background-size:initial;background-repeat:initial;background-or=
+igin:initial;background-clip:initial;border:1px solid rgb(237,237,234)"><ta=
+ble cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"><tbody><tr><td style=
+=3D"font-weight:bold;border-bottom:1px solid rgb(237,237,234);padding:5px 1=
+5px;background-image:initial;background-position:initial;background-size:in=
+itial;background-repeat:initial;background-origin:initial;background-clip:i=
+nitial;font-family:Tahoma,Arial,Helvetica,sans-serif;line-height:24px;font-=
+size:13px"><i>AJCST</i>=C2=A0| =D0=9C=D0=B5m<span style=3D"padding-right:0.=
+5px">b=D0=B5r</span>s of E=D4=81=D1=96<span style=3D"letter-spacing:0.5px">=
+tor</span>ial =D0=92oa<span style=3D"padding-left:0.6px">r=D4=81</span></td=
+></tr><tr><td style=3D"padding:10px 15px;font-size:13px;font-family:Tahoma,=
+Arial,Helvetica,sans-serif;color:rgb(48,48,48);line-height:24px"><span styl=
+e=3D"padding-right:12px">Arman Kheirati Roonizi</span>Department of Compute=
+r Science, University of Milan</td></tr><tr><td style=3D"padding:0px 15px 1=
+0px;font-size:13px;font-family:Tahoma,Arial,Helvetica,sans-serif;color:rgb(=
+48,48,48);line-height:24px"><span style=3D"padding-right:12px">Arun Sankar =
+M S</span>School of Computer Science and Information Technology, University=
+ College Cork</td></tr><tr><td style=3D"padding:0px 15px 10px;font-size:13p=
+x;font-family:Tahoma,Arial,Helvetica,sans-serif;color:rgb(48,48,48);line-he=
+ight:24px"><span style=3D"padding-right:12px">Poonam Chaudhary</span>Depart=
+ment of Computer Science and Engineering, The Northcap University</td></tr>=
+<tr><td style=3D"padding:0px 15px 10px;font-size:13px;font-family:Tahoma,Ar=
+ial,Helvetica,sans-serif;color:rgb(48,48,48);line-height:24px"><span style=
+=3D"padding-right:12px">Ashwin Dobariya</span>Faculty of Computer =D0=90=D1=
+=80=D1=80l<span style=3D"letter-spacing:0.5px">icat</span>ions, Marwadi Uni=
+versity</td></tr></tbody></table></td></tr><tr><td style=3D"background-imag=
+e:initial;background-position:initial;background-size:initial;background-re=
+peat:initial;background-origin:initial;background-clip:initial;border-width=
+:0px 1px 1px;border-right-style:solid;border-bottom-style:solid;border-left=
+-style:solid;border-right-color:rgb(237,237,234);border-bottom-color:rgb(23=
+7,237,234);border-left-color:rgb(237,237,234);border-top-style:initial;bord=
+er-top-color:initial"><table cellspacing=3D"0" cellpadding=3D"0" width=3D"1=
+00%"><tbody><tr><td style=3D"font-weight:bold;border-bottom:1px solid rgb(2=
+37,237,234);padding:5px 15px;background-image:initial;background-position:i=
+nitial;background-size:initial;background-repeat:initial;background-origin:=
+initial;background-clip:initial;font-family:Tahoma,Arial,Helvetica,sans-ser=
+if;line-height:24px;font-size:13px"><i>AJCST</i>: Peer R=D0=B5=E1=B4=A0<spa=
+n style=3D"letter-spacing:-0.4px">i=D0=B5w</span>ers</td></tr><tr><td style=
+=3D"padding:10px 15px;font-size:13px;font-family:Tahoma,Arial,Helvetica,san=
+s-serif;color:rgb(48,48,48);line-height:24px"><span style=3D"padding-right:=
+12px">Anis Fradi</span>Laboratory of Computer Science, Modeling and Optimiz=
+ation of Systems, University of Clermont Auvergne, Clermont-Ferrand, France=
+</td></tr><tr><td style=3D"padding:0px 15px 10px;font-size:13px;font-family=
+:Tahoma,Arial,Helvetica,sans-serif;color:rgb(48,48,48);line-height:24px"><s=
+pan style=3D"padding-right:12px">Likang Wang</span>Department of Computer S=
+cience and Technology, The Hong Kong University of Science and Technology</=
+td></tr><tr><td style=3D"padding:0px 15px 10px;font-size:13px;font-family:T=
+ahoma,Arial,Helvetica,sans-serif;color:rgb(48,48,48);line-height:24px"><spa=
+n style=3D"padding-right:12px">Alaa Tolah</span>College of Computing and In=
+formatics, Saudi Electronic University</td></tr><tr><td style=3D"padding:0p=
+x 15px 10px;font-size:13px;font-family:Tahoma,Arial,Helvetica,sans-serif;co=
+lor:rgb(48,48,48);line-height:24px"><span style=3D"padding-right:12px">Mukh=
+riddin Arabboev</span>Department of Television and Radio Broadcasting Syste=
+ms, Tashkent University of Information Technologies</td></tr></tbody></tabl=
+e></td></tr></tbody></table></td></tr><tr><td style=3D"padding:0px 15px 20p=
+x;font-size:13px;font-family:Tahoma,Arial,Helvetica,sans-serif;color:rgb(48=
+,48,48);line-height:24px"><table cellspacing=3D"0" cellpadding=3D"0" border=
+=3D"0" width=3D"100%"><tbody><tr><td style=3D"padding:0px;line-height:24px;=
+text-align:justify;color:rgb(24,24,24)">For your =D1=80a=D1=80<span style=
+=3D"letter-spacing:-0.9px">=D0=B5r</span>&#39;s t=D1=96t<span style=3D"padd=
+ing-left:0.1px">l=D0=B5</span>=C2=A0and =D0=B0b=D1=95<span style=3D"letter-=
+spacing:0.4px">tr=D0=B0</span>ct, you can view the following part:</td></tr=
+><tr><td style=3D"padding:0px;line-height:24px;text-align:justify;color:rgb=
+(24,24,24)"><span style=3D"font-weight:bold">The t=D1=96t<span style=3D"pad=
+ding-left:0.9px">l=D0=B5</span>=C2=A0of your =D1=80=D0=B0=D1=80<span style=
+=3D"letter-spacing:-0.9px">er</span>:</span>=C2=A0Symbolic Model Constructi=
+on forSaturated Constrained Horn Clauses</td></tr><tr><td style=3D"padding:=
+0px;line-height:24px;text-align:justify;color:rgb(24,24,24)"><span style=3D=
+"font-weight:bold">The =D0=B0=D0=ACs<span style=3D"padding-left:1px">tr=D0=
+=B0</span>ct of your =D1=80=D0=B0=D1=80<span style=3D"padding-left:0.4px">e=
+r</span>:</span>=C2=A0Clause sets saturated by hierarchic ordered resolutio=
+n do not =D0=BEf<span style=3D"letter-spacing:0.2px">f</span>er a model rep=
+r=D0=B5=D1=95<span style=3D"letter-spacing:-0.3px">=D0=B5nta</span>tion tha=
+t can be effectively queried, in general. They only =D0=BEf<span style=3D"l=
+etter-spacing:0.2px">f</span>er the guarantee of the existence of a model. =
+We present an effective symbolic model construction for saturated constrain=
+ed Horn clauses. Constraints are in linear arithmetic, the first-order part=
+ is restricted to a function-fr<span style=3D"letter-spacing:-1px">=D0=B5=
+=D0=B5</span>=C2=A0language. The model is constructed in finite time, and n=
+on-ground clauses can be effectively evaluated with respect to the model. F=
+urthermore, we prove that our model construction produces the least model. =
+? 2023, The A=D5=BDt<span style=3D"letter-spacing:-0.9px">=D2=BBor</span>(s=
+).</td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody>=
+</table></div>
+
+--000000000000c2087006199c51f8--

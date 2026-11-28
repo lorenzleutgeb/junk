@@ -1,0 +1,129 @@
+Return-Path: <philipsontakashi@gmail.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id 0AXgNa7D3mg0XAEAqHPOHw:P1
+	(envelope-from <philipsontakashi@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Thu, 02 Oct 2025 20:25:51 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id 0AXgNa7D3mg0XAEAqHPOHw
+	(envelope-from <philipsontakashi@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Thu, 02 Oct 2025 20:25:51 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=aU59m9W5;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of philipsontakashi@gmail.com designates 2a00:1450:4864:20::62e as permitted sender) smtp.mailfrom=philipsontakashi@gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1759429550; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=gAV3TpAtypB//R6LNM2bwmysRRzjG18LUwAHP78Y4b8=;
+	b=d7GqWjPEaCMx/UrLeh7RlJejacmGVZF0UNyhgtGnYfCwchf9ErspZhiWM3dBDQWbf1uplc
+	Z/MWtQ7/oOhBIfLitXy5O/Wv6dmUKKKdK4cOeEmJyR+1+K04bmBZfype4V0VhbQHtws44/
+	y390bpA7TNnWNsiQPD+Arx57nwVCoOQ=
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1759429550; a=rsa-sha256; cv=none;
+	b=hVtlww12xGPh/gHZcGC+DtnotP5CCEH4DHHb/gPf0pOqUSh9xLma/cmbzI7ZeJbkPDzYp8
+	TZYoK6x1Cftxv/amETOIgZSsqUVWfs2V0qFKUkjJrsHOts0Mi6T4HfKAveD+QMK1DSjX1p
+	bx947TXW3EqTw4sHAgfZBwhXWxfd9Ac=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=aU59m9W5;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of philipsontakashi@gmail.com designates 2a00:1450:4864:20::62e as permitted sender) smtp.mailfrom=philipsontakashi@gmail.com
+Received: from mail-ej1-x62e.google.com (mail-ej1-x62e.google.com [IPv6:2a00:1450:4864:20::62e])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 9A626852A4
+	for <lorenz@leutgeb.xyz>; Thu, 02 Oct 2025 20:25:50 +0200 (CEST)
+Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-b3c76f3703cso26227766b.3
+        for <lorenz@leutgeb.xyz>; Thu, 02 Oct 2025 11:25:50 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1759429550; x=1760034350; darn=leutgeb.xyz;
+        h=reply-to:date:to:subject:content-description
+         :content-transfer-encoding:mime-version:from:message-id:from:to:cc
+         :subject:date:message-id:reply-to;
+        bh=gAV3TpAtypB//R6LNM2bwmysRRzjG18LUwAHP78Y4b8=;
+        b=aU59m9W59KtQo/4O1lEcx/2pcFd04Gy+jFOLF/xgAJ4PN/Ppf5EAuZPtExGiZbGRXA
+         e2vKrRn76WQ3osqdQyxFGRUB6o/FH0ab/+T4A2SKvbPIOK+hmrE5zmLO33oMJQExHl1c
+         65f3nScr5yRGWcakBvW94nhFI/jWFhA/iCteRIByaHme0zevUyJpEqHSUKAHT4bCCMxx
+         fLGqNEQUzArew0owA5tQXOC81dX5RJofpzHv814b/ZLsGzxfVXoGdVwCw6oNe1903M4D
+         ZV2jYbIGIKV6Zei5q1efz81t1mlYbmAbk/Wyul/Gb0nil38tgQpghtzX7w/gQWhNv0vl
+         zboA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1759429550; x=1760034350;
+        h=reply-to:date:to:subject:content-description
+         :content-transfer-encoding:mime-version:from:message-id
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=gAV3TpAtypB//R6LNM2bwmysRRzjG18LUwAHP78Y4b8=;
+        b=gtLj/aX/WfxieieRNPOhgf5rR64umhC3R+2vq9SAU6qUG1nwhUT1GJwCeaq/AYyph+
+         T4HwVMHBzmxvn4S6CfZlbC9Ewz+RvjsFvKkiUYZVqDMu/TcfW7UjMAGDh9okNP3bnMvo
+         32qdLOxLbXwM6M69bTUlmJNT6TAWtYwmzNEPe+oMjOJ6U6vzgkYWTzn1h2tQgHqq2Vlf
+         DSvMdE2tvr8KaTGdPm2I1tQa7sNWaJQ7MYutxTuAgUvgI20HF65rr9HqFHczukxjp98G
+         g78Swx3wexG0Dnm4sUJIVr/1jRlcnbpieJFOMMvv0QnRHFR76nlEP7GE4Jt/joIwiTEo
+         5cZQ==
+X-Forwarded-Encrypted: i=1; AJvYcCWDb4aRTLTsMcU9ZTtM0Fn++Pmg6Yvx/IT6bm7EGCGnWwWpFo4fx1V8V8oAcfJgycSQlWLrxtw=@leutgeb.xyz
+X-Gm-Message-State: AOJu0YzLxUG6k7n+SNzCEZgy6I3tZop6wf9OMoe61F6Lwew2JFh1PBeO
+	atFWijlMR8t8fmyAp0opTOjCExUqaYVcrnmpjkjWq7mmT2wh5N0Bs/zX
+X-Gm-Gg: ASbGncvXw0qrggFV/MuKfyWF0Dsle4+A+EghrhVCcsTVbpt+7SgzIFqvoRfvEj1ERDR
+	Lu0tDf1XlO0Zt9WAqnwe1QjUtFGARg3oXxpjsVNND/g8qKSYKNlnZCfC0c5e3abA4+3lznqq8oG
+	8dKBriE/D6HYGTv22x30kXeOk3WbJgbv+Q66ZZlX2ePuBmSEnjg1igZB84J/2H8RQv57/kv5MWe
+	WUgpTsALHodWcD7vD42WTpJaUaLYdBC/SNvyMjxqHvBsOy+IsR3i7vH39kYKScWIUcfOP/vUXxC
+	Fsxyz7S5vWc4hNaIsC0SS8IJp6qYkyKSaxZDw7j5wiu+Jb8zv/uYde1+RBSzJtgap3Lcyq6o4AX
+	MrSqS2JDrqhAHKqxeQhrm8WbFYE7hH+kFm0tfYycjnaRoGIuxzlngJwzq2zIYFcVrxrV7JVXHSr
+	ajQT0+Dvs=
+X-Google-Smtp-Source: AGHT+IGf5BQXkO5v7oEIL6+euiQ7VfN4r8aSH4X9xYwcjhLopHwceq9BzUddOxuAEQj/lUZx8BPXmw==
+X-Received: by 2002:a17:907:60ca:b0:b28:f64f:2fb2 with SMTP id a640c23a62f3a-b49c3b39042mr27673566b.11.1759429549690;
+        Thu, 02 Oct 2025 11:25:49 -0700 (PDT)
+Received: from [172.17.112.1] ([154.113.118.142])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-b486970b23csm254311866b.61.2025.10.02.11.25.44
+        (version=TLS1 cipher=AES128-SHA bits=128/128);
+        Thu, 02 Oct 2025 11:25:49 -0700 (PDT)
+Message-ID: <68dec3ad.170a0220.1a270b.a656@mx.google.com>
+From: BurnleyFinance <philipsontakashi@gmail.com>
+X-Google-Original-From: "BurnleyFinance" <burnleyfinanceservices@gmail.com>
+Content-Type: text/plain; charset="iso-8859-1"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Description: Mail message body
+Subject: Bestes Angebot
+To: Recipients <burnleyfinanceservices@gmail.com>
+Date: Thu, 02 Oct 2025 19:25:39 +0100
+Reply-To: internationaleburnleyfinancial@gmail.com
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: UNKNOWN
+X-Migadu-Spam-Score: 9.42
+X-Spam-Score: 9.42
+X-Migadu-Queue-Id: 9A626852A4
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: xHGJ7PXFu5hu
+
+Hallo,
+
+Haben Sie eine niedrige Kreditw=FCrdigkeit und finden es schwierig, eine Fi=
+nanzierung bei lokalen Banken oder anderen Finanzierungsinstituten zu erhal=
+ten?
+
+Ben=F6tigen Sie eine Finanzierung aus einem beliebigen Grund, zum Beispiel:
+
+*Finanzierung zur Schuldenkonsolidierung
+*Unternehmensfinanzierung
+*Privatfinanzierung
+*Hauskauffinanzierung
+*Autokauffinanzierung
+*Gewerbefinanzierung
+*Finanzierung kleiner Investitionen
+*Finanzierung gro=DFer Investitionen
+
+Suchen Sie nicht weiter. Wir sind eine zuverl=E4ssige und vertrauensw=FCrdi=
+ge Finanzierungsagentur und ein zuverl=E4ssiger Partner mit einer starken K=
+apitalbasis f=FCr die Finanzierung Ihrer gesch=E4ftlichen und privaten Pl=
+=E4ne. Mit attraktiven Zinsen und einem g=FCnstigen R=FCckzahlungsplan.
+
+F=FCr weitere Informationen antworten Sie uns oder kontaktieren Sie uns unt=
+er <internationaleburnleyfinancial@gmail.com>

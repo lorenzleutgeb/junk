@@ -1,0 +1,105 @@
+Return-Path: <bounces+33322873-8631-lorenz=leutgeb.xyz@em8408.paperjournal.org>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id oDhnBghkLWmMYwEAePqFYg
+	(envelope-from <bounces+33322873-8631-lorenz=leutgeb.xyz@em8408.paperjournal.org>)
+	for <lorenz@leutgeb.xyz>; Mon, 01 Dec 2025 10:46:48 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=paperjournal.org header.s=s1 header.b=7X6a0vm0;
+	spf=pass (aspmx1.migadu.com: domain of "bounces+33322873-8631-lorenz=leutgeb.xyz@em8408.paperjournal.org" designates 159.183.224.108 as permitted sender) smtp.mailfrom="bounces+33322873-8631-lorenz=leutgeb.xyz@em8408.paperjournal.org";
+	dmarc=pass (policy=none) header.from=paperjournal.org
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1764582407; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=HdvX1KokpOR+fYzS+HrpxCNHbKib2PCI+TA/TcxXrjM=;
+	b=vHR2KsssMFicOtAUy9RBzLqDl6VMbS1wlSj9SVqus9D/xBty/5+B5o5NN9NRyu4hCg1vS4
+	SpWg0yIe3RiO+5uGl4M0QUjOzHlp3AcaC+SQ69IR47Iz4itM6OaP44aa51n7bJh1mNcdDm
+	lUOUvPQ2nn9bsTZMsQYl67n0R1BgMYw=
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1764582407; a=rsa-sha256; cv=none;
+	b=hT81U/G8eAuFNWrYw8TwQ6R4NPqq+olwhzZOUAMQDbj57AOm6hqFiGeGi21vUvALdXcNAM
+	Z+asWnjUQvKGHfdTZDFiz0+3JHcJsyv96mWC/MwCyOnCezZZ3h8r6k4kFR5Zh5aBdNj/LS
+	NA6IgplUORAb7wyLFiTWNGhuR/9qgck=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=paperjournal.org header.s=s1 header.b=7X6a0vm0;
+	spf=pass (aspmx1.migadu.com: domain of "bounces+33322873-8631-lorenz=leutgeb.xyz@em8408.paperjournal.org" designates 159.183.224.108 as permitted sender) smtp.mailfrom="bounces+33322873-8631-lorenz=leutgeb.xyz@em8408.paperjournal.org";
+	dmarc=pass (policy=none) header.from=paperjournal.org
+Received: from s.wfbtzhsc.outbound-mail.sendgrid.net (s.wfbtzhsc.outbound-mail.sendgrid.net [159.183.224.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 24F58EBDB1
+	for <lorenz@leutgeb.xyz>; Mon, 01 Dec 2025 10:46:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=paperjournal.org;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	reply-to:to:cc:content-type:date:from:subject:to;
+	s=s1; bh=HdvX1KokpOR+fYzS+HrpxCNHbKib2PCI+TA/TcxXrjM=;
+	b=7X6a0vm04kkgUiIoQHrco7PSfPWIMAhQxZ4rLOjrIkxUnlH4W/goiZJN52I8sWLSDOg1
+	tzbE9M3Grmw55GZtq3IUn+vByElN4UxCWewphiovgcdxFhB9oUGfuot/OLgcYdGHB+i6U4
+	ymiogjUUS/DJWPLd2uEUaKwb9HFxwb4b284HZg7wDqz8yNvY3yQJSdOXb3cRo9IZy9WCRY
+	hJRxs6fZlZvjD87B4sLPEkCyU2/iMnZqcAg27EpoE2jQz3sCOmpzYHjGRktYdGYxskefeF
+	kSOU+GTyyP+jtRnY1muxu4nhaD/N78mBHnRcWC5roZWnLhkBYO6z5mZmlbdhMz8w==
+Received: by recvd-7f4fb8995-rgjpj with SMTP id recvd-7f4fb8995-rgjpj-1-692D63FB-23
+	2025-12-01 09:46:35.630526738 +0000 UTC m=+15526962.739341176
+Received: from MzMzMjI4NzM (unknown)
+	by geopod-ismtpd-3 (SG) with HTTP
+	id mtJ1ShARSkyo2Q1Fm39DBA
+	Mon, 01 Dec 2025 09:46:35.547 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=us-ascii
+Date: Mon, 01 Dec 2025 09:46:35 +0000 (UTC)
+From: Cindy Shen <mmbd@paperjournal.org>
+Mime-Version: 1.0
+Message-ID: <mtJ1ShARSkyo2Q1Fm39DBA@geopod-ismtpd-3>
+Subject: ATLAS: Automated Amortised Complexity Analysis of Self-adjusting Data
+ Structures
+Reply-To: Cindy Shen <mmbd@mmbdconf.org>
+X-SG-EID: 
+ =?us-ascii?Q?u001=2ESAzmzJhacbFwhOsr4eP1RyEhnWUfRPNX158CzG5453iELbz4FhQv5uWdK?=
+ =?us-ascii?Q?yiLiIFhcH=2FJTax0uikjy5b24mpvwcisp5224gyj?=
+ =?us-ascii?Q?oALcopcoluOhjNvu9wykS96xUu6wwtY54WMyw2n?=
+ =?us-ascii?Q?c65KAX5sYGgZmFERpCGcgMjlLqlzpGn9MYO8NqH?=
+ =?us-ascii?Q?Gsdb7BRDpk5okz+lZOf5b97ZGkZfGJs8FzMYaFO?=
+ =?us-ascii?Q?QxOyK0DxpalQUai=2FlJibz0=3D?=
+To: "L. Leutgeb" <lorenz@leutgeb.xyz>
+X-Entity-ID: u001.Wz1vxG4O99XtfI6d80gVtg==
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 2.67
+X-Spam-Score: 2.67
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Queue-Id: 24F58EBDB1
+X-TUID: dr0Zk7eHiqWM
+
+Dear Dr. L. Leutgeb,<br/><br/>The 7th International Conference on Modern Ma=
+nagement based on Big Data (MMBD2026)(https://www.mmbdconf.org/) is to be h=
+eld during July 15-18, 2026 in Matsue, Japan.<br/>Considering your paper "A=
+TLAS: Automated Amortised Complexity Analysis of Self-adjusting Data Struct=
+ures" is related to our conference, we welcome you to submit original, unpu=
+blished papers in related fields for publication.<br/>Accepted full papers =
+will be published in the upcoming MMBD 2026 conference proceedings indexed =
+by EI Compendex, Scopus, ACM Digital Library, Google Scholar, etc. Selected=
+ excellent papers will be recommended to ISI reputed journals.<br/>It will =
+be our great honour if you can attend MMBD2026 in Matsue, Japan and share y=
+our past or new research findings.<br/><br/>Kind Regards.<br/>Ms. Cindy She=
+n<br/>Conference Secretary<br/><p><a href=3D"https://u33322873.ct.sendgrid.=
+net/ls/click?upn=3Du001.q-2F2LwB0l74XNNZXYUJntYivtozPDONK9QtLnmp-2FSWqXgNWz=
+y5HtJvQcS3e9i8Lu3nUMAgxr6QErCy1PocD2yKGxWxMRuP4SZCIS29dI63V3DV6-2BjGWmOwrzX=
+QbMY9NuIqAiv_cC9M6V182ABMXlSOMGje083pB6ibV6zF2avaJ06cj9Je0yhQM2UlkkhDJq8f9Y=
+XwMnEPzJOzY9Z1h5Ay-2FL2sdY1-2FIBUfzsfZHB9vwaVnJVoKbjb4mMFfFwUoy-2FJUaW-2BDy=
+dP5l6NXnA0qPxyJ-2FsA6kqlb7LuDsPGURBCCL0GcmSCm-2B5R49NUSmFRN7v37pdg9fZLqH2sB=
+ELMME6X-2BmTqXfg-3D-3D"> Click here to Unsubscribe </a></p><img src=3D"http=
+s://u33322873.ct.sendgrid.net/wf/open?upn=3Du001.M68e79LP-2BQBDT7BcrdViaowd=
+WGYSasjcVNX6anFODhSbvz9KZxxk86WRic-2Bv9kCNLKBYf7-2BbB1DzPDwT0lNEEZUT01WRwCa=
+ruV6X66246KAGzi4b7NYRoVUI-2BxgSmMeQFPyZPjWLqdFpwDBf-2BV5y7yN30-2Fmst0ipaQIS=
+Iqfym6Lxdmk-2F40NygATmgTDZiJyLrJsk3CJTd8TdsIq6A1URSQ-3D-3D" alt=3D"" width=
+=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !=
+important;border-width:0 !important;margin-top:0 !important;margin-bottom:0=
+ !important;margin-right:0 !important;margin-left:0 !important;padding-top:=
+0 !important;padding-bottom:0 !important;padding-right:0 !important;padding=
+-left:0 !important;"/>

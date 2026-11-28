@@ -1,0 +1,221 @@
+Return-Path: <adellys.r@pic.mg>
+Received: from zak ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id QA4bNzMrIWqCVAQAQ6f/oA:P1
+	(envelope-from <adellys.r@pic.mg>); Thu, 04 Jun 2026 09:37:24 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id QA4bNzMrIWqCVAQAQ6f/oA
+	(envelope-from <adellys.r@pic.mg>); Thu, 04 Jun 2026 09:37:23 +0200
+Received: from mail.pic.mg ([102.16.80.54]:50584)
+	by juno.mpi-klsb.mpg.de (envelope-from <adellys.r@pic.mg>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wV2di-00000005kx7-3ClQ;
+	Thu, 04 Jun 2026 09:37:23 +0200
+Received: from localhost (localhost [127.0.0.1])
+	by mail.pic.mg (Postfix) with ESMTP id 54D2BC0917F;
+	Thu,  4 Jun 2026 09:53:59 +0300 (EAT)
+Received: from mail.pic.mg ([127.0.0.1])
+	by localhost (mail.pic.mg [127.0.0.1]) (amavisd-new, port 10032)
+	with ESMTP id l7JqY_G8tQ6l; Thu,  4 Jun 2026 09:53:58 +0300 (EAT)
+Received: from localhost (localhost [127.0.0.1])
+	by mail.pic.mg (Postfix) with ESMTP id D6F02C09296;
+	Thu,  4 Jun 2026 09:53:57 +0300 (EAT)
+X-Notes-Item: [BBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_FIVE  HAS_XOIP  MIME_GOOD  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  ASN  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  MISSING_TO  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_FROM_DOM  REPLYTO_DN_EQ_FROM_DN  RCVD_TLS_LAST  ABUSE_FROM_INJECTOR  RECEIVED_HELO_LOCALHOST  R_DKIM_ALLOW  FREEMAIL_REPLYTO_NEQ_FROM  GREYLIST  SUSPICIOUS_AUTH_ORIGIN  FAKE_REPLY  ARC_NA  MIME_TRACE  FREEMAIL_REPLYTO  BAYES_SPAM  HAS_REPLYTO                                
+    [XXXX] RCVD_IN_MSPIKE_H2 DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_50 MISSING_HEADERS FREEMAIL_REPLYTO_END_DIGIT HTML_MESSAGE REPLYTO_WITHOUT_TO_CC FREEMAIL_FORGED_REPLYTO ;
+    name=$DNSBLSite
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.pic.mg D6F02C09296
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pic.mg;
+	s=B9C2CF24-F138-11F0-900C-B62D2EDA779F; t=1780556038;
+	bh=v2Ce4uBrfzO2+qVMuCgtgSYptUds/gizi2QTAIaKgGE=;
+	h=Date:From:Message-ID:MIME-Version;
+	b=XnjmUuLXf2kDV0Tf8yn8WMlhxQJ6hXy7zHiz0D7AASF93wcsUlT8Kh/xik/sF5eHT
+	 A+2DizeREKIoHchZhbUE5sSJpPIftJahhxBwntCMp+oaTcoMgLxtIanJuew/aaPF6N
+	 GfvOvmV3tK6ncVW135pAwG2U5Qaf2bFmEiTDvXCvMk/1OkMBypNUU3xAStO1dVmM69
+	 J4sdtTEOxq6YxPH+XWqZX+3DKEz9F+vXhQPqDHQBSXRV1cf9/z+HCQZ/SM+PaMMXJd
+	 343gQKY5srXxcne7vBPGYulTxfMVILpjR5G1qgtBGTLMHIn0o7AFb6hBXj+hn6qpQB
+	 tpizNikTU3yNw==
+Received: from mail.pic.mg ([127.0.0.1])
+	by localhost (mail.pic.mg [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id H3a2F0dmGE0j; Thu,  4 Jun 2026 09:53:57 +0300 (EAT)
+Received: from mail.pic.mg (mail.pic.mg [102.16.80.54])
+	by mail.pic.mg (Postfix) with ESMTP id 35932C09290;
+	Thu,  4 Jun 2026 09:53:52 +0300 (EAT)
+Date: Thu, 4 Jun 2026 09:53:52 +0300 (EAT)
+From: Yuri Du Preez <adellys.r@pic.mg>
+Reply-To: Yuri Du Preez <yuridupreez111@gmail.com>
+Message-ID: <1113459845.362826.1780556032128.JavaMail.zimbra@pic.mg>
+Subject: Re:
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="=_3c506cfc-aed1-4a1d-85ec-cc88f2680f57"
+X-Originating-IP: [102.16.80.54]
+X-Mailer: Zimbra 9.0.0_ZEXTRAS_20221203 (ZimbraWebClient - GC148 (Win)/9.0.0_ZEXTRAS_20221203)
+Thread-Index: SASNcy7icRI1MYquJC6PXoxnMzaUZQ==
+Thread-Topic: 
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 7.0 (+++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_FIVE(0.00)
+ Symbol: HAS_XOIP(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: MISSING_TO(2.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: REPLYTO_DN_EQ_FROM_DN(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: ABUSE_FROM_INJECTOR(2.00)
+ Symbol: RECEIVED_HELO_LOCALHOST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: FREEMAIL_REPLYTO_NEQ_FROM(2.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: SUSPICIOUS_AUTH_ORIGIN(0.00)
+ Symbol: FAKE_REPLY(1.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(0.02)
+ Symbol: HAS_REPLYTO(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_FIVE(0.00); Message has 5-7 Received headers [6]
+ X-Symbol: HAS_XOIP(0.00); Has X-Originating-IP header
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [102.16.80.54:from]
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+mx]
+ X-Symbol: ASN(0.00) [asn:37054, ipnet:102.16.64.0/18, country:MG]
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [pic.mg:+]
+ X-Symbol: MISSING_TO(2.00); To header is missing
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [pic.mg, reject]
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: REPLYTO_DN_EQ_FROM_DN(0.00); Reply-To display name matches From
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: ABUSE_FROM_INJECTOR(2.00); Message is sent from a suspicios origin and showing signs of abuse, likely spam injected in compromised account
+ X-Symbol: RECEIVED_HELO_LOCALHOST(0.00); Localhost HELO seen in Received header
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [pic.mg:s=B9C2CF24-F138-11F0-900C-B62D2EDA779F]
+ X-Symbol: FREEMAIL_REPLYTO_NEQ_FROM(2.00); Reply-To is a Freemail address and it not match From header or SMTP From, also From is not another Freemail
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: SUSPICIOUS_AUTH_ORIGIN(0.00); Message authenticated, but from a suspicios origin (potentially an injector)
+ X-Symbol: FAKE_REPLY(1.00); Fake reply
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FREEMAIL_REPLYTO(0.00); Reply-To is a Freemail address [gmail.com]
+ X-Symbol: BAYES_SPAM(0.02); Message probably spam, probability:  [51.28%]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [yuridupreez111@gmail.com]
+ Message-ID: 1113459845.362826.1780556032128.JavaMail.zimbra@pic.mg
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [102.16.80.54 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.8 BAYES_50 BODY: Bayes spam probability is 40 to 60%
+ *      [score: 0.5000]
+ *  1.0 MISSING_HEADERS Missing To: header
+ *  0.2 FREEMAIL_REPLYTO_END_DIGIT Reply-To freemail username ends in digit
+ *      [yuridupreez111(at)gmail.com]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.6 REPLYTO_WITHOUT_TO_CC No description available.
+ *  2.1 FREEMAIL_FORGED_REPLYTO Freemail in Reply-To, but not From
+ -------------------------------------------------------------------------------
+ * 04.5 Total Score
+X-Spam-MPI-Level: [BBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_FIVE  HAS_XOIP  MIME_GOOD  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  ASN  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  MISSING_TO  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_FROM_DOM  REPLYTO_DN_EQ_FROM_DN  RCVD_TLS_LAST  ABUSE_FROM_INJECTOR  RECEIVED_HELO_LOCALHOST  R_DKIM_ALLOW  FREEMAIL_REPLYTO_NEQ_FROM  GREYLIST  SUSPICIOUS_AUTH_ORIGIN  FAKE_REPLY  ARC_NA  MIME_TRACE  FREEMAIL_REPLYTO  BAYES_SPAM  HAS_REPLYTO                                
+    [XXXX] RCVD_IN_MSPIKE_H2 DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_50 MISSING_HEADERS FREEMAIL_REPLYTO_END_DIGIT HTML_MESSAGE REPLYTO_WITHOUT_TO_CC FREEMAIL_FORGED_REPLYTO 
+X-MPI-Decontamination: B9A34FF0F0F5629577FACCC900B0DC10F87C551F
+X-TUID: j10l+NRWjw6n
+
+--=_3c506cfc-aed1-4a1d-85ec-cc88f2680f57
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+DRINGENDE KONTO=C3=84NDERUNG=20
+
+Ich bin Yuri Du Preez, der neu ernannte Direktor f=C3=BCr Rechtsangelegenhe=
+iten, Sicherheit und Ermittlungen des IWF in New York, USA. Der Pr=C3=A4sid=
+ent der Vereinigten Staaten und der US-Au=C3=9Fenminister haben mich beauft=
+ragt, ausstehende Zahlungen an US-B=C3=BCrger, ausl=C3=A4ndische Beg=C3=BCn=
+stigte und Betrugsopfer weltweit zu untersuchen.=20
+
+Diese Initiative wurde aufgrund von Unregelm=C3=A4=C3=9Figkeiten und der Un=
+f=C3=A4higkeit von Banken weltweit ergriffen, Gelder auf die korrekten Empf=
+=C3=A4ngerkonten zu =C3=BCberweisen. Es wurde festgestellt, dass einige Dir=
+ektoren verschiedener Organisationen ausstehende Zahlungen an Beg=C3=BCnsti=
+gte auf andere Konten ihrer Wahl umleiten. Im Zuge unserer Untersuchung hab=
+e ich herausgefunden, dass ein Konto angegeben wurde, um Ihre Gelder auf ei=
+n Bankkonto in Zypern umzuleiten. Nachfolgend finden Sie das angegebene Kon=
+to. Ich bitte Sie, zu best=C3=A4tigen, ob Sie =C3=BCber diese neue Entwickl=
+ung informiert sind, da wir die Zahlung in K=C3=BCrze auf das unten genannt=
+e Konto =C3=BCberweisen werden.=20
+
+Name des Beg=C3=BCnstigten: George Nikolaou=20
+Bank: National Bank of Greece (Zypern)=20
+Adresse: Makarios Avenue 86, Filiale 541, 3506 Limassol, Zypern=20
+SWIFT-Code: ETHNCY2N541=20
+IBAN: CY81006005410000005413367487=20
+
+Das Finanzministerium hat eine Zahlungsanweisung zur sofortigen Auszahlung =
+Ihrer Zahlung auf das oben genannte Bankkonto erteilt. Ohne Ihre Best=C3=A4=
+tigung k=C3=B6nnen wir die Zahlung nicht genehmigen oder veranlassen. D=C3=
+=BCrfen wir die =C3=9Cberweisung an den Beg=C3=BCnstigten George Nikolaou, =
+Bankkonto in Zypern, veranlassen?=20
+
+Ich erwarte Ihre umgehende Antwort.=20
+
+Yuri Du Preez=20
+Berater, Rechtsangelegenheiten, Sicherheit und Ermittlungen=20
+IWF=20
+
+--=_3c506cfc-aed1-4a1d-85ec-cc88f2680f57
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><div style=3D"font-family: arial, helvetica, sans-serif; font-s=
+ize: 12pt; color: #000000"><div><div>DRINGENDE KONTO=C3=84NDERUNG</div><div=
+><br></div><div>Ich bin Yuri Du Preez, der neu ernannte Direktor f=C3=BCr R=
+echtsangelegenheiten, Sicherheit und Ermittlungen des IWF in New York, USA.=
+ Der Pr=C3=A4sident der Vereinigten Staaten und der US-Au=C3=9Fenminister h=
+aben mich beauftragt, ausstehende Zahlungen an US-B=C3=BCrger, ausl=C3=A4nd=
+ische Beg=C3=BCnstigte und Betrugsopfer weltweit zu untersuchen.</div><div>=
+<br></div><div>Diese Initiative wurde aufgrund von Unregelm=C3=A4=C3=9Figke=
+iten und der Unf=C3=A4higkeit von Banken weltweit ergriffen, Gelder auf die=
+ korrekten Empf=C3=A4ngerkonten zu =C3=BCberweisen. Es wurde festgestellt, =
+dass einige Direktoren verschiedener Organisationen ausstehende Zahlungen a=
+n Beg=C3=BCnstigte auf andere Konten ihrer Wahl umleiten. Im Zuge unserer U=
+ntersuchung habe ich herausgefunden, dass ein Konto angegeben wurde, um Ihr=
+e Gelder auf ein Bankkonto in Zypern umzuleiten. Nachfolgend finden Sie das=
+ angegebene Konto. Ich bitte Sie, zu best=C3=A4tigen, ob Sie =C3=BCber dies=
+e neue Entwicklung informiert sind, da wir die Zahlung in K=C3=BCrze auf da=
+s unten genannte Konto =C3=BCberweisen werden.</div><div><br></div><div>Nam=
+e des Beg=C3=BCnstigten: George Nikolaou</div><div>Bank: National Bank of G=
+reece (Zypern)</div><div>Adresse: Makarios Avenue 86, Filiale 541, 3506 Lim=
+assol, Zypern</div><div>SWIFT-Code: ETHNCY2N541</div><div>IBAN: CY810060054=
+10000005413367487</div><div><br></div><div>Das Finanzministerium hat eine Z=
+ahlungsanweisung zur sofortigen Auszahlung Ihrer Zahlung auf das oben genan=
+nte Bankkonto erteilt. Ohne Ihre Best=C3=A4tigung k=C3=B6nnen wir die Zahlu=
+ng nicht genehmigen oder veranlassen. D=C3=BCrfen wir die =C3=9Cberweisung =
+an den Beg=C3=BCnstigten George Nikolaou, Bankkonto in Zypern, veranlassen?=
+</div><div><br></div><div>Ich erwarte Ihre umgehende Antwort.</div><div><br=
+></div><div>Yuri Du Preez</div><div>Berater, Rechtsangelegenheiten, Sicherh=
+eit und Ermittlungen</div><div>IWF</div></div></div></body></html>
+--=_3c506cfc-aed1-4a1d-85ec-cc88f2680f57--

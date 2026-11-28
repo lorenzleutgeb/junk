@@ -1,0 +1,886 @@
+Return-Path: <010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000@send.icecet.com>
+Delivered-To: lorenz
+Received: from sam.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id yK2UOBVfxGq3DTEA2bMhGA:P1
+	(envelope-from <010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000@send.icecet.com>)
+	for <lorenz>; Tue, 06 Oct 2026 04:38:14 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam.mpi-klsb.mpg.de with LMTPS
+	id yK2UOBVfxGq3DTEA2bMhGA
+	(envelope-from <010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000@send.icecet.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Tue, 06 Oct 2026 04:38:14 +0200
+Received: from a9-91.smtp-out.amazonses.com ([54.240.9.91]:37979)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000@send.icecet.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1xDv4D-00000003lsR-3VhW
+	for lorenz@mpi-inf.mpg.de;
+	Tue, 06 Oct 2026 04:38:13 +0200
+X-Notes-Item: [B]   FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  TO_DN_NONE  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  MIME_HTML_ONLY  R_SPF_ALLOW  ONCE_RECEIVED  REDIRECTOR_URL  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  SUBJ_EXCESS_QP  REDIRECTOR_FALSE  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  BAYES_HAM  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  DWL_DNSWL_NONE                                 
+    [HH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_VALID_AU DKIM_VALID DKIM_SIGNED BAYES_00 MIME_HTML_ONLY HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=yj6udcypoes7gz3mlosjc6bhqem5ory4; d=icecet.com; t=1791254287;
+	h=Reply-To:Message-ID:From:To:Subject:Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mXW1iudwnU/vGUykjmVfy6SvnpFk3sZ3Y6nGGKdOoxk=;
+	b=JxZ8ecSHz0rEtFH5mGGrnTJkTJQaSe45mq4ciOF1LPleJeGtend20NKp+OETuHuK
+	9RO+9ztLAq54kjabZPgTdqPh2Znue+6wFM0g1yerHXKmRVQU6egwis1AiOYL+4zaMrm
+	9dgIG9OyWuZGztKA6KRqbk2nnacAH81TT229zgGtULrHEerdakchwlimdKiap73be1b
+	KxyabIU9oO5jqY6uwY945Sz4bd2trFxW+T4TcDfxHxPFoIMetoyuIOWd85z+6hlBZj0
+	1dmd2AH3g7t4cNxG+ulr5C3ZYkJRHNGstx4qpXhdTwxVy8cV2dapo4FJJqxEsPUQWJ8
+	kLSADltNOw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1791254287;
+	h=Reply-To:Message-ID:From:To:Subject:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=mXW1iudwnU/vGUykjmVfy6SvnpFk3sZ3Y6nGGKdOoxk=;
+	b=QYOxkp9pRfe1Bl4/ARiwJWvMfICEQCLTLpdx5W7jvyxIWSTyH2bwzBX3j4yIZUuA
+	pGmo/iMIj6VBbgR4/OdAZTp1iCsvbRnO0ryFXYLHQTmDY/YKDvbnONzaMQhgv2qe65j
+	uxMbKN8M61FfybrGPFX6HJQkH1lFxJIBscXQZP3c=
+Reply-To: info@icecet.com
+Message-ID: <010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000@email.amazonses.com>
+From: ICECET 2027 <info@icecet.com>
+To: lorenz@mpi-inf.mpg.de
+Subject: =?windows-1254?Q?ICECET-SEOUL_conference_with_IEEE_and_SCOPUS_publication_chance?=
+Date: Tue, 6 Oct 2026 02:38:07 +0000
+MIME-Version: 1.0
+Content-Type: text/html;
+	charset="windows-1254"
+Content-Transfer-Encoding: quoted-printable
+Feedback-ID: ::1.us-east-1.05y5vyE3xZ3ZIy5tJeIF6SvBl7QE1yr1s5tJqPaq9s0=:AmazonSES
+X-SES-Outgoing: 2026.10.06-54.240.9.91
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.0 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: NEURAL_HAM(-0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ONCE_RECEIVED(0.20)
+ Symbol: REDIRECTOR_URL(0.00)
+ Symbol: ASN(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: SUBJ_EXCESS_QP(1.20)
+ Symbol: REDIRECTOR_FALSE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: BAYES_HAM(-0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: MPI_APONL_SENDER(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [info@icecet.com, 010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000@send.icecet.com]
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: NEURAL_HAM(-0.00); Neural network HAM [-1.000]
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [54.240.9.91:from]
+ X-Symbol: MIME_HTML_ONLY(0.20); Message has only an HTML part
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:54.240.0.0/18]
+ X-Symbol: ONCE_RECEIVED(0.20); One received header in a message
+ X-Symbol: REDIRECTOR_URL(0.00); The presence of a redirector in the mail [awstrack.me]
+ X-Symbol: ASN(0.00) [asn:14618, ipnet:54.240.8.0/21, country:US]
+ X-Symbol: RCVD_COUNT_ONE(0.00); Message has one Received header [1]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: SUBJ_EXCESS_QP(1.20); Subject header is unnecessarily encoded in quoted-printable
+ X-Symbol: REDIRECTOR_FALSE(0.00); Phishing exclusion symbol for known redirectors [icecet.com->awstrack.me:awstrack.me]
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [icecet.com:+, amazonses.com:+]
+ X-Symbol: RCVD_TLS_ALL(0.00); All hops used encrypted transports
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [icecet.com, quarantine]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: BAYES_HAM(-0.00); Message probably ham, probability:  [38.91%]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [icecet.com:s=yj6udcypoes7gz3mlosjc6bhqem5ory4, amazonses.com:s=224i4yxa5dv7c2xz3womw6peuasteono]
+ X-Symbol: MPI_APONL_SENDER(0.00); contains possible apothekenspam sender
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:~]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [info@icecet.com, 010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000@send.icecet.com]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [54.240.9.91:from]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [info@icecet.com]
+ X-Symbol: DWL_DNSWL_NONE(0.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, no trust [amazonses.com:dkim]
+ Message-ID: 010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000@email.amazonses.com
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [54.240.9.91 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [54.240.9.91 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -2.9 Total Score
+X-Spam-MPI-Level: [B]   FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  TO_DN_NONE  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  MIME_HTML_ONLY  R_SPF_ALLOW  ONCE_RECEIVED  REDIRECTOR_URL  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  SUBJ_EXCESS_QP  REDIRECTOR_FALSE  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  BAYES_HAM  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  DWL_DNSWL_NONE                                 
+    [HH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_VALID_AU DKIM_VALID DKIM_SIGNED BAYES_00 MIME_HTML_ONLY HTML_MESSAGE 
+X-MPI-Decontamination: 530E994BF754AA4AFD3104A365A2198DC3EDF9BB
+X-TUID: 2GAY1poQr43x
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dwin=
+dows-1254">
+=09<title>IEEE International Conference on</title>
+</head>
+<body>
+<center>
+<table border=3D"0" width=3D"650">
+=09<tbody>
+
+=09=09<tr>
+=09=09=09<td style=3D"FONT-SIZE: 12px; FONT-FAMILY: Verdana, Geneva, sans-s=
+erif"=20
+   ><font size=3D3 face=3DArial><img border=3D0 alt=3D"" src=3D"https://www=
+.icecet.com/assets/img/post/banner800.jpg" ></font></td>
+=09=09</tr>
+=09=09<tr>
+=09=09=09<td>
+=09=09=09<p align=3D"center"><font color=3D"#0000ff" face=3D"Arial" size=3D=
+"5"><strong>ICECET 2027</strong></font></p>
+
+=09=09=09<p align=3D"center"><font face=3DArial><font size=3D"5"=20
+     ><b>IEEE International Conference=20
+      on <br>    Electrical, Computer and Energy Technologies</b></font><br=
+ >
+=09=09=09<br=20
+      >
+=09=09=09<font color=3D#000000=20
+     ><b><a href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.icecet.com/1/010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000=
+000/nTP2Ff_60KFeCiFPEOsZ4CGm2Ck=3D473">www.icecet.com</a></b></font><br=20
+      >
+=09=09=09<br ><b>9-12&nbsp;July 2027</b><br ><b>  Seoul,  South Korea</b></=
+font></p>
+      <p align=3Dleft><font color=3D#000000><font face=3DArial>If you no lo=
+nger wish to receive=20
+      emails from us, please </font>  =20
+               =20
+              <a=20
+      href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.e=
+cer.org%2Fmail-unsubscribe%2Funsubscribe.php%3Fid=3DFFC6285F038FC722/1/0100=
+01a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000/xucvBMST6or5VqZYqW=
+mmNhp8KNs=3D473"><font=20
+      face=3DArial>unsubscribe</font></a><font face=3DArial>.</font></font>=
+</p>
+      <p><font face=3DArial>Dear Esteemed Researchers and=20
+      Colleagues,</font></p>
+      <div aria-busy=3Dfalse id=3Dmodel-response-message-contentr_e71b6d01a=
+38287cd=20
+      aria-live=3Dpolite=20
+      class=3D"markdown markdown-main-panel md-content enable-luminous-fast=
+-follows enable-updated-hr-color"=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: block; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; PA=
+DDING-RIGHT: 0px; VISIBILITY: visible; --animation-duration: 400ms; --fade-=
+animation-function: ease-out; animation: auto ease 0s 1 normal none running=
+ none; appearance: none; inset: auto; columns: auto; contain: none; contain=
+er: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1 auto; fl=
+ex-direction: row; gap: normal; hyphens: manual; interactivity: auto; isola=
+tion: auto; marker: none; mask: none; offset: normal; opacity: 1; order: 0;=
+ overlay: none; page: auto; perspective: none; r: 0px; resize: none; rotate=
+: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: none; speak: =
+normal; stroke: none; transform: none; transition: all; translate: none; x:=
+ 0px; y: 0px'=20
+      dir=3D"ltr" _ngcontent-ng-c1295428466=3D"" inline-copy-host=3D"">
+      <div=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: block; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; PA=
+DDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal non=
+e running none; appearance: none; inset: auto; columns: auto; contain: none=
+; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1=
+ auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: au=
+to; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1; =
+order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: non=
+e; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: none=
+; speak: normal; stroke: none; transform: none; transition: all; translate:=
+ none; x: 0px; y: 0px'>We=20
+      are delighted to announce the <b=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      data-path-to-node=3D"2" data-index-in-node=3D"33">7th</b> edition of =
+the=20
+      International Conference on Electrical, Computer and Energy Technolog=
+ies=20
+      (ICECET 2027), scheduled to be held from <b=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      data-path-to-node=3D"2" data-index-in-node=3D"161">9th to 12th July 2=
+027</b>=20
+      in the vibrant city of <b=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      data-path-to-node=3D"2" data-index-in-node=3D"206">Seoul, South Korea=
+</b>. The=20
+      first <b=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      data-path-to-node=3D"2" data-index-in-node=3D"236">six</b> editions w=
+ere=20
+      performed successfully from <b=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      data-path-to-node=3D"2" data-index-in-node=3D"282">2021 to 2026</b>, =
+in Cape=20
+      Town, Prague, Cape Town, Sydney, Paris, and&nbsp;Rome=20
+      respectively.</div><br>
+      <div=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: block; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; PA=
+DDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal non=
+e running none; appearance: none; inset: auto; columns: auto; contain: none=
+; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1=
+ auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: au=
+to; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1; =
+order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: non=
+e; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: none=
+; speak: normal; stroke: none; transform: none; transition: all; translate:=
+ none; x: 0px; y: 0px'><b=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      data-path-to-node=3D"3" data-index-in-node=3D"0">ICECET 2027</b> will=
+ be held=20
+      both face-to-face and online. Participants can make their presentatio=
+ns=20
+      online.</div><br>
+      <div=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: block; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; PA=
+DDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal non=
+e running none; appearance: none; inset: auto; columns: auto; contain: none=
+; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1=
+ auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: au=
+to; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1; =
+order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: non=
+e; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: none=
+; speak: normal; stroke: none; transform: none; transition: all; translate:=
+ none; x: 0px; y: 0px'>All=20
+      registered and presented papers will be submitted for inclusion into =
+IEEE=20
+      Xplore. All accepted papers and presented during the conference will =
+be=20
+      published in the conference proceedings and submitted for inclusion i=
+n=20
+      IEEE Xplore Digital Library. IEEE reserves the right to exclude a pap=
+er=20
+      from distribution after the conference (e.g., by not including it in =
+IEEE=20
+      Xplore) if the paper is not presented at the conference.</div><br>
+      <div=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: block; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; PA=
+DDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal non=
+e running none; appearance: none; inset: auto; columns: auto; contain: none=
+; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1=
+ auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: au=
+to; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1; =
+order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: non=
+e; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: none=
+; speak: normal; stroke: none; transform: none; transition: all; translate:=
+ none; x: 0px; y: 0px'><b=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      data-path-to-node=3D"5" data-index-in-node=3D"0">ICECET 2021, 2022, 2=
+023,=20
+      2024, 2025 and 2026</b> papers have been published in <a=20
+      href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2F%2Fieeex=
+plore.ieee.org%2Fxpl%2Fconhome%2F1844924%2Fall-proceedings/1/010001a10f1355=
+39-42042991-2d06-4f6b-8386-e0487f29230d-000000/GrCkqJjaSb9Jwr5JQkk7Hj67gWg=
+=3D473">IEEE=20
+      Xplore</a>        and=20
+      indexed by EI and Scopus. </div><br>
+      <div=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: block; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; PA=
+DDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal non=
+e running none; appearance: none; inset: auto; columns: auto; contain: none=
+; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1=
+ auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: au=
+to; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1; =
+order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: non=
+e; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: none=
+; speak: normal; stroke: none; transform: none; transition: all; translate:=
+ none; x: 0px; y: 0px'>You=20
+      can organize a special session during the conference. If you can find=
+ at=20
+      least 5 registered participants for your special session, you will no=
+t pay=20
+      a registration fee.</div><br>
+      <div=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: block; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; PA=
+DDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal non=
+e running none; appearance: none; inset: auto; columns: auto; contain: none=
+; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1=
+ auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: au=
+to; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1; =
+order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: non=
+e; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: none=
+; speak: normal; stroke: none; transform: none; transition: all; translate:=
+ none; x: 0px; y: 0px'><span=20
+      class=3D"citation-145 citation-146 citation-end-146"=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'>ICECET=20
+      2027 serves as a premier platform for researchers, academicians, and=
+=20
+      industry experts to exchange knowledge and present their latest=20
+      advancements in electrical engineering, computer science, and energy=
+=20
+      technologies. This conference offers a unique opportunity to showcase=
+=20
+      cutting-edge research, e<source-footnote=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      ng-version=3D"0.0.0-PLACEHOLDER" _nghost-ng-c3172605665=3D""><sup=20
+      class=3Dsuperscript=20
+      style=3D'FONT-SIZE: 16px !important; CURSOR: auto; BORDER-TOP: rgb(68=
+,71,70) 0px; FONT-FAMILY: "Google Sans Text", sans-serif !important; BORDER=
+-RIGHT: rgb(68,71,70) 0px; BACKGROUND: none transparent scroll repeat 0% 0%=
+; BORDER-BOTTOM: rgb(68,71,70) 0px; POSITION: relative; ZOOM: 1; FLOAT: non=
+e; COLOR: rgb(68,71,70); OUTLINE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION=
+: ltr; PADDING-TOP: 0px; CONTENT: normal; OUTLINE-STYLE: none; PADDING-LEFT=
+: 0px; CLEAR: none; FILTER: none; BORDER-LEFT: rgb(68,71,70) 0px; ORPHANS: =
+2; WIDOWS: 2; MARGIN: 0px; DISPLAY: inline-flex; OUTLINE-COLOR: rgb(68,71,7=
+0); LINE-HEIGHT: 1.15 !important; PADDING-RIGHT: 0px; VISIBILITY: visible; =
+animation: auto ease 0s 1 normal none running none; appearance: none; inset=
+: -10px 2px 10px -2px; columns: auto; contain: none; container: none; cx: 0=
+px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1 auto; flex-direction: r=
+ow; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; mar=
+ker: none; mask: none; offset: normal; opacity: 1; order: 0; overlay: none;=
+ page: auto; perspective: none; r: 0px; resize: none; rotate: none; rule: 3=
+px rgb(68, 71, 70); rx: auto; ry: auto; scale: none; speak: normal; stroke:=
+ none; transform: none; transition: all; translate: none; x: 0px; y: 0px; b=
+ackground-size: auto; background-origin: padding-box; background-clip: bord=
+er-box'=20
+      _ngcontent-ng-c3172605665=3D"" data-turn-source-index=3D"1"><!----></=
+sup>ngage=20
+      in stimulating discussions, and network with peers from around the=20
+      globe.<source-footnote=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      ng-version=3D"0.0.0-PLACEHOLDER" _nghost-ng-c3172605665=3D""><sup=20
+      class=3Dsuperscript=20
+      style=3D'FONT-SIZE: 16px !important; CURSOR: auto; BORDER-TOP: rgb(68=
+,71,70) 0px; FONT-FAMILY: "Google Sans Text", sans-serif !important; BORDER=
+-RIGHT: rgb(68,71,70) 0px; BACKGROUND: none transparent scroll repeat 0% 0%=
+; BORDER-BOTTOM: rgb(68,71,70) 0px; POSITION: relative; ZOOM: 1; FLOAT: non=
+e; COLOR: rgb(68,71,70); OUTLINE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION=
+: ltr; PADDING-TOP: 0px; CONTENT: normal; OUTLINE-STYLE: none; PADDING-LEFT=
+: 0px; CLEAR: none; FILTER: none; BORDER-LEFT: rgb(68,71,70) 0px; ORPHANS: =
+2; WIDOWS: 2; MARGIN: 0px; DISPLAY: inline-flex; OUTLINE-COLOR: rgb(68,71,7=
+0); LINE-HEIGHT: 1.15 !important; PADDING-RIGHT: 0px; VISIBILITY: visible; =
+animation: auto ease 0s 1 normal none running none; appearance: none; inset=
+: -10px 2px 10px -2px; columns: auto; contain: none; container: none; cx: 0=
+px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1 auto; flex-direction: r=
+ow; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; mar=
+ker: none; mask: none; offset: normal; opacity: 1; order: 0; overlay: none;=
+ page: auto; perspective: none; r: 0px; resize: none; rotate: none; rule: 3=
+px rgb(68, 71, 70); rx: auto; ry: auto; scale: none; speak: normal; stroke:=
+ none; transform: none; transition: all; translate: none; x: 0px; y: 0px; b=
+ackground-size: auto; background-origin: padding-box; background-clip: bord=
+er-box'=20
+      _ngcontent-ng-c3172605665=3D""=20
+      data-turn-source-index=3D"2"><!----></sup></source-footnote></source-=
+footnote></span>=20
+<!----><source-inline-chip class=3Dng-star-inserted=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: relative; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUT=
+LINE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CON=
+TENT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: =
+none; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; D=
+ISPLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important;=
+ PADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal =
+none running none; appearance: none; inset: 0px; columns: auto; contain: no=
+ne; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0=
+ 1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: =
+auto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1=
+; order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: n=
+one; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: no=
+ne; speak: normal; stroke: none; transform: none; transition: all; translat=
+e: none; x: 0px; y: 0px'=20
+      _ngcontent-ng-c80278984=3D"" _nghost-ng-c2767637572=3D""><!----><!---=
+-><!----><!----><!----></source-inline-chip><!----><!----><!----></sources-=
+carousel-inline></div><br>
+      <div=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: block; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; PA=
+DDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal non=
+e running none; appearance: none; inset: auto; columns: auto; contain: none=
+; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 1=
+ auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: au=
+to; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1; =
+order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: non=
+e; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: none=
+; speak: normal; stroke: none; transform: none; transition: all; translate:=
+ none; x: 0px; y: 0px'>There=20
+      are many sponsorship packages with different fees for companies. If y=
+ou=20
+      want to be a sponsor and part of this huge event, please contact us a=
+t: <b=20
+      style=3D'CURSOR: auto; BORDER-TOP: rgb(31,31,31) 0px; FONT-FAMILY: "G=
+oogle Sans Text", sans-serif !important; BORDER-RIGHT: rgb(31,31,31) 0px; B=
+ACKGROUND: none transparent scroll repeat 0% 0%; BORDER-BOTTOM: rgb(31,31,3=
+1) 0px; POSITION: static; ZOOM: 1; FLOAT: none; COLOR: rgb(31,31,31); OUTLI=
+NE-WIDTH: 3px; PADDING-BOTTOM: 0px; DIRECTION: ltr; PADDING-TOP: 0px; CONTE=
+NT: normal; OUTLINE-STYLE: none; PADDING-LEFT: 0px; CLEAR: none; FILTER: no=
+ne; BORDER-LEFT: rgb(31,31,31) 0px; ORPHANS: 2; WIDOWS: 2; MARGIN: 0px; DIS=
+PLAY: inline; OUTLINE-COLOR: rgb(31,31,31); LINE-HEIGHT: 1.15 !important; P=
+ADDING-RIGHT: 0px; VISIBILITY: visible; animation: auto ease 0s 1 normal no=
+ne running none; appearance: none; inset: auto; columns: auto; contain: non=
+e; container: none; cx: 0px; cy: 0px; d: none; fill: rgb(0, 0, 0); flex: 0 =
+1 auto; flex-direction: row; gap: normal; hyphens: manual; interactivity: a=
+uto; isolation: auto; marker: none; mask: none; offset: normal; opacity: 1;=
+ order: 0; overlay: none; page: auto; perspective: none; r: 0px; resize: no=
+ne; rotate: none; rule: 3px rgb(31, 31, 31); rx: auto; ry: auto; scale: non=
+e; speak: normal; stroke: none; transform: none; transition: all; translate=
+: none; x: 0px; y: 0px'=20
+      data-path-to-node=3D"8"=20
+      data-index-in-node=3D"150">info@icecet.com</b></div></div>
+     =20
+     =20
+       <img border=3D0 alt=3D"" src=3D"https://www.icecet.com/assets/img/po=
+st/index_mail.jpg" >
+      =20
+      =20
+      <p><strong><u><font=20
+      face=3DArial>Key Highlights:</font></u></strong></p>
+      <p align=3Djustify><font face=3DArial><em><strong>Diverse Tracks:=20
+      </strong></em>Explore a wide range of topics including but not limite=
+d to:=20
+      </font></p>
+      <p align=3Djustify>
+      <table style=3D"HEIGHT: 1px; WIDTH: 80%" height=3D1 cellSpacing=3D0=
+=20
+      cellPadding=3D1 width=3D"80%" border=3D0>
+        <tbody>
+        <tr>
+          <td><font face=3DArial>=95 Antennas and Propogation<br>=95 Artifi=
+cial=20
+            Intelligence<br>=95 Big Data/Data Science<br>=95 Blockchain<br>=
+=95=20
+            Circuits and Systems<br>=95 Cloud Computing<br>=95 Communicatio=
+ns<br>=95=20
+            Computer Engineering<br>=95 Computer Vision<br>=95 Control Syst=
+ems<br>=95=20
+            Cryptography<br>=95 Cyber Security<br>=95 Data Science<br>=95 D=
+eep=20
+            Learning<br>=95 Electric Machines<br>=95 Electric Vehicles<br>=
+=95 Embedded=20
+            Systems<br>=95 Energy Harvesting<br>=95 Energy Storage<br>=95 E=
+nergy=20
+            Transmission and Distribution<br>=95 Information Security<br>=
+=95=20
+            Internet of Things<br>=95 Machine Learning<br>=95 Mathematical=
+=20
+            Modelling<br>=95 Mechatronics<br>=95 MEMS, NEMS<br>=95=20
+            Microelectronics<br>=95 Networks and Security<br>=95 Neural=20
+            Networks<br>=95 Optimization<br>=95 Photovoltaic Systems<br>=95=
+ Renewable Energy</font>  </td>
+          <td>
+            <p><font face=3DArial>=95 Robotics<br>=95 Signal and Image Proc=
+essing<br>=95=20
+            Smart Grid<br>=95 Unmanned Vehicles<br>=95 VLSI Circuits<br>=95=
+ Web=20
+            Applications<br>=95 Wireless Communication<br>=95 Wireless Sens=
+or=20
+            Networks<br>=95&nbsp; Antennas and=20
+            Propagation<br>=95&nbsp; Applied Computer Science<br>=95&nbsp;=
+=20
+            Artificial Intelligence<br>=95&nbsp; Cloud Computing<br>=95&nbs=
+p;=20
+            Computer Architecture and Embedded Systems<br>=95&nbsp; Compute=
+r Based=20
+            Learning<br>=95&nbsp; Electronic Engineering<br>=95&nbsp; Energ=
+y Saving=20
+            Technologies<br>=95&nbsp; Energy Storage Technologies and=20
+            Devices<br>=95&nbsp; Energy Transmission and Distribution<br>=
+=95&nbsp;=20
+            High Voltage Engineering<br>=95&nbsp; Human-Computer=20
+            Interaction<br>=95&nbsp; Internet of Things and Big Data<br>=95=
+&nbsp;=20
+            Networks and Security<br>=95&nbsp; Photovoltaic Systems and Sol=
+ar=20
+            Energy<br>=95&nbsp; Power Electronics Applications<br>=95&nbsp;=
+ Power=20
+            Systems and Automation<br>=95&nbsp; Renewable Energy=20
+            Systems<br>=95&nbsp; RF and Microwave Circuits<br>=95&nbsp; Sig=
+nal and=20
+            Image Processing<br>=95&nbsp; Software Engineering<br>=95&nbsp;=
+ VLSI and=20
+            MEMS Design<br>=95&nbsp; Cyber Physical Systems=20
+            Engineering</font></p></td></tr></tbody></table></p>
+           =20
+          =20
+           =20
+      <p align=3Djustify><font face=3DArial><strong><em>Publication Opportu=
+nities:</em></strong> All submissions will be subject to=20
+      peer-review process and accepted papers will be submitted for inclusi=
+on=20
+      into IEEE Xplore subject to meeting IEEE Xplore=92s scope and quality=
+=20
+      requirements.<br><br><strong><em>Networking:</em></strong>=20
+      Connect with researchers and professionals, fostering collaborations =
+that=20
+      drive innovation and academic excellence.</font></p>
+      <p align=3Djustify>
+=09=09=09
+
+=09=09=09<table border=3D"1" bordercolor=3D"#ff0000" bordercolordark=3D"#ff=
+0000" bordercolorlight=3D"#ff0000" style=3D"BORDER-COLLAPSE: collapse" widt=
+h=3D"100%">
+=09=09=09=09<tbody>
+=09=09=09=09=09<tr>
+=09=09=09=09=09=09<td><b><font face=3DArial>If=20
+            you would like to be a reviewer... </font> </b>
+
+=09=09=09=09=09=09<p><font color=3D"#0000ff"=20
+           ><font color=3D#000000 face=3DArial=20
+           >You can=20
+            review the papers from our conferences and journal. We will sen=
+d=20
+            reviewer certificate, after your reviews.<br><br ></font>
+=09=09=09=09=09=09<a href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fecer.org%2Fbecome-a-reviewer/1/010001a10f135539-42042991-2d06-4f6=
+b-8386-e0487f29230d-000000/L5ladbMpOp6umbBEP1IFbyPS2H4=3D473" target=3D_bla=
+nk><span style=3D"TEXT-DECORATION: none"><b><font face=3DArial>Click here t=
+o become a=20
+            reviewer </font> </b></span></a><font=20
+          face=3DArial>.</font></font></p>
+=09=09=09=09=09=09</td>
+=09=09=09=09=09</tr>
+=09=09=09=09</tbody>
+=09=09=09</table></p>
+      <p>
+=09=09=09<br=20
+      ><font face=3DArial>Please=20
+      forward to circulate this message among your friends. We would like t=
+o=20
+      send our greetings and looking forward to seeing you in Seoul, South=
+=20
+      Korea.</font></p>
+      <p><font face=3DArial>Please visit the conference web=20
+      page for more details: </font><a href=3D"https://xcgx51v3.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.icecet.com/2/010001a10f135539-42042991-2d06=
+-4f6b-8386-e0487f29230d-000000/tdjHKBO3PRmTMF7KHc4XOYrZ_DA=3D473"><font col=
+or=3D#0000ff=20
+      face=3DArial=20
+     >https://www.icecet.com</font></a><font=20
+      face=3DArial>&nbsp;</font></p>
+
+=09=09=09<p align=3Dcenter><font face=3D"Arial" size=3D"2"><img border=3D0 =
+alt=3D"" src=3D"https://www.icecet.com/assets/img/post/seoul.jpg"></font></=
+p>
+
+=09=09=09<p><br ><b><font face=3DArial>=20
+      Paper Submission Due:&nbsp;12&nbsp;January 2027<br=20
+      >
+=09=09=09Acceptance Notification: 5 April 2027<br >
+=09=09=09Early Bird Registration:&nbsp;9 April 2027<br >
+=09=09=09Camera Ready Submission:&nbsp;26 April 2026<br=20
+      >
+=09=09=09Conference Dates:=20
+      9-12 July 2026</font></b></p>
+
+=09=09=09<p align=3D"center"><br ><font=20
+      face=3DArial>Best regards,<br >
+=09=09=09Conference Organizing Team<br=20
+      >
+=09=09=09E-mail: </font><a href=3D"mailto:info@icecet.com"><font=20
+      face=3DArial>info@icecet.com</font></a><font size=3D"2" face=3DArial=
+=20
+     >&nbsp;</font></p>
+
+=09=09=09<p align=3D"center"><font face=3DArial>Follow us on social media t=
+o be informed for our=20
+      events.<br ></font>
+=09=09=09<a=20
+href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2F%2Fwhatsapp.co=
+m%2Fchannel%2F0029Va6gjcKCsU9UiTxBXu1V/1/010001a10f135539-42042991-2d06-4f6=
+b-8386-e0487f29230d-000000/KSmlmYjZqUkUefGxgqqOkGPmp0A=3D473" target=3D_bla=
+nk><strong><font color=3D#000000 face=3DArial=20
+     ><img=20
+style=3D"WIDTH: 32px; MARGIN-LEFT: 5px" border=3D0 alt=3D""=20
+src=3D"https://www.icecet.com/2026/assets/img/whatsapp.jpg"></font></strong=
+></a><strong><font color=3D#000000 face=3DArial> </font> </strong><a=20
+href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com=
+%2Fecer_org/1/010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000/=
+kPFiw2kHRsvERrIhQyGj8UNZDcs=3D473" target=3D_blank><strong><font=20
+color=3D#000000 face=3DArial=20
+     ><img style=3D"WIDTH: 32px; MARGIN-LEFT: 5px" border=3D0 alt=3D""=20
+src=3D"https://www.icecet.com/assets/img/twitter.png"></font></strong></a><=
+strong><font color=3D#000000 face=3DArial> </font> </strong><a=20
+href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.faceboo=
+k.com%2Fwww.ecer.org/1/010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230=
+d-000000/EWH0dlbdJdwhdXu1N3qEFGjfsag=3D473" target=3D_blank><strong><font c=
+olor=3D#000000 face=3DArial=20
+     ><img style=3D"WIDTH: 32px; MARGIN-LEFT: 5px" border=3D0=20
+alt=3D""=20
+src=3D"https://www.icecet.com/assets/img/facebook.png"></font></strong></a>=
+<strong><font color=3D#000000 face=3DArial> </font> </strong><a=20
+href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.instagr=
+am.com%2Fecer_org/1/010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-0=
+00000/vn24512cnvbFzhGJBv28bu7VIns=3D473" target=3D_blank><strong><font colo=
+r=3D#000000 face=3DArial=20
+     ><img style=3D"WIDTH: 32px; MARGIN-LEFT: 5px" border=3D0=20
+alt=3D""=20
+src=3D"https://www.icecet.com/assets/img/instagram.png"></font></strong></a=
+><strong><font color=3D#000000 face=3DArial> </font> </strong><a=20
+href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedi=
+n.com%2Fcompany%2Fecer-org/1/010001a10f135539-42042991-2d06-4f6b-8386-e0487=
+f29230d-000000/djd1ZmQXNrdljbQEFfiAuDMaWBw=3D473" target=3D_blank><font=20
+      face=3DArial><img style=3D"WIDTH: 32px; MARGIN-LEFT: 5px" border=3D0 =
+alt=3D""=20
+src=3D"https://www.icecet.com/assets/img/linkedin.png"></font></a></span></=
+p>
+
+            <p align=3Dcenter><font face=3DArial><strong>ECER Events=20
+      Limited</strong>  <br>Universal Trade Centre, Unit=20
+      2904-05, 29/F, 3 Arbuthnot Road, Hong=20
+      Kong<br> Phone(Whatsapp): +852 5564=20
+            2133<br><br></font></font>
+           =20
+
+            <p align=3Dcenter><font color=3D#000000><font face=3DArial>If y=
+ou no longer wish to receive=20
+      emails from us, please </font>  =20
+                    <a=20
+            href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.ecer.org%2Fmail-unsubscribe%2Funsubscribe.php%3Fid=3DFFC6285F038FC722/=
+2/010001a10f135539-42042991-2d06-4f6b-8386-e0487f29230d-000000/YL7c3rCLRef8=
+pETwOX0RdMKQKCA=3D473"><font=20
+      face=3DArial>unsubscribe</font></a><font=20
+  face=3DArial>.</font></font></p>
+
+=09=09=09</td>
+=09=09</tr>
+=09</tbody>
+</table></center>
+<img alt=3D"" src=3D"https://xcgx51v3.r.us-east-1.awstrack.me/I0/010001a10f=
+135539-42042991-2d06-4f6b-8386-e0487f29230d-000000/3bSjtKUsnTW5RqEsV01vY99G=
+aYc=3D473" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+
+

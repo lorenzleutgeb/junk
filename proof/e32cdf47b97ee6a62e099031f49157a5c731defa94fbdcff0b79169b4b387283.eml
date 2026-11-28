@@ -1,0 +1,168 @@
+Return-Path: <publicationugc44@gmail.com>
+Delivered-To: lorenz
+Received: from sam ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id 8NwEBiSpaWq2rQMADozqwA:P1
+	(envelope-from <publicationugc44@gmail.com>)
+	for <lorenz>; Wed, 29 Jul 2026 09:17:56 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam with LMTPS
+	id 8NwEBiSpaWq2rQMADozqwA
+	(envelope-from <publicationugc44@gmail.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Wed, 29 Jul 2026 09:17:56 +0200
+Received: from mail-qv1-f72.google.com ([209.85.219.72]:55752)
+	by juno.mpi-klsb.mpg.de (envelope-from <publicationugc44@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1woyY4-0000000BVNS-43DZ
+	for lorenz@mpi-inf.mpg.de;
+	Wed, 29 Jul 2026 09:17:55 +0200
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-8eec6acbe21so14676726d6.3
+        for <lorenz@mpi-inf.mpg.de>; Wed, 29 Jul 2026 00:17:52 -0700 (PDT)
+X-Notes-Item: [B]   RCVD_IN_DNSWL_NONE  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  REPLYTO_DOM_EQ_FROM_DOM  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  FREEMAIL_REPLYTO_NEQ_FROM  MIME_BASE64_TEXT  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_REPLYTO  HAS_REPLYTO  FREEMAIL_ENVFROM                                 
+    [H] DKIM_SIGNED DKIM_VALID DKIM_VALID_EF DKIM_VALID_AU BAYES_00 FREEMAIL_ENVFROM_END_DIGIT FREEMAIL_FROM RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 FREEMAIL_REPLYTO ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1785309471; x=1785914271; darn=mpi-inf.mpg.de;
+        h=content-transfer-encoding:content-type:to:from:subject:date
+         :message-id:reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=h928206nYdPJ4hKAMxdN+f/uVwjhKT2wZwnu/FFbTtw=;
+        b=rlPCo2eRfRAklk01rw/Mj47sRiruNS0duKGPPMU+c8zPcgSGHp5+wWlaV3mfgt5Wp8
+         FdX6mibxIi/r1VSyxug/Gu2FmcH683Qv7c/MywSLRQmwE0/9YA/I1zpBDdEll1mAWNCj
+         Vq7w9KPApEnLQ4lSQYTdHENrIxUCQmuIRcLT8Tan2guCrDs+ocubxbjcXkvU3dE4AXz3
+         w8Rb9Ynsrjl8CyvTzF/IyKzmLSJWAl1O3Kt3iMoCzbm5Wz3atVCI0G2CBHDiWXQjliEw
+         Eb6iWf3hfF4uYEZGQ0MxbWczAOkdfAOxalp8nz9hcDeD2y86rtVygjF0gUwOW7dtyGv0
+         AfsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1785309471; x=1785914271;
+        h=content-transfer-encoding:content-type:to:from:subject:date
+         :message-id:reply-to:mime-version:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=h928206nYdPJ4hKAMxdN+f/uVwjhKT2wZwnu/FFbTtw=;
+        b=XLBydIXDqklZ5GRIhve7+bmeZxrF2+U7HE5+X8CUJwD//HuY8aONU7/pBaEXwlJCWB
+         Nw42P2ct3lmqBTK7SBddVOJf7Vl/xxcEsnxT7C078IzYKkH+i5aLRTOHazMgHpv9dwFW
+         SIcwVsId7BM4+Io2pBwjjfP4zO9KsouEP+utyfRvl09dHbGaLzTuOqdhCR4a/XiQEdgf
+         OFEhmF/mBoSyT2ByWk73/v9IvPzwNc1vcrEX1KIhPY9kBcOajfRAbQ4Mm5Bb5oNJ6k4U
+         6sChAxLQSLVDLETh7tx0z83Trg9OZ+0GnP2fIl6zJdEkBbjRkRGKKtMNQ8qdayQXYix8
+         3wug==
+X-Gm-Message-State: AOJu0Yyn2tf44YhUgCSef7+95d4xsEKCUzel+L2H76Sj3r+mw5rLDT56
+	bBwoYEWzDHDNMxXVN1zzyJGmFv7rDv3cIe1hXIG6Mn6VlFg+PuLIVjFJ2o+xqEPGEBDrEmDAC/7
+	IGyA=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6214:1cc2:b0:8ef:5c5c:dbfc with SMTP id
+ 6a1803df08f44-908173265eemr61950046d6.43.1785309471374; Wed, 29 Jul 2026
+ 00:17:51 -0700 (PDT)
+Reply-To: submitjatj@gmail.com
+Message-ID: <autogen-java-81b6a0ae-2872-4c6d-91b0-1c9f9767f626@google.com>
+Date: Wed, 29 Jul 2026 07:17:51 +0000
+Subject: Latest Research Updates for Your Projects
+From: "JOURNAL OF XI'AN UNIVERSITY OF ARCHITECTURE & TECHNOLOGY" <publicationugc44@gmail.com>
+To: lorenz@mpi-inf.mpg.de
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.1 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: REPLYTO_DOM_EQ_FROM_DOM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(-0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: FREEMAIL_REPLYTO_NEQ_FROM(2.00)
+ Symbol: MIME_BASE64_TEXT(0.10)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: FREEMAIL_REPLYTO(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [209.85.219.72:from]
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: REPLYTO_DOM_EQ_FROM_DOM(0.00); Reply-To domain matches the From domain
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [text/plain]
+ X-Symbol: NEURAL_HAM(-0.00); Neural network HAM [-1.000]
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [209.85.219.72:from]
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:209.85.128.0/17:c]
+ X-Symbol: MPI_FROM_GMAIL_MAILRU(0.00); from gmail/mail.ru
+ X-Symbol: ASN(0.00) [asn:15169, ipnet:209.85.128.0/17, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [gmail.com:+]
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [gmail.com, none]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [gmail.com:s=20251104]
+ X-Symbol: FREEMAIL_REPLYTO_NEQ_FROM(2.00); Reply-To is a Freemail address and it not match From header or SMTP From, also From is not another Freemail
+ X-Symbol: MIME_BASE64_TEXT(0.10); Has text part encoded in base64
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+]
+ X-Symbol: FREEMAIL_FROM(0.00); From is a Freemail address [gmail.com]
+ X-Symbol: DWL_DNSWL_NONE(0.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, no trust [gmail.com:dkim]
+ X-Symbol: FREEMAIL_REPLYTO(0.00); Reply-To is a Freemail address [gmail.com]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [submitjatj@gmail.com]
+ X-Symbol: FREEMAIL_ENVFROM(0.00); Envelope From is a Freemail address [gmail.com]
+ Message-ID: autogen-java-81b6a0ae-2872-4c6d-91b0-1c9f9767f626@google.com
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+ *      digit
+ *      [publicationugc44(at)gmail.com]
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [publicationugc44(at)gmail.com]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.219.72 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.219.72 listed in wl.mailspike.net]
+ *  1.0 FREEMAIL_REPLYTO Reply-To/From or Reply-To/body contain different
+ *      freemails
+ -------------------------------------------------------------------------------
+ * -1.8 Total Score
+X-Spam-MPI-Level: [B]   RCVD_IN_DNSWL_NONE  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  REPLYTO_DOM_EQ_FROM_DOM  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  FREEMAIL_REPLYTO_NEQ_FROM  MIME_BASE64_TEXT  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_REPLYTO  HAS_REPLYTO  FREEMAIL_ENVFROM                                 
+    [H] DKIM_SIGNED DKIM_VALID DKIM_VALID_EF DKIM_VALID_AU BAYES_00 FREEMAIL_ENVFROM_END_DIGIT FREEMAIL_FROM RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 FREEMAIL_REPLYTO 
+X-MPI-Decontamination: 4674F9C8F20A3BD81E5E09264799A3C56AE2161B
+X-TUID: ivpkzyvMrz/4
+
+SGVsbG8gUmVzZWFyY2hlciwNCg0KSGVyZSBhcmUgcmVjZW50IHJlc2VhcmNoIGhpZ2hsaWdodHMg
+dGhhdCBtYXkgc3VwcG9ydCB5b3VyIGFjYWRlbWljIHdvcmsuDQpUaGVzZSBzdHVkaWVzIHByb3Zp
+ZGUgdmFsdWFibGUgaW5zaWdodHMgYW5kIGNhbiBpbnNwaXJlIG5ldyBhcHByb2FjaGVzIGluICAN
+CnlvdXIgcHJvamVjdHMuDQpUaGV5IGFsc28gc2hvd2Nhc2UgaW5ub3ZhdGl2ZSBtZXRob2RzIGFu
+ZCBmaW5kaW5ncyBmcm9tIHRoZSBsYXRlc3Qgc3R1ZGllcy4NClN0YXkgaW5mb3JtZWQgb24gY3Vy
+cmVudCB0cmVuZHMgYW5kIGRldmVsb3BtZW50cy4NCg0KTGVhcm4gbW9yZTogaHR0cHM6Ly94YWp6
+a2pkeC5jbi8NCkdldCBpbiB0b3VjaDogc3VibWl0amF0akBnbWFpbC5jb20NCg0KUmVnYXJkcywN
+CkVkaXRvciDigJMgSlhBVCBKb3VybmFsDQoNCklmIHlvdSBubyBsb25nZXIgd2lzaCB0byByZWNl
+aXZlIHVwZGF0ZXMsIHlvdSBtYXkgdW5zdWJzY3JpYmUgYW55dGltZS4NCg==

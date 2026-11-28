@@ -1,0 +1,228 @@
+Return-Path: <es+bncBDQZHTMMTUJBBBGRUTGQMGQEOWM54UA@sedioliniauto.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id eN+7I0UqqWm3ewAAePqFYg
+	(envelope-from <es+bncBDQZHTMMTUJBBBGRUTGQMGQEOWM54UA@sedioliniauto.com>)
+	for <lorenz.leutgeb@falsum.org>; Thu, 05 Mar 2026 08:01:25 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=sedioliniauto.com header.s=google header.b=QbwCX+NT;
+	spf=pass (aspmx1.migadu.com: domain of es+bncBDQZHTMMTUJBBBGRUTGQMGQEOWM54UA@sedioliniauto.com designates 2607:f8b0:4864:20::1145 as permitted sender) smtp.mailfrom=es+bncBDQZHTMMTUJBBBGRUTGQMGQEOWM54UA@sedioliniauto.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+ARC-Message-Signature: i=4; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1772694085;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:list-id:
+	 list-help:list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=4TLyh32WqZ/e9b6exdAHp7WcSeESdrCOJcvhwK0k70g=;
+	b=4rGWyY+81SGNgZ2brX5Jcf7GOlvDAOOEvcc3dG1A2Y3ZY0FC/HjmNonx+sCMLXTUU0W3Yk
+	RHiN9M67RWW9i3BHMDAagDwGrueoqdZS4ebX4Wzy4qtIis1bduoqHu8CRQKLJoQJrKdJTc
+	DnQAqGHIIV5ECcSS14BWz1nEiOEphM4=
+ARC-Seal: i=4; s=key1; d=falsum.org; t=1772694085; a=rsa-sha256; cv=pass;
+	b=mYRyT6IkYE/DIAX1hff1iqPwRhL3WnaeDFWuMY4uQXsv5gx+lhvaO+//ug0Rg+QsSvojjb
+	mhVivE7jlXAI9zDauqrk8ddTH2JkbYBGlg/IvRZSDADt0ZMGaiUozRST+IpZrCr90/qNA4
+	qhntGo4HXz23/N61j+HdwmFxVICoewc=
+ARC-Authentication-Results: i=4;
+	aspmx1.migadu.com;
+	dkim=pass header.d=sedioliniauto.com header.s=google header.b=QbwCX+NT;
+	spf=pass (aspmx1.migadu.com: domain of es+bncBDQZHTMMTUJBBBGRUTGQMGQEOWM54UA@sedioliniauto.com designates 2607:f8b0:4864:20::1145 as permitted sender) smtp.mailfrom=es+bncBDQZHTMMTUJBBBGRUTGQMGQEOWM54UA@sedioliniauto.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+Received: from mail-yw1-x1145.google.com (mail-yw1-x1145.google.com [IPv6:2607:f8b0:4864:20::1145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 536EFFFEA7
+	for <lorenz.leutgeb@falsum.org>; Thu, 05 Mar 2026 08:01:25 +0100 (CET)
+Received: by mail-yw1-x1145.google.com with SMTP id 00721157ae682-79472373f48sf132952567b3.3
+        for <lorenz.leutgeb@falsum.org>; Wed, 04 Mar 2026 23:01:25 -0800 (PST)
+ARC-Seal: i=3; a=rsa-sha256; t=1772694076; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=WJtsiNxNgLQnmblXu9r6TNUY3Y0IFMFaFkbvjYboqPtxUMp+11m/O5omJPDjpnFv+l
+         m665PH6yJcnSZwYO2xxZnqMKEG8RBVvPhb3MuL5nECEVIYPLBvimH3lZGUZ1vErrOfhW
+         r052gyHcNr0nUt4mJNsTWtWOL+AU2N5uV98yB1usutFgDFFXkW6oKWJrx942RaS0vKQe
+         ibkLRROWDYcve8HR67DT7UW3rJ2z5XypFMskkTD+SD9whWan9z7AZdkY6QEB2kROIYnJ
+         wKt9OAA/g9/SQMBKUctmUhqiHRMSN3ZpIoCx3zWpwAlbgcVolg6VRp6bPv88jxdvleZ3
+         bgKA==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=4TLyh32WqZ/e9b6exdAHp7WcSeESdrCOJcvhwK0k70g=;
+        fh=NTmWPwTK0UjXCGq3o2yN0YzIQT9I37CHGovYT0Dpmeg=;
+        b=AoN2PeJVe7OVqOzRwDygyuDb2Fql1Z0PgCQaf3FF7C+plb8DWd0U6HjZ4liDZPM2YB
+         ODqPhwXSLFhARJqW+9jcD5xU2/DdLeH99kwuPgA5EQAJ3+povSoU1jmF/rfe1sbkAHSi
+         tapvBK8rJ2o9VeiiMdlTP/74ARL6lPVhaA4B37NJgK1nv1ZIwbzZgEBrT6oBTDSNSU7w
+         uloPeoIUuF06qPHSKyIF90KcQQN1K4FSXKi9wD5VQaerwuE5vzbcH21hyXTmFdJKXlXe
+         Z4Ec+ldkAagstlvUDw+quWKlfk3aSquE04n+rhjWfOdDxV1M2Pe5jJI0kL6VFjEQ1e9y
+         k8Cg==;
+        darn=falsum.org
+ARC-Authentication-Results: i=3; mx.google.com;
+       dkim=pass header.i=@sedioliniauto.com header.s=google header.b=UCeAKMDr;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of support@sedioliniauto.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=support@sedioliniauto.com;
+       dara=neutral header.i=@sedioliniauto.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sedioliniauto.com; s=google; t=1772694076; x=1773298876; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=4TLyh32WqZ/e9b6exdAHp7WcSeESdrCOJcvhwK0k70g=;
+        b=QbwCX+NTXemzVYULVAw5z/Xacixku4pPLZzTfpXXfPLlGQpOQS5xDdkfTYBF+USv0p
+         6vQJSY0CTn+D43bHh+sbjkP+if9XaJHexb+WmTsPX+tTbhmlwUBL4bhQWq90QR4xPfok
+         DZorurNDWxn3QHEuftaybJiYXendy46qsXdMo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1772694076; x=1773298876;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender:to:subject
+         :message-id:date:from:mime-version:x-gm-gg:x-beenthere:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=4TLyh32WqZ/e9b6exdAHp7WcSeESdrCOJcvhwK0k70g=;
+        b=BfPWUgEfY/FasH8x5ERR/Vvsk4AKGwPTiY/n7C8a57/8kPuYMOOS/PG4D/22C3fURS
+         ecUgSGVDndhaOJVaAKGl3VwhVAWH1uDyNF4R0vsB4xT0VbGZ48pjZaMuK/8+s4o44Aee
+         sxyZ57le7xRqH98JJkerexlv6b7+NrYfZnqhnstkxp9V3QzjdHQ/uGIJv/euKXpCm+V8
+         8/s+ciBMRFbfkhgCAYOvN+4nhylZ3/7FC6a24azTVyXi+NOjM8rdelgX5TfbOkbKHRdG
+         eE5yyW/oFGU5b4+mKUIykU7dKboMMa+7LU/0ge9HqfMs/cN9vPGxwYe+vYFseJmvoFh/
+         KaDg==
+X-Forwarded-Encrypted: i=3; AJvYcCWmPBz9jx+dj4QVE+DlJy/Z6gZE6b0AArbuvZfscZegpGrVxmRfMnHJF8mSDAG7VK1z54ja7HGRq8ktsEvUFA==@falsum.org
+X-Gm-Message-State: AOJu0YyNSZ+MngAB9fUS8GLMOr3qeY52sw1jjn4qNgq6SJt9CxwVHNrB
+	6z6tVOkp9VypdLPXGjNXWaklrO5jGp5LGuHVRMoruYLGgWcy8cYL9v432e414C4A3QA=
+X-Received: by 2002:a05:690c:62c2:b0:794:7072:b311 with SMTP id 00721157ae682-798c6ccb915mr43103857b3.52.1772694076174;
+        Wed, 04 Mar 2026 23:01:16 -0800 (PST)
+X-BeenThere: es@sedioliniauto.com; h="AV1CL+HLVf7oqKxpLD/WHPbNqemHJssraN3+t/eK2FWSYGMUYA=="
+Received: by 2002:a05:690e:4194:b0:644:711f:4a0a with SMTP id
+ 956f58d0204a3-64d04e59c33ls1128200d50.1.-pod-prod-09-us; Wed, 04 Mar 2026
+ 22:53:56 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AJvYcCU/YuPxq8gWhSZXjG95iSWHySbX37aLxeHEYySO4l2TwMOB3OjUtKt+ghNcu9ltSXthtw==@sedioliniauto.com
+X-Received: by 2002:a05:690e:250f:20b0:649:b535:46ab with SMTP id 956f58d0204a3-64cf9bf108dmr3056622d50.49.1772693635953;
+        Wed, 04 Mar 2026 22:53:55 -0800 (PST)
+X-BeenThere: service@sedioliniauto.com; h="AV1CL+GzallhdOnvYXY5B5UdyBX0PQ5AC9bVTanuYvWEpPShGg=="
+Received: by 2002:a05:690e:1546:20b0:64a:fe79:6bd3 with SMTP id
+ 956f58d0204a3-64d04bc2ed7ls782158d50.0.-pod-prod-09-us; Wed, 04 Mar 2026
+ 22:53:55 -0800 (PST)
+X-Received: by 2002:a05:6102:50ab:b0:5f5:256d:c0cd with SMTP id ada2fe7eead31-5ffab03a76cmr2660649137.34.1772693634785;
+        Wed, 04 Mar 2026 22:53:54 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1772693634; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=jfNFaZuhqLvuE/WCohVhTK8mx7kQqp827LBx/Vey2qYDMF7xzBs6v7EXyMIq2QwMjk
+         FugmCZGygjkL2PLVf926vcH8HZiOuWt9ZAt9P4wvWgWgm+/STKn9mWWVL/DzfYk2mGYW
+         ulNpnpAaYQ6VMpRaTTMYIKx0dtLhSSv5mG2IllP8ErWq9XhVvA8+bmgZd5YLXWXoNOk3
+         fhWScpTTwpXwFhepSexM7eifscrakOS8zQW9XlyOFzzl9hB2HT4e7OPkxHVJ+h1pQxu+
+         DNNO9vCrRP6v2IVZZTJoLaZWP2hq2/rMJ8GzFApdqiKnDv4rIbcqEVpT+fWD7NNvARoA
+         66ZQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=4TLyh32WqZ/e9b6exdAHp7WcSeESdrCOJcvhwK0k70g=;
+        fh=raDxUeCwGGbeYAVg0QLoTVGxiEs7O6DQegtNQlEvXRk=;
+        b=TAjtt+S1Ouf6ku7KdjqstV4yk1c9vGhNbwK7m9vVW9d/kCIqP+XarBjiUKBVN4WenY
+         ttxSHiJYzklnauOkn1GG9Q10Dn3/voxBkHtbxeoNUxSv7h7y+ZX1q/Kv0GSdKYTW9cqX
+         RpWYQjUGaGysreMjmhF8IXjU4Z4h+jwmoHXGurQ/kqM5kMbAoRXTUsJtY9gRTNCux0Dy
+         W/BKPyocWJm3R5dVWVnO2dAV5YLFhSl+seCDZ6vC6o5p434xPt+I13vfXt6du8YqLuna
+         fIW4v20rWGCH0jnGJ2Nu0ru/4Oc98LDIcjYep8jP6/LdUVj6yFaYkjDZhwNpvTWYujjI
+         HDgQ==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@sedioliniauto.com header.s=google header.b=UCeAKMDr;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of support@sedioliniauto.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=support@sedioliniauto.com;
+       dara=neutral header.i=@sedioliniauto.com
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id ada2fe7eead31-5ffcedf7b5asor148737137.8.2026.03.04.22.53.54
+        for <service@sedioliniauto.com>
+        (Google Transport Security);
+        Wed, 04 Mar 2026 22:53:54 -0800 (PST)
+Received-SPF: pass (google.com: domain of support@sedioliniauto.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+ARC-Seal: i=1; a=rsa-sha256; t=1772693634; cv=none;
+        d=google.com; s=arc-20240605;
+        b=WoYB06cBbsdBs9w9c6sKnTR1unljPtw12f21g2qMUkkMhuuwq2dnQa97sBr0ivJfvm
+         BXu1AKObAAw4kjvBknzQAtd5tfPv4MIQYzPSMIhi6+fk1NWLayEe8UwzcpWxubmDiRlj
+         koBWuwW+qSf/YryyhzIxoZQXj0geGnm17AkqdK21C0Qe8OLtjwlf6DJPmq5FJDhOgDWb
+         UNdYDQhC08YelJFsZTfUQ3DXYHwfZ3LaY4HL5rtXDhUMeKXJGfR4CquZ5Mx2ww9j8YPu
+         D0DvLjNKtFgYG8HpFHQlqzZmTojO7HIfjYenZTNCXLFzakcaZkddj7PDEFO6vjgqoJFu
+         beRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=4TLyh32WqZ/e9b6exdAHp7WcSeESdrCOJcvhwK0k70g=;
+        fh=raDxUeCwGGbeYAVg0QLoTVGxiEs7O6DQegtNQlEvXRk=;
+        b=Hw9l6B4mi/pcpw4/mQCoff2GfnWHVbe/G3Yutrrt4erD3c06loXxqS520zHKbKpeXE
+         AqPU7OE8R3Uni9G+pnjy7YFJRx0I9mwL5sXxMdSIT81txq3yy8yfFF9Vs9vD9b8ROmIC
+         ZKIByZvAFaWpZzeKct8+rE1X4X7ROpABz4WkdyZdnToC/ZGbdrSOSZKv7dg0rHuePfPw
+         PGZtOaGWX6BBZXsl34uaymkYUj399XWIKpIEfc6JbUF6SiyUSJkqQeE1YUyzU9D01jyw
+         n3/6rMz0Tvee0Kj0im3tAB8uFInm8HOXLQYSEc+147OMXg/4PP0ap08jCS5q5Ign/jZy
+         bbIg==;
+        darn=sedioliniauto.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Gm-Gg: ATEYQzw7HVrgPTf04BgOZxyHYtw6nX+/GTkVYW6S7Rho3e4/hHQFIyfWEfhWwo0rIEs
+	Sz+fF21tstcj/87SjD2Ll3sGlj9ISVtlpdwZacILk7fL3ENZjW9whbg72PSweYl3oYuLqXRD2/z
+	LVYHXQ/m6FrYcDXyMK5FcmUgrB2jfeswk8Hm9LyyLX5DVej56UYrC0FqxYM2yfyJjKc0NfB2L4H
+	rGIBJO57M2/y2V9Fl9FWBsOcM1mpbyQ5fGMw55ejCRVs/8i6AQXQqEb0p19gs9JY9s4mF8N7WB8
+	NhxH4gzI6DQHxnb3c9GV3kdlA2X4BeGgFsLKOAvr2HvUjw==
+X-Received: by 2002:a67:ffcf:0:b0:5ff:b8d8:b40b with SMTP id
+ ada2fe7eead31-5ffb8d8d48emr1439891137.11.1772693634141; Wed, 04 Mar 2026
+ 22:53:54 -0800 (PST)
+MIME-Version: 1.0
+From: =?UTF-8?B?J1NjaGltbWVsJyBiZWvDpG1wZmVuLg==?= <support@sedioliniauto.com>
+Date: Thu, 5 Mar 2026 06:53:43 +0000
+X-Gm-Features: AaiRm53GRPjfhQDnTDMVZOQa8FYmZZNpnU_llXbc2eC5zVKyzQ5aNbNqjSCkn1M
+Message-ID: <CAB0k4XC0xcwpMx2O2hmLdgcCcGOqAHCTzp1xzqa=9DzrrqLhTA@mail.gmail.com>
+Subject: Entfernen Sie 'Schwarzschimmel' dauerhaft !!
+To: service@sedioliniauto.com
+Content-Type: multipart/alternative; boundary="0000000000005bdf4b064c4166d5"
+X-Original-Sender: support@sedioliniauto.com
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@sedioliniauto.com header.s=google header.b=UCeAKMDr;       arc=pass
+ (i=1);       spf=pass (google.com: domain of support@sedioliniauto.com
+ designates 209.85.220.41 as permitted sender) smtp.mailfrom=support@sedioliniauto.com;
+       dara=neutral header.i=@sedioliniauto.com
+Precedence: list
+Mailing-list: list es@sedioliniauto.com; contact es+owners@sedioliniauto.com
+List-ID: <es.sedioliniauto.com>
+X-Google-Group-Id: 869364343158
+List-Post: <https://groups.google.com/a/sedioliniauto.com/group/es/post>, <mailto:es@sedioliniauto.com>
+List-Help: <https://support.google.com/a/sedioliniauto.com/bin/topic.py?topic=25838>,
+ <mailto:es+help@sedioliniauto.com>
+List-Archive: <https://groups.google.com/a/sedioliniauto.com/group/es/>
+List-Subscribe: <https://groups.google.com/a/sedioliniauto.com/group/service/subscribe>,
+ <mailto:service+subscribe@sedioliniauto.com>
+List-Unsubscribe: <mailto:googlegroups-manage+869364343158+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/sedioliniauto.com/group/es/subscribe>
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 3.55
+X-Spam-Score: 3.55
+X-Migadu-Queue-Id: 536EFFFEA7
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: 73asZbGq0pTI
+
+--0000000000005bdf4b064c4166d5
+Content-Type: text/plain; charset="UTF-8"
+
+ *Ihr Badezimmer wird es Ihnen danken*
+<https://www.sedioliniauto.com/mega1/*>
+
+<https://www.sedioliniauto.com/mega2/*>
+
+--0000000000005bdf4b064c4166d5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><h1>
+    <a target=3D"_blank" rel=3D"noopener noreferrer" href=3D"https://www.se=
+dioliniauto.com/mega1/*"><span style=3D"color:#9c27b0"><strong>Ihr Badezimm=
+er wird es Ihnen danken</strong></span></a>
+</h1>
+<p>
+    <a target=3D"_blank" rel=3D"noopener noreferrer" href=3D"https://www.se=
+dioliniauto.com/mega2/*"><img src=3D"https://lh7-rt.googleusercontent.com/f=
+ormsz/AN7BsVCQa2nqOr2Hp60wCdSZ6YBKarUXqeHWi9AHbdvKtqN47DGcqL8g7db3-mKSjfXjz=
+90QvCUfJ-4J8y34ry6POWP7erA-Ifv5jb-zIXWv05XJbPz6rNQg5Vb7alb_iQwKmbgp8QEqdQj7=
+TNlcKmCK-2FRrEYjWhG2vWc36mGmjmddeHhPOyBH1qB7OX3RvCdMII6E0ADvTAicdmOb=3Dw641=
+?key=3D20c_6czSWGu3zwwLUZbBMw" width=3D"641" height=3D"2077"></a>
+</p><br></div>
+
+--0000000000005bdf4b064c4166d5--

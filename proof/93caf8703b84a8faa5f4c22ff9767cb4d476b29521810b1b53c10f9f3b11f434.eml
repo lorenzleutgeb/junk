@@ -1,0 +1,266 @@
+Return-Path: <seohelp1@outlook.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id oGFDOHlsvmoSYgAAvAYmHA
+	(envelope-from <seohelp1@outlook.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Thu, 01 Oct 2026 16:21:45 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from TYDPR03CU002.outbound.protection.outlook.com (2a01:111:f403:d405::3)
+	by mizu1.migadu.com with ESMTPS id 0aa0308ed2eae7e9;
+	Thu, 01 Oct 2026 14:21:45 +0000
+X-Mizu-Trace-ID: 0aa0308ed2eae7e9
+ARC-Seal: i=2; s=key1; d=htlwienwest-alumni.at; t=1790864505; a=rsa-sha256;
+	cv=pass;
+	b=SvnKlY1dV0vjYTh961zq1hxA7tro4LtmD3JLLoFCy14MIj0ffn2K8kq5ABeygY6jsKZrEn
+	ui+JjcHLmwjUueGQ8QWlWSOmdbeLjK1QEvEhstvaNHjqwPJtDIIhx5hNc6MfSz5nY0Rgck
+	qbSmuP6549AWsogpstixoXUBSlxEHxzM2qiYFQgm4PmyukqpsAJ41tFiwqR4AYaJWyiq53
+	dZYRDStqgjHfiogiSOV6vZlpO5p2q0wbMZiy7BQB1pGZzG+sZPB24cAYNgzxHR0F3hnJ79
+	IXpbcnk3ZE7l5Q3wVWR6NUZB+vvjeWM/b2wgKTQCe2vZUpfP2xPR/8WibqYNKw==
+ARC-Authentication-Results: i=2;
+	mx13.migadu.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=ZS4nrxsl;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (mx13.migadu.com: domain of seohelp1@outlook.com designates 2a01:111:f403:d405::3 as permitted sender) smtp.mailfrom=seohelp1@outlook.com;
+	dmarc=pass (policy=none) header.from=outlook.com
+X-Migadu-Queue-Id: 0aa0308ed2eae7e9
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1790864505;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:to:
+	 cc:mime-version:mime-version:content-type:content-type:dkim-signature;
+	bh=En8pQSm3paaPf6rzdvGc8Vi9w+hg7HytmmugXdhrBdc=;
+	b=g0CZIrUs8Se+rhoEOUxyfw9EjZx0CczTZGU29pOOhllYb08U8mTYTmu44xAaYTLtaYbsZ6
+	F/wVji8fGIaX4aFIQu40mMKwr5SvYd7zH3mCC82CA09hs+/hwq4LS+5fQQejULHKqDhF5S
+	B1hToHOITVwlaajSvpF83wZjGi+R0AJytWjW8ObDz7yyxXu/ttC0HDr45BZWbo46vqngzM
+	vp/b9Sr88fDxvUOXgvcL4DfQrBv0Mt0cH9uXPN2xkbMX1BOmizKE8s2TppMfzoV8cghxN+
+	4BJAsB8807RPdUjRw/kVWJH9Y6QXR3FKzzmB5j76f/Fv2tf9St8TcNFUozqMeQ==
+X-Migadu-Spam-Score: 6.28
+X-Migadu-Flow: FLOW_IN
+X-Spam-Score: 6.28
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=ZS4nrxsl;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (mx13.migadu.com: domain of seohelp1@outlook.com designates 2a01:111:f403:d405::3 as permitted sender) smtp.mailfrom=seohelp1@outlook.com;
+	dmarc=pass (policy=none) header.from=outlook.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mrpi1iZ/aDS0sDBw/yT9w2X2fcHDRH05KEjpxdGztViELnjfTvKSlcIFS2DFxATySYSIloKu55841YDlUTkMJlfnx2iTeWt6f813apAdU/alKsYMwdHGs/zbgOZC+/axrEN7CTzdLLX2Dw8JBBsXqGCJVBY2rOlWxmx5GZcSNq8kXQMFVevebP7YVprT2S80odRTPuCt5DlRCD7Dc/ksaAmdTRxZKfGB1BiLW4UrKiu/sJv4hExH+5vmh+CqFOJKbnd+mCCRuQTBJuqANZ4yv2Rgwf9GsioeMemx/JUEdGAaKeVNsmlVVJzZPuzAh69tyt3VSe1n4MK3YsNdnE9ubA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=En8pQSm3paaPf6rzdvGc8Vi9w+hg7HytmmugXdhrBdc=;
+ b=s29o5QPfYgcWOyfnStXSlCNKgfRU6DtskLmyKUyprQIY8fUTywSfisphx4QAlmxdqlAD5pJY63f8A/MMdq45H3InzalPDxHZCp7Wo53wHGOk0/isdSPTgqYMf4hTceAM/T5gx+Ipfzsz/EMgLsVOEQy06/vrGxNMg2iYRdyZOcnVD7OY2kCthek94+FKN5yzF6Xv6jZX+CIGFciGlpAwou5Tcpv4vWJyWAkGcJ0J6GDS2QuZWnbZjncs1Pyw2BlFJv+tAAkkk8yDZGaV35UQyqk3tN0iH3X0RDIjSRZXIe+mCj9xF7iN4f2ECxOv5zkGrSr2g4Z2qzOXueU29nxJ5w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=En8pQSm3paaPf6rzdvGc8Vi9w+hg7HytmmugXdhrBdc=;
+ b=ZS4nrxsluF1V/o54Aj05SgXo+KBqB9Fb6FQdzOaPL3BvJ96/IBIYFnJXr3oPe6EcVK2Ymno87+eDZHNAsquOheBMMOEhA7Gbw70kWBy17cupvBKY08D6IQLqWZHWdNycXE6UhaYQ7hMkJ8qkIyX37/Av+jWCnqaVkDTWzd2WfuYKaNmr314fO6kQLfANXgY17Nbshzpw0MP8xmax/jAqb5NB5LwIWyES6EZmMDtKXZtz31jD/12Ta4gEljbi12t9HqU3wCpXZ78Caz9qtV3bVpMAQxebo6KMuj0otDP4tiIvVKSYIGtPTPyBcZWwMK9h2Q6f7jo0gB79dT1fHp5EYw==
+Received: from PUZPR03MB5852.apcprd03.prod.outlook.com (2603:1096:301:a7::13)
+ by KL1PR03MB8376.apcprd03.prod.outlook.com (2603:1096:820:12c::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.472.18; Thu, 1 Oct
+ 2026 14:20:11 +0000
+Received: from PUZPR03MB5852.apcprd03.prod.outlook.com
+ ([fe80::931b:3db3:edb4:11e0]) by PUZPR03MB5852.apcprd03.prod.outlook.com
+ ([fe80::931b:3db3:edb4:11e0%6]) with mapi id 15.21.0451.026; Thu, 1 Oct 2026
+ 14:20:11 +0000
+From: Rick Seo <seohelp1@outlook.com>
+Subject: Re- Modern Website Design
+Thread-Topic: Re- Modern Website Design
+Thread-Index: AQHdUa9eAj9j+9qIT0iLN2MhWWeQEg==
+Date: Thu, 1 Oct 2026 14:20:10 +0000
+Message-ID:
+ <PUZPR03MB5852974EFA59F2F90861EF3D858A2@PUZPR03MB5852.apcprd03.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PUZPR03MB5852:EE_|KL1PR03MB8376:EE_
+x-ms-office365-filtering-correlation-id: 7ff0aa36-6b61-4f83-84d4-08df1fc71a2d
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|24021099003|20031999006|15080799012|15030799006|24121999003|39105399006|25010399006|22091999003|31061999003|19110799012|8060799015|8062599012|24071999003|7071999006|4140399003|3412199025|440099028|102099032|40105399003|31055399003|43065399003|2607281247196008|26121999007;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?bnVlWk94OW5CUytOa09MUllSM1ZFdm5McHdFOEl2OVpvREIxcjNkeHNLUUlh?=
+ =?utf-8?B?Skt5d0pDQkpKRlR2MnZhV2cvR3V4ajJtODhqeUx3T0MwRDFCTTUxYVhkUjFr?=
+ =?utf-8?B?TEw5YWRjNzNPK2Y0K1dSc2Rld0kwWE9IMnNkS05YSHY2NFVMMlJsMGZyV1E0?=
+ =?utf-8?B?SzNRZWx1MWk1eVIxQnFidGIzaDhBNTJuQWE1YUxvbXhvT3dTd3pMNjZ1UGdw?=
+ =?utf-8?B?VWg1YUUwaWdMVlVLMllKV2tYQS8xaWY0TXFKMHdtV3hyTmJNNVhTSWtMbWZC?=
+ =?utf-8?B?TmJHYW9VN2IydEx2dHdmRXpvNnBOaTJzUU85d05jUFdKc2gxSlpQMUV1bXhF?=
+ =?utf-8?B?WVI5Z29WMEtJOG84Q3FxV1JDNjFCR3NNUTllcW9lKzZnVW1jR2pweVA1RWwy?=
+ =?utf-8?B?enBSVEYxNW1KU3BUR2R5NnZhL3BpYjJ5Y2VwWEw2Y0tYc2pGMHlXNHdZYXdB?=
+ =?utf-8?B?V0JtaXpNRjE2eDVGL2U3Tzl5UC8xcktnVmk0bDc0a0RQZUhQVW5SYnJEYmhQ?=
+ =?utf-8?B?ZjJCaXBsZmN0TTJud3JFdHpCYTNVS1hDQmtja0ZRZkZHSnJkYVdDUExMdFB3?=
+ =?utf-8?B?blNybTlHKy9hZjhkWGNJUzh6cWF2WDg4Sk1hQ3lvdDdUK09RV2hpVjNhaFRu?=
+ =?utf-8?B?cjZvNC9kVnREYmZYb3hKWCtlMUJtdXdScnkzNmtaODBpNHEzOHBsYzA2ZFNh?=
+ =?utf-8?B?eGxoS29iSnpSYlhYL0xJZE4xbzE1SmRWY05ocTlXL2tHRXhFbGxPSENXRm83?=
+ =?utf-8?B?bmFyaGRKNTNlWGd6Rlp1dEF1MFlLZGEyc0h5U3B5c1ZZRUIwS2ZvUzVJZ3FO?=
+ =?utf-8?B?RjF3Nm1lWmlMZlFOcHVmNys3NWxPNHRCOExOQzIzZE5NUlRUTjBJamoxTC9u?=
+ =?utf-8?B?UjluaEZ0dU5XcndiU3VGcXdSMk05SWZDbUd0KzZXMUJsZ0dqdTlYaXY3dlNt?=
+ =?utf-8?B?aVNqeTBjZnVGU2hZblZzNXRzQlJ0U05ibDlVNWNNTmUzQ3cyTmp5RSsxNEtR?=
+ =?utf-8?B?RlBHWTgxR3pBVlA0NWV2WlpJNXkwVU1rZGJJajcrckhPNzkrVm1yL1ozWGJx?=
+ =?utf-8?B?d2M4WFB2blFMdm1LR1FXOW1BV1VHNjZzQlZkblhNRmtSNnlyeDc4b29yOUNC?=
+ =?utf-8?B?VDVaUFM1TVU1M1daUkc2QU1LY0xpR2Y3OW5HRVJtMjJJdVU1VzgyaFV2bUhl?=
+ =?utf-8?B?Q3JkOWhCV2twZ3NDVnJlMDZkT3M5ajkxVGdXaXRrQWdBTm95cVIxTlVpa09Q?=
+ =?utf-8?B?YjM1UGNmeVlYUm95RDNiMjlYSy9DVzQxV1BrYTlCOVZ6eFQvTENFZTY0VDJZ?=
+ =?utf-8?B?Y2k1dGJVYlNiVkVibWVTS0I1ZEp3Z1VGMHFWc0pvMkVVRFNrNVpsMnFSbzJr?=
+ =?utf-8?B?alVFaXNuMUdHQ3pYcXVGV0ptNHlUOVQ1ZUpRc1RPaExIOVM1Sm5KQVU4cTA3?=
+ =?utf-8?B?eENKdXpRLzZCS1U5YzlMcFloOHR2RFpVZW1lK2tzN3BSdGxZVXZaY3JFN2JS?=
+ =?utf-8?B?eW5qNkFZOHpGQjRXQW96L0NrM3FMWlFPa1Y3V3lnMzRUYTlsL1Fwcm9UV3Z0?=
+ =?utf-8?B?elNQd0lWOW1QSVRWNS9vdFpocTVrWnhxbVhuVU5uL1YvWFJNeWN3d2RuMVo3?=
+ =?utf-8?B?dHNIcEdOVlo3UHRRa3ZLeUk5ZHhVaVE9PQ==?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?NUxDWmc2T3MzZDJhOUN5bHVSREtpdmFOMGw2aitFOVFDNDhUcFlOWHJwVTZO?=
+ =?utf-8?B?S21zbngvYW5NaGh2T2RDb2pOWU9VeGhtODFxYmM4b3ZIemRFVzFrR1NJS29P?=
+ =?utf-8?B?M1VMWS9NUWlYcDJkUllUbDI1WHFGbnA4QkJ4RkxZR1orRWtrRlF3cUlaNmNW?=
+ =?utf-8?B?T3JHREc0N3QzMzNvOFRXWjZDd3RWMGpmOFJvOHRvOVhja000QVR2a1Ryem9E?=
+ =?utf-8?B?V0ZvK1dJKzBNMmdkdzRZajVSRzRIK3BOazBtY2pnSEhPRjVwbSt0T3NZOWV6?=
+ =?utf-8?B?VnllT2pSOTcwYjBFdTI5cDk3ZHB3VWJ6QzlONUMyOUpoaWEwNFJENnZKWW4v?=
+ =?utf-8?B?Y3lBOUZZaTRZV1NYWDdhd1loWWxmbURyNTl1Zy9MRzhPMWRzdFMvbWtYQ0hl?=
+ =?utf-8?B?S3lzL2Nsa2VWN3cwd09LWTZnMHZKZXVQd0pwZURZaU9meXdYRURZNUhJT2xS?=
+ =?utf-8?B?NWFOeTdpeUtWY1AzbXZGT1JYWGhtdVBaZVY0L0JPVzZicXJwTUZJaFl2NXpr?=
+ =?utf-8?B?T0J6djNhMnRQNXhaSzRkQWRRRE9SOXByZkljZGk5U3BIRis2MkprNW9pUytD?=
+ =?utf-8?B?Skh5OUttT3kxdHVnMmszbkl1K1BWVVl4Y3ZlRldNdXYwblhSTkVYTGE4MTcx?=
+ =?utf-8?B?MFMxSnF4ZlF5eFlta3R5UG9zd0F1b3VRZmc2eUF3TWxuUVlzMndBcUFDTUpz?=
+ =?utf-8?B?T2xFb2lQNGFxT3lldkFqSUtWY3I0YU12bjRsaFFPNnU5dm1NRHg0OGIrbGR0?=
+ =?utf-8?B?amUzVW5hNTVaYmgzRStIalZIVWRmSTJTclFSQkt2MXdWSUlnQytMaWpLTHZE?=
+ =?utf-8?B?aG1EK1hCYUMzbVR1OWhFZWNNMXB6aXlKemh2MVk2Wkl1RUFSZlZXWUlaRktY?=
+ =?utf-8?B?WHBJbmM2YnNmNk4yeTJWT1JoNU0zeUxrM2l4TWxJVWY5M2VkVGRKZ0NDbFNm?=
+ =?utf-8?B?SktvekUxR01RQlBTMU0yMzhPUFZpUCt3VFVTR2JWS0JnNVBVTzY1clhCYlh5?=
+ =?utf-8?B?YlRhSEpWRzY0OWdkemk4WTgxbVFBdzZhYkd1TEJTbWRNTXdaMkQzRXJkTVZQ?=
+ =?utf-8?B?WWR5NlY4bXVXMU4wTFZNbUg2bTZrNVlsbVRybDBRUUpPK2IzN1d6RHErSnUr?=
+ =?utf-8?B?aWZ2OTl1UmpLNGVCcE1NelRHaC9rcm5DbFZNazFDalZFUWRzbEswd3E4c1ZG?=
+ =?utf-8?B?b2tDNDNXTnJhUVhpS0V2aTBPOHJkRlQ1VmpmaVBpd2J2UWMrME5qQmdnNW1x?=
+ =?utf-8?B?QjNVSzRpVGRRdGpkSmwzUmJjdldtUWcwU1hhcWJkZDJraWFZQ2c0QlorbkNu?=
+ =?utf-8?B?NGVqL2xRd1lqNDllQ3A0VXFPbC9LWWdpNXE5eEZEempxVmEzYjRRZmU3bjU5?=
+ =?utf-8?B?dGw4anQzdGhRMnBKT3JSNnJ2dUVtaVlGeUNMWEx0TzM0TnVId2V3QlJSS1ZK?=
+ =?utf-8?B?ZkIwc1NkaS9iNE1hc3AwRDQvcW1aZVJmMmd5aW1WTTlIR2R1K1JqVStlNFZX?=
+ =?utf-8?B?MlhsSUFBWmRNR0d3V2RoYkxhaGlLd1RvQ1R0WUtzNnhraHlSbEJnNUpXekNi?=
+ =?utf-8?B?aW92VGFNSWRwQldwazZsNUpkZGpOclpTNExtVlA0d0lrYTczdlFhU0FpSFJ0?=
+ =?utf-8?B?OVdPditubEd5WnlIZEZ5RFU5WHVEcUJXMlBZUVZ6cnF0Z1dQRktrWWFVZVIv?=
+ =?utf-8?B?Zy8yK2ZiYnIwc0hyZkJJenR0Yk02M2RXdmJPR1c3QXF6WWp3VldyeHR2RjNw?=
+ =?utf-8?B?YXgwZ1pQZXFUdXZZU0RQTlNqWGpLODRPeWNtRjkwVWx2d25YdDgreDVBNitq?=
+ =?utf-8?Q?WiYgfY2YXKY6zhinU1hlb72SMkYyKVq1d1hgU=3D?=
+Content-Type: multipart/alternative;
+	boundary="_000_PUZPR03MB5852974EFA59F2F90861EF3D858A2PUZPR03MB5852apcp_"
+MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PUZPR03MB5852.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7ff0aa36-6b61-4f83-84d4-08df1fc71a2d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Oct 2026 14:20:10.7956
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KL1PR03MB8376
+X-TUID: 5wXuL3oqDzw4
+
+--_000_PUZPR03MB5852974EFA59F2F90861EF3D858A2PUZPR03MB5852apcp_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+SGFsbG8hIFdpZSBnZWh0IGVzIElobmVuPw0KDQpJY2ggd2FydGUgbm9jaCBhdWYgSWhyZSBBbnR3
+b3J0Lg0KDQpEYW5rZQ0KDQpGcm9tOlJpY2sgU0VP4oCC4oCC4oCC4oCC4oCCDQpTZW50OiBGcmlk
+YXksIFNlcHRlbWJlciAxOCwgMjAyNiAxMDozNSBBTQ0KU3ViamVjdDpSZS0gTW9kZXJuIFdlYnNp
+dGUgRGVzaWduDQoNCkhhbGxvLA0KDQppY2ggaG9mZmUsIGVzIGdlaHQgSWhuZW4gZ3V0Lg0KDQpJ
+Y2ggaGFiZSBtaWNoIGVya3VuZGlndCwgb2IgaWNoIElocmUgV2Vic2l0ZSB6dSBlaW5lbSBzZWhy
+IHZlcm7DvG5mdGlnZW4gUHJlaXMgcmVwYXJpZXJlbiwgbmV1IGdlc3RhbHRlbiwgw7xiZXJhcmJl
+aXRlbiBvZGVyIHZvbiBHcnVuZCBhdWYgbmV1IGVyc3RlbGxlbiBrYW5uIOKAkyBtaXQgenVzw6R0
+emxpY2hlbiBGdW5rdGlvbmVuLCBkaWUgZGllIGFsbGdlbWVpbmUgQmVudXR6ZXJmcmV1bmRsaWNo
+a2VpdCB1bmQgZGFzIEJlbnV0emVyZXJsZWJuaXMgdmVyYmVzc2Vybiwgd2FzIGluIGRlciBSZWdl
+bCB6dSBow7ZoZXJlbiBVbXPDpHR6ZW4gZsO8aHJ0Lg0KDQpXaXIgc2luZCBFeHBlcnRlbiBmw7xy
+IG5ldWVzIFdlYmRlc2lnbiwgV29yZFByZXNzLCBTaG9waWZ5LCBXb29Db21tZXJjZSwgQmlnQ29t
+bWVyY2UsIEdyYWZpa2Rlc2lnbiBzb3dpZSBiZW51dHplcmRlZmluaWVydGUgUEhQLUVudHdpY2ts
+dW5nLg0KDQpIaW53ZWlzOiBXZW5uIFNpZSBhbiB1bnNlcmVuIERpZW5zdGxlaXN0dW5nZW4gaW50
+ZXJlc3NpZXJ0IHNpbmQsIHRlaWxlbiBTaWUgbWlyIGJpdHRlIElocmUgZ2VuYXVlbiBBbmZvcmRl
+cnVuZ2VuIG1pdCwgdW5kIGljaCB3ZXJkZSBtaWNoIG1pdCBkZW4gYmVzdGVuIFZlcmVzaGNoYWdp
+biBiZWkgSGluZSBtZWxkZW4uDQoNCk1pdCBGcmV1bmQgbGljaGVuIEdydWVuDQoNClJpY2sgU0VP
+DQo=
+
+--_000_PUZPR03MB5852974EFA59F2F90861EF3D858A2PUZPR03MB5852apcp_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+DQo8aGVhZD4NCjxtZXRhIGh0dHAtZXF1aXY9IkNvbnRlbnQtVHlwZSIgY29udGVudD0i
+dGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04Ij4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyIgc3R5bGU9
+ImRpc3BsYXk6bm9uZTsiPiBQIHttYXJnaW4tdG9wOjA7bWFyZ2luLWJvdHRvbTowO30gPC9zdHls
+ZT4NCjwvaGVhZD4NCjxib2R5IGRpcj0ibHRyIj4NCjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiBD
+YWxpYnJpLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTJwdDsgY29sb3I6IHJn
+YigwLCAwLCAwKTsiPg0KSGFsbG8hIFdpZSBnZWh0IGVzIElobmVuPzwvZGl2Pg0KPGRpdiBjbGFz
+cz0iZWxlbWVudFRvUHJvb2YiIHN0eWxlPSJmb250LWZhbWlseTogQ2FsaWJyaSwgSGVsdmV0aWNh
+LCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDEycHQ7IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij4NCjxi
+cj4NCjwvZGl2Pg0KPGRpdiBjbGFzcz0iZWxlbWVudFRvUHJvb2YiIHN0eWxlPSJmb250LWZhbWls
+eTogQ2FsaWJyaSwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDEycHQ7IGNvbG9y
+OiByZ2IoMCwgMCwgMCk7Ij4NCkljaCB3YXJ0ZSBub2NoIGF1ZiBJaHJlIEFudHdvcnQuPC9kaXY+
+DQo8ZGl2IGNsYXNzPSJlbGVtZW50VG9Qcm9vZiIgc3R5bGU9ImZvbnQtZmFtaWx5OiBDYWxpYnJp
+LCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTJwdDsgY29sb3I6IHJnYigwLCAw
+LCAwKTsiPg0KPGJyPg0KPC9kaXY+DQo8ZGl2IGNsYXNzPSJlbGVtZW50VG9Qcm9vZiIgc3R5bGU9
+ImZvbnQtZmFtaWx5OiBDYWxpYnJpLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTog
+MTJwdDsgY29sb3I6IHJnYigwLCAwLCAwKTsiPg0KRGFua2U8L2Rpdj4NCjxkaXYgY2xhc3M9ImVs
+ZW1lbnRUb1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6IENhbGlicmksIEhlbHZldGljYSwgc2Fu
+cy1zZXJpZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAsIDAsIDApOyI+DQo8YnI+DQo8
+L2Rpdj4NCjxkaXYgY2xhc3M9ImVsZW1lbnRUb1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6IENh
+bGlicmksIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdi
+KDAsIDAsIDApOyI+DQpGcm9tOlJpY2sgU0VP4oCC4oCC4oCC4oCC4oCCPC9kaXY+DQo8ZGl2IGNs
+YXNzPSJlbGVtZW50VG9Qcm9vZiIgc3R5bGU9ImZvbnQtZmFtaWx5OiBDYWxpYnJpLCBIZWx2ZXRp
+Y2EsIHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTJwdDsgY29sb3I6IHJnYigwLCAwLCAwKTsiPg0K
+U2VudDogRnJpZGF5LCBTZXB0ZW1iZXIgMTgsIDIwMjYgMTA6MzUgQU08L2Rpdj4NCjxkaXYgY2xh
+c3M9ImVsZW1lbnRUb1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6IENhbGlicmksIEhlbHZldGlj
+YSwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAsIDAsIDApOyI+DQpT
+dWJqZWN0OlJlLSBNb2Rlcm4gV2Vic2l0ZSBEZXNpZ248L2Rpdj4NCjxkaXYgY2xhc3M9ImVsZW1l
+bnRUb1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6IENhbGlicmksIEhlbHZldGljYSwgc2Fucy1z
+ZXJpZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAsIDAsIDApOyI+DQo8YnI+DQo8L2Rp
+dj4NCjxkaXYgY2xhc3M9ImVsZW1lbnRUb1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6IENhbGli
+cmksIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAs
+IDAsIDApOyI+DQpIYWxsbyw8L2Rpdj4NCjxkaXYgY2xhc3M9ImVsZW1lbnRUb1Byb29mIiBzdHls
+ZT0iZm9udC1mYW1pbHk6IENhbGlicmksIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1zaXpl
+OiAxMnB0OyBjb2xvcjogcmdiKDAsIDAsIDApOyI+DQo8YnI+DQo8L2Rpdj4NCjxkaXYgY2xhc3M9
+ImVsZW1lbnRUb1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6IENhbGlicmksIEhlbHZldGljYSwg
+c2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAsIDAsIDApOyI+DQppY2gg
+aG9mZmUsIGVzIGdlaHQgSWhuZW4gZ3V0LjwvZGl2Pg0KPGRpdiBjbGFzcz0iZWxlbWVudFRvUHJv
+b2YiIHN0eWxlPSJmb250LWZhbWlseTogQ2FsaWJyaSwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBm
+b250LXNpemU6IDEycHQ7IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij4NCjxicj4NCjwvZGl2Pg0KPGRp
+diBjbGFzcz0iZWxlbWVudFRvUHJvb2YiIHN0eWxlPSJmb250LWZhbWlseTogQ2FsaWJyaSwgSGVs
+dmV0aWNhLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDEycHQ7IGNvbG9yOiByZ2IoMCwgMCwgMCk7
+Ij4NCkljaCBoYWJlIG1pY2ggZXJrdW5kaWd0LCBvYiBpY2ggSWhyZSBXZWJzaXRlIHp1IGVpbmVt
+IHNlaHIgdmVybsO8bmZ0aWdlbiBQcmVpcyByZXBhcmllcmVuLCBuZXUgZ2VzdGFsdGVuLCDDvGJl
+cmFyYmVpdGVuIG9kZXIgdm9uIEdydW5kIGF1ZiBuZXUgZXJzdGVsbGVuIGthbm4g4oCTIG1pdCB6
+dXPDpHR6bGljaGVuIEZ1bmt0aW9uZW4sIGRpZSBkaWUgYWxsZ2VtZWluZSBCZW51dHplcmZyZXVu
+ZGxpY2hrZWl0IHVuZCBkYXMgQmVudXR6ZXJlcmxlYm5pcyB2ZXJiZXNzZXJuLA0KIHdhcyBpbiBk
+ZXIgUmVnZWwgenUgaMO2aGVyZW4gVW1zw6R0emVuIGbDvGhydC48L2Rpdj4NCjxkaXYgY2xhc3M9
+ImVsZW1lbnRUb1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6IENhbGlicmksIEhlbHZldGljYSwg
+c2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAsIDAsIDApOyI+DQo8YnI+
+DQo8L2Rpdj4NCjxkaXYgY2xhc3M9ImVsZW1lbnRUb1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6
+IENhbGlicmksIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjog
+cmdiKDAsIDAsIDApOyI+DQpXaXIgc2luZCBFeHBlcnRlbiBmw7xyIG5ldWVzIFdlYmRlc2lnbiwg
+V29yZFByZXNzLCBTaG9waWZ5LCBXb29Db21tZXJjZSwgQmlnQ29tbWVyY2UsIEdyYWZpa2Rlc2ln
+biBzb3dpZSBiZW51dHplcmRlZmluaWVydGUgUEhQLUVudHdpY2tsdW5nLjwvZGl2Pg0KPGRpdiBj
+bGFzcz0iZWxlbWVudFRvUHJvb2YiIHN0eWxlPSJmb250LWZhbWlseTogQ2FsaWJyaSwgSGVsdmV0
+aWNhLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDEycHQ7IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij4N
+Cjxicj4NCjwvZGl2Pg0KPGRpdiBjbGFzcz0iZWxlbWVudFRvUHJvb2YiIHN0eWxlPSJmb250LWZh
+bWlseTogQ2FsaWJyaSwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDEycHQ7IGNv
+bG9yOiByZ2IoMCwgMCwgMCk7Ij4NCkhpbndlaXM6IDxzcGFuIHN0eWxlPSJjb2xvcjogcmdiKDEy
+LCAxMDAsIDE5Mik7Ij48Yj5XZW5uIFNpZSBhbiB1bnNlcmVuIERpZW5zdGxlaXN0dW5nZW4gaW50
+ZXJlc3NpZXJ0IHNpbmQsIHRlaWxlbiBTaWUgbWlyIGJpdHRlIElocmUgZ2VuYXVlbiBBbmZvcmRl
+cnVuZ2VuIG1pdCwgdW5kIGljaCB3ZXJkZSBtaWNoIG1pdCBkZW4gYmVzdGVuIFZlcmVzaGNoYWdp
+biBiZWkgSGluZSBtZWxkZW4uPC9iPjwvc3Bhbj48L2Rpdj4NCjxkaXYgY2xhc3M9ImVsZW1lbnRU
+b1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6IENhbGlicmksIEhlbHZldGljYSwgc2Fucy1zZXJp
+ZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAsIDAsIDApOyI+DQo8YnI+DQo8L2Rpdj4N
+CjxkaXYgY2xhc3M9ImVsZW1lbnRUb1Byb29mIiBzdHlsZT0iZm9udC1mYW1pbHk6IENhbGlicmks
+IEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAsIDAs
+IDApOyI+DQpNaXQgRnJldW5kIGxpY2hlbiBHcnVlbjwvZGl2Pg0KPGRpdiBjbGFzcz0iZWxlbWVu
+dFRvUHJvb2YiIHN0eWxlPSJmb250LWZhbWlseTogQ2FsaWJyaSwgSGVsdmV0aWNhLCBzYW5zLXNl
+cmlmOyBmb250LXNpemU6IDEycHQ7IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij4NCjxicj4NCjwvZGl2
+Pg0KPGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IENhbGlicmksIEhlbHZldGljYSwgc2Fucy1zZXJp
+ZjsgZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAsIDAsIDApOyI+DQpSaWNrIFNFTzwvZGl2
+Pg0KPC9ib2R5Pg0KPC9odG1sPg0K
+
+--_000_PUZPR03MB5852974EFA59F2F90861EF3D858A2PUZPR03MB5852apcp_--

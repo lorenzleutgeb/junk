@@ -1,0 +1,116 @@
+Return-Path: <0102019818ef97ac-cb97aea3-4ccf-482f-a83d-c30d1e829e07-000000@send.supportchat.at>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp0.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id oD32MF8SeWhCDAEAqHPOHw:P1
+	(envelope-from <0102019818ef97ac-cb97aea3-4ccf-482f-a83d-c30d1e829e07-000000@send.supportchat.at>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Thu, 17 Jul 2025 17:10:23 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id oD32MF8SeWhCDAEAqHPOHw
+	(envelope-from <0102019818ef97ac-cb97aea3-4ccf-482f-a83d-c30d1e829e07-000000@send.supportchat.at>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Thu, 17 Jul 2025 17:10:23 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=supportchat.at header.s=resend header.b=HzIFB6y4;
+	dkim=pass header.d=amazonses.com header.s=ihchhvubuqgjsxyuhssfvqohv7z3u4hn header.b=DBbbuTz6;
+	spf=pass (aspmx1.migadu.com: domain of 0102019818ef97ac-cb97aea3-4ccf-482f-a83d-c30d1e829e07-000000@send.supportchat.at designates 54.240.6.53 as permitted sender) smtp.mailfrom=0102019818ef97ac-cb97aea3-4ccf-482f-a83d-c30d1e829e07-000000@send.supportchat.at;
+	dmarc=pass (policy=none) header.from=supportchat.at
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1752765022;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=v75taRrXU7oBUL+A3ES1I9Ofr4sdZog6nvt7WRpGmWY=;
+	b=iTVICHcsNENIthKkqgD090a995o0aq/pmIHZVQEdPL/JH8O27zdz12cmp4May0PebXsA/3
+	SfuK1zmQe44MXj+BBo2eRWYxBehHp5qhoaz0XVnldUJrgGfbgBAO5ScWr4/ZXRcBsI/sOZ
+	iRHl8Y92O3x2WHHCcGSdp8rGCp6Izn1easwbolcSjHIFEuOyDliK107mBtEMnuRJSA6PtW
+	lGVvR6oaiyuxbQ2A9Pp/+mwzfy49fp2JPcWRA9RosZz9EsRMELQV//1nSUiKJlOQdVOXKh
+	BXdtr16RzBqpP9Hof00zsOKbaaK6TamdGau4d1hgkjwRn3eJANZHqv2BWto0yA==
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1752765022; a=rsa-sha256;
+	cv=none;
+	b=od+rxmqrnXMBUUGojZIBYD26BBW6yms9OlfU3Vo8V6s/0go8ouorb5FON0SLTnY3MbG0jU
+	DAQpU4vAnjG4PquD0al/LtHE+ir+BZpm4hapwafd7okuty4prvi3NARNMY2Pu+Y823WzMO
+	xCRR2A776mnndlN5yUFhENEAvdqLr72Wmcs1ZrRfGWVfokF4j1jK3mhaq6Dowu5+9uulHl
+	LA1vD68g3vCEsELA5hnOI2hC4Q/o6UFdvv4KBLAvaSnNF02lCKWZPZJe9UpH9h3+Bprg8c
+	c1x7BsbnwGsw25S8qdpQBolzveBhq2cHsoymhQ3Ii1PdkoY70PKlO3QKAmOaFA==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=supportchat.at header.s=resend header.b=HzIFB6y4;
+	dkim=pass header.d=amazonses.com header.s=ihchhvubuqgjsxyuhssfvqohv7z3u4hn header.b=DBbbuTz6;
+	spf=pass (aspmx1.migadu.com: domain of 0102019818ef97ac-cb97aea3-4ccf-482f-a83d-c30d1e829e07-000000@send.supportchat.at designates 54.240.6.53 as permitted sender) smtp.mailfrom=0102019818ef97ac-cb97aea3-4ccf-482f-a83d-c30d1e829e07-000000@send.supportchat.at;
+	dmarc=pass (policy=none) header.from=supportchat.at
+Received: from a6-53.smtp-out.eu-west-1.amazonses.com (a6-53.smtp-out.eu-west-1.amazonses.com [54.240.6.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 6EE1BAD154
+	for <kontakt@htlwienwest-alumni.at>; Thu, 17 Jul 2025 17:10:12 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=supportchat.at; t=1752765011;
+	h=From:To:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=ygtr7P5i/gKqVI9mmlKPxeHEOmymYIcUd4b9O6f7d8I=;
+	b=HzIFB6y4T6KYzjbu3UFSDS+cx9lKDceneJl4Ng6jY7ohjFaGXfcL2YR3VXHJXfVu
+	ymLFXM4GnRuc4/clf/qSN+Wb7HWgHmF5jLZQdRgwMsmoXye/fCzEPWw8yUXiGYXxRVv
+	X/6G3J0UNjg/emv7TEvxpXkcZvJ7nWnYM8Y5aDx8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ihchhvubuqgjsxyuhssfvqohv7z3u4hn; d=amazonses.com; t=1752765011;
+	h=From:To:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=ygtr7P5i/gKqVI9mmlKPxeHEOmymYIcUd4b9O6f7d8I=;
+	b=DBbbuTz63UY9yt7AwlQN0lg0N6zjF+W/dqymP06wRs0ByBrGROZgjW8HyUNYSFWZ
+	GN/8E2VkfjTPueK32pmTzqgwLSAQJOBSbIX+sSS6NHSKyUewviRXWyeB9itNYxAD23P
+	LC6RauqgA2ZnGBqk5w8b26ihkwAi4gcwRRuPJGbI=
+X-Entity-Ref-ID: 687912532430e
+From: Valentina Gruber <v.gruber@supportchat.at>
+To: kontakt@htlwienwest-alumni.at
+Reply-To: contact@supportchat.at
+Subject: =?UTF-8?Q?Nu=C8=9Bu_hat_Ihnen_einen_70=25_Rabattgu?=
+ =?UTF-8?Q?tschein_gesendet?=
+Message-ID: <0102019818ef97ac-cb97aea3-4ccf-482f-a83d-c30d1e829e07-000000@eu-west-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Jul 2025 15:10:11 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Feedback-ID: ::1.eu-west-1.mn4CV6NdxyxonKM+/Hjvd874GJxbRQyaS3Zo0NapPlc=:AmazonSES
+X-SES-Outgoing: 2025.07.17-54.240.6.53
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: -0.02
+X-Spam-Score: -0.02
+X-Migadu-Queue-Id: 6EE1BAD154
+X-Migadu-Scanner: mx11.migadu.com
+X-TUID: 9kQu9z57Sczf
+
+<!DOCTYPE html>
+<html lang=3D"de">
+<head>
+    <meta charset=3D"UTF-8">
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, =
+initial-scale=3D1.0">
+</head>
+<body>
+<div class=3D"Xw8lnMhiEV">
+    <p class=3D"RlCpJDojfW">Guten Tag!</p>
+    <p class=3D"TfkN5rSO4t">Ich bin Valentina von supportchat.at.</p>
+    <p class=3D"cd6Bayy3HI">Sie wurden von Jakob eingeladen, von einem =
+exklusiven Gutschein zu profitieren - 70% RABATT f=C3=BCr unsere =
+KI-Support-L=C3=B6sung f=C3=BCr htlwienwest-alumni.at!</p>
+    <p class=3D"f48GE3EUDK">Gutscheincode: <strong>ULB4N7X2</strong> | =
+Rabatt: <strong>70%</strong></p>
+    <p class=3D"168KpYCoPU">Was Sie erhalten:</p>
+    <p class=3D"l7xqlRYVD4">=E2=80=A2 KI-ChatBot, der Ihr Gesch=C3=A4ft =
+perfekt versteht<br>
+    =E2=80=A2 Antwortet wie ein erfahrener menschlicher Mitarbeiter =
+24/7<br>
+    =E2=80=A2 Vollst=C3=A4ndige Einrichtung mit pers=C3=B6nlicher =
+Unterst=C3=BCtzung<br>
+    =E2=80=A2 KOSTENLOSE Testphase</p>
+    <p class=3D"8BfzzUL4RM">Mit freundlichen Gr=C3=BC=C3=9Fen,</p>
+    <p class=3D"Xw8lnMhiEV0">Valentina Gruber, www.supportchat.at</p>
+</div>
+</body>
+</html>

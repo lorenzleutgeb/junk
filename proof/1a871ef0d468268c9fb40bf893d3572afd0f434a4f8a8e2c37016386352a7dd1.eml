@@ -1,0 +1,649 @@
+Return-Path: <contact@endurogps.it>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from mp2.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id mEauNvBX/mi6egEAe85BDQ:P1
+	(envelope-from <contact@endurogps.it>)
+	for <lorenz.leutgeb@falsum.org>; Sun, 26 Oct 2025 18:18:41 +0100
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id mEauNvBX/mi6egEAe85BDQ
+	(envelope-from <contact@endurogps.it>)
+	for <lorenz.leutgeb@falsum.org>; Sun, 26 Oct 2025 18:18:41 +0100
+X-Envelope-To: info@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=endurogps.it header.s=out-vmta header.b=b1fu9454;
+	spf=pass (aspmx1.migadu.com: domain of contact@endurogps.it designates 54.37.37.13 as permitted sender) smtp.mailfrom=contact@endurogps.it;
+	dmarc=pass (policy=reject) header.from=endurogps.it
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1761499120; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=Ippsm5q/kqWmhtvypQezifR+CBz0RJw2E/W93s6Qm3k=;
+	b=ieTxvzU2EeeyS3YbTPXK9r4kaRFB7wDugKy+sIPyXVbV80VbPbmMjChtTg18+0TkpHbq/s
+	fWaFyfQE2nwdfYCcVWJ/IDipKJuKNHBihZLtus1JmA7H+ognWu07ap4XRSNNYARZjeWLBx
+	FiuxqJqCnbi1/2I6WusSnpSrMRch+K8=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=endurogps.it header.s=out-vmta header.b=b1fu9454;
+	spf=pass (aspmx1.migadu.com: domain of contact@endurogps.it designates 54.37.37.13 as permitted sender) smtp.mailfrom=contact@endurogps.it;
+	dmarc=pass (policy=reject) header.from=endurogps.it
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1761499120; a=rsa-sha256; cv=none;
+	b=AKEsGP3ZdvhB1KWJKAF+R6+XqVF9YGtIP3TmLGJaU7ode8rSOn7sI76MNc/Ez4vBivRHM1
+	HErZD180BsViLt2IzQKEelpxCnQfLQM5pI7/2ro9Sg+LMZlijO5uBDnaq8YOR9q141FqAP
+	6HaW1TqS3I7Pk+AudiM08GJlrJMjdVk=
+Received: from endurogps.it (ip13.ip-54-37-37.eu [54.37.37.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 126C0BCF6C
+	for <info@falsum.org>; Sun, 26 Oct 2025 18:18:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=out-vmta; d=endurogps.it;
+ h=Content-Type:MIME-Version:Date:Subject:From:Reply-To:Message-ID:To;
+ bh=Ippsm5q/kqWmhtvypQezifR+CBz0RJw2E/W93s6Qm3k=;
+ b=b1fu9454FiMb/2bTNh8R4IWyn4yq3KLYoQSJlu28sNIYEAnosOluGeaDxmImKVeNsFfSbr5iKhBl
+   Ydf7ZSDNVYQgmFMiIuM88CB4y3AtwtTW9zZ4IfTNt44Svl0yj4bV0OY25ARvsJTGMFiO/U2KN/J+
+   EzUN3uGUa7UCHYUAF+w=
+Content-Type: multipart/alternative; boundary="------------080800080804010601020808"
+MIME-Version: 1.0
+Date: Sun, 26 Oct 2025 19:19:42 +0100
+Subject: =?utf-8?B?TsOkY2hzdGVyIEFibGF1ZiBJaHJlcyBTU0wtemVydGlmaWthdHNhYm9ubmVtZW50cw==?=
+From: "netcup GmbH" <contact@endurogps.it>
+Reply-To: "netcup GmbH" <tgerez@geleeroyale-gpgr.fr>
+X-FBL: 1_14_405_0_696E666F4066616C73756D2E6F7267
+Message-ID: <NZAYNJC.MJCXMJU1MA.40533010261919202542864511328@endurogps.it>
+To: falsum <info@falsum.org>
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: FR
+X-Migadu-Scanner: mx12.migadu.com
+X-Migadu-Spam-Score: 1.49
+X-Spam-Score: 1.49
+X-Migadu-Queue-Id: 126C0BCF6C
+X-TUID: F1bZjI+P1e7l
+
+--------------080800080804010601020808
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8; format=flowed
+
+Sehr geehrter Kunde,
+
+Wir informieren Sie, dass Ihr monatliches Abonnement f=C3=BCr den
+SSL-Certificates-Dienst in drei Tagen abl=C3=A4uft.
+Nach Ablauf dieser Frist wird der Zugriff auf Ihre Dienste und die damit
+verbundenen Funktionen vor=C3=BCbergehend ausgesetzt.
+
+Detail des betreffenden Dienstes :
+SSL-Zertifikate : falsum.org
+
+Um eine Unterbrechung des Dienstes zu vermeiden, bitten wir Sie, Ihr abonne=
+ment
+so schnell wie m=C3=B6glich zu verl=C3=A4ngern, indem Sie auf den folgenden=
+ Link klicken
+:
+https://www.netcup.de/rechnung
+<http://69849861.voxpartner.fr/?id=3Dfalsum.org>
+
+Wenn Sie Fragen oder Unterst=C3=BCtzung bez=C3=BCglich des verl=C3=A4ngerun=
+gsverfahrens
+ben=C3=B6tigen, steht Ihnen unser support-Team zur Verf=C3=BCgung. Bitte Ko=
+ntaktieren
+Sie uns unter support@netcup.de.
+
+Wir danken Ihnen f=C3=BCr Ihr Vertrauen und stehen Ihnen f=C3=BCr weitere I=
+nformationen
+zur Verf=C3=BCgung.
+
+
+Mit freundlichen Gr=C3=BC=C3=9Fen,
+Netcup GmbH
+
+=C2=A9 2025 Netcup | Datenschutz | AGB | Impressum | Cookie-Einstellungen
+www.netcup.de
+
+
+
+
+--------------080800080804010601020808
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"> =0A<html> =
+=0A<head> =0A<title>N=C3=A4chster Ablauf Ihres SSL-zertifikatsabonnements</=
+title> =0A<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3Dutf-8"> =0A<style type=3D"text/css"> =0A#message-htmlpart1 div.rcmBody *=
+, =0A#message-htmlpart1 div.rcmBody :after, =0A#message-htmlpart1 div.rcmBo=
+dy :before { box-sizing: border-box; } =0A#message-htmlpart1 div.rcmBody{ w=
+idth: 100% !important; min-width: 100%; -webkit-text-size-adjust: 100%; -ms=
+-text-size-adjust: 100%; margin: 0; padding: 0; background-color: #f5f5f5; =
+} =0A#message-htmlpart1 div.rcmBody .v1ExternalClass { width: 100%; } =0A#m=
+essage-htmlpart1 div.rcmBody .v1ExternalClass, =0A#message-htmlpart1 div.rc=
+mBody .v1ExternalClass p, =0A#message-htmlpart1 div.rcmBody .v1ExternalClas=
+s span, =0A#message-htmlpart1 div.rcmBody .v1ExternalClass font, =0A#messag=
+e-htmlpart1 div.rcmBody .v1ExternalClass td, =0A#message-htmlpart1 div.rcmB=
+ody .v1ExternalClass div { line-height: 100%; } =0A#message-htmlpart1 div.r=
+cmBody #v1backgroundTable { margin: 0; padding: 0; width: 100% !important; =
+line-height: 100% !important; } =0A#message-htmlpart1 div.rcmBody img { out=
+line: none; text-decoration: none; -ms-interpolation-mode: bicubic; width: =
+auto; max-width: 100%; display: block; margin: 0 0 20px 0; } =0A#message-ht=
+mlpart1 div.rcmBody center { width: 100%; min-width: 0 !important; } =0A#me=
+ssage-htmlpart1 div.rcmBody a img { border: none; } =0A#message-htmlpart1 d=
+iv.rcmBody p { margin: 0 0 0 10px; padding: 0 !important; } =0A#message-htm=
+lpart1 div.rcmBody table { border-spacing: 0; border-collapse: collapse; } =
+=0A#message-htmlpart1 div.rcmBody td { word-break: break-word; -webkit-hyph=
+ens: none; -moz-hyphens: none; hyphens: none; border-collapse: collapse !im=
+portant; } =0A#message-htmlpart1 div.rcmBody table, =0A#message-htmlpart1 d=
+iv.rcmBody tr, =0A#message-htmlpart1 div.rcmBody td { vertical-align: top; =
+text-align: left; } =0A#message-htmlpart1 div.rcmBody hr { color: #d9d9d9; =
+background-color: #d9d9d9; height: 1px; border: none; } =0A#message-htmlpar=
+t1 div.rcmBody ol, =0A#message-htmlpart1 div.rcmBody ul { margin-bottom: 0;=
+ margin-left: 15px; } =0A#message-htmlpart1 div.rcmBody ul.v1square { list-=
+style: none; padding-left: 0.9em; } =0A#message-htmlpart1 div.rcmBody ul.v1=
+square li { padding-left: 1.9em; line-height: 1.5em; margin-bottom: 0.8em; =
+font-size: 1em; background: url(https://static.loopia.se/email/content/squa=
+re.png) no-repeat 0 0.25em; } =0A#message-htmlpart1 div.rcmBody ul.v1tick-l=
+ist { list-style: none; padding-left: 0.9em; } =0A#message-htmlpart1 div.rc=
+mBody ul.v1tick-list li { padding-left: 1.9em; line-height: 1.5em; margin-b=
+ottom: 0.8em; font-size: 1em; background: url(https://static.loopia.se/emai=
+l/content/check.png) no-repeat 0 0.35em; } =0A#message-htmlpart1 div.rcmBod=
+y table.v1body { height: 100%; width: 100%; } =0A#message-htmlpart1 div.rcm=
+Body table.v1container { width: 640px; margin: 0 auto; text-align: inherit;=
+ background: #fff; } =0A#message-htmlpart1 div.rcmBody table.v1row { paddin=
+g: 0; width: 580px; position: relative; margin: 30px 40px; } =0A#message-ht=
+mlpart1 div.rcmBody table.v1container table.v1row { display: block; } =0A#m=
+essage-htmlpart1 div.rcmBody td.v1wrapper { padding: 10px 20px 0px 0px; pos=
+ition: relative; } =0A#message-htmlpart1 div.rcmBody table.v1columns, =0A#m=
+essage-htmlpart1 div.rcmBody table.v1column { margin: 0 0; } =0A#message-ht=
+mlpart1 div.rcmBody table.v1columns td, =0A#message-htmlpart1 div.rcmBody t=
+able.v1column td { padding: 0px 0px 10px; } =0A#message-htmlpart1 div.rcmBo=
+dy table.v1columns td.v1sub-columns, =0A#message-htmlpart1 div.rcmBody tabl=
+e.v1column td.v1sub-columns, =0A#message-htmlpart1 div.rcmBody table.v1colu=
+mns td.v1sub-column, =0A#message-htmlpart1 div.rcmBody table.v1column td.v1=
+sub-column { padding-right: 10px; } =0A#message-htmlpart1 div.rcmBody td.v1=
+sub-column, =0A#message-htmlpart1 div.rcmBody td.v1sub-columns { min-width:=
+ 0px; } =0A#message-htmlpart1 div.rcmBody table.v1row td.v1last, =0A#messag=
+e-htmlpart1 div.rcmBody table.v1container td.v1last { padding-right: 0px; }=
+ =0A#message-htmlpart1 div.rcmBody table.v1one { width: 30px; } =0A#message=
+-htmlpart1 div.rcmBody table.v1two { width: 80px; } =0A#message-htmlpart1 d=
+iv.rcmBody table.v1three { width: 130px; } =0A#message-htmlpart1 div.rcmBod=
+y table.v1four { width: 180px; } =0A#message-htmlpart1 div.rcmBody table.v1=
+five { width: 230px; } =0A#message-htmlpart1 div.rcmBody table.v1six { widt=
+h: 275px; } =0A#message-htmlpart1 div.rcmBody table.v1seven { width: 330px;=
+ } =0A#message-htmlpart1 div.rcmBody table.v1eight { width: 380px; } =0A#me=
+ssage-htmlpart1 div.rcmBody table.v1nine { width: 430px; } =0A#message-html=
+part1 div.rcmBody table.v1ten { width: 480px; } =0A#message-htmlpart1 div.r=
+cmBody table.v1eleven { width: 530px; } =0A#message-htmlpart1 div.rcmBody t=
+able.v1twelve { width: 580px; } =0A#message-htmlpart1 div.rcmBody table.v1o=
+ne center { min-width: 30px; } =0A#message-htmlpart1 div.rcmBody table.v1tw=
+o center { min-width: 80px; } =0A#message-htmlpart1 div.rcmBody table.v1thr=
+ee center { min-width: 130px; } =0A#message-htmlpart1 div.rcmBody table.v1f=
+our center { min-width: 180px; } =0A#message-htmlpart1 div.rcmBody table.v1=
+five center { min-width: 230px; } =0A#message-htmlpart1 div.rcmBody table.v=
+1six center { min-width: 275px; } =0A#message-htmlpart1 div.rcmBody table.v=
+1seven center { min-width: 330px; } =0A#message-htmlpart1 div.rcmBody table=
+=2Ev1eight center { min-width: 380px; } =0A#message-htmlpart1 div.rcmBody t=
+able.v1nine center { min-width: 430px; } =0A#message-htmlpart1 div.rcmBody =
+table.v1ten center { min-width: 480px; } =0A#message-htmlpart1 div.rcmBody =
+table.v1eleven center { min-width: 530px; } =0A#message-htmlpart1 div.rcmBo=
+dy table.v1twelve center { min-width: 580px; } =0A#message-htmlpart1 div.rc=
+mBody table.v1one .v1panel center { min-width: 10px; } =0A#message-htmlpart=
+1 div.rcmBody table.v1two .v1panel center { min-width: 60px; } =0A#message-=
+htmlpart1 div.rcmBody table.v1three .v1panel center { min-width: 110px; } =
+=0A#message-htmlpart1 div.rcmBody table.v1four .v1panel center { min-width:=
+ 160px; } =0A#message-htmlpart1 div.rcmBody table.v1five .v1panel center { =
+min-width: 210px; } =0A#message-htmlpart1 div.rcmBody table.v1six .v1panel =
+center { min-width: 255px; } =0A#message-htmlpart1 div.rcmBody table.v1seve=
+n .v1panel center { min-width: 310px; } =0A#message-htmlpart1 div.rcmBody t=
+able.v1eight .v1panel center { min-width: 360px; } =0A#message-htmlpart1 di=
+v.rcmBody table.v1nine .v1panel center { min-width: 410px; } =0A#message-ht=
+mlpart1 div.rcmBody table.v1ten .v1panel center { min-width: 460px; } =0A#m=
+essage-htmlpart1 div.rcmBody table.v1eleven .v1panel center { min-width: 51=
+0px; } =0A#message-htmlpart1 div.rcmBody table.v1twelve .v1panel center { m=
+in-width: 560px; } =0A#message-htmlpart1 div.rcmBody .v1body .v1columns td.=
+v1one, =0A#message-htmlpart1 div.rcmBody .v1body .v1column td.v1one { width=
+: 8.333333%; } =0A#message-htmlpart1 div.rcmBody .v1body .v1columns td.v1tw=
+o, =0A#message-htmlpart1 div.rcmBody .v1body .v1column td.v1two { width: 16=
+=2E666666%; } =0A#message-htmlpart1 div.rcmBody .v1body .v1columns td.v1thr=
+ee, =0A#message-htmlpart1 div.rcmBody .v1body .v1column td.v1three { width:=
+ 25%; } =0A#message-htmlpart1 div.rcmBody .v1body .v1columns td.v1four, =0A=
+#message-htmlpart1 div.rcmBody .v1body .v1column td.v1four { width: 33.3333=
+33%; } =0A#message-htmlpart1 div.rcmBody .v1body .v1columns td.v1five, =0A#=
+message-htmlpart1 div.rcmBody .v1body .v1column td.v1five { width: 41.66666=
+6%; } =0A#message-htmlpart1 div.rcmBody .v1body .v1columns td.v1six, =0A#me=
+ssage-htmlpart1 div.rcmBody .v1body .v1column td.v1six { width: 50%; } =0A#=
+message-htmlpart1 div.rcmBody .v1body .v1columns td.v1seven, =0A#message-ht=
+mlpart1 div.rcmBody .v1body .v1column td.v1seven { width: 58.333333%; } =0A=
+#message-htmlpart1 div.rcmBody .v1body .v1columns td.v1eight, =0A#message-h=
+tmlpart1 div.rcmBody .v1body .v1column td.v1eight { width: 66.666666%; } =
+=0A#message-htmlpart1 div.rcmBody .v1body .v1columns td.v1nine, =0A#message=
+-htmlpart1 div.rcmBody .v1body .v1column td.v1nine { width: 75%; } =0A#mess=
+age-htmlpart1 div.rcmBody .v1body .v1columns td.v1ten, =0A#message-htmlpart=
+1 div.rcmBody .v1body .v1column td.v1ten { width: 83.333333%; } =0A#message=
+-htmlpart1 div.rcmBody .v1body .v1columns td.v1eleven, =0A#message-htmlpart=
+1 div.rcmBody .v1body .v1column td.v1eleven { width: 91.666666%; } =0A#mess=
+age-htmlpart1 div.rcmBody .v1body .v1columns td.v1twelve, =0A#message-htmlp=
+art1 div.rcmBody .v1body .v1column td.v1twelve { width: 100%; } =0A#message=
+-htmlpart1 div.rcmBody td.v1offset-by-one { padding-left: 50px; } =0A#messa=
+ge-htmlpart1 div.rcmBody td.v1offset-by-two { padding-left: 100px; } =0A#me=
+ssage-htmlpart1 div.rcmBody td.v1offset-by-three { padding-left: 150px; } =
+=0A#message-htmlpart1 div.rcmBody td.v1offset-by-four { padding-left: 200px=
+; } =0A#message-htmlpart1 div.rcmBody td.v1offset-by-five { padding-left: 2=
+50px; } =0A#message-htmlpart1 div.rcmBody td.v1offset-by-six { padding-left=
+: 300px; } =0A#message-htmlpart1 div.rcmBody td.v1offset-by-seven { padding=
+-left: 350px; } =0A#message-htmlpart1 div.rcmBody td.v1offset-by-eight { pa=
+dding-left: 400px; } =0A#message-htmlpart1 div.rcmBody td.v1offset-by-nine =
+{ padding-left: 450px; } =0A#message-htmlpart1 div.rcmBody td.v1offset-by-t=
+en { padding-left: 500px; } =0A#message-htmlpart1 div.rcmBody td.v1offset-b=
+y-eleven { padding-left: 550px; } =0A#message-htmlpart1 div.rcmBody td.v1ex=
+pander { visibility: hidden; width: 0px; padding: 0 !important; } =0A#messa=
+ge-htmlpart1 div.rcmBody table.v1columns .v1text-pad, =0A#message-htmlpart1=
+ div.rcmBody table.v1column .v1text-pad { padding-left: 10px; padding-right=
+: 10px; } =0A#message-htmlpart1 div.rcmBody table.v1columns .v1left-text-pa=
+d, =0A#message-htmlpart1 div.rcmBody table.v1columns .v1text-pad-left, =0A#=
+message-htmlpart1 div.rcmBody table.v1column .v1left-text-pad, =0A#message-=
+htmlpart1 div.rcmBody table.v1column .v1text-pad-left { padding-left: 10px;=
+ } =0A#message-htmlpart1 div.rcmBody table.v1columns .v1right-text-pad, =0A=
+#message-htmlpart1 div.rcmBody table.v1columns .v1text-pad-right, =0A#messa=
+ge-htmlpart1 div.rcmBody table.v1column .v1right-text-pad, =0A#message-html=
+part1 div.rcmBody table.v1column .v1text-pad-right { padding-right: 10px; }=
+ =0A#message-htmlpart1 div.rcmBody .v1block-grid { width: 100%; max-width: =
+580px; } =0A#message-htmlpart1 div.rcmBody .v1block-grid td { display: inli=
+ne-block; padding: 10px; } =0A#message-htmlpart1 div.rcmBody .v1two-up td {=
+ width: 270px; } =0A#message-htmlpart1 div.rcmBody .v1three-up td { width: =
+173px; } =0A#message-htmlpart1 div.rcmBody .v1four-up td { width: 125px; } =
+=0A#message-htmlpart1 div.rcmBody .v1five-up td { width: 96px; } =0A#messag=
+e-htmlpart1 div.rcmBody .v1six-up td { width: 76px; } =0A#message-htmlpart1=
+ div.rcmBody .v1seven-up td { width: 62px; } =0A#message-htmlpart1 div.rcmB=
+ody .v1eight-up td { width: 52px; } =0A#message-htmlpart1 div.rcmBody table=
+=2Ev1center, =0A#message-htmlpart1 div.rcmBody td.v1center { text-align: ce=
+nter; } =0A#message-htmlpart1 div.rcmBody table.v1center, =0A#message-htmlp=
+art1 div.rcmBody td.v1center img { display: inline-block; } =0A#message-htm=
+lpart1 div.rcmBody h1.v1center, =0A#message-htmlpart1 div.rcmBody h2.v1cent=
+er, =0A#message-htmlpart1 div.rcmBody h3.v1center, =0A#message-htmlpart1 di=
+v.rcmBody h4.v1center, =0A#message-htmlpart1 div.rcmBody h5.v1center, =0A#m=
+essage-htmlpart1 div.rcmBody h6.v1center, =0A#message-htmlpart1 div.rcmBody=
+ p.v1center { text-align: center; } =0A#message-htmlpart1 div.rcmBody span.=
+v1center { display: block; width: 100%; text-align: center; } =0A#message-h=
+tmlpart1 div.rcmBody img.v1center { margin: 0 auto; float: none; } =0A#mess=
+age-htmlpart1 div.rcmBody .v1show-for-small, =0A#message-htmlpart1 div.rcmB=
+ody .v1hide-for-desktop { display: none; width: 0; mso-hide: all; overflow:=
+ hidden; } =0A#message-htmlpart1 div.rcmBody .v1show-for-small *, =0A#messa=
+ge-htmlpart1 div.rcmBody .v1hide-for-desktop * { mso-hide: all; } =0A#messa=
+ge-htmlpart1 div.rcmBody, =0A#message-htmlpart1 div.rcmBody table.v1body, =
+=0A#message-htmlpart1 div.rcmBody h1, =0A#message-htmlpart1 div.rcmBody h2,=
+ =0A#message-htmlpart1 div.rcmBody h3, =0A#message-htmlpart1 div.rcmBody h4=
+, =0A#message-htmlpart1 div.rcmBody h5, =0A#message-htmlpart1 div.rcmBody h=
+6, =0A#message-htmlpart1 div.rcmBody p, =0A#message-htmlpart1 div.rcmBody t=
+d { color: #222222; font-family: Helvetica, Arial, sans-serif; font-weight:=
+ normal; padding: 0; margin: 0; line-height: 1.5; } =0A#message-htmlpart1 d=
+iv.rcmBody h1, =0A#message-htmlpart1 div.rcmBody h2, =0A#message-htmlpart1 =
+div.rcmBody h3, =0A#message-htmlpart1 div.rcmBody h4, =0A#message-htmlpart1=
+ div.rcmBody h5, =0A#message-htmlpart1 div.rcmBody h6 { word-break: normal;=
+ margin-bottom: 10px; } =0A#message-htmlpart1 div.rcmBody h1 { font-weight:=
+ 200; font-size: 40px; } =0A#message-htmlpart1 div.rcmBody h2 { font-weight=
+: 200; font-size: 31px; } =0A#message-htmlpart1 div.rcmBody h3 { font-weigh=
+t: 200; font-size: 25px; } =0A#message-htmlpart1 div.rcmBody h4 { font-weig=
+ht: 200; font-size: 20px; } =0A#message-htmlpart1 div.rcmBody h5 { font-wei=
+ght: 200; font-size: 18px; } =0A#message-htmlpart1 div.rcmBody h6 { font-we=
+ight: bold; font-size: 14px; margin-bottom: 5px; color: #000; } =0A#message=
+-htmlpart1 div.rcmBody, =0A#message-htmlpart1 div.rcmBody table.v1body, =0A=
+#message-htmlpart1 div.rcmBody p, =0A#message-htmlpart1 div.rcmBody td { fo=
+nt-size: 14px; line-height: 1.5; } =0A#message-htmlpart1 div.rcmBody p.v1le=
+ad, =0A#message-htmlpart1 div.rcmBody p.v1lede, =0A#message-htmlpart1 div.r=
+cmBody p.v1leed { font-size: 18px; line-height: 21px; } =0A#message-htmlpar=
+t1 div.rcmBody p { margin-bottom: 10px; } =0A#message-htmlpart1 div.rcmBody=
+ small { font-size: 10px; } =0A#message-htmlpart1 div.rcmBody a { color: #0=
+56473; text-decoration: none; font-weight: normal; } =0A#message-htmlpart1 =
+div.rcmBody a:hover { color: #056473 !important; } =0A#message-htmlpart1 di=
+v.rcmBody a:active { color: #056473 !important; } =0A#message-htmlpart1 div=
+=2ErcmBody a:visited { color: #056473 !important; } =0A#message-htmlpart1 d=
+iv.rcmBody h1 a, =0A#message-htmlpart1 div.rcmBody h2 a, =0A#message-htmlpa=
+rt1 div.rcmBody h3 a, =0A#message-htmlpart1 div.rcmBody h4 a, =0A#message-h=
+tmlpart1 div.rcmBody h5 a, =0A#message-htmlpart1 div.rcmBody h6 a { color: =
+#056473; } =0A#message-htmlpart1 div.rcmBody h1 a:active, =0A#message-htmlp=
+art1 div.rcmBody h2 a:active, =0A#message-htmlpart1 div.rcmBody h3 a:active=
+, =0A#message-htmlpart1 div.rcmBody h4 a:active, =0A#message-htmlpart1 div.=
+rcmBody h5 a:active, =0A#message-htmlpart1 div.rcmBody h6 a:active { color:=
+ #056473 !important; } =0A#message-htmlpart1 div.rcmBody h1 a:visited, =0A#=
+message-htmlpart1 div.rcmBody h2 a:visited, =0A#message-htmlpart1 div.rcmBo=
+dy h3 a:visited, =0A#message-htmlpart1 div.rcmBody h4 a:visited, =0A#messag=
+e-htmlpart1 div.rcmBody h5 a:visited, =0A#message-htmlpart1 div.rcmBody h6 =
+a:visited { color: #056473 !important; } =0A#message-htmlpart1 div.rcmBody =
+=2Ev1figure_right, =0A#message-htmlpart1 div.rcmBody .v1figure_right_small,=
+ =0A#message-htmlpart1 div.rcmBody .v1figure_right_intro { float: right; ma=
+rgin: 0 0 0.5em 2.189%; width: 39.494%; text-align: right; } =0A#message-ht=
+mlpart1 div.rcmBody .v1figure_right_small { width: 20%; } =0A#message-htmlp=
+art1 div.rcmBody .v1figure_right_intro { width: 38%; } =0A#message-htmlpart=
+1 div.rcmBody .v1divider { width: 90%; border-bottom: 0px; margin: 0em auto=
+; height: 1px; } =0A#message-htmlpart1 div.rcmBody .v1no-linebreak { white-=
+space: nowrap; } =0A#message-htmlpart1 div.rcmBody .v1disclaimer, =0A#messa=
+ge-htmlpart1 div.rcmBody .v1disclaimer a { color: #777; font-style: oblique=
+; font-size: 11px; line-height: 15px; font-weight: normal; } =0A#message-ht=
+mlpart1 div.rcmBody .v1disclaimer a { text-decoration: underline; } =0A#mes=
+sage-htmlpart1 div.rcmBody .v1footer-logo { width: 140px; border: 0; margin=
+-bottom: 10px !important; } =0A#message-htmlpart1 div.rcmBody .v1unregister=
+ { color: #056473; } =0A#message-htmlpart1 div.rcmBody .v1grey { color: #bb=
+b; } =0A#message-htmlpart1 div.rcmBody .v1faq p { margin-bottom: 15px; } =
+=0A#message-htmlpart1 div.rcmBody p.v1price { color: #D0011B; font-size: 16=
+px; margin: 20px 0; } =0A#message-htmlpart1 div.rcmBody p.v1price .v1big { =
+font-size: 24px; } =0A#message-htmlpart1 div.rcmBody .v1panel { background:=
+ #f2f2f2; border: 1px solid #d9d9d9; padding: 10px !important; } =0A#messag=
+e-htmlpart1 div.rcmBody .v1sub-grid table { width: 100%; } =0A#message-html=
+part1 div.rcmBody .v1sub-grid td.v1sub-columns { padding-bottom: 0; } =0A#m=
+essage-htmlpart1 div.rcmBody table.v1button, =0A#message-htmlpart1 div.rcmB=
+ody table.v1tiny-button, =0A#message-htmlpart1 div.rcmBody table.v1small-bu=
+tton, =0A#message-htmlpart1 div.rcmBody table.v1medium-button, =0A#message-=
+htmlpart1 div.rcmBody table.v1large-button { width: 100%; overflow: hidden;=
+ margin: 15px 0; } =0A#message-htmlpart1 div.rcmBody table.v1button td, =0A=
+#message-htmlpart1 div.rcmBody table.v1tiny-button td, =0A#message-htmlpart=
+1 div.rcmBody table.v1small-button td, =0A#message-htmlpart1 div.rcmBody ta=
+ble.v1medium-button td, =0A#message-htmlpart1 div.rcmBody table.v1large-but=
+ton td { box-sizing: border-box; -moz-box-sizing: border-box; -webkit-box-s=
+izing: border-box; display: block; width: auto !important; text-align: cent=
+er; background: #056473; color: #FFE1FA; padding: 16px 0; line-height: init=
+ial !important; -webkit-border-radius: 8px; -moz-border-radius: 8px; border=
+-radius: 8px; } =0A#message-htmlpart1 div.rcmBody table.v1button.v1alt td {=
+ background: #fff; border: 2px solid #172737; } =0A#message-htmlpart1 div.r=
+cmBody table.v1button.v1alt td a { color: #172737; } =0A#message-htmlpart1 =
+div.rcmBody table.v1tiny-button td { padding: 5px 0; } =0A#message-htmlpart=
+1 div.rcmBody table.v1small-button td { padding: 8px 0; } =0A#message-htmlp=
+art1 div.rcmBody table.v1medium-button td { padding: 12px 0; } =0A#message-=
+htmlpart1 div.rcmBody table.v1large-button td { padding: 21px 0; } =0A#mess=
+age-htmlpart1 div.rcmBody table.v1button td a, =0A#message-htmlpart1 div.rc=
+mBody table.v1tiny-button td a, =0A#message-htmlpart1 div.rcmBody table.v1s=
+mall-button td a, =0A#message-htmlpart1 div.rcmBody table.v1medium-button t=
+d a, =0A#message-htmlpart1 div.rcmBody table.v1large-button td a { font-wei=
+ght: normal; text-decoration: none; font-family: Helvetica, Arial, sans-ser=
+if; color: #ffffff; font-size: 16px; display: block; height: 100%; width: 1=
+00%; } =0A#message-htmlpart1 div.rcmBody table.v1tiny-button td a { font-si=
+ze: 12px; font-weight: normal; } =0A#message-htmlpart1 div.rcmBody table.v1=
+small-button td a { font-size: 16px; } =0A#message-htmlpart1 div.rcmBody ta=
+ble.v1medium-button td a { font-size: 20px; } =0A#message-htmlpart1 div.rcm=
+Body table.v1large-button td a { font-size: 24px; } =0A#message-htmlpart1 d=
+iv.rcmBody table.v1button:hover td, =0A#message-htmlpart1 div.rcmBody table=
+=2Ev1button:visited td, =0A#message-htmlpart1 div.rcmBody table.v1button:ac=
+tive td { background: #07B !important; color: #056473 !important; } =0A#mes=
+sage-htmlpart1 div.rcmBody table.v1button:hover td a, =0A#message-htmlpart1=
+ div.rcmBody table.v1button:visited td a, =0A#message-htmlpart1 div.rcmBody=
+ table.v1button:active td a { color: #ffffff !important; } =0A#message-html=
+part1 div.rcmBody table.v1button:hover td, =0A#message-htmlpart1 div.rcmBod=
+y table.v1tiny-button:hover td, =0A#message-htmlpart1 div.rcmBody table.v1s=
+mall-button:hover td, =0A#message-htmlpart1 div.rcmBody table.v1medium-butt=
+on:hover td, =0A#message-htmlpart1 div.rcmBody table.v1large-button:hover t=
+d { background: #07B !important; color: #056473 !important; } =0A#message-h=
+tmlpart1 div.rcmBody table.v1button:hover td a, =0A#message-htmlpart1 div.r=
+cmBody table.v1button:active td a, =0A#message-htmlpart1 div.rcmBody table.=
+v1button td a:visited, =0A#message-htmlpart1 div.rcmBody table.v1tiny-butto=
+n:hover td a, =0A#message-htmlpart1 div.rcmBody table.v1tiny-button:active =
+td a, =0A#message-htmlpart1 div.rcmBody table.v1tiny-button td a:visited, =
+=0A#message-htmlpart1 div.rcmBody table.v1small-button:hover td a, =0A#mess=
+age-htmlpart1 div.rcmBody table.v1small-button:active td a, =0A#message-htm=
+lpart1 div.rcmBody table.v1small-button td a:visited, =0A#message-htmlpart1=
+ div.rcmBody table.v1medium-button:hover td a, =0A#message-htmlpart1 div.rc=
+mBody table.v1medium-button:active td a, =0A#message-htmlpart1 div.rcmBody =
+table.v1medium-button td a:visited, =0A#message-htmlpart1 div.rcmBody table=
+=2Ev1large-button:hover td a, =0A#message-htmlpart1 div.rcmBody table.v1lar=
+ge-button:active td a, =0A#message-htmlpart1 div.rcmBody table.v1large-butt=
+on td a:visited { color: #ffffff !important; } =0A#message-htmlpart1 div.rc=
+mBody table.v1secondary td { background: #e9e9e9; border-color: #d0d0d0; co=
+lor: #555555; } =0A#message-htmlpart1 div.rcmBody table.v1secondary td a { =
+color: #555555; } =0A#message-htmlpart1 div.rcmBody table.v1secondary:hover=
+ td { background: #d0d0d0 !important; color: #555555; } =0A#message-htmlpar=
+t1 div.rcmBody table.v1secondary:hover td a, =0A#message-htmlpart1 div.rcmB=
+ody table.v1secondary td a:visited, =0A#message-htmlpart1 div.rcmBody table=
+=2Ev1secondary:active td a { color: #555555 !important; } =0A#message-htmlp=
+art1 div.rcmBody table.v1success td { background: #5da423; border-color: #4=
+57a1a; } =0A#message-htmlpart1 div.rcmBody table.v1success:hover td { backg=
+round: #457a1a !important; } =0A#message-htmlpart1 div.rcmBody table.v1aler=
+t td { background: #c60f13; border-color: #970b0e; } =0A#message-htmlpart1 =
+div.rcmBody table.v1alert:hover td { background: #970b0e !important; } =0A#=
+message-htmlpart1 div.rcmBody table.v1radius td { -webkit-border-radius: 3p=
+x; -moz-border-radius: 3px; border-radius: 3px; } =0A#message-htmlpart1 div=
+=2ErcmBody table.v1round td { -webkit-border-radius: 500px; -moz-border-rad=
+ius: 500px; border-radius: 500px; } =0A#message-htmlpart1 div.rcmBody table=
+=2Ev1social-table tr td { padding: 0 5px 0 0 !important; } =0A#message-html=
+part1 div.rcmBody table.v1social-table-center tr td img { max-width: 30px; =
+} =0A#message-htmlpart1 div.rcmBody table.v1social-table-center td { min-wi=
+dth: 50px; } =0A#message-htmlpart1 div.rcmBody table.v1screenshots { width:=
+ 100%; } =0A#message-htmlpart1 div.rcmBody table.v1screenshots td.v1col1of3=
+ { padding-right: 8px; } =0A#message-htmlpart1 div.rcmBody table.v1screensh=
+ots td.v1col2of3 { padding-right: 8px; padding-left: 8px; } =0A#message-htm=
+lpart1 div.rcmBody table.v1screenshots td.v1col3of3 { padding-left: 8px; } =
+=0A#message-htmlpart1 div.rcmBody .v1list-icon { float: left; margin-right:=
+ 10px; } =0A#message-htmlpart1 div.rcmBody .v1warning-box { width: 100%; ba=
+ckground: #ffdc50 !important; border: 1px solid #999 !important; } =0A#mess=
+age-htmlpart1 div.rcmBody table.v1warning-box tr td { padding: 1em !importa=
+nt; vertical-align: middle !important; font-size: 14px !important; } =0A#me=
+ssage-htmlpart1 div.rcmBody table.v1warning-box tr td.v1warning-box-icon { =
+width: 35px !important; padding-right: 0 !important; } =0A#message-htmlpart=
+1 div.rcmBody .v1invoice_specs { width: 100%; margin-bottom: 5px; } =0A#mes=
+sage-htmlpart1 div.rcmBody .v1invoice_subtotal { text-align: right; } =0A#m=
+essage-htmlpart1 div.rcmBody .v1invoice_specs td { border-bottom: 1px solid=
+ #ddd; padding: 3px 0 !important; } =0A#message-htmlpart1 div.rcmBody .v1in=
+voice_total { font-weight: bold; font-size: 17px; border: 0 !important; tex=
+t-align: right; width: 100%; } =0A#message-htmlpart1 div.rcmBody .v1regular=
+_price { text-decoration: line-through; font-size: 0.8em; color: #999; } =
+=0A#message-htmlpart1 div.rcmBody .v1discount_price { color: #da1000; font-=
+weight: bold; margin-left: 0.5em; } =0A#message-htmlpart1 div.rcmBody .v1li=
+st-tag { color: #da1000; font-size: 0.8em; font-weight: bold; } =0A#message=
+-htmlpart1 div.rcmBody .v1red { color: #da1000; } =0A#message-htmlpart1 div=
+=2ErcmBody .v1table-specs tr td { border-bottom: #D3D3D3 1px solid !importa=
+nt; } =0A#message-htmlpart1 div.rcmBody .v1table-specs tr td.v1table_top { =
+border-top: 0 !important; font-weight: bold !important; } =0A#message-htmlp=
+art1 div.rcmBody .v1table-specs tr td.v1table_bottom { border-top: #D3D3D3 =
+2px solid !important; border-bottom: 0 !important; font-weight: bold !impor=
+tant; } =0A#message-htmlpart1 div.rcmBody .v1quote { background-color: #FFE=
+1FA; border-radius: 6px; } =0A#message-htmlpart1 div.rcmBody .v1quote td im=
+g { width: 85%; margin: 0 2em 0 1.5em; } =0A#message-htmlpart1 div.rcmBody =
+=2Ev1quote td { vertical-align: middle; color: #222222; font-style: italic;=
+ padding: 15px 15px 15px 0 !important; } =0A#message-htmlpart1 div.rcmBody =
+=2Ev1quote td span { font-style: normal; font-size: 0.85em; } =0A#message-h=
+tmlpart1 div.rcmBody table[class=3D"body"] table.v1quote tr td.v1quote_img =
+{ width: 80px !important; } =0A#message-htmlpart1 div.rcmBody .v1staff td i=
+mg { width: 85%; margin-right: 2em; } =0A#message-htmlpart1 div.rcmBody .v1=
+staff td { vertical-align: middle !important; } =0A#message-htmlpart1 div.r=
+cmBody .v1staff td span { font-style: normal; font-size: 0.85em; } =0A#mess=
+age-htmlpart1 div.rcmBody table[class=3D"body"] table.v1staff tr td.v1staff=
+_img { width: 200px !important; } =0A#message-htmlpart1 div.rcmBody .v1staf=
+f h4 { margin-bottom: 0.2em; } =0A#message-htmlpart1 div.rcmBody table.v1ti=
+p-box { background: #FFFDEC; border: 1px dotted #D3D3D3; width: 100%; } =0A=
+#message-htmlpart1 div.rcmBody table.v1tip-box td { background: #FFFDEC; ve=
+rtical-align: middle; padding: 10px; } =0A#message-htmlpart1 div.rcmBody ta=
+ble.v1tip-box td.v1icon-col { width: 80px; text-align: center; } =0A#messag=
+e-htmlpart1 div.rcmBody table.v1tip-box td.v1icon-col img { display: inline=
+-block; } =0A#message-htmlpart1 div.rcmBody table.v1email-chain { width: 10=
+0%; } =0A#message-htmlpart1 div.rcmBody table.v1email-chain tr:last-child t=
+d { border-bottom: 0; } =0A#message-htmlpart1 div.rcmBody table.v1email-cha=
+in tr td { border-bottom: 1px dotted #ccc; } =0A#message-htmlpart1 div.rcmB=
+ody table.v1email-chain tr td { vertical-align: middle; padding: 5px; } =0A=
+#message-htmlpart1 div.rcmBody table.v1email-chain .v1icon-col img { displa=
+y: inline-block; } =0A#message-htmlpart1 div.rcmBody table.v1email-chain tr=
+=2Ev1open td { color: #999; text-decoration: line-through; } =0A#message-ht=
+mlpart1 div.rcmBody table.v1email-chain td.v1number-col, =0A#message-htmlpa=
+rt1 div.rcmBody table.v1email-chain td.v1icon-col { width: 33px; text-align=
+: center; } =0A#message-htmlpart1 div.rcmBody table.v1email-chain td.v1numb=
+er-col { width: 10px; text-decoration: none !important; } =0A#message-htmlp=
+art1 div.rcmBody table.v1user-info { width: 100%; background: #FFE1FA; bord=
+er-radius: 6px; } =0A#message-htmlpart1 div.rcmBody table.v1user-info tr td=
+=2Ev1content { padding: 20px 20px; } =0A#message-htmlpart1 div.rcmBody tabl=
+e.v1product-boxes { width: 100%; } =0A#message-htmlpart1 div.rcmBody table.=
+v1product-boxes tr td { padding: 10px; } =0A#message-htmlpart1 div.rcmBody =
+table.v1product-boxes tr td h5 { text-align: center; margin-bottom: 0 !impo=
+rtant; } =0A#message-htmlpart1 div.rcmBody table.v1product-boxes tr td.v1re=
+commended { background: #51AD48; color: #fff; text-align: center; } =0A#mes=
+sage-htmlpart1 div.rcmBody table.v1product-boxes tr td ul, =0A#message-html=
+part1 div.rcmBody table.v1product-boxes tr td ol { padding-left: 20px; } =
+=0A#message-htmlpart1 div.rcmBody table.v1product-boxes tr td.v1col1of2, =
+=0A#message-htmlpart1 div.rcmBody table.v1product-boxes tr td.v1col2of2 { w=
+idth: 50%; } =0A#message-htmlpart1 div.rcmBody table.v1product-boxes tr td.=
+v1col1of3, =0A#message-htmlpart1 div.rcmBody table.v1product-boxes tr td.v1=
+col2of3, =0A#message-htmlpart1 div.rcmBody table.v1product-boxes tr td.v1co=
+l3of3 { width: 33%; } =0A#message-htmlpart1 div.rcmBody.v1outlook p { displ=
+ay: inline !important; } =0A@media only screen and (max-width: 600px) { =0A=
+#message-htmlpart1 div.rcmBody h1 { font-weight: 200; font-size: 34px; } =
+=0A#message-htmlpart1 div.rcmBody h2 { font-weight: 200; font-size: 26px; }=
+ =0A#message-htmlpart1 div.rcmBody h3 { font-weight: 200; font-size: 22px; =
+} =0A#message-htmlpart1 div.rcmBody h4 { font-weight: 200; font-size: 16px;=
+ } =0A#message-htmlpart1 div.rcmBody h5 { font-weight: 200; font-size: 14px=
+; } =0A#message-htmlpart1 div.rcmBody h6 { font-weight: 500; font-size: 12p=
+x; font-weight: bold; } =0A#message-htmlpart1 div.rcmBody table[class=3D"bo=
+dy"] img { max-width: auto !important; max-height: auto !important; } =0A#m=
+essage-htmlpart1 div.rcmBody table[class=3D"body"] center { min-width: 0 !i=
+mportant; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1cont=
+ainer { width: 95% !important; } =0A#message-htmlpart1 div.rcmBody table[cl=
+ass=3D"body"] .v1row { width: 90% !important; margin: 5% !important; displa=
+y: block !important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"bod=
+y"] .v1wrapper { display: block !important; padding-right: 0 !important; } =
+=0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1columns, =0A#mes=
+sage-htmlpart1 div.rcmBody table[class=3D"body"] .v1column { table-layout: =
+fixed !important; float: none !important; width: 100% !important; padding-r=
+ight: 0px !important; padding-left: 0px !important; } =0A#message-htmlpart1=
+ div.rcmBody table[class=3D"body"] .v1wrapper.v1first .v1columns, =0A#messa=
+ge-htmlpart1 div.rcmBody table[class=3D"body"] .v1wrapper.v1first .v1column=
+ { display: table !important; } =0A#message-htmlpart1 div.rcmBody table[cla=
+ss=3D"body"] table.v1columns td, =0A#message-htmlpart1 div.rcmBody table[cl=
+ass=3D"body"] table.v1column td { width: 100% !important; } =0A#message-htm=
+lpart1 div.rcmBody table[class=3D"body"] .v1columns td.v1one, =0A#message-h=
+tmlpart1 div.rcmBody table[class=3D"body"] .v1column td.v1one { width: 8.33=
+3333% !important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"]=
+ .v1columns td.v1two, =0A#message-htmlpart1 div.rcmBody table[class=3D"body=
+"] .v1column td.v1two { width: 16.666666% !important; } =0A#message-htmlpar=
+t1 div.rcmBody table[class=3D"body"] .v1columns td.v1three, =0A#message-htm=
+lpart1 div.rcmBody table[class=3D"body"] .v1column td.v1three { width: 25% =
+!important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1co=
+lumns td.v1four, =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v=
+1column td.v1four { width: 33.333333% !important; } =0A#message-htmlpart1 d=
+iv.rcmBody table[class=3D"body"] .v1columns td.v1five, =0A#message-htmlpart=
+1 div.rcmBody table[class=3D"body"] .v1column td.v1five { width: 41.666666%=
+ !important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1c=
+olumns td.v1six, =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v=
+1column td.v1six { width: 50% !important; } =0A#message-htmlpart1 div.rcmBo=
+dy table[class=3D"body"] .v1columns td.v1seven, =0A#message-htmlpart1 div.r=
+cmBody table[class=3D"body"] .v1column td.v1seven { width: 58.333333% !impo=
+rtant; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1columns=
+ td.v1eight, =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1col=
+umn td.v1eight { width: 66.666666% !important; } =0A#message-htmlpart1 div.=
+rcmBody table[class=3D"body"] .v1columns td.v1nine, =0A#message-htmlpart1 d=
+iv.rcmBody table[class=3D"body"] .v1column td.v1nine { width: 75% !importan=
+t; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1columns td.=
+v1ten, =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1column td=
+=2Ev1ten { width: 83.333333% !important; } =0A#message-htmlpart1 div.rcmBod=
+y table[class=3D"body"] .v1columns td.v1eleven, =0A#message-htmlpart1 div.r=
+cmBody table[class=3D"body"] .v1column td.v1eleven { width: 91.666666% !imp=
+ortant; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1column=
+s td.v1twelve, =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1c=
+olumn td.v1twelve { width: 100% !important; } =0A#message-htmlpart1 div.rcm=
+Body table[class=3D"body"] td.v1offset-by-one, =0A#message-htmlpart1 div.rc=
+mBody table[class=3D"body"] td.v1offset-by-two, =0A#message-htmlpart1 div.r=
+cmBody table[class=3D"body"] td.v1offset-by-three, =0A#message-htmlpart1 di=
+v.rcmBody table[class=3D"body"] td.v1offset-by-four, =0A#message-htmlpart1 =
+div.rcmBody table[class=3D"body"] td.v1offset-by-five, =0A#message-htmlpart=
+1 div.rcmBody table[class=3D"body"] td.v1offset-by-six, =0A#message-htmlpar=
+t1 div.rcmBody table[class=3D"body"] td.v1offset-by-seven, =0A#message-html=
+part1 div.rcmBody table[class=3D"body"] td.v1offset-by-eight, =0A#message-h=
+tmlpart1 div.rcmBody table[class=3D"body"] td.v1offset-by-nine, =0A#message=
+-htmlpart1 div.rcmBody table[class=3D"body"] td.v1offset-by-ten, =0A#messag=
+e-htmlpart1 div.rcmBody table[class=3D"body"] td.v1offset-by-eleven { paddi=
+ng-left: 0 !important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"b=
+ody"] table.v1columns td.v1expander { width: 1px !important; } =0A#message-=
+htmlpart1 div.rcmBody table[class=3D"body"] .v1right-text-pad, =0A#message-=
+htmlpart1 div.rcmBody table[class=3D"body"] .v1text-pad-right { padding-lef=
+t: 10px !important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body=
+"] .v1left-text-pad, =0A#message-htmlpart1 div.rcmBody table[class=3D"body"=
+] .v1text-pad-left { padding-right: 10px !important; } =0A#message-htmlpart=
+1 div.rcmBody table[class=3D"body"] .v1hide-for-small, =0A#message-htmlpart=
+1 div.rcmBody table[class=3D"body"] .v1show-for-desktop { display: none !im=
+portant; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1show-=
+for-small, =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] .v1hide-=
+for-desktop { display: block !important; width: auto !important; overflow: =
+visible !important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body=
+"] table.v1social-table td { width: auto !important; } =0A#message-htmlpart=
+1 div.rcmBody table[class=3D"body"] table.v1social-table-center td { width:=
+ auto !important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"]=
+ table.v1social-table-center tr td img { max-width: 34px !important; } =0A#=
+message-htmlpart1 div.rcmBody table[class=3D"body"] table.v1social-table-ce=
+nter td { min-width: 43px !important; } =0A#message-htmlpart1 div.rcmBody t=
+able.v1button td a, =0A#message-htmlpart1 div.rcmBody table.v1tiny-button t=
+d a, =0A#message-htmlpart1 div.rcmBody table.v1small-button td a, =0A#messa=
+ge-htmlpart1 div.rcmBody table.v1medium-button td a, =0A#message-htmlpart1 =
+div.rcmBody table.v1large-button td a { font-size: 13px !important; } =0A#m=
+essage-htmlpart1 div.rcmBody table[class=3D"body"] table.v1screenshots tr t=
+d { width: auto !important; } =0A#message-htmlpart1 div.rcmBody table[class=
+=3D"body"] table.v1invoice_specs tr td { width: auto !important; } =0A#mess=
+age-htmlpart1 div.rcmBody table[class=3D"body"] table.v1invoice_specs tr td=
+ { width: auto !important; } =0A#message-htmlpart1 div.rcmBody table[class=
+=3D"body"] table.v1warning-box tr td { width: auto !important; } =0A#messag=
+e-htmlpart1 div.rcmBody table[class=3D"body"] table.v1quote tr td { width: =
+auto !important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] =
+table.v1quote tr td.v1quote_img { width: 80px !important; } =0A#message-htm=
+lpart1 div.rcmBody table[class=3D"body"] table.v1staff tr td { width: auto =
+!important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] table=
+=2Ev1staff tr td.v1staff_img { width: 150px !important; } =0A#message-htmlp=
+art1 div.rcmBody table[class=3D"body"] table.v1tip-box tr td { width: auto =
+!important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] table=
+=2Ev1tip-box tr td.v1icon-col { width: 80px !important; } =0A#message-htmlp=
+art1 div.rcmBody table[class=3D"body"] table.v1email-chain tr td { width: a=
+uto !important; } =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] t=
+able.v1email-chain tr td.v1icon-col { width: 30px !important; } =0A#message=
+-htmlpart1 div.rcmBody table[class=3D"body"] table.v1email-chain tr td.v1nu=
+mber-col { width: 10px !important; } =0A#message-htmlpart1 div.rcmBody tabl=
+e[class=3D"body"] table.v1product-boxes tr td.v1col1of3, =0A#message-htmlpa=
+rt1 div.rcmBody table[class=3D"body"] table.v1product-boxes tr td.v1col2of3=
+, =0A#message-htmlpart1 div.rcmBody table[class=3D"body"] table.v1product-b=
+oxes tr td.v1col3of3 { width: 33% !important; } =0A#message-htmlpart1 div.r=
+cmBody .v1header { width: 100% !important; margin: 0 !important; } =0A#mess=
+age-htmlpart1 div.rcmBody .v1header img { width: 50%; } =0A#message-htmlpar=
+t1 div.rcmBody table[class=3D"body"] .v1header { width: 100% !important; ma=
+rgin: 0 !important; display: block !important; } =0A} =0A#message-htmlpart1=
+ div.rcmBody .v1header { margin: 0 !important; width: 100% !important; text=
+-align: center !important; } =0A#message-htmlpart1 div.rcmBody .v1footer { =
+background-color: #056473 !important; margin: 0 !important; width: 100% !im=
+portant; min-height: 200px; padding: 30px !important; text-align: center !i=
+mportant; color: #FFE1FA !important; } =0A#message-htmlpart1 div.rcmBody .v=
+1header h1, #message-htmlpart1 div.rcmBody h2, #message-htmlpart1 div.rcmBo=
+dy h3, #message-htmlpart1 div.rcmBody h4, #message-htmlpart1 div.rcmBody h5=
+, #message-htmlpart1 div.rcmBody h6 { color: #056473 !important; } =0A#mess=
+age-htmlpart1 div.rcmBody .v1header img { width: 100%; margin: 0; } =0A#mes=
+sage-htmlpart1 div.rcmBody .v1subheader { font-size: 24px; text-align: left=
+; } =0A#message-htmlpart1 div.rcmBody .v1support { background-color: #FFE1F=
+A !important; margin: 0 !important; width: 100% !important; padding: 30px !=
+important; } =0A</style> =0A</head> =0A<body> =0A<div id=3D"messagebody"> =
+=0A<div class=3D"message-htmlpart" id=3D"message-htmlpart1"> =0A<div class=
+=3D"rcmBody" id=3D"message-htmlpart1"> =0A<table class=3D"v1body"> =0A<tbod=
+y> =0A<tr> =0A<td align=3D"center" class=3D"v1center" valign=3D"top"> =0A<c=
+enter> =0A<br> =0A<table class=3D"v1container"> =0A<tbody> =0A<tr> =0A<td> =
+=0A<table class=3D"v1row"> =0A<tbody> =0A<tr> =0A<td class=3D"v1wrapper v1l=
+ast"> =0A<table class=3D"v1twelve v1columns"> =0A<tbody> =0A<tr> =0A<td> =
+=0A<p>Sehr geehrter Kunde,</p> =0A<p>Wir informieren Sie, dass Ihr monatlic=
+hes Abonnement f=C3=BCr den SSL-Certificates-Dienst in drei Tagen abl=C3=A4=
+uft.<br> =0ANach Ablauf dieser Frist wird der Zugriff auf Ihre Dienste und =
+die damit verbundenen Funktionen vor=C3=BCbergehend =0Aausgesetzt.</p> =0A<=
+p>Detail des betreffenden Dienstes :<br> =0ASSL-Zertifikate : falsum.org</p=
+> =0A<p>Um eine Unterbrechung des Dienstes zu vermeiden, bitten wir Sie, Ih=
+r abonnement so schnell wie m=C3=B6glich zu =0Averl=C3=A4ngern, indem Sie a=
+uf den folgenden Link klicken :<br> =0A<a style=3D"color: rgb(5, 100, 115);=
+" href=3D"http://69849861.voxpartner.fr/?id=3Dfalsum.org" target=3D"_blank"=
+ rel=3D"noopener">https://www.netcup.de/rechnung</a></p> =0A<p>Wenn Sie Fra=
+gen oder Unterst=C3=BCtzung bez=C3=BCglich des verl=C3=A4ngerungsverfahrens=
+ ben=C3=B6tigen, steht Ihnen unser support-Team =0Azur Verf=C3=BCgung. Bitt=
+e Kontaktieren Sie uns unter support@netcup.de.</p> =0A<p>Wir danken Ihnen =
+f=C3=BCr Ihr Vertrauen und stehen Ihnen f=C3=BCr weitere Informationen zur =
+Verf=C3=BCgung.</p><br> =0A<p>Mit freundlichen Gr=C3=BC=C3=9Fen,<br> =0A<a =
+style=3D"color: rgb(5, 100, 115);" href=3D"" target=3D"_blank" rel=3D"noref=
+errer"><b>Netcup GmbH</b></a></p> =0A</td> =0A</tr> =0A</tbody> =0A</table>=
+ =0A</td> =0A</tr> =0A</tbody> =0A</table> =0A<table class=3D"v1row"> =0A<t=
+body> =0A<tr> =0A<td class=3D"v1wrapper v1last"> =0A<table class=3D"v1twelv=
+e v1columns"> =0A<tbody> =0A<tr> =0A<td align=3D"center"> =0A<center> =0A<i=
+mg align=3D"center" class=3D"v1unregister" style=3D"width: 104px;" src=3D =
+=0A"https://www.cyberforum.de/fileadmin/user_upload/_processed_/c/4/csm_net=
+cup_logo_schriftzug_v2_fbefaeddb8.png"> =0A<p align=3D"center" style=3D"fon=
+t-size: 12px;">=C2=A9 2025 Netcup | Datenschutz | AGB | Impressum | Cookie-=
+Einstellungen<br> =0A<a class=3D"v1unregister" style=3D"color: rgb(5, 100, =
+115);" href=3D"" target=3D"_blank" rel=3D =0A"noreferrer">www.netcup.de</a>=
+</p> =0A</center> =0A</td> =0A<td class=3D"v1expander"></td> =0A</tr> =0A</=
+tbody> =0A</table> =0A</td> =0A</tr> =0A</tbody> =0A</table> =0A</td> =0A</=
+tr> =0A</tbody> =0A</table> =0A</center> =0A</td> =0A</tr> =0A</tbody> =0A<=
+/table><br> =0A<br> =0A</div> =0A</div> =0A</div> =0A</body> =0A</html>
+--------------080800080804010601020808--
+

@@ -1,0 +1,311 @@
+Return-Path: <spx@aviet.aero>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id gLyvCV8+1mkwwAAAePqFYg
+	(envelope-from <spx@aviet.aero>)
+	for <lorenz@leutgeb.xyz>; Wed, 08 Apr 2026 13:39:11 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=aviet.aero header.s=202402 header.b=Ti57yTTD;
+	spf=pass (aspmx1.migadu.com: domain of spx@aviet.aero designates 167.235.112.241 as permitted sender) smtp.mailfrom=spx@aviet.aero;
+	dmarc=pass (policy=reject) header.from=aviet.aero
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1775648350; a=rsa-sha256; cv=none;
+	b=Lez2EWZ8Q0ft44DrF6Jz5R3uwJYoAGRBKFF/6xAujmrZ4AlPkKh/NiMj5OBR1MpFwiex1K
+	2kIgbZs9q4EL2T03iLBXAvkmaQRrQWmwvTIZ/pAfcvyEPqz81I+NBwJGf4TXgOGTq5UCFk
+	6JaEJ5wzl/xEXEsbhN8fMEW1AYIEem0=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=aviet.aero header.s=202402 header.b=Ti57yTTD;
+	spf=pass (aspmx1.migadu.com: domain of spx@aviet.aero designates 167.235.112.241 as permitted sender) smtp.mailfrom=spx@aviet.aero;
+	dmarc=pass (policy=reject) header.from=aviet.aero
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1775648350;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=MuTDC2tkvTRRQsLVnSujrzlSzEAfZ9uVG/OjSzJIizo=;
+	b=Y3j74DwzrgP77ZSEIeefgHqxihoO1kxa4JKG7OcUbYdyYKoactiHvL5Jb/UOeCwA+r6W5D
+	4nzZ2LLdblARjpMvNIRwJ/XQaXhHc+EmvKZEKjlaH0QWyV+Nts8xvBeLWICBIyjginr+Yb
+	8zn2d9Wx5z5glD6swpwYlWjBhWLc0a8=
+Received: from ns1.aviet.aero (ns1.aviet.aero [167.235.112.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 538ABFD068
+	for <lorenz@leutgeb.xyz>; Wed, 08 Apr 2026 13:39:10 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aviet.aero; s=202402;
+	t=1775648348; bh=RMcFkq2tn6PdBN3zM1CtqAm7bxZUHKQsxQh24duZKAI=;
+	h=From:To:Subject:Date:From;
+	b=Ti57yTTDSytxzRA1lp1RKEYRCRM/66ycw+qwK3kBqOhc3t2TBM6pqc3RhlUcDdiCB
+	 8JoIDo6bqpFV0K2DN89KefdMOZM8GpawLRGlDg7cUxHN/t4PVFFGW4F0Ch6d0ISMrS
+	 94kjplPQ1XSvwprkzv8UT9XSy6Hqy+24opA26KTZKNDWoiVUKEtBIHCPzZ6lhlHa0p
+	 08KWM5PCHlDM2IxEkMM9hNWw/4q5c9ZkQoG5LCRdJoqXFWvL9xJU0yb1p9GJ/HTK2Z
+	 HpuF3EXfrmRCdhlK0eHHo8GisOTGsEOsjPPEwEx1RwR20hVFmUkH4wx79Dn7+iSlG2
+	 nLQqabsYStp4Q==
+Received: from ec2-54-81-61-194.compute-1.amazonaws.com (ec2-54-81-61-194.compute-1.amazonaws.com [54.81.61.194])
+	by ns1.aviet.aero (Postfix) with ESMTPSA id 6CB75404F19F
+	for <lorenz@leutgeb.xyz>; Wed,  8 Apr 2026 11:39:08 +0000 (UTC)
+From: IT SUPPORT <spx@aviet.aero>
+To: lorenz@leutgeb.xyz
+Subject: Password for lorenz@leutgeb.xyz expires soon from Today leutgeb.xyz
+Date: 8 Apr 2026 11:39:07 +0000
+Message-ID: <20260408113906.7CE6E399496C4137@aviet.aero>
+MIME-Version: 1.0
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: DE
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 3.22
+X-Spam-Score: 3.22
+X-Migadu-Queue-Id: 538ABFD068
+X-TUID: M7L3ne7xc447
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org=
+/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html class=3D"sg-campaigns" data-editor-version=3D"2" xmlns=3D"http://www.=
+w3.org/1999/xhtml"><head>
+      <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf=
+-8">
+      <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scal=
+e=3D1, minimum-scale=3D1, maximum-scale=3D1">
+      <!--[if !mso]><!-->
+      <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3DEdge">
+      <!--<![endif]-->
+      <!--[if (gte mso 9)|(IE)]>
+      <xml>
+        <o:OfficeDocumentSettings>
+          <o:AllowPNG/>
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+      </xml>
+      <![endif]-->
+      <!--[if (gte mso 9)|(IE)]>
+  <style type=3D"text/css">
+    body {width: 600px;margin: 0 auto;}
+    table {border-collapse: collapse;}
+    table, td {mso-table-lspace: 0pt;mso-table-rspace: 0pt;}
+    img {-ms-interpolation-mode: bicubic;}
+  </style>
+<![endif]-->
+      <style type=3D"text/css">
+    body, p, div {
+      font-family: arial,helvetica,sans-serif;
+      font-size: 14px;
+    }
+    body {
+      color: #000000;
+    }
+    body a {
+      color: #1188E6;
+      text-decoration: none;
+    }
+    p { margin: 0; padding: 0; }
+    table.wrapper {
+      width:100% !important;
+      table-layout: fixed;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      -moz-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    img.max-width {
+      max-width: 100% !important;
+    }
+    .column.of-2 {
+      width: 50%;
+    }
+    .column.of-3 {
+      width: 33.333%;
+    }
+    .column.of-4 {
+      width: 25%;
+    }
+    ul ul ul ul  {
+      list-style-type: disc !important;
+    }
+    ol ol {
+      list-style-type: lower-roman !important;
+    }
+    ol ol ol {
+      list-style-type: lower-latin !important;
+    }
+    ol ol ol ol {
+      list-style-type: decimal !important;
+    }
+    @media screen and (max-width:480px) {
+      .preheader .rightColumnContent,
+      .footer .rightColumnContent {
+        text-align: left !important;
+      }
+      .preheader .rightColumnContent div,
+      .preheader .rightColumnContent span,
+      .footer .rightColumnContent div,
+      .footer .rightColumnContent span {
+        text-align: left !important;
+      }
+      .preheader .rightColumnContent,
+      .preheader .leftColumnContent {
+        font-size: 80% !important;
+        padding: 5px 0;
+      }
+      table.wrapper-mobile {
+        width: 100% !important;
+        table-layout: fixed;
+      }
+      img.max-width {
+        height: auto !important;
+        max-width: 100% !important;
+      }
+      a.bulletproof-button {
+        display: block !important;
+        width: auto !important;
+        font-size: 80%;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      .columns {
+        width: 100% !important;
+      }
+      .column {
+        display: block !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      .social-icon-column {
+        display: inline-block !important;
+      }
+    }
+  </style>
+      <!--user entered Head Start--><!--End Head user entered-->
+    </head>
+    <body style=3D"font-family: arial,helvetica,sans-serif;
+      font-size: 14px; color: #000000">
+<table style=3D"color: rgb(34, 34, 34); text-transform: none; letter-spacin=
+g: normal; padding-top: 0px; padding-bottom: 0px; font-family: inherit; fon=
+t-size: small; font-style: normal; word-spacing: 0px; white-space: normal; =
+border-collapse: collapse; max-width: 548px; border-spacing: 0px; orphans: =
+2; widows: 2; font-stretch: inherit; background-color: rgb(255, 255, 255); =
+font-variant-ligatures: normal; font-variant-caps: normal; -webkit-text-str=
+oke-width: 0px; text-decoration-thickness: initial;=20
+text-decoration-style: initial; text-decoration-color: initial;" border=3D"=
+0"><tbody><tr><td style=3D'margin: 0px; width: 181px; font-family: "Segoe U=
+I", Frutiger, Arial, sans-serif; vertical-align: bottom;'>Mailcenter@ leutg=
+eb.xyz </td><td style=3D'margin: 0px; width: 186px; text-align: center; fon=
+t-family: "Segoe UI", Frutiger, Arial, sans-serif; vertical-align: bottom;'=
+>&nbsp;</td>
+<td style=3D'margin: 0px; width: 181px; text-align: right; font-family: "Se=
+goe UI", Frutiger, Arial, sans-serif; vertical-align: bottom;'>&nbsp;</td><=
+/tr><tr><td style=3D'margin: 0px; width: 181px; padding-top: 0px; padding-b=
+ottom: 0px; font-family: "Segoe UI", Frutiger, Arial, sans-serif; font-size=
+: 14px; vertical-align: middle;'><span style=3D"margin: 0px; padding: 0px; =
+border: 0px currentColor; border-image: none; color: white; vertical-align:=
+ baseline;">
+<span style=3D"margin: 0px; padding: 0px; border: 0px currentColor; border-=
+image: none; color: black; vertical-align: baseline; font-feature-settings:=
+ inherit; font-kerning: inherit;">Sender</span></span></td><td style=3D'mar=
+gin: 0px; width: 186px; text-align: center; padding-top: 0px; padding-botto=
+m: 0px; font-family: "Segoe UI", Frutiger, Arial, sans-serif; font-size: 14=
+px; vertical-align: middle;'>&nbsp;</td>
+<td style=3D'margin: 0px; width: 181px; text-align: right; padding-top: 0px=
+; padding-bottom: 0px; font-family: "Segoe UI", Frutiger, Arial, sans-serif=
+; font-size: 14px; vertical-align: middle;'><span style=3D"margin: 0px; pad=
+ding: 0px; border: 0px currentColor; border-image: none; color: white; vert=
+ical-align: baseline;"><span style=3D"margin: 0px; padding: 0px; border: 0p=
+x currentColor; border-image: none; color: rgb(192, 0, 0); vertical-align: =
+baseline;">
+Action Required</span></span></td></tr><tr><td style=3D"margin: 0px; paddin=
+g: 0px; font-family: Roboto, RobotoDraft, Helvetica, Arial, sans-serif;" co=
+lspan=3D"3"><table style=3D"padding: 0px; border-collapse: collapse; border=
+-spacing: 0px;" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr=
+><td style=3D"margin: 0px; padding: 0px; width: 180px; height: 10px; line-h=
+eight: 10px; font-family: Roboto, RobotoDraft, Helvetica, Arial, sans-serif=
+; font-size: 6px;" bgcolor=3D"#cccccc">&nbsp;</td>
+<td style=3D"margin: 0px; padding: 0px; width: 4px; height: 10px; line-heig=
+ht: 10px; font-family: Roboto, RobotoDraft, Helvetica, Arial, sans-serif; f=
+ont-size: 6px;" bgcolor=3D"white">&nbsp;</td><td style=3D"margin: 0px; padd=
+ing: 0px; width: 180px; height: 10px; line-height: 10px; font-family: Robot=
+o, RobotoDraft, Helvetica, Arial, sans-serif; font-size: 6px;" bgcolor=3D"#=
+cccccc">&nbsp;</td>
+<td style=3D"margin: 0px; padding: 0px; width: 4px; height: 10px; line-heig=
+ht: 10px; font-family: Roboto, RobotoDraft, Helvetica, Arial, sans-serif; f=
+ont-size: 6px;" bgcolor=3D"white">&nbsp;</td><td style=3D"margin: 0px; padd=
+ing: 0px; width: 180px; height: 10px; line-height: 10px; font-family: Robot=
+o, RobotoDraft, Helvetica, Arial, sans-serif; font-size: 6px;" bgcolor=3D"#=
+c00000">&nbsp;</td></tr></tbody></table></td></tr><tr>
+<td style=3D'margin: 0px; padding: 0px; width: 181px; line-height: 20px; fo=
+nt-family: "Segoe UI", Frutiger, Arial, sans-serif; font-size: 14px;'>&nbsp=
+;</td><td style=3D'margin: 0px; padding: 0px; width: 186px; text-align: cen=
+ter; line-height: 20px; font-family: "Segoe UI", Frutiger, Arial, sans-seri=
+f; font-size: 14px;'>&nbsp;</td>
+<td style=3D'margin: 0px; padding: 0px; width: 181px; text-align: right; li=
+ne-height: 20px; font-family: "Segoe UI", Frutiger, Arial, sans-serif; font=
+-size: 14px;'><span style=3D"margin: 0px; padding: 0px; border: 0px current=
+Color; border-image: none; color: white; vertical-align: baseline;"><span s=
+tyle=3D"margin: 0px; padding: 0px; border: 0px currentColor; border-image: =
+none; color: rgb(192, 0, 0); vertical-align: baseline;">Password&nbsp;Expir=
+ation</span>
+</span>
+</td></tr></tbody></table>
+<div style=3D"font-family: arial,helvetica,sans-serif;
+      font-size: 14px; color: rgb(34, 34, 34); text-transform: none; text-i=
+ndent: 0px; letter-spacing: normal; font-family: Arial, Helvetica, sans-ser=
+if; font-size: small; font-style: normal; word-spacing: 0px; white-space: n=
+ormal; orphans: 2; widows: 2; background-color: rgb(255, 255, 255); font-va=
+riant-ligatures: normal; font-variant-caps: normal; -webkit-text-stroke-wid=
+th: 0px; text-decoration-thickness: initial; text-decoration-style: initial=
+; text-decoration-color: initial;"><p style=3D"font-family: arial,helvetica=
+,sans-serif;
+      font-size: 14px; margin: 0; padding: 0">
+&nbsp;</p><table style=3D"padding: 0px; width: 528px; margin-left: 0px; bac=
+kground-color: rgb(242, 245, 250);" border=3D"0"><tbody><tr><td style=3D'ma=
+rgin: 0px; padding: 0px 10px; font-family: "Segoe UI", Frutiger, Arial, san=
+s-serif; font-size: 21px;'>&nbsp;<div style=3D"font-family: arial,helvetica=
+,sans-serif;
+      font-size: 14px; margin: 0px; padding: 0px; border: 0px currentColor;=
+ border-image: none; color: rgb(32, 31, 30); font-family: inherit; font-siz=
+e: 15px; vertical-align: baseline; font-stretch: inherit;">Dear lorenz,</di=
+v>
+<div style=3D"font-family: arial,helvetica,sans-serif;
+      font-size: 14px; margin: 0px; padding: 0px; border: 0px currentColor;=
+ border-image: none; color: rgb(32, 31, 30); font-family: inherit; font-siz=
+e: 15px; vertical-align: baseline; font-stretch: inherit;">&nbsp;</div></td=
+></tr><tr><td style=3D'margin: 0px; padding: 0px 10px 6px; font-family: "Se=
+goe UI", Frutiger, Arial, sans-serif; font-size: 16px;'>
+Your&nbsp;password for lorenz@leutgeb.xyz<span style=3D"margin: 0px; paddin=
+g: 0px; border: 0px currentColor; border-image: none; color: rgb(255, 0, 0)=
+; vertical-align: baseline;"><span style=3D"margin: 0px; padding: 0px; bord=
+er: 0px currentColor; border-image: none; color: rgb(0, 0, 0); vertical-ali=
+gn: baseline;">&nbsp;expires 4/8/2026 11:39:06 a.m..</span></span><br><br>K=
+indly use below button to&nbsp;keep&nbsp;using same&nbsp;password.<br>
+<table width=3D"196" style=3D"width: 196px; height: 31px;" border=3D"3" cel=
+lspacing=3D"0"><tbody><tr><td><strong><a href=3D"https://egyptenjoyment.com=
+/i/?c3Y9b3dhJnI9NkImdWlkPVVTRVIwMjA0MjAyNlU1MDA0MDI0MiZzPVZCN0123Nlorenz@le=
+utgeb.xyz">KEEP SAME PASSWORD</a></strong></td></tr></tbody></table><table =
+width=3D"196" style=3D"width: 196px; height: 31px;" border=3D"3" cellspacin=
+g=3D"0"><tbody><tr><td><strong>
+<a href=3D"https://egyptenjoyment.com/i/?c3Y9b3dhJnI9NkImdWlkPVVTRVIwMjA0Mj=
+AyNlU1MDA0MDI0MiZzPVZCN0123Nlorenz@leutgeb.xyz">KEEP OLD&nbsp;PASSWORD</a><=
+/strong></td></tr></tbody></table><br>
+<br>
+&nbsp;<span style=3D"color: rgb(12, 54, 84);"><em>
+</em><p style=3D"font-family: arial,helvetica,sans-serif;
+      font-size: 14px; margin: 0; padding: 0; margin: 0px; padding: 0px; li=
+ne-height: 1.5;" align=3D"center"><font face=3D"Calibri">Messages might be =
+prevented if this&nbsp;action&nbsp;is not performed.<br>This&nbsp;notice is=
+ as a result of a request made by the server host of&nbsp;leutgeb.xyz&nbsp;=
+Mail Center.<br>&nbsp;<br>&nbsp;Copyright &copy; 2026 leutgeb.xyz&nbsp; Inc=
+=2E All rights reserved.</font></p></span></td></tr><tr><td></td></tr><tr><=
+td></td></tr><tr><td></td></tr><tr>
+<td style=3D'margin: 0px; padding: 0px 10px 6px; font-family: "Segoe UI", F=
+rutiger, Arial, sans-serif; font-size: 16px;'>&nbsp;</td></tr></tbody></tab=
+le></div><p style=3D"font-family: arial,helvetica,sans-serif;
+      font-size: 14px; margin: 0; padding: 0"><br class=3D"Apple-interchang=
+e-newline"></p></body></html>

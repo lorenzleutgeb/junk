@@ -1,0 +1,155 @@
+Return-Path: <brian@forecastingreport.com>
+Received: from mp1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id GFjXJrFlyWcnygAA62LTzQ:P1
+	(envelope-from <brian@forecastingreport.com>); Thu, 06 Mar 2025 10:06:57 +0100
+Received: from aspmx1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id GFjXJrFlyWcnygAA62LTzQ
+	(envelope-from <brian@forecastingreport.com>); Thu, 06 Mar 2025 10:06:57 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none;
+	spf=pass (aspmx1.migadu.com: domain of brian@forecastingreport.com designates 115.124.28.115 as permitted sender) smtp.mailfrom=brian@forecastingreport.com;
+	dmarc=none
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=none;
+	spf=pass (aspmx1.migadu.com: domain of brian@forecastingreport.com designates 115.124.28.115 as permitted sender) smtp.mailfrom=brian@forecastingreport.com;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1741252017; a=rsa-sha256;
+	cv=none;
+	b=MKJ3QEMEnC4hPAK5gg9fzmuybkgKK3rcCsbttIoL2Mkn/CoE1LcEryolaqw4hqp+yoElyS
+	zqPm84QnDhqvITRWWzrDyDj9kdSuva29HYd3dAgSnlKzGKZxatYc0fsLGtVqGUh89Yd0JD
+	pMR2FwdFa/PsbItEobOwhXKpCb1IZcM02oqIzaAp2KjO/EFch1qvXUa9Sw2z7bGvNaLvnl
+	m5E8kzyvCq/CWuSDj9LaBkksIGqIF71lywDAjyX/0TbyHHCKw8UbRnQyQApVD1WOE6jokC
+	o+XlXvff6kBAfDGTT+tT1xj8SWLG50oZ2r9EE8RjPTN/kQVVaal7HiySM6KJPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1741252017;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type; bh=QvKHrcXMe2+xsESGn/rr2jbNRmNsWc6e4t+SdnQQy2U=;
+	b=I/UTpghIf68tBp1uue5IEQdGkeVtiac4k8s2MYriYaraED1tbeM7eBM0syTLNrE6gWPT12
+	oZITFZp0bgqdlgK6Zv55qHxnA/1UC4nRVBBsoU/LaDONDD26Rf+A/zW31IfPjus1YKjk9c
+	/D4EtQravbBsSfCqkGDW0YwUcRdghacUH9nmmXwRzFr2dQGmL8HJawGXf8xXYHDyxn9Wuw
+	mmI8/gar0KscKKlyiyURuIEa/sDDV0knn3IuaoI+rjq+9Bn5VdWVBkFBrx/TjuMdIheVvD
+	mWMdBgw6LYvNhPBzibbHo177ocM6scsTiAdu1VELzJuRgT6MqelzwCuPJG08lg==
+Received: from out28-115.mail.aliyun.com (out28-115.mail.aliyun.com [115.124.28.115])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id D45A697050
+	for <kontakt@htlwienwest-alumni.at>; Thu, 06 Mar 2025 10:06:51 +0100 (CET)
+X-Alimail-AntiSpam:AC=SUSPECT;BC=0.6528691|-1;BR=01201311R171b1;CH=blue;DM=|SUSPECT|false|;DS=CONTINUE|ham_social|0.525495-0.017812-0.456693;FP=15217685258583388338|3|1|401|0|-1|-1|-1;HT=maildocker-contentspam033037007122;MF=brian@forecastingreport.com;NM=1;PH=DW;RN=251;RT=1;SR=0;TI=W4_0.2.3_v5ForWebDing_21251474_1741250980072_o7001c1965;
+Received: from WS-web (brian@forecastingreport.com[W4_0.2.3_v5ForWebDing_21251474_1741250980072_o7001c1965] cluster:ay29) at Thu, 06 Mar 2025 16:49:43 +0800
+Date: Thu, 06 Mar 2025 16:49:43 +0800
+From: "Brian" <brian@forecastingreport.com>
+Cc: "VICXIN132" <VICXIN132@163.com>
+Reply-To: "Brian" <brian@forecastingreport.com>
+Message-ID: <775c35a1-c20f-439f-a5f6-e1508ae1821e.brian@forecastingreport.com>
+Subject: =?UTF-8?B?Rm91ciBQaXN0b24gRGlhcGhyYWdtIFB1bXBz?=
+X-Mailer: [Alimail-Mailagent][W4_0.2.3][v5ForWebDing][Chrome]
+MIME-Version: 1.0
+x-aliyun-im-through: {"version":"v1.0"}
+x-aliyun-mail-creator: W4_0.2.3_v5ForWebDing_M3LTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEzMy4wLjAuMCBTYWZhcmkvNTM3LjM2vN
+Content-Type: multipart/alternative;
+  boundary="----=ALIBOUNDARY_59506_7f769284e700_67c961a7_877b1"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: CN
+X-Migadu-Spam-Score: 4.86
+X-Spam-Score: 4.86
+X-Migadu-Queue-Id: D45A697050
+X-Migadu-Scanner: mx10.migadu.com
+X-TUID: v+4BwLSyY+tX
+
+------=ALIBOUNDARY_59506_7f769284e700_67c961a7_877b1
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+QSBDb21wYXJpc2lvbiBiZXR3ZWVuIFlvdXIgRm91ciBQaXN0b24gRGlhcGhyYWdtIFB1bXBzIHBy
+b2R1Y3RzIHRvIHlvdXIgQ29tcGV0aXRvcidzIChKVVNUIFJFTEVBU0VEKQpEZWFyIE1hZGFtIG9y
+IFNpciwKV2lzaCB5b3UgdGhlIGJldHRlciAyMDI1IQpUaGlzIGlzIFhpbiBmcm9tIFZNUmVzZWFy
+Y2guIFdlIHJlY2VudGx5IHB1Ymxpc2hlZCBhIG5ldyBtYXJrZXQgcmVzZWFyY2ggcmVwb3J0Ogo8
+IEdsb2JhbCBGb3VyIFBpc3RvbiBEaWFwaHJhZ20gUHVtcHMgTWFya2V0IFJlc2VhcmNoIFJlcG9y
+dCAyMDIwLTIwMzEgPgpJZiB5b3UgYXJlIGludGVyZXN0ZWQgaW4gZ2V0dGluZyBtb3JlIGRldGFp
+bHMgb3IgcGxhY2luZyBhbiBvcmRlciwgcGxlYXNlIGZlZWwgZnJlZSB0byBjb250YWN0OiB4aW5A
+dmljbWFya2V0cmVzZWFyY2guY29tIC4gQSBzYW1wbGUgcmVwb3J0IHdpbGwgYmUgc2VudCB0byB5
+b3UuClRoaXMgcmVwb3J0IHdpbGwgd2FsayB5b3UgdGhyb3VnaCB0aGUgRm91ciBQaXN0b24gRGlh
+cGhyYWdtIFB1bXBzIG1hcmtldCBmcm9tIHRoZSBmb2xsb3dpbmcgYXNwZWN0cyBpbjogQ29uc3Vt
+cHRpb24sIFNhbGVzLCBSZXZlbnVlLCBQcmljZSwgQ29zdCwgR3Jvc3MgTWFyZ2luLCBNYXJrZXQg
+c2l6ZSwgTWFya2V0IHNoYXJlLCBHcm93dGggUmF0ZSwgVHJlbmRzLCBldGMuIFRoZSBmb2xsb3dp
+bmcgbWFudWZhY3R1cmVycyBhcmUgY292ZXJlZCBpbiB0aGlzIHJlcG9ydDoKUFNHIERvdmVyIChR
+dWF0dHJvZmxvdykKQ29iZXR0ZXIKSE9MVkVTCkhFUExJVEUKLi4uLi4uLi4uLi4uLi4uLi4uLi4u
+Li4uLi4uLi4uLgpNb3JlIGNvbXBhbmllcyB0aGF0IG5vdCBsaXN0ZWQgaGVyZSBhcmUgYWxzbyBh
+dmFpbGFibGUuIFRoZSBzYW1wbGUganVzdCBsaXN0cyBwYXJ0IG9mIGNvbXBhbmllcywgaWYgeW91
+IGFyZSBpbnRlcmVzdGluZyBpbiBvdGhlciBjb21wYW5pZXMgd2hpY2ggdGhlIHNhbXBsZSBkb2Vz
+bid0IGluY2x1ZGUsIHBsZWFzZSBwcm92aWRlIHRoZSBsaXN0IHRvIHVzLCB3ZSBjYW4gY292ZXJl
+ZCBpdCBpbiB0aGUgZmluYWwgcmVwb3J0IGZvciB5b3UuCldpdGggY2hhcHRlcnMgY292ZXJpbmc6
+Ckdsb2JhbCBGb3VyIFBpc3RvbiBEaWFwaHJhZ20gUHVtcHMgTWFya2V0IENvbXBldGl0aW9uIGJ5
+IENvbXBhbnkKR2xvYmFsIEZvdXIgUGlzdG9uIERpYXBocmFnbSBQdW1wcyBNYXJrZXQgU2l6ZSBi
+eSBBcHBsaWNhdGlvbgpLZXkgUmVnaW9ucyBNYXJrZXQgU2l6ZSBTZWdtZW50IGJ5IFR5cGUKTWFy
+a2V0IFN0cmF0ZWd5IEFuYWx5c2lzLCBEaXN0cmlidXRvcnMKRWFjaCBvZiB0aGUgZm9sbG93aW5n
+IGNoYXB0ZXJzIG5vdCBsaXN0ZWQgaGVyZSBjb3ZlciB0aGUgbWFudWZhY3R1cmVycyBsaXN0ZWQg
+YWJvdmUuIElmIHlvdSBoYXZlIGEgY3VzdG9tIHJlcXVpcmVtZW50LiBQbGVhc2UgY29udGFjdCB1
+cy4KVGhhbmsgeW91IGZvciByZWFkaW5nLgpCZXN0IHJlZ2FyZHMgLyBNaXQgZnJldW5kbGljaGVu
+IEdyw7zDn2VuIC8g5q2k6Ie05pWs5oSPLApYaW4gfCBNYW5hZ2VyLUdsb2JhbCBTYWxlcwpFbWFp
+bDogeGluQHZpY21hcmtldHJlc2VhcmNoLmNvbQo=
+------=ALIBOUNDARY_59506_7f769284e700_67c961a7_877b1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+PGRpdiBjbGFzcz0iX19hbGl5dW5fZW1haWxfYm9keV9ibG9jayI+PGRpdiAgc3R5bGU9ImZvbnQt
+ZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1biI+PGRpdiAgc3R5
+bGU9ImNsZWFyOiBib3RoOyBmb250LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxp
+Z2h0LCBTaW1TdW47Ij48c3BhbiA+PHNwYW4gPkEgQ29tcGFyaXNpb24gYmV0d2VlbiBZb3VyIEZv
+dXIgUGlzdG9uIERpYXBocmFnbSBQdW1wcyBwcm9kdWN0cyB0byB5b3VyIENvbXBldGl0b3IncyAo
+SlVTVCBSRUxFQVNFRCk8YnIgPjwvc3Bhbj48L3NwYW4+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3Ro
+OyI+PGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5EZWFyIE1hZGFtIG9yIFNp
+ciw8YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJjbGVhcjogYm90aDsiPldpc2ggeW91IHRoZSBiZXR0
+ZXIgMjAyNSE8YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJjbGVhcjogYm90aDsiPlRoaXMgaXMgWGlu
+IGZyb20gVk1SZXNlYXJjaC4gV2UgcmVjZW50bHkgcHVibGlzaGVkIGEgbmV3IG1hcmtldCByZXNl
+YXJjaCByZXBvcnQ6PGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij4mbHQ7IEds
+b2JhbCBGb3VyIFBpc3RvbiBEaWFwaHJhZ20gUHVtcHMgTWFya2V0IFJlc2VhcmNoIFJlcG9ydCAy
+MDIwLTIwMzEgJmd0OzxiciA+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3RoOyI+SWYgeW91
+IGFyZSBpbnRlcmVzdGVkIGluIGdldHRpbmcgbW9yZSBkZXRhaWxzIG9yIHBsYWNpbmcgYW4gb3Jk
+ZXIsIHBsZWFzZSBmZWVsIGZyZWUgdG8gY29udGFjdDogeGluQHZpY21hcmtldHJlc2VhcmNoLmNv
+bSAuIEEgc2FtcGxlIHJlcG9ydCB3aWxsIGJlIHNlbnQgdG8geW91LjxiciA+PC9kaXY+PGRpdiAg
+c3R5bGU9ImNsZWFyOiBib3RoOyI+PGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7
+Ij5UaGlzIHJlcG9ydCB3aWxsIHdhbGsgeW91IHRocm91Z2ggdGhlIEZvdXIgUGlzdG9uIERpYXBo
+cmFnbSBQdW1wcyBtYXJrZXQgZnJvbSB0aGUgZm9sbG93aW5nIGFzcGVjdHMgaW46IENvbnN1bXB0
+aW9uLCBTYWxlcywgUmV2ZW51ZSwgUHJpY2UsIENvc3QsIEdyb3NzIE1hcmdpbiwgTWFya2V0IHNp
+emUsIE1hcmtldCBzaGFyZSwgR3Jvd3RoIFJhdGUsIFRyZW5kcywgZXRjLiBUaGUgZm9sbG93aW5n
+IG1hbnVmYWN0dXJlcnMgYXJlIGNvdmVyZWQgaW4gdGhpcyByZXBvcnQ6PGJyID48L2Rpdj48ZGl2
+ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5QU0cgRG92ZXIgKFF1YXR0cm9mbG93KTxiciA+PC9kaXY+
+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3RoOyI+Q29iZXR0ZXI8YnIgPjwvZGl2PjxkaXYgIHN0eWxl
+PSJjbGVhcjogYm90aDsiPkhPTFZFUzxiciA+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3Ro
+OyI+SEVQTElURTxiciA+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3RoOyI+PGJyID48L2Rp
+dj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4u
+Li4uPGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5Nb3JlIGNvbXBhbmllcyB0
+aGF0IG5vdCBsaXN0ZWQgaGVyZSBhcmUgYWxzbyBhdmFpbGFibGUuIFRoZSBzYW1wbGUganVzdCBs
+aXN0cyBwYXJ0IG9mIGNvbXBhbmllcywgaWYgeW91IGFyZSBpbnRlcmVzdGluZyBpbiBvdGhlciBj
+b21wYW5pZXMgd2hpY2ggdGhlIHNhbXBsZSBkb2Vzbid0IGluY2x1ZGUsIHBsZWFzZSBwcm92aWRl
+IHRoZSBsaXN0IHRvIHVzLCB3ZSBjYW4gY292ZXJlZCBpdCBpbiB0aGUgZmluYWwgcmVwb3J0IGZv
+ciB5b3UuPGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij48YnIgPjwvZGl2Pjxk
+aXYgIHN0eWxlPSJjbGVhcjogYm90aDsiPldpdGggY2hhcHRlcnMgY292ZXJpbmc6PGJyID48L2Rp
+dj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5HbG9iYWwgRm91ciBQaXN0b24gRGlhcGhyYWdt
+IFB1bXBzIE1hcmtldCBDb21wZXRpdGlvbiBieSBDb21wYW55PGJyID48L2Rpdj48ZGl2ICBzdHls
+ZT0iY2xlYXI6IGJvdGg7Ij5HbG9iYWwgRm91ciBQaXN0b24gRGlhcGhyYWdtIFB1bXBzIE1hcmtl
+dCBTaXplIGJ5IEFwcGxpY2F0aW9uPGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7
+Ij5LZXkgUmVnaW9ucyBNYXJrZXQgU2l6ZSBTZWdtZW50IGJ5IFR5cGU8YnIgPjwvZGl2PjxkaXYg
+IHN0eWxlPSJjbGVhcjogYm90aDsiPk1hcmtldCBTdHJhdGVneSBBbmFseXNpcywgRGlzdHJpYnV0
+b3JzPGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5FYWNoIG9mIHRoZSBmb2xs
+b3dpbmcgY2hhcHRlcnMgbm90IGxpc3RlZCBoZXJlIGNvdmVyIHRoZSBtYW51ZmFjdHVyZXJzIGxp
+c3RlZCBhYm92ZS4gSWYgeW91IGhhdmUgYSBjdXN0b20gcmVxdWlyZW1lbnQuIFBsZWFzZSBjb250
+YWN0IHVzLjxiciA+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3RoOyI+PGJyID48L2Rpdj48
+ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5UaGFuayB5b3UgZm9yIHJlYWRpbmcuPGJyID48L2Rp
+dj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij48YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJjbGVh
+cjogYm90aDsiPkJlc3QgcmVnYXJkcyAvIE1pdCBmcmV1bmRsaWNoZW4gR3LDvMOfZW4gLyDmraTo
+h7TmlazmhI8sPGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5YaW4gfCBNYW5h
+Z2VyLUdsb2JhbCBTYWxlczxiciA+PC9kaXY+PGRpdiA+PHNwYW4gPkVtYWlsOiB4aW5AdmljbWFy
+a2V0cmVzZWFyY2guY29tPGJyID48L3NwYW4+PC9kaXY+PHNwYW4gPjxiciA+PC9zcGFuPjwvZGl2
+PjwvZGl2PjwvZGl2Pg==
+------=ALIBOUNDARY_59506_7f769284e700_67c961a7_877b1--
+

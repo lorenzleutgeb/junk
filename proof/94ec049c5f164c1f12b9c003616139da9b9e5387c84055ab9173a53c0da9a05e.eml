@@ -1,0 +1,3486 @@
+Return-Path: <bounce-mc.us19_100753914.16634744-0e851ebd42@mail200.suw241.rsgsv.net>
+Delivered-To: lorenz
+Received: from maniac ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id 0AkXCmlPGWrIOCAAOyvQ4w:P1
+	(envelope-from <bounce-mc.us19_100753914.16634744-0e851ebd42@mail200.suw241.rsgsv.net>)
+	for <lorenz>; Fri, 29 May 2026 10:33:45 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac with LMTPS
+	id 0AkXCmlPGWrIOCAAOyvQ4w
+	(envelope-from <bounce-mc.us19_100753914.16634744-0e851ebd42@mail200.suw241.rsgsv.net>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Fri, 29 May 2026 10:33:45 +0200
+Received: from mail200.suw241.rsgsv.net ([198.2.174.200]:39375)
+	by juno.mpi-klsb.mpg.de (envelope-from <bounce-mc.us19_100753914.16634744-0e851ebd42@mail200.suw241.rsgsv.net>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wSsez-00000001jwk-0Y8O
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 29 May 2026 10:33:44 +0200
+X-Notes-Item: [BBBBBBBBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  MANY_INVISIBLE_PARTS  HAS_LIST_UNSUB  RCVD_COUNT_TWO  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  HAS_WP_URI  REDIRECTOR_URL  R_SPF_ALLOW  ASN  MPI_SUBJECT_EMOJI_EP  REDIRECTOR_FALSE  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  TO_DN_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RECEIVED_HELO_LOCALHOST  TO_EXCESS_QP  GREYLIST  ZERO_FONT  URI_COUNT_ODD  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM                                        
+    [/] RCVD_IN_DNSWL_NONE RCVD_IN_IADB_SENDERID RCVD_IN_IADB_RDNS RCVD_IN_IADB_LISTED RCVD_IN_IADB_SPF RCVD_IN_IADB_DK URIBL_GREY DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 MPI_RABATT HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE MIME_QP_LONG_LINE T_KAM_HTML_FONT_INVALID ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nplussport.de; s=k3;
+	t=1780042397; x=1780312397; i=firmenlauf-sb@nplussport.de;
+	bh=D/WrzBeTSeu6IqU9H6TmQd/0siN0KR2U1JqK5KutZcQ=;
+	h=Subject:From:Reply-To:To:Date:Message-ID:X-MC-User:Feedback-ID:
+	 List-ID:List-Unsubscribe:List-Unsubscribe-Post:Content-Type:
+	 MIME-Version:CC:Date:Subject:From;
+	b=nSELP87B5XRAqEdNSpMN20N2y+1HUwF6N3AhvLXMYkEerhBl4ki/a5Os6uKU/yVrr
+	 zdH5lfDL0b5H/H1V9pfY1whTgwaG13DMW164WOnRJoDGHLUhfg1Y5m6pM32NIls+5r
+	 pl72vwJndmerVjAkuJz+vhbAC1FICd2VfPpYcb637kMOJ8xlMJx8kPOjNUYuMhBqGI
+	 RhgKUpAx0aoHNgUPthViGw7He48YDC/qD/zZf38tijbuEAuWL3w0LuaVFOt4Ftikqf
+	 Ge2oey0cHJBKx/N4uM0HYuCW4FJL8xPiXsXo45mI+Fc62BHOJ9I7HfF7LkTshybtNY
+	 cVQeeZ1PfdhiQ==
+Received: from localhost (localhost [127.0.0.1])
+	by mail200.suw241.rsgsv.net (Mailchimp) with ESMTP id 4gRbhX71Czz6CQwYh
+	for <lorenz@mpi-inf.mpg.de>; Fri, 29 May 2026 08:13:16 +0000 (UTC)
+Subject: =?utf-8?Q?Highlights=20abseits=20der=20Strecke=20=F0=9F=92=A5?=
+From: "=?utf-8?Q?dm=20Firmenlauf=20Saarbr=C3=BCcken?=" <firmenlauf-sb@nplussport.de>
+Reply-To: =?utf-8?Q?dm=20Firmenlauf=20Saarbr=C3=BCcken?= <firmenlauf-sb@nplussport.de>
+To: =?utf-8?Q?Lorenz?= <lorenz@mpi-inf.mpg.de>
+Date: Fri, 29 May 2026 08:13:08 +0000
+Message-ID: <6b42ece72c57e997ad10202b8.0e851ebd42.20260529081247.d2c39aa9bc.31cabf53@mail200.suw241.rsgsv.net>
+X-Mailer: Mailchimp Mailer - **CIDd2c39aa9bc0e851ebd42**
+X-Campaign: mailchimp6b42ece72c57e997ad10202b8.d2c39aa9bc
+X-campaignid: mailchimp6b42ece72c57e997ad10202b8.d2c39aa9bc
+X-Report-Abuse: Please report abuse for this campaign here: https://mailchimp.com/contact/abuse/?u=6b42ece72c57e997ad10202b8&id=d2c39aa9bc&e=0e851ebd42
+X-MC-User: 6b42ece72c57e997ad10202b8
+Feedback-ID: 100753914:100753914.16634744:us19:mc
+List-ID: 6b42ece72c57e997ad10202b8mc list <6b42ece72c57e997ad10202b8.97787.list-id.mcsv.net>
+X-Accounttype: pr
+List-Unsubscribe: <https://firmenlauf-sb.us19.list-manage.com/unsubscribe?u=6b42ece72c57e997ad10202b8&id=1cc2280f50&t=h&e=0e851ebd42&c=d2c39aa9bc>, <mailto:unsubscribe-mc.us19_6b42ece72c57e997ad10202b8.d2c39aa9bc-0e851ebd42@unsubscribe.mailchimpapp.net?subject=unsubscribe>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Content-Type: multipart/alternative; boundary="_----------=_MCPart_1827537086"
+MIME-Version: 1.0
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 9.5 (+++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: MANY_INVISIBLE_PARTS(0.05)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: HAS_WP_URI(0.00)
+ Symbol: REDIRECTOR_URL(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MPI_SUBJECT_EMOJI_EP(0.80)
+ Symbol: REDIRECTOR_FALSE(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00)
+ Symbol: REPLYTO_DN_EQ_FROM_DN(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: RECEIVED_HELO_LOCALHOST(0.00)
+ Symbol: TO_EXCESS_QP(1.20)
+ Symbol: GREYLIST(0.00)
+ Symbol: ZERO_FONT(0.10)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(5.09)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [firmenlauf-sb@nplussport.de, bounce-mc.us19_100753914.16634744-0e851ebd42@mail200.suw241.rsgsv.net]
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: MANY_INVISIBLE_PARTS(0.05); Many parts are visually hidden [1]
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: HAS_WP_URI(0.00); Contains WordPress URIs
+ X-Symbol: REDIRECTOR_URL(0.00); The presence of a redirector in the mail [list-manage.com]
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:198.2.174.200:c]
+ X-Symbol: ASN(0.00) [asn:14782, ipnet:198.2.174.0/24, country:US]
+ X-Symbol: MPI_SUBJECT_EMOJI_EP(0.80); emoji in subject
+ X-Symbol: REDIRECTOR_FALSE(0.00); Phishing exclusion symbol for known redirectors [kaufland.de->list-manage.com:list-manage.com]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [nplussport.de:+]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [nplussport.de, quarantine]
+ X-Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00); Message contains redirector, anonymous or IPFS gateway URL and is marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: REPLYTO_DN_EQ_FROM_DN(0.00); Reply-To display name matches From
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [nplussport.de:s=k3]
+ X-Symbol: RECEIVED_HELO_LOCALHOST(0.00); Localhost HELO seen in Received header
+ X-Symbol: TO_EXCESS_QP(1.20); To header is unnecessarily encoded in quoted-printable
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: ZERO_FONT(0.10); Zero sized font used [1]
+ X-Symbol: URI_COUNT_ODD(1.00); Odd number of URIs in multipart/alternative message [99]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [firmenlauf-sb@nplussport.de, bounce-mc.us19_100753914.16634744-0e851ebd42@mail200.suw241.rsgsv.net]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [198.2.174.200:from]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [firmenlauf-sb@nplussport.de]
+ X-Symbol: BAYES_SPAM(5.09); Message probably spam, probability:  [99.99%]
+ Message-ID: 6b42ece72c57e997ad10202b8.0e851ebd42.20260529081247.d2c39aa9bc.31cabf53@mail200.suw241.rsgsv.net
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [198.2.174.200 listed in list.dnswl.org]
+ * -0.0 RCVD_IN_IADB_SENDERID RBL: IADB: Sender publishes Sender ID record
+ *      [198.2.174.200 listed in iadb.isipp.com]
+ * -0.2 RCVD_IN_IADB_RDNS RBL: IADB: Sender has reverse DNS record
+ *      [198.2.174.200 listed in iadb.isipp.com]
+ * -0.0 RCVD_IN_IADB_LISTED RBL: Participates in the IADB system
+ *      [198.2.174.200 listed in iadb.isipp.com]
+ * -0.1 RCVD_IN_IADB_SPF RBL: IADB: Sender publishes SPF record
+ *      [198.2.174.200 listed in iadb.isipp.com]
+ * -0.1 RCVD_IN_IADB_DK RBL: IADB: Sender publishes Domain Keys record
+ *      [198.2.174.200 listed in iadb.isipp.com]
+ *  0.4 URIBL_GREY Contains an URL listed in the URIBL greylist
+ *      [URI: list-manage.com]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.1 MPI_RABATT BODY: No description available.
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.0 MIME_QP_LONG_LINE RAW: Quoted-printable line longer than 76 chars
+ *  0.0 T_KAM_HTML_FONT_INVALID Test for Invalidly Named or Formatted Colors
+ *       in HTML
+ -------------------------------------------------------------------------------
+ * -0.9 Total Score
+X-Spam-MPI-Level: [BBBBBBBBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  MANY_INVISIBLE_PARTS  HAS_LIST_UNSUB  RCVD_COUNT_TWO  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  HAS_WP_URI  REDIRECTOR_URL  R_SPF_ALLOW  ASN  MPI_SUBJECT_EMOJI_EP  REDIRECTOR_FALSE  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  TO_DN_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RECEIVED_HELO_LOCALHOST  TO_EXCESS_QP  GREYLIST  ZERO_FONT  URI_COUNT_ODD  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM                                        
+    [/] RCVD_IN_DNSWL_NONE RCVD_IN_IADB_SENDERID RCVD_IN_IADB_RDNS RCVD_IN_IADB_LISTED RCVD_IN_IADB_SPF RCVD_IN_IADB_DK URIBL_GREY DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 MPI_RABATT HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE MIME_QP_LONG_LINE T_KAM_HTML_FONT_INVALID 
+X-MPI-Decontamination: DC82BA15DDFB4B2EF4825CA08A19B8C63CFE990E
+X-TUID: jI1CVTEITSQn
+
+This is a multi-part message in MIME format
+
+--_----------=_MCPart_1827537086
+Content-Type: text/plain; charset="utf-8"; format="fixed"
+Content-Transfer-Encoding: quoted-printable
+
+https://firmenlauf-sb.de
+NACHMELDUNG (https://firmenlauf-sb.de/anmeldung)
+INFOS ZUM LAUF (https://firmenlauf-sb.de/infos-zum-lauf)
+TEILNEHMERINFO (https://firmenlauf-sb.de/wp-content/uploads/sites/8/2026/0=
+5/Teilnehmerinfo_FL_SB_2026.pdf)
+Hallo Lorenz=2C
+
+der Countdown l=C3=A4uft und du kannst dir schon jetzt ein paar Extras sic=
+hern! =F0=9F=8E=89
+Denn rund um den dm Firmenlauf Saarbr=C3=BCcken pr=C3=A4sentiert von Cosmo=
+sDirekt erwartet dich nicht nur ein gro=C3=9Fartiges Event=2C sondern auch=
+ ein starkes Netzwerk an Partnern und Sponsoren=2C die dich auf dem Weg zu=
+m Start begleiten.
+
+In diesem Newsletter findest du ausgew=C3=A4hlte Angebote und Aktionen uns=
+erer Sponsoren=2C die perfekt in deine Vorbereitung passen. Ob f=C3=BCr di=
+e letzten Trainingstage=2C neue Motivation oder kleine Belohnungen zwische=
+ndurch. Hier steckt einiges drin=2C was deinen Lauf noch ein St=C3=BCck be=
+sser macht.
+
+Jetzt entdecken=2C Vorteile nutzen und mit einem guten Gef=C3=BChl an den=
+ Start gehen =E2=80=93 so beginnt das Event schon vor dem ersten Schritt=
+ =F0=9F=91=9F=F0=9F=92=AA
+
+Als Team-Captain kannst du diesen Newsletter =C3=BCbrigens gerne an dein g=
+esamtes Team weiterleiten=2C damit alle von den Angeboten profitieren k=C3=
+=B6nnen.
+Starte im #TeamBAUHAUS!
+http://jobs.bauhaus.info
+JETZT BEWERBEN (http://jobs.bauhaus.info)
+Bitte macht den Lauf zum Genussmoment
+
+Wir sind auch in diesem Jahr wieder als stolzer Partner des dm Firmenlauf=
+ Saarbr=C3=BCcken pr=C3=A4sentiert von CosmosDirekt dabei und bringen unse=
+re Bitburger 0=2C0% Vielfalt mit =E2=80=93 f=C3=BCr alle=2C die nach dem Z=
+ieleinlauf genau die Erfrischung brauchen=2C die einfach gut tut. Von Pils=
+ bis Passionfruit: Unsere 0=2C0% Sorten sind alkoholfrei und machen euren=
+ gemeinsamen Lauf zu einem Moment=2C der noch ein bisschen l=C3=A4nger nac=
+hklingt. 100% erfrischend. 0=2C0% Alkohol.
+MEHR ZU UNSERER 0=2C0 % VIELFALT (https://www.bitburger.de/alkoholfreie-bi=
+ere/)
+https://filiale.kaufland.de/kaufland-xtra.html?intcid=3DHeader_Text_None_N=
+one%3AXTRA-Landingpage-Header
+
+Mehr XTRA mit Kaufland Card XTRA: Sichere dir in den Kaufland Filialen Rab=
+atte=2C Coupons=2C Gratis-Pr=C3=A4mien=2C Treuepunkte=2C Gewinnspiele und=
+ vieles mehr. Profitiere auch von vielen XTRA Vorteilen auf dem Online-Mar=
+ktplatz Kaufland.de (http://kaufland.de/) .
+REGISTRIERE DICH JETZT UND HOL' DIR DEIN XTRA! (https://filiale.kaufland.d=
+e/kaufland-xtra.html?intcid=3DHeader_Text_None_None%3AXTRA-Landingpage-Hea=
+der)
+https://www.wochenspiegelonline.de/aktionen-und-gewinnspiele
+http://www.sporthaus-kohlen.de
+http://www.saarland2026.de
+https://www.galeria.de/aktionen/sommercoupon
+JETZT ANMELDEN UND VORTEILE SICHERN! (https://www.galeria.de/aktionen/somm=
+ercoupon)
+Alles=2C was du wissen musst =F0=9F=92=A1
+
+Alles=2C was ihr f=C3=BCr den diesj=C3=A4hrigen dm Firmenlauf Saarbr=C3=BC=
+cken pr=C3=A4sentiert von CosmosDirekt wissen m=C3=BCsst=2C haben wir f=C3=
+=BCr euch =C3=BCbersichtlich in unserer Teilnehmerinformation zusammengest=
+ellt. Kurz reinklicken=2C durchlesen und bestens vorbereitet an den Start=
+ gehen.
+TEILNEHMERINFORMATION DOWNLOADEN (https://firmenlauf-sb.de/wp-content/uplo=
+ads/sites/8/2026/05/Teilnehmerinfo_FL_SB_2026.pdf)
+Der dm Firmenlauf Saarbr=C3=BCcken pr=C3=A4sentiert von CosmosDirekt
+auf Social Media
+
+Ihr m=C3=B6chtet keine News mehr zum dm Firmenlauf Saarbr=C3=BCcken pr=C3=
+=A4sentiert von CosmosDirekt verpassen?
+Dann folgt uns auf Facebook (https://www.facebook.com/derneuefirmenlauf)=
+ =2C Instagram (https://www.instagram.com/firmenlauf.saarbruecken)  und Li=
+nkedIn (https://www.linkedin.com/showcase/firmenlauf-saarbr=C3=BCcken) ! D=
+ort findet ihr alle wichtigen Infos und viele spannende Einblicke hinter d=
+ie Kulissen des diesj=C3=A4hrigen Firmenlaufs.
+
+https://www.dm.de https://www.cosmosdirekt.de
+https://www.bitburger.de/alkoholfreie-biere/0-0-pils/ https://www.kaufland=
+=2Ede https://www.saarbasar.de https://mediservbank.de
+https://www.oddo-bhf.com/de https://www.energie-saarlorlux.com https://www=
+=2Eorbis.de https://gross-bau.de
+https://www.decathlon.de https://www.bauhaus.info https://hedinautomotive.=
+de https://www.eurodata.de
+https://www.dornbach.de/de/ https://www.blass-ziegler.de/de/ https://rzzki=
+=2Ede/#!/up https://www.wochenspiegelonline.de/start/
+https://www.magazin-forum.de/de/startseite https://www.saarland.ihk.de htt=
+ps://www.tvrusshuette.de https://www.sporthaus-kohlen.de
+https://saarvv.de https://www.peppex-sports.de/firmenlaufshirts-fuer-firme=
+nlauf/ https://www.saarland.de/mibs/DE/portale/teamsaarland/home/home_node=
+=2Ehtml https://content.hansefit.de/rewards?utm_campaign=3D342799577-Event-S=
+ponsorings%202026&utm_source=3DDigital&utm_medium=3DLogo-Verlinkung
+https://www.galeria.de/ https://www.dkms.de
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+** Facebook (https://www.facebook.com/Firmenlauf-Saarbr=C3=BCcken-31735234=
+2206254/)
+** Instagram (https://www.instagram.com/firmenlauf.saarbruecken)
+** LinkedIn (https://www.linkedin.com/showcase/firmenlauf-saarbr=C3=BCcken=
+)
+** Email (mailto:firmenlauf-sb@nplussport.de)
+** Website (http://www.firmenlauf-sb.de)
+Copyright =C2=A9 2026 n plus sport GmbH=2C Alle Rechte vorbehalten.
+ Sie erhalten diese E-Mail=2C weil Sie sich auf unserer Webseite vom dm Fi=
+rmenlauf Saarbr=C3=BCcken f=C3=BCr den Newsletter angemeldet haben.
+
+n plus sport GmbH
+Gro=C3=9Fherzog-Friedrich-Stra=C3=9Fe 100
+Saarbr=C3=BCcken 66121
+Germany
+Sie m=C3=B6chten die Einstellung=2C wie Sie diese E-Mail erhalten=2C =C3=
+=A4ndern?
+Sie k=C3=B6nnen ** Ihre Einstellungen =C3=A4ndern (https://firmenlauf-sb.u=
+s19.list-manage.com/profile?u=3D6b42ece72c57e997ad10202b8&id=3D1cc2280f50&=
+e=3D0e851ebd42&c=3Dd2c39aa9bc)
+oder ** den Newsletter abmelden. (https://firmenlauf-sb.us19.list-manage.c=
+om/unsubscribe?u=3D6b42ece72c57e997ad10202b8&id=3D1cc2280f50&t=3Db&e=3D0e851ebd42&c=3Dd2c39aa9bc)
+
+F=C3=BCr weitere Informationen besuchen Sie bitte www.firmenlauf-sb.de
+** Impressum (http://www.firmenlauf-sb.de/impressum/)
+--_----------=_MCPart_1827537086
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-micros=
+oft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office">
+    <head>
+        <!-- NAME: TELL A STORY -->
+        <!--[if gte mso 15]>
+        <xml>
+            <o:OfficeDocumentSettings>
+            <o:AllowPNG/>
+            <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+        <![endif]-->
+        <meta charset=3D"UTF-8">
+        <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width=2C initial=
+-scale=3D1">
+        <title>Highlights abseits der Strecke =F0=9F=92=A5</title>
+
+    <style type=3D"text/css">
+=09=09p{
+=09=09=09margin:10px 0;
+=09=09=09padding:0;
+=09=09}
+=09=09table{
+=09=09=09border-collapse:collapse;
+=09=09}
+=09=09h1=2Ch2=2Ch3=2Ch4=2Ch5=2Ch6{
+=09=09=09display:block;
+=09=09=09margin:0;
+=09=09=09padding:0;
+=09=09}
+=09=09img=2Ca img{
+=09=09=09border:0;
+=09=09=09height:auto;
+=09=09=09outline:none;
+=09=09=09text-decoration:none;
+=09=09}
+=09=09body=2C#bodyTable=2C#bodyCell{
+=09=09=09height:100%;
+=09=09=09margin:0;
+=09=09=09padding:0;
+=09=09=09width:100%;
+=09=09}
+=09=09.mcnPreviewText{
+=09=09=09display:none !important;
+=09=09}
+=09=09#outlook a{
+=09=09=09padding:0;
+=09=09}
+=09=09img{
+=09=09=09-ms-interpolation-mode:bicubic;
+=09=09}
+=09=09table{
+=09=09=09mso-table-lspace:0pt;
+=09=09=09mso-table-rspace:0pt;
+=09=09}
+=09=09.ReadMsgBody{
+=09=09=09width:100%;
+=09=09}
+=09=09.ExternalClass{
+=09=09=09width:100%;
+=09=09}
+=09=09p=2Ca=2Cli=2Ctd=2Cblockquote{
+=09=09=09mso-line-height-rule:exactly;
+=09=09}
+=09=09a[href^=3Dtel]=2Ca[href^=3Dsms]{
+=09=09=09color:inherit;
+=09=09=09cursor:default;
+=09=09=09text-decoration:none;
+=09=09}
+=09=09p=2Ca=2Cli=2Ctd=2Cbody=2Ctable=2Cblockquote{
+=09=09=09-ms-text-size-adjust:100%;
+=09=09=09-webkit-text-size-adjust:100%;
+=09=09}
+=09=09.ExternalClass=2C.ExternalClass p=2C.ExternalClass td=2C.ExternalCla=
+ss div=2C.ExternalClass span=2C.ExternalClass font{
+=09=09=09line-height:100%;
+=09=09}
+=09=09a[x-apple-data-detectors]{
+=09=09=09color:inherit !important;
+=09=09=09text-decoration:none !important;
+=09=09=09font-size:inherit !important;
+=09=09=09font-family:inherit !important;
+=09=09=09font-weight:inherit !important;
+=09=09=09line-height:inherit !important;
+=09=09}
+=09=09table[align=3Dleft]{
+=09=09=09float:left;
+=09=09}
+=09=09table[align=3Dright]{
+=09=09=09float:right;
+=09=09}
+=09=09.templateContainer{
+=09=09=09max-width:600px !important;
+=09=09}
+=09=09a.mcnButton{
+=09=09=09display:block;
+=09=09}
+=09=09.mcnImage=2C.mcnRetinaImage{
+=09=09=09vertical-align:bottom;
+=09=09}
+=09=09.mcnTextContent{
+=09=09=09word-break:break-word;
+=09=09}
+=09=09.mcnTextContent img{
+=09=09=09height:auto !important;
+=09=09}
+=09=09.mcnDividerBlock{
+=09=09=09table-layout:fixed !important;
+=09=09}
+=09=09h1{
+=09=09=09color:#000000;
+=09=09=09font-family:Helvetica;
+=09=09=09font-size:40px;
+=09=09=09font-style:normal;
+=09=09=09font-weight:bold;
+=09=09=09line-height:150%;
+=09=09=09letter-spacing:normal;
+=09=09=09text-align:center;
+=09=09}
+=09=09h2{
+=09=09=09color:#000000;
+=09=09=09font-family:Helvetica;
+=09=09=09font-size:34px;
+=09=09=09font-style:normal;
+=09=09=09font-weight:bold;
+=09=09=09line-height:150%;
+=09=09=09letter-spacing:normal;
+=09=09=09text-align:left;
+=09=09}
+=09=09h3{
+=09=09=09color:#000000;
+=09=09=09font-family:Helvetica;
+=09=09=09font-size:22px;
+=09=09=09font-style:normal;
+=09=09=09font-weight:bold;
+=09=09=09line-height:150%;
+=09=09=09letter-spacing:normal;
+=09=09=09text-align:left;
+=09=09}
+=09=09h4{
+=09=09=09color:#000000;
+=09=09=09font-family:Georgia;
+=09=09=09font-size:20px;
+=09=09=09font-style:italic;
+=09=09=09font-weight:normal;
+=09=09=09line-height:125%;
+=09=09=09letter-spacing:normal;
+=09=09=09text-align:left;
+=09=09}
+=09=09#templateHeader{
+=09=09=09background-color:#ffffff;
+=09=09=09background-image:none;
+=09=09=09background-repeat:no-repeat;
+=09=09=09background-position:50% 50%;
+=09=09=09background-size:contain;
+=09=09=09border-top:5px none #19501f;
+=09=09=09border-bottom:5px none #19501f;
+=09=09=09padding-top:0px;
+=09=09=09padding-bottom:0px;
+=09=09}
+=09=09.headerContainer{
+=09=09=09background-color:#transparent;
+=09=09=09background-image:none;
+=09=09=09background-repeat:no-repeat;
+=09=09=09background-position:center;
+=09=09=09background-size:cover;
+=09=09=09border-top:15px none #116e1c;
+=09=09=09border-bottom:0;
+=09=09=09padding-top:10px;
+=09=09=09padding-bottom:5px;
+=09=09}
+=09=09.headerContainer .mcnTextContent=2C.headerContainer .mcnTextContent=
+ p{
+=09=09=09color:#000000;
+=09=09=09font-family:Helvetica;
+=09=09=09font-size:16px;
+=09=09=09line-height:150%;
+=09=09=09text-align:left;
+=09=09}
+=09=09.headerContainer .mcnTextContent a=2C.headerContainer .mcnTextConten=
+t p a{
+=09=09=09color:#009f97;
+=09=09=09font-weight:normal;
+=09=09=09text-decoration:underline;
+=09=09}
+=09=09#templateBody{
+=09=09=09background-color:#ffffff;
+=09=09=09background-image:none;
+=09=09=09background-repeat:no-repeat;
+=09=09=09background-position:center;
+=09=09=09background-size:cover;
+=09=09=09border-top:1px none ;
+=09=09=09border-bottom:0;
+=09=09=09padding-top:0px;
+=09=09=09padding-bottom:0px;
+=09=09}
+=09=09.bodyContainer{
+=09=09=09background-color:#transparent;
+=09=09=09background-image:none;
+=09=09=09background-repeat:no-repeat;
+=09=09=09background-position:center;
+=09=09=09background-size:cover;
+=09=09=09border-top:0;
+=09=09=09border-bottom:0;
+=09=09=09padding-top:0;
+=09=09=09padding-bottom:0;
+=09=09}
+=09=09.bodyContainer .mcnTextContent=2C.bodyContainer .mcnTextContent p{
+=09=09=09color:#000000;
+=09=09=09font-family:Verdana=2C Geneva=2C sans-serif;
+=09=09=09font-size:14px;
+=09=09=09line-height:150%;
+=09=09=09text-align:left;
+=09=09}
+=09=09.bodyContainer .mcnTextContent a=2C.bodyContainer .mcnTextContent p=
+ a{
+=09=09=09color:#009f97;
+=09=09=09font-weight:bold;
+=09=09=09text-decoration:underline;
+=09=09}
+=09=09#templateFooter{
+=09=09=09background-color:#009f97;
+=09=09=09background-image:none;
+=09=09=09background-repeat:no-repeat;
+=09=09=09background-position:center;
+=09=09=09background-size:cover;
+=09=09=09border-top:0;
+=09=09=09border-bottom:0;
+=09=09=09padding-top:21px;
+=09=09=09padding-bottom:21px;
+=09=09}
+=09=09.footerContainer{
+=09=09=09background-color:#transparent;
+=09=09=09background-image:none;
+=09=09=09background-repeat:no-repeat;
+=09=09=09background-position:center;
+=09=09=09background-size:cover;
+=09=09=09border-top:0;
+=09=09=09border-bottom:0;
+=09=09=09padding-top:0;
+=09=09=09padding-bottom:0px;
+=09=09}
+=09=09.footerContainer .mcnTextContent=2C.footerContainer .mcnTextContent=
+ p{
+=09=09=09color:#FFFFFF;
+=09=09=09font-family:Helvetica;
+=09=09=09font-size:12px;
+=09=09=09line-height:150%;
+=09=09=09text-align:center;
+=09=09}
+=09=09.footerContainer .mcnTextContent a=2C.footerContainer .mcnTextConten=
+t p a{
+=09=09=09color:#FFFFFF;
+=09=09=09font-weight:normal;
+=09=09=09text-decoration:underline;
+=09=09}
+=09@media only screen and (min-width:768px){
+=09=09.templateContainer{
+=09=09=09width:600px !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09body=2Ctable=2Ctd=2Cp=2Ca=2Cli=2Cblockquote{
+=09=09=09-webkit-text-size-adjust:none !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09body{
+=09=09=09width:100% !important;
+=09=09=09min-width:100% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnRetinaImage{
+=09=09=09max-width:100% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnImage{
+=09=09=09width:100% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnCartContainer=2C.mcnCaptionTopContent=2C.mcnRecContentContainer=
+=2C.mcnCaptionBottomContent=2C.mcnTextContentContainer=2C.mcnBoxedTextCont=
+entContainer=2C.mcnImageGroupContentContainer=2C.mcnCaptionLeftTextContent=
+Container=2C.mcnCaptionRightTextContentContainer=2C.mcnCaptionLeftImageCon=
+tentContainer=2C.mcnCaptionRightImageContentContainer=2C.mcnImageCardLeftT=
+extContentContainer=2C.mcnImageCardRightTextContentContainer=2C.mcnImageCa=
+rdLeftImageContentContainer=2C.mcnImageCardRightImageContentContainer{
+=09=09=09max-width:100% !important;
+=09=09=09width:100% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnBoxedTextContentContainer{
+=09=09=09min-width:100% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnImageGroupContent{
+=09=09=09padding:9px !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnCaptionLeftContentOuter .mcnTextContent=2C.mcnCaptionRightConten=
+tOuter .mcnTextContent{
+=09=09=09padding-top:9px !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnImageCardTopImageContent=2C.mcnCaptionBottomContent:last-child .=
+mcnCaptionBottomImageContent=2C.mcnCaptionBlockInner .mcnCaptionTopContent=
+:last-child .mcnTextContent{
+=09=09=09padding-top:18px !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnImageCardBottomImageContent{
+=09=09=09padding-bottom:9px !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnImageGroupBlockInner{
+=09=09=09padding-top:0 !important;
+=09=09=09padding-bottom:0 !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnImageGroupBlockOuter{
+=09=09=09padding-top:9px !important;
+=09=09=09padding-bottom:9px !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnTextContent=2C.mcnBoxedTextContentColumn{
+=09=09=09padding-right:18px !important;
+=09=09=09padding-left:18px !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnImageCardLeftImageContent=2C.mcnImageCardRightImageContent{
+=09=09=09padding-right:18px !important;
+=09=09=09padding-bottom:0 !important;
+=09=09=09padding-left:18px !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcpreview-image-uploader{
+=09=09=09display:none !important;
+=09=09=09width:100% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09h1{
+=09=09=09font-size:18px !important;
+=09=09=09line-height:125% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09h2{
+=09=09=09font-size:16px !important;
+=09=09=09line-height:125% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09h3{
+=09=09=09font-size:16px !important;
+=09=09=09line-height:150% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09h4{
+=09=09=09font-size:16px !important;
+=09=09=09line-height:150% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.mcnBoxedTextContentContainer .mcnTextContent=2C.mcnBoxedTextContent=
+Container .mcnTextContent p{
+=09=09=09font-size:13px !important;
+=09=09=09line-height:150% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.headerContainer .mcnTextContent=2C.headerContainer .mcnTextContent=
+ p{
+=09=09=09font-size:16px !important;
+=09=09=09line-height:150% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.bodyContainer .mcnTextContent=2C.bodyContainer .mcnTextContent p{
+=09=09=09font-size:13px !important;
+=09=09=09line-height:150% !important;
+=09=09}
+
+}=09@media only screen and (max-width: 480px){
+=09=09.footerContainer .mcnTextContent=2C.footerContainer .mcnTextContent=
+ p{
+=09=09=09font-size:12px !important;
+=09=09=09line-height:150% !important;
+=09=09}
+
+}</style></head>
+    <body style=3D"height: 100%;margin: 0;padding: 0;width: 100%;-ms-text-=
+size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+        <!--
+-->
+        <!--[if !gte mso 9]><!----><span class=3D"mcnPreviewText" style=
+=3D"display:none; font-size:0px; line-height:0px; max-height:0px; max-widt=
+h:0px; opacity:0; overflow:hidden; visibility:hidden; mso-hide:all;">Entde=
+cke exklusive Inhalte unserer Partner &amp; Sponsoren =F0=9F=98=8D</span><=
+!--<![endif]-->
+        <!--
+-->
+        <center>
+            <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" height=3D"100%" width=3D"100%" id=3D"bodyTable" style=3D"border=
+-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-s=
+ize-adjust: 100%;-webkit-text-size-adjust: 100%;height: 100%;margin: 0;pad=
+ding: 0;width: 100%;">
+                <tr>
+                    <td align=3D"center" valign=3D"top" id=3D"bodyCell" st=
+yle=3D"mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-te=
+xt-size-adjust: 100%;height: 100%;margin: 0;padding: 0;width: 100%;">
+                        <!-- BEGIN TEMPLATE // -->
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"100%" style=3D"border-collapse: collapse;mso-table-lspace:=
+ 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-ad=
+just: 100%;">
+                            <tr>
+                                <td align=3D"center" valign=3D"top" id=3D"=
+templateHeader" data-template-container=3D"" style=3D"background:#ffffff n=
+one no-repeat 50% 50%/contain;mso-line-height-rule: exactly;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;background-color: #ffffff;back=
+ground-image: none;background-repeat: no-repeat;background-position: 50% 5=
+0%;background-size: contain;border-top: 5px none #19501f;border-bottom: 5p=
+x none #19501f;padding-top: 0px;padding-bottom: 0px;">
+                                    <!--[if (gte mso 9)|(IE)]>
+                                    <table align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" width=3D"600" style=3D"width:600px;">
+                                    <tr>
+                                    <td align=3D"center" valign=3D"top" wi=
+dth=3D"600" style=3D"width:600px;">
+                                    <![endif]-->
+                                    <table align=3D"center" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"templateContain=
+er" style=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rsp=
+ace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;max-wid=
+th: 600px !important;">
+                                        <tr>
+                                            <td valign=3D"top" class=3D"he=
+aderContainer" style=3D"background:#transparent none no-repeat center/cove=
+r;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-si=
+ze-adjust: 100%;background-color: #transparent;background-image: none;back=
+ground-repeat: no-repeat;background-position: center;background-size: cove=
+r;border-top: 15px none #116e1c;border-bottom: 0;padding-top: 10px;padding=
+-bottom: 5px;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wid=
+th=3D"100%" class=3D"mcnImageBlock" style=3D"min-width: 100%;border-collap=
+se: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adj=
+ust: 100%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnImageBlockOuter">
+            <tr>
+                <td valign=3D"top" style=3D"padding: 9px;mso-line-height-r=
+ule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" c=
+lass=3D"mcnImageBlockInner">
+                    <table align=3D"left" width=3D"100%" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" class=3D"mcnImageContentContainer" style=
+=3D"min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-ta=
+ble-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;=
+float: left;">
+                        <tbody><tr>
+                            <td class=3D"mcnImageContent" valign=3D"top" s=
+tyle=3D"padding-right: 9px;padding-left: 9px;padding-top: 0;padding-bottom=
+: 0;text-align: center;mso-line-height-rule: exactly;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;">
+
+                                    <a href=3D"https://us.list-manage.com/=
+XaSRgSkXFiQ?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" title=3D"" class=3D"" t=
+arget=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;">
+                                        <img align=3D"center" alt=3D"" src=
+=3D"https://mcusercontent.com/6b42ece72c57e997ad10202b8/images/cbf9f280-f7=
+e6-e7a5-b49c-bab2ed831392.png" width=3D"563.9999389648438" style=3D"max-wi=
+dth: 720px;padding-bottom: 0;display: inline !important;vertical-align: bo=
+ttom;border: 0;height: auto;outline: none;text-decoration: none;-ms-interp=
+olation-mode: bicubic;" class=3D"mcnImage">
+                                    </a>
+
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+    </tbody>
+</table></td>
+                                        </tr>
+                                    </table>
+                                    <!--[if (gte mso 9)|(IE)]>
+                                    </td>
+                                    </tr>
+                                    </table>
+                                    <![endif]-->
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align=3D"center" valign=3D"top" id=3D"=
+templateBody" data-template-container=3D"" style=3D"background:#ffffff non=
+e no-repeat center/cover;mso-line-height-rule: exactly;-ms-text-size-adjus=
+t: 100%;-webkit-text-size-adjust: 100%;background-color: #ffffff;backgroun=
+d-image: none;background-repeat: no-repeat;background-position: center;bac=
+kground-size: cover;border-top: 1px none;border-bottom: 0;padding-top: 0px=
+;padding-bottom: 0px;">
+                                    <!--[if (gte mso 9)|(IE)]>
+                                    <table align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" width=3D"600" style=3D"width:600px;">
+                                    <tr>
+                                    <td align=3D"center" valign=3D"top" wi=
+dth=3D"600" style=3D"width:600px;">
+                                    <![endif]-->
+                                    <table align=3D"center" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"templateContain=
+er" style=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rsp=
+ace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;max-wid=
+th: 600px !important;">
+                                        <tr>
+                                            <td valign=3D"top" class=3D"bo=
+dyContainer" style=3D"background:#transparent none no-repeat center/cover;=
+mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size=
+-adjust: 100%;background-color: #transparent;background-image: none;backgr=
+ound-repeat: no-repeat;background-position: center;background-size: cover;=
+border-top: 0;border-bottom: 0;padding-top: 0;padding-bottom: 0;"><table b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"mc=
+nFollowBlock" style=3D"min-width: 100%;border-collapse: collapse;mso-table=
+-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text=
+-size-adjust: 100%;">
+    <tbody class=3D"mcnFollowBlockOuter">
+        <tr>
+            <td align=3D"center" valign=3D"top" style=3D"padding: 9px;mso-=
+line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adj=
+ust: 100%;" class=3D"mcnFollowBlockInner">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" class=3D"mcnFollowContentContainer" style=3D"min-width: 100%;=
+border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-=
+text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+    <tbody><tr>
+        <td align=3D"center" style=3D"padding-left: 9px;padding-right: 9px=
+;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-siz=
+e-adjust: 100%;">
+            <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" style=3D"min-width: 100%;background-color: #009F97;border-collap=
+se: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adj=
+ust: 100%;-webkit-text-size-adjust: 100%;" class=3D"mcnFollowContent">
+                <tbody><tr>
+                    <td align=3D"center" valign=3D"top" style=3D"padding-t=
+op: 9px;padding-right: 9px;padding-left: 9px;mso-line-height-rule: exactly=
+;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                        <table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse;mso-table-lspa=
+ce: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size=
+-adjust: 100%;">
+                            <tbody><tr>
+                                <td align=3D"center" valign=3D"top" style=
+=3D"mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;">
+                                    <!--[if mso]>
+                                    <table align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0">
+                                    <tr>
+                                    <![endif]-->
+
+                                        <!--[if mso]>
+                                        <td align=3D"center" valign=3D"top=
+">
+                                        <![endif]-->
+
+
+                                            <table align=3D"left" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnBlockFloatLeft" sty=
+le=3D"display: inline;border-collapse: collapse;mso-table-lspace: 0pt;mso-=
+table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100=
+%;float: left;">
+                                                <tbody><tr>
+                                                    <td valign=3D"top" sty=
+le=3D"padding-right: 10px;padding-bottom: 9px;mso-line-height-rule: exactl=
+y;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" class=3D"mcn=
+FollowContentItemContainer">
+                                                        <table border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"mcnFollowCon=
+tentItem" style=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-tab=
+le-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;"=
+>
+                                                            <tbody><tr>
+                                                                <td align=
+=3D"left" valign=3D"middle" style=3D"padding-top: 5px;padding-right: 10px;=
+padding-bottom: 5px;padding-left: 9px;mso-line-height-rule: exactly;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                                                                    <table=
+ align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"=
+" style=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspac=
+e: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;float: le=
+ft;">
+                                                                        <t=
+body><tr>
+
+
+                                                                         =
+       <td align=3D"left" valign=3D"middle" class=3D"mcnFollowTextContent"=
+ style=3D"padding-left: 5px;mso-line-height-rule: exactly;-ms-text-size-ad=
+just: 100%;-webkit-text-size-adjust: 100%;">
+                                                                         =
+           <a href=3D"https://us.list-manage.com/UyCJnqJvtYA?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"" style=3D"font-family: Verdana=2C Gen=
+eva=2C sans-serif;font-size: 14px;text-decoration: none;color: #FFFFFF;fon=
+t-weight: bold;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-w=
+ebkit-text-size-adjust: 100%;">NACHMELDUNG</a>
+                                                                         =
+       </td>
+
+                                                                        </=
+tr>
+                                                                    </tbod=
+y></table>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody></table>
+                                                    </td>
+                                                </tr>
+                                            </tbody></table>
+
+                                        <!--[if mso]>
+                                        </td>
+                                        <![endif]-->
+
+                                        <!--[if mso]>
+                                        <td align=3D"center" valign=3D"top=
+">
+                                        <![endif]-->
+
+
+                                            <table align=3D"left" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnBlockFloatLeft" sty=
+le=3D"display: inline;border-collapse: collapse;mso-table-lspace: 0pt;mso-=
+table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100=
+%;float: left;">
+                                                <tbody><tr>
+                                                    <td valign=3D"top" sty=
+le=3D"padding-right: 10px;padding-bottom: 9px;mso-line-height-rule: exactl=
+y;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" class=3D"mcn=
+FollowContentItemContainer">
+                                                        <table border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"mcnFollowCon=
+tentItem" style=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-tab=
+le-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;"=
+>
+                                                            <tbody><tr>
+                                                                <td align=
+=3D"left" valign=3D"middle" style=3D"padding-top: 5px;padding-right: 10px;=
+padding-bottom: 5px;padding-left: 9px;mso-line-height-rule: exactly;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                                                                    <table=
+ align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"=
+" style=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspac=
+e: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;float: le=
+ft;">
+                                                                        <t=
+body><tr>
+
+
+                                                                         =
+       <td align=3D"left" valign=3D"middle" class=3D"mcnFollowTextContent"=
+ style=3D"padding-left: 5px;mso-line-height-rule: exactly;-ms-text-size-ad=
+just: 100%;-webkit-text-size-adjust: 100%;">
+                                                                         =
+           <a href=3D"https://us.list-manage.com/130Uzwcg8TM?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"" style=3D"font-family: Verdana=2C Gen=
+eva=2C sans-serif;font-size: 14px;text-decoration: none;color: #FFFFFF;fon=
+t-weight: bold;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-w=
+ebkit-text-size-adjust: 100%;">INFOS ZUM LAUF</a>
+                                                                         =
+       </td>
+
+                                                                        </=
+tr>
+                                                                    </tbod=
+y></table>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody></table>
+                                                    </td>
+                                                </tr>
+                                            </tbody></table>
+
+                                        <!--[if mso]>
+                                        </td>
+                                        <![endif]-->
+
+                                        <!--[if mso]>
+                                        <td align=3D"center" valign=3D"top=
+">
+                                        <![endif]-->
+
+
+                                            <table align=3D"left" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnBlockFloatLeft" sty=
+le=3D"display: inline;border-collapse: collapse;mso-table-lspace: 0pt;mso-=
+table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100=
+%;float: left;">
+                                                <tbody><tr>
+                                                    <td valign=3D"top" sty=
+le=3D"padding-right: 0;padding-bottom: 9px;mso-line-height-rule: exactly;-=
+ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" class=3D"mcnFol=
+lowContentItemContainer">
+                                                        <table border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"mcnFollowCon=
+tentItem" style=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-tab=
+le-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;"=
+>
+                                                            <tbody><tr>
+                                                                <td align=
+=3D"left" valign=3D"middle" style=3D"padding-top: 5px;padding-right: 10px;=
+padding-bottom: 5px;padding-left: 9px;mso-line-height-rule: exactly;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                                                                    <table=
+ align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"=
+" style=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspac=
+e: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;float: le=
+ft;">
+                                                                        <t=
+body><tr>
+
+
+                                                                         =
+       <td align=3D"left" valign=3D"middle" class=3D"mcnFollowTextContent"=
+ style=3D"padding-left: 5px;mso-line-height-rule: exactly;-ms-text-size-ad=
+just: 100%;-webkit-text-size-adjust: 100%;">
+                                                                         =
+           <a href=3D"https://us.list-manage.com/eeL74bUisSu?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"" style=3D"font-family: Verdana=2C Gen=
+eva=2C sans-serif;font-size: 14px;text-decoration: none;color: #FFFFFF;fon=
+t-weight: bold;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-w=
+ebkit-text-size-adjust: 100%;">TEILNEHMERINFO</a>
+                                                                         =
+       </td>
+
+                                                                        </=
+tr>
+                                                                    </tbod=
+y></table>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody></table>
+                                                    </td>
+                                                </tr>
+                                            </tbody></table>
+
+                                        <!--[if mso]>
+                                        </td>
+                                        <![endif]-->
+
+                                    <!--[if mso]>
+                                    </tr>
+                                    </table>
+                                    <![endif]-->
+                                </td>
+                            </tr>
+                        </tbody></table>
+                    </td>
+                </tr>
+            </tbody></table>
+        </td>
+    </tr>
+</tbody></table>
+
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 5px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-=
+webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 2px;border-top-style: none;border-top-color: #EAEAEA;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnTextBlock" style=3D"min-width: 100%;border-collapse: coll=
+apse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"paddin=
+g-top: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+              =09<!--[if mso]>
+=09=09=09=09<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"width:100%;">
+=09=09=09=09<tr>
+=09=09=09=09<![endif]-->
+=09=09=09
+=09=09=09=09<!--[if mso]>
+=09=09=09=09<td valign=3D"top" width=3D"599" style=3D"width:599px;">
+=09=09=09=09<![endif]-->
+                <table align=3D"left" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width: 100%;min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;float: left;" width=3D"100%" class=3D"mc=
+nTextContentContainer">
+                    <tbody><tr>
+
+                        <td valign=3D"top" class=3D"mcnTextContent" style=
+=3D"padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 1=
+8px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;word-break: break-word;color: #000000;font-family: Verda=
+na=2C Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: l=
+eft;">
+
+                            <div style=3D"text-align: center;"><span style=
+=3D"font-size:24px"><span style=3D"color:#009f97"><strong>Hallo&nbsp;Lorenz=2C</strong></span></span></div>
+
+                        </td>
+                    </tr>
+                </tbody></table>
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</td>
+=09=09=09=09<![endif]-->
+
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<![endif]-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnTextBlock" style=3D"min-width: 100%;border-collapse: coll=
+apse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"paddin=
+g-top: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+              =09<!--[if mso]>
+=09=09=09=09<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"width:100%;">
+=09=09=09=09<tr>
+=09=09=09=09<![endif]-->
+=09=09=09
+=09=09=09=09<!--[if mso]>
+=09=09=09=09<td valign=3D"top" width=3D"599" style=3D"width:599px;">
+=09=09=09=09<![endif]-->
+                <table align=3D"left" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width: 100%;min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;float: left;" width=3D"100%" class=3D"mc=
+nTextContentContainer">
+                    <tbody><tr>
+
+                        <td valign=3D"top" class=3D"mcnTextContent" style=
+=3D"padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 1=
+8px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;word-break: break-word;color: #000000;font-family: Verda=
+na=2C Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: l=
+eft;">
+
+                            <div style=3D"text-align: justify;">
+<p style=3D"text-align: justify;margin: 10px 0;padding: 0;mso-line-height-=
+rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;co=
+lor: #000000;font-family: Verdana=2C Geneva=2C sans-serif;font-size: 14px;=
+line-height: 150%;">der Countdown l=C3=A4uft&nbsp;und du kannst dir schon=
+ jetzt ein paar Extras sichern! =F0=9F=8E=89<br>
+<br data-end=3D"183" data-start=3D"180">
+Denn rund um den&nbsp;<span style=3D"color:#009f97"><strong>dm Firmenlauf=
+ Saarbr=C3=BCcken pr=C3=A4sentiert von CosmosDirekt</strong></span>&nbsp;e=
+rwartet dich nicht nur ein gro=C3=9Fartiges Event=2C sondern auch ein<stro=
+ng>&nbsp;<span style=3D"color:#009f97">starkes Netzwerk an Partnern und Sp=
+onsoren</span></strong>=2C die dich auf dem Weg zum Start begleiten.<br>
+<br>
+In diesem Newsletter findest du ausgew=C3=A4hlte Angebote und Aktionen uns=
+erer Sponsoren=2C die perfekt in deine Vorbereitung passen. Ob f=C3=BCr di=
+e letzten Trainingstage=2C neue Motivation oder kleine Belohnungen zwische=
+ndurch. Hier steckt einiges drin=2C was deinen Lauf noch ein St=C3=BCck be=
+sser macht.<br>
+<br>
+Jetzt entdecken=2C Vorteile nutzen und mit einem guten Gef=C3=BChl an den=
+ Start gehen =E2=80=93 so beginnt das Event schon vor dem ersten Schritt=
+ =F0=9F=91=9F=F0=9F=92=AA<br>
+<br>
+<em>Als&nbsp;<span style=3D"color:#009f97"><strong>Team-Captain</strong></=
+span>&nbsp;kannst du diesen Newsletter =C3=BCbrigens gerne an dein gesamte=
+s Team weiterleiten=2C damit alle von den Angeboten profitieren k=C3=B6nne=
+n.</em></p>
+</div>
+
+                        </td>
+                    </tr>
+                </tbody></table>
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</td>
+=09=09=09=09<![endif]-->
+
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<![endif]-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnTextBlock" style=3D"min-width: 100%;border-collapse: coll=
+apse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"paddin=
+g-top: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+              =09<!--[if mso]>
+=09=09=09=09<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"width:100%;">
+=09=09=09=09<tr>
+=09=09=09=09<![endif]-->
+=09=09=09
+=09=09=09=09<!--[if mso]>
+=09=09=09=09<td valign=3D"top" width=3D"599" style=3D"width:599px;">
+=09=09=09=09<![endif]-->
+                <table align=3D"left" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width: 100%;min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;float: left;" width=3D"100%" class=3D"mc=
+nTextContentContainer">
+                    <tbody><tr>
+
+                        <td valign=3D"top" class=3D"mcnTextContent" style=
+=3D"padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 1=
+8px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;word-break: break-word;color: #000000;font-family: Verda=
+na=2C Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: l=
+eft;">
+
+                            <div style=3D"text-align: center;"><span style=
+=3D"color:#009f97"><span style=3D"font-size:24px"><strong>Starte im #TeamB=
+AUHAUS!</strong></span></span></div>
+
+                        </td>
+                    </tr>
+                </tbody></table>
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</td>
+=09=09=09=09<![endif]-->
+
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<![endif]-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnImageBlock" style=3D"min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnImageBlockOuter">
+            <tr>
+                <td valign=3D"top" style=3D"padding: 9px;mso-line-height-r=
+ule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" c=
+lass=3D"mcnImageBlockInner">
+                    <table align=3D"left" width=3D"100%" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" class=3D"mcnImageContentContainer" style=
+=3D"min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-ta=
+ble-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;=
+float: left;">
+                        <tbody><tr>
+                            <td class=3D"mcnImageContent" valign=3D"top" s=
+tyle=3D"padding-right: 9px;padding-left: 9px;padding-top: 0;padding-bottom=
+: 0;text-align: center;mso-line-height-rule: exactly;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;">
+
+                                    <a href=3D"https://us.list-manage.com/=
+1LaP884y3dE?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" title=3D"" class=3D"" t=
+arget=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;">
+                                        <img align=3D"center" alt=3D"" src=
+=3D"https://mcusercontent.com/6b42ece72c57e997ad10202b8/images/7f14c14a-ec=
+2a-805c-06a8-086b3ec46b42.png" width=3D"563.9999389648438" style=3D"max-wi=
+dth: 1000px;padding-bottom: 0;display: inline !important;vertical-align: b=
+ottom;border: 0;height: auto;outline: none;text-decoration: none;-ms-inter=
+polation-mode: bicubic;" class=3D"mcnImage">
+                                    </a>
+
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnButtonBlock" style=3D"min-width: 100%;border-collapse: co=
+llapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 1=
+00%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnButtonBlockOuter">
+        <tr>
+            <td style=3D"padding-top: 0;padding-right: 18px;padding-bottom=
+: 18px;padding-left: 18px;mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;" valign=3D"top" align=3D"center"=
+ class=3D"mcnButtonBlockInner">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"mcnButtonContentContainer" style=3D"border-collapse: separate !impo=
+rtant;border-radius: 4px;background-color: #009F97;mso-table-lspace: 0pt;m=
+so-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
+ 100%;">
+                    <tbody>
+                        <tr>
+                            <td align=3D"center" valign=3D"middle" class=
+=3D"mcnButtonContent" style=3D"font-family: Arial;font-size: 16px;padding:=
+ 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-tex=
+t-size-adjust: 100%;">
+                                <a class=3D"mcnButton " title=3D"JETZT BEW=
+ERBEN" href=3D"https://us.list-manage.com/rcB19yshL6B?e=3D0e851ebd42&c2id=
+=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"font-weight: bold;letter-spa=
+cing: normal;line-height: 100%;text-align: center;text-decoration: none;co=
+lor: #FFFFFF;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-web=
+kit-text-size-adjust: 100%;display: block;">JETZT BEWERBEN</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnTextBlock" style=3D"min-width: 100%;border-collapse: coll=
+apse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"paddin=
+g-top: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+              =09<!--[if mso]>
+=09=09=09=09<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"width:100%;">
+=09=09=09=09<tr>
+=09=09=09=09<![endif]-->
+=09=09=09
+=09=09=09=09<!--[if mso]>
+=09=09=09=09<td valign=3D"top" width=3D"599" style=3D"width:599px;">
+=09=09=09=09<![endif]-->
+                <table align=3D"left" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width: 100%;min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;float: left;" width=3D"100%" class=3D"mc=
+nTextContentContainer">
+                    <tbody><tr>
+
+                        <td valign=3D"top" class=3D"mcnTextContent" style=
+=3D"padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 1=
+8px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;word-break: break-word;color: #000000;font-family: Verda=
+na=2C Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: l=
+eft;">
+
+                            <div style=3D"text-align: center;"><span style=
+=3D"color:#009f97"><span style=3D"font-size:24px"><strong>Bitte macht den=
+ Lauf zum Genussmoment</strong></span></span></div>
+
+                        </td>
+                    </tr>
+                </tbody></table>
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</td>
+=09=09=09=09<![endif]-->
+
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<![endif]-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnImageBlock" style=3D"min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnImageBlockOuter">
+            <tr>
+                <td valign=3D"top" style=3D"padding: 9px;mso-line-height-r=
+ule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" c=
+lass=3D"mcnImageBlockInner">
+                    <table align=3D"left" width=3D"100%" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" class=3D"mcnImageContentContainer" style=
+=3D"min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-ta=
+ble-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;=
+float: left;">
+                        <tbody><tr>
+                            <td class=3D"mcnImageContent" valign=3D"top" s=
+tyle=3D"padding-right: 9px;padding-left: 9px;padding-top: 0;padding-bottom=
+: 0;text-align: center;mso-line-height-rule: exactly;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;">
+
+
+                                        <img align=3D"center" alt=3D"" src=
+=3D"https://mcusercontent.com/6b42ece72c57e997ad10202b8/images/79ff373c-c8=
+c1-b1fc-8528-ceacf29c0de8.jpg" width=3D"563.9999389648438" style=3D"max-wi=
+dth: 1000px;padding-bottom: 0;display: inline !important;vertical-align: b=
+ottom;border: 0;height: auto;outline: none;text-decoration: none;-ms-inter=
+polation-mode: bicubic;" class=3D"mcnImage">
+
+
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnTextBlock" style=3D"min-width: 100%;border-collapse: coll=
+apse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"paddin=
+g-top: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+              =09<!--[if mso]>
+=09=09=09=09<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"width:100%;">
+=09=09=09=09<tr>
+=09=09=09=09<![endif]-->
+=09=09=09
+=09=09=09=09<!--[if mso]>
+=09=09=09=09<td valign=3D"top" width=3D"599" style=3D"width:599px;">
+=09=09=09=09<![endif]-->
+                <table align=3D"left" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width: 100%;min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;float: left;" width=3D"100%" class=3D"mc=
+nTextContentContainer">
+                    <tbody><tr>
+
+                        <td valign=3D"top" class=3D"mcnTextContent" style=
+=3D"padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 1=
+8px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;word-break: break-word;color: #000000;font-family: Verda=
+na=2C Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: l=
+eft;">
+
+                            <p style=3D"text-align: justify;margin: 10px 0=
+;padding: 0;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webk=
+it-text-size-adjust: 100%;color: #000000;font-family: Verdana=2C Geneva=2C=
+ sans-serif;font-size: 14px;line-height: 150%;">Wir sind auch in diesem Ja=
+hr wieder als stolzer Partner des <span style=3D"color:#009f97"><strong>dm=
+ Firmenlauf Saarbr=C3=BCcken pr=C3=A4sentiert von CosmosDirekt</strong></s=
+pan> dabei und bringen unsere <span style=3D"color:#009f97"><strong>Bitbur=
+ger 0=2C0% Vielfalt</strong></span> mit =E2=80=93 f=C3=BCr alle=2C die nac=
+h dem Zieleinlauf genau die Erfrischung brauchen=2C die einfach gut tut. V=
+on Pils bis Passionfruit: Unsere 0=2C0% Sorten sind alkoholfrei und machen=
+ euren gemeinsamen Lauf zu einem Moment=2C der noch ein bisschen l=C3=A4ng=
+er nachklingt. 100% erfrischend. 0=2C0% Alkohol.</p>
+
+                        </td>
+                    </tr>
+                </tbody></table>
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</td>
+=09=09=09=09<![endif]-->
+
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<![endif]-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnButtonBlock" style=3D"min-width: 100%;border-collapse: co=
+llapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 1=
+00%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnButtonBlockOuter">
+        <tr>
+            <td style=3D"padding-top: 0;padding-right: 18px;padding-bottom=
+: 18px;padding-left: 18px;mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;" valign=3D"top" align=3D"center"=
+ class=3D"mcnButtonBlockInner">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"mcnButtonContentContainer" style=3D"border-collapse: separate !impo=
+rtant;border-radius: 4px;background-color: #009F97;mso-table-lspace: 0pt;m=
+so-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
+ 100%;">
+                    <tbody>
+                        <tr>
+                            <td align=3D"center" valign=3D"middle" class=
+=3D"mcnButtonContent" style=3D"font-family: Arial;font-size: 16px;padding:=
+ 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-tex=
+t-size-adjust: 100%;">
+                                <a class=3D"mcnButton " title=3D"MEHR ZU U=
+NSERER 0=2C0 % VIELFALT" href=3D"https://us.list-manage.com/LUDB1b6cvEU?e=
+=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"font-weig=
+ht: bold;letter-spacing: normal;line-height: 100%;text-align: center;text-=
+decoration: none;color: #FFFFFF;mso-line-height-rule: exactly;-ms-text-siz=
+e-adjust: 100%;-webkit-text-size-adjust: 100%;display: block;">MEHR ZU UNS=
+ERER 0=2C0 % VIELFALT</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnImageBlock" style=3D"min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnImageBlockOuter">
+            <tr>
+                <td valign=3D"top" style=3D"padding: 9px;mso-line-height-r=
+ule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" c=
+lass=3D"mcnImageBlockInner">
+                    <table align=3D"left" width=3D"100%" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" class=3D"mcnImageContentContainer" style=
+=3D"min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-ta=
+ble-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;=
+float: left;">
+                        <tbody><tr>
+                            <td class=3D"mcnImageContent" valign=3D"top" s=
+tyle=3D"padding-right: 9px;padding-left: 9px;padding-top: 0;padding-bottom=
+: 0;text-align: center;mso-line-height-rule: exactly;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;">
+
+                                    <a href=3D"https://us.list-manage.com/=
+S999EjvRuID?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" title=3D"" class=3D"" t=
+arget=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;">
+                                        <img align=3D"center" alt=3D"" src=
+=3D"https://mcusercontent.com/6b42ece72c57e997ad10202b8/images/17f2d2aa-9c=
+f6-320c-7ec3-9efb8e7b127b.jpg" width=3D"563.9999389648438" style=3D"max-wi=
+dth: 1000px;padding-bottom: 0;display: inline !important;vertical-align: b=
+ottom;border: 0;height: auto;outline: none;text-decoration: none;-ms-inter=
+polation-mode: bicubic;" class=3D"mcnImage">
+                                    </a>
+
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnTextBlock" style=3D"min-width: 100%;border-collapse: coll=
+apse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"paddin=
+g-top: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+              =09<!--[if mso]>
+=09=09=09=09<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"width:100%;">
+=09=09=09=09<tr>
+=09=09=09=09<![endif]-->
+=09=09=09
+=09=09=09=09<!--[if mso]>
+=09=09=09=09<td valign=3D"top" width=3D"599" style=3D"width:599px;">
+=09=09=09=09<![endif]-->
+                <table align=3D"left" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width: 100%;min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;float: left;" width=3D"100%" class=3D"mc=
+nTextContentContainer">
+                    <tbody><tr>
+
+                        <td valign=3D"top" class=3D"mcnTextContent" style=
+=3D"padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 1=
+8px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;word-break: break-word;color: #000000;font-family: Verda=
+na=2C Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: l=
+eft;">
+
+                            <p style=3D"text-align: justify;margin: 10px 0=
+;padding: 0;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webk=
+it-text-size-adjust: 100%;color: #000000;font-family: Verdana=2C Geneva=2C=
+ sans-serif;font-size: 14px;line-height: 150%;"><span style=3D"color:#009f=
+97"><strong>Mehr XTRA mit Kaufland Card XTRA: </strong></span>Sichere dir=
+ in den Kaufland Filialen Rabatte=2C Coupons=2C Gratis-Pr=C3=A4mien=2C Tre=
+uepunkte=2C Gewinnspiele und vieles mehr. Profitiere auch von vielen XTRA=
+ Vorteilen auf dem Online-Marktplatz <a href=3D"https://us.list-manage.com=
+/hyOqj_QD2FV?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" style=3D"mso-line-heig=
+ht-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%=
+;color: #009f97;font-weight: bold;text-decoration: underline;">Kaufland.de=
+</a>.</p>
+
+                        </td>
+                    </tr>
+                </tbody></table>
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</td>
+=09=09=09=09<![endif]-->
+
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<![endif]-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnButtonBlock" style=3D"min-width: 100%;border-collapse: co=
+llapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 1=
+00%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnButtonBlockOuter">
+        <tr>
+            <td style=3D"padding-top: 0;padding-right: 18px;padding-bottom=
+: 18px;padding-left: 18px;mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;" valign=3D"top" align=3D"center"=
+ class=3D"mcnButtonBlockInner">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"mcnButtonContentContainer" style=3D"border-collapse: separate !impo=
+rtant;border-radius: 4px;background-color: #009F97;mso-table-lspace: 0pt;m=
+so-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
+ 100%;">
+                    <tbody>
+                        <tr>
+                            <td align=3D"center" valign=3D"middle" class=
+=3D"mcnButtonContent" style=3D"font-family: Arial;font-size: 16px;padding:=
+ 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-tex=
+t-size-adjust: 100%;">
+                                <a class=3D"mcnButton " title=3D"REGISTRIE=
+RE DICH JETZT UND HOL' DIR DEIN XTRA!" href=3D"https://us.list-manage.com/=
+AhNeM1y_5IF?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=
+=3D"font-weight: bold;letter-spacing: normal;line-height: 100%;text-align:=
+ center;text-decoration: none;color: #FFFFFF;mso-line-height-rule: exactly=
+;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;display: block;=
+">REGISTRIERE DICH JETZT UND HOL' DIR DEIN XTRA!</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnImageBlock" style=3D"min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnImageBlockOuter">
+            <tr>
+                <td valign=3D"top" style=3D"padding: 9px;mso-line-height-r=
+ule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" c=
+lass=3D"mcnImageBlockInner">
+                    <table align=3D"left" width=3D"100%" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" class=3D"mcnImageContentContainer" style=
+=3D"min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-ta=
+ble-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;=
+float: left;">
+                        <tbody><tr>
+                            <td class=3D"mcnImageContent" valign=3D"top" s=
+tyle=3D"padding-right: 9px;padding-left: 9px;padding-top: 0;padding-bottom=
+: 0;text-align: center;mso-line-height-rule: exactly;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;">
+
+                                    <a href=3D"https://us.list-manage.com/=
+QJwYuyywbnM?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" title=3D"" class=3D"" t=
+arget=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;">
+                                        <img align=3D"center" alt=3D"" src=
+=3D"https://mcusercontent.com/6b42ece72c57e997ad10202b8/images/68a8d9d0-fb=
+3a-06c0-58d8-650a9a999ffd.jpg" width=3D"563.9999389648438" style=3D"max-wi=
+dth: 1334px;padding-bottom: 0;display: inline !important;vertical-align: b=
+ottom;border: 0;height: auto;outline: none;text-decoration: none;-ms-inter=
+polation-mode: bicubic;" class=3D"mcnImage">
+                                    </a>
+
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnImageBlock" style=3D"min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnImageBlockOuter">
+            <tr>
+                <td valign=3D"top" style=3D"padding: 9px;mso-line-height-r=
+ule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" c=
+lass=3D"mcnImageBlockInner">
+                    <table align=3D"left" width=3D"100%" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" class=3D"mcnImageContentContainer" style=
+=3D"min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-ta=
+ble-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;=
+float: left;">
+                        <tbody><tr>
+                            <td class=3D"mcnImageContent" valign=3D"top" s=
+tyle=3D"padding-right: 9px;padding-left: 9px;padding-top: 0;padding-bottom=
+: 0;text-align: center;mso-line-height-rule: exactly;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;">
+
+                                    <a href=3D"https://us.list-manage.com/=
+s_oEF0hEVvd?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" title=3D"" class=3D"" t=
+arget=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;">
+                                        <img align=3D"center" alt=3D"" src=
+=3D"https://mcusercontent.com/6b42ece72c57e997ad10202b8/images/134ba7a5-e7=
+28-9284-02d6-74f44040b63a.png" width=3D"563.9999389648438" style=3D"max-wi=
+dth: 2655px;padding-bottom: 0;display: inline !important;vertical-align: b=
+ottom;border: 0;height: auto;outline: none;text-decoration: none;-ms-inter=
+polation-mode: bicubic;" class=3D"mcnImage">
+                                    </a>
+
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnImageBlock" style=3D"min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnImageBlockOuter">
+            <tr>
+                <td valign=3D"top" style=3D"padding: 9px;mso-line-height-r=
+ule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" c=
+lass=3D"mcnImageBlockInner">
+                    <table align=3D"left" width=3D"100%" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" class=3D"mcnImageContentContainer" style=
+=3D"min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-ta=
+ble-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;=
+float: left;">
+                        <tbody><tr>
+                            <td class=3D"mcnImageContent" valign=3D"top" s=
+tyle=3D"padding-right: 9px;padding-left: 9px;padding-top: 0;padding-bottom=
+: 0;text-align: center;mso-line-height-rule: exactly;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;">
+
+                                    <a href=3D"https://us.list-manage.com/=
+ptdErRnZ_86?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" title=3D"" class=3D"" t=
+arget=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;">
+                                        <img align=3D"center" alt=3D"" src=
+=3D"https://mcusercontent.com/6b42ece72c57e997ad10202b8/images/f5a6ace7-3d=
+c0-47a2-800e-6812d6d5e885.png" width=3D"563.9999389648438" style=3D"max-wi=
+dth: 1000px;padding-bottom: 0;display: inline !important;vertical-align: b=
+ottom;border: 0;height: auto;outline: none;text-decoration: none;-ms-inter=
+polation-mode: bicubic;" class=3D"mcnImage">
+                                    </a>
+
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnImageBlock" style=3D"min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnImageBlockOuter">
+            <tr>
+                <td valign=3D"top" style=3D"padding: 9px;mso-line-height-r=
+ule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" c=
+lass=3D"mcnImageBlockInner">
+                    <table align=3D"left" width=3D"100%" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" class=3D"mcnImageContentContainer" style=
+=3D"min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-ta=
+ble-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;=
+float: left;">
+                        <tbody><tr>
+                            <td class=3D"mcnImageContent" valign=3D"top" s=
+tyle=3D"padding-right: 9px;padding-left: 9px;padding-top: 0;padding-bottom=
+: 0;text-align: center;mso-line-height-rule: exactly;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;">
+
+                                    <a href=3D"https://us.list-manage.com/=
+7RBIJ510LhT?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" title=3D"" class=3D"" t=
+arget=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;">
+                                        <img align=3D"center" alt=3D"" src=
+=3D"https://mcusercontent.com/6b42ece72c57e997ad10202b8/images/22b0cad3-40=
+3f-57be-5522-0af02009777a.png" width=3D"563.9999389648438" style=3D"max-wi=
+dth: 1227px;padding-bottom: 0;display: inline !important;vertical-align: b=
+ottom;border: 0;height: auto;outline: none;text-decoration: none;-ms-inter=
+polation-mode: bicubic;" class=3D"mcnImage">
+                                    </a>
+
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 5px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-=
+webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 2px;border-top-style: none;border-top-color: #EAEAEA;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnButtonBlock" style=3D"min-width: 100%;border-collapse: co=
+llapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 1=
+00%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnButtonBlockOuter">
+        <tr>
+            <td style=3D"padding-top: 0;padding-right: 18px;padding-bottom=
+: 18px;padding-left: 18px;mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;" valign=3D"top" align=3D"center"=
+ class=3D"mcnButtonBlockInner">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"mcnButtonContentContainer" style=3D"border-collapse: separate !impo=
+rtant;border-radius: 4px;background-color: #009F97;mso-table-lspace: 0pt;m=
+so-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
+ 100%;">
+                    <tbody>
+                        <tr>
+                            <td align=3D"center" valign=3D"middle" class=
+=3D"mcnButtonContent" style=3D"font-family: Arial;font-size: 16px;padding:=
+ 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-tex=
+t-size-adjust: 100%;">
+                                <a class=3D"mcnButton " title=3D"JETZT ANM=
+ELDEN UND VORTEILE SICHERN!" href=3D"https://us.list-manage.com/srAzxaLHIY=
+J?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"font-w=
+eight: bold;letter-spacing: normal;line-height: 100%;text-align: center;te=
+xt-decoration: none;color: #FFFFFF;mso-line-height-rule: exactly;-ms-text-=
+size-adjust: 100%;-webkit-text-size-adjust: 100%;display: block;">JETZT AN=
+MELDEN UND VORTEILE SICHERN!</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnTextBlock" style=3D"min-width: 100%;border-collapse: coll=
+apse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"paddin=
+g-top: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+              =09<!--[if mso]>
+=09=09=09=09<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"width:100%;">
+=09=09=09=09<tr>
+=09=09=09=09<![endif]-->
+=09=09=09
+=09=09=09=09<!--[if mso]>
+=09=09=09=09<td valign=3D"top" width=3D"599" style=3D"width:599px;">
+=09=09=09=09<![endif]-->
+                <table align=3D"left" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width: 100%;min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;float: left;" width=3D"100%" class=3D"mc=
+nTextContentContainer">
+                    <tbody><tr>
+
+                        <td valign=3D"top" class=3D"mcnTextContent" style=
+=3D"padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 1=
+8px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;word-break: break-word;color: #000000;font-family: Verda=
+na=2C Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: l=
+eft;">
+
+                            <div style=3D"text-align: center;"><span style=
+=3D"font-size:24px"><font color=3D"#009f97"><span style=3D"caret-color: #0=
+09F97;"><strong>Alles=2C was du wissen musst =F0=9F=92=A1</strong></span><=
+/font></span></div>
+
+                        </td>
+                    </tr>
+                </tbody></table>
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</td>
+=09=09=09=09<![endif]-->
+
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<![endif]-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnCaptionBlock" style=3D"border-collapse: collapse;mso-tabl=
+e-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-tex=
+t-size-adjust: 100%;">
+    <tbody class=3D"mcnCaptionBlockOuter">
+        <tr>
+            <td class=3D"mcnCaptionBlockInner" valign=3D"top" style=3D"pad=
+ding: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit=
+-text-size-adjust: 100%;">
+
+
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnCaptio=
+nLeftContentOuter" width=3D"100%" style=3D"border-collapse: collapse;mso-t=
+able-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-=
+text-size-adjust: 100%;">
+    <tbody><tr>
+        <td valign=3D"top" class=3D"mcnCaptionLeftContentInner" style=3D"p=
+adding: 0 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-we=
+bkit-text-size-adjust: 100%;">
+            <table align=3D"right" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"mcnCaptionLeftImageContentContainer" width=3D"263" styl=
+e=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt=
+;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;float: right;">
+                <tbody><tr>
+                    <td class=3D"mcnCaptionLeftImageContent" align=3D"cent=
+er" valign=3D"top" style=3D"mso-line-height-rule: exactly;-ms-text-size-ad=
+just: 100%;-webkit-text-size-adjust: 100%;">
+
+
+                        <img alt=3D"" src=3D"https://mcusercontent.com/6b4=
+2ece72c57e997ad10202b8/images/069d52b8-d81f-bca6-be72-f5b454272297.jpg" wi=
+dth=3D"263" style=3D"max-width: 2000px;border-radius: 2%;border: 0;height:=
+ auto;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;=
+vertical-align: bottom;" class=3D"mcnImage">
+
+
+                    </td>
+                </tr>
+            </tbody></table>
+            <table class=3D"mcnCaptionLeftTextContentContainer" align=3D"l=
+eft" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"263" style=
+=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;=
+-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;float: left;">
+                <tbody><tr>
+                    <td valign=3D"top" class=3D"mcnTextContent" style=3D"m=
+so-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-=
+adjust: 100%;word-break: break-word;color: #000000;font-family: Verdana=2C=
+ Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: left;"=
+>
+                        <div style=3D"text-align: justify;">Alles=2C was i=
+hr&nbsp;f=C3=BCr den diesj=C3=A4hrigen&nbsp;<span style=3D"color:#009f97">=
+<strong>dm Firmenlauf Saarbr=C3=BCcken pr=C3=A4sentiert von CosmosDirekt</=
+strong></span>&nbsp;wissen m=C3=BCsst=2C haben wir f=C3=BCr euch =C3=BCber=
+sichtlich in unserer&nbsp;<strong><span style=3D"color:#009f97">Teilnehmer=
+information</span>&nbsp;</strong>zusammengestellt. Kurz reinklicken=2C dur=
+chlesen und bestens vorbereitet an den Start gehen.</div>
+
+                    </td>
+                </tr>
+            </tbody></table>
+        </td>
+    </tr>
+</tbody></table>
+
+
+
+
+
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 5px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-=
+webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 2px;border-top-style: none;border-top-color: #EAEAEA;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnButtonBlock" style=3D"min-width: 100%;border-collapse: co=
+llapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 1=
+00%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnButtonBlockOuter">
+        <tr>
+            <td style=3D"padding-top: 0;padding-right: 18px;padding-bottom=
+: 18px;padding-left: 18px;mso-line-height-rule: exactly;-ms-text-size-adju=
+st: 100%;-webkit-text-size-adjust: 100%;" valign=3D"top" align=3D"center"=
+ class=3D"mcnButtonBlockInner">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"mcnButtonContentContainer" style=3D"border-collapse: separate !impo=
+rtant;border-radius: 4px;background-color: #009F97;mso-table-lspace: 0pt;m=
+so-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
+ 100%;">
+                    <tbody>
+                        <tr>
+                            <td align=3D"center" valign=3D"middle" class=
+=3D"mcnButtonContent" style=3D"font-family: Arial;font-size: 16px;padding:=
+ 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-tex=
+t-size-adjust: 100%;">
+                                <a class=3D"mcnButton " title=3D"TEILNEHME=
+RINFORMATION DOWNLOADEN" href=3D"https://us.list-manage.com/Z6DBlfFLbYV?e=
+=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"font-weig=
+ht: bold;letter-spacing: normal;line-height: 100%;text-align: center;text-=
+decoration: none;color: #FFFFFF;mso-line-height-rule: exactly;-ms-text-siz=
+e-adjust: 100%;-webkit-text-size-adjust: 100%;display: block;">TEILNEHMERI=
+NFORMATION DOWNLOADEN</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 5px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-=
+webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 2px;border-top-style: none;border-top-color: #EAEAEA;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnTextBlock" style=3D"min-width: 100%;border-collapse: coll=
+apse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"paddin=
+g-top: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+              =09<!--[if mso]>
+=09=09=09=09<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"width:100%;">
+=09=09=09=09<tr>
+=09=09=09=09<![endif]-->
+=09=09=09
+=09=09=09=09<!--[if mso]>
+=09=09=09=09<td valign=3D"top" width=3D"599" style=3D"width:599px;">
+=09=09=09=09<![endif]-->
+                <table align=3D"left" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width: 100%;min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;float: left;" width=3D"100%" class=3D"mc=
+nTextContentContainer">
+                    <tbody><tr>
+
+                        <td valign=3D"top" class=3D"mcnTextContent" style=
+=3D"padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 1=
+8px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;word-break: break-word;color: #000000;font-family: Verda=
+na=2C Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: l=
+eft;">
+
+                            <div style=3D"text-align: center;"><span style=
+=3D"font-size:24px"><span style=3D"color:#009f97"><strong>Der dm Firmenlau=
+f Saarbr=C3=BCcken pr=C3=A4sentiert von CosmosDirekt<br>
+auf Social Media</strong></span></span></div>
+
+                        </td>
+                    </tr>
+                </tbody></table>
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</td>
+=09=09=09=09<![endif]-->
+
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<![endif]-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnCaptionBlock" style=3D"border-collapse: collapse;mso-tabl=
+e-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-tex=
+t-size-adjust: 100%;">
+    <tbody class=3D"mcnCaptionBlockOuter">
+        <tr>
+            <td class=3D"mcnCaptionBlockInner" valign=3D"top" style=3D"pad=
+ding: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit=
+-text-size-adjust: 100%;">
+
+
+
+
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnCaptio=
+nRightContentOuter" width=3D"100%" style=3D"border-collapse: collapse;mso-=
+table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit=
+-text-size-adjust: 100%;">
+    <tbody><tr>
+        <td valign=3D"top" class=3D"mcnCaptionRightContentInner" style=3D"=
+padding: 0 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-w=
+ebkit-text-size-adjust: 100%;">
+            <table align=3D"left" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" class=3D"mcnCaptionRightImageContentContainer" width=3D"175" styl=
+e=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt=
+;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;float: left;">
+                <tbody><tr>
+                    <td class=3D"mcnCaptionRightImageContent" align=3D"cen=
+ter" valign=3D"top" style=3D"mso-line-height-rule: exactly;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+
+
+
+                        <img alt=3D"" src=3D"https://mcusercontent.com/6b4=
+2ece72c57e997ad10202b8/images/65a90720-1bf0-c32a-9b7f-e335a5b192d0.jpg" wi=
+dth=3D"175" style=3D"max-width: 1050px;border: 0;height: auto;outline: non=
+e;text-decoration: none;-ms-interpolation-mode: bicubic;vertical-align: bo=
+ttom;" class=3D"mcnImage">
+
+
+
+                    </td>
+                </tr>
+            </tbody></table>
+            <table class=3D"mcnCaptionRightTextContentContainer" align=3D"=
+right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"352" styl=
+e=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt=
+;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;float: right;">
+                <tbody><tr>
+                    <td valign=3D"top" class=3D"mcnTextContent" style=3D"m=
+so-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-=
+adjust: 100%;word-break: break-word;color: #000000;font-family: Verdana=2C=
+ Geneva=2C sans-serif;font-size: 14px;line-height: 150%;text-align: left;"=
+>
+                        <div style=3D"text-align: justify;"><br>
+Ihr m=C3=B6chtet keine News mehr zum dm Firmenlauf Saarbr=C3=BCcken pr=C3=
+=A4sentiert von CosmosDirekt verpassen?<br>
+Dann&nbsp;folgt&nbsp;uns auf&nbsp;<a href=3D"https://us.list-manage.com/19=
+x7sjmrk6r?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=
+=3D"mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;color: #009f97;font-weight: bold;text-decoration: underl=
+ine;">Facebook</a>=2C <a href=3D"https://us.list-manage.com/aikBuYFS37d?e=
+=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-=
+height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
+ 100%;color: #009f97;font-weight: bold;text-decoration: underline;">Instag=
+ram</a>&nbsp;und&nbsp;<a href=3D"https://us.list-manage.com/fsg2rDiewhI?e=
+=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-=
+height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
+ 100%;color: #009f97;font-weight: bold;text-decoration: underline;">Linked=
+In</a>! Dort findet ihr alle wichtigen Infos und viele spannende Einblicke=
+ hinter die Kulissen des diesj=C3=A4hrigen Firmenlaufs.</div>
+
+                    </td>
+                </tr>
+            </tbody></table>
+        </td>
+    </tr>
+</tbody></table>
+
+
+
+
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnDividerBlock" style=3D"min-width: 100%;border-collapse: c=
+ollapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust:=
+ 100%;-webkit-text-size-adjust: 100%;table-layout: fixed !important;">
+    <tbody class=3D"mcnDividerBlockOuter">
+        <tr>
+            <td class=3D"mcnDividerBlockInner" style=3D"min-width: 100%;pa=
+dding: 15px 18px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                <table class=3D"mcnDividerContent" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width: 100%;border-t=
+op-width: 1px;border-top-style: solid;border-top-color: #009F97;border-col=
+lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-=
+adjust: 100%;-webkit-text-size-adjust: 100%;">
+                    <tbody><tr>
+                        <td style=3D"mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                            <span></span>
+                        </td>
+                    </tr>
+                </tbody></table>
+<!--
+                <td class=3D"mcnDividerBlockInner" style=3D"padding: 18px;=
+">
+                <hr class=3D"mcnDividerContent" style=3D"border-bottom-col=
+or:none; border-left-color:none; border-right-color:none; border-bottom-wi=
+dth:0; border-left-width:0; border-right-width:0; margin-top:0; margin-rig=
+ht:0; margin-bottom:0; margin-left:0;" />
+-->
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnCodeBlock" style=3D"border-collapse: collapse;mso-table-l=
+space: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-s=
+ize-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"mso-li=
+ne-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjus=
+t: 100%;">
+                <table role=3D"presentation" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"text-align: center;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+  <tbody><tr>
+    <td align=3D"center" style=3D"padding: 10px 0;mso-line-height-rule: ex=
+actly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"margin: 0 auto;display: inline-table;text-align: center=
+;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms=
+-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+        <tbody><tr>
+          <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/HGGJ4L1i1Y4?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-homburg.de/wp-content/uploads=
+/sites/3/2024/11/dm_Logo_4c-600x300-1.png" alt=3D"Logo 1" width=3D"100" st=
+yle=3D"display: block;border: 0;width: 200px;max-width: 100%;height: auto;=
+outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+          <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/WWrtrwLdSnY?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2025/03/CosmosDirekt_Logo_Color-pos_sRGB.png" alt=3D"Logo 1" width=3D"=
+100" style=3D"display: block;border: 0;width: 200px;max-width: 100%;height=
+: auto;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic=
+;">
+            </a>
+          </td>
+        </tr>
+      </tbody></table>
+    </td>
+  </tr>
+</tbody></table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnCodeBlock" style=3D"border-collapse: collapse;mso-table-l=
+space: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-s=
+ize-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"mso-li=
+ne-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjus=
+t: 100%;">
+                <table role=3D"presentation" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"text-align: center;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+  <tbody><tr>
+    <td align=3D"center" style=3D"padding: 10px 0;mso-line-height-rule: ex=
+actly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"margin: 0 auto;display: inline-table;text-align: center=
+;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms=
+-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+        <tbody><tr>
+          <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/uZ4JrgvsD3i?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/63025_Bitb_00_Markenlogo_Standard_4c_600x300.png" alt=3D"Logo=
+ 1" width=3D"100" style=3D"display: block;border: 0;width: 120px;max-width=
+: 100%;height: auto;outline: none;text-decoration: none;-ms-interpolation-=
+mode: bicubic;">
+            </a>
+          </td>
+          <!-- Logo 2 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/ztSEN5fALv_?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2025/08/KL_horizontal_sRGB_300x600-scaled.png" alt=3D"Logo 2" width=3D=
+"100" style=3D"display: block;border: 0;width: 120px;max-width: 100%;heigh=
+t: auto;outline: none;text-decoration: none;-ms-interpolation-mode: bicubi=
+c;">
+            </a>
+          </td>
+          <!-- Logo 3 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/bsv0WufEYjz?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/Saarbasar_600x300.png" alt=3D"Logo 3" width=3D"100" style=3D"d=
+isplay: block;border: 0;width: 120px;max-width: 100%;height: auto;outline:=
+ none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+          <!-- Logo 4 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/SwDqQifTpZ0?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/mediserv_Logo_390x6xpx_600x300.png" alt=3D"Logo 4" width=3D"10=
+0" style=3D"display: block;border: 0;width: 120px;max-width: 100%;height:=
+ auto;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;=
+">
+            </a>
+          </td>
+        </tr>
+      </tbody></table>
+    </td>
+  </tr>
+</tbody></table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnCodeBlock" style=3D"border-collapse: collapse;mso-table-l=
+space: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-s=
+ize-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"mso-li=
+ne-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjus=
+t: 100%;">
+                <table role=3D"presentation" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"text-align: center;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+  <tbody><tr>
+    <td align=3D"center" style=3D"padding: 10px 0;mso-line-height-rule: ex=
+actly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"margin: 0 auto;display: inline-table;text-align: center=
+;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms=
+-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+        <tbody><tr>
+          <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/bXP1t92PqlP?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/csm_Firmenlauf_SB_Logos_Partner_ODDO_72a5b81311_600x300.png" a=
+lt=3D"Logo 1" width=3D"100" style=3D"display: block;border: 0;width: 120px=
+;max-width: 100%;height: auto;outline: none;text-decoration: none;-ms-inte=
+rpolation-mode: bicubic;">
+            </a>
+          </td>
+
+          <!-- Logo 2 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/xX4pvtvqH0i?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/Firmenlauf_SB_Energie_SaarLorLux_600x300.jpg" alt=3D"Logo 2" w=
+idth=3D"100" style=3D"display: block;border: 0;width: 120px;max-width: 100=
+%;height: auto;outline: none;text-decoration: none;-ms-interpolation-mode:=
+ bicubic;">
+            </a>
+          </td>
+          <!-- Logo 3 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/CIBzYQm7FRc?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/Orbis-600x300-1.png" width=3D"100" style=3D"display: block;bor=
+der: 0;width: 120px;max-width: 100%;height: auto;outline: none;text-decora=
+tion: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+           <!-- Logo 3 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/uJwDpQAKSSv?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/Peter-Gross-bau_600x300.png" width=3D"100" style=3D"display: b=
+lock;border: 0;width: 120px;max-width: 100%;height: auto;outline: none;tex=
+t-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+            </tr>
+      </tbody></table>
+    </td>
+  </tr>
+</tbody></table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnCodeBlock" style=3D"border-collapse: collapse;mso-table-l=
+space: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-s=
+ize-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"mso-li=
+ne-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjus=
+t: 100%;">
+                <table role=3D"presentation" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"text-align: center;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+  <tbody><tr>
+    <td align=3D"center" style=3D"padding: 10px 0;mso-line-height-rule: ex=
+actly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"margin: 0 auto;display: inline-table;text-align: center=
+;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms=
+-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+        <tbody><tr>
+         <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/KTt9psyQmpF?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2026/02/Declathlon_600x300.pngg" alt=3D"Logo 1" width=3D"100" style=3D=
+"display: block;border: 0;width: 120px;max-width: 100%;height: auto;outlin=
+e: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+          <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/y_oYeWfwYL5?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2025/01/Bauhaus-600x300-1.png" alt=3D"Logo 1" width=3D"100" style=3D"d=
+isplay: block;border: 0;width: 120px;max-width: 100%;height: auto;outline:=
+ none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+         <!-- Logo 4 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/O3Nws0iCnXb?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2026/05/Kombilogo_smart-Hedin_600x300.png" alt=3D"Logo 4" width=3D"100=
+" style=3D"display: block;border: 0;width: 120px;max-width: 100%;height: a=
+uto;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+
+            <!-- Logo 4 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/FabPbneORNr?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/Logo_Variante-3_600x300.png" alt=3D"Logo 4" width=3D"100" styl=
+e=3D"display: block;border: 0;width: 120px;max-width: 100%;height: auto;ou=
+tline: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+
+        </tr>
+      </tbody></table>
+    </td>
+  </tr>
+</tbody></table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnCodeBlock" style=3D"border-collapse: collapse;mso-table-l=
+space: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-s=
+ize-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"mso-li=
+ne-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjus=
+t: 100%;">
+                <table role=3D"presentation" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"text-align: center;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+  <tbody><tr>
+    <td align=3D"center" style=3D"padding: 10px 0;mso-line-height-rule: ex=
+actly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"margin: 0 auto;display: inline-table;text-align: center=
+;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms=
+-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+        <tbody><tr>
+           <!-- Logo 2 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/wmcQC5QqYJ_?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2025/01/DOR_Logo_RGB_600x300.png" alt=3D"Logo 2" width=3D"100" style=
+=3D"display: block;border: 0;width: 120px;max-width: 100%;height: auto;out=
+line: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+         <!-- Logo 4 -->
+           <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/ULe3IGSkIBZ?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2025/03/LOGO-BZ_600x300.png" alt=3D"Logo 1" width=3D"100" style=3D"dis=
+play: block;border: 0;width: 120px;max-width: 100%;height: auto;outline: n=
+one;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+            <!-- Logo 4 -->
+           <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/_pzsOSERG3J?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2026/04/RZzKI-Logo_600x300.png" alt=3D"Logo 1" width=3D"100" style=3D"=
+display: block;border: 0;width: 120px;max-width: 100%;height: auto;outline=
+: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+                       <!-- Logo 4 -->
+           <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/5z_QRQy170v?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/Wochenspiegel_HKS16K_600x300.png" alt=3D"Logo 1" width=3D"100"=
+ style=3D"display: block;border: 0;width: 120px;max-width: 100%;height: au=
+to;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+
+
+        </tr>
+      </tbody></table>
+    </td>
+  </tr>
+</tbody></table>
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnCodeBlock" style=3D"border-collapse: collapse;mso-table-l=
+space: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-s=
+ize-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"mso-li=
+ne-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjus=
+t: 100%;">
+                <table role=3D"presentation" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"text-align: center;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+  <tbody><tr>
+    <td align=3D"center" style=3D"padding: 10px 0;mso-line-height-rule: ex=
+actly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"margin: 0 auto;display: inline-table;text-align: center=
+;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms=
+-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+        <tbody><tr>
+         <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/wOYBkbWhWKW?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/FORUM-Logo_600x300.png" alt=3D"Logo 1" width=3D"100" style=3D"=
+display: block;border: 0;width: 120px;max-width: 100%;height: auto;outline=
+: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+        <!-- Logo 3 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/44pj7yNdd9O?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/IHK_600x300.png" width=3D"100" style=3D"display: block;border:=
+ 0;width: 120px;max-width: 100%;height: auto;outline: none;text-decoration=
+: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+        <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/2j9L6UTiTaT?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/Logo-TV-Russhuette_600x300.png" alt=3D"Logo 1" width=3D"100" s=
+tyle=3D"display: block;border: 0;width: 120px;max-width: 100%;height: auto=
+;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+                    <!-- Logo 2 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/IkPMZIo7QNU?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/kohlen-logo-ihr-team-ohne-adresse-weisser-Rand_600x300.png" al=
+t=3D"Logo 2" width=3D"100" style=3D"display: block;border: 0;width: 120px;=
+max-width: 100%;height: auto;outline: none;text-decoration: none;-ms-inter=
+polation-mode: bicubic;">
+            </a>
+          </td>
+
+
+
+
+  </tr>
+</tbody></table>
+            </td>
+        </tr>
+    </tbody>
+</table></td></tr></tbody></table><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" width=3D"100%" class=3D"mcnCodeBlock" style=3D"border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"mso-li=
+ne-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjus=
+t: 100%;">
+                <table role=3D"presentation" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"text-align: center;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+  <tbody><tr>
+    <td align=3D"center" style=3D"padding: 10px 0;mso-line-height-rule: ex=
+actly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"margin: 0 auto;display: inline-table;text-align: center=
+;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms=
+-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+        <tbody><tr>
+          <!-- Logo 3 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/GW3T7IgCspE?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/saarVV-600x300-1.png" width=3D"100" style=3D"display: block;bo=
+rder: 0;width: 120px;max-width: 100%;height: auto;outline: none;text-decor=
+ation: none;-ms-interpolation-mode: bicubic;">
+             </a>
+          </td>
+          <!-- Logo 4 -->
+           <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/s25Nah64QPV?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/PeppexLogo_40cm_600x300.png" alt=3D"Logo 4" width=3D"100" styl=
+e=3D"display: block;border: 0;width: 120px;max-width: 100%;height: auto;ou=
+tline: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+                 <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/AoFXrVlRfqE?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2024/12/Team-Saarland-600x300-1.png" alt=3D"Logo 1" width=3D"100" styl=
+e=3D"display: block;border: 0;width: 120px;max-width: 100%;height: auto;ou=
+tline: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+            <!-- Logo 1 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://firmenlauf-sb.us19.list-manage.com/track/cl=
+ick?u=3D6b42ece72c57e997ad10202b8&id=3De11cd99f6b&e=3D0e851ebd42" target=
+=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adjust: 1=
+00%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2026/02/hansefit_600x300.png" alt=3D"Logo 1" width=3D"100" style=3D"di=
+splay: block;border: 0;width: 120px;max-width: 100%;height: auto;outline:=
+ none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+
+
+        </tr>
+      </tbody></table>
+            </td>
+        </tr>
+    </tbody>
+</table></td></tr></tbody></table><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" width=3D"100%" class=3D"mcnCodeBlock" style=3D"border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"mso-li=
+ne-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjus=
+t: 100%;">
+                <table role=3D"presentation" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"text-align: center;border-coll=
+apse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
+djust: 100%;-webkit-text-size-adjust: 100%;">
+  <tbody><tr>
+    <td align=3D"center" style=3D"padding: 10px 0;mso-line-height-rule: ex=
+actly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"margin: 0 auto;display: inline-table;text-align: center=
+;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms=
+-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+        <tbody><tr>
+ <!-- Logo 2 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/nUX_IPQYj6h?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2025/03/LOGO-Galeria_600x300.png" alt=3D"Logo 2" width=3D"100" style=
+=3D"display: block;border: 0;width: 120px;max-width: 100%;height: auto;out=
+line: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+                  <!-- Logo 2 -->
+          <td style=3D"padding: 10px;mso-line-height-rule: exactly;-ms-tex=
+t-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+            <a href=3D"https://us.list-manage.com/13PXY6HdXgl?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule=
+: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+              <img src=3D"https://firmenlauf-sb.de/wp-content/uploads/site=
+s/8/2025/12/DKMS_Logo_German_RGB_600x300.png" alt=3D"Logo 2" width=3D"100"=
+ style=3D"display: block;border: 0;width: 120px;max-width: 100%;height: au=
+to;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;">
+            </a>
+          </td>
+
+        </tr>
+      </tbody></table>
+            </td>
+        </tr>
+    </tbody>
+</table></td></tr></tbody></table></td>
+                                        </tr>
+                                    </table>
+                                    <!--[if (gte mso 9)|(IE)]>
+                                    </td>
+                                    </tr>
+                                    </table>
+                                    <![endif]-->
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align=3D"center" valign=3D"top" id=3D"=
+templateFooter" data-template-container=3D"" style=3D"background:#009f97 n=
+one no-repeat center/cover;mso-line-height-rule: exactly;-ms-text-size-adj=
+ust: 100%;-webkit-text-size-adjust: 100%;background-color: #009f97;backgro=
+und-image: none;background-repeat: no-repeat;background-position: center;b=
+ackground-size: cover;border-top: 0;border-bottom: 0;padding-top: 21px;pad=
+ding-bottom: 21px;">
+                                    <!--[if (gte mso 9)|(IE)]>
+                                    <table align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" width=3D"600" style=3D"width:600px;">
+                                    <tr>
+                                    <td align=3D"center" valign=3D"top" wi=
+dth=3D"600" style=3D"width:600px;">
+                                    <![endif]-->
+                                    <table align=3D"center" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"templateContain=
+er" style=3D"border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rsp=
+ace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;max-wid=
+th: 600px !important;">
+                                        <tr>
+                                            <td valign=3D"top" class=3D"fo=
+oterContainer" style=3D"background:#transparent none no-repeat center/cove=
+r;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-si=
+ze-adjust: 100%;background-color: #transparent;background-image: none;back=
+ground-repeat: no-repeat;background-position: center;background-size: cove=
+r;border-top: 0;border-bottom: 0;padding-top: 0;padding-bottom: 0px;"><tab=
+le border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=
+=3D"mcnFollowBlock" style=3D"min-width: 100%;border-collapse: collapse;mso=
+-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+    <tbody class=3D"mcnFollowBlockOuter">
+        <tr>
+            <td align=3D"center" valign=3D"top" style=3D"padding: 9px;mso-=
+line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adj=
+ust: 100%;" class=3D"mcnFollowBlockInner">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" class=3D"mcnFollowContentContainer" style=3D"min-width: 100%;=
+border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-=
+text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+    <tbody><tr>
+        <td align=3D"center" style=3D"padding-left: 9px;padding-right: 9px=
+;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-siz=
+e-adjust: 100%;">
+            <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" style=3D"min-width: 100%;border-collapse: collapse;mso-table-lsp=
+ace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-siz=
+e-adjust: 100%;" class=3D"mcnFollowContent">
+                <tbody><tr>
+                    <td align=3D"center" valign=3D"top" style=3D"padding-t=
+op: 9px;padding-right: 9px;padding-left: 9px;mso-line-height-rule: exactly=
+;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+                        <table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse;mso-table-lspa=
+ce: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size=
+-adjust: 100%;">
+                            <tbody><tr>
+                                <td align=3D"center" valign=3D"top" style=
+=3D"mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;">
+                                    <!--[if mso]>
+                                    <table align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0">
+                                    <tr>
+                                    <![endif]-->
+
+                                        <!--[if mso]>
+                                        <td align=3D"center" valign=3D"top=
+">
+                                        <![endif]-->
+
+                                            <table align=3D"left" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnFollowStacked" styl=
+e=3D"display: inline;border-collapse: collapse;mso-table-lspace: 0pt;mso-t=
+able-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%=
+;float: left;">
+
+                                                <tbody><tr>
+                                                    <td align=3D"center" v=
+align=3D"top" class=3D"mcnFollowIconContent" style=3D"padding-right: 10px;=
+padding-bottom: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+                                                        <a href=3D"https:/=
+/us.list-manage.com/kcvHQrgIdzA?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" tar=
+get=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adjust=
+: 100%;-webkit-text-size-adjust: 100%;"><img src=3D"https://cdn-images.mai=
+lchimp.com/icons/social-block-v2/outline-light-facebook-96.png" alt=3D"Fac=
+ebook" class=3D"mcnFollowBlockIcon" width=3D"48" style=3D"width: 48px;max-=
+width: 48px;display: block;border: 0;height: auto;outline: none;text-decor=
+ation: none;-ms-interpolation-mode: bicubic;"></a>
+                                                    </td>
+                                                </tr>
+
+
+                                            </tbody></table>
+
+
+                                        <!--[if mso]>
+                                        </td>
+                                        <![endif]-->
+
+                                        <!--[if mso]>
+                                        <td align=3D"center" valign=3D"top=
+">
+                                        <![endif]-->
+
+                                            <table align=3D"left" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnFollowStacked" styl=
+e=3D"display: inline;border-collapse: collapse;mso-table-lspace: 0pt;mso-t=
+able-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%=
+;float: left;">
+
+                                                <tbody><tr>
+                                                    <td align=3D"center" v=
+align=3D"top" class=3D"mcnFollowIconContent" style=3D"padding-right: 10px;=
+padding-bottom: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+                                                        <a href=3D"https:/=
+/us.list-manage.com/x_HKFneGMTT?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" tar=
+get=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adjust=
+: 100%;-webkit-text-size-adjust: 100%;"><img src=3D"https://cdn-images.mai=
+lchimp.com/icons/social-block-v2/outline-light-instagram-96.png" alt=3D"In=
+stagram" class=3D"mcnFollowBlockIcon" width=3D"48" style=3D"width: 48px;ma=
+x-width: 48px;display: block;border: 0;height: auto;outline: none;text-dec=
+oration: none;-ms-interpolation-mode: bicubic;"></a>
+                                                    </td>
+                                                </tr>
+
+
+                                            </tbody></table>
+
+
+                                        <!--[if mso]>
+                                        </td>
+                                        <![endif]-->
+
+                                        <!--[if mso]>
+                                        <td align=3D"center" valign=3D"top=
+">
+                                        <![endif]-->
+
+                                            <table align=3D"left" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnFollowStacked" styl=
+e=3D"display: inline;border-collapse: collapse;mso-table-lspace: 0pt;mso-t=
+able-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%=
+;float: left;">
+
+                                                <tbody><tr>
+                                                    <td align=3D"center" v=
+align=3D"top" class=3D"mcnFollowIconContent" style=3D"padding-right: 10px;=
+padding-bottom: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+                                                        <a href=3D"https:/=
+/us.list-manage.com/17nuvSp2EMp?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" tar=
+get=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adjust=
+: 100%;-webkit-text-size-adjust: 100%;"><img src=3D"https://cdn-images.mai=
+lchimp.com/icons/social-block-v2/outline-light-linkedin-96.png" alt=3D"Lin=
+kedIn" class=3D"mcnFollowBlockIcon" width=3D"48" style=3D"width: 48px;max-=
+width: 48px;display: block;border: 0;height: auto;outline: none;text-decor=
+ation: none;-ms-interpolation-mode: bicubic;"></a>
+                                                    </td>
+                                                </tr>
+
+
+                                            </tbody></table>
+
+
+                                        <!--[if mso]>
+                                        </td>
+                                        <![endif]-->
+
+                                        <!--[if mso]>
+                                        <td align=3D"center" valign=3D"top=
+">
+                                        <![endif]-->
+
+                                            <table align=3D"left" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnFollowStacked" styl=
+e=3D"display: inline;border-collapse: collapse;mso-table-lspace: 0pt;mso-t=
+able-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%=
+;float: left;">
+
+                                                <tbody><tr>
+                                                    <td align=3D"center" v=
+align=3D"top" class=3D"mcnFollowIconContent" style=3D"padding-right: 10px;=
+padding-bottom: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;">
+                                                        <a href=3D"mailto:=
+firmenlauf-sb@nplussport.de" target=3D"_blank" style=3D"mso-line-height-ru=
+le: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;"><i=
+mg src=3D"https://cdn-images.mailchimp.com/icons/social-block-v2/outline-l=
+ight-forwardtofriend-96.png" alt=3D"Email" class=3D"mcnFollowBlockIcon" wi=
+dth=3D"48" style=3D"width: 48px;max-width: 48px;display: block;border: 0;h=
+eight: auto;outline: none;text-decoration: none;-ms-interpolation-mode: bi=
+cubic;"></a>
+                                                    </td>
+                                                </tr>
+
+
+                                            </tbody></table>
+
+
+                                        <!--[if mso]>
+                                        </td>
+                                        <![endif]-->
+
+                                        <!--[if mso]>
+                                        <td align=3D"center" valign=3D"top=
+">
+                                        <![endif]-->
+
+                                            <table align=3D"left" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mcnFollowStacked" styl=
+e=3D"display: inline;border-collapse: collapse;mso-table-lspace: 0pt;mso-t=
+able-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%=
+;float: left;">
+
+                                                <tbody><tr>
+                                                    <td align=3D"center" v=
+align=3D"top" class=3D"mcnFollowIconContent" style=3D"padding-right: 0;pad=
+ding-bottom: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;=
+-webkit-text-size-adjust: 100%;">
+                                                        <a href=3D"https:/=
+/us.list-manage.com/19TGXpH8Wqv?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" tar=
+get=3D"_blank" style=3D"mso-line-height-rule: exactly;-ms-text-size-adjust=
+: 100%;-webkit-text-size-adjust: 100%;"><img src=3D"https://cdn-images.mai=
+lchimp.com/icons/social-block-v2/outline-light-link-96.png" alt=3D"Website=
+" class=3D"mcnFollowBlockIcon" width=3D"48" style=3D"width: 48px;max-width=
+: 48px;display: block;border: 0;height: auto;outline: none;text-decoration=
+: none;-ms-interpolation-mode: bicubic;"></a>
+                                                    </td>
+                                                </tr>
+
+
+                                            </tbody></table>
+
+
+                                        <!--[if mso]>
+                                        </td>
+                                        <![endif]-->
+
+                                    <!--[if mso]>
+                                    </tr>
+                                    </table>
+                                    <![endif]-->
+                                </td>
+                            </tr>
+                        </tbody></table>
+                    </td>
+                </tr>
+            </tbody></table>
+        </td>
+    </tr>
+</tbody></table>
+
+            </td>
+        </tr>
+    </tbody>
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" class=3D"mcnTextBlock" style=3D"min-width: 100%;border-collapse: coll=
+apse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;">
+    <tbody class=3D"mcnTextBlockOuter">
+        <tr>
+            <td valign=3D"top" class=3D"mcnTextBlockInner" style=3D"paddin=
+g-top: 9px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webki=
+t-text-size-adjust: 100%;">
+              =09<!--[if mso]>
+=09=09=09=09<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"width:100%;">
+=09=09=09=09<tr>
+=09=09=09=09<![endif]-->
+=09=09=09
+=09=09=09=09<!--[if mso]>
+=09=09=09=09<td valign=3D"top" width=3D"600" style=3D"width:600px;">
+=09=09=09=09<![endif]-->
+                <table align=3D"left" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width: 100%;min-width: 100%;border-collapse: col=
+lapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
+0%;-webkit-text-size-adjust: 100%;float: left;" width=3D"100%" class=3D"mc=
+nTextContentContainer">
+                    <tbody><tr>
+
+                        <td valign=3D"top" class=3D"mcnTextContent" style=
+=3D"padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 1=
+8px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-=
+size-adjust: 100%;word-break: break-word;color: #FFFFFF;font-family: Helve=
+tica;font-size: 12px;line-height: 150%;text-align: center;">
+
+                            <em>Copyright =C2=A9 2026 n plus sport GmbH=2C=
+ Alle Rechte vorbehalten.</em><br>
+ Sie erhalten diese E-Mail=2C weil Sie sich auf unserer Webseite vom dm Fi=
+rmenlauf Saarbr=C3=BCcken f=C3=BCr den Newsletter angemeldet haben.<br>
+<br>
+<br>
+<div class=3D"vcard"><span class=3D"org fn">n plus sport GmbH</span><div c=
+lass=3D"adr"><div class=3D"street-address">Gro=C3=9Fherzog-Friedrich-Stra=
+=C3=9Fe 100</div><span class=3D"locality">Saarbr=C3=BCcken</span> <span cl=
+ass=3D"postal-code">66121</span> <div class=3D"country-name">Germany</div>=
+</div><br><a href=3D"https://firmenlauf-sb.us19.list-manage.com/vcard?u=3D=
+6b42ece72c57e997ad10202b8&id=3D1cc2280f50" class=3D"hcard-download">Nimm u=
+ns in dein Adressbuch auf</a></div>
+<br>
+<br>
+Sie m=C3=B6chten die Einstellung=2C wie Sie diese E-Mail erhalten=2C =C3=
+=A4ndern?<br>
+Sie k=C3=B6nnen&nbsp;<a href=3D"https://firmenlauf-sb.us19.list-manage.com=
+/profile?u=3D6b42ece72c57e997ad10202b8&id=3D1cc2280f50&e=3D0e851ebd42&c=3Dd2=
+c39aa9bc" style=3D"mso-line-height-rule: exactly;-ms-text-size-adjust: 100=
+%;-webkit-text-size-adjust: 100%;color: #FFFFFF;font-weight: normal;text-d=
+ecoration: underline;">Ihre Einstellungen =C3=A4ndern</a>&nbsp;oder&nbsp;<=
+a href=3D"https://firmenlauf-sb.us19.list-manage.com/unsubscribe?u=3D6b42e=
+ce72c57e997ad10202b8&id=3D1cc2280f50&t=3Db&e=3D0e851ebd42&c=3Dd2c39aa9bc" st=
+yle=3D"mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-te=
+xt-size-adjust: 100%;color: #FFFFFF;font-weight: normal;text-decoration: u=
+nderline;">den Newsletter abmelden.</a><br>
+<br>
+F=C3=BCr weitere Informationen besuchen Sie bitte www.firmenlauf-sb.de<br>
+<a href=3D"https://us.list-manage.com/lpOdGd8DRGB?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" target=3D"_blank" style=3D"mso-line-height-rule: exactly;-m=
+s-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #FFFFFF;fon=
+t-weight: normal;text-decoration: underline;">Impressum</a><br>
+<br>
+                        </td>
+                    </tr>
+                </tbody></table>
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</td>
+=09=09=09=09<![endif]-->
+
+=09=09=09=09<!--[if mso]>
+=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<![endif]-->
+            </td>
+        </tr>
+    </tbody>
+</table></td>
+                                        </tr>
+                                    </table>
+                                    <!--[if (gte mso 9)|(IE)]>
+                                    </td>
+                                    </tr>
+                                    </table>
+                                    <![endif]-->
+                                </td>
+                            </tr>
+                        </table>
+                        <!-- // END TEMPLATE -->
+                    </td>
+                </tr>
+            </table>
+        </center>
+    <div style=3D"display:none;"><img src=3D"https://us.list-manage.com/Jz=
+a8xuAAwDLs_UrvTgO9UF?e=3D0e851ebd42&c2id=3D8b8e97e118550bff5876200ca0541ef1" height=3D"1" w=
+idth=3D"1" style=3D"display:none;" alt=3D""></div></body>
+</html>
+--_----------=_MCPart_1827537086--

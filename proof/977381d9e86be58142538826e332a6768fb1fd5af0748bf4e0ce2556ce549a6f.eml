@@ -1,0 +1,570 @@
+Return-Path: <info@comrtc.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id uMHsIPnKLWe5jT8APvvapA:P1
+	(envelope-from <info@comrtc.com>)
+	for <lorenz>; Fri, 08 Nov 2024 09:25:29 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id uMHsIPnKLWe5jT8APvvapA
+	(envelope-from <info@comrtc.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Fri, 08 Nov 2024 09:25:29 +0100
+Received: from ptr-sg-129-226-197-108.qcloudmail.com ([129.226.197.108]:44674)
+	by juno.mpi-klsb.mpg.de (envelope-from <info@comrtc.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98) id 1t9KJ4-00000007F0v-072a
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 08 Nov 2024 09:25:29 +0100
+X-Notes-Item: [BBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  PHISHING  TO_DN_NONE  HAS_LIST_UNSUB  MIME_GOOD  MV_CASE  NEURAL_HAM  MIME_MA_MISSING_TEXT  MIME_HTML_ONLY  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  CTYPE_MIXED_BOGUS  BAD_REP_POLICIES  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  RBL_SENDERSCORE_REPUT_7  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  GREYLIST  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  BAYES_SPAM  
+    [/] DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 URI_HEX MIME_HTML_ONLY MPART_ALT_DIFF HTTPS_HTTP_MISMATCH HTML_MESSAGE RDNS_DYNAMIC ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=qcloud; d=comrtc.com; t=1731054323; h=from:to:subject:content-type:
+ content-transfer-encoding;
+ bh=3QgsZZRBRbn2tBJ9tsLj5aFmDDVPf26mjHjsULjojJ8=;
+ b=xW12cvFaZBtnlNBUi9XNHm/8fNjC15ULaVkF7ADxY8V87+tQexkYLLDqSHCJ5HSt9P6SjH
+ AyzIX5G4Sr2ReLIwwHxAo3WPkjbCg2BwPYyFC7loXBFHnrpcKWPeIGZ6e+srpJ9MuKClcu
+ Nef06ZRo+lpuiT7FDb92eUrMIcfGPCo=
+From: Annual International Congress on Computer Science <info@comrtc.com>
+Subject: Special Invitation to Join Our Scientific Committee
+Mime-Version: 1.0
+Date: Fri, 08 Nov 2024 16:25:23 +0800
+List-Unsubscribe: <https://sescache.intl.tencent-cloud.com/prod_html/Unsubscribe3.html?region=sg&language=1&upn=9c170ba0e2e987addd7e53d13179b2d1434dff3192801f9cdd7b9c8f666c0c9ba87d5771f110b0f0537d068142c200e00670e30b805b73c4a5806bbd35818a62999f8de54a18d7e3ae5b2933f2df5109f1f0d4171fde3316e6a79883ee014e59375635c733860fb963450397099f5c5e50a73d87d8633e4b5ebe1f4f4a997b98dcb9905ce698c5654ee69b6a852fc522c999ab426eb799570546a200007354b1dd9bd2b8beea50c9609f4263582c4b3fa7726a56ac8f52384a34097919c1ce514ef755b126b121031c1fe463c8e9224d415854cbdc58c0ceb0dd546bfa7cbd7e12f582e6aa3805f3e53bea6d605d219aaa778a23c3908a79790510a115e795d85f4298b31ec03c64a8c35931a977cc21644c103082f987127d0075575f32d8981246c6c1c9fc58220efc797390095e4f>
+Message-Id: <3994e008b7da4e638d269f3d1ab044b4.20241108.1731054323@qcloudmail.com>
+To: lorenz@mpi-inf.mpg.de
+Content-Type: multipart/mixed;
+ boundary=a5d770c7f268f1b91dc2c092217594681f29b9726bba413cf39694e8f890
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 6.7 (++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: PHISHING(2.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MV_CASE(0.50)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MIME_MA_MISSING_TEXT(2.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: CTYPE_MIXED_BOGUS(1.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: RBL_SENDERSCORE_REPUT_7(0.50)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: MPI_APONL_SENDER(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: BAYES_SPAM(0.55)
+ Message-ID: 3994e008b7da4e638d269f3d1ab044b4.20241108.1731054323@qcloudmail.com
+X-RSPAMD-Bar: ++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.1 URI_HEX URI: URI hostname has long hexadecimal sequence
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ *  0.8 MPART_ALT_DIFF BODY: HTML and text parts are different
+ *  0.1 HTTPS_HTTP_MISMATCH BODY: No description available.
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.0 RDNS_DYNAMIC Delivered to internal network by host with
+ *      dynamic-looking rDNS
+ -------------------------------------------------------------------------------
+ * -0.0 Total Score
+X-Spam-MPI-Level: [BBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  PHISHING  TO_DN_NONE  HAS_LIST_UNSUB  MIME_GOOD  MV_CASE  NEURAL_HAM  MIME_MA_MISSING_TEXT  MIME_HTML_ONLY  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  CTYPE_MIXED_BOGUS  BAD_REP_POLICIES  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  RBL_SENDERSCORE_REPUT_7  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  GREYLIST  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  BAYES_SPAM  
+    [/] DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 URI_HEX MIME_HTML_ONLY MPART_ALT_DIFF HTTPS_HTTP_MISMATCH HTML_MESSAGE RDNS_DYNAMIC 
+X-MPI-Decontamination: 0B9B8E648C9F992D85E28725DB932CAE69BD0B6F
+X-TUID: ikvHMKeEU1oL
+
+--a5d770c7f268f1b91dc2c092217594681f29b9726bba413cf39694e8f890
+Content-Type: multipart/alternative;
+ boundary=42b91d934c1e31a57c12bb08586c4d74271fdfc6d77be36b8dc02c713d6e
+
+--42b91d934c1e31a57c12bb08586c4d74271fdfc6d77be36b8dc02c713d6e
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=UTF-8
+
+<html><head><title></title>
+
+<style type=3D"text/css">* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			padding: 0;
+		}
+
+		a[x-apple-data-detectors] {
+			color: inherit !important;
+			text-decoration: inherit !important;
+		}
+
+		#MessageViewBody a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		p {
+			line-height: inherit
+		}
+
+		.desktop_hide,
+		.desktop_hide table {
+			mso-hide: all;
+			display: none;
+			max-height: 0px;
+			overflow: hidden;
+		}
+
+		.image_block img+div {
+			display: none;
+		}
+
+		sup,
+		sub {
+			font-size: 75%;
+			line-height: 0;
+		}
+
+		#converted-body .list_block ul,
+		#converted-body .list_block ol,
+		.body [class~=3D"x_list_block"] ul,
+		.body [class~=3D"x_list_block"] ol,
+		u+.body .list_block ul,
+		u+.body .list_block ol {
+			padding-left: 20px;
+		}
+
+		@media (max-width:620px) {
+			.desktop_hide table.icons-inner {
+				display: inline-block !important;
+			}
+
+			.icons-inner {
+				text-align: center;
+			}
+
+			.icons-inner td {
+				margin: 0 auto;
+			}
+
+			.mobile_hide {
+				display: none;
+			}
+
+			.row-content {
+				width: 100% !important;
+			}
+
+			.stack .column {
+				width: 100%;
+				display: block;
+			}
+
+			.mobile_hide {
+				min-height: 0;
+				max-height: 0;
+				max-width: 0;
+				overflow: hidden;
+				font-size: 0px;
+			}
+
+			.desktop_hide,
+			.desktop_hide table {
+				display: table !important;
+				max-height: none !important;
+			}
+		}
+</style>
+
+</head><body><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=
+=3D"nl-container" role=3D"presentation" style=3D"background-color:#ffffff; =
+mso-table-lspace:0pt; mso-table-rspace:0pt; width:100%">
+	<tbody>
+		<tr>
+			<td>
+			<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ class=3D"row row-1" role=3D"presentation" style=3D"mso-table-lspace:0pt; m=
+so-table-rspace:0pt; width:100%">
+				<tbody>
+					<tr>
+						<td>
+						<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" class=3D"row-content stack" role=3D"presentation" style=3D"color:#00000=
+0; margin:0 auto; mso-table-lspace:0pt; mso-table-rspace:0pt; width:600px">
+							<tbody>
+								<tr>
+									<td class=3D"column column-1" style=3D"mso-table-lspace: 0pt; mso-=
+table-rspace: 0pt; font-weight: 400; text-align: left; padding-bottom: 5px;=
+ padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px;=
+ border-bottom: 0px; border-left: 0px;" width=3D"100%">
+									<table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" class=3D"=
+block-1 heading_block" role=3D"presentation" style=3D"mso-table-lspace:0pt;=
+ mso-table-rspace:0pt; width:100%">
+										<tbody>
+											<tr>
+												<td class=3D"pad">
+												<h1 style=3D"margin: 0; color: #000000; direction: ltr; font-fa=
+mily: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; lett=
+er-spacing: normal; line-height: 150%; text-align: center; margin-top: 0; m=
+argin-bottom: 0; mso-line-height-alt: 39px;"><a style=3D"text-decoration: u=
+nderline; color: #000000;" target=3D"_blank" rel=3D"nofollow noopener" href=
+=3D"https://1330968353-sg.callback.cloudses.com/api/webhook?upn=3Deb4ffc552=
+935405db76234bb9508379531e821f03c2b482f09949e7a29950af31901416af95ba78f902a=
+d2f823b7a4b66207add34152761f774af22605e078f86e055c824d4c0b11a5c15e2e9177334=
+6d3548b7884887aa6d82ad6e1008c73f4a0292ec2ac4908faf13592d82feed9830c60c0342d=
+9051e5d92a210d871d2cbef15a3366063d1ec3fada11c675edd080704c7a77c568f844a4c4f=
+739018acc209e76af688885877bd385ab7801f3498d8a0fec7578c3461b61e5252a4f754686=
+c3fe7e63fb59d974b3cfa87148e8b38a4910af9e739ee0d625ca32bc34053dc529f073b7943=
+7ee6837f0fa15e3cc264c61f350f723d48d0b6c4bcf42b7666ad4ec497518783029ec842f7b=
+3110d712732a4f0256a50df6af3749c9038f18b7d54e9a9bf02c913ece13597e9c0c9f0016a=
+42ce0d7bebc58d6918e3785dfa3ff8d5e68bb0e478f7fb26b108e1827f6b344c714322dd4a6=
+9bd4a83f88b58d8677d5">Annual International Congress on Computer Science</a>=
+</h1>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"b=
+lock-2 heading_block" role=3D"presentation" style=3D"mso-table-lspace:0pt; =
+mso-table-rspace:0pt; width:100%">
+										<tbody>
+											<tr>
+												<td class=3D"pad" style=3D"text-align:center;width:100%;">
+												<h3 style=3D"margin: 0; color: #000000; direction: ltr; font-fa=
+mily: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 700; lett=
+er-spacing: normal; line-height: 150%; text-align: center; margin-top: 0; m=
+argin-bottom: 0; mso-line-height-alt: 36px;"><strong><a style=3D"text-decor=
+ation: underline; color: #000000;" target=3D"_blank" rel=3D"nofollow noopen=
+er" href=3D"https://1330968353-sg.callback.cloudses.com/api/webhook?upn=3De=
+b4ffc552935405db76234bb9508379531e821f03c2b482f09949e7a29950af31901416af95b=
+a78f902ad2f823b7a4b66207add34152761f774af22605e078f86e055c824d4c0b11a5c15e2=
+e91773346d3548b7884887aa6d82ad6e1008c73f4a0292ec2ac4908faf13592d82feed9830c=
+60c0342d9051e5d92a210d871d2cbef15a3366063d1ec3fada11c675edd080704c7a77c568f=
+844a4c4f739018acc209e76af688885877bd385ab7801f3498d8a0fec7578c3461b61e5252a=
+4f754686c3fe7e63fb59d974b3cfa87148e8b38a4910af9e739ee0d625ca32bc34053dc529f=
+073b79437ee6837f0fa15e3cc264c61f350f723d48d0b6c4bcf42b7666ad4ec497518783029=
+ec842f7b3110d712732a4f0256a50df6af3749c9038f18b7d54e9a9bf02c913ece13597e9c0=
+c9f0016a42ce0d7bebc58d6918e3785dfa3ff8d5e68bb0e478f7fb26b108e1827f6b344c714=
+322dd4a69bd4a83f88b58d8677d5">April 19-20, 2025</a></strong><br/>
+												<a style=3D"text-decoration: underline; color: #000000;" target=
+=3D"_blank" rel=3D"nofollow noopener" href=3D"https://1330968353-sg.callbac=
+k.cloudses.com/api/webhook?upn=3Deb4ffc552935405db76234bb9508379531e821f03c=
+2b482f09949e7a29950af31901416af95ba78f902ad2f823b7a4b66207add34152761f774af=
+22605e078f86e055c824d4c0b11a5c15e2e91773346d3548b7884887aa6d82ad6e1008c73f4=
+a0292ec2ac4908faf13592d82feed9830c60c0342d9051e5d92a210d871d2cbef15a3366063=
+d1ec3fada11c675edd080704c7a77c568f844a4c4f739018acc209e76af688885877bd385ab=
+7801f3498d8a0fec7578c3461b61e5252a4f754686c3fe7e63fb59d974b3cfa87148e8b38a4=
+910af9e739ee0d625ca32bc34053dc529f073b79437ee6837f0fa15e3cc264c61f350f723d4=
+8d0b6c4bcf42b7666ad4ec497518783029ec842f7b3110d712732a4f0256a50df6af3749c90=
+38f18b7d54e9a9bf02c913ece13597e9c0c9f0016a42ce0d7bebc58d6918e3785dfa3ff8d5e=
+68bb0e478f7fb26b108e1827f6b344c714322dd4a69bd4a83f88b58d8677d5"><strong>Oxf=
+ord, United Kingdom / Online</strong></a></h3>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" class=3D"=
+block-3 paragraph_block" role=3D"presentation" style=3D"mso-table-lspace:0p=
+t; mso-table-rspace:0pt; width:100%; word-break:break-word">
+										<tbody>
+											<tr>
+												<td class=3D"pad">
+												<div style=3D"color:#101112;direction:ltr;font-family:Arial, He=
+lvetica, sans-serif;font-size:15px;font-weight:400;letter-spacing:0px;line-=
+height:150%;text-align:justify;mso-line-height-alt:22.5px;">
+												<p style=3D"margin: 0; margin-bottom: 0px;">=C2=A0</p>
+
+												<p style=3D"margin: 0; margin-bottom: 0px;">=C2=A0</p>
+
+												<p style=3D"margin: 0; margin-bottom: 0px;"><strong>Dear L. Leu=
+tgeb,</strong></p>
+
+												<p style=3D"margin: 0; margin-bottom: 0px;">=C2=A0</p>
+
+												<p style=3D"margin: 0; margin-bottom: 0px;">We are thrilled to =
+invite you to join the <strong>Scientific Committee</strong> of the Annual =
+International Congress on Computer Science. As an esteemed researcher and e=
+ducator in the field, your expertise would significantly enrich the quality=
+ of our congress.</p>
+
+												<p style=3D"margin: 0;">=C2=A0</p>
+												</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" class=3D"=
+block-4 heading_block" role=3D"presentation" style=3D"mso-table-lspace:0pt;=
+ mso-table-rspace:0pt; width:100%">
+										<tbody>
+											<tr>
+												<td class=3D"pad">
+												<h3 style=3D"margin: 0; color: #000000; direction: ltr; font-fa=
+mily: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; lett=
+er-spacing: normal; line-height: 120%; text-align: left; margin-top: 0; mar=
+gin-bottom: 0; mso-line-height-alt: 26.4px;"><strong>Privileges:</strong></=
+h3>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" class=3D"=
+block-5 paragraph_block" role=3D"presentation" style=3D"mso-table-lspace:0p=
+t; mso-table-rspace:0pt; width:100%; word-break:break-word">
+										<tbody>
+											<tr>
+												<td class=3D"pad">
+												<div style=3D"color:#101112;direction:ltr;font-family:Arial, He=
+lvetica, sans-serif;font-size:14px;font-weight:400;letter-spacing:0px;line-=
+height:120%;text-align:left;mso-line-height-alt:16.8px;">
+												<p style=3D"margin: 0;">By becoming a member of the Scientific =
+Committee, you will enjoy the following benefits:</p>
+												</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" class=3D"=
+block-6 list_block" role=3D"presentation" style=3D"color:#101112; direction=
+:ltr; font-family:Arial,Helvetica,sans-serif; font-size:14px; font-weight:4=
+00; letter-spacing:0px; line-height:150%; mso-line-height-alt:21px; mso-tab=
+le-lspace:0pt; mso-table-rspace:0pt; text-align:left; width:100%; word-brea=
+k:break-word">
+										<tbody>
+											<tr>
+												<td class=3D"pad">
+												<div style=3D"margin-left:-20px">
+												<ul style=3D"margin-top: 0; margin-bottom: 0; list-style-type: =
+revert;">
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Certificate of Membe=
+rship:</strong> Receipt of a certificate as a member of the Scientific Comm=
+ittee (Free of charge).</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Exclusive three disc=
+ount codes (Bronze/Silver/Golden):</strong> for registration as a special s=
+peaker. (80% discount on the Bronze and Silver packages and 20% discount on=
+ the Gold package)</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Certificate of speci=
+al speaker: </strong>Receipt of a certificate as a special speaker.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Professional Recogni=
+tion:</strong> Enhance your reputation in the academic community by contrib=
+uting to a prestigious international conference.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Networking Opportuni=
+ties:</strong> Connect with leading experts, researchers, and professionals=
+ in your field, fostering collaboration and future partnerships.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Skill Development:</=
+strong> Improve your critical evaluation skills and gain insights into the =
+latest research trends and innovations.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Influence Conference=
+ Content:</strong> Play an active role in shaping the conference by influen=
+cing the selection of high-quality papers and sessions.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Mentorship Opportuni=
+ties:</strong> Share your expertise by mentoring young researchers and help=
+ing shape the future of your discipline.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Conference Participa=
+tion:</strong> Participate in exclusive panels, discussions, and networking=
+ events during the conference.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Exclusive Access:</s=
+trong> Get early access to cutting-edge research and developments before th=
+ey are presented to the broader audience.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Special Registration=
+ Discounts:</strong> Enjoy exclusive discounts on registration fees as a to=
+ken of appreciation for your contributions.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Digital Object Ident=
+ifier (DOI): </strong>Assignment of a Digital Object Identifier (DOI) for e=
+ach of your papers.</li>
+													<li style=3D"Margin: 0 0 11px 0;"><strong>Conference Proceedin=
+g:</strong> Publication of all your papers in renowned journals indexed in =
+prestigious databases such as <strong>SCOPUS, Google Scholar, DOAJ, ROAD, E=
+BSCO Essentials</strong>, and more.</li>
+												</ul>
+
+												<p style=3D"Margin: 0 0 11px 0;">=C2=A0</p>
+												</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" class=3D"=
+block-7 heading_block" role=3D"presentation" style=3D"mso-table-lspace:0pt;=
+ mso-table-rspace:0pt; width:100%">
+										<tbody>
+											<tr>
+												<td class=3D"pad">
+												<h3 style=3D"margin: 0; color: #000000; direction: ltr; font-fa=
+mily: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; lett=
+er-spacing: normal; line-height: 120%; text-align: left; margin-top: 0; mar=
+gin-bottom: 0; mso-line-height-alt: 25.2px;"><strong>Registration Deadline:=
+</strong></h3>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" class=3D"=
+block-8 paragraph_block" role=3D"presentation" style=3D"mso-table-lspace:0p=
+t; mso-table-rspace:0pt; width:100%; word-break:break-word">
+										<tbody>
+											<tr>
+												<td class=3D"pad">
+												<div style=3D"color:#101112;direction:ltr;font-family:Arial, He=
+lvetica, sans-serif;font-size:14px;font-weight:400;letter-spacing:0px;line-=
+height:150%;text-align:left;mso-line-height-alt:21px;">
+												<p style=3D"margin: 0; margin-bottom: 16px;">To confirm your me=
+mbership in the Scientific Committee, please complete your registration <st=
+rong>within the next 10 days</strong>.</p>
+
+												<p style=3D"margin: 0; margin-bottom: 16px;">To proceed with yo=
+ur registration, please follow the link below:</p>
+
+												<p style=3D"margin: 0; margin-bottom: 16px;"><a style=3D"text-d=
+ecoration: underline; color: #7747FF;" target=3D"_blank" rel=3D"nofollow no=
+opener" href=3D"https://1330968353-sg.callback.cloudses.com/api/webhook?upn=
+=3Deb4ffc552935405db76234bb9508379531e821f03c2b482f09949e7a29950af31901416a=
+f95ba78f902ad2f823b7a4b66207add34152761f774af22605e078f8d3ea02e15d4381fc405=
+ef49ce144bba1f4ca2444923fb122fbb73e486642ffbf6fc45246679868b194a777c502b225=
+ee35fa4b50e6cbe1ec1753fe14845ed1af64b0ba67f0401391a9d9c283b2fdec9c1c7e3681c=
+6d0a64b9951b066e4b1f966adae0310d06af5fd073ee4abaaa9e81e074fcfd94e9b3c1bbda6=
+d1f4e1bf8882e32d981ceef89a84363bf1334357485bc23bdd219a3e77854dd62ec6b80a08c=
+9420b4010e3a7a8749f575f0a6f8d1dbc770e73fe2bc34033d62138124e6f5f73fd51fd4e5a=
+c1d9860c9505e2a764f729331660e55763750df17bb6e0571fb1fd74f8f023a52dede741d37=
+6a7ef8ca13239c5061aba3db172e07b940f90b46c5ad3aea8647bf8fd2e5c5873ab7335d3d2=
+560bd72c326ac08310ebddcf8b2cb4bf1ef86b554e96d0a08a9a311e1dbd6276ae6ca053073=
+1b3483ce24e9976a28770">https://comrtc.com/join-the-scientific-committee/</a=
+></p>
+
+												<p style=3D"margin: 0; margin-bottom: 16px;">If you experience =
+any issues with the link, you can copy and paste the following URL directly=
+ into your browser.</p>
+
+												<p style=3D"margin: 0;">Should you have any questions or requir=
+e further assistance, feel free to contact us. We look forward to your valu=
+able participation and contribution.</p>
+
+												<p style=3D"margin: 0;">=C2=A0</p>
+												</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" class=3D"=
+block-9 paragraph_block" role=3D"presentation" style=3D"mso-table-lspace:0p=
+t; mso-table-rspace:0pt; width:100%; word-break:break-word">
+										<tbody>
+											<tr>
+												<td class=3D"pad">
+												<div style=3D"color:#101112;direction:ltr;font-family:Arial, He=
+lvetica, sans-serif;font-size:14px;font-weight:400;letter-spacing:0px;line-=
+height:120%;text-align:left;mso-line-height-alt:16.8px;">
+												<p style=3D"margin: 0; margin-bottom: 4px;"><em><strong>Best re=
+gards</strong></em></p>
+
+												<p style=3D"margin: 0; margin-bottom: 4px;"><em><strong>Daniel =
+Harris</strong></em></p>
+
+												<p style=3D"margin: 0;"><em><strong>Co- Conference Chair</stron=
+g></em><br/>
+												<a href=3D"mailto:info@comrtc.com" style=3D"text-decoration: un=
+derline; color: #7747FF;" target=3D"_blank" rel=3D"noopener">info@comrtc.co=
+m</a><br/>
+												<a style=3D"text-decoration: underline; color: #7747FF;" target=
+=3D"_blank" rel=3D"nofollow noopener" href=3D"https://1330968353-sg.callbac=
+k.cloudses.com/api/webhook?upn=3Deb4ffc552935405db76234bb9508379531e821f03c=
+2b482f09949e7a29950af31901416af95ba78f902ad2f823b7a4b66207add34152761f774af=
+22605e078f86e055c824d4c0b11a5c15e2e91773346d3548b7884887aa6d82ad6e1008c73f4=
+a0292ec2ac4908faf13592d82feed9830c60c0342d9051e5d92a210d871d2cbef15a3366063=
+d1ec3fada11c675edd080704c7a77c568f844a4c4f739018acc209e76af688885877bd385ab=
+7801f3498d8a0fec7578c3461b61e5252a4f754686c3fe7e63fb59d974b3cfa87148e8b38a4=
+910af9e739ee0d625ca32bc34053dc529f073b79437ee6837f0fa15e3cc264c61f350f723d4=
+8d0b6c4bcf42b7666ad4ec497518783029ec842f7b3110d712732a4f0256a50df6af3749c90=
+38f18b7d54e9a9bf02c913ece13597e9c0c9f0016a42ce0d7bebc58d6918e3785dfa3ff8d5e=
+68bb0e478f7fb26b108e1827f6b344c714322dd4a69bd4a83f88b58d8677d5">www.comrtc.=
+com</a></p>
+												</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<div align=3D"center"><a href=3D"https://1330968353-sg.callback.cloudses.co=
+m/api/webhook?upn=3Deb4ffc552935405db76234bb9508379531e821f03c2b482f09949e7=
+a29950af31901416af95ba78f902ad2f823b7a4b66207add34152761f774af22605e078f86d=
+6b577c3f54c3e17aeee2561b6f717be6a32a0d28c9dd55393f2d4486ea7155953766b63f7c3=
+bbe59d94291cb3d49be83f69d8d3b9d96fe2beff3c4860120fcda447f63c6fcbf5dfc494a44=
+3f5aee449ce387d00222e72db45254c4246bf33b9a00ad097530d03092f9282f10518119767=
+a4e494365ad289c8f2c9e155bf88da877e3f612c8c1104c199285149b2b528c44105c2e515d=
+0ebdb2ceeaadc2ac07c897cbf251ce87de5977924e16c9c2226a6bf5fffeeb625fa6c8522cd=
+e089896d2e23cfc80ffbc89697d007fbe7d335ad35960b25fdd43cb88f4024c51b525003226=
+e5e5f28c9eabbc05d1c45e82ce908ebce81866eea1a0a2ece4628b52f459a3ae8b865d1d8e1=
+0d6c661844ceb1e899dff4a44f52ba23af195a6e7a1e7cdb0dd957fa85f27c163dad79264db=
+1ccc91291df64c1114fb19a3901f69d557481544abd538f7f72f6e5a0f33b3a3a151b582c13=
+b86c24e96d2b4b3148346cccdb5f53f731020fef6b52c0ccf2cd19b4bbe45cae826cafeff5a=
+78770bcc7984a76fd5aec61fb26bedbf496033227bf0b14618a96300131883149ddf576ef6a=
+3809bc8b133ce6dd767d207eddc839f92158e8f0957fd02d3fc390f177aa47853db4fab2e78=
+58229a210c2449e19fb66957ec574015cfd7267066bc0175e67c9f120bb12c8ba547e825e16=
+224b78e16dd5b0fe6394567fada0267d31253fb6e367aff8838a2bc2cea27bfb44e21df7dc1=
+1f4f81ec62e0b3d65b27970df43398ace6e92ee498d3394e5cc80704c3c9aeb384916ce99e8=
+0fed23e2b70ebac22ed5a7c16678141f4e0cfa07e81b00352630ae5172b935f5eed2b0f7683=
+4639668da729c31ff593fc4b66d83a102bef2a05877b00019d6a6327cf5192bd5ecbdfcfda3=
+de43758ea45f42e390f7b5142591d0f91d3873e3c6ce309e75c5d2a8ec19d7574dae1089b4b=
+5ddf46a56b3bcef23a738974c35876c0f837fad11f5b56eb2934e6385c48434f803148efe0c=
+fcbcfce6f6b4dbde1fad92c06f25aff443bea81c240787a50869883c6d3f0b1e6c6d91cd000=
+a3221488e156f6b93093a9a3945311f5ed99e75aee66fbbd92edc1f1fc2b2ed9b2ea9d99c4c=
+6ac2163833c1093c2afe3a5c5a60ac8c15ce1c4d52abcd4eb4b86d406cfe8d415d843af28d1=
+c272acd7026f3378f8115901cd212f3f920769491aaa00575719efecbb4da24cb4b755ee838=
+c5d8d48fc5ed48004dbc71b00f4d9ca8566c6350211d6a034ff67b1d858268de821750f2191=
+8d4ec1dbe17adae3354fe2c3eaadd950a5edc1e4db0653cfc38e885feea6ca090945b521c23=
+eb8f84b78b771fbdf917bd014d15a487226ca5d81781dbad8ace770ac45363f6f2f0f3fbfb2=
+">Click here to unsubscribe</a></div><img src=3D"https://1330968353-sg.call=
+back.cloudses.com/api/webhook?upn=3D7f5fc2d81bf99757e3e56e8e756f73cb46e600d=
+0d6464e78e6d65475520244250547c0b3b6f4d7328a5af25d2f810848229e42f4856941a3bf=
+18d9ad64c0d153a63f0d7ae376095f29e2be15cc67b5f89ccfcfc2cb940bcdd4bbdf4e10b91=
+a3e161966f2ef503c1f0a4d5352bdec32bcb8e2f592ef05ee8cd63d2c50158e839ad7a999c9=
+26461b2900d7612a43ca3cc7c01113d16628ebb96a5c2511315f61eb650d017f4fc74eacac4=
+cef46e3fd8e99b44460158df26b15af3b6b655da37eb5287fc524fa729ce8b50c40a34d5b89=
+d3088a4d06642b06dd5a367bdc7f09c574423563c824a271682fed111ad4078e3af54aacbf4=
+ea92df8446ba954d7c80c97b470a1f3e2615e85231af00416bedd70edfb636d79cf4d3173b0=
+2f0a38620ef61f19b4e73e546f67156ad520542fb2118cdef764594622e70a5a04caf0d9a9c=
+2" alt=3D"" height=3D"1" width=3D"1" style=3D"opacity:0"/></body></html>=
+
+--42b91d934c1e31a57c12bb08586c4d74271fdfc6d77be36b8dc02c713d6e--
+
+--a5d770c7f268f1b91dc2c092217594681f29b9726bba413cf39694e8f890--

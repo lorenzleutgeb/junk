@@ -1,0 +1,246 @@
+Return-Path: <k3+bncBCGZRPVRQAPBBXMLV3JAMGQERNSY3GA@rhs-football.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id 6GVqODeHS2qjHQAAePqFYg
+	(envelope-from <k3+bncBCGZRPVRQAPBBXMLV3JAMGQERNSY3GA@rhs-football.com>)
+	for <lorenz.leutgeb@falsum.org>; Mon, 06 Jul 2026 12:45:12 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Received: from mail-qk1-x74e.google.com (2607:f8b0:4864:20::74e)
+	by mizu1.migadu.com with ESMTPS id 559d270b7fcd81e1;
+	Mon, 06 Jul 2026 10:45:11 +0000
+X-Migadu-Country: US
+X-Migadu-Queue-Id: 559d270b7fcd81e1
+ARC-Authentication-Results: i=3;
+	mx13.migadu.com;
+	dkim=pass header.d=rhs-football.com header.s=google header.b=l9p7GEAz;
+	spf=pass (mx13.migadu.com: domain of k3+bncBCGZRPVRQAPBBXMLV3JAMGQERNSY3GA@rhs-football.com designates 2607:f8b0:4864:20::74e as permitted sender) smtp.mailfrom=k3+bncBCGZRPVRQAPBBXMLV3JAMGQERNSY3GA@rhs-football.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1783334711; a=rsa-sha256; cv=pass;
+	b=Kfy7LfoTw706ALUb/+H9ivXB+7LyCYdsVdOPBOhig/xGH3I3eZjsUXSmEt+lQTrr/uoLEX
+	HaL9TcVNdyqE81YpE+Bw1kwdyKU5JxFABPPPFUdEZv1O68m2fqO/Z4EwV9bKN5Ki0jBzF6
+	zfW6IdShuM5OWr0QkMGr0ZQjeLKAcV0=
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=rhs-football.com header.s=google header.b=l9p7GEAz;
+	spf=pass (mx13.migadu.com: domain of k3+bncBCGZRPVRQAPBBXMLV3JAMGQERNSY3GA@rhs-football.com designates 2607:f8b0:4864:20::74e as permitted sender) smtp.mailfrom=k3+bncBCGZRPVRQAPBBXMLV3JAMGQERNSY3GA@rhs-football.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1783334711; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-help:list-unsubscribe:
+	 list-subscribe:list-post:dkim-signature;
+	bh=qM8wIN+/lH/EEeLjtmHitntMCMZicVHnaxhwOR7jWts=;
+	b=v5RT2pt8e9rDjiPrQ6VB+rnXksTn9NIpsq3FOGSloS0B9a4JEXWmITVB0BEEr9IGKEjp24
+	np79hSoVfVTupkgQjB2u0QoG784CLAIOI6TUjH1FR+Fy0lkZ1wCi+A8Jo5WqORG4QpprWK
+	hMOluBpSmps1MBU1dLAYk/EhemKA8Qs=
+X-Spam-Score: 10.48
+X-Migadu-Spam-Score: 10.48
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Flow: FLOW_IN
+Received: by mail-qk1-x74e.google.com with SMTP id af79cd13be357-92e4f27f49bsf223450185a.0
+        for <lorenz.leutgeb@falsum.org>; Mon, 06 Jul 2026 03:45:10 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1783334709; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=F0BuDvjeaYVXnRXPNlvgUyGV+tXRYqz/i2ZhizFYwwDEi01a/OparC1JZkwUepNAE1
+         YKYdVkzmhOsLn5HrrtAMlU5AdiHvwMiXoEqF4LVeBCO3Nt/h587Be3WS353he5sEausF
+         bSA63RrNrRGoIcJG5RRq4qXk5zyqqENzvnE/8yixSgcxFLvLz6AdllJorw8kFqAXuoR5
+         b9MJMVwguIDLni2nvqgv/2xOUsxUxdUnVFaR8lm4q2SeLdL6DJmUO9y8HIyBbdo1aetD
+         50fyGgP2Z6831hdObakEXDdkE1sGBO5/SkbKrBFZ3zCmlxdStARsyCSjULvTfT4wlAX5
+         cMoQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:reply-to:mime-version:feedback-id
+         :auto-submitted:message-id:to:subject:date:from:dkim-signature;
+        bh=qM8wIN+/lH/EEeLjtmHitntMCMZicVHnaxhwOR7jWts=;
+        fh=f9meF1AAF0ybSTJBa+UIegY+I+fDy/aVz6WWKCH5MOM=;
+        b=Q63uFffaWmsXwXKKU6gRFOqDNpFU+KSqr/GpTNyPV08tDUw9fA+IqRVyQITmCxYzCm
+         HuHbzSeAly6FEoDSd9EFJGcjGH09vz0E/CF8Tmfy9CvidPaC5OlY/fHR2/27i9bParFi
+         l6a9qV8slZ4DZ2UmCgIZ9l0IZT35xCrAS/mU29owdT/0C4W6f64Q615ozAGtZsCiwaWy
+         LybJdq89YJX8GgGGMWc6lxm8iuLjVelSetpAqUKbpb7lvfTooIASvO3e43dKUeZ3XVNu
+         ywMZvBk7rqV2YIN81VhG61s0rchZN/AKsx50ZOsnJxLZKL30UgT99jeOk8a/6nyuBgWf
+         q9fw==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=VYMOLUOi;
+       dkim=pass header.i=@kinghills.com header.s=20240125152908pm header.b=Go4BpLZI;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.kinghills.com designates 104.245.209.235 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.kinghills.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=kinghills.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rhs-football.com; s=google; t=1783334709; x=1783939509; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:reply-to
+         :x-original-authentication-results:x-original-sender:mime-version
+         :feedback-id:auto-submitted:message-id:to:subject:date:from:from:to
+         :cc:subject:date:message-id:reply-to;
+        bh=qM8wIN+/lH/EEeLjtmHitntMCMZicVHnaxhwOR7jWts=;
+        b=l9p7GEAzlFgLB3pvo2QNBK7hp1B/FyFmzPN5iCiunzqfEkS6N+GK9oQF3OcenW37W2
+         5Y4lztEMeGvBNXXn0ZQkvD8+0JaznOWW+2HElQ8mCQfzH382fWG2nboFS7ZKnP1IiNu7
+         IolbLUEdWFEFy1bkeKPfui877aw8qHhaNOgF4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1783334709; x=1783939509;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence:reply-to
+         :x-original-authentication-results:x-original-sender:mime-version
+         :feedback-id:auto-submitted:message-id:to:subject:date:from
+         :x-beenthere:x-beenthere:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=qM8wIN+/lH/EEeLjtmHitntMCMZicVHnaxhwOR7jWts=;
+        b=cTnK4tV/R0pWHgIAY6dwuZV3x7mwDoNEuJxb/K24rPTOuzzovtlJj05X1J4eAanW5X
+         1YjydykLE6xaOHYGIpilUJU4BM+NI2xcPRnXWwhTFpEnsv8JS+V0CtluXqHRCYk1xQf2
+         bVTr/AsiDUe+xYjyfE5AX+b+XOH4lK3AEo3+FrXIkT/yVMwt+OYCgZ29RcymreKuat8l
+         YgX2jLiqA7XUPH1u2rBgMkMdYyuPiYLmCWMXiyK3LlvynMYcAgphIXeB6wSyyGPPZNv7
+         gytR8iEWg59FFXK6mGWT/70TIGoHeWUJgK56uPZ3+nUO6IrnmBUBDrgyZPKS0jKcJF46
+         cQng==
+X-Forwarded-Encrypted: i=2; AHgh+RpZgD2ISzzzkintjCIrJvVgSkPRHsta8W2i7dEj3Zz8F01dIMoi3Moi/QFtu7qFPmW85nOEEE62ha8GaKIxtg==@falsum.org
+X-Gm-Message-State: AOJu0YwQB6Z0D10CAft4KGVDGsSPoUh1Vdt1+BKfK2XXv6nqxDv7Xx0J
+	pah3DU1xkqAnSFiNcgE3iJNJwDtHYdEZ4GjeThMiNcYMFhq2p5HGfN6jQyN8HsHlyubk
+X-Received: by 2002:a05:622a:8cd:b0:517:906b:c043 with SMTP id d75a77b69052e-51c4c2be21dmr122897911cf.36.1783334709197;
+        Mon, 06 Jul 2026 03:45:09 -0700 (PDT)
+X-BeenThere: k3@rhs-football.com; h="AX0PUUf1C+MUHavuJtpvsTvuVjq83HnytE2J63G2mtVHW6gtLQ=="
+Received: by 2002:ac8:7dc6:0:b0:517:7931:74c5 with SMTP id d75a77b69052e-51c215f3b82ls115033671cf.2.-pod-prod-01-us;
+ Mon, 06 Jul 2026 03:39:25 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AHgh+RpjQ/1WIKfeXiifg2cRkEqYYl/45ckJELKbX/mTD/Y9WwoD9FkMK09Np1M20GYAAwxmkg==@rhs-football.com
+X-Received: by 2002:ac8:7d86:0:b0:51b:fadc:ed7d with SMTP id d75a77b69052e-51c4c2be1edmr137906491cf.44.1783334365403;
+        Mon, 06 Jul 2026 03:39:25 -0700 (PDT)
+X-BeenThere: support@rhs-football.com; h="AX0PUUd56fBpQMaGQB0PHNQ4uBX8998ZTvnOesXFXHvlvCzrLg=="
+Received: by 2002:ac8:7dc6:0:b0:517:7931:74c5 with SMTP id d75a77b69052e-51c215f3b82ls115033481cf.2.-pod-prod-01-us;
+ Mon, 06 Jul 2026 03:39:24 -0700 (PDT)
+X-Received: by 2002:a05:622a:494:b0:516:df62:bdd2 with SMTP id d75a77b69052e-51c4c315c65mr126311771cf.55.1783334364537;
+        Mon, 06 Jul 2026 03:39:24 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783334364; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aJIr8QUsAErH5K/Y9U+PJTLexM66dtiHiQDUEW2rerT06HfJ9ll62osD01cOG/qF85
+         daWJvq7xGuWr+Buy8sGGdqwCAutgrYm3LcnK/bNm9br6QrRJqYCbllL8DVL1h4rLUYeY
+         c2g9ZHQGth3cPqnqQcQZlf8TiVzR9Fr4XumzNBHXKIViaoghfBZfkw+uByd/T7bzh7p7
+         4V6cKUxuPPd+ubXIYOilOhVd3SXy0jtvCRxRLgSCcXe2UmvjEyfc5BiUfOhrNOCFpCEr
+         BfqK8PqEHnZfc18EBfB+BKtovsf6qlkJPILwMIOLMy3Ogz7km9vM9ewu17ZZ3wLfGxn2
+         XX7Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:feedback-id:auto-submitted:message-id:to:subject:date
+         :from:dkim-signature:dkim-signature;
+        bh=JQg1ZMMi54bzW8pBQNJC39wlG7ZsjFMhBMIruJgOuPM=;
+        fh=gY2hUzzV4UyqGezKmY4kog7AMbnJ0W3cIzUlLaH3uaM=;
+        b=JLSAEzqkugQMSKf25GjC2fwsyDBEHUK4QaJu+AajT2UfStKug8x7Hg4ZLJ/L2Pf+Ts
+         pkMaUDEdHo9ec7tJoGGP2mRHpDu7LNG0SJQmXQOhPfqpMW1dY5N6cbbLwBvsJ6nUYDE6
+         QTm1HxfhEEVRmCLDEQXw0o+j4g6cffwkoMBGSOUMOqw0jV7cuXr+VGhawIBicLdEUeTZ
+         xpCTo/phDC4624UQUCuAn0M1n9dEf8uAkz6YpkgMFgGi7ge9C6mBx2vFgbcBemmcohPL
+         XDGuci1X3/upBNMf0Umxx7IuzswDj3kt7awtVeefhNeb56hSDQJfzYcx/imHM4M36NCF
+         lXyw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=VYMOLUOi;
+       dkim=pass header.i=@kinghills.com header.s=20240125152908pm header.b=Go4BpLZI;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.kinghills.com designates 104.245.209.235 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.kinghills.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=kinghills.com
+Received: from mta235b-ord.mtasv.net (mta235b-ord.mtasv.net. [104.245.209.235])
+        by mx.google.com with ESMTPS id d75a77b69052e-51c41adcc3fsi121775861cf.41.2026.07.06.03.39.24
+        for <support@rhs-football.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 06 Jul 2026 03:39:24 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pm_bounces@pm-bounces.kinghills.com designates 104.245.209.235 as permitted sender) client-ip=104.245.209.235;
+X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50Ijoic3VwcG9ydEByaHMtZm9vdGJhbGwuY29tIn0=
+Received: from ip-172-26-33-171.us-east-2.compute.internal (172.26.33.171)
+  by production-pmta-useast2.internal.postmarkapp.com (KumoMTA 10.97.243.36) 
+  with ESMTP id f487d359792611f1b491029a3bbaa975 for <support@rhs-football.com>;
+  Mon, 6 Jul 2026 10:39:24 +0000
+From: "'KingHills' via c6asplokccxcsdsdeeeee" <support@rhs-football.com>
+Date: Mon, 06 Jul 2026 10:39:24 +0000
+Subject: 60% Rabatt auf den =?utf-8?b?V0xBTi1WZXJzdMOkcmtlciDigJQ=?= nur 5
+ Fragen
+To: support@rhs-football.com
+Message-Id: <b3f9059c-4303-4b1c-bff0-127ff070633d.grdkql.774919d0@tickets.helpdesk.com>
+X-Helpdesk: YES
+X-Helpdesk-License-ID: 1763085424
+Auto-Submitted: auto-generated
+Feedback-ID: s4697626-YXBpLnRpY2tldHMuY2MubWVzc2FnZQ==:s4697626:a168573:postmark
+X-Complaints-To: abuse@postmarkapp.com
+X-Job: 168573_4697626
+X-PM-Message-Id: d9aec5c8-2872-4834-a434-3783456db4da
+X-PM-Tag: api.tickets.cc.message
+X-PM-RCPT: |bTB8MTY4NTczfDQ2OTc2MjZ8c3VwcG9ydEByaHMtZm9vdGJhbGwuY29t|
+X-PM-Message-Options: v1;1.AOT2iDKGdG3nHj7WKixt4Q.1ObPWiq1OTd9IeJTXzi5rv1KJf-s68ZpDduWwSDznKQQpjOCsCCYpm1dmKV8rMokZpTfXCMWhsOf7s0k7kfBJjuOlltipHNyxdfdGcA1sueSJz1nnxt4lJjqb8QOoORAjMo0RlqfNMclC-rd-uDnN0W-oYtH-mzXiuThNW8vKCjyfFnPftExZLPpF4RWcUjz
+X-PM-Message-Details: v1;1.I9uucsDN4Fw6SntHz8tnuA.wNHQaNX4OF-zOLbn0fCtvAd-K8TNHNTTk_CGAv-WfBA0n_WnouKounbx6N4U1RgopVCShmbeJnW4i2w4pShpGqKlxeVE7s0ZzT-G7ddVlLxzEHNO4p2xpid-dMnZ2XE7Hreyb-OOz8__qUjDFDeNIA
+MIME-Version: 1.0
+X-virtual-MTA: ord-104-245-209-235
+X-PM-MTA-Pool: transactional-3
+Content-Type: multipart/alternative;
+	boundary=mk3-a5a61942105f493f9af2346c523fda26; charset=UTF-8
+X-Original-Sender: support@kinghills.com
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@pm.mtasv.net header.s=pm20250806 header.b=VYMOLUOi;       dkim=pass
+ header.i=@kinghills.com header.s=20240125152908pm header.b=Go4BpLZI;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.kinghills.com
+ designates 104.245.209.235 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.kinghills.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=kinghills.com
+X-Original-From: KingHills <support@kinghills.com>
+Reply-To: KingHills <support@kinghills.com>
+Precedence: list
+Mailing-list: list k3@rhs-football.com; contact k3+owners@rhs-football.com
+List-ID: <k3.rhs-football.com>
+X-Spam-Checked-In-Group: support@rhs-football.com
+X-Google-Group-Id: 922962209809
+List-Post: <https://groups.google.com/a/rhs-football.com/group/k3/post>, <mailto:k3@rhs-football.com>
+List-Help: <https://support.google.com/a/rhs-football.com/bin/topic.py?topic=25838>,
+ <mailto:k3+help@rhs-football.com>
+List-Archive: <https://groups.google.com/a/rhs-football.com/group/k3/>
+List-Subscribe: <https://groups.google.com/a/rhs-football.com/group/support/subscribe>,
+ <mailto:support+subscribe@rhs-football.com>
+List-Unsubscribe: <mailto:googlegroups-manage+922962209809+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/rhs-football.com/group/k3/subscribe>
+X-TUID: IuLE/4evi/1r
+
+--mk3-a5a61942105f493f9af2346c523fda26
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Author: support@hallow.app
+
+Ein Mitglied unseres Teams wird sich in K=C3=BCrze mit Ihnen in Verbindung =
+setzen und so schnell wie m=C3=B6glich antworten =E2=80=94 normalerweise in=
+nerhalb eines Tages (au=C3=9Fer sonntags, wenn wir den Tag des Herrn begehe=
+n).
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to yh+unsubscribe@rhs-football.com.
+
+Ticket ID: hd.1783334364140.grdkql.7d8bd2ce
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to k3+unsubscribe@rhs-football.com.
+
+--mk3-a5a61942105f493f9af2346c523fda26
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns=3D"http://www.w3.=
+org/1999/xhtml"><head>
+		<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+		<title>60% Rabatt auf den WLAN-Verst=C3=A4rker =E2=80=94 nur 5 Fragen</ti=
+tle>
+	</head>
+	<body>
+		<strong>In the loop:</strong> <a href=3D"mailto:info@rhs-football.com">in=
+fo@rhs-football.com</a> <a href=3D"mailto:support@rhs-football.com">support=
+@rhs-football.com</a> <br>
+		<br>
+		<div dir=3D"auto"><div><strong>Author:</strong> support@hallow.app</div><=
+br>Ein Mitglied unseres Teams wird sich in K=C3=BCrze mit Ihnen in Verbindu=
+ng setzen und so schnell wie m=C3=B6glich antworten =E2=80=94 normalerweise=
+ innerhalb eines Tages (au=C3=9Fer sonntags, wenn wir den Tag des Herrn beg=
+ehen).<br><br>To unsubscribe from this group and stop receiving emails from=
+ it, send an email to yh+unsubscribe@rhs-football.com.</div>
+	<div style=3D"color: #ffffff; font-size: 13px; text-align: center;" aria-h=
+idden=3D"true">Ticket ID: hd.1783334364140.grdkql.7d8bd2ce</div>
+</body></html>
+
+<p></p>
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to <a href=3D"mailto:k3+unsubscribe@rhs-football.com">k3+unsubscribe@r=
+hs-football.com</a>.<br />
+
+--mk3-a5a61942105f493f9af2346c523fda26--

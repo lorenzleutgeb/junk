@@ -1,0 +1,1114 @@
+Return-Path: <bounces+41752748-d7c9-lorenz=mpi-inf.mpg.de@em1438.forms.elfsightmail.com>
+Delivered-To: lorenz
+Received: from sam ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id gMsbAjzGAWr++ykADozqwA:P1
+	(envelope-from <bounces+41752748-d7c9-lorenz=mpi-inf.mpg.de@em1438.forms.elfsightmail.com>)
+	for <lorenz>; Mon, 11 May 2026 14:06:20 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam with LMTPS
+	id gMsbAjzGAWr++ykADozqwA
+	(envelope-from <bounces+41752748-d7c9-lorenz=mpi-inf.mpg.de@em1438.forms.elfsightmail.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Mon, 11 May 2026 14:06:20 +0200
+Received: from o1.ptr8715.forms.elfsightmail.com ([168.245.105.52]:8636)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <bounces+41752748-d7c9-lorenz=mpi-inf.mpg.de@em1438.forms.elfsightmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1wMPOo-0000000DuDn-0Jcx
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 11 May 2026 14:06:19 +0200
+X-Notes-Item: [BBBBBBBBBBBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  TO_DN_NONE  R_PARTS_DIFFER  MIME_GOOD  ALIAS_RESOLVED  MV_CASE  RWL_MAILSPIKE_POSSIBLE  REDIRECTOR_URL  MPI_SUBJECT_START_EMOJI_EP  R_SPF_ALLOW  ASN  MISSING_XM_UA  MPI_SUBJECT_EMOJI_EP  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  REPLYTO_DOM_NEQ_FROM_DOM  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  DMARC_POLICY_ALLOW  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MID_RHS_NOT_FQDN  GREYLIST  FORGED_SENDER  RCPT_COUNT_ONE  MIME_TRACE  ARC_NA  HAS_REPLYTO  BAYES_SPAM  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [notifications@forms.elfsightmail.com, bounces@em1438.forms.elfsightmail.com]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: R_PARTS_DIFFER(0.19); Text and HTML parts differ [59.6%]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: MV_CASE(0.50); Mime-Version .vs. MIME-Version
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [168.245.105.52:from]
+ X-Symbol: REDIRECTOR_URL(0.00); The presence of a redirector in the mail [awstrack.me]
+ X-Symbol: MPI_SUBJECT_START_EMOJI_EP(4.00); emoji at start of subject
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:168.245.105.52]
+ X-Symbol: ASN(0.00) [asn:11377, ipnet:168.245.96.0/19, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: MPI_SUBJECT_EMOJI_EP(0.80); emoji in subject
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [forms.elfsightmail.com:+]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00); Message contains redirector, anonymous or IPFS gateway URL and is marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [forms.elfsightmail.com, quarantine]
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [41752748-d7c9-lorenz=mpi-inf.mpg.de]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [forms.elfsightmail.com:s=s1]
+ X-Symbol: RCVD_COUNT_THREE(0.00); Message has 3-5 Received headers [3]
+ X-Symbol: MID_RHS_NOT_FQDN(0.50); Message-ID RHS is not a fully-qualified domain name
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [notifications@forms.elfsightmail.com, bounces@em1438.forms.elfsightmail.com]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [gooklq@schmid-wolf.ch]
+ X-Symbol: BAYES_SPAM(4.92); Message probably spam, probability:  [99.57%]
+ 
+ X-Milter-Del: X-Spam
+    [HHH] RCVD_IN_MSPIKE_H2 DKIM_VALID DKIM_SIGNED DKIM_VALID_AU BAYES_00 HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forms.elfsightmail.com;
+	h=content-type:date:from:mime-version:subject:reply-to:to:cc:
+	content-type:date:from:subject:to;
+	s=s1; t=1778500780;
+	bh=ST0Ij68GkQvKIAJEq8NdNWILBDUSWHzEmRhNvMX7OLg=;
+	b=CA168NzkLvMuh+lTHOooe/B3CQEo0LqO8gL35jRv3KzzlEyETg16Pmku9VQ8xGFA47ea
+	H+I9iflbZHFBk160KeMZ2eX/B8y9pjY3bHbj5YsMDaZ0RT+dKU6UIdPW95b71zDQME/xLH
+	6JNWzmdXzhb/SJBXGJ0FviA0x+B9k/8UEdnXaJ8DA5UDmgbfhTc6za2GCnz/mHK+IzHcpa
+	/hlETGM5RfI/YzRjsMgQ+r8zhsszEBl7DkiNi1NIsAyFitEVDneLiG2ysVfF/7OLVe3z0K
+	f9gOnuT5kxSWWCcZllwcZJIl9UvvWI5NztMLr7yWqeB0saxbpoH3bS6rC6QFOQyw==
+Received: by recvd-697d59dcdd-6sl4t with SMTP id recvd-697d59dcdd-6sl4t-1-6A01C4AC-11
+	2026-05-11 11:59:40.180779029 +0000 UTC m=+1088537.398371813
+Received: from NDE3NTI3NDg (unknown)
+	by geopod-ismtpd-6 (SG) with HTTP
+	id VcLtPL4fSVCMRznDhhtVbA
+	Mon, 11 May 2026 11:59:40.176 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=2821de11dc3556304371470900a0fff995014e97bc0163b9ff8b0389f609
+Date: Mon, 11 May 2026 11:59:40 +0000 (UTC)
+From: OpenAI <notifications@forms.elfsightmail.com>
+Mime-Version: 1.0
+Message-ID: <VcLtPL4fSVCMRznDhhtVbA@geopod-ismtpd-6>
+Subject: =?UTF-8?B?4pqg77iP?= Ihr ChatGPT Plus-Zugang ist
+ =?UTF-8?B?Z2Vmw6RocmRldCDigJM=?= aktualisieren Sie jetzt Ihre Zahlungsdaten.
+Reply-To: gooklq@schmid-wolf.ch
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EpDXn7XyDvIUG5VuGYC+VAL3d5JtwmrhOGe7YIk1RjKHHpYLQLnS1CgJdy?=
+ =?us-ascii?Q?XU2CQkcHj9xB4jxLU5QT9qAOCTMmB0zGWkvc=2F4W?=
+ =?us-ascii?Q?1RcEry9YEiGpRMAFUhBVNfTetWiOnuhsNg1Fyug?=
+ =?us-ascii?Q?FIhXfQui0En2obelKfcsJECYTb60BTU0xt=2FIqqD?=
+ =?us-ascii?Q?C950OzOdqfJhG2+0DL9KDYsP3W26f0FMsgUOm0r?=
+ =?us-ascii?Q?yeWuA4pGyTwwBxVgg+M=2Fsa6BgjepL2SFjshnCvO?= =?us-ascii?Q?uLNV?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpcjMEU55DpQqDhqK6WVeaZjoqUUizt3F9PaT?=
+ =?us-ascii?Q?USupG+sjP4mJFg3=2FRooItPFx3vkQCmxG178rp=2Fe?=
+ =?us-ascii?Q?xwJ3iX36zMKnQAiZugy=2FBTx9tGCvSfC2oy45qsU?=
+ =?us-ascii?Q?Eiqi=2FjkBaKeQhO0xytqoVv=2FHRqVue7S4mNJPtMu?=
+ =?us-ascii?Q?2mfW0QByc+bkgVU8NbIyV4+bM3q6VRcSFbJDHPW?=
+ =?us-ascii?Q?J=2Fho+SQF0VgsfFGQFFYMaY=3D?=
+To: lorenz@mpi-inf.mpg.de
+X-Entity-ID: u001.H6w8Nx7N7wvuj2aO8YSPwQ==
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 12.2 (++++++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: R_PARTS_DIFFER(0.19)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: ALIAS_RESOLVED(0.00)
+ Symbol: MV_CASE(0.50)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: REDIRECTOR_URL(0.00)
+ Symbol: MPI_SUBJECT_START_EMOJI_EP(4.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MPI_SUBJECT_EMOJI_EP(0.80)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: MID_RHS_NOT_FQDN(0.50)
+ Symbol: GREYLIST(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(4.92)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [notifications@forms.elfsightmail.com, bounces@em1438.forms.elfsightmail.com]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: R_PARTS_DIFFER(0.19); Text and HTML parts differ [59.6%]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: MV_CASE(0.50); Mime-Version .vs. MIME-Version
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [168.245.105.52:from]
+ X-Symbol: REDIRECTOR_URL(0.00); The presence of a redirector in the mail [awstrack.me]
+ X-Symbol: MPI_SUBJECT_START_EMOJI_EP(4.00); emoji at start of subject
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:168.245.105.52]
+ X-Symbol: ASN(0.00) [asn:11377, ipnet:168.245.96.0/19, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: MPI_SUBJECT_EMOJI_EP(0.80); emoji in subject
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [forms.elfsightmail.com:+]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00); Message contains redirector, anonymous or IPFS gateway URL and is marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [forms.elfsightmail.com, quarantine]
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [41752748-d7c9-lorenz=mpi-inf.mpg.de]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [forms.elfsightmail.com:s=s1]
+ X-Symbol: RCVD_COUNT_THREE(0.00); Message has 3-5 Received headers [3]
+ X-Symbol: MID_RHS_NOT_FQDN(0.50); Message-ID RHS is not a fully-qualified domain name
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [notifications@forms.elfsightmail.com, bounces@em1438.forms.elfsightmail.com]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [gooklq@schmid-wolf.ch]
+ X-Symbol: BAYES_SPAM(4.92); Message probably spam, probability:  [99.57%]
+ Message-ID: VcLtPL4fSVCMRznDhhtVbA@geopod-ismtpd-6
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: ++++++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [168.245.105.52 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -3.0 Total Score
+X-Spam-MPI-Level: [BBBBBBBBBBBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  TO_DN_NONE  R_PARTS_DIFFER  MIME_GOOD  ALIAS_RESOLVED  MV_CASE  RWL_MAILSPIKE_POSSIBLE  REDIRECTOR_URL  MPI_SUBJECT_START_EMOJI_EP  R_SPF_ALLOW  ASN  MISSING_XM_UA  MPI_SUBJECT_EMOJI_EP  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  REPLYTO_DOM_NEQ_FROM_DOM  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  DMARC_POLICY_ALLOW  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MID_RHS_NOT_FQDN  GREYLIST  FORGED_SENDER  RCPT_COUNT_ONE  MIME_TRACE  ARC_NA  HAS_REPLYTO  BAYES_SPAM  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [notifications@forms.elfsightmail.com, bounces@em1438.forms.elfsightmail.com]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: R_PARTS_DIFFER(0.19); Text and HTML parts differ [59.6%]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: MV_CASE(0.50); Mime-Version .vs. MIME-Version
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [168.245.105.52:from]
+ X-Symbol: REDIRECTOR_URL(0.00); The presence of a redirector in the mail [awstrack.me]
+ X-Symbol: MPI_SUBJECT_START_EMOJI_EP(4.00); emoji at start of subject
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:168.245.105.52]
+ X-Symbol: ASN(0.00) [asn:11377, ipnet:168.245.96.0/19, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: MPI_SUBJECT_EMOJI_EP(0.80); emoji in subject
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [forms.elfsightmail.com:+]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00); Message contains redirector, anonymous or IPFS gateway URL and is marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [forms.elfsightmail.com, quarantine]
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [41752748-d7c9-lorenz=mpi-inf.mpg.de]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [forms.elfsightmail.com:s=s1]
+ X-Symbol: RCVD_COUNT_THREE(0.00); Message has 3-5 Received headers [3]
+ X-Symbol: MID_RHS_NOT_FQDN(0.50); Message-ID RHS is not a fully-qualified domain name
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [notifications@forms.elfsightmail.com, bounces@em1438.forms.elfsightmail.com]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [gooklq@schmid-wolf.ch]
+ X-Symbol: BAYES_SPAM(4.92); Message probably spam, probability:  [99.57%]
+ 
+ X-Milter-Del: X-Spam
+    [HHH] RCVD_IN_MSPIKE_H2 DKIM_VALID DKIM_SIGNED DKIM_VALID_AU BAYES_00 HTML_MESSAGE 
+X-MPI-Decontamination: 13412A8F13E48A8CC29E0BC4D2E5489249644887
+X-TUID: GBo0nX1Naahi
+
+--2821de11dc3556304371470900a0fff995014e97bc0163b9ff8b0389f609
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+
+
+
+=09
+=09
+	Zahlungsmethode aktualisieren | ChatGPT Plus
+	/* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f1f5f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob=
+oto, Helvetica, Arial, sans-serif;
+            padding: 32px 20px;
+            line-height: 1.5;
+        }
+
+        /* MAIN CONTAINER =E2=80=93 FLUID + MAX WIDTH */
+        .container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* CARD with responsive rounding */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0=
+, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* HEADER */
+        .header {
+            padding: 28px 28px 0 28px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* RESPONSIVE LOGO */
+        .logo {
+            max-width: 180px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        /* CONTENT PADDING =E2=80=93 adjusts for tablet/mobile */
+        .content {
+            padding: 28px 32px 32px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .greeting {
+            font-size: 17px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        p, .content > div:not(.alert-box):not(.features-list):not(.faq-sect=
+ion):not(.security-note):not(.footer) {
+            color: #1e293b;
+            font-size: 15px;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        /* alert box - always visible & mobile friendly */
+        .alert-box {
+            background: #fef9e3;
+            border-left: 4px solid #eab308;
+            padding: 16px 20px;
+            border-radius: 14px;
+            margin: 18px 0 22px;
+        }
+
+        .alert-box strong {
+            color: #b45309;
+            font-size: 15px;
+        }
+
+        /* features list =E2=80=93 improved spacing + mobile */
+        .features-list {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin: 22px 0 24px;
+            border: 1px solid #eef2f6;
+        }
+
+        .features-list p {
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #0f172a;
+            font-size: 15px;
+        }
+
+        .features-list ul {
+            margin-left: 20px;
+            color: #1e293b;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .features-list li {
+            margin-bottom: 8px;
+        }
+
+        /* BUTTON =E2=80=93 FULLY RESPONSIVE, touch friendly */
+        .update-payment-btn {
+            display: inline-block;
+            background: #0F9E7B;
+            color: white;
+            text-align: center;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            margin: 12px 0 18px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .update-payment-btn:hover {
+            background: #0c7d60;
+        }
+
+        .update-payment-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* FAQ SECTION */
+        .faq-section {
+            margin: 28px 0 24px;
+        }
+
+        .faq-item {
+            margin-bottom: 22px;
+        }
+
+        .faq-q {
+            font-weight: 700;
+            font-size: 15px;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .faq-a {
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        /* SECURITY NOTE */
+        .security-note {
+            background: #f0fdf4;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            color: #166534;
+            margin: 28px 0 24px;
+            border: 1px solid #dcfce7;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #eef2f6;
+            margin: 28px 0 24px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .footer-links a {
+            color: #5b6e8c;
+            text-decoration: none;
+            font-size: 12.5px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #0f9e7b;
+            text-decoration: underline;
+        }
+
+        /* =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D RESPONSIVE BREAKPOINTS =3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D */
+        /* Tablets & small laptops (max-width: 768px) */
+        @media (max-width: 768px) {
+            body {
+                padding: 24px 16px;
+            }
+            .card {
+                border-radius: 20px;
+            }
+            .content {
+                padding: 24px 26px;
+            }
+            .header {
+                padding: 24px 26px 0 26px;
+            }
+            .update-payment-btn {
+                padding: 13px 24px;
+                font-size: 15px;
+            }
+        }
+
+        /* Mobile devices (max-width: 600px) - tight container but comforta=
+ble */
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+            }
+            .content {
+                padding: 20px 22px;
+            }
+            .header {
+                padding: 22px 22px 0 22px;
+            }
+            .logo {
+                max-width: 150px;
+                margin-bottom: 12px;
+            }
+            .greeting {
+                font-size: 16px;
+            }
+            p, .content > div:not(.special) {
+                font-size: 14.5px;
+            }
+            .alert-box {
+                padding: 14px 16px;
+            }
+            .features-list {
+                padding: 16px 20px;
+            }
+            .features-list ul {
+                font-size: 13.5px;
+            }
+            .faq-q {
+                font-size: 14px;
+            }
+            .faq-a {
+                font-size: 13px;
+            }
+            .security-note {
+                font-size: 13px;
+                padding: 14px 16px;
+            }
+            /* Make button full width on smaller phones for easier tap */
+            .update-payment-btn {
+                display: block;
+                text-align: center;
+                width: 100%;
+                padding: 14px 12px;
+                margin: 16px 0 16px;
+                font-size: 16px;
+            }
+            .footer-links {
+                gap: 20px;
+            }
+        }
+
+        /* Extra small devices (iPhone SE, small android) */
+        @media (max-width: 420px) {
+            .content {
+                padding: 18px 18px;
+            }
+            .header {
+                padding: 18px 18px 0 18px;
+            }
+            .features-list ul {
+                margin-left: 16px;
+            }
+            .footer-links {
+                gap: 16px;
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        /* iPad landscape / large tablet (1024px) remains elegant */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                max-width: 620px;
+            }
+            .content {
+                padding: 32px 36px;
+            }
+            .update-payment-btn {
+                font-size: 16px;
+                padding: 14px 28px;
+            }
+        }
+
+        /* Better touch targets for any device */
+        a, button, .update-payment-btn {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ensure images respect container */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* preserve spacing for all inline texts */
+        .content > div, .content > p {
+            word-break: break-word;
+        }
+=09
+
+
+
+
+
+Sehr geehrter Kunde,
+
+Dieses Schreiben dient dazu, Sie dar&uuml;ber zu informieren, dass wir Ihre=
+ letzte Abonnementzahlung nicht verarbeiten konnten. Die derzeit f&uuml;r I=
+hr ChatGPT Plus-Konto hinterlegte Zahlungsmethode ist entweder ung&uuml;lti=
+g, abgelaufen oder wurde von Ihrem Finanzinstitut abgelehnt.
+
+=E2=9A=A0=EF=B8=8F Um eine Unterbrechung Ihres Dienstes zu vermeiden, aktua=
+lisieren Sie bitte so bald wie m&ouml;glich Ihre Zahlungsmethode.
+
+Wenn wir innerhalb von 7 Tagen keine g&uuml;ltige Zahlungsmethode erhalten,=
+ wird Ihr Konto automatisch auf den kostenlosen ChatGPT-Plan herabgestuft. =
+Bitte beachten Sie, dass eine Herabstufung zum Verlust der Plus-Funktionen =
+f&uuml;hrt, einschlie&szlig;lich:
+
+
+&nbsp;ChatGPT Plus Funktionen, die Sie verlieren werden:
+
+
+	Zugriff auf GPT-4o- und o1-Modelle
+	Priorisierte Antwortzeiten
+	Bildgenerierung mit DALL&middot;E 3
+	Erweiterte Datenanalyse und Datei-Uploads
+	Webdurchsuchungsfunktionen
+	Zugriff auf den Custom GPT-Builder
+
+
+
+&nbsp;Ihr Gespr&auml;chsverlauf und Ihre Kontodaten bleiben unabh&auml;ngig=
+ von Ihrem Abonnementstatus erhalten.
+
+Zahlungsmethode aktualisieren
+
+
+
+&nbsp;Warum wird meine Zahlung abgelehnt?
+
+H&auml;ufige Gr&uuml;nde sind eine abgelaufene Karte, unzureichende Deckung=
+, eine vor&uuml;bergehende Sperre durch Ihre Bank oder veraltete Kartendate=
+n.
+
+
+
+&nbsp;Verliere ich meinen Chatverlauf, wenn ich nicht aktualisiere?
+
+Nein. Ihr Gespr&auml;chsverlauf bleibt sicher. Nur Ihr Zugriff auf die Plus=
+-Funktionen wird beeintr&auml;chtigt.
+
+
+
+&nbsp;Wie kann ich stattdessen mein Abonnement k&uuml;ndigen?
+
+Sie k&ouml;nnen jederzeit unter Einstellungen &rarr; Mein Plan &rarr; Plan =
+k&uuml;ndigen k&uuml;ndigen. Sie behalten den Plus-Zugriff bis zum Ende Ihr=
+es aktuellen Abrechnungszeitraums.
+
+
+
+&nbsp;Sicherheitshinweis:&nbsp;Alle Zahlungsinformationen werden &uuml;ber =
+eine PCI-konforme, bankf&auml;hige Verschl&uuml;sselung verarbeitet. OpenAI=
+ speichert keine vollst&auml;ndigen Zahlungskartendaten.
+
+Wenn Sie Ihre Zahlungsinformationen bereits aktualisiert haben, ignorieren =
+Sie bitte diese Benachrichtigung. Weitere Hilfe finden Sie in unserem Hilfe=
+-Center unter help.openai.com.
+
+Vielen Dank, dass Sie ChatGPT Plus Abonnent sind.
+
+Mit freundlichen Gr&uuml;&szlig;en,
+Das ChatGPT Abrechnungsteam
+OpenAI
+
+
+
+OpenAI
+help.openai.com
+
+Datenschutzerkl&auml;rungNutzungsbedingungenAbmelden
+
+
+
+
+--2821de11dc3556304371470900a0fff995014e97bc0163b9ff8b0389f609
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html>
+<html lang=3D"de">
+<head>
+	<meta charset=3D"UTF-8" />
+	<meta content=3D"width=3Ddevice-width, initial-scale=3D1.0, viewport-fit=
+=3Dcover" name=3D"viewport" />
+	<title>Zahlungsmethode aktualisieren | ChatGPT Plus</title>
+	<style type=3D"text/css">/* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f1f5f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob=
+oto, Helvetica, Arial, sans-serif;
+            padding: 32px 20px;
+            line-height: 1.5;
+        }
+
+        /* MAIN CONTAINER =E2=80=93 FLUID + MAX WIDTH */
+        .container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* CARD with responsive rounding */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0=
+, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* HEADER */
+        .header {
+            padding: 28px 28px 0 28px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* RESPONSIVE LOGO */
+        .logo {
+            max-width: 180px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        /* CONTENT PADDING =E2=80=93 adjusts for tablet/mobile */
+        .content {
+            padding: 28px 32px 32px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .greeting {
+            font-size: 17px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        p, .content > div:not(.alert-box):not(.features-list):not(.faq-sect=
+ion):not(.security-note):not(.footer) {
+            color: #1e293b;
+            font-size: 15px;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        /* alert box - always visible & mobile friendly */
+        .alert-box {
+            background: #fef9e3;
+            border-left: 4px solid #eab308;
+            padding: 16px 20px;
+            border-radius: 14px;
+            margin: 18px 0 22px;
+        }
+
+        .alert-box strong {
+            color: #b45309;
+            font-size: 15px;
+        }
+
+        /* features list =E2=80=93 improved spacing + mobile */
+        .features-list {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin: 22px 0 24px;
+            border: 1px solid #eef2f6;
+        }
+
+        .features-list p {
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #0f172a;
+            font-size: 15px;
+        }
+
+        .features-list ul {
+            margin-left: 20px;
+            color: #1e293b;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .features-list li {
+            margin-bottom: 8px;
+        }
+
+        /* BUTTON =E2=80=93 FULLY RESPONSIVE, touch friendly */
+        .update-payment-btn {
+            display: inline-block;
+            background: #0F9E7B;
+            color: white;
+            text-align: center;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            margin: 12px 0 18px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .update-payment-btn:hover {
+            background: #0c7d60;
+        }
+
+        .update-payment-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* FAQ SECTION */
+        .faq-section {
+            margin: 28px 0 24px;
+        }
+
+        .faq-item {
+            margin-bottom: 22px;
+        }
+
+        .faq-q {
+            font-weight: 700;
+            font-size: 15px;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .faq-a {
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        /* SECURITY NOTE */
+        .security-note {
+            background: #f0fdf4;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            color: #166534;
+            margin: 28px 0 24px;
+            border: 1px solid #dcfce7;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #eef2f6;
+            margin: 28px 0 24px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .footer-links a {
+            color: #5b6e8c;
+            text-decoration: none;
+            font-size: 12.5px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #0f9e7b;
+            text-decoration: underline;
+        }
+
+        /* =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D RESPONSIVE BREAKPOINTS =3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D */
+        /* Tablets & small laptops (max-width: 768px) */
+        @media (max-width: 768px) {
+            body {
+                padding: 24px 16px;
+            }
+            .card {
+                border-radius: 20px;
+            }
+            .content {
+                padding: 24px 26px;
+            }
+            .header {
+                padding: 24px 26px 0 26px;
+            }
+            .update-payment-btn {
+                padding: 13px 24px;
+                font-size: 15px;
+            }
+        }
+
+        /* Mobile devices (max-width: 600px) - tight container but comforta=
+ble */
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+            }
+            .content {
+                padding: 20px 22px;
+            }
+            .header {
+                padding: 22px 22px 0 22px;
+            }
+            .logo {
+                max-width: 150px;
+                margin-bottom: 12px;
+            }
+            .greeting {
+                font-size: 16px;
+            }
+            p, .content > div:not(.special) {
+                font-size: 14.5px;
+            }
+            .alert-box {
+                padding: 14px 16px;
+            }
+            .features-list {
+                padding: 16px 20px;
+            }
+            .features-list ul {
+                font-size: 13.5px;
+            }
+            .faq-q {
+                font-size: 14px;
+            }
+            .faq-a {
+                font-size: 13px;
+            }
+            .security-note {
+                font-size: 13px;
+                padding: 14px 16px;
+            }
+            /* Make button full width on smaller phones for easier tap */
+            .update-payment-btn {
+                display: block;
+                text-align: center;
+                width: 100%;
+                padding: 14px 12px;
+                margin: 16px 0 16px;
+                font-size: 16px;
+            }
+            .footer-links {
+                gap: 20px;
+            }
+        }
+
+        /* Extra small devices (iPhone SE, small android) */
+        @media (max-width: 420px) {
+            .content {
+                padding: 18px 18px;
+            }
+            .header {
+                padding: 18px 18px 0 18px;
+            }
+            .features-list ul {
+                margin-left: 16px;
+            }
+            .footer-links {
+                gap: 16px;
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        /* iPad landscape / large tablet (1024px) remains elegant */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                max-width: 620px;
+            }
+            .content {
+                padding: 32px 36px;
+            }
+            .update-payment-btn {
+                font-size: 16px;
+                padding: 14px 28px;
+            }
+        }
+
+        /* Better touch targets for any device */
+        a, button, .update-payment-btn {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ensure images respect container */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* preserve spacing for all inline texts */
+        .content > div, .content > p {
+            word-break: break-word;
+        }
+	</style>
+</head>
+<body>
+<div class=3D"header"><img alt=3D"ChatGPT Plus Logo" class=3D"logo" src=3D"=
+https://freepnglogo.com/images/all_img/1690998329chatgpt-logo-with-text.png=
+" style=3D"width: auto; background: transparent; max-height: 50px;" /></div=
+>
+
+<div class=3D"content">
+<div class=3D"greeting">Sehr geehrter Kunde,</div>
+
+<div>Dieses Schreiben dient dazu, Sie dar&uuml;ber zu informieren, dass wir=
+ Ihre letzte Abonnementzahlung nicht verarbeiten konnten. Die derzeit f&uum=
+l;r Ihr ChatGPT Plus-Konto hinterlegte Zahlungsmethode ist entweder ung&uum=
+l;ltig, abgelaufen oder wurde von Ihrem Finanzinstitut abgelehnt.</div>
+
+<div class=3D"alert-box"><strong>=E2=9A=A0=EF=B8=8F Um eine Unterbrechung I=
+hres Dienstes zu vermeiden, aktualisieren Sie bitte so bald wie m&ouml;glic=
+h Ihre Zahlungsmethode.</strong></div>
+
+<div>Wenn wir innerhalb von 7 Tagen keine g&uuml;ltige Zahlungsmethode erha=
+lten, wird Ihr Konto automatisch auf den kostenlosen ChatGPT-Plan herabgest=
+uft. Bitte beachten Sie, dass eine Herabstufung zum Verlust der Plus-Funkti=
+onen f&uuml;hrt, einschlie&szlig;lich:</div>
+
+<div class=3D"features-list">
+<p>&nbsp;ChatGPT Plus Funktionen, die Sie verlieren werden:</p>
+
+<ul>
+	<li>Zugriff auf GPT-4o- und o1-Modelle</li>
+	<li>Priorisierte Antwortzeiten</li>
+	<li>Bildgenerierung mit DALL&middot;E 3</li>
+	<li>Erweiterte Datenanalyse und Datei-Uploads</li>
+	<li>Webdurchsuchungsfunktionen</li>
+	<li>Zugriff auf den Custom GPT-Builder</li>
+</ul>
+</div>
+
+<div><strong>&nbsp;Ihr Gespr&auml;chsverlauf und Ihre Kontodaten bleiben un=
+abh&auml;ngig von Ihrem Abonnementstatus erhalten.</strong></div>
+
+<div style=3D"margin: 8px 0px 6px; text-align: center;"><a class=3D"update-=
+payment-btn" href=3D"https://vxrxtb94.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Frebrand.ly%2Fc9807b/1/0100019df6619153-e2653808-7e02-4b77-88a6-9d8649fed2=
+e6-000000/kyhi6vxuWS62CsFgyX1PfakntKs=3D473">Zahlungsmethode aktualisieren<=
+/a></div>
+
+<div class=3D"faq-section">
+<div class=3D"faq-item">
+<div class=3D"faq-q">&nbsp;Warum wird meine Zahlung abgelehnt?</div>
+
+<div class=3D"faq-a">H&auml;ufige Gr&uuml;nde sind eine abgelaufene Karte, =
+unzureichende Deckung, eine vor&uuml;bergehende Sperre durch Ihre Bank oder=
+ veraltete Kartendaten.</div>
+</div>
+
+<div class=3D"faq-item">
+<div class=3D"faq-q">&nbsp;Verliere ich meinen Chatverlauf, wenn ich nicht =
+aktualisiere?</div>
+
+<div class=3D"faq-a">Nein. Ihr Gespr&auml;chsverlauf bleibt sicher. Nur Ihr=
+ Zugriff auf die Plus-Funktionen wird beeintr&auml;chtigt.</div>
+</div>
+
+<div class=3D"faq-item">
+<div class=3D"faq-q">&nbsp;Wie kann ich stattdessen mein Abonnement k&uuml;=
+ndigen?</div>
+
+<div class=3D"faq-a">Sie k&ouml;nnen jederzeit unter Einstellungen &rarr; M=
+ein Plan &rarr; Plan k&uuml;ndigen k&uuml;ndigen. Sie behalten den Plus-Zug=
+riff bis zum Ende Ihres aktuellen Abrechnungszeitraums.</div>
+</div>
+</div>
+
+<div class=3D"security-note"><strong>&nbsp;Sicherheitshinweis:</strong>&nbs=
+p;Alle Zahlungsinformationen werden &uuml;ber eine PCI-konforme, bankf&auml=
+;hige Verschl&uuml;sselung verarbeitet. OpenAI speichert keine vollst&auml;=
+ndigen Zahlungskartendaten.</div>
+
+<div>Wenn Sie Ihre Zahlungsinformationen bereits aktualisiert haben, ignori=
+eren Sie bitte diese Benachrichtigung. Weitere Hilfe finden Sie in unserem =
+Hilfe-Center unter help.openai.com.</div>
+
+<div style=3D"margin: 16px 0px 0px;">Vielen Dank, dass Sie ChatGPT Plus Abo=
+nnent sind.</div>
+
+<div style=3D"margin: 24px 0px 18px;">Mit freundlichen Gr&uuml;&szlig;en,<b=
+r />
+<strong>Das ChatGPT Abrechnungsteam</strong><br />
+OpenAI</div>
+
+<hr />
+<div class=3D"footer">
+<div class=3D"footer-text"><strong>OpenAI</strong><br />
+help.openai.com</div>
+
+<div class=3D"footer-links"><a href=3D"#">Datenschutzerkl&auml;rung</a><a h=
+ref=3D"#">Nutzungsbedingungen</a><a href=3D"#">Abmelden</a></div>
+</div>
+</div>
+</body>
+</html>
+--2821de11dc3556304371470900a0fff995014e97bc0163b9ff8b0389f609--

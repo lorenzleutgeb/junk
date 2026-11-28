@@ -1,0 +1,1329 @@
+Return-Path: <james.wickett@bravotechlabs.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id yHcCHaBTjGrAOQEAePqFYg
+	(envelope-from <james.wickett@bravotechlabs.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 24 Aug 2026 16:22:24 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail.bravotechlabs.com (15.235.125.204)
+	by mizu2.migadu.com with ESMTPS id 53c89ae630f82a88;
+	Mon, 24 Aug 2026 14:22:24 +0000
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=bravotechlabs.com header.s=apollo header.b=AANljDf3;
+	spf=pass (mx13.migadu.com: domain of james.wickett@bravotechlabs.com designates 15.235.125.204 as permitted sender) smtp.mailfrom=james.wickett@bravotechlabs.com;
+	dmarc=pass (policy=none) header.from=bravotechlabs.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1787581344; a=rsa-sha256; cv=none;
+	b=DZBmQA0ibMqcJx6zL+CQHn2Id8BwZkk+aFGgbuEJqTOl/e3Pk04Or87J8A2Xe4AllRAeDp
+	KnhjTqCEmQEc0B3ypuYvZyC/e9W33Nc7x1fXri96FE8SUk5b/aQl5qLXCmxWLZmeL0qIry
+	dI9Lv+pU30KqHfGf4aR1Dl0gEpw3fro=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1787581344; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=BF0NcSh7c20MUTy+kvnb8I1ic9ZzVTulvFsJm+H7GIA=;
+	b=nyTM2eH69BEtlDYlyBugXaxWsxQaX36zm45i7T2zrvSmJdU4Dwfb/qAhgilEkW/953sK8G
+	R65uMYzofIi2T6xEmnl05ChWfsCLliXHJ4lw2+OJZxBiQ+TvUCqkGN8R0GsgEXM8GVOkc5
+	rGW8x9AbsGhy2kvZBoYLYCGIIf8gM0U=
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=bravotechlabs.com header.s=apollo header.b=AANljDf3;
+	spf=pass (mx13.migadu.com: domain of james.wickett@bravotechlabs.com designates 15.235.125.204 as permitted sender) smtp.mailfrom=james.wickett@bravotechlabs.com;
+	dmarc=pass (policy=none) header.from=bravotechlabs.com
+X-Migadu-Country: FR
+X-Migadu-Spam-Score: 5.19
+X-Migadu-Scanner: mx13.migadu.com
+X-Spam-Score: 5.19
+X-Migadu-Queue-Id: 53c89ae630f82a88
+X-Migadu-Flow: FLOW_IN
+Authentication-Results: mail.bravotechlabs.com; dmarc=fail (p=none dis=none) header.from=bravotechlabs.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bravotechlabs.com;
+	s=apollo; t=1787581342;
+	bh=BF0NcSh7c20MUTy+kvnb8I1ic9ZzVTulvFsJm+H7GIA=;
+	h=Message-ID:Date:Subject:From:Reply-To:To:MIME-Version:
+	 Content-Type:List-Unsubscribe-Post:List-Unsubscribe:From;
+	b=AANljDf3623MoNvK2SdB5iFJ31pTSWbScdv4qpp4HDWe0+7EeDgn8Snz3QjNvsFI1
+	 XLar63zRktB58Eol1Yw2a5YVMug10KXVTfLOjnDCcvuSMrcomf6VaNO6aRU7pBcvm9
+	 sFbZjenJ/ys9XUKDGFis5/CVjHLzPNKq+Rnph/bf1BzP27gy4um1AUgFIPuki/3LvN
+	 i51K2nEVElUXp5ZkltBxa2F49KFtkaNtaSkwz91On4jRXfMK3mzsJUukaXByagWOXW
+	 kQIMG6svsc/95GSWPwwBeTZ7VcHhRhrqC11Vzaxf0MSUsl1VuaHhYkDBL85bGq2qXb
+	 WQXVOfTM2GDFQ==
+Received: from www.mailalloy.com (vps-28490ecb.vps.ovh.ca [148.113.191.109])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES128-GCM-SHA256 (128/128 bits))
+	(No client certificate requested)
+	by mail.bravotechlabs.com (Postfix) with ESMTPSA id 7874914319A
+	for <lorenz@leutgeb.xyz>; Mon, 24 Aug 2026 14:22:22 +0000 (UTC)
+Message-ID: <7b30c7f8d4b5dbfab0473e11fb3c92d9e3abd620@bravotechlabs.com>
+Date: Mon, 24 Aug 2026 14:22:22 +0000
+Subject: Mentor learners as a Career-Orientation Advisor at Refonte Learning
+From: James Wickett <james.wickett@bravotechlabs.com>
+Reply-To: James Wickett <james.wickett@bravotechlabs.com>
+To: "lorenz@leutgeb.xyz" <lorenz@leutgeb.xyz>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1787581342_447a7f19f32d3f833e80af89766549d4_=_"
+X-Report-Abuse: https://www.mailalloy.com/campaigns/gh0824ocb/report-abuse/gh0824o/635cbdfe0f880
+X-EBS: https://www.mailalloy.com/lists/block-address
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://www.mailalloy.com/lists/gh0824o/unsubscribe/635cbdfe0f880/gh0824ocb?source=email-client-unsubscribe-button>,
+ <mailto:james.wickett@bravotechlabs.com?subject=Campaign-Uid%3Agh0824ocb%20%2F%20Subscriber-Uid%3A635cbdfe0f880%20-%20Unsubscribe%20request&body=Please%20unsubscribe%20me%21>
+List-Id: 0824 github commits OTHER <gh0824o.list-id.www.mailalloy.com>
+Feedback-ID: gh0824ocb:635cbdfe0f880:gh0824o:ll039f50gwa96
+X-TUID: jgVhLxmfBVyr
+
+
+--_=_swift_1787581342_447a7f19f32d3f833e80af89766549d4_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Either route works: come in with the experience you already have, or
+let =
+us train you first. Learners choose their advisor, and Refonte
+assigns th=
+em to you too.=20
+
+ =09=09 Learners pick 1 Principal mentor and 2 Seconda=
+ry mentors during
+enrollment, and Refonte also assigns learners to mentor=
+s directly.=20
+ =09=09 Learners choose their mentors, and Refonte also assi=
+gns them.
+Already skilled? Start today. No skills yet? We train you first=
+.=CD=8F
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+=E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+=E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+=E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+=E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+=
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+=E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+=E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+=C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=A0=20
+ =09=09 View in browser
+[htt=
+ps://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/c3517343=
+3683427930dff8ca44b9ad93c82f17d6]=C2=A0
+
+
+Hello,
+
+This is REFONTE=
+ LEARNING, an online school where learners pay to be
+taught, mentored, pl=
+aced in jobs, and guided through their careers.
+Somebody has to do the te=
+aching, mentoring, placing, and guiding, and
+Refonte pays them for it.
+=
+
+HOW BUYERS CHOOSE THEIR MENTORS, AND WHY YOUR PROFILE MATTERS:
+
+Duri=
+ng enrollment, every learner chooses 1 PRINCIPAL MENTOR + 2
+SECONDARY MEN=
+TORS by browsing mentor profiles on the platform.
+Learners compare your b=
+io, your portfolio, your specialization, the
+content you have published, =
+the reviews you have received. Mentors
+whose profiles are strongest get c=
+hosen the most, and get paid the
+most. Refonte hosts your profile and SEO=
+-promotes it, you build a
+personal brand you can take anywhere. And being=
+ chosen is not the only
+route: REFONTE ALSO ASSIGNS LEARNERS TO MENTORS D=
+IRECTLY, so you can
+receive learners even before your profile has any rev=
+iews on it.
+
+HOW YOU ARE PAID: per hour, or per session at a fixed pric=
+e you agree
+with the platform. A profile with no learners on it generates=
+ nothing,
+and a profile you keep current sits in the same range as compar=
+able
+work on Udemy, Upwork or Fiverr. Nothing is guaranteed. What you are=
+
+paid simply follows how many learners you end up working with, whether=
+
+they picked you themselves during enrollment or Refonte assigned them
+=
+to you.
+
+EVERY INCOMING REFONTE LEARNER HAS TO MAKE A DECISION BEFORE T=
+HEY
+ENROLL: which program is right for me? Data Science or DevOps?
+Care=
+er-switch or up-skill? Full-time bootcamp or evening cohort? Which
+specia=
+lization has real hiring demand in my region? CAREER-ORIENTATION
+ADVISORS=
+ HELP LEARNERS MAKE THAT DECISION HONESTLY AND CORRECTLY.
+
+WHAT THE ROL=
+E LOOKS LIKE:
+
+=F0=9F=94=B9 READ JOB MARKETS and understand career traj=
+ectories in the
+domains Refonte teaches.
+
+=F0=9F=94=B9 MATCH LEARNER =
+BACKGROUND (existing skills, goals, region, time
+budget, financial constr=
+aints) to the right program.
+
+=F0=9F=94=B9 BE HONEST. If Refonte isn't =
+the right fit for the person, say so.
+Long-term trust matters more than s=
+hort-term enrollment.
+
+=F0=9F=94=B9 30-60 MINUTE SESSIONS with prospect=
+ive learners, one-on-one.
+
+WHY THIS ROLE IS STRUCTURALLY SCARCE: every =
+learner needs an
+orientation session before they enroll. Demand for this =
+role tracks
+the entire platform's growth, as Refonte grows, orientation d=
+emand
+grows with it. Unlike technical tutoring, this role is NOT GATED BY=
+
+DOMAIN SPECIALIZATION; general career literacy plus training on
+Refont=
+e's programs is enough.
+
+HOW YOU EARN: paid per hour or per orientation=
+ session at a fixed
+price you agree with the platform. Scalable to 20-30 =
+sessions per week
+for full-time advisors, or a handful per week for side-=
+income
+advisors.
+
+TWO WAYS TO ENTER, PICK WHICHEVER FITS YOU:
+
+=
+=F0=9F=94=B9 DIRECT ENTRY, if you already have the skills for the
+CAREER-=
+ORIENTATION ADVISOR role, sign up, complete your profile, and
+start being=
+ visible to learners immediately. No training required.
+
+=F0=9F=94=
+=B9 TRAINED-FIRST ENTRY, if you don't yet have the skills but you
+want th=
+em, Refonte trains you into the Career-Orientation Advisor role
+before yo=
+u start. Small cohorts trained directly by our founding team.
+Then it mul=
+tiplies: each person we train goes on to train about 10
+more, those 10 tr=
+ain about 100, those 100 train about 1,000, and it
+keeps going. That is w=
+hy there is no entry gate on this role. EVERYONE
+IN THE WORLD, WITHOUT EX=
+CEPTION, CAN BE TRAINED INTO IT AND START
+EARNING.
+
+THESE ARE THE FOU=
+R PROGRAMS YOU WOULD BE ORIENTING LEARNERS TOWARD.
+OPEN THE ONE CLOSEST T=
+O YOUR OWN BACKGROUND:
+
+=09=09AI & Data Science
+[https://www.mailallo=
+y.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/4c666dec4779b13364f01f9c2=
+0d94282de4ea8fb]
+=09=09Data Analytics
+[https://www.mailalloy.com/campai=
+gns/gh0824ocb/track-url/635cbdfe0f880/e85de6db6c6a6c4d2366aec16ad39c65e1c12=
+c85]
+
+=09=09DevOps Engineering
+[https://www.mailalloy.com/campaigns/g=
+h0824ocb/track-url/635cbdfe0f880/329a21b5a73754ff300321223b99225e9efa0175]=
+
+=09=09Cyber Security
+[https://www.mailalloy.com/campaigns/gh0824ocb/tr=
+ack-url/635cbdfe0f880/f415642e66548abca8ddc4daf94008842485cb70]
+
+OR DOW=
+NLOAD A FULL SYLLABUS AND SEE THE LEVEL OF DETAIL YOU WOULD BE
+ADVISING O=
+N, NO SIGN UP NEEDED:
+
+=F0=9F=94=B9 Data Analytics syllabus (PDF)
+[ht=
+tps://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/da0dddf=
+9a097ec7379a6e0ac8ab91d07101fbbd9]
+
+=F0=9F=94=B9 DevOps Engineer syllab=
+us (PDF)
+[https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdf=
+e0f880/add46077e58775d21ebb2d5b771a6af382688e1e]
+
+=F0=9F=94=B9 Cyber Se=
+curity syllabus (PDF)
+[https://www.mailalloy.com/campaigns/gh0824ocb/trac=
+k-url/635cbdfe0f880/54e0608a852841cdf8211840fa46586dcbe0a874]
+
+=
+=F0=9F=91=89 HOW TO APPLY: send us an email with the subject line below and=
+
+one line about your background. We reply within 48 hours.
+
+=09=09Bec=
+ome a Career-Orientation Advisor
+
+or write to contact@refontelearning.c=
+om
+
+=F0=9F=8C=8D LEARN MORE ABOUT REFONTE LEARNING: www.refontelearning=
+.com
+[https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f8=
+80/b4ad34fcd61ff43cd5c4bef5deac85fc2f48a01e]
+
+Best Regards,
+JAMES WIC=
+KETT: Cyber Security & DevSecOps Lead Engineer
+=F0=9F=93=A7 CONTACT@REFON=
+TELEARNING.COM
+[https://www.mailalloy.com/campaigns/gh0824ocb/track-url/6=
+35cbdfe0f880/171fd1d8e25f3de331dd89e18ecd3251c9937fc6]
+=F0=9F=8C=8D www.r=
+efontelearning.com
+[https://www.mailalloy.com/campaigns/gh0824ocb/track-u=
+rl/635cbdfe0f880/b4ad34fcd61ff43cd5c4bef5deac85fc2f48a01e]
+
+FOLLOW US: =
+=F0=9F=92=BC LinkedIn
+[https://www.mailalloy.com/campaigns/gh0824ocb/trac=
+k-url/635cbdfe0f880/d15b8f35d52a1a26181ce3dce2b421fdb90ba7b7]
+| =
+=F0=9F=91=8D Facebook
+[https://www.mailalloy.com/campaigns/gh0824ocb/trac=
+k-url/635cbdfe0f880/f6b86a7a111bbfbc96ea713bc6071fc7d74008bd]
+| =
+=F0=9F=90=A6 Twitter (X)
+[https://www.mailalloy.com/campaigns/gh0824ocb/t=
+rack-url/635cbdfe0f880/882b65699f8b9742273e82b9fc65093d89938234]
+| =
+=F0=9F=93=B8 Instagram
+[https://www.mailalloy.com/campaigns/gh0824ocb/tra=
+ck-url/635cbdfe0f880/c0ac3704907d84b8da4417a43a73ee1af3b1e110]
+| =
+=E2=96=B6=EF=B8=8F YouTube
+[https://www.mailalloy.com/campaigns/gh0824ocb=
+/track-url/635cbdfe0f880/dd2dbc95517e98cf13a0da00c326e8a3bef2ed9c]
+| =
+=F0=9F=8E=B5 TikTok
+[https://www.mailalloy.com/campaigns/gh0824ocb/track-=
+url/635cbdfe0f880/8f8eea479a01d5f1f0f93f71bbc3b9cdb28e244d]
+
+REFONTE LE=
+ARNING
+
+contact@refontelearning.com, United Kingdom, London 1 poulton c=
+lose,
+dover kent CT17 0HL.=C2=A0
+United Kingdom
+
+ =09=09 [linkedin]=
+
+[https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/d=
+15b8f35d52a1a26181ce3dce2b421fdb90ba7b7]
+
+=09=09 [facebook]
+[https://=
+www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/f6b86a7a111bb=
+fbc96ea713bc6071fc7d74008bd]
+
+=09=09 [x]
+[https://www.mailalloy.com/c=
+ampaigns/gh0824ocb/track-url/635cbdfe0f880/882b65699f8b9742273e82b9fc65093d=
+89938234]
+
+=09=09 [instagram]
+[https://www.mailalloy.com/campaigns/gh=
+0824ocb/track-url/635cbdfe0f880/c0ac3704907d84b8da4417a43a73ee1af3b1e110]=
+
+
+=09=09 [youtube]
+[https://www.mailalloy.com/campaigns/gh0824ocb/tra=
+ck-url/635cbdfe0f880/dd2dbc95517e98cf13a0da00c326e8a3bef2ed9c]
+
+=09=09 =
+[tiktok]
+[https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdf=
+e0f880/8f8eea479a01d5f1f0f93f71bbc3b9cdb28e244d]
+
+
+You received this =
+email because you signed up on our website or made a
+purchase from us.
+=
+
+Unsubscribe
+[https://www.mailalloy.com/campaigns/gh0824ocb/track-url/6=
+35cbdfe0f880/5bc44d287d5f2d27cf080c5169673eab6744c830]
+
+ [Refonte Learn=
+ing]=20
+Refonte=C2=A0=C2=A0Learning
+
+--_=_swift_1787581342_447a7f19f32d3f833e80af89766549d4_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html lang dir=3D"ltr" xmlns:v=3D"urn:schemas-microsoft-c=
+om:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office"><head><!---->=
+
+<meta charset=3D"utf-8">
+<meta http-equiv=3D"X-UA-Compatible" content=
+=3D"IE=3Dedge">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, =
+initial-scale=3D1, user-scalable=3Dyes">
+<meta name=3D"format-detection" =
+content=3D"telephone=3Dno, date=3Dno, address=3Dno, email=3Dno, url=3Dno">=
+
+<meta name=3D"x-apple-disable-message-reformatting">
+<!--[if !mso]>
+=
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+<![endif]-->=
+
+<!--[if mso]>
+<style>
+        * { font-family: sans-serif !important=
+; }
+    </style>
+<noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:P=
+ixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+=
+</noscript>
+<![endif]-->
+<style type=3D"text/css">
+        /* Outline=
+s the grids, remove when sending */
+        /*table td { border: 1px soli=
+d cyan; }*/
+        /* RESET STYLES */
+        html, body { margin: 0 !=
+important; padding: 0 !important; width: 100% !important; height: 100% !imp=
+ortant; }
+        body { -webkit-font-smoothing: antialiased; -moz-osx-fo=
+nt-smoothing: grayscale; text-rendering: optimizeLegibility;}
+        .do=
+cument { margin: 0 !important; padding: 0 !important; width: 100% !importan=
+t; }
+        img { border: 0; outline: none; text-decoration: none;  -ms-=
+interpolation-mode: bicubic; }
+        table { border-collapse: collapse;=
+ }
+        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+=
+        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-=
+adjust: 100%; }
+        h1, h2, h3, h4, h5, p { margin:0; word-break: bre=
+ak-word;}
+        /* iOS BLUE LINKS */
+        a[x-apple-data-detectors=
+] {
+            color: inherit !important;
+            text-decoration:=
+ none !important;
+            font-size: inherit !important;
+          =
+  font-family: inherit !important;
+            font-weight: inherit !impo=
+rtant;
+            line-height: inherit !important;
+        }
+       =
+ /* ANDROID CENTER FIX */
+        div[style*=3D"margin: 16px 0;"] { margi=
+n: 0 !important; }
+        /* MEDIA QUERIES */
+        @media all and (=
+max-width:639px){
+            .wrapper{ width:100%!important; }
+       =
+     .container{ width:100%!important; min-width:100%!important; padding: 0=
+ !important; }
+            .row{padding-left: 20px!important; padding-rig=
+ht: 20px!important;}
+            .col-mobile {width: 20px!important;}
+ =
+           .table-between-col-mobile {width:100%!important;}
+            =
+.col{display: block!important; width: 100%!important;}
+            .col-f=
+eature{display: block!important; width: 100%!important;}
+            .mob=
+ile-center{text-align: center!important; float: none!important;}
+        =
+    .mobile-mx-auto {margin: 0 auto!important; float: none!important;}
+  =
+          .mobile-left{text-align: center!important; float: left!important;=
+}
+            .mobile-hide{display: none!important;}
+            .img{ =
+width:100% !important; height:auto !important; }
+            .ml-btn { wi=
+dth: 100% !important; max-width: 100%!important;}
+            .ml-btn-con=
+tainer { width: 100% !important; max-width: 100%!important;}
+            =
+*[class=3D"mobileOff"] { width: 0px !important; display: none !important; }=
+
+            *[class*=3D"mobileOn"] { display: block !important; max-heig=
+ht:none !important; }
+            .mlContentTable{ width: 100%!important;=
+ min-width: 10%!important; margin: 0!important; float: none!important; }
+=
+            .mlContentButton a { display: block!important; width: auto!impo=
+rtant; }
+            .mlContentOuter { padding-bottom: 0px!important; pad=
+ding-left: 15px!important; padding-right: 15px!important; padding-top: 0px!=
+important; }
+            .mlContentSurvey { float: none!important; margin=
+-bottom: 10px!important; width:100%!important; }
+            .multiple-ch=
+oice-item-table { width: 100% !important; min-width: 10% !important; float:=
+ none !important; }
+            .ml-default, .ml-card, .ml-fullwidth { wi=
+dth: 100%; min-width: 100%; }
+        }
+
+        @media screen and (m=
+ax-width: 600px) {
+            .col-feature {
+                margin-bo=
+ttom: 30px;
+            }
+        }
+
+        /* Carousel style */=
+
+        @media screen and (-webkit-min-device-pixel-ratio: 0) {
+      =
+      .webkit {
+                display: block !important;
+            =
+}
+        }  @media screen and (-webkit-min-device-pixel-ratio: 0) {
+  =
+          .non-webkit {
+                display: none !important;
+     =
+       }
+        }  @media screen and (-webkit-min-device-pixel-ratio: 0)=
+ {
+            /* TARGET OUTLOOK.COM */
+            [class=3D"x_non-web=
+kit"] {
+                display: block !important;
+            }
+    =
+    }  @media screen and (-webkit-min-device-pixel-ratio: 0) {
+          =
+  [class=3D"x_webkit"] {
+                display: none !important;
+    =
+        }
+        }
+    </style>
+<style type=3D"text/css">@import url=
+("https://assets.mlcdn.com/fonts-v2.css?version=3D1748352");</style>
+<sty=
+le type=3D"text/css">
+            @media screen {
+                body =
+{
+                    font-family: 'Inter', sans-serif;
+               =
+ }
+            }
+        </style><meta name=3D"robots" content=3D"noind=
+ex, nofollow">
+<title>Mentor learners as a Career-Orientation Advisor at =
+Refonte Learning</title>
+<!----><style type=3D"text/css">span.preheader{d=
+isplay:none!important;mso-hide:all;}</style></head>
+<body style=3D"margin=
+: 0 !important; padding: 0 !important; background-color:#F4F7FA;"><span cla=
+ss=3D"preheader" style=3D"display:none!important;mso-hide:all;">Either rout=
+e works: come in with the experience you already have, or let us train you =
+first. Learners choose their advisor, and Refonte assigns them to you too.<=
+/span><!-- rl-o --><!---->
+<div class=3D"document" role=3D"article" aria-=
+roledescription=3D"email" aria-label lang dir=3D"ltr" style=3D"background-c=
+olor:#F4F7FA; line-height: 100%; font-size:medium; font-size:max(16px, 1rem=
+);">
+<!--[if gte mso 9]>
+<v:background xmlns:v=3D"urn:schemas-microsoft=
+-com:vml" fill=3D"t" if=3D"variable.bodyBackgroundImage.value">
+<v:fill t=
+ype=3D"tile" src=3D"" color=3D"#F4F7FA"/>
+</v:background>
+<![endif]-->=
+
+<table width=3D"100%" align=3D"center" cellspacing=3D"0" cellpadding=3D"=
+0" border=3D"0">
+<tr>
+<td class background bgcolor=3D"#F4F7FA" align=3D=
+"center" valign=3D"top" style=3D"padding: 0 8px;">
+<table class=3D"contai=
+ner" align=3D"center" width=3D"640" cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0" style=3D"max-width: 640px;">
+<tr>
+<td align=3D"center">
+<ta=
+ble align=3D"center" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0">
+<tr>
+<td colspan=3D"2" height=3D"20" style=3D"line-height: 2=
+0px"></td>
+</tr>
+<tr>
+<td align=3D"left" style=3D"font-family: 'Inter=
+', sans-serif; color: #111111; font-size: 12px; line-height: 18px;">
+    =
+                        Learners pick 1 Principal mentor and 2 Secondary me=
+ntors during enrollment, and Refonte also assigns learners to mentors direc=
+tly.
+                           =20
+                        </td>
+<td s=
+tyle=3D"display:none;font-size:0px;color:#F4F7FA;line-height:0px;max-height=
+:0px;max-width:0px;opacity:0;overflow:hidden;mso-hide:all;">
+            =
+                Learners choose their mentors, and Refonte also assigns the=
+m. Already skilled? Start today. No skills yet? We train you first.=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F=20
+                            =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=20
+         =
+                   &nbsp;
+                        </td>
+<td align=3D"ri=
+ght" style=3D"font-family: 'Inter', sans-serif; color: #111111; font-size: =
+12px; line-height: 18px;">
+<a style=3D"color: #111111; font-weight: norma=
+l; font-style: normal; text-decoration: underline;" href=3D"https://www.mai=
+lalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/c35173433683427930df=
+f8ca44b9ad93c82f17d6" data-link-id=3D"155735459906978900" data-link-type=3D=
+"webview">View in browser</a>&nbsp;
+                        </td>
+</tr>=
+
+<tr>
+<td colspan=3D"2" height=3D"20" style=3D"line-height: 20px;"></td=
+>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table width=3D"640" clas=
+s=3D"wrapper" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"
+                        max-width: 640px;
+            =
+            border:1px solid #EAECED;
+                        border-radi=
+us:8px; border-collapse: separate!important; overflow: hidden;
+          =
+              ">
+<tr>
+<td align=3D"center">
+<!-- {% if true %} -->
+=
+<table class=3D"ml-default" width=3D"100%" bgcolor border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0">
+<tr>
+<td style>
+<table class=3D"container m=
+l-4 ml-default-border" width=3D"640" bgcolor=3D"#ffffff" align=3D"center" b=
+order=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"color: #515856; wi=
+dth: 640px; min-width: 640px;">
+<tr>
+<td class=3D"ml-default-border con=
+tainer" height=3D"40" style=3D"line-height: 40px; min-width: 640px;"></td>=
+
+</tr>
+<tr>
+<td class=3D"row" style=3D"padding: 0 50px;">
+<p style=
+=3D"font-family: 'Inter', sans-serif; color: #515856; font-size: 16px; line=
+-height: 165%; margin-top: 0; margin-bottom: 10px;">Hello,</p>
+<p style=
+=3D"font-family: 'Inter', sans-serif; color: #515856; font-size: 16px; line=
+-height: 165%; margin-top: 0; margin-bottom: 10px;">This is <strong>Refonte=
+ Learning</strong>, an online school where learners pay to be taught, mento=
+red, placed in jobs, and guided through their careers. Somebody has to do t=
+he teaching, mentoring, placing, and guiding, and Refonte pays them for it.=
+</p>
+<p style=3D"font-family: 'Inter', sans-serif; color: #515856; font-s=
+ize: 16px; line-height: 165%; margin-top: 0; margin-bottom: 10px;"><strong>=
+How buyers choose their mentors, and why your profile matters:</strong></p>=
+
+<p style=3D"font-family: 'Inter', sans-serif; color: #515856; font-size:=
+ 16px; line-height: 165%; margin-top: 0; margin-bottom: 10px;">During enrol=
+lment, every learner chooses <strong>1 Principal mentor + 2 Secondary mento=
+rs</strong> by browsing mentor profiles on the platform. Learners compare y=
+our bio, your portfolio, your specialization, the content you have publishe=
+d, the reviews you have received. Mentors whose profiles are strongest get =
+chosen the most, and get paid the most. Refonte hosts your profile and SEO-=
+promotes it, you build a personal brand you can take anywhere. And being ch=
+osen is not the only route: <strong>Refonte also assigns learners to mentor=
+s directly</strong>, so you can receive learners even before your profile h=
+as any reviews on it.</p>
+<p style=3D"font-family: 'Inter', sans-serif; c=
+olor: #515856; font-size: 16px; line-height: 165%; margin-top: 0; margin-bo=
+ttom: 10px;"><br></p>
+<p style=3D"font-family: 'Inter', sans-serif; color=
+: #515856; font-size: 16px; line-height: 165%; margin-top: 0; margin-bottom=
+: 10px;"><strong>How you are paid:</strong> per hour, or per session at a f=
+ixed price you agree with the platform. A profile with no learners on it ge=
+nerates nothing, and a profile you keep current sits in the same range as c=
+omparable work on Udemy, Upwork or Fiverr. Nothing is guaranteed. What you =
+are paid simply follows how many learners you end up working with, whether =
+they picked you themselves during enrollment or Refonte assigned them to yo=
+u.</p>
+<p style=3D"font-family: 'Inter', sans-serif; color: #515856; font=
+-size: 16px; line-height: 165%; margin-top: 0; margin-bottom: 10px;"><br></=
+p>
+<p style=3D"font-family: 'Inter', sans-serif; color: #515856; font-siz=
+e: 16px; line-height: 165%; margin-top: 0; margin-bottom: 10px;"><strong>Ev=
+ery incoming Refonte learner has to make a decision before they enroll:</st=
+rong> which program is right for me? Data Science or DevOps? Career-switch =
+or up-skill? Full-time bootcamp or evening cohort? Which specialization has=
+ real hiring demand in my region? <strong>Career-Orientation Advisors help =
+learners make that decision honestly and correctly.</strong></p>
+<p style=
+=3D"font-family: 'Inter', sans-serif; color: #515856; font-size: 16px; line=
+-height: 165%; margin-top: 0; margin-bottom: 10px;"><br></p>
+<p style=3D"=
+font-family: 'Inter', sans-serif; color: #515856; font-size: 16px; line-hei=
+ght: 165%; margin-top: 0; margin-bottom: 10px;"><strong>What the role looks=
+ like:</strong></p>
+<p style=3D"font-family: 'Inter', sans-serif; color: =
+#515856; font-size: 16px; line-height: 165%; margin-top: 0; margin-bottom: =
+10px;"><strong>=F0=9F=94=B9 Read job markets</strong> and understand career=
+ trajectories in the domains Refonte teaches.</p>
+<p style=3D"font-family=
+: 'Inter', sans-serif; color: #515856; font-size: 16px; line-height: 165%; =
+margin-top: 0; margin-bottom: 10px;"><strong>=F0=9F=94=B9 Match learner bac=
+kground</strong> (existing skills, goals, region, time budget, financial co=
+nstraints) to the right program.</p>
+<p style=3D"font-family: 'Inter', sa=
+ns-serif; color: #515856; font-size: 16px; line-height: 165%; margin-top: 0=
+; margin-bottom: 10px;"><strong>=F0=9F=94=B9 Be honest.</strong> If Refonte=
+ isn't the right fit for the person, say so. Long-term trust matters more t=
+han short-term enrollment.</p>
+<p style=3D"font-family: 'Inter', sans-ser=
+if; color: #515856; font-size: 16px; line-height: 165%; margin-top: 0; marg=
+in-bottom: 10px;"><strong>=F0=9F=94=B9 30-60 minute sessions</strong> with =
+prospective learners, one-on-one.</p>
+<p style=3D"font-family: 'Inter', s=
+ans-serif; color: #515856; font-size: 16px; line-height: 165%; margin-top: =
+0; margin-bottom: 10px;"><br></p>
+<p style=3D"font-family: 'Inter', sans-=
+serif; color: #515856; font-size: 16px; line-height: 165%; margin-top: 0; m=
+argin-bottom: 10px;"><strong>Why this role is structurally scarce:</strong>=
+ every learner needs an orientation session before they enroll. Demand for =
+this role tracks the entire platform's growth, as Refonte grows, orientatio=
+n demand grows with it. Unlike technical tutoring, this role is <strong>not=
+ gated by domain specialization</strong>; general career literacy plus trai=
+ning on Refonte's programs is enough.</p>
+<p style=3D"font-family: 'Inter=
+', sans-serif; color: #515856; font-size: 16px; line-height: 165%; margin-t=
+op: 0; margin-bottom: 10px;"><br></p>
+<p style=3D"font-family: 'Inter', s=
+ans-serif; color: #515856; font-size: 16px; line-height: 165%; margin-top: =
+0; margin-bottom: 10px;"><strong>How you earn:</strong> paid per hour or pe=
+r orientation session at a fixed price you agree with the platform. Scalabl=
+e to 20-30 sessions per week for full-time advisors, or a handful per week =
+for side-income advisors.</p>
+<p style=3D"font-family: 'Inter', sans-seri=
+f; color: #515856; font-size: 16px; line-height: 165%; margin-top: 0; margi=
+n-bottom: 10px;"><br></p>
+<p style=3D"font-family: 'Inter', sans-serif; c=
+olor: #515856; font-size: 16px; line-height: 165%; margin-top: 0; margin-bo=
+ttom: 10px;"><strong>Two ways to enter, pick whichever fits you:</strong></=
+p>
+<p style=3D"font-family: 'Inter', sans-serif; color: #515856; font-siz=
+e: 16px; line-height: 165%; margin-top: 0; margin-bottom: 10px;"><strong>=
+=F0=9F=94=B9 Direct entry</strong>, if you already have the skills for the =
+<strong>Career-Orientation Advisor</strong> role, sign up, complete your pr=
+ofile, and start being visible to learners immediately. No training require=
+d.</p>
+<p style=3D"font-family: 'Inter', sans-serif; color: #515856; font=
+-size: 16px; line-height: 165%; margin-top: 0; margin-bottom: 10px;"><stron=
+g>=F0=9F=94=B9 Trained-first entry</strong>, if you don't yet have the skil=
+ls but you want them, Refonte trains you into the Career-Orientation Adviso=
+r role before you start. Small cohorts trained directly by our founding tea=
+m. Then it multiplies: each person we train goes on to train about 10 more,=
+ those 10 train about 100, those 100 train about 1,000, and it keeps going.=
+ That is why there is no entry gate on this role. <strong>Everyone in the w=
+orld, without exception, can be trained into it and start earning.</strong>=
+</p>
+<p style=3D"font-family: 'Inter', sans-serif; color: #515856; font-s=
+ize: 16px; line-height: 165%; margin-top: 0; margin-bottom: 10px;"><br></p>=
+
+<p style=3D"font-family: 'Inter', sans-serif; color: #515856; font-size:=
+ 16px; line-height: 165%; margin-top: 0; margin-bottom: 10px;"><br></p>
+<=
+p style=3D"font-family: 'Inter', sans-serif; color: #515856; font-size: 16p=
+x; line-height: 165%; margin-top: 0; margin-bottom: 10px;"><strong>These ar=
+e the four programs you would be orienting learners toward. Open the one cl=
+osest to your own background:</strong></p>
+<table border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"wid=
+th: 100%; margin-bottom: 12px;"><tr><td align=3D"center" style=3D"padding: =
+5px;"><a href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/63=
+5cbdfe0f880/4c666dec4779b13364f01f9c20d94282de4ea8fb" target=3D"_blank" sty=
+le=3D"display: block; padding: 12px 10px; font-family: 'Inter', sans-serif;=
+ font-size: 15px; font-weight: bold; color: #16705C; background-color: #EAF=
+7F3; border: 1px solid #2CB191; border-radius: 6px; text-decoration: none;"=
+>AI &amp; Data Science</a></td><td align=3D"center" style=3D"padding: 5px;"=
+><a href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdf=
+e0f880/e85de6db6c6a6c4d2366aec16ad39c65e1c12c85" target=3D"_blank" style=3D=
+"display: block; padding: 12px 10px; font-family: 'Inter', sans-serif; font=
+-size: 15px; font-weight: bold; color: #16705C; background-color: #EAF7F3; =
+border: 1px solid #2CB191; border-radius: 6px; text-decoration: none;">Data=
+ Analytics</a></td></tr><tr><td align=3D"center" style=3D"padding: 5px;"><a=
+ href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f=
+880/329a21b5a73754ff300321223b99225e9efa0175" target=3D"_blank" style=3D"di=
+splay: block; padding: 12px 10px; font-family: 'Inter', sans-serif; font-si=
+ze: 15px; font-weight: bold; color: #16705C; background-color: #EAF7F3; bor=
+der: 1px solid #2CB191; border-radius: 6px; text-decoration: none;">DevOps =
+Engineering</a></td><td align=3D"center" style=3D"padding: 5px;"><a href=3D=
+"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/f415=
+642e66548abca8ddc4daf94008842485cb70" target=3D"_blank" style=3D"display: b=
+lock; padding: 12px 10px; font-family: 'Inter', sans-serif; font-size: 15px=
+; font-weight: bold; color: #16705C; background-color: #EAF7F3; border: 1px=
+ solid #2CB191; border-radius: 6px; text-decoration: none;">Cyber Security<=
+/a></td></tr></table>
+<p style=3D"font-family: 'Inter', sans-serif; color=
+: #515856; font-size: 16px; line-height: 165%; margin-top: 0; margin-bottom=
+: 10px;"><strong>Or download a full syllabus and see the level of detail yo=
+u would be advising on, no sign up needed:</strong></p>
+<p style=3D"font-=
+family: 'Inter', sans-serif; color: #515856; font-size: 16px; line-height: =
+165%; margin-top: 0; margin-bottom: 10px;">=F0=9F=94=B9 <a href=3D"https://=
+www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/da0dddf9a097e=
+c7379a6e0ac8ab91d07101fbbd9" target=3D"_blank" style=3D"color: #2CB191; fon=
+t-weight: bold; text-decoration: underline;">Data Analytics syllabus (PDF)<=
+/a></p>
+<p style=3D"font-family: 'Inter', sans-serif; color: #515856; fon=
+t-size: 16px; line-height: 165%; margin-top: 0; margin-bottom: 10px;">=
+=F0=9F=94=B9 <a href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track=
+-url/635cbdfe0f880/add46077e58775d21ebb2d5b771a6af382688e1e" target=3D"_bla=
+nk" style=3D"color: #2CB191; font-weight: bold; text-decoration: underline;=
+">DevOps Engineer syllabus (PDF)</a></p>
+<p style=3D"font-family: 'Inter'=
+, sans-serif; color: #515856; font-size: 16px; line-height: 165%; margin-to=
+p: 0; margin-bottom: 10px;">=F0=9F=94=B9 <a href=3D"https://www.mailalloy.c=
+om/campaigns/gh0824ocb/track-url/635cbdfe0f880/54e0608a852841cdf8211840fa46=
+586dcbe0a874" target=3D"_blank" style=3D"color: #2CB191; font-weight: bold;=
+ text-decoration: underline;">Cyber Security syllabus (PDF)</a></p>
+<p st=
+yle=3D"font-family: 'Inter', sans-serif; color: #515856; font-size: 16px; l=
+ine-height: 165%; margin-top: 0; margin-bottom: 10px;"><br></p>
+<p style=
+=3D"font-family: 'Inter', sans-serif; color: #515856; font-size: 16px; line=
+-height: 165%; margin-top: 0; margin-bottom: 10px;"><strong>=F0=9F=91=89 Ho=
+w to apply:</strong> send us an email with the subject line below and one l=
+ine about your background. We reply within 48 hours.</p>
+<table border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"marg=
+in: 0 auto 10px auto;"><tr><td align=3D"center" bgcolor=3D"#2CB191" style=
+=3D"border-radius: 6px; "><a href=3D"mailto:contact@refontelearning.com?sub=
+ject=3DCareer%20Orientation%20Advisor%20-%20I%20want%20to%20guide%20learner=
+s" target=3D"_blank" style=3D"display: inline-block; padding: 13px 26px; fo=
+nt-family: 'Inter', sans-serif; font-size: 16px; font-weight: bold; color: =
+#ffffff; text-decoration: none; border-radius: 6px;">Become a Career-Orient=
+ation Advisor</a></td></tr></table>
+<p style=3D"font-family: 'Inter', san=
+s-serif; color: #515856; font-size: 16px; line-height: 165%; margin-top: 0;=
+ margin-bottom: 10px;" align=3D"center"><span style=3D"font-size: 14px; col=
+or: #7A8280;">or write to <a href=3D"mailto:contact@refontelearning.com?sub=
+ject=3DCareer%20Orientation%20Advisor%20-%20I%20want%20to%20guide%20learner=
+s" style=3D"color: #2CB191; text-decoration: underline;">contact@refontelea=
+rning.com</a></span></p>
+<p style=3D"font-family: 'Inter', sans-serif; co=
+lor: #515856; font-size: 16px; line-height: 165%; margin-top: 0; margin-bot=
+tom: 10px;"><strong>=F0=9F=8C=8D Learn more about Refonte Learning:</strong=
+> <a href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbd=
+fe0f880/b4ad34fcd61ff43cd5c4bef5deac85fc2f48a01e" target=3D"_blank" style=
+=3D"color: #2CB191; font-weight: normal; font-style: normal; text-decoratio=
+n: underline;">www.refontelearning.com</a></p>
+<p style=3D"font-family: '=
+Inter', sans-serif; color: #515856; font-size: 16px; line-height: 165%; mar=
+gin-top: 0; margin-bottom: 10px;"><br></p>
+<p style=3D"font-family: 'Inte=
+r', sans-serif; color: #515856; font-size: 16px; line-height: 165%; margin-=
+top: 0; margin-bottom: 10px;">Best Regards,<br><strong>James Wickett</stron=
+g>: Cyber Security & DevSecOps Lead Engineer<br>=F0=9F=93=A7 <a href=3D"htt=
+ps://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/171fd1d8=
+e25f3de331dd89e18ecd3251c9937fc6" target=3D"_blank" style=3D"color: #2CB191=
+; font-weight: normal; font-style: normal; text-decoration: underline;"><st=
+rong>contact@refontelearning.com</strong></a><br>=F0=9F=8C=8D <a href=3D"ht=
+tps://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/b4ad34f=
+cd61ff43cd5c4bef5deac85fc2f48a01e" target=3D"_blank" style=3D"color: #2CB19=
+1; font-weight: normal; font-style: normal; text-decoration: underline;">ww=
+w.refontelearning.com</a></p>
+<p dir=3D"ltr" style=3D"font-family: 'Inter=
+', sans-serif; color: #515856; font-size: 16px; line-height: 165%; margin-t=
+op: 0; margin-bottom: 10px;"></p>
+<p dir=3D"ltr" style=3D"font-family: 'I=
+nter', sans-serif; color: #515856; font-size: 16px; line-height: 165%; marg=
+in-top: 0; margin-bottom: 0;"><strong>Follow us:</strong> =F0=9F=92=BC <a h=
+ref=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f88=
+0/d15b8f35d52a1a26181ce3dce2b421fdb90ba7b7" target=3D"_blank" style=3D"colo=
+r: #2CB191; font-weight: normal; font-style: normal; text-decoration: under=
+line;" data-link-id=3D"155735459969893489">LinkedIn</a> <strong>|</strong> =
+=F0=9F=91=8D <a href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track=
+-url/635cbdfe0f880/f6b86a7a111bbfbc96ea713bc6071fc7d74008bd" target=3D"_bla=
+nk" style=3D"color: #2CB191; font-weight: normal; font-style: normal; text-=
+decoration: underline;" data-link-id=3D"155735459976184947">Facebook</a> <s=
+trong>|</strong> =F0=9F=90=A6 <a href=3D"https://www.mailalloy.com/campaign=
+s/gh0824ocb/track-url/635cbdfe0f880/882b65699f8b9742273e82b9fc65093d8993823=
+4" target=3D"_blank" style=3D"color: #2CB191; font-weight: normal; font-sty=
+le: normal; text-decoration: underline;" data-link-id=3D"155735459984573557=
+">Twitter (X)</a> | =F0=9F=93=B8 <a href=3D"https://www.mailalloy.com/campa=
+igns/gh0824ocb/track-url/635cbdfe0f880/c0ac3704907d84b8da4417a43a73ee1af3b1=
+e110" target=3D"_blank" style=3D"color: #2CB191; font-weight: normal; font-=
+style: normal; text-decoration: underline;" data-link-id=3D"155735459990865=
+015">Instagram</a> <strong>| </strong>=E2=96=B6=EF=B8=8F <a href=3D"https:/=
+/www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/dd2dbc95517e=
+98cf13a0da00c326e8a3bef2ed9c" target=3D"_blank" style=3D"color: #2CB191; fo=
+nt-weight: normal; font-style: normal; text-decoration: underline;" data-li=
+nk-id=3D"155735459995059321">YouTube</a><strong> |</strong> =F0=9F=8E=B5 <a=
+ href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f=
+880/8f8eea479a01d5f1f0f93f71bbc3b9cdb28e244d" target=3D"_blank" style=3D"co=
+lor: #2CB191; font-weight: normal; font-style: normal; text-decoration: und=
+erline;" data-link-id=3D"155735460000302202">TikTok</a></p>
+</td>
+</tr>=
+
+<tr>
+<td height=3D"40" style=3D"line-height: 40px;"></td>
+</tr>
+</=
+table>
+</td>
+</tr>
+</table>
+<!-- {% endif %} -->
+<!-- {% if true =
+%} -->
+<table class=3D"ml-default" width=3D"100%" bgcolor border=3D"0" ce=
+llspacing=3D"0" cellpadding=3D"0">
+<tr>
+<td style>
+<table class=3D"co=
+ntainer ml-9 ml-default-border" width=3D"640" bgcolor=3D"#ffffff" align=3D"=
+center" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"
+      =
+          width: 640px; min-width: 640px;
+                ;
+           =
+    =20
+                ">
+<tr>
+<td class=3D"ml-default-border containe=
+r" height=3D"40" style=3D"line-height: 40px; min-width: 640px;"></td>
+</t=
+r>
+<tr>
+<td class=3D"row" style=3D"padding: 0 50px;">
+<table align=3D=
+"center" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">=
+
+<tr>
+<td class=3D"col" align=3D"left" width=3D"250" valign=3D"top" sty=
+le=3D"text-align: left!important;">
+<h5 style=3D"font-family: 'Inter', sa=
+ns-serif; color: #000000; font-size: 15px; line-height: 125%; font-weight: =
+bold; font-style: normal; text-decoration: none; margin-bottom: 6px;">Refon=
+te Learning</h5>
+<p style=3D"font-family: 'Inter', sans-serif; color: #51=
+5856; font-size: 14px; line-height: 150%; margin-bottom: 6px;">contact@refo=
+ntelearning.com, United Kingdom, London 1 poulton close, dover kent CT17 0H=
+L.&nbsp;<br>United Kingdom</p>
+<table width=3D"100%" cellpadding=3D"0" ce=
+llspacing=3D"0" border=3D"0">
+<tr>
+<td height=3D"16" style=3D"line-heig=
+ht: 16px;"></td>
+</tr>
+<tr>
+<td>
+<table class=3D"**$class**" role=
+=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+<tr>=
+
+<td align=3D"center" valign=3D"middle" width=3D"18" ng-show=3D"slink.lin=
+k !=3D ''" style=3D"padding: 0 5px 0 0;">
+<a href=3D"https://www.mailallo=
+y.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/d15b8f35d52a1a26181ce3dce=
+2b421fdb90ba7b7" target=3D"blank" style=3D"text-decoration: none;" data-lin=
+k-id=3D"155735460004496507">
+<img src=3D"https://assets.mlcdn.com/ml/imag=
+es/icons/default/rounded_corners/black/linkedin.png" width=3D"18" alt=3D"li=
+nkedin">
+</a>
+</td><td align=3D"center" valign=3D"middle" width=3D"18" =
+ng-show=3D"slink.link !=3D ''" style=3D"padding: 0 5px;">
+<a href=3D"http=
+s://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/f6b86a7a1=
+11bbfbc96ea713bc6071fc7d74008bd" target=3D"blank" style=3D"text-decoration:=
+ none;" data-link-id=3D"155735460009739388">
+<img src=3D"https://assets.m=
+lcdn.com/ml/images/icons/default/rounded_corners/black/facebook.png" width=
+=3D"18" alt=3D"facebook">
+</a>
+</td><td align=3D"center" valign=3D"midd=
+le" width=3D"18" ng-show=3D"slink.link !=3D ''" style=3D"padding: 0 5px;">=
+
+<a href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/635cb=
+dfe0f880/882b65699f8b9742273e82b9fc65093d89938234" target=3D"blank" style=
+=3D"text-decoration: none;" data-link-id=3D"155735460016030845">
+<img src=
+=3D"https://assets.mlcdn.com/ml/images/icons/default/rounded_corners/black/=
+x.png" width=3D"18" alt=3D"x">
+</a>
+</td><td align=3D"center" valign=3D=
+"middle" width=3D"18" ng-show=3D"slink.link !=3D ''" style=3D"padding: 0 5p=
+x;">
+<a href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/6=
+35cbdfe0f880/c0ac3704907d84b8da4417a43a73ee1af3b1e110" target=3D"blank" sty=
+le=3D"text-decoration: none;" data-link-id=3D"155735460020225150">
+<img s=
+rc=3D"https://assets.mlcdn.com/ml/images/icons/default/rounded_corners/blac=
+k/instagram.png" width=3D"18" alt=3D"instagram">
+</a>
+</td><td align=3D=
+"center" valign=3D"middle" width=3D"18" ng-show=3D"slink.link !=3D ''" styl=
+e=3D"padding: 0 5px;">
+<a href=3D"https://www.mailalloy.com/campaigns/gh0=
+824ocb/track-url/635cbdfe0f880/dd2dbc95517e98cf13a0da00c326e8a3bef2ed9c" ta=
+rget=3D"blank" style=3D"text-decoration: none;" data-link-id=3D"15573546002=
+5468031">
+<img src=3D"https://assets.mlcdn.com/ml/images/icons/default/ro=
+unded_corners/black/youtube.png" width=3D"18" alt=3D"youtube">
+</a>
+</t=
+d><td align=3D"center" valign=3D"middle" width=3D"18" ng-show=3D"slink.link=
+ !=3D ''" style=3D"padding: 0 0 0 5px;">
+<a href=3D"https://www.mailalloy=
+.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/8f8eea479a01d5f1f0f93f71bb=
+c3b9cdb28e244d" target=3D"blank" style=3D"text-decoration: none;" data-link=
+-id=3D"155735460031759488">
+<img src=3D"https://assets.mlcdn.com/ml/image=
+s/icons/default/rounded_corners/black/tiktok.png" width=3D"18" alt=3D"tikto=
+k">
+</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+=
+<td class=3D"col" width=3D"40" height=3D"30" style=3D"line-height: 30px;"><=
+/td>
+<td class=3D"col" align=3D"left" width=3D"250" valign=3D"top" style=
+=3D"text-align: left!important;">
+<p style=3D"font-family: 'Inter', sans-=
+serif; color: #515856; font-size: 14px; line-height: 150%; margin-bottom: 6=
+px;">You received this email because you signed up on our website or made a=
+ purchase from us.</p>
+<table width=3D"100%" cellpadding=3D"0" cellspacin=
+g=3D"0" border=3D"0">
+<tr>
+<td height=3D"8" style=3D"line-height: 8px;"=
+></td>
+</tr>
+<tr>
+<td align=3D"left">
+<p style=3D"font-family: 'Int=
+er', sans-serif; color: #515856; font-size: 14px; line-height: 150%; margin=
+-bottom: 0;">
+<a data-unsubtag=3D"_UNSUBSCRIBE_URL_" href=3D"https://www.=
+mailalloy.com/campaigns/gh0824ocb/track-url/635cbdfe0f880/5bc44d287d5f2d27c=
+f080c5169673eab6744c830" style=3D"color: #515856; font-weight: normal; font=
+-style: normal; text-decoration: underline;" data-link-id=3D"15573546003700=
+2369" data-link-type=3D"unsubscribe">Unsubscribe</a>
+</p>
+</td>
+</tr>=
+
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td height=
+=3D"40" style=3D"line-height: 40px;"></td>
+</tr>
+</table>
+</td>
+</t=
+r>
+</table>
+<!-- {% endif %} -->
+</td>
+</tr>
+</table>
+<table ce=
+llpadding=3D"0" cellspacing=3D"0" border=3D"0" align=3D"center" width=3D"64=
+0" style=3D"max-width: 640px; width: 100%;">
+<tr class=3D"ml-hide-brandin=
+g">
+<td height=3D"40" style=3D"line-height: 40px;"></td>
+</tr>
+<tr cl=
+ass=3D"ml-hide-branding">
+<td align=3D"center" style=3D"text-align:center=
+;">
+<a href=3D"https://www.mailalloy.com/campaigns/gh0824ocb/track-url/63=
+5cbdfe0f880/c64419b43387098e44e6c3f9f658ff03f5d833e0" target=3D"_blank" sty=
+le=3D"text-decoration:none;">
+<img width=3D"49" height=3D"45" border=3D"0=
+" alt=3D"Refonte Learning" src=3D"https://www.mailalloy.com/static/social/r=
+efonte-logo.png" style=3D"display:block;margin:0 auto 6px auto;border:0;out=
+line:none;">
+<div style=3D"font-family:'Inter',Arial,sans-serif;font-size=
+:14px;font-weight:700;color:#2CB191;letter-spacing:0.2px;text-align:center;=
+line-height:1;">Refonte&nbsp;&nbsp;Learning</div>
+</a>
+</td>
+</tr>
+=
+<tr class=3D"ml-hide-branding">
+<td height=3D"40" style=3D"line-height: 4=
+0px;"></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<!----=
+><img width=3D"1" height=3D"1" src=3D"https://www.mailalloy.com/campaigns/g=
+h0824ocb/track-opening/635cbdfe0f880" alt=3D"" />
+</body>
+</html>
+
+--_=_swift_1787581342_447a7f19f32d3f833e80af89766549d4_=_--
+

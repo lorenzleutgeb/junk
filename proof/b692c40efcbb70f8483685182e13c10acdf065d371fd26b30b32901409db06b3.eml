@@ -1,0 +1,998 @@
+Return-Path: <noreply@forv-177a0.firebaseapp.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy1.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id UCwcAwfnNmlHRgAAvAYmHA
+	(envelope-from <noreply@forv-177a0.firebaseapp.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Mon, 08 Dec 2025 15:56:07 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=kOG4i0bs;
+	spf=pass (aspmx1.migadu.com: domain of noreply@forv-177a0.firebaseapp.com designates 2607:f8b0:4864:20::745 as permitted sender) smtp.mailfrom=noreply@forv-177a0.firebaseapp.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1765205767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=63V0CB2OGqdTmC2/pP+PV33CYPzBjaOYM6FkZloJXz4=;
+	b=swVtWjN3TK6IpNgXGrBeOK41ZbdzpmZ0CNoNCFA2E46gaW3gexvmlcGrvd3JVbBkLr0A0p
+	kHG+mNFIpG5UquBroygQi7TymArDwhwIzQLKsJgo5zPJ5BRAUyKYQOXlSbeaoZ4Yh57pGA
+	elYpXQ1cQwu1t9PrjRrHCIqlceudHhJWqVtLBLV0zG45L4111ewoLeXIiqAjYrXnPWPCXu
+	kXWY+rkm8S3kBEXGcuxlboBXJzuk61vObuPhXNYCfMn4lX1i+6H7F2CyzasC6ZffXebz5r
+	2hgf94XclBzFcycaVoq9zXlQxEQ9A5EB1PE7oaFQBfhpxKIFce87MzT6w0oijA==
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1765205767; a=rsa-sha256;
+	cv=none;
+	b=UiBd4yGo1BLPuNXsizy/SLWc8zLj3KZynCLqLgYSwHSqsGUpmgHVRP1jfVtQzqMS4jlaS0
+	+YIwubkGAfdNecFXffXlCSVs4YEmgg8nYrgo1OtTtseSBjmQ05vzvZvSSkR3qoAyu7ILeo
+	wBjc/YRiqv2qODPMyMdtSGguBqaO6Azvm14UBXHPcgu8Ogi3usASTag1vqwVateSAqxB7I
+	yexnDYLOwictQRJciJjNS/1LrohFtMD+ZJxJABTVQhDQjRNSFIje5yydk35ezlpHCa7dIf
+	ITBN6Q6zCFuPM00q8bWwYBIRBYmj+ENoCFDR6C/ybpNR8R56bH1QsI3Y9SnU2w==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=kOG4i0bs;
+	spf=pass (aspmx1.migadu.com: domain of noreply@forv-177a0.firebaseapp.com designates 2607:f8b0:4864:20::745 as permitted sender) smtp.mailfrom=noreply@forv-177a0.firebaseapp.com;
+	dmarc=none
+Received: from mail-qk1-x745.google.com (mail-qk1-x745.google.com [IPv6:2607:f8b0:4864:20::745])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 9D2777E0AE
+	for <kontakt@htlwienwest-alumni.at>; Mon, 08 Dec 2025 14:56:05 +0000 (UTC)
+Received: by mail-qk1-x745.google.com with SMTP id af79cd13be357-8b2ea3d12fcso991438685a.0
+        for <kontakt@htlwienwest-alumni.at>; Mon, 08 Dec 2025 06:56:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=firebaseapp.com; s=20230601; t=1765205764; x=1765810564; darn=htlwienwest-alumni.at;
+        h=to:from:subject:date:message-id:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=63V0CB2OGqdTmC2/pP+PV33CYPzBjaOYM6FkZloJXz4=;
+        b=kOG4i0bs6vx0MDrQf6Eim4Hk/+CpDNazWJrkkZkGpYvu/1F6n+U90lU3exeP+XJxeX
+         UdJ28YVFZasG3ODuJ7+gZ0rHPTH5vTemabH33VKjxWAQGXCnad2bT6N5UHdEBQ0rIdxy
+         P8FH/30ED5sRJ6g305I/Gc20imTONyQIykP87wbuHO4m7Hd7xq72E+C1aNauH+E3zVMi
+         GKaz5i8Y/bmTRxQ9Ka8xiBdFJsMvyxDfH6qz1SdirfBhPB2AeGiseBCjv5U1aiuQaZGa
+         zXCMPbSczJE4DZBu6AC2M6D/kT4kql+s5H6uZ9aRiXVNTlX9iNmzKybNzT2h73yulR3t
+         x+Bw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1765205764; x=1765810564;
+        h=to:from:subject:date:message-id:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=63V0CB2OGqdTmC2/pP+PV33CYPzBjaOYM6FkZloJXz4=;
+        b=EMpGQWIWPs0P26jPkv11Ka3YSzOgwbQoexRxwL48avabYLRrmj65d0+r8nhWsbTGW8
+         eUF1N8REUvQdRUBvds79xU9VPyue+mPwmR4Apgqf6EzcvPZuN8HMi6uHjGZAq/IRwz2H
+         apr4MtlqudawoT2nLMMDGmwZwnkpfa7Gpem+uaByUynWuaUZebFlXKOJ6szuL8gH+9wc
+         IoMuTsAu9owYn56/884oG1wwcQxEUQz/RvsF0eMoMfSuBNUo2dpchi9k6cH0GqgRvGF5
+         OYyTYcCfCeldRncwRByo5mbL2uTRwysPeOPWXpgnVbRg0xenvDt9RC8/vZN67DsQdZHV
+         h8Eg==
+X-Gm-Message-State: AOJu0YykEdZJNH7ywybb2ixBsmqnPkvlwciB21mzvMG1JphEoKnuYyUQ
+	fu1rqWxy8qcrQpG1VCFQ4fd8O9HKaKJhADeg7AvwzF12OC8XYZjwOdmjE+kKF0i47/ElX8A++0y
+	DueOsyjXr1g==
+X-Google-Smtp-Source: AGHT+IEJw0h9PTU5qQj/FcA+hjdfQlZUhKK2+BcNad3iHvVfMmHR4QGnsMv8uSIDxPttgV3zYjnWibWnqYHmR1Q=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6122:1828:b0:54a:9e02:f9c2 with SMTP id
+ 71dfb90a1353d-55e8458fa1amr1978518e0c.6.1765205275188; Mon, 08 Dec 2025
+ 06:47:55 -0800 (PST)
+Message-ID: <000000000000622013064571e1c1@google.com>
+Date: Mon, 08 Dec 2025 14:47:55 +0000
+Subject: =?UTF-8?Q?Neuer_Kauf_und_Bezahlung_=C3=BCber_Ihr_Konto_?=
+From: noreply <noreply@forv-177a0.firebaseapp.com>
+To: kontakt@htlwienwest-alumni.at
+Content-Type: multipart/alternative; boundary="000000000000622007064571e1be"
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 6.96
+X-Spam-Score: 6.96
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Queue-Id: 9D2777E0AE
+X-TUID: +NI7+MRLRJ4D
+
+--000000000000622007064571e1be
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+TmV1ZXIgS2F1ZiDDvGJlciBJaHIgS29udG8gZ2V0w6R0aWd0IQ0KDQpIYWxsbywNCg0Kdm9yIGt1
+cnplbSB3dXJkZSDDvGJlciBJaHIgUGF5UGFsLUtvbnRvIGVpbiBLYXVmIGdldMOkdGlndC4gRGll
+IFRyYW5zYWt0aW9uICANCnd1cmRlIGF1cyBTaWNoZXJoZWl0c2dyw7xuZGVuIGdlc3BlcnJ0LiBX
+ZW5uIFNpZSBkaWVzZW4gS2F1ZiBnZXTDpHRpZ3QgaGFiZW4sICANCmlnbm9yaWVyZW4gU2llIGRp
+ZXNlIEUtTWFpbCBiaXR0ZS4NCg0KQW5kZXJuZmFsbHMgbcO8c3NlbiBTaWUgc2ljaCB1bWdlaGVu
+ZCBpbiBJaHIgS29udG8gZWlubG9nZ2VuIHVuZCBkaWUgIA0KVHJhbnNha3Rpb24gYmVzdMOkdGln
+ZW4uDQoNCkhpZXIgYW5tZWxkZW4NCg0KwqkgMjAyNSBQYXlQYWwg4oCTIEt1bmRlbnNlcnZpY2UN
+Cg0KDQpTaWUgaGFiZW4gZGllc2UgRS1NYWlsIGVyaGFsdGVuLCB3ZWlsIFNpZSB6dXZvciBJaHJl
+IEUtTWFpbC1BZHJlc3NlICANCmFuZ2VnZWJlbiBoYWJlbiwgdW0gQmVuYWNocmljaHRpZ3VuZ2Vu
+IHp1IGVyaGFsdGVuLCB3ZW5uIG5ldWUgVXBkYXRlcyAgDQp2ZXLDtmZmZW50bGljaHQgd2VyZGVu
+Lg0KDQoNCi4uDQpodHRwczovL2ZvcnYtMTc3YTAuZmlyZWJhc2VhcHAuY29tL19fL2F1dGgvYWN0
+aW9uP21vZGU9cmVzZXRQYXNzd29yZCZvb2JDb2RlPTQ3bV90V1FFRFNkVHJuMGZMNUZSb3V4emVR
+YjdlUFltb1dZSnRGdllTeVVBQUFHYV9tN3hQUSZhcGlLZXk9QUl6YVN5QVJfaUNFSGplbDlPaTFR
+VFZpWFRNVG1SS1VLaGQtaWdBJmxhbmc9ZW4NCg==
+--000000000000622007064571e1be
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+	<title></title>
+</head>
+<body>
+<div style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-tran=
+slate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-=
+y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pi=
+nch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-posi=
+tion: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ord=
+inal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ;=
+ --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; -=
+-tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-s=
+hadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw=
+-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: =
+; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw=
+-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightnes=
+s: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue=
+-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-s=
+aturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout:=
+ ; --tw-contain-paint: ; --tw-contain-style: ; border: 1px solid rgb(220, 2=
+27, 239); box-sizing: border-box; color: rgb(9, 3, 18); font-size: 16px; fo=
+nt-family: Helvetica, Arial, sans-serif; max-width: 480px; margin: auto; pa=
+dding: 20px; background: rgb(255, 255, 255); border-radius: 8px;">
+<h2 style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-trans=
+late-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y=
+: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pin=
+ch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-posit=
+ion: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordi=
+nal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; =
+--tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --=
+tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-sh=
+adow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-=
+shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ;=
+ --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-=
+sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness=
+: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-=
+rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-sa=
+turate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: =
+; --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, 22=
+9, 235); box-sizing: border-box; font-size: 20px; margin: 0px 0px 15px; let=
+ter-spacing: -0.025em; line-height: 2.25rem; color: rgb(13, 30, 64); text-a=
+lign: center;">Neuer Kauf &uuml;ber Ihr Konto get&auml;tigt!</h2>
+
+<p style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-transl=
+ate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y:=
+ 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinc=
+h-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-positi=
+on: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordin=
+al: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; -=
+-tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --t=
+w-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-sha=
+dow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-s=
+hadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; =
+--tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-s=
+epia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness:=
+ ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-r=
+otate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-sat=
+urate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ;=
+ --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, 229=
+, 235); box-sizing: border-box; margin: 0px;"><span style=3D"font-family:ge=
+orgia,serif;"><span style=3D"font-size:14px;">Hallo,</span></span></p>
+
+<p><span style=3D"font-family:georgia,serif;"><span style=3D"font-size:14px=
+;">vor kurzem wurde &uuml;ber Ihr PayPal-Konto ein Kauf get&auml;tigt. Die =
+Transaktion wurde aus Sicherheitsgr&uuml;nden gesperrt. Wenn Sie diesen Kau=
+f get&auml;tigt haben, ignorieren Sie diese E-Mail bitte. </span></span></p=
+>
+
+<p><span style=3D"font-family:georgia,serif;"><span style=3D"font-size:14px=
+;">Andernfalls m&uuml;ssen Sie sich umgehend in Ihr Konto einloggen und die=
+ Transaktion best&auml;tigen.</span></span></p>
+
+<div style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-tran=
+slate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-=
+y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pi=
+nch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-posi=
+tion: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ord=
+inal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ;=
+ --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; -=
+-tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-s=
+hadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw=
+-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: =
+; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw=
+-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightnes=
+s: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue=
+-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-s=
+aturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout:=
+ ; --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, 2=
+29, 235); box-sizing: border-box; text-align: center; margin: 25px 0px;"><s=
+trong><span style=3D"font-family:georgia,serif;"><a href=3D"https://gtly.li=
+nk/try2023" rel=3D"noopener noreferrer" style=3D"--tw-border-spacing-x: 0; =
+--tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-ro=
+tate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; =
+--tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness:=
+ proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --=
+tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeri=
+c-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inse=
+t: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-c=
+olor: #3b82f680; --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 =
+#0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ;=
+ --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; -=
+-tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backd=
+rop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-back=
+drop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-=
+backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-c=
+ontain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-st=
+yle: ; border: 0px solid rgb(231, 229, 235); box-sizing: border-box; color:=
+ white; text-decoration-line: none; text-decoration-thickness: inherit; tex=
+t-decoration-style: inherit; text-decoration-color: inherit; display: inlin=
+e-block; width: 384px; padding: 15px 0px; background: rgb(31, 79, 178); fon=
+t-weight: bold; border-radius: 29px;" target=3D"_blank">Hier anmelden</a></=
+span></strong></div>
+
+<p style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-transl=
+ate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y:=
+ 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinc=
+h-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-positi=
+on: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordin=
+al: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; -=
+-tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --t=
+w-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-sha=
+dow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-s=
+hadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; =
+--tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-s=
+epia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness:=
+ ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-r=
+otate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-sat=
+urate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ;=
+ --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, 229=
+, 235); box-sizing: border-box; margin: 10px 0px 0px; font-size: 12px; colo=
+r: rgb(108, 122, 153); text-align: center;"><span style=3D"font-family:geor=
+gia,serif;">&copy; 2025 PayPal &ndash;</span> Kundenservice</p>
+</div>
+
+<p style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-transl=
+ate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y:=
+ 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinc=
+h-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-positi=
+on: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordin=
+al: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; -=
+-tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --t=
+w-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-sha=
+dow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-s=
+hadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; =
+--tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-s=
+epia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness:=
+ ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-r=
+otate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-sat=
+urate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ;=
+ --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, 229=
+, 235); box-sizing: border-box; margin: 0px; color: rgb(9, 3, 18); font-siz=
+e: 16px; background-color: rgb(255, 255, 255); font-family: Helvetica, Aria=
+l, sans-serif;">&nbsp;</p>
+
+<p style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-transl=
+ate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y:=
+ 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinc=
+h-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-positi=
+on: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordin=
+al: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; -=
+-tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --t=
+w-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-sha=
+dow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-s=
+hadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; =
+--tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-s=
+epia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness:=
+ ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-r=
+otate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-sat=
+urate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ;=
+ --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, 229=
+, 235); box-sizing: border-box; margin: 0px; color: rgb(9, 3, 18); font-siz=
+e: 16px; background-color: rgb(255, 255, 255); font-family: Helvetica, Aria=
+l, sans-serif; text-align: center;"><span style=3D"font-family:georgia,seri=
+f;"><span style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw=
+-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-=
+skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --=
+tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from=
+-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --t=
+w-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spaci=
+ng: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0=
+px; --tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-off=
+set-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000;=
+ --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contr=
+ast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ;=
+ --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brig=
+htness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdro=
+p-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backd=
+rop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-la=
+yout: ; --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(2=
+31, 229, 235); box-sizing: border-box; font-size: 12px;">Sie haben diese E-=
+Mail erhalten, weil Sie zuvor Ihre E-Mail-Adresse angegeben haben, um Benac=
+hrichtigungen zu erhalten, wenn neue Updates ver&ouml;ffentlicht werden.</s=
+pan></span></p>
+
+<p style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-transl=
+ate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y:=
+ 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinc=
+h-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-positi=
+on: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordin=
+al: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; -=
+-tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --t=
+w-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-sha=
+dow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-s=
+hadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; =
+--tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-s=
+epia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness:=
+ ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-r=
+otate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-sat=
+urate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ;=
+ --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, 229=
+, 235); box-sizing: border-box; margin: 0px; color: rgb(9, 3, 18); font-siz=
+e: 16px; background-color: rgb(255, 255, 255); font-family: Helvetica, Aria=
+l, sans-serif;">&nbsp;</p>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" st=
+yle=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x=
+: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; -=
+-tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoo=
+m: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ;=
+ --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ;=
+ --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-n=
+umeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-rin=
+g-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-shadow: =
+0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow=
+-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-=
+grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia:=
+ ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --=
+tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate=
+: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate=
+: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw=
+-contain-paint: ; --tw-contain-style: ; border-width: 0px; border-style: so=
+lid; border-color: inherit; border-image: initial; border-collapse: collaps=
+e; text-indent: 0px; font-size: 16px; background-color: rgb(255, 255, 255);=
+ font-family: Helvetica, Arial, sans-serif; width: 600px; min-width: 600px;=
+" width=3D"600">
+	<tbody style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-t=
+ranslate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-sk=
+ew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw=
+-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-p=
+osition: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-=
+ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing=
+: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px=
+; --tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offse=
+t-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; -=
+-tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contras=
+t: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; -=
+-tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-bright=
+ness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-=
+hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdro=
+p-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layo=
+ut: ; --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231=
+, 229, 235); box-sizing: border-box;">
+		<tr style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-tra=
+nslate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew=
+-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-p=
+inch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-pos=
+ition: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-or=
+dinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: =
+; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; =
+--tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-=
+shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --t=
+w-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast:=
+ ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --t=
+w-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightne=
+ss: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hu=
+e-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-=
+saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout=
+: ; --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, =
+229, 235); box-sizing: border-box;">
+			<td height=3D"20" style=3D"--tw-border-spacing-x: 0; --tw-border-spacing=
+-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-=
+x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-=
+pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gr=
+adient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-posi=
+tion: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-nu=
+meric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offs=
+et-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --=
+tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow:=
+ 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ;=
+ --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-=
+saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-ba=
+ckdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; -=
+-tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ;=
+ --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw=
+-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border: 0px =
+solid rgb(231, 229, 235); box-sizing: border-box; text-align: center;">&nbs=
+p;</td>
+		</tr>
+		<tr style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-tra=
+nslate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew=
+-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-p=
+inch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-pos=
+ition: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-or=
+dinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: =
+; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; =
+--tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-=
+shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --t=
+w-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast:=
+ ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --t=
+w-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightne=
+ss: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hu=
+e-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-=
+saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout=
+: ; --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, =
+229, 235); box-sizing: border-box;">
+			<td align=3D"center" style=3D"--tw-border-spacing-x: 0; --tw-border-spac=
+ing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-sk=
+ew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --=
+tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw=
+-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-p=
+osition: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw=
+-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-o=
+ffset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680;=
+ --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shad=
+ow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness=
+: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --=
+tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw=
+-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: =
+; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity=
+: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; -=
+-tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border: 0=
+px solid rgb(231, 229, 235); box-sizing: border-box;">
+			<p style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-tra=
+nslate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew=
+-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-p=
+inch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-pos=
+ition: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-or=
+dinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: =
+; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; =
+--tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-=
+shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --t=
+w-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast:=
+ ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --t=
+w-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightne=
+ss: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hu=
+e-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-=
+saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout=
+: ; --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, =
+229, 235); box-sizing: border-box; margin: 0px;">&nbsp;</p>
+			<span style=3D"font-family:georgia,serif;"><span style=3D"--tw-border-sp=
+acing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y=
+: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-=
+scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap=
+-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-po=
+sition: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ;=
+ --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --=
+tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff;=
+ --tw-ring-color: #3b82f680; --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-=
+shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; =
+--tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue=
+-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: =
+; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast:=
+ ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-inv=
+ert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sep=
+ia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --t=
+w-contain-style: ; border: 0px solid rgb(231, 229, 235); box-sizing: border=
+-box; font-size: 12px;"><img alt=3D"" src=3D"https://t3.ftcdn.net/jpg/05/10=
+/88/82/360_F_510888200_EentlrpDCeyf2L5FZEeSfgYaeiZ80qAU.jpg" style=3D"--tw-=
+border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-tr=
+anslate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x:=
+ 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-sc=
+roll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradie=
+nt-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashe=
+d-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fract=
+ion: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-col=
+or: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-shadow: 0 0 #0000; -=
+-tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 =
+0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ;=
+ --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop=
+-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-=
+contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-bac=
+kdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-bac=
+kdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-pai=
+nt: ; --tw-contain-style: ; border: 0px solid rgb(231, 229, 235); box-sizin=
+g: border-box; display: block; vertical-align: middle; height: 22px; max-wi=
+dth: 100%; width: 22px;" /></span></span></td>
+		</tr>
+		<tr style=3D"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-tra=
+nslate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew=
+-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-p=
+inch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-pos=
+ition: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-or=
+dinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: =
+; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; =
+--tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --tw-ring-offset-=
+shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --t=
+w-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast:=
+ ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --t=
+w-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightne=
+ss: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hu=
+e-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-=
+saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout=
+: ; --tw-contain-paint: ; --tw-contain-style: ; border: 0px solid rgb(231, =
+229, 235); box-sizing: border-box;">
+			<td height=3D"20" style=3D"--tw-border-spacing-x: 0; --tw-border-spacing=
+-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-=
+x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-=
+pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gr=
+adient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-posi=
+tion: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-nu=
+meric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offs=
+et-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: #3b82f680; --=
+tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow:=
+ 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ;=
+ --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-=
+saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-ba=
+ckdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; -=
+-tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ;=
+ --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw=
+-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; border: 0px =
+solid rgb(231, 229, 235); box-sizing: border-box; text-align: center;">&nbs=
+p;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>..<br />
+https://forv-177a0.firebaseapp.com/__/auth/action?mode=3DresetPassword&amp;=
+oobCode=3D47m_tWQEDSdTrn0fL5FRouxzeQb7ePYmoWYJtFvYSyUAAAGa_m7xPQ&amp;apiKey=
+=3DAIzaSyAR_iCEHjel9Oi1QTViXTMTmRKUKhd-igA&amp;lang=3Den</p>
+</body>
+</html>
+
+--000000000000622007064571e1be--

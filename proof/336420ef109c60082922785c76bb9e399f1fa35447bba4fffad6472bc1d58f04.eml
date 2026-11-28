@@ -1,0 +1,393 @@
+Return-Path: <bounce@esn-press.org>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id KGpzGCR+OGqSoQAAePqFYg
+	(envelope-from <bounce@esn-press.org>)
+	for <lorenz@leutgeb.xyz>; Mon, 22 Jun 2026 02:13:24 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from s5.esn-press.org (15.235.122.2)
+	by mizu0.migadu.com with ESMTPS id 09d07ce811826b7f;
+	Mon, 22 Jun 2026 00:13:24 +0000
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1782087204; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=7BubmTEOhYG5gjJ0JNTfYp54b2WstcL6Y5XLhlrBreQ=;
+	b=qZV3hmtxiEQUIju/+T/LR8v0JKzyqkjN7hIiEJw/toJMrbe1ktplhpclBEKbyx9hr0+pRq
+	ThLDnjm1AZhDJc61wp62b0TtUEojtivE4Y+IgHqoBDE7JKES2k+zu8vHdW0QxYikY03clw
+	2CzjBtj92vaqbch0HvPPN3W1P3m70gY=
+X-Migadu-Country: FR
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1782087204; a=rsa-sha256; cv=none;
+	b=D57UcDjGofJQzzktQP+z3+Of54bjSIPEkNTKVmObykPEJlDsdOq4W6Q9qZOh/3k71hs9UJ
+	E6dahlDxD7yQlgrMkjIKXCuxG/xlWjz3nV318J4LlIvSfOXGk+zFhy5cvgHhbgAtKtC8N1
+	dxXNBT7Zlgc+WCURkdzjoTHOZgJViUo=
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 9.18
+X-Spam-Score: 9.18
+X-Migadu-Flow: FLOW_IN
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=esn-press.org header.s=mail header.b=Qfwt6Ew0;
+	spf=pass (mx13.migadu.com: domain of bounce@esn-press.org designates 15.235.122.2 as permitted sender) smtp.mailfrom=bounce@esn-press.org;
+	dmarc=pass (policy=none) header.from=esn-press.org
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=esn-press.org header.s=mail header.b=Qfwt6Ew0;
+	spf=pass (mx13.migadu.com: domain of bounce@esn-press.org designates 15.235.122.2 as permitted sender) smtp.mailfrom=bounce@esn-press.org;
+	dmarc=pass (policy=none) header.from=esn-press.org
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=mail; d=esn-press.org;
+ h=Message-ID:Date:Subject:From:Reply-To:To:MIME-Version:Content-Type:
+ List-Unsubscribe:List-Id; i=admin@esn-press.org;
+ bh=7BubmTEOhYG5gjJ0JNTfYp54b2WstcL6Y5XLhlrBreQ=;
+ b=Qfwt6Ew0HrGA6B3JseVLFDnmUkDu2bjq+5c9bc2pmUe0vBfOCqn6u0MvarkJdT3yaaiXqes/Q4Qg
+   iiJChBaJebw6jmdvj9AdPEbf9DZIraAzQUKrSSFaxpob9q8AZDyhR6DijgZg+gNwU+nRIfTFiLYk
+   LVd8LLkpi9hZY2c6OKjw2Ici1cD+NZuPN0oLXELnZ2UxQ2eR5uj2Thm8+WezHQVgW7RJ09I7AmSY
+   hQoJJn62VSu2oXAE/Uv8AWVDwEHhzyu+ncS/Z9aYam5u0l0vs6MIDoNG3CfglBTIHRZ/KF0kg8t4
+   7SSFAzSNxq4ZGZI8Im9q6acEb+CZCK/qrDlqsg==
+Return-Path: <bounce@esn-press.org>
+Message-ID: <aac99c1eef8c4c1e9768dd2d225718d87ff85579@esn-press.org>
+Date: Mon, 22 Jun 2026 00:13:21 +0000
+Subject: Session Chair Invitation | Springer (Scopus/EI) Publication |
+ ICONS2026
+From: ICONS2026 Organizing Committee <admin@esn-press.org>
+Reply-To: ICONS2026 Organizing Committee <isdtde@mail.ntua.gr>
+To: "lorenz@leutgeb.xyz" <lorenz@leutgeb.xyz>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1782087201_14905acfae7ec9bfb841cc3df02fac83_=_"
+X-Report-Abuse: https://server.esn-press.org/index.php/campaigns/zo332v15c407f/report-abuse/as206rthm8706/mh750f1zhy3d1
+X-EBS: https://server.esn-press.org/index.php/lists/block-address
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://server.esn-press.org/index.php/lists/as206rthm8706/unsubscribe/mh750f1zhy3d1/zo332v15c407f?source=email-client-unsubscribe-button>,
+ <mailto:isdtde@mail.ntua.gr?subject=Campaign-Uid%3Azo332v15c407f%20%2F%20Subscriber-Uid%3Amh750f1zhy3d1%20-%20Unsubscribe%20request&body=Please%20unsubscribe%20me%21>
+List-Id: EXEPT_edu_gmail_com #2 <as206rthm8706.list-id.server.esn-press.org>
+Feedback-ID: zo332v15c407f:mh750f1zhy3d1:as206rthm8706:tt405ssed17b6
+X-TUID: KBtpopBnuJK9
+
+
+--_=_swift_1782087201_14905acfae7ec9bfb841cc3df02fac83_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Dear Prof. Dr. L. Leutgeb,
+
+Following several requests from prospective=
+ authors, we are pleased to
+inform you that the ABSTRACT SUBMISSION DEADL=
+INE HAS BEEN EXTENDED
+UNTIL 3 JULY 2026, which is also the final deadline=
+ for completing
+registration and payment.
+
+This is a kind reminder. I=
+n recognition of your contributions and
+expertise, we are pleased to INVI=
+TE YOU TO SERVE AS A SESSION CHAIR
+and to submit your latest research to =
+the International CONferences in
+computational science and engineering fo=
+r Society 2026 (ICONS2026) =E2=80=94
+a hybrid event hosted by the NATIONA=
+L TECHNICAL UNIVERSITY OF ATHENS
+(NTUA).
+ICONS2026 is a multi-conferenc=
+e platform featuring six co-hosted,
+multidisciplinary conferences:=20
+
+=
+ =09* INTELIA2026 =E2=80=93 1st International Conference on Leadership in A=
+I
+ =09* OPTARCH2026 =E2=80=93 4th International Conference on Optimizatio=
+n
+Driven Architectural Design
+ =09* APEX2026 =E2=80=93 1st Internationa=
+l Conference on Advanced
+comPutational mEthods for data-Informed analysis=
+ & multiphysiX Design
+ =09* DiGiCES2026 =E2=80=93 2nd International Confe=
+rence on Digital Tools in
+Construction for Efficiency and Sustainability=
+
+ =09* MEDISCOPE2026 =E2=80=93 1st International Conference on Modeling,=
+
+Engineering & Data In Simulation and COmputation for PErsonalized
+Medi=
+cine
+ =09* AGORA2026 =E2=80=93 1st International Conference & Global Gath=
+ering on
+Organizational Research & Administration
+
+=F0=9F=93=9A Stron=
+g publication record =E2=80=93 All accepted papers will be
+published in S=
+PRINGER, indexed in SCOPUS AND EI COMPENDEX, and
+submitted to Web of Scie=
+nce.
+
+Explore our previous ICDTDE2024 proceedings:
+
+OPT-ii2024 =
+=E2=80=93 2nd Conference on Engineering, Applied Sciences &
+Optimization=
+
+=F0=9F=94=B9 2024 Proceedings (SpringerLink)
+[https://server.esn-press=
+.org/index.php/campaigns/zo332v15c407f/track-url/mh750f1zhy3d1/1806fa0d0397=
+09a46dac6fa0c3285ceed2de71ed]
+
+ADDOPT2024 =E2=80=93 1st International C=
+onference on ADDitively Manufactured
+OPTimized Structures
+=F0=9F=94=
+=B9 2024 Proceedings (SpringerLink)
+[https://server.esn-press.org/index.p=
+hp/campaigns/zo332v15c407f/track-url/mh750f1zhy3d1/62e8a6fdde9130ebd11ef14b=
+00cfe78d4bfba621]
+
+The Springer pre-publication announcement of the rec=
+ent ICDTDE2025
+conferences is now available (to be published in June 2026=
+):
+
+OPT-iii2025: SpringerLink Proceedings
+[https://server.esn-press.o=
+rg/index.php/campaigns/zo332v15c407f/track-url/mh750f1zhy3d1/f894ea78766525=
+3ddc1b12391b18cef4060104ee]
+ADDOPT2025: SpringerLink Proceedings
+[https=
+://server.esn-press.org/index.php/campaigns/zo332v15c407f/track-url/mh750f1=
+zhy3d1/8bddaac7ca033c62f457fd9bc3ed3dd575f25ae8]
+OPTARCH2025: SpringerLin=
+k Proceedings
+[https://server.esn-press.org/index.php/campaigns/zo332v15c=
+407f/track-url/mh750f1zhy3d1/3c5fa4ac5c9769c5b0bff10bd98af0036e043f77]
+Di=
+GiCES2025: SpringerLink Proceedings
+[https://server.esn-press.org/index.p=
+hp/campaigns/zo332v15c407f/track-url/mh750f1zhy3d1/12cbc22a8d8af655e76fb271=
+1df9ba41b98160a7]
+
+=F0=9F=93=85 Key Dates
+
+Extended Abstract Deadli=
+ne: 3 July 2026
+Final Registration / Payment Deadline: 3 July 2026
+Full=
+ (8-page) Paper Deadline: 7 September 2026
+Conference Dates: 16=E2=80=
+=9318 July 2026
+
+=F0=9F=8E=93 Invitation to Serve as a Session Chair
+=
+
+Please log in to the submission system using your email and select
+=
+=E2=80=9CYes=E2=80=9D to accept the Session Chair invitation while submitti=
+ng your
+contribution.
+
+As a Session Chair, you are encouraged to coor=
+dinate submissions from
+your academic network. Please note that AT LEAST =
+THREE ACCEPTED AND
+REGISTERED PAPERS ARE REQUIRED in order to secure a Se=
+ssion Chair
+assignment.
+
+Session Chairs will receive:
+
+=E2=9C=
+=94 An official Session Chair Certificate of Contribution, along with
+Pre=
+senter and Contributor Certificates.
+=E2=9C=94 Free membership in the Int=
+ernational Society for Digital
+Technology Driven Engineering
+[https://s=
+erver.esn-press.org/index.php/campaigns/zo332v15c407f/track-url/mh750f1zhy3=
+d1/43d4719e7bc0451e2e5534c40b567211d3b26584]
+=E2=9C=94=C2=A0Free access t=
+o all sessions across all co-hosted conferences.
+=E2=9C=94=C2=A0Inclusi i=
+n the scientific programme, subject to the required
+number of registered =
+paperson.
+=E2=9C=94 Scopus Publication and Book of Abstracts (ISSN).
+=
+
+=F0=9F=93=A8 Submit your paper and secure your slot now: REGISTER HERE=
+
+[https://server.esn-press.org/index.php/campaigns/zo332v15c407f/track-ur=
+l/mh750f1zhy3d1/07dab4ced30ef6d35349f46e1973c5554e2ddeeb]
+=E2=9C=94 Prese=
+ntations may be live or pre-recorded
+=E2=9C=94 Free access to all session=
+s across all co-hosted conferences
+=F0=9F=8C=90 More info: ICONS2026 Conf=
+erence Website
+[https://server.esn-press.org/index.php/campaigns/zo332v15=
+c407f/track-url/mh750f1zhy3d1/d52c5f0e590ccd9a79bccf91421b4a6d6895bdaf]
+=
+
+We sincerely look forward to your valuable contribution and would be
+h=
+onored to have you chair a session at ICONS2026.
+
+Best regards,
+Organ=
+izing Committee
+=F0=9F=93=A7 isdtde@mail.ntua.gr
+[https://server.esn-pr=
+ess.org/index.php/campaigns/zo332v15c407f/track-url/mh750f1zhy3d1/98cd4154c=
+0c0e7cceff41eb7b4389aa38e31ac57]
+
+Unsubscribe
+[https://server.esn-pre=
+ss.org/index.php/campaigns/zo332v15c407f/track-url/mh750f1zhy3d1/245d964bcf=
+0fcf9da98e370c3d651b3c41cab47c]
+
+--_=_swift_1782087201_14905acfae7ec9bfb841cc3df02fac83_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html>
+<head><meta charset=3D"utf-8"/>
+=09<title>Session Chair Invitation | Springer (Scopus/EI) Publication | ICO=
+NS2026</title>
+</head>
+<body>
+<p>Dear Prof. Dr. L. Leutgeb,<br />
+<br />
+Following several requests from prospective authors, we are pleased to info=
+rm you that the <strong data-end=3D"580" data-start=3D"512">Abstract Submis=
+sion Deadline has been extended until 3 July 2026</strong>, which is also t=
+he final deadline for completing registration and payment.</p>
+
+<p>This is a kind reminder. In recognition of your contributions and expert=
+ise, we are pleased to <strong>invite you to serve as a Session Chair</stro=
+ng> and to submit your latest research to the International CONferences in =
+computational science and engineering for Society 2026 (<strong>ICONS2026</=
+strong>) =E2=80=94 a hybrid event hosted by the <strong>National Technical =
+University of Athens (NTUA)</strong>.</p>
+ICONS2026 is a multi-conference platform featuring six co-hosted, multidisc=
+iplinary conferences:
+
+<ul>
+=09<li>INTELIA2026 =E2=80=93 1st International Conference on Leadership in =
+AI</li>
+=09<li>OPTARCH2026 =E2=80=93 4th International Conference on Optimization D=
+riven Architectural Design</li>
+=09<li>APEX2026 =E2=80=93 1st International Conference on Advanced comPutat=
+ional mEthods for data-Informed analysis & multiphysiX Design</li>
+=09<li>DiGiCES2026 =E2=80=93 2nd International Conference on Digital Tools =
+in Construction for Efficiency and Sustainability</li>
+=09<li>MEDISCOPE2026 =E2=80=93 1st International Conference on Modeling, En=
+gineering & Data In Simulation and COmputation for PErsonalized Medicine</l=
+i>
+=09<li>AGORA2026 =E2=80=93 1st International Conference & Global Gathering =
+on Organizational Research & Administration</li>
+</ul>
+
+<p>&#x1f4da; Strong publication record =E2=80=93 All accepted papers will b=
+e published in <strong>Springer</strong>, indexed in <strong>Scopus and EI =
+Compendex</strong>, and submitted to Web of Science.</p>
+
+<p>Explore our previous ICDTDE2024 proceedings:</p>
+
+<p>OPT-ii2024 =E2=80=93 2nd Conference on Engineering, Applied Sciences & O=
+ptimization<br />
+&#x1f539; <a href=3D"https://server.esn-press.org/index.php/campaigns/zo332=
+v15c407f/track-url/mh750f1zhy3d1/1806fa0d039709a46dac6fa0c3285ceed2de71ed">=
+2024 Proceedings (SpringerLink)</a></p>
+
+<p>ADDOPT2024 =E2=80=93 1st International Conference on ADDitively Manufact=
+ured OPTimized Structures<br />
+&#x1f539; <a href=3D"https://server.esn-press.org/index.php/campaigns/zo332=
+v15c407f/track-url/mh750f1zhy3d1/62e8a6fdde9130ebd11ef14b00cfe78d4bfba621">=
+2024 Proceedings (SpringerLink)</a></p>
+
+<p>The Springer pre-publication announcement of the recent ICDTDE2025 confe=
+rences is now available (to be published in June 2026):</p>
+
+<p>OPT-iii2025: <a href=3D"https://server.esn-press.org/index.php/campaigns=
+/zo332v15c407f/track-url/mh750f1zhy3d1/f894ea787665253ddc1b12391b18cef40601=
+04ee">SpringerLink Proceedings</a><br />
+ADDOPT2025: <a href=3D"https://server.esn-press.org/index.php/campaigns/zo3=
+32v15c407f/track-url/mh750f1zhy3d1/8bddaac7ca033c62f457fd9bc3ed3dd575f25ae8=
+">SpringerLink Proceedings</a><br />
+OPTARCH2025: <a href=3D"https://server.esn-press.org/index.php/campaigns/zo=
+332v15c407f/track-url/mh750f1zhy3d1/3c5fa4ac5c9769c5b0bff10bd98af0036e043f7=
+7">SpringerLink Proceedings</a><br />
+DiGiCES2025: <a href=3D"https://server.esn-press.org/index.php/campaigns/zo=
+332v15c407f/track-url/mh750f1zhy3d1/12cbc22a8d8af655e76fb2711df9ba41b98160a=
+7">SpringerLink Proceedings</a></p>
+
+<p>&#x1f4c5; Key Dates</p>
+
+<p>Extended Abstract Deadline: 3 July 2026<br data-end=3D"3850" data-start=
+=3D"3847" />
+Final Registration / Payment Deadline: 3 July 2026<br data-end=3D"3903" dat=
+a-start=3D"3900" />
+Full (8-page) Paper Deadline: 7 September 2026<br data-end=3D"4044" data-st=
+art=3D"4041" />
+Conference Dates: 16=E2=80=9318 July 2026</p>
+
+<p>&#x1f393; Invitation to Serve as a Session Chair</p>
+
+<p>Please log in to the submission system using your email and select =
+=E2=80=9CYes=E2=80=9D to accept the Session Chair invitation while submitti=
+ng your contribution.<br />
+<br />
+As a Session Chair, you are encouraged to coordinate submissions from your =
+academic network. Please note that <strong data-end=3D"3010" data-start=3D"=
+2948">at least three accepted and registered papers are required</strong> i=
+n order to secure a Session Chair assignment.<br />
+<br />
+Session Chairs will receive:<br />
+<br />
+=E2=9C=94 An official Session Chair Certificate of Contribution, along with=
+ Presenter and Contributor Certificates.<br />
+=E2=9C=94 Free membership in the <a href=3D"https://server.esn-press.org/in=
+dex.php/campaigns/zo332v15c407f/track-url/mh750f1zhy3d1/43d4719e7bc0451e2e5=
+534c40b567211d3b26584">International Society for Digital Technology Driven =
+Engineering</a><br />
+=E2=9C=94=C2=A0Free access to all sessions across all co-hosted conferences=
+.<br />
+=E2=9C=94=C2=A0Inclusi in the scientific programme, subject to the required=
+ number of registered paperson.<br />
+=E2=9C=94 Scopus Publication and Book of Abstracts (ISSN).</p>
+
+<p>&#x1f4e8; Submit your paper and secure your slot now: <a href=3D"https:/=
+/server.esn-press.org/index.php/campaigns/zo332v15c407f/track-url/mh750f1zh=
+y3d1/07dab4ced30ef6d35349f46e1973c5554e2ddeeb"><b>Register here</b></a><br =
+/>
+=E2=9C=94 Presentations may be live or pre-recorded<br />
+=E2=9C=94 Free access to all sessions across all co-hosted conferences<br /=
+>
+&#x1f310; More info: <a href=3D"https://server.esn-press.org/index.php/camp=
+aigns/zo332v15c407f/track-url/mh750f1zhy3d1/d52c5f0e590ccd9a79bccf91421b4a6=
+d6895bdaf">ICONS2026 Conference Website</a></p>
+
+<p>We sincerely look forward to your valuable contribution and would be hon=
+ored to have you chair a session at ICONS2026.</p>
+
+<p>Best regards,<br />
+Organizing Committee<br />
+&#x1f4e7; <a href=3D"https://server.esn-press.org/index.php/campaigns/zo332=
+v15c407f/track-url/mh750f1zhy3d1/98cd4154c0c0e7cceff41eb7b4389aa38e31ac57">=
+isdtde@mail.ntua.gr</a><br />
+<br />
+<span style=3D"font-size:10px;"><a data-unsubtag=3D"_UNSUBSCRIBE_URL_" href=
+=3D"https://server.esn-press.org/index.php/campaigns/zo332v15c407f/track-ur=
+l/mh750f1zhy3d1/245d964bcf0fcf9da98e370c3d651b3c41cab47c">Unsubscribe</a></=
+span></p>
+<img width=3D"1" height=3D"1" src=3D"https://server.esn-press.org/index.php=
+/campaigns/zo332v15c407f/track-opening/mh750f1zhy3d1" alt=3D"" />
+</body>
+</html>
+
+--_=_swift_1782087201_14905acfae7ec9bfb841cc3df02fac83_=_--
+

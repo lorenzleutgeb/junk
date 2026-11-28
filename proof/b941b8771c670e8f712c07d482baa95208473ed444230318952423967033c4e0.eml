@@ -1,0 +1,146 @@
+Return-Path: <profeducation1993@gmail.com>
+Delivered-To: lorenz
+Received: from sam.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id 0PHuOrLBZGnlmBgA2bMhGA:P1
+	(envelope-from <profeducation1993@gmail.com>)
+	for <lorenz>; Mon, 12 Jan 2026 10:41:07 +0100
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam.mpi-klsb.mpg.de with LMTPS
+	id 0PHuOrLBZGnlmBgA2bMhGA
+	(envelope-from <profeducation1993@gmail.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Mon, 12 Jan 2026 10:41:07 +0100
+Received: from mail-oi1-f179.google.com ([209.85.167.179]:59889)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <profeducation1993@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1vfEQ4-00000004PaM-2Dl1
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 12 Jan 2026 10:41:06 +0100
+Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-45358572a11so3837127b6e.3
+        for <lorenz@mpi-inf.mpg.de>; Mon, 12 Jan 2026 01:41:04 -0800 (PST)
+X-Notes-Item: [BBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  SUBJECT_ENDS_QUESTION  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  ASN  MISSING_XM_UA  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  GREYLIST  MPI_PROF_GMAIL_MAILRU  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [/] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_20 FREEMAIL_ENVFROM_END_DIGIT FREEMAIL_FROM HTML_MESSAGE RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1768210863; x=1768815663; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=KAAQjhrVm6iR+leSV5UN7Jm0QGavtsNM/bvg6Grvu2g=;
+        b=NhALtE610tjfJoEux+k69fiOzjstLN3EAP7yPWHOxZYFWbzbllWPBuc9pWkxtu9Ulv
+         /M3s8ayrSEbOcTSgGpVIzmOEv1hMAvH09z2OM/GrD6V8ToLPZAE9n4psyuZdX10sagQY
+         gq/omuZQ7lwuVOoOXAkGgBnfOiv+9PV8/ONjooPNSQzXSrftyNuSZPfnAc/KfQYqsvUx
+         76KHLhsOchtqfGHsGJmsexZhOr43qF/2Um5xK3JZAoyLcPObf3SETIMS3xxMIbzq9zFj
+         0uah5udKUQBYq3z/vh6OO+oBFcQSesEojMe7NY6kYG91d10B+OodpZR1z2xeMwD3ShCm
+         62Kw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1768210863; x=1768815663;
+        h=to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=KAAQjhrVm6iR+leSV5UN7Jm0QGavtsNM/bvg6Grvu2g=;
+        b=NF8F76h2/wjss+t6Kc2Tz347uXyP7mNyI1DDe9Hu90ztLXvjGHTKs5PfWtOS47bES6
+         qktS7Lm70MdEAvqsMt4kQSrRMzWTNLix6Bz0isqd2V7IHuydoWXx8GvHI3dDkOFrbVDZ
+         QtWb6WJhwIFrVDtGLqWwCFdBebp8ILVFhMBQ8YOensNnAN9B3nnW/aD+19U8rkaSwx1z
+         SneiQ6bD9vqK0SEK8/ZtR+L1t8/nIAfdy+VJcU0eDRqUNw7J5DOUmLm2Hjwg4xIhG4D6
+         b4zqQBL1zrP+rXiCijcWrTtjSigRjOQTKPlyybQMT3BLmg6LZvEvtWAhqHDEti1LLVsk
+         uN6g==
+X-Gm-Message-State: AOJu0Yy17YRKGg2lwBGDLf8M3hAylMxCz9Fk9SlOg7VJ7t0zq5VuGjpL
+	4arPtdWM6+VjnmOTwqDAwhJGlNT2XSq1ol9kKeIPYAsiJdkPRM1Tbqxny0XErjX5bm2ldNj7FNZ
+	ndyzsBGLICsdX/cKnuDujvB5CjCB6mR3TdQKaSlN/Aw==
+X-Gm-Gg: AY/fxX4/l7N/dhGzI9Em7DtTZFCTuwrDxnyqgIBwl0pJ9RcUpGUSOr8DxhbionOtl4X
+	80b/YDAK1HkNxplSVsnouVgJwcP4TuNJ3kaALDSxnPXS9wmyS8pQrPc1u3XZzxoA6RI7oPfXYkX
+	Q3NHuTPOKm+14iodnAEYeM77nGMogsf0BzVHgg9RbUxBkEgYf2PFMBa9vTAxhCHJULkK1+OGmO5
+	48mE5fSfSz/9hLcw8q7HFI2IS8KrhCqycxlYmVa52D60p6K21xlA9jWyjm0uvs9RppCVMrmvymb
+	NCb/8+dc7QNR4P34uuYHOQnRZBbw3cXFyKrWrdqEEYFc8kOk7d/du2AFL7Uiu2rFRIwPfsOyKj+
+	HQO1Odc2NicLKb8LJb20X7gJCPC8J8iVsmoZUV0xswBvOvwpy3up9zbKGCkZQwfWa9rhVBATR88
+	rXYSHeRzgp
+X-Google-Smtp-Source: AGHT+IGcAIJoBRsexCzbWdSVRmlq21YE8rMgYsEjDD/bzbGf7JcwUivKLUWMImuEp4+IxLPR091qpX/PKXO6cuObfsk=
+X-Received: by 2002:a05:690c:38b:b0:783:6f8d:e7a6 with SMTP id
+ 00721157ae682-790b5828d2amr320669127b3.51.1768210488811; Mon, 12 Jan 2026
+ 01:34:48 -0800 (PST)
+MIME-Version: 1.0
+From: "Prof. Dr. Christoph Weidenbach" <profeducation1993@gmail.com>
+Date: Mon, 12 Jan 2026 01:33:33 -0800
+X-Gm-Features: AZwV_Qjz7H95A9sgiN3nMk3qzd97ESehe4cGHKPw9svbqXWgfEcZx9-y8MlQdkc
+Message-ID: <CALpiFji5FtYf6zBiRhcmwnJdxUa1fPAZC129g2_DPvnDc92tLA@mail.gmail.com>
+Subject: Are you Available?
+To: lorenz@mpi-inf.mpg.de
+Content-Type: multipart/alternative; boundary="00000000000012e55e06482d9681"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 6.0 (++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: SUBJECT_ENDS_QUESTION(1.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: MPI_PROF_GMAIL_MAILRU(5.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Message-ID: CALpiFji5FtYf6zBiRhcmwnJdxUa1fPAZC129g2_DPvnDc92tLA@mail.gmail.com
+X-RSPAMD-Bar: ++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.0 BAYES_20 BODY: Bayes spam probability is 5 to 20%
+ *      [score: 0.0569]
+ *  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+ *      digit
+ *      [profeducation1993(at)gmail.com]
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [profeducation1993(at)gmail.com]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.167.179 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.167.179 listed in wl.mailspike.net]
+ -------------------------------------------------------------------------------
+ * -0.9 Total Score
+X-Spam-MPI-Level: [BBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  SUBJECT_ENDS_QUESTION  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  ASN  MISSING_XM_UA  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  GREYLIST  MPI_PROF_GMAIL_MAILRU  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [/] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_20 FREEMAIL_ENVFROM_END_DIGIT FREEMAIL_FROM HTML_MESSAGE RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 
+X-MPI-Decontamination: 0486B553F528C4415BA170DE189C79969675FBEB
+X-TUID: KWGXKKPBc/76
+
+--00000000000012e55e06482d9681
+Content-Type: text/plain; charset="UTF-8"
+
+Let me know if you're available right now?
+
+BR
+Prof. Dr. Christoph Weidenbach
+
+--00000000000012e55e06482d9681
+Content-Type: text/html; charset="UTF-8"
+
+<div dir="ltr">Let me know if you&#39;re available right now?<br><br>BR<br>Prof. Dr. Christoph Weidenbach<br></div>
+
+--00000000000012e55e06482d9681--

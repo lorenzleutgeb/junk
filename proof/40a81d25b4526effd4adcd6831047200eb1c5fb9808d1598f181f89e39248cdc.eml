@@ -1,0 +1,197 @@
+Return-Path: <innovation.partner@zoneyan.ltd>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id wCm1BuYnsWpcKgAAePqFYg
+	(envelope-from <innovation.partner@zoneyan.ltd>)
+	for <lorenz@leutgeb.xyz>; Mon, 21 Sep 2026 14:49:42 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from out27-236.sg.a.dm.aliyun.com (8.219.27.236)
+	by mizu0.migadu.com with ESMTPS id 31c656525f3740d6;
+	Mon, 21 Sep 2026 12:49:42 +0000
+X-Migadu-Country: CN
+X-Migadu-Scanner: mx13.migadu.com
+X-Spam-Score: 2.86
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=zoneyan.ltd header.s=aliyun-cn-hangzhou header.b=DFkgZlFw;
+	spf=pass (mx13.migadu.com: domain of innovation.partner@zoneyan.ltd designates 8.219.27.236 as permitted sender) smtp.mailfrom=innovation.partner@zoneyan.ltd;
+	dmarc=pass (policy=none) header.from=zoneyan.ltd
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1789994979; a=rsa-sha256; cv=none;
+	b=HcimzAHR2nlfWyXNktSG08ThDuSx83H72Q1pcAEpJXXN2bJzZoELw2S9lUL85wgwR5FXj7
+	U5PFtiehT9LVBQDOJXoCGp6eIsU5a04AuDzzBPPojhw/JJVjhqxH7zIBAGYcqCHoVZXlyX
+	yCoCnnOAFwrFE0ka8eo4Mk3Aw9duTQ4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1789994979;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=yvQE9pkiSzAlLG2i2T0jZpE4//orzqHACWpp9k0NVCg=;
+	b=QsWjYvxJIocL62n/Fo3dCy1xP0Mt5A2tBzP/1BwUzwCRenKFGwqLCUPkA9mAoCOCkH42bS
+	Nar9VyMx6J+3sqh+4ZadJGyOL2BOia2dPLlvaQKGayqp64v1QBivNStgs7wQ0krFe9x32c
+	dKMdmsCzkoGD4rLpNs0S8AYZsuEy8EQ=
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=zoneyan.ltd header.s=aliyun-cn-hangzhou header.b=DFkgZlFw;
+	spf=pass (mx13.migadu.com: domain of innovation.partner@zoneyan.ltd designates 8.219.27.236 as permitted sender) smtp.mailfrom=innovation.partner@zoneyan.ltd;
+	dmarc=pass (policy=none) header.from=zoneyan.ltd
+X-Migadu-Queue-Id: 31c656525f3740d6
+X-Migadu-Spam-Score: 2.86
+X-Migadu-Flow: FLOW_IN
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:innovation.partner@zoneyan.ltd:alibabak_SmtpBatch:446580
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=zoneyan.ltd; s=aliyun-cn-hangzhou;
+	t=1789994974; h=Message-ID:MIME-Version:From:To:Date:Subject:Content-Type;
+	bh=yvQE9pkiSzAlLG2i2T0jZpE4//orzqHACWpp9k0NVCg=;
+	b=DFkgZlFwj8+K6BcjJ9J7gDRe6iJcwnaj/Xqcvx5rq+D6x/dW1bMW3y2waGVlyO1Q2pJxgrZcpMuRuV7PUl+fEaGf91OYsES5DuLK7DaX2GI3M9iOkYJdYD26wgTHI+WGDqWx/kH2eprfnIxx1fTVkL2F0R6q15dYKYfOWoA/rQM=
+Received: from DESKTOP-533L86D(mailfrom:innovation.partner@zoneyan.ltd fp:SMTPD_-VHcGLh0jtn cluster:AY35D)
+          by smtpdm.aliyun.com(127.0.0.1);
+          Mon, 21 Sep 2026 20:49:33 +0800
+X-EnvId: 600000359633190526
+Message-ID: <20260921204931702.emily.yang@email.zoneyan.ltd>
+MIME-Version: 1.0
+Sender: "Emily Yang-Head of International Coordination"
+ <innovation.partner@zoneyan.ltd>
+From: "Emily Yang-Head of International Coordination"
+ <emily.yang@email.zoneyan.ltd>
+To: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
+Reply-To: emily.yang@email.zoneyan.ltd
+Date: 21 Sep 2026 20:49:31 +0800
+Subject: Translational Research Partnership in Artificial Intelligence and
+ Computational Theory and Mathematics
+Content-Type: multipart/alternative;
+ boundary=--boundary_4491_aadaaa3b-e746-4c79-a4c6-ac534370f655
+X-TUID: 6iH1Aph/LLva
+
+
+----boundary_4491_aadaaa3b-e746-4c79-a4c6-ac534370f655
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Dear Professor Lorenz Leutgeb,My name is Emily Yang, and I repres=
+ent the Programme Coordination Team for the 2027 Translational Re=
+search Excellence Initiative. I would like to ask whether you mig=
+ht be open to an introductory discussion.We have taken note of yo=
+ur research contributions in Artificial Intelligence and Computat=
+ional Theory and Mathematics.The coordination team is exploring r=
+esponsible pathways from research insight to laboratory, clinical=
+, or industrial validation, where this is appropriate to the fiel=
+d. At this stage, we are only trying to understand whether this t=
+ype of engagement could align with your academic interests and av=
+ailability.The initiative provides substantial research funding, =
+a competitive stipend, and flexible engagement terms. If you are =
+open to exploring this, please share your CV. We will then provid=
+e a detailed written brief on the programme, the review process, =
+and potential host institutions.Sincerely,Emily YangProgramme Coo=
+rdination Team2027 Translational Research Excellence Initiative=0D=0A=
+=0D=0AU n s u b s c r i b e / <!--EndFragment-->
+----boundary_4491_aadaaa3b-e746-4c79-a4c6-ac534370f655
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE HTML>=0A<html><head><meta HTTP-EQUIV=3D"Content-Type" C=
+ONTENT=3D"text/html; charset=3DUTF-8"/>=0D=0A                    =
+                  <title>Translational Research Partnership in Ar=
+tificial Intelligence and Computational Theory and Mathematics</t=
+itle></head><body><P class=3DMsoNormal style=3D"MARGIN: auto auto=
+ 10pt; LINE-HEIGHT: 114%"><SPAN style=3D"FONT-SIZE: 11pt; FONT-FA=
+MILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-family: =E5=BE=
+=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: 'Times New =
+Roman'">Dear Professor Lorenz Leutgeb,</SPAN><SPAN style=3D"FONT-=
+SIZE: 11pt; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareas=
+t-font-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-fon=
+t-family: 'Times New Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE:=
+ 11pt; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-fon=
+t-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-fam=
+ily: 'Times New Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 11pt=
+; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-fam=
+ily: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: =
+'Times New Roman'">My name is </SPAN><SPAN style=3D"FONT-SIZE: 11=
+pt; FONT-FAMILY: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-spacer=
+un: 'yes'; mso-bidi-font-family: 'Times New Roman'; mso-ascii-fon=
+t-family: Calibri; mso-hansi-font-family: Calibri"><FONT style=3D=
+"FONT-FAMILY: Calibri">Emily Yang</FONT></SPAN><SPAN style=3D"FON=
+T-SIZE: 11pt; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fare=
+ast-font-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-f=
+ont-family: 'Times New Roman'">, and I represent the Programme Co=
+ordination Team for the 2027 Translational Research Excellence In=
+itiative. I would like to ask whether you might be open to an int=
+roductory discussion.</SPAN><SPAN style=3D"FONT-SIZE: 11pt; FONT-=
+FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-family: =E5=
+=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: 'Times N=
+ew Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 11pt; FONT-FAMILY=
+: Calibri; mso-spacerun: 'yes'; mso-fareast-font-family: =E5=BE=AE=
+=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: 'Times New Rom=
+an'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Cali=
+bri; mso-spacerun: 'yes'; mso-fareast-font-family: =E5=BE=AE=E8=BD=
+=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: 'Times New Roman'">W=
+e have taken note of your research contributions in Artificial In=
+telligence and Computational Theory and Mathematics.The coordinat=
+ion team is exploring responsible pathways from research insight =
+to laboratory, clinical, or industrial validation, where this is =
+appropriate to the field. At this stage, we are only trying to un=
+derstand whether this type of engagement could align with your ac=
+ademic interests and availability.</SPAN><SPAN style=3D"FONT-SIZE=
+: 11pt; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-fo=
+nt-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-fa=
+mily: 'Times New Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 11p=
+t; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-fa=
+mily: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family:=
+ 'Times New Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 11pt; FO=
+NT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-family:=
+ =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: 'Tim=
+es New Roman'">The initiative provides substantial research fundi=
+ng, a competitive stipend, and flexible engagement terms. If you =
+are open to exploring this, please share your CV. We will then pr=
+ovide a detailed written brief on the programme, the review proce=
+ss, and potential host institutions.</SPAN><SPAN style=3D"FONT-SI=
+ZE: 11pt; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-=
+font-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-=
+family: 'Times New Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 1=
+1pt; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-=
+family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-famil=
+y: 'Times New Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 11pt; =
+FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-famil=
+y: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: 'T=
+imes New Roman'">Sincerely,</SPAN><SPAN style=3D"FONT-SIZE: 11pt;=
+ FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-fami=
+ly: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: '=
+Times New Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 11pt; FONT=
+-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-family: =E5=
+=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: 'Times N=
+ew Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 11pt; FONT-FAMILY=
+: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-spacerun: 'yes'; mso-=
+bidi-font-family: 'Times New Roman'; mso-ascii-font-family: Calib=
+ri; mso-hansi-font-family: Calibri"><FONT style=3D"FONT-FAMILY: C=
+alibri">Emily Yang</FONT></SPAN><SPAN style=3D"FONT-SIZE: 11pt; F=
+ONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-family=
+: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: 'Ti=
+mes New Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE: 11pt; FONT-F=
+AMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-font-family: =E5=
+=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-family: 'Times N=
+ew Roman'">Programme Coordination Team</SPAN><SPAN style=3D"FONT-=
+SIZE: 11pt; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareas=
+t-font-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-fon=
+t-family: 'Times New Roman'"><BR></SPAN><SPAN style=3D"FONT-SIZE:=
+ 11pt; FONT-FAMILY: Calibri; mso-spacerun: 'yes'; mso-fareast-fon=
+t-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-bidi-font-fam=
+ily: 'Times New Roman'">2027 Translational Research Excellence In=
+itiative</SPAN></P>=0D=0A<P class=3DMsoNormal style=3D"MARGIN: au=
+to auto 10pt; LINE-HEIGHT: 114%"><SPAN style=3D"FONT-SIZE: 11pt; =
+FONT-FAMILY: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-spacerun: =
+'yes'; mso-bidi-font-family: 'Times New Roman'; mso-ascii-font-fa=
+mily: Calibri; mso-hansi-font-family: Calibri"><FONT style=3D"FON=
+T-FAMILY: Calibri">&nbsp;</P></FONT></SPAN><SPAN style=3D"FONT-SI=
+ZE: 11pt; FONT-FAMILY: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-=
+spacerun: 'yes'; mso-bidi-font-family: 'Times New Roman'; mso-asc=
+ii-font-family: Calibri; mso-hansi-font-family: Calibri"><?xml:na=
+mespace prefix =3D "o" ns =3D "urn:schemas-microsoft-com:office:o=
+ffice" /><o:p>=0D=0A<P><A href=3D"http://www.m0920.cantonfair2026=
+.ltd/php/unsub.php?id=3DQzE1QzFCRjkzRTNDOEM2QkE5NDE0MkNGNTVENTEwO=
+UQsbG9yZW56QGxldXRnZWIueHl6LDIwMjYwOTIxMjA0OTI4LDJhMzhiYmZmZTViOG=
+ZhMmE0MGUyYzc0Njk3YTAzZGE0" target=3D_blank>U n s u b s c r i b e=
+ / </A></P></o:p></SPAN><!--EndFragment--></body></html>
+----boundary_4491_aadaaa3b-e746-4c79-a4c6-ac534370f655--
+
+

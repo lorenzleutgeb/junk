@@ -1,0 +1,130 @@
+Return-Path: <editor071@opapublish.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id aOwpLD2MfGqdIAEAePqFYg
+	(envelope-from <editor071@opapublish.com>)
+	for <lorenz@leutgeb.xyz>; Wed, 12 Aug 2026 17:07:41 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail-pj1-x1036.google.com (2607:f8b0:4864:20::1036)
+	by mizu1.migadu.com with ESMTPS id aac08b1e74329f22;
+	Wed, 12 Aug 2026 15:07:41 +0000
+X-Migadu-Queue-Id: aac08b1e74329f22
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=opapublish.com header.s=google header.b=OEh4lEK2;
+	spf=pass (mx13.migadu.com: domain of editor071@opapublish.com designates 2607:f8b0:4864:20::1036 as permitted sender) smtp.mailfrom=editor071@opapublish.com;
+	dmarc=none
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1786547261; a=rsa-sha256; cv=none;
+	b=xEzkfvzcy681Kvgd7LI207Xz7Hn4l143ezAkwbH5+6zRV7IU9k6alidrx49ih9sbaptiIF
+	1bm/wlQU9ZZoLj5hBTWMwom6tpSZSLQpADbiAdKROjqHCfFkjGOj5M8HODz3qHCoYVmu0A
+	ttz9HKXBn42Alt18eaMp8LxiLlo2hSM=
+X-Spam-Score: -1.17
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1786547261; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=+O8bD/TA0I6FBw3c+/O66zzIzYWE99mhluEgAJbo+VE=;
+	b=g1zPofJufhrKJuSy/mpIV4xqyd9JfsIYRMdgzuoc5Jvborns218ZtCIUhnaMEEUlXGVYbG
+	msbvKFmuiywF6ul5lPGt+n9ANf1v7lbo5shKdtw+rCN5w9YFpFQNFMttABgr/+/+1MlIuD
+	3Qf/IstzugtOi5oEbSqotWFAaK6X+T4=
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=opapublish.com header.s=google header.b=OEh4lEK2;
+	spf=pass (mx13.migadu.com: domain of editor071@opapublish.com designates 2607:f8b0:4864:20::1036 as permitted sender) smtp.mailfrom=editor071@opapublish.com;
+	dmarc=none
+X-Migadu-Spam-Score: -1.17
+Received: by mail-pj1-x1036.google.com with SMTP id 98e67ed59e1d1-38de840f2f0so966477a91.0
+        for <lorenz@leutgeb.xyz>; Wed, 12 Aug 2026 08:07:37 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=opapublish.com; s=google; t=1786547256; x=1787152056; darn=leutgeb.xyz;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :message-id:to:reply-to:from:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+O8bD/TA0I6FBw3c+/O66zzIzYWE99mhluEgAJbo+VE=;
+        b=OEh4lEK2GARUpZOdqecksyPbfIBA4GZEVob/Y4lC1/7Rj9T7LqPVPVs7aM7WcaznOh
+         5Q1fEU6M4e1UYyTrNimMkxA6RcvKXTVBCzyf4dhEw82NxD4bniViLmBCX01wKps5Ns+v
+         9reYUSPqBbs8hwQ4lUTite0IeLDKiFcB02T68jMcYkoy0zYWxR2juDEkq5vIP5CNdnBM
+         +5JHrINYlNzUaDqkqA0o/h2EakGgtGlNFghEEhXpltIji9Sp4JloAg3y+B1axO2P/stz
+         ZqakEAg8tko0Pq7bx+EbNaAuzYmXopWJn5wb1/K2auRqIi2NNVdXO/ZAWlnEsU8MG0Xt
+         ob1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1786547256; x=1787152056;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :message-id:to:reply-to:from:date:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=+O8bD/TA0I6FBw3c+/O66zzIzYWE99mhluEgAJbo+VE=;
+        b=o+ZbwW3ax+FWtL1vDzY9IFrF+v6apqox1YRRa83ZE98iwqzfoWbUxuzbgnMPbEtfSB
+         aJTgSt+mh34ilS5OH8d86eIyIMnvM5fNNkAQyo6XLVuLJCBeKF3oQEP/rSqoCQr+N13j
+         okMecfDXFamrGq6gtvVgegXKb24NuW3nekRzr6bOiyv0OLtDxw5k3Zba0H6NOKuXRYkG
+         dcjqphicSWRIOyphILgvAvCGKVzY5zVZjQo9DP8zPiC90HrdeBacf8rJ44KV41j/szww
+         u4/leGpKvoD7cRncBI3mJGjJVvpe00L5vOsE/7AuGls3Ofqco5/aVGVf6VC+Cgdj+nH6
+         bdKw==
+X-Gm-Message-State: AOJu0Yx/Z9up8KZLBHJMNOHDjPFSMJJ720nh6AxZjEvlvc2teKvKlQCb
+	kKLJOgXsSLkhTk7EQoQV5klhvoTpPxiglKRJIInEQzBCJRWcayYdeLOyqvJyCVeRs1pEMZNBbXb
+	9nIpK2g==
+X-Gm-Gg: AR+sD102sgeKQoXp1B5QomSdaD8k4MZj2gWOr4IO4NMwt73sGhjXeLqxbi0py28Y2XZ
+	FO5d3/gfnf1RJ9kUuWy0eDF7TPFW1mmki5Vedw2fwymZ1FIztCtto+dWKvD9REF1JU6VWtt5sYL
+	J2dVFDzAr9B6nMBAbX/w6okFQSiuCTXbRReohJIdcLJhUnenqjHfiJJnxesV6AexSz/85TFo5v7
+	/6txyjAystJT2Jg6hoyvpKtEclU2RQHk1DacrWAQmLbVEXDcV6P6w4dH5oHB4EakdjDtBY6t2kg
+	bHoWx18SglUG67jnXLh+y2GsuUXTPzIrQlGqIJWIM8u3imv/Th6VblLnHojQHPhxXqcEoK0M8XF
+	4qm47kZkCJHy5AxMWeYaJz7H/aAzzdFE0A9Tk+1XMw+0f7sXMVen52o6InNCsGZ2Mo1fdvbxzwH
+	C9bGdzDTVgG+G6fG1kt6d0KcCxAotim0LjXJDKVDFCYpPqNeiqjEeioQA1
+X-Received: by 2002:a17:90b:528a:b0:37f:e1b6:4c7d with SMTP id 98e67ed59e1d1-39301287f66mr7045390a91.6.1786547255815;
+        Wed, 12 Aug 2026 08:07:35 -0700 (PDT)
+Return-Path: <editor071@opapublish.com>
+Received: from mycloud ([47.236.65.63])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-31cf361d57asm12033128eec.6.2026.08.12.08.07.34
+        for <lorenz@leutgeb.xyz>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 12 Aug 2026 08:07:34 -0700 (PDT)
+Date: Wed, 12 Aug 2026 23:07:34 +0800 (GMT+08:00)
+From: Omniscisent Editorial-071 <editor071@opapublish.com>
+Reply-To: Zora.Zeng@omniscient.sg
+To: lorenz@leutgeb.xyz
+Message-ID: <1448094205.2116973.1786547254830@mycloud>
+Subject: Seeking High-Quality Research for Human Resources Management and
+ Services (Scopus-Indexed)
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Task-Id: 41267
+X-TUID: +H87b6JSdGny
+
+<p>Dear Dr. Leutgeb, Lorenz,</p><p>&nbsp;</p><p>I hope this message finds y=
+ou well.</p><p>&nbsp;</p><p>I am writing on behalf of the editorial office =
+of <strong><em>Human Resources Management and Services</em></strong><em>&nb=
+sp;</em>(HRMS)&nbsp;to warmly invite you to consider submitting your resear=
+ch to our journal. We have been following the growing interest in studies o=
+n human resource management and believe that your work would make a valuabl=
+e contribution to this field.</p><p>&nbsp;</p><p>HRMS is an <strong>interna=
+tional, open access</strong>&nbsp;journal that publishes high-quality artic=
+les in both theoretical and applied aspects of human resource management. T=
+he journal follows a <strong>double-blind</strong>&nbsp;peer review process=
+ and welcomes manuscripts such as <strong>original research, reviews, case =
+studies, and perspectives.</strong></p><p>&nbsp;</p><p>Submissions may expl=
+ore a broad range of HR-related topics, including but not limited to:</p><p=
+>&nbsp;</p><p>l&nbsp;Human resource planning and organizational management<=
+/p><p>l&nbsp;Training and development</p><p>l&nbsp;Employee well-being and =
+performance management</p><p>l&nbsp;Human capital and sustainable HR practi=
+ces</p><p>l&nbsp;Policy formulation, job satisfaction, and fairness in empl=
+oyment</p><p>&nbsp;</p><p>All accepted articles are indexed in <strong>Scop=
+us</strong>, J-Gate, Google Scholar, and the National Library of Singapore,=
+ ensuring strong visibility and academic impact.</p><p>&nbsp;</p><p>You may=
+ learn more or submit your manuscript through the following links:</p><p><s=
+trong>Journal Homepage</strong>: https://ojs.piscomed.com/index.php/HRMS</p=
+><p><strong>Submission Portal</strong>: https://ojs.piscomed.com/index.php/=
+HRMS/about/submissions</p><p>&nbsp;</p><p>We would be delighted to receive =
+your manuscript and to collaborate with you in advancing research in the fi=
+eld of human resource management. Please feel free to reach out if you have=
+ any questions about the submission process or journal policies.</p><p>&nbs=
+p;</p><p>We look forward to your contribution.</p><p>&nbsp;</p><p>Warm rega=
+rds,</p><p>Zora Zeng</p><p><span style=3D"color: rgb(0, 0, 0);">Editorial O=
+ffice</span></p>
+<img src=3D"http://kbms.pubreviewsync.com/authorTracking/bG9yZW56QGxldXRnZW=
+IueHl6LDQxMjY3LEhSTVM.png" width=3D"1" height=3D"1" style=3D"display: none;=
+">

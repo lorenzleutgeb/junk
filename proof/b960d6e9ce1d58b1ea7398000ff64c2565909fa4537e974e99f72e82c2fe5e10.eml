@@ -1,0 +1,268 @@
+Return-Path: <bounce+c365cb.ad9803-lorenz=mpi-inf.mpg.de@ms.iwacce.org>
+Delivered-To: lorenz
+Received: from zak ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id QHfqHL/XPGiEXhcAQ6f/oA:P1
+	(envelope-from <bounce+c365cb.ad9803-lorenz=mpi-inf.mpg.de@ms.iwacce.org>)
+	for <lorenz>; Mon, 02 Jun 2025 00:44:15 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id QHfqHL/XPGiEXhcAQ6f/oA
+	(envelope-from <bounce+c365cb.ad9803-lorenz=mpi-inf.mpg.de@ms.iwacce.org>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Mon, 02 Jun 2025 00:44:15 +0200
+Received: from m199-168.mailgun.net ([161.38.199.168]:43730)
+	by juno.mpi-klsb.mpg.de (envelope-from <bounce+c365cb.ad9803-lorenz=mpi-inf.mpg.de@ms.iwacce.org>) 
+	with utf8esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1uLrPY-00000001s41-1LEL
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 02 Jun 2025 00:44:15 +0200
+X-Notes-Item: [BBBBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  MIME_GOOD  MV_CASE  MID_RHS_MATCH_FROM  R_SPF_ALLOW  ASN  MISSING_XM_UA  MPI_PROFESSOR_BODY  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  MPI_FROM_5DIGITS  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  GREYLIST  URI_COUNT_ODD  HTTP_TO_HTTPS  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [HH] DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 MPI_HDL_SYSTEM RCVD_IN_DNSWL_NONE HTML_MESSAGE HTML_FONT_FACE_BAD ;
+    name=$DNSBLSite
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=ms.iwacce.org; q=dns/txt; s=mx; t=1748817850; x=1748825050;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: Sender: Sender: List-Unsubscribe: List-Unsubscribe-Post;
+ bh=tGfBRaSensmug/SgAr2suL4U/3SY+RyXsyCJIoV1yG8=;
+ b=IkZgDaY6iVbNg1M6kEDJhjUSkaC/sshCQho4GBf0cH7+KkKHuFEUnKEv1gN9wSYQIqel4syiQLxBI7ck9D6r0bBgU7agWDIONB0MwyDzeOxGsiXi8KBBOb30uaovvhl3Gk+5wkipfUj+Onfkv+rGmXwu+ypftu1qSlMWLgtt/6Y=
+X-Mailgun-Sid: WyJjMTIwZCIsImxvcmVuekBtcGktaW5mLm1wZy5kZSIsImFkOTgwMyJd
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <mailto:u+mq6wczbzhaydgjtihu2tcm3dmu3wmzddha3tkmztmfrginjsg5rteojxgbrwkyjrhe2gcjtio5pwwzlzhvsfuuzqkvvu4yltpb3gw52jj5gxa2coimzxevccjvptexzrmjrfurlxknkxivcin5ptc6crhfxv6mbgne6tembsguydmmbrgizdgnbqgyxgcobrmftdmnjwmq2den3dhazwkjjugbwxgltjo5qwgy3ffzxxezzgoi6wy33smvxhujjugbwxa2jnnfxgmltnobts4zdfez2d2jjsiethmpjs@ms.iwacce.org>,
+ <http://email.ms.iwacce.org/u/eJwUyUFPwyAUAOBfM26Sx6MUOHBQY6KHzZhtl13IK9CV1I2GLaP6643nLzqK1oBkk1NChqTHGIxWUtIQFeqAVkNIJGxHbGp-Tj8unvZwnHd0Wx9z-_jcLtPuVdbDy9ajF8Nwemv74_3wXrxYv2zxwLJDQAU9CETZQc_JCBp71ccOdTAybTq43HhuFELipZ5Zdd-lpuvvPyz5KV9HflnOPCZ2dxt8Zg-HfwEAAP__Yjk4gQ>
+Received: by 1d91d16e3787 with HTTP id 683cd55ea9c207b889cebd74; Sun, 01 Jun 2025
+ 22:34:06 GMT
+X-Mailgun-Sending-Ip-Pool-Name: 
+X-Mailgun-Sending-Ip-Pool: 
+X-Mailgun-Sending-Ip: 161.38.199.168
+Sender: info_731224941@ms.iwacce.org
+Date: Sun, 01 Jun 2025 22:34:06 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="5eae85252a5d828384d82c7a25d97d97e62770ded035948141689c1ed2f4"
+Subject: Leutgeb, Lorenz IWACCE2025 Invites You to Share Innovations in Control &
+ Intelligent Systems
+From: IWACCE 2025 <info_731224941@ms.iwacce.org>
+To: lorenz@mpi-inf.mpg.de
+X-Mailgun-Tag: IWACCE4_EN
+X-Mailgun-Track-Clicks: true
+X-Mailgun-Track-Opens: true
+X-Mailgun-Track: true
+X-Mailgun-Variables: {"hw_key":"dZS0UkNasxvkwIOMphNC3rTBM_2_1bbZEwSUtTHo_1xQ9o_0"}
+Message-Id: <20250601223406.a81af656d427c83e@ms.iwacce.org>
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 5.3 (+++++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MV_CASE(0.50)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MPI_PROFESSOR_BODY(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: MPI_FROM_5DIGITS(3.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: HTTP_TO_HTTPS(0.50)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Message-ID: 20250601223406.a81af656d427c83e@ms.iwacce.org
+X-RSPAMD-Bar: +++++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 MPI_HDL_SYSTEM No description available.
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [161.38.199.168 listed in list.dnswl.org]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.0 HTML_FONT_FACE_BAD BODY: HTML font face is not a word
+ -------------------------------------------------------------------------------
+ * -2.1 Total Score
+X-Spam-MPI-Level: [BBBBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  MIME_GOOD  MV_CASE  MID_RHS_MATCH_FROM  R_SPF_ALLOW  ASN  MISSING_XM_UA  MPI_PROFESSOR_BODY  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  MPI_FROM_5DIGITS  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  GREYLIST  URI_COUNT_ODD  HTTP_TO_HTTPS  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [HH] DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 MPI_HDL_SYSTEM RCVD_IN_DNSWL_NONE HTML_MESSAGE HTML_FONT_FACE_BAD 
+X-MPI-Decontamination: CA622C3E8F18257106CF1019819C81EB51987609
+X-TUID: Z7ce4sc1Mgvs
+
+--5eae85252a5d828384d82c7a25d97d97e62770ded035948141689c1ed2f4
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Leutgeb, Lorenz,
+
+The 4th International Workshop on Automation, Control, and Communication En=
+gineering (IWACCE 2025) warmly welcomes submissions from researchers worldw=
+ide! Taking place in Changchun, China, from August 8-10, 2025, the conferen=
+ce is organized by College of Communication Engineering, Jilin University a=
+nd Changchun Guanghua University, co-organized by the College of Informatio=
+n and Electrical Engineering of China Agricultural University, College of E=
+lectric Power, Inner Mongolia University of Technology, Jilin Association o=
+f Automation, Zhejiang Association of Automation , Journal of Electronics a=
+nd Information Technology and School of Electrical Engineering, Northeast E=
+lectric Power University.
+
+=20
+
+Keynote Speaker
+
+=E2=9C=85 Yonghong Tan( Professor, Shanghai Normal University, China)
+
+=E2=9C=85 Chenguang Yang( University of Liverpool, UK)
+
+=E2=9C=85 Xingjian Jin( Professor, City University of Hong Kong)
+
+=E2=9C=85 Dr. Hossam A. Gabbar( Professor, Ontario Tech University, Canada)
+
+=E2=9C=85 David (Zhiwei) Gao( Northumbria University, UK)
+
+=E2=9C=85 Duc Truong Pham( Professor, University of Birmingham, UK).
+
+=20
+
+We encourage you to submit your work by June 20, 2025 via http://email.ms.i=
+wacce.org/c/eJxMy8FugyAYAOCnkdvIzw8KHjh0jWY91GVpmyW9EBSoxrYSdLXb0y-77f59Tlt=
+XKuDEayaFUkyqHEivQWHZWek6qUrBZO44-FyEEJh0vkQk_WpG_63d-QCnsbHz8zGuu_d97JstT8=
+fXvUHD2vZcrYfTcnybDHt-lJMBMmgEzKEAhsgFFNQqZkORF06g7BT3mYDbTIfVdp2nU7qQq-6XJ=
+WZ8k2GdYR1t9Gn-av-RDGtKkr5Oyd9__n4cXoZ7oLd4oc6TRe8-N9ttJUzVkIfG3wAAAP__V8JJ=
+5Q Conference website: http://email.ms.iwacce.org/c/eJxMy7FuqzAUANCvwduzrq8=
+BXwYPeQjUDKGqkqhSFstgOyCSgADFab--6tb56DhtXUEgmddCpURCUQas17Ijrzor2wxbkqRkQS=
+LHYCkETxko1kcz-i_tLkc4j41dX88x7t8Pc9-Ucjn9Pxg0om0vVTyet9PbZMTro5gMsEEjYAY5C=
+ESZQs4tCRvyLHcpqo6kT1K4r3yItus8n5Yru-l-2-Y1kbsE6wTrGOMfTrDmbNG3afGP7987D_-G=
+R-D3-cqdZ5vef-7KskpN1bCnxp8AAAD__y4JSF8 Proceedings articles will be publis=
+hed and submitted to Ei Compendex, Scopus
+
+=20
+
+Contact
+
+Conference Secretary: Annie Cheng
+
+Tel/WeChat: +86 15549059767
+
+Email: secretary@iwacce.org
+
+If you are not interested, please click here to unsubscribe. Thanks for you=
+r time.
+--5eae85252a5d828384d82c7a25d97d97e62770ded035948141689c1ed2f4
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"margin:0px auto; width:750px; font-family:Arial; font-size:16=
+px; line-height:24px;">
+<p style=3D"margin-bottom: 11px;"><font face=3D"=E7=AD=89=E7=BA=BF">Dear </=
+font>Leutgeb, Lorenz<font face=3D"=E7=AD=89=E7=BA=BF">,</font></p>
+
+<p style=3D"margin-bottom: 11px;"><font face=3D"=E7=AD=89=E7=BA=BF">The 4th=
+ International Workshop on Automation, Control, and Communication Engineeri=
+ng (IWACCE 2025) warmly welcomes submissions from researchers worldwide! Ta=
+king place in <b>Changchun, China</b>, from <b>August 8-10, 2025</b>, the c=
+onference is organized by <b>College of Communication Engineering, Jilin Un=
+iversity and Changchun Guanghua University</b>, co-organized by the College=
+ of Information and Electrical Engineering of China Agricultural University=
+, College of Electric Power, Inner Mongolia University of Technology, Jilin=
+ Association of Automation, Zhejiang Association of Automation , Journal of=
+ Electronics and Information Technology and School of Electrical Engineerin=
+g, Northeast Electric Power University.</font></p>
+
+<p style=3D"margin-bottom: 11px;">=C2=A0</p>
+
+<p style=3D"margin-bottom: 11px;"><b><span lang=3D"EN-US" style=3D"color: r=
+gb(0, 112, 192);"><font face=3D"=E7=AD=89=E7=BA=BF">Keynote Speaker</font><=
+/span></b></p>
+
+<p style=3D"margin-bottom: 11px;"><span lang=3D"EN-US" style=3D"font-family=
+: "Segoe UI Emoji",sans-serif;">=E2=9C=85</span><font face=3D"=E7=AD=89=E7=
+=BA=BF"> Yonghong Tan( Professor, Shanghai Normal University, China)</font>=
+</p>
+
+<p style=3D"margin-bottom: 11px;"><span lang=3D"EN-US" style=3D"font-family=
+: "Segoe UI Emoji",sans-serif;">=E2=9C=85</span><font face=3D"=E7=AD=89=E7=
+=BA=BF"> Chenguang Yang( University of Liverpool, UK)</font></p>
+
+<p style=3D"margin-bottom: 11px;"><span lang=3D"EN-US" style=3D"font-family=
+: "Segoe UI Emoji",sans-serif;">=E2=9C=85</span><font face=3D"=E7=AD=89=E7=
+=BA=BF"> Xingjian Jin( Professor, City University of Hong Kong)</font></p>
+
+<p style=3D"margin-bottom: 11px;"><span lang=3D"EN-US" style=3D"font-family=
+: "Segoe UI Emoji",sans-serif;">=E2=9C=85</span><font face=3D"=E7=AD=89=E7=
+=BA=BF"> Dr. Hossam A. Gabbar( Professor, Ontario Tech University, Canada)<=
+/font></p>
+
+<p style=3D"margin-bottom: 11px;"><span lang=3D"EN-US" style=3D"font-family=
+: "Segoe UI Emoji",sans-serif;">=E2=9C=85</span><font face=3D"=E7=AD=89=E7=
+=BA=BF"> David (Zhiwei) Gao( Northumbria University, UK)</font></p>
+
+<p style=3D"margin-bottom: 11px;"><span lang=3D"EN-US" style=3D"font-family=
+: "Segoe UI Emoji",sans-serif;">=E2=9C=85 </span><font face=3D"=E7=AD=89=E7=
+=BA=BF">Duc Truong Pham( Professor, University of Birmingham, UK).</font></=
+p>
+
+<p style=3D"margin-bottom: 11px;">=C2=A0</p>
+
+<p style=3D"margin-bottom: 11px;"><font face=3D"=E7=AD=89=E7=BA=BF">We enco=
+urage you to submit your work by </font>June 20, 2025 <font face=3D"=E7=AD=
+=89=E7=BA=BF">via </font><a href=3D"http://email.ms.iwacce.org/c/eJxMy01vgj=
+AYAOBfQ28jb99CWw49OAOZB1kWNUu8NKUfQlBpChO3X7_stvvzOGVcJYERr6gopKRClkB6hcFSN=
+CEADYFzGlzFnGOlFcJaMJUg_apH_63c-QCnsTXz8zGuu_d97NstS8fXvUZNu-5cr4fTcnybNH1-=
+VJMGMigELIEDRWQF8NxIagIvuStQWMl8VsBtzofVWOvzKV3IVfXLEjO2ybDJsIkm-jR_df9Ihg1=
+J6jolf__563F4Ge4hv8VL7jxZ1O5zs93Wha5b8lD4GwAA__-kckpn" target=3D"_blank"><f=
+ont color=3D"#0563c1"><font face=3D"=E7=AD=89=E7=BA=BF">http://papersub.iwa=
+cce.org/</font></font></a><font face=3D"=E7=AD=89=E7=BA=BF">. Conference we=
+bsite: </font><a href=3D"http://email.ms.iwacce.org/c/eJxMy71uqzAUAOCnwdtFx=
+8fGP4OHXARqhlBVSVQpi2VsExBJQIDitE9fdev86QvGBa2AkWio5EpRqQogvUEHFLCl1PuokEkI=
+wnEsOs60VK3WpE92jF8mXI5wHhu3vp5j2r8f5r4p2XL6f7BoadteqnQ8b6e3ydLXh54skMEgYAE=
+CKCLjIHKnqOtEIQJH6RWLGYf7mg_JeR_zabmSm-m3bV4ztsuwzrBOKf3hDGuymNu0xMf3b52Hf8=
+Ojy-_zNQ-RbGb_uSvLituqIU-DPwEAAP__hyxHsg" target=3D"_blank"><font color=3D"=
+#0563c1"><font face=3D"=E7=AD=89=E7=BA=BF">https://www.iwacce.org/</font></=
+font></a><font face=3D"=E7=AD=89=E7=BA=BF">. Proceedings articles will be p=
+ublished and submitted to <span style=3D"color: rgb(237, 0, 0);">Ei Compend=
+ex, Scopus</span></font></p>
+
+<p style=3D"margin-bottom: 11px;">=C2=A0</p>
+
+<p style=3D"margin-bottom: 11px;"><b><span lang=3D"EN-US" style=3D"color: r=
+gb(0, 112, 192);"><font face=3D"=E7=AD=89=E7=BA=BF">Contact</font></span></=
+b></p>
+
+<p style=3D"margin-bottom: 11px;"><font face=3D"=E7=AD=89=E7=BA=BF">Confere=
+nce Secretary: Annie Cheng</font></p>
+
+<p style=3D"margin-bottom: 11px;"><font face=3D"=E7=AD=89=E7=BA=BF">Tel/WeC=
+hat: +86 15549059767</font></p>
+
+<p style=3D"margin-bottom: 11px;"><font face=3D"=E7=AD=89=E7=BA=BF">Email: =
+secretary@iwacce.org</font></p>
+<p style=3D"margin-top:100px;">If you are not interested, please <a href=3D=
+"http://email.ms.iwacce.org/u/eJwUyU9vgjAUAPBPs97WvL7-AQ49bIRkHmRZ1Czx0jx4r=
+RCmEDTW7dMvnn_siasStBg8G1ehps4kRehskdi6MtqCk3UAisSQwxR_PR93cJhauj7uU958bpeh=
+rfW6f98GDKrrjk3eHW77jzmox1c1BxCjR0ALDhSiNuAklYqSs44NFn2p44uB81WOmfo-ynk9idX=
+_zGu8_D1hGV_HS5Ln5SQ5ipvffL_VdWNC04q7x_8AAAD__75EOl4">click here</a> to uns=
+ubscribe. Thanks for your time.</p></div><img width=3D"1" height=3D"1" alt=
+=3D"" src=3D"http://email.ms.iwacce.org/o/eJwUyUFvgjAUAOBfs97WvL6WUg_vsBGSe=
+ZBlUbPES1PaVyFMIWiE7dcvnr9EIW0caMGkSuOcKl0BoiOtMkOLwJpt1AGzSbEFlVljLG1Iolv8=
+wL-UTns4Dk24rY9h2X7upq6p9Hx433n0qm1P9bI_3g8fo1fr12b0IHpCwAIsKERtwMrgVMi2sMl=
+gGZ3mFwOXm-yXECPLcT6LmX7Gma9_T5j61_6a5WU6y8TiTtvvt6qqja8b8SD8DwAA__-BPT4L">
+--5eae85252a5d828384d82c7a25d97d97e62770ded035948141689c1ed2f4--

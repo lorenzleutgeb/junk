@@ -1,0 +1,492 @@
+Return-Path: <by+bncBCN67NM47YFBB6ERSDHAMGQEI2RB5BY@yinoce.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id GHSGEBsKxGlFTAAAePqFYg
+	(envelope-from <by+bncBCN67NM47YFBB6ERSDHAMGQEI2RB5BY@yinoce.com>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 25 Mar 2026 17:15:23 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=yinoce.com header.s=google header.b="EAoN64/W";
+	spf=pass (aspmx1.migadu.com: domain of by+bncBCN67NM47YFBB6ERSDHAMGQEI2RB5BY@yinoce.com designates 2607:f8b0:4864:20::747 as permitted sender) smtp.mailfrom=by+bncBCN67NM47YFBB6ERSDHAMGQEI2RB5BY@yinoce.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1774455323; a=rsa-sha256; cv=pass;
+	b=FTxZqvb1sw6iSfGr/RBms3xajwAoYCV93E++zhDxhLo3aVaJ2OHWe5lSyG1Ek5YB0p8SpT
+	VrNFES/SZzAsBeO37LGuepsNLQqa/JX/3h0HaUDXOFooC4ed9oFsB2phL8iGKb+3pwHEqF
+	FOsZzLO7RoELEposY2VktH3OaRXlX0o=
+ARC-Authentication-Results: i=3;
+	aspmx1.migadu.com;
+	dkim=pass header.d=yinoce.com header.s=google header.b="EAoN64/W";
+	spf=pass (aspmx1.migadu.com: domain of by+bncBCN67NM47YFBB6ERSDHAMGQEI2RB5BY@yinoce.com designates 2607:f8b0:4864:20::747 as permitted sender) smtp.mailfrom=by+bncBCN67NM47YFBB6ERSDHAMGQEI2RB5BY@yinoce.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1774455323; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-help:list-unsubscribe:
+	 list-subscribe:list-post:dkim-signature;
+	bh=3uYfKZHgSvsiAVbKUpjquwVtJ2KKyZyGqrEfxhH0lpc=;
+	b=IZqA7i9D4e7bTl40vCSCYj3wxR07VgkvFLwjVHHjNUy9bOIywDxt1veWb7mwqE25norva6
+	WjG4yqPG2dmNdecC0BjOBaDQnGS5ZRNh76K3fGuiqr37HMhimpKh7lPa5eEQAYCMbybPDO
+	/FKLNh8SPmzvmVXuYR/vV4ZP5ADBwPA=
+Received: from mail-qk1-x747.google.com (mail-qk1-x747.google.com [IPv6:2607:f8b0:4864:20::747])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 0AA9A917AA
+	for <lorenz.leutgeb@falsum.org>; Wed, 25 Mar 2026 16:15:22 +0000 (UTC)
+Received: by mail-qk1-x747.google.com with SMTP id af79cd13be357-8cfbeca17b2sf388263085a.0
+        for <lorenz.leutgeb@falsum.org>; Wed, 25 Mar 2026 09:15:22 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1774455308; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=YvEyVfm76kPyfn1+Njr/D5wutiDAg56+SWnxjPk0MnK9s7FcQeWmT8yq0bmGuMAPV0
+         wwyhsAoN9GE3yuU9ndddYsLjwBTKCf5drw3MZy77IqIrXaXFnrNYQTTH5eqy6cHzhWmS
+         FfUXaBXyKbPfitwmjG+i08QVuLa4zv+SqgtBTMH1IJrIJrUJee4fQ6ERYZ88MBq33TIr
+         3qkw7bsJTx7Nv+bK7X3hLjVGTfiaG0swq47f2TcEHpE3cBCdehQPgNvv6clIV/l2XjO1
+         xEU7XCuvgoLnC3hs8MDR2tusvx7NqqTA1ThqCm9q2JM6yo9j4j1nYjTmocnT6JvKScwG
+         v0hw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:reply-to:mime-version:feedback-id
+         :auto-submitted:message-id:to:subject:date:from:cfbl-address
+         :dkim-signature;
+        bh=3uYfKZHgSvsiAVbKUpjquwVtJ2KKyZyGqrEfxhH0lpc=;
+        fh=1RPGq0Ug7t/eOtwrIlC2LQ4AE6jdDl/hZhW3MMLXt9M=;
+        b=ZzMXirEQ6DVRNm05FJ4iTnTorvKFErDEF4gEeMY8KIVMlIXMXQOxEo/lPiHgeP3bcI
+         D/E3qTAEwwhqpFcjMLus9dWp9NdBZdg0JafhG3ua6aAsDXzWq/fc81P5wMHNdN89rKOr
+         Zz8lEriwgUUN92rwbERMEPXp2nMy3+INPEy7076bLLWAO5org5EQgW2cJEt7+HndIHth
+         y1FG9AWBrNMOWIq3pCi75Dl5AsK5p7Od4wVb/7Ne98MuoMV6cjETMvDfOLNDzleYzSNl
+         kiNX8jPredOGWpqRao2aL1JtYvGksb+vZzfmVA3L8QwB59EERDaiQbC4PbE85EtgOCyI
+         1z4w==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=aoCkrpai;
+       dkim=pass header.i=@maxbet.ro header.s=20250109161348pm header.b=LALpLs06;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.maxbet.ro designates 50.31.205.205 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.maxbet.ro;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=maxbet.ro
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=yinoce.com; s=google; t=1774455308; x=1775060108; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:reply-to
+         :x-original-authentication-results:x-original-sender:mime-version
+         :feedback-id:auto-submitted:message-id:to:subject:date:from
+         :cfbl-address:from:to:cc:subject:date:message-id:reply-to;
+        bh=3uYfKZHgSvsiAVbKUpjquwVtJ2KKyZyGqrEfxhH0lpc=;
+        b=EAoN64/W+rkttWoTE+sYtt+qc54yLpw16KhBq5EBgiTNZnP2hR8xrAnWG9InKFIWyY
+         4qapvUE2wZOLThes6t0ataapKhh2a7bPg4Ki5HUku36cC25MjOZ/iwKPrvigprLP7f+8
+         JvkITYjyo5YfAAv5rMETfIDGSooHFzXYpgx3w=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1774455308; x=1775060108;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence:reply-to
+         :x-original-authentication-results:x-original-sender:mime-version
+         :feedback-id:auto-submitted:message-id:to:subject:date:from
+         :cfbl-address:x-beenthere:x-beenthere:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to;
+        bh=3uYfKZHgSvsiAVbKUpjquwVtJ2KKyZyGqrEfxhH0lpc=;
+        b=BVXY0o58w6f3K+cPGMU9rhSdu5xGL/Zhn5w76/w4CC2nkVmiPv/bEczrDQ4d0WM93N
+         aq7463ngg7eniDudnrGuiDL5BPECQFcphb1dHQpDkY4TJL/X23cYpTQ135SXCuvJiMhH
+         rtQaIzAxHTdujUZcXVV8HeD1qqifmoFRfljpnxffKE1aqjjfthW9Wj1OF1JLnDoy70NA
+         H+XQ9PSGQNCs1QPM3P6DxO/oczHU5SUNdjm2CbHj4TY3xIVT82ST09ZINxdSmU6sJ1ua
+         wqtOzpfyN1p7T+q25XtaE6XwB2XOj+g9wbjfhiH2Yt/sjNxb1WDfZbZCgoRgx50CSmF8
+         K3Gg==
+X-Forwarded-Encrypted: i=2; AJvYcCXE6EXGlKtjto/5W1OUa37AVLXIZkr7dfDXzgVKpVf7DKj1aJTVbfyI9WNVLS7pUlV9aGhERRBujnyPaqhFUQ==@falsum.org
+X-Gm-Message-State: AOJu0YxeTh7ttQ+118U5yY00AA5jdIIItWQBuqUskX4otS4HtJruiD13
+	FKSJenfgAX0Wryyd6bJRAd8Xs4qJQJitR+7a5lTd8HFwKoth6RhsnE9oVHhClQ95BfQ=
+X-Received: by 2002:a05:6214:484a:b0:89c:7ba7:c081 with SMTP id 6a1803df08f44-89cc42f8fb6mr52536996d6.25.1774455307524;
+        Wed, 25 Mar 2026 09:15:07 -0700 (PDT)
+X-BeenThere: by@yinoce.com; h="AYAyTiJaXn/QxAKObPThzs4s5cJx2sI+c/pyaB8OwA+RRCjDlw=="
+Received: by 2002:a05:6214:1d0c:b0:89a:2b9:ccf1 with SMTP id
+ 6a1803df08f44-89cc52161d6ls12796986d6.2.-pod-prod-00-us; Wed, 25 Mar 2026
+ 09:10:32 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AJvYcCXeas5MfWQ/sFdJVY8WhL94uvyHkkIy19w5E8/k97GSHSwVXEgOkWsIBtDu+TkAM4lKsA==@yinoce.com
+X-Received: by 2002:a05:6214:5a04:b0:880:5249:be3e with SMTP id 6a1803df08f44-89cc41e3e47mr62421916d6.13.1774455031864;
+        Wed, 25 Mar 2026 09:10:31 -0700 (PDT)
+X-BeenThere: ethtg@yinoce.com; h="AYAyTiI0htlAHF7xFCn6mLnLMtFLsWX7O1kbNJwn+QXNKozyUw=="
+Received: by 2002:a05:6214:1d0c:b0:89a:2b9:ccf1 with SMTP id
+ 6a1803df08f44-89cc52161d6ls12796826d6.2.-pod-prod-00-us; Wed, 25 Mar 2026
+ 09:10:31 -0700 (PDT)
+X-Received: by 2002:a05:6214:2b9b:b0:89c:4b84:8a78 with SMTP id 6a1803df08f44-89cb4e36c8emr107593526d6.14.1774455030611;
+        Wed, 25 Mar 2026 09:10:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1774455030; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Po17KipVIG0OSeRR1KqLuwmEA9cMEi8J3CN+USJ+8i6eBkFKKrNs7ana8zzTxDfw+6
+         UB3+Ydd7vYZocJpFS8usUrnHg4kpVd62HTFlkI6xlBuIrNjmTUmOjz3Z5XWPQhfhKZO5
+         eGRKbpntdiqCmrdzYyXavHlYAIemdtqJUSsb4rUVkpPX4QByLRSHHphn1UmkbfCNu13+
+         2L0aWYc5ql33WrUOh0kbFo3PXxKOGGBiICbbqRkbk2S84LXUiqUkP5kUbt60nQxHSY3l
+         1c/UPA0aD3w/IiSow9glLtxwLk75r5tKWfamm5oweCiZazwWK5/QRa6zGfNYbxkATpAI
+         W96g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:feedback-id:auto-submitted:message-id:to:subject:date
+         :from:dkim-signature:cfbl-address:dkim-signature;
+        bh=3uYfKZHgSvsiAVbKUpjquwVtJ2KKyZyGqrEfxhH0lpc=;
+        fh=zgi2OH7TQcePX3nB1fsgBSEXSK1grKiaSCg32j47Tdw=;
+        b=Jb7ZRqFB4zXy1NQDDD92mt+LfdxtTMd5gEH5V1cAmnqIM7iaJIMnw+RDNix6sGb6h5
+         PlXw6RDq5gMdG3xb3AhwGN7D/h3C7tslcV4GFiKkz2NF4Sw7a4nSvTKtC4lJSca7BNHD
+         dcHdcRf7KmviGItjfZVmgCyRbnPOhetd7ZKFTTk1wsHMH25INSUxMH1rpzOB6Vd6le/f
+         Ftxx/KUa16M5WLEo7x9DSNF5Rn9UR/+FVKMA/VKxp8ZKpQaETQ3ATFw9rRvg1xq0I8nH
+         h6d9bb18ihNH0t2f0CNWpNyxzxG+su3sx18EBEckW430Q29poJxS4Xpi7OClIFTQ4jlB
+         An5w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=aoCkrpai;
+       dkim=pass header.i=@maxbet.ro header.s=20250109161348pm header.b=LALpLs06;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.maxbet.ro designates 50.31.205.205 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.maxbet.ro;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=maxbet.ro
+Received: from mta205-ab1.mtasv.net (mta205-ab1.mtasv.net. [50.31.205.205])
+        by mx.google.com with ESMTPS id 6a1803df08f44-89cd5b1eabcsi921026d6.603.2026.03.25.09.10.30
+        for <ethtg@yinoce.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 25 Mar 2026 09:10:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pm_bounces@pm-bounces.maxbet.ro designates 50.31.205.205 as permitted sender) client-ip=50.31.205.205;
+X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoiZXRodGdAeWlub2NlLmNvbSJ9
+CFBL-Address: fbl-report@acems1.com; report=arf
+X-Mailer: ActiveCampaign Mailer
+Received: from ip-172-26-31-194.us-east-2.compute.internal (172.26.31.194)
+  by production-pmta-useast2.internal.postmarkapp.com (KumoMTA 10.97.243.220) 
+  with ESMTP id 251e9f28286511f1bc8f025f2b2138f7 for <ethtg@yinoce.com>;
+  Wed, 25 Mar 2026 16:10:30 +0000
+From: =?UTF-8?Q?=27Suport_Clien=C8=9Bi_Maxbet=2Ero=27_via_cjyujhc?= <ethtg@yinoce.com>
+Date: Wed, 25 Mar 2026 16:10:30 +0000
+Subject: Request to mailing list "Security" rejected
+To: ethtg@yinoce.com
+Message-Id: <2678695a-a8e1-459e-aee9-95cd41c11201.tgwhfh.86777d0d@tickets.helpdesk.com>
+X-Helpdesk: YES
+X-Helpdesk-License-ID: 1816293081
+Auto-Submitted: auto-generated
+Feedback-ID: s4697626-YXBpLnRpY2tldHMuY2MubWVzc2FnZQ==:s4697626:a168573:postmark
+X-Complaints-To: abuse@postmarkapp.com
+X-Job: 168573_4697626
+X-PM-Message-Id: 47e69768-3f2b-499e-b7ff-aa4df5efe2ad
+X-PM-Tag: api.tickets.cc.message
+X-PM-RCPT: |bTB8MTY4NTczfDQ2OTc2MjZ8ZXRodGdAeWlub2NlLmNvbQ==|
+X-PM-Message-Options: v1;1.--7TZxMwLDJbPzjQVWr2tw.0ZU5Lbqr5-MzSX64dV72g7IjTKpdRzNVk8LaSCr6Q99UP_s_PCgkXa_WU1jRy-Aw0Z4TsjNCyxWPUd0qKFk6oBNrnXjgz_xgS_FnKE9vsjxqZ1XR9KNefwsFJbpVBp_ue1ikSNnyNFgpbEM4Qj6dLuM1Jqhvco6XUiPWOxP8gU8_9d6QiMiI23FK9TPJG-Ev
+X-PM-Message-Details: v1;1.4dTztZhSsVCocPTdAyhAxw.sUr5r961gLfINklfVKWvDkN1x-Xgw1bTZzHDDNP419wDe05Z4pjMomAZx6m0IDdQ3HS0tiJHEd8h9ycuJIlzNXZIu0a_oOk6GXB40rv5Bzi-aO9VxgJ1EeTNhnk1Qz9GmgByHasmIzVJH9fywOWmgg
+MIME-Version: 1.0
+X-virtual-MTA: mta205-ab1
+X-PM-MTA-Pool: transactional-3
+Content-Type: multipart/mixed; boundary=mk3-47b63d60c8fa4a499d619019107d30f7
+X-Original-Sender: suport@maxbet.ro
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@pm.mtasv.net header.s=pm20250806 header.b=aoCkrpai;       dkim=pass
+ header.i=@maxbet.ro header.s=20250109161348pm header.b=LALpLs06;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.maxbet.ro
+ designates 50.31.205.205 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.maxbet.ro;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=maxbet.ro
+X-Original-From: Suport =?utf-8?b?Q2xpZW7Im2k=?= "Maxbet.ro" <suport@maxbet.ro>
+Reply-To: Suport =?utf-8?b?Q2xpZW7Im2k=?= "Maxbet.ro" <suport@maxbet.ro>
+Precedence: list
+Mailing-list: list by@yinoce.com; contact by+owners@yinoce.com
+List-ID: <by.yinoce.com>
+X-Google-Group-Id: 542533473520
+List-Post: <https://groups.google.com/a/yinoce.com/group/by/post>, <mailto:by@yinoce.com>
+List-Help: <https://support.google.com/a/yinoce.com/bin/topic.py?topic=25838>, <mailto:by+help@yinoce.com>
+List-Archive: <https://groups.google.com/a/yinoce.com/group/by/>
+List-Subscribe: <https://groups.google.com/a/yinoce.com/group/ethtg/subscribe>,
+ <mailto:ethtg+subscribe@yinoce.com>
+List-Unsubscribe: <mailto:googlegroups-manage+542533473520+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/yinoce.com/group/by/subscribe>
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 10.19
+X-Spam-Score: 10.19
+X-Migadu-Queue-Id: 0AA9A917AA
+X-TUID: ikK+jG35SQE3
+
+--mk3-47b63d60c8fa4a499d619019107d30f7
+Content-Type: multipart/alternative;
+	boundary=mk3-e73d1da1d5174adb8f69ee96ff83ccd0; charset=UTF-8
+
+--mk3-e73d1da1d5174adb8f69ee96ff83ccd0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Author: stem-ambassadors@stem.org.uk
+
+[cid:image.png@5274e56b0c34914980d025d.5274e56b0]
+
+
+
+
+
+Thank you for getting in touch with the STEM Ambassadors team.
+
+We will aim to respond to your query within 5 working days.
+
+In the meantime, why not take a look at our handbooks for:
+
+Potential STEM Ambassadors<https://images.ctfassets.net/pc40tpn1u6ef/62oCrK=
+VqCsg2acwtxK8Eph/941c5cae738af9a9fd87465826aeda44/Becoming-A-STEM-Ambassado=
+r-Handbook-V4.pdf>
+Approved STEM Ambassadors<https://images.ctfassets.net/pc40tpn1u6ef/5KmF26O=
+T5naQHb2Y67yJ55/a3f49ca15d8b3b67bf35e6d9facc4d9a/STEMAmbassadors-Volunteers=
+-Handbook-V6.1.pdf>
+Teachers<https://assets.ctfassets.net/pc40tpn1u6ef/2iM6Kr1cDn1xNMuGe2O2Y4/1=
+9809f0dacd952cde8fc178fed3472d5/STEM_Ambassadors-Teachers_Handbook_May_2025=
+.pdf>
+Youth and Community Group Leaders<https://assets.ctfassets.net/pc40tpn1u6ef=
+/4AtVSbOHWTOEJIqxbmOURL/ef2aee4b0b1cbbb2ccd8b34dbcf189f7/STEMAmbassadors-YG=
+L-Handbook-V7.pdf>
+
+Official website <https://www.stem.org.uk/>
+________________________________
+
+STEM Learning Limited registered in England and Wales, Company Number 05081=
+097.
+Registered Office: National STEM Learning Centre, University of York, Hesli=
+ngton, York, North Yorkshire, YO10 5DD
+
+This email is intended only for the named recipient, may be confidential an=
+d may also be privileged. Please notify us immediately if you are not the i=
+ntended recipient. You should not copy it, forward it or use it for any pur=
+pose or disclose the contents to any person. If you have received this e-ma=
+il in error, please notify us as soon as possible on +44 (0)1904328300 and =
+destroy your copy.
+
+Unless otherwise expressly stated, this e-mail is not intended to constitut=
+e a business letter, order form or other offer or invitation to you, nor do=
+es this e-mail form the basis of any contract. Contracts may not be conclud=
+ed by e-mail and any contract or agreement attached is subject to contract =
+and shall not and is not intended to create a legally binding relationship.
+
+STEM Learning Limited has taken reasonable precautions to ensure no viruses=
+ are present in this email and does not accept responsibility for any loss =
+or damage arising from the use of this email or attachments. This email has=
+ been scanned by the Websense Email Security System. For more information p=
+lease visit: http://www.websense.com/content/websense-email-security-produc=
+ts.aspx
+
+This e-mail is intended solely for the person or entity to which it is addr=
+essed. The contents of this email and any attachments to it are confidentia=
+l and may contain privileged or copyright information. If you are not the i=
+ntended recipient of this e-mail, you may not read, copy, use, forward or d=
+isclose this e-mail, including any attachments, to others. If you received =
+this e-mail in error, please contact the sender immediately and then delete=
+ it from your system. Any views or opinions expressed in this e-mail are so=
+lely those of the author and except where expressly stated otherwise, do no=
+t reflect the company's views.
+
+This email is delivered by www.HelpDesk.com
+
+
+Ticket ID: hd.1774455029709.tgwhfh.a4c2172c
+
+--mk3-e73d1da1d5174adb8f69ee96ff83ccd0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns=3D"http://www.w3.=
+org/1999/xhtml"><head>
+		<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+		<title>Request to mailing list "Security" rejected</title>
+	</head>
+	<body>
+		<strong>In the loop:</strong> <a href=3D"mailto:security-bounces@coreboot=
+.org">security-bounces@coreboot.org</a> <a href=3D"mailto:ethtg@yinoce.com"=
+>ethtg@yinoce.com</a> <br>
+		<br>
+		<div dir=3D"auto"><div><strong>Author:</strong> stem-ambassadors@stem.org=
+.uk</div><br>[cid:image.png@5274e56b0c34914980d025d.5274e56b0]<br><br><br><=
+br><br><br>Thank you for getting in touch with the STEM Ambassadors team.<b=
+r><br>We will aim to respond to your query within 5 working days.<br><br>In=
+ the meantime, why not take a look at our handbooks for:<br><br>Potential S=
+TEM Ambassadors&lt;https://images.ctfassets.net/pc40tpn1u6ef/62oCrKVqCsg2ac=
+wtxK8Eph/941c5cae738af9a9fd87465826aeda44/Becoming-A-STEM-Ambassador-Handbo=
+ok-V4.pdf&gt;<br>Approved STEM Ambassadors&lt;https://images.ctfassets.net/=
+pc40tpn1u6ef/5KmF26OT5naQHb2Y67yJ55/a3f49ca15d8b3b67bf35e6d9facc4d9a/STEMAm=
+bassadors-Volunteers-Handbook-V6.1.pdf&gt;<br>Teachers&lt;https://assets.ct=
+fassets.net/pc40tpn1u6ef/2iM6Kr1cDn1xNMuGe2O2Y4/19809f0dacd952cde8fc178fed3=
+472d5/STEM_Ambassadors-Teachers_Handbook_May_2025.pdf&gt;<br>Youth and Comm=
+unity Group Leaders&lt;https://assets.ctfassets.net/pc40tpn1u6ef/4AtVSbOHWT=
+OEJIqxbmOURL/ef2aee4b0b1cbbb2ccd8b34dbcf189f7/STEMAmbassadors-YGL-Handbook-=
+V7.pdf&gt;<br><br>Official website &lt;https://www.stem.org.uk/&gt;<br>____=
+____________________________<br><br>STEM Learning Limited registered in Eng=
+land and Wales, Company Number 05081097.<br>Registered Office: National STE=
+M Learning Centre, University of York, Heslington, York, North Yorkshire, Y=
+O10 5DD<br><br>This email is intended only for the named recipient, may be =
+confidential and may also be privileged. Please notify us immediately if yo=
+u are not the intended recipient. You should not copy it, forward it or use=
+ it for any purpose or disclose the contents to any person. If you have rec=
+eived this e-mail in error, please notify us as soon as possible on +44 (0)=
+1904328300 and destroy your copy.<br><br>Unless otherwise expressly stated,=
+ this e-mail is not intended to constitute a business letter, order form or=
+ other offer or invitation to you, nor does this e-mail form the basis of a=
+ny contract. Contracts may not be concluded by e-mail and any contract or a=
+greement attached is subject to contract and shall not and is not intended =
+to create a legally binding relationship.<br><br>STEM Learning Limited has =
+taken reasonable precautions to ensure no viruses are present in this email=
+ and does not accept responsibility for any loss or damage arising from the=
+ use of this email or attachments. This email has been scanned by the Webse=
+nse Email Security System. For more information please visit: http://www.we=
+bsense.com/content/websense-email-security-products.aspx<br><br>This e-mail=
+ is intended solely for the person or entity to which it is addressed. The =
+contents of this email and any attachments to it are confidential and may c=
+ontain privileged or copyright information. If you are not the intended rec=
+ipient of this e-mail, you may not read, copy, use, forward or disclose thi=
+s e-mail, including any attachments, to others. If you received this e-mail=
+ in error, please contact the sender immediately and then delete it from yo=
+ur system. Any views or opinions expressed in this e-mail are solely those =
+of the author and except where expressly stated otherwise, do not reflect t=
+he company's views.</div>
+	<div class=3D"powered-by" style=3D"color: #000000; font-size: 13px; text-a=
+lign: center; padding-top: 72px;">
+			This email is delivered by
+			<a href=3D"https://www.helpdesk.com/powered-by-helpdesk/?utm_source=3Dti=
+cket-footer&amp;utm_medium=3Demail&amp;utm_campaign=3D1816293081" style=3D"=
+color: #000000; font-weight: bold;">HelpDesk</a>
+		</div><div style=3D"color: #ffffff; font-size: 13px; text-align: center;"=
+ aria-hidden=3D"true">Ticket ID: hd.1774455029709.tgwhfh.a4c2172c</div>
+</body></html>
+
+--mk3-e73d1da1d5174adb8f69ee96ff83ccd0--
+
+--mk3-47b63d60c8fa4a499d619019107d30f7
+Content-Type: image/png; name=image.png
+Content-Transfer-Encoding: base64
+Content-Id: <image.png@5274e56b0c34914980d025d.5274e56b0>
+Content-Disposition: attachment; filename=image.png
+
+iVBORw0KGgoAAAANSUhEUgAAASYAAAB9CAYAAAAP+s5aAAAAAXNSR0IArs4c6QAAHm5JREFUeAHt
+XV1u28iy5uMAVgAvQfbcc48lzwH8Mjein3wsi1bOU3YQL8E7iHcQv11g7MAeZw7uo7OAm1HuChyM
+HQwQ21B2oCXwTjXZdLPVP0V2808uAQIpiuyuru7+WFVdVR0EBT6v3vffTd/33xZ4hG6tmAPTi35/
+er4xm5719yquioonDrSPA9OzzZPp+WbMvgROreggBkrvN+e8Xya/9HdaQRgRQRyoiwOvL/rrU2ES
+TM83L+qqm+pZ5oAMSvDiWL6LrhAHngEHliYDgVMjvf6vX/o74kvi8HzztBFCqFLiQFs4AOD06nxz
+wdWHw/ONm72L/npb6Ft1OgCURP6/Ot+8XvU2U/uIAygOyJNjer4xn/53v496mG4qzYHpef+NCEr0
+UijNSnpwVTkwfd8/4lJTciRwqrKvX531j4nfVXKYyl4ZDrw621yaLLQy5L97wUWDQMk/X6nEFeZA
+zo3gfDM+PN9cROf91yvc5FqbxnzHuJsGO5JkWmsHUGXd5YAMTuztTr5OTh0KCwrMcVIAJWZfIlue
+E1/p4Q5x4KE3vr5Z33NaWSNw8tfhCreMGEAJFh1caolnwU48C8hz34WJ9Gw9HHjs7b976I3jh7X9
++Z8/7DmtrE3PNy7zthCm2l2TOwG+L2UfJc5PV/U4ngVv/gKlOP1S+Aq+S+jOJjhw3zs4YcBUITiR
+OwGuZ2V3AA5K01/6R7gS1HeBlCSA0jyeBU4vIHUtdJU44JkDOXDqjRff1iZOKoNKcgJwohU7fcct
+r7ylcYl+QWlBoKTvA/qnhRyQwCmer43fuJCpBqfN+PCsf+xS7qo9y4zc7zcvMulIMHZ7kJQuBEkJ
+QMnphbNqvKf2dIQDD73xaabW9cbxY2/fyVAqryplk49W7NiIUBm5Mx45BOXGs2A9ngUzAZTAtkSg
+1JF5SGQqOPDtxfjSFzhBRoJX5xs32WQTpQHIIfSMl77BmC2Gl+R45AZK/XgW3Eig5GSjUgwTukQc
+qJ8DD73xrCZwepZ2J609CYDbHZTAuM1X3+BIqnP9U4hqrIID8/W99cfe+EYEp/ve/ruydbFcTgpX
+gkxKeCaqHVPdQFLMSY6pkRu85s82S4MIGLX/cgmQQYlyNJUdtPRcOzkwX5/2H1+M5yI4PayNnZLD
+6Qzi6US9WGXVDlLfijmUlsDJYfWNQKmdc4ioqogDKnC6741vXLzEzeC0mnFgRtUNpCc3UAJvblhx
+E9U3ShxX0ZygYlvCgfnaZOexN16IkpMrOL063zxdkhhE9WZFVDub6sZ44B+UKHFcS+YOkVExB+57
+B3siMMG5KzgpY+sEcIIkaF1W7SB/knbV7XzTOfYtjXuTJSWwMTnFPFY8lKh44oBfDjyu7R+rwMkl
+vs4OTpuLrjlkgsMkpLs1SYSuAbkGUKJQE7/DnkrrAgdk73AGVI7BvzZwSiZ4N3yepu9/PDJJSWlb
+nNIQS8G43K5EoSZdmEBEY3UckB0wvYDTUprepyV0LnlAAjowIlfXsvIlo2xJTE11M+5rQAnAiRLz
+le8+enIVOKDycfIBTssbHCyDkw+Jw2cfJHFu/bd2KQnSv7jtJhP/b/BaWnnj0hL5KvnsVCqruxxQ
+uRFwcHJyJYDtrvObaiY7/wpGcS5BwYabTRrHrX5JOZo3Ll1yUmlsSgBMBErdnUZEeRUcULkRADg5
+r9YVA6eY+QjVGHPHAMngvS0AZwKqDiEm0G8GULqpol+pTOJA5zmgWqnzAU5J8K95ZSsPABvzqgGq
+MCA5hpjA4DCAEiV76/zsoQZUygE5VQpT6VLJybVi3IqdaIvamPtW8coAErM5nf2HU/raNMxE9lMC
+9Y1W4FwHFj3/PDggZyPg4OQaWwfcwy3Bi+CUnB+eb16XzZP9ZNTWpWxZro9LcD4cQzWxb9zYXTrQ
+93mMRmolcSDlgNYYzvKIuwX+QhXGhGo5I/MyYID0AiAF8Wi61L4MiFiQLWwsqY/+5+CjP7oZuaGt
+FlAiYzfNOuJAEQ6owla45OSaCRPosKZOsQBUDkzYyt/GjEk3+FVA0wqhU8oSzmcLKM35fXQkDhAH
+CnBAZwwHgPIBTkBKcbvTshSVA6kigKa8d2Puut8btCtNhytnnuTqGxm7C4xDupU4sMQBrb2pN3be
+4IBX5qLa+QSlw/PNUxf/JN4eOMazQNw4gAMSP1JqXJFZdE4cKMoB5hkuJ5gDW1P6dd0aSqSnKekJ
+7FZlDesi/fz8L49ucd83Dkb8SHYlzig6EgdcOGCyNz30xguXjAQyXXVLT5A5wJeUBG2xgBLZleQO
+p9/EARcO6PybmOS0tj93CV1R0VW99LQxnzr6Jsl0G+LfuLREaUxkptFv4oALB2wqHdiiXMpXPZtG
++V/6tCMlzpKb3tUpgwMlB6VO+yv19/bWB+H49XA0ORqOohPxO3h5eAz//e3ncjs+b432+m35QjtV
+Y7EO+lT1yteAPhMt8v11/TbRBP9VSgfE03HbkurosvOKiXAfAMUByafaxmm2uAXE8e/BZ35vl47J
+JDh4Owyj+TCMYux3MJrMALgwQLU1mvax5dZy32iiXJgYhpPvFdePUvPZi8HQF1ujyPtL1zZmAXiG
+YbQw8AfVNls9xv+VyeUEY/j92n5lkkEGUEV8lc5+/PzqbPO4CkDijFLsksulJDh2LuQkkY6id4aB
+hgepMJpvaSY78K9twKSTmCoHptEhasciGzBBn2FeCHzs+jgOwsmlZaxUD0zQEHmPOll68rlSp2Mc
+2IdgeX8KwANJ5558kr5Pz378CGD0r1/+Vvk22hZjNwBTZUCt443L9a3RwZ7l7YcGJWGwagdmm4Bp
+EEZaybZqYNoaTVGxmBhgGoTRXAewLmND9Sy8dIR+1o0Nbf+ryix9zbJKFz9UYAwvTWyFD8afgiNN
+sjcuMdXTIZ7auDUav0EMMt3gM13X8qFNwASTXsfKaoFpstDVK1/HABP04SCMSm9oK9ep+w0qHIAg
+Ysxo+19XdunrxlW6RLXzbgwvTWwFD1rtSsm+cNUa/Ty26z/BsG2wXTj+px2YbQImoEXH0kqBCanG
+AW1YYIL+AulX1x4f1xEqHH9ZafvfBx25MtKUvLn96WSVrkp7U46YBn7Es0AXbsKlpc5sUlngzccH
+WtGjdmC2CJiMifqqBKbBf0XoHO9FgKlKlW4QRkVeZNr+r2TqmmLpUpBa1GFvqqRxhkIRdqVOxcJh
+33zbYbQYjKLL7ZeHx8PR9Ai+yXl0Mgyjj9u70ReNZKUdmDvghjCKLot+bXawQTiZFSozHBvBwQZM
+hesT2lzEHlQEmKAvqlDp0sURjArHX2Da/jdMM7e/TLF0AE6QmtethnY9napwXCrSHbW2ina1JggA
+GDRgwgcVOw7CySlmAjEJKDGIfhbK9T4wbUABE9gnr+uuT0d7UWCCPvCt0g1HzIUkNz6EvlZd997/
+Ov5k162GcAZO+7X7VmQEej75a8slkIZ0gATX6+8EhzaiVlUK2EBEUgCkBmF0CdKEeN3Hed1AUXd9
+Oh6VASafKl3qs6QCH9O1ZuaETWoCyclnPJ2u06q+jlDhAJi8vqmrbhNGjTMZhTH0YSQtTDniPXUD
+Rd31iW0Vz8sAE0gzgzC6Fsspe45chZNBqhlgwkhNVYSslGVumeeQKlwzHVCmQekz2+ClbVyNwy9l
+O5BR+NG6gaLu+nQMKQtMCTiZ7Wi6Ovn1EiocB6jm5gVGavq2tt8paYJ3CBzj34NLiwrXOWkJ2mWd
+cGHU3KASO0A6t9JNNiYOCsJxsgBVTGIl6mdJFY7X3dwYQklNHXW8RGQN6JxtiY9G6wQPo7gKVYzX
+X/ZopZuAiYNC7ljW3jcMoxuzZG2MpWwOmGCA2UJVklW67hnCEQbvTkpL0GewzG8bcE0EhtoAi4BJ
+DQTg0mHrz7+/PCgUJjV4eXBsK9Pyf8PAtLZ/nPovZRkuFb8XvnM32Qaxy/+IsBMAJfiWEpFdaPPx
+7HY4ObUMKvbGrTsw1NY2AiY1MEG833ZotxtiVTq4z2bwRqzsNgtM4A2uAKIlkOqSR7glcwAHJVRk
+uG2yNfH/T0nQbk7cVwMV2Cf8+ga5tJeASQ9MqW+aUXLCqnS2Vdut3egEMYaaBSYYaBgjeFdW6JAr
+cQBORq9hlwlY9bOYQZwDqtHkAvu2rZJ2AiY9MAHfEWAR21Q6rCSEqKt5YEKEqTAJ6r63V2mAoY9J
+gVyJA2BSZj30QUMdZbBslEaXAXkSgPR08LZJgCJgkvsk+S2mbtnetanp+lU6jAr3U5qqpRPANF/f
+66PUuV77jeAoo3dHs1PKgDfcLb7qAraHpgCqhcB0wXyMWOphSD+M+0JKYrkvTL9tfkwiMKXSsDmm
+bXeiDBmzqXAQosTp7AQwAbGPvbEx60AKXN7DFDijfBzjWbCD8FuK409B1kE+6m2qjDTK3zyINVIV
+B6g6aW8dMGl4k1OD1fcUUnOKABP0BwI0lgJ902SBJrtjLhEdoo5CbaxsHGHcBmDbp8oI8FAw0ncJ
+gKnQ0qsH0iorwgWcYAImAFWPgZyAya7K8YFiV+nygb62VTgAR142HDsDTA8vxpcYdW7+QzkvVJEp
+VZ3Hn4ITlMQ0C1pvKyvCI1dwegKoavuWgAkPTND/NlUdwAgcaa1hJ4qAbgKmIjPM8d7nCkycbcNd
+lmPJJM5b/pssbKs+vK4yRwKmYsCUvnCMLgTD0eTConrOoRy5vzoDTPe9f358RhJTIeOl3Klt/g2D
+ENKWWAarEaDAOF5FGwmYigET9MEgdPTgllQ43q+dASakL1PMG9bGI9rj+1O30pyU4TUsCw/DSEz8
+ZgQjGciqACcCpuLABH1v9wpXlztUqHB8LHUGmDCrcve9fe1WObzBTR7RzpUrsiqH4bULQHnPomjb
+gFLzdse0U3WPDQhh+Rz4U/Q7LLh7cdFVObktKJVuefVQqcLxsjsBTN/W9oy79XIV774Lfky/B98R
+BvBWuz3wwePzmE6OQq4F3Ljqiw4bUMgrR6711l2fjl5XYIJyC24kEIMKqKMHrncDmF7sH3HwMR3n
+Pywb0UyNb+I/8FFCAFPnPb/L8ja1WZgNqsLbF6LUy9YlP1c3UNRdn9xe/tsHMEFZGBeCVCW3ajad
+ACaMfemxd6D0NuXMb8sxngV7KGB6BnYmXZ+kqgFKesIGjurqEq/XDRR11ye2VTz3BUwor3C2kYFd
+gGg9MP2JDEd56FAmS2R2gWenzomThQ1yZEiLr6RzdQNF3fWJ/BXPfQETlGkDFMgcINatO7eVM2w6
+C+o3hBr3uDZuh3u6jsvSdbTU1PFAXqnZhX9ijapFNnc0EVE3UNRdn67tPoEJ6jCodOh5aqOpcWB6
+eLE/N9mV2H8dkpb44EBJTZ8C1NuFl7mKR1TSOU+rZXUDRd316caHDQTEIF5dGfJ1lVc4vGjk+3S/
+bTQ1CkyYnN9dk5Z4RyClplbH/vG2VHlEDNAY7vFBQ91AUXd9Oh7ZeFwGmJi0m+6sDLsrw6qdrn7V
+dRtNDQMTwtu7g9IS7wik1ORl0vE6u3ZE2BoImBw71QYCZYDJkaTARlNjwIQxet/3xh9dGdDk80iH
+S7Re3mRbqqp78PLQmrR+K00u5kpD3RJM3fXp+GMDAQImgXPfXvzTmk2gC35LQpOUp6jA3g66DkC2
+Qh+e2ZgtfmhVTjm00BcJmJCswtiWuuDljWkupNBFZLWcdy3Vbpat0CGftzVdRuJo6c1/rW4Jpu76
+dOORgEnHGem6bSWuqwZvqZnZT5QhvEMrdCAtyUG3g5fRNaR8xUg3SW7oCS4DgSfDN3RG3UBRd33Z
+gJNOCJgkhqh+2vyWIJh3FVQ4ue2IUJVFV6SmTFoSQkdEoBqMJjMIUGX2IyGPNbs2su1flotU92p/
+qxsorPUlG02CB3zpL2bvPgImeTZKv2HTSpu0dL/mLzZKqr7xn/EsuLGEq7xrnEgLAahVNA1gieCF
+OS+adN9CevskJg98wiwMEDBZRsZj7+CtyZnycW3c2U0gLU1nf6erdCAZ8U0vVcdWp9215nb2MNkA
+tLChDRi+83usEoxHtRHqtNbngVcETLx3Sx5t7gFgV1pFFU5mVzwLjizA5FV9ket3+V2XtFQFKEG7
+rUBBwOQyPAo9a5PiavNjMqlwtdmVLm73gqu74+DD1+vgt6/z4MPdIv3eBFd3F8HVH0fBxQ3arb5Q
+Twg3W+1NLTaEg8eva+pcgxo3h6RpAqu8nhIw5ex3WUbRZ+vHZFPhKrUrXdysBx++vk2BKA4+3GG+
+MwZSXqdFvjCEV/hO/ol2/eIAtZ0YcLNBbgAd7T2sjN3oBLOi58IFAiYCpmz82FS4yvyVQPL59fY0
+lYgwYLR8z9XdvCqASu1N4L+ksjPBNW/+O1lnVHACYPKPMHoNUtT2bvQFD0yH3wej6LJKCUlubpKD
+/PD7MFR/fWUx4PXa6tPRUeQ6xsYE/WMqcxBGtUdYIGiyJpvjfC51NKlwleTw5hISTjJaBiPVcxUB
+VLpzr8kY3vpVOnlQAFAB2LCBx4I8o5PhCL7TI/b9ebJTtWQk00S/iQM5DphUuEqM3cx+xOxGOMBR
+gZD52o1vGxTCGF6ZzSXXWfSDOPAcOPBtbaLdYMA7KP37607w4W6GtB95AK2vXvc9i2fGHXw7F67y
+HMY3tbGDHGB2JU0COLYCtzbxZ9gFw7ZZyvEARAqDOah3HlfwLCt1K+3f1cEhTiR3kQPGzAG+8isB
+KNQqJSnAiQGiP+kpngXXWmP4p8DbbiFdHFNEM3HAiQMmu5K3FbjqbUnFpCxP0lOaiUAXtgJG8sp9
+rJw6nx4mDrSRAybXAC+gBCtuV3fvPKhu4Fj5Pbi6/Rxc3X5h567qoKeVO4sbAdmb2jjwiab2csBk
+V/IESqC63ZQEpUXw6x+XzOtbZxdibga3e8GvtycMsEoDlbtqZwEnsje1dxoQZW3jgG7Tym8vxpfO
+tEIoSRI+UlDFuv0cfLjdCwB0in7+589+cPX1qKDHOKdv5moYN4IT2ZuK9ibd/xw5oLMrPfbG1878
++HfhVbdF8OH2pBQY6YgFcLu6+1hIWvNgd7I4YJJ/k66/6Dpx4HFt/1iVyuSxN76Zr+8Vl1RElhaz
+J/kHJJEWOAcp6sPdZQGAWgQf/ii0rY1cpQGcajeGD3+e7AxHkwv4YvJ9s9S56f38OdVRbrP8e/Dy
+4Dip076NU0Ij9zZPjpCgDrzPbRk2WWZO5qUenWASsHE6gReJd3s+3o/tNpyWJ/NriyXQS+jj5WCO
+SfK9pC22+8HDHqL4k6R90TVL4AeJ+kaTCyhHpslWXmf+T43dCxmYnEGJ2XvQ9qTqAUnuEabmFZGg
+3OxOBnCCFTw38JfbZvidS3uCSBGyjclWOTq02sx4DqhBOLFuq45IpxEPwkgZ6pNrXzhZAFAZ2JH9
+xUApza0kbvrI9l7jOZdG+a2zRd7o6MkqEE6yQGQD3wCQtkYHb4eIAGvgrUizUFU3T3XGbg+g1A9A
+DcIYn2FVDUCiqU8hG5QzOO1pfJysE9sXe3ITtxAwTRZcopCPtkkBGymKgcG2t3wOmEaHF1l9YfRR
+LEcFcrn2hVGsukfFS1dgArq2RtEbVdnyNRswJfnUWapels0BMjdAsPQ2bJM1mh4lx+gkCTBOsg3Y
++kCmodW/73vjG++SEoSWYECJ5VK6bY+NBWxaGOP8b3cXLrYvQ1yd1xAZ3cDLTdxCwBSVTn43XAaU
+Ux19cF0EJjnyPpVgIL82m7RyNoFc+/g9GulKpMEHMA2REpoJmGRQAhXOFDDNVT3TPWI7W3/+2Nt/
+twRKrhkowRZjn9z1q23Y3sDbn5wCgbXg9H8B6o2LbY7qvtzErQGYmM2Hq0K7k5sEUCYL00QyARO0
+Kd+GvBqZ+y+rDySnsdFO6AhMT0AZRnNT24B+EzBxlTeRwOz2OFUfd/aaagXOWX377e6NVXVrWm3D
+9hhGvXNcsdOAExjD/cUgKtqbm7i1ANPkiIMRMyRzKealfsMKGzBBszKJKYxyOX/E9qUqZAoaZnuT
+CzBB9shBeJDtRmyzN+mAiRnTU/5UlZpYMSTacUm1AucMSnZ3gEXw21234sQw0pM7OL2OZ4Gcywk8
+wyuzuYkTFwDANioFA28pVS6TAFJD73aYbP1ksv34AiZQA1PVb8GAbHdyo5NmXIEJ+ChuifV3E/CG
+k++MHsn4nfEqLK822/qzlf+r0pjUAEo3jRq3XXvCJj25g9NOneBUJzCJdXFbEFsqT6UC3XK+DZhy
+koW0UibWye1TGGnGBzClEmEmoWnbpwCm4e5kh0uBQwmwXIdwq59XuQVUDkqQFncVPon0ZMoVtQjA
+6F/yo3ElqMSNQJy4xSQmWJWbHKm+OilEkCAyaSudvEyC2ZJAhbPPBEywoidKFvJqlNg+DkxQ7vbu
+5JRPfJU04wOYoB5RQgM6VbxRqXK5lUuEJMt51emjyi0AUuI6OU+aHCfbtuLmq/eSlTsesiIffYCT
+nD/cuxuBOHGLAZM6CT5MdhkcgN0iAMkSAFfnYBVL1TUiMMGzABryDsBs84Ofl3OCie0TgYnRsxtl
+xnfZv8kXMEF7RIluEEZLkRNKYAJXAL5I8ByASQVKzrFvv3290Bq6u2LgVs0IzDWQjJJto2Rggt9O
+XuKa2DqlIyGGVNU94sQtAUyfU9+Z3FElFYiTUwQIoEmkQeXTlAMmPlnFo2E3lnzZ+W2kTNKMCzCp
+9k8zSWgqYBLrx/QL71vGZ+aZbrcX8mcaP8J23rKvUqWgBFH9z+HDVLuv11pwhhXKkh8NOHnzcRIn
+LmYClDV+m54TpSmVEVwEJvgfnAtFXyjwiNaxV2yfDIjwTE5l2p1kEqkIDKIEmIJZsm2VpHqa2gh1
+DTMJDaTKg8xnTwVMou0Nwnd07ZOvcxqa2FdOpgX9+6E3vhZ9lZxTl+glJfBNyhiPJrDrN5pUO9/g
+5CkbgThxqwIm0XeJ2YMUsXaCnSiWJa4ceAhqjUkK4UNJbJ8KmOA+VTlVAJNOQlMCk+gdX8D43Tlg
+engxvqgJlLq96sZHdNkjALJOtXMHp3wmTA8OmOLErQqYBKO3doPMzJ6ShHLkJG0djaKkBfYpGdCg
+C8VndcAE94nSDKyeVQFMMj1cOlQBU9q2lF/qtqmGaKeASXagdN4lVycpwapbmTxJKg53+RqodtWA
+07pit18nyVScuNUBUxbnNWcTPo3OXzoP+X15I7iJRlHNgwh7ediIz5qASZZmWPaC1I7lS5XjtA13
+WVwbA50kMFftx/S0KMDi7nJgzcuSj50BJhGUYDeTB9eNA3Sg1DWHSblHff9OsmfCrsHLRnEHyQnI
+jH8PLoXgXyfvcHHiVgFMOjVMxe68lPJkg7HRmJ/AT89BHeKzJmCS781LcNPMwdXFxiS2WaQ5q0tS
+2UTaQSLU+UHlyk2zP7TaxiSD0tx1iyW1S8DztCeJo8F0rrY7ObkSQHXSvnWlwSk3+AX7ja5J/I2s
+WnlSPfOkxuWlINW9ovoyePm0rG6jUfyfq0e8fPE/GzDBM6I0wwHDt8QE9aRtzWLqWF0SMC3TA2E0
+5tU23j+tBaYcKLkG4wKHVGEmoK6A2kIfMwfUwcy+walU6Io4cWFSq5K+JQndEkmED3x4g+vuhetg
+7xGN3rLvko5hT5LEk11FpFEn1akM2FCH+CwGmOCZJxqWU4j4kpigHpYAT3R7UAATu09Q/QDAYKGA
+qZo5B9foBJLGcTBtLTCBGwAYu73skKsCJfBPInsSjBvcR2138gFOx4JaZ4yYVxEqTlw+qJXH9E39
+BEx6B0t4HiawyXdJRQtc+4ewGsWXyXM0aiQGnSFcfBYLTCn4ZNJMFRITb78YHmMC79SWltGk7KMU
+5Fi+phDvYsBpqeUIXtwPL8aXTt7cQKkKlFYltKSWnhAq0YGTbpcX4VHTaRrCgvZ1EctiUo3OGC1c
+5/aNJwe+fKpb2ZCdSEwQslIs1SwDmPQZnppEpJHTIbaBnzN7Vvosvw+eBb8n5vuk8Aznz8pHkGb4
+c+JqH9DHr3P6+LPge8T+CyeFQq9AfWT0aUCXlw/HFKA+bu9GX4bh4fenb/QRpKifRnknUvHZ1TlX
+gxJqdWB1mOC5JcwoLjljOgb+eqaQiiMOtJgDyc644orSIrj6w5oWo8UtahdpslGcwKld/UPUtJAD
+sJydX+Z2toW0sJXNk0Tg1HwfEAUd4QAEpYqgRCtv1XbcsmQKaXpr2yWl2sZR6cQBHxwAI6yYo5tA
+yQdX7WUsuxNYtzSyF0p3EAdWgQMASmDneJKW6M1dZ78mkuoi4z/svkIf4sCz5sAyKF2SOtHAiFhy
+J3Dbt66BFlCVxAFPHGDL17kdci89lUzFlOEAgVMZrtEzK8cBcJbk6ttzSezW9k6Uwckhf3jbm0r0
+EQf0HPhwexoQKOn508Q/AE5Xt18CMIzThziwIhz4f0ajJk/VWW2XAAAAAElFTkSuQmCC
+
+--mk3-47b63d60c8fa4a499d619019107d30f7--

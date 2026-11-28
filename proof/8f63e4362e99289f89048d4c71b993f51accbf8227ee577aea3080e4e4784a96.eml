@@ -1,0 +1,392 @@
+Return-Path: <ijaerspublication@gmail.com>
+Delivered-To: lorenz
+Received: from maniac ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas with LMTPS
+	id yKAnLqRYd2jaYjEAOyvQ4w:P2
+	(envelope-from <ijaerspublication@gmail.com>)
+	for <lorenz>; Wed, 16 Jul 2025 09:45:40 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac with LMTPS
+	id yKAnLqRYd2jaYjEAOyvQ4w
+	(envelope-from <ijaerspublication@gmail.com>); Wed, 16 Jul 2025 09:45:40 +0200
+Received: from mail-ua1-f52.google.com ([209.85.222.52]:56679)
+	by juno.mpi-klsb.mpg.de (envelope-from <ijaerspublication@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1ubwpe-00000006jCJ-0Vnf;
+	Wed, 16 Jul 2025 09:45:40 +0200
+Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-87f36c458afso4899093241.1;
+        Wed, 16 Jul 2025 00:45:38 -0700 (PDT)
+X-Notes-Item: [G]   ARC_NA  FROM_HAS_DN  FROM_EQ_ENVFROM  DMARC_POLICY_ALLOW  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_GOOD  MID_RHS_MATCH_FROMTLD  FREEMAIL_TO  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  MIME_TRACE  RCPT_COUNT_TWELVE  FREEMAIL_FROM  FREEMAIL_ENVFROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  DKIM_TRACE  
+    [/] DKIM_VALID DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU BAYES_00 DEAR_SOMETHING FREEMAIL_FROM RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 HTML_MESSAGE FREEMAIL_REPLY ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1752651936; x=1753256736; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=JwJQYI2LltLY7h3Npow5GjFZ/CVBYZCc8wA0JscVkAI=;
+        b=NUo+zJXrWHh0PyKkYHdWQDxlY/18fSolewThbTSGMiH6BJ0YNg1sRKhRNjJxjUb2f+
+         Qys4Nb+okX3C/7aKrxzxm513eeZ9xBTOmLNGc9rI2I0BgHlj2HJw5U2nzdK2rn66Cyx1
+         WDJwH3NSsjcXvEEWArauUCNI0PwpTqcc8apAcoRHN8jpSAnqSllxznr1/ejjqQ5I0aXT
+         xQ180GKCvRkpfIWugquSODcktOnHp7yOvMLesrI5hUar3/7wjEtL9wUl2gnhTQ1svs7z
+         jdNglx0qeEofefdp0Em8WVwKxSSNkvTkVjQqpto03ecSMfWsZ/UmMXkr6ApOoYXvXEpu
+         2enw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1752651936; x=1753256736;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=JwJQYI2LltLY7h3Npow5GjFZ/CVBYZCc8wA0JscVkAI=;
+        b=KdOh3xPKcpK3VDQkgpfnd+YJVHY1qKaL7ePVlQBl4E7rtWyLfMjc6hBNnfFZVxxxIE
+         Pp3lLurFQxGWF8Ja6vrfq7C0oSi2eH78BciIYKAadk/ZYe8RPkcmzZ/YzWo9ALSYyqbr
+         i0R1q31+vKbKf3iJCK9CEkpUIAgDjuHFaau+wh6u/E98NofmECX0XI0OV9YlxzXrp/gp
+         G/gMfJrKxA0kvzL30NnI19G0ISH/XxdHPGtk5AZlEFFWIf8DinfXZhIIdwlk/n6CHrcq
+         WLS4ehjn0CXFbwptqmqO5KTKLkmKraXKJcKi/IwRPAaaHIP2LlsH+bLiqwxZGJU6Op71
+         QQdA==
+X-Forwarded-Encrypted: i=1; AJvYcCU3p6Uhlkn+EdmjO/4wzf94rCn7kOAWQK801ZGA1+Te0wJLWoVFdt5R3jMw7JZUJG9xmczGv9Cn1w==@mpi-inf.mpg.de, AJvYcCUAZaGPNjLN0+i15+t36YbW/q+g5sEPXeT6dlxWugeOGcRzUloKN2Rm7rFyV2OAS1FgFPYXzhobA5U=@mpi-inf.mpg.de, AJvYcCVbZxLjQgdIKkC0o75DHPvkBqGVi9etpr5OA1vXLtbpUwJ2cwOFCjjmMi0XBtv4qoRea8ZgHhqFjg==@mpi-inf.mpg.de, AJvYcCW7gkOB2nH+7/ngUlFwLElBFrnefcbzoTdkdv1nxJdCrXOsXp8HlnYKgFpD54ZtOyNJZtMS3CqhPwWAZw==@mpi-inf.mpg.de, AJvYcCWJzSzLMKYx7nOON/UfyCMUOVyPDVGsY6MYf4378d51hc5aGclEZ8BGVG2ip3mBJSA1TJ8393a7@mpi-inf.mpg.de
+X-Gm-Message-State: AOJu0YxQNX/pneoDfE2Wef0LnrC9r70ZaJ2prm/ibonHJ6w924kbjLFR
+	mZcPWLA/+W8DfJ2LoYheDFHX9Iv918JK9BA1FBxS6HhUptGrFVy//RwRwkKcy7EDxYjTdPVJzcK
+	lNy/sDUTXgcbf0hc5CFx/ixTdK6QL9Ns=
+X-Gm-Gg: ASbGncuAz13a3DnMuNHoPPwXM1qhI7jAgd8gW/1b4WzlOOgyc3UJMmKyo5u3Rf3DcTj
+	hQB4U4p/tjhg1z9QEl4M5svJSh/JfULyI5siUfjoC8NGI/52dC+5EqteMAuiUzXdrkMbyLwXD2x
+	QrXLIYm64HRGvCn1G0xWhkrT0nacke3kmBfJTto/mLRWf42a07IIyqo74rH9CCRCGqFt3KiuXyX
+	iD+KNZLCGeD6aj4G39TmKDqNbTSvkPvY3WRs5b2Bav+JQ==
+X-Google-Smtp-Source: AGHT+IGe/Uh7IF4mtxfpFQxDtVjMPPem4WCeYlP0MAAW5DHdLfr8fie0jtZfVROVoQr5A0TGz3yJu6N4sJObIKZEvNQ=
+X-Received: by 2002:a05:6102:2929:b0:4e9:ba27:2c94 with SMTP id
+ ada2fe7eead31-4f955aaef08mr574222137.6.1752651936422; Wed, 16 Jul 2025
+ 00:45:36 -0700 (PDT)
+MIME-Version: 1.0
+References: <CAKC1oksi2XWyGGwzeWG9iNbjnBcczvtcc6RVFPt2A_wVr5etwA@mail.gmail.com>
+ <CAKC1oktJbUBbZ0bemvnq8s-gNyubw1jWcJe21+ypvkAWWq21yA@mail.gmail.com>
+ <CAKC1okttAPWUJNJ7JFX=aVAkTZJ+JYFLnqFwm5hHQrR3qKVmZw@mail.gmail.com>
+ <CAKC1okscJ-RpuvOTa9Psp5ffr_e=f4pMKCeOAB233yStpwUfLA@mail.gmail.com>
+ <CAKC1oku+zE+vf2Y7Hgv6kJB-ouajPThOGvQhaWR_UUdDSGA8-Q@mail.gmail.com>
+ <CAKC1oksXhSdPi1NHfwSMPHAuK0fw0Z6m_n0s09e0cfukxAmKDQ@mail.gmail.com>
+ <CAKC1oku-s1PYnmTMO2ozNK_P7beZOnBO41hLV+PzoOyS0oByrA@mail.gmail.com>
+ <CAKC1okuKRfNd9R=b7Zd5cRf_B5jWU0s7pY9ON521o5y=DHFXMg@mail.gmail.com>
+ <CAKC1okuHyjuwyRThH2ge5+r10m-CpVk0zQKicnXE2bJMf+3itQ@mail.gmail.com>
+ <CAKC1okvtw5Y6zjTb_wn5PtaeCX4Ytp_jw-VrdLQXRv-z5Eb=bQ@mail.gmail.com>
+ <CAKC1oksorhoaH4D=fKU-3+tDSLf20mhTsd4iGVLQ--RrCNRcQQ@mail.gmail.com>
+ <CAKC1oktk5s+c7MSxRV--8k9pnjpU+edcgFjL+b=SxzcFeqWfzw@mail.gmail.com>
+ <CAKC1oktEt9eCyANMhTtrYFreGZb6XKjsqQwdRGARZdghzod+EA@mail.gmail.com>
+ <CAKC1okvm5K=tEXUhmie_jfeLJNX6FQNS+DF0+pbqfZtsMX6r2w@mail.gmail.com>
+ <CAKC1okudxCFaB_u=BXs_xevpMm-Wij_b37KPxUGjY1YgyaYSEw@mail.gmail.com>
+ <CAKC1oksAKWe-S2gdT_agzM=5j1NL0GZb3T+F3jxmZ3c8i05iUA@mail.gmail.com>
+ <CAKC1oktbiyRPAqdBMnYBgCEeT-WCZmjSu2bQJZeu12Pjg-WZjA@mail.gmail.com>
+ <CAKC1okuNHz6xfH4oLwKVz2_bDx9xN7=+_+PuLWqkqiNFwKwKyg@mail.gmail.com>
+ <CAKC1oktHj55NaYMmYxicdOv-AoNPvgOqbu_Q3XvuszSd5fgX9A@mail.gmail.com>
+ <CAKC1okvCBwRiyAj0LF2ZZey+hO9f9DrSOTqmMwb4uU=aBMaXVg@mail.gmail.com>
+ <CAKC1oktmwfRWbZxkH2TuaEPnF+6zUbrJOCXups6MxiHQDM5Oig@mail.gmail.com>
+ <CAKC1okuXgQa1RCASzEuEu=zQmN3A9og5yNV+sr+0BM_JyV61tw@mail.gmail.com>
+ <CAKC1okv2iZ2jjhyMC-gBMfW7j6kuZMCJgAnwAjooyCJHVVf7kg@mail.gmail.com>
+ <CAKC1okte4RWpOveBYBtvj3_saKHSn9+H60ktiqDm0jXJj9-hvQ@mail.gmail.com>
+ <CAKC1okv1Y2ex-8L2fgu0g1bsqO3+HWu1bWECxFDUXiVPymPOiA@mail.gmail.com>
+ <CAKC1okuzNPWUYaiLLYeCoFBSvrWaLotHc1DnRc5ciGsQOhM2Yw@mail.gmail.com>
+ <CAKC1okutRHcWcNH1dg4Ynxxrr8Xu=Y_Urmc6vgiyF4kitw8NMw@mail.gmail.com>
+ <CAKC1oku8wkeyfE50nQKJz2i7Qsdf2ghzWKXnzCvYOKNA0MmnEw@mail.gmail.com> <CAKC1oksjkb=p5PFmnEEjMPESst2LXCM41hn=oBGtdkM4PXLBmQ@mail.gmail.com>
+In-Reply-To: <CAKC1oksjkb=p5PFmnEEjMPESst2LXCM41hn=oBGtdkM4PXLBmQ@mail.gmail.com>
+From: Research Journal <ijaerspublication@gmail.com>
+Date: Wed, 16 Jul 2025 13:15:22 +0530
+X-Gm-Features: Ac12FXylLIXR_BWpVChmV6eHYXMtt5nkGfsPOjWhqPvE3B4s7zmF9N7vtBMBIos
+Message-ID: <CAKC1oks=APWWX_5NNh0QW-Lk7b0Ck4LDT1c-wBu85BaB3jXe4w@mail.gmail.com>
+Subject: Publish Your Research with DOI and Indexing
+To: Krishnendu.Chatterjee@ist.ac.at, jan.kretinsky@in.tum.de, 
+	mbromber@mpi-inf.mpg.de, lorenz@mpi-inf.mpg.de, weidenb@mpi-inf.mpg.de, 
+	patrick.koopmann@tu-dresden.de, sophie.tourret@inria.fr, 
+	weidenbach@mpi-inf.mpg.de, hleiding@mpi-inf.mpg.de, akihisa.yamada@aist.go.jp, 
+	christian.alrabbaa@tu-dresden.de, franz.baader@tu-dresden.de, 
+	stefan.borgwardt@tu-dresden.de, raimund.dachselt@tu-dresden.de, 
+	julian.mendez2@tu-dresden.de, tanel.tammet@taltech.ee, priit.jarv1@taltech.ee, 
+	dirk.draheim@taltech.ee, yang@lisn.fr, jayvijay198638@gmail.com
+Content-Type: multipart/alternative; boundary="00000000000015e297063a07142a"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -1.0 (-)
+X-RSPAMD-Report: Action: no action
+ Symbol: ARC_NA(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_SOME(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: FREEMAIL_TO(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCPT_COUNT_TWELVE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: CAKC1oks=APWWX_5NNh0QW-Lk7b0Ck4LDT1c-wBu85BaB3jXe4w@mail.gmail.com
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  2.0 DEAR_SOMETHING BODY: Contains 'Dear (something)'
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [ijaerspublication(at)gmail.com]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.222.52 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.222.52 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.0 FREEMAIL_REPLY From and body contain different freemails
+ -------------------------------------------------------------------------------
+ * -0.1 Total Score
+X-Spam-MPI-Level: [G]   ARC_NA  FROM_HAS_DN  FROM_EQ_ENVFROM  DMARC_POLICY_ALLOW  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_GOOD  MID_RHS_MATCH_FROMTLD  FREEMAIL_TO  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  MIME_TRACE  RCPT_COUNT_TWELVE  FREEMAIL_FROM  FREEMAIL_ENVFROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  DKIM_TRACE  
+    [/] DKIM_VALID DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU BAYES_00 DEAR_SOMETHING FREEMAIL_FROM RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 HTML_MESSAGE FREEMAIL_REPLY 
+X-MPI-Decontamination: 464DDF76F8E9315441EC02CCD6A5F110DCEB72D6
+X-TUID: a1SttMc4TiTN
+
+--00000000000015e297063a07142a
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Sir / Madam,
+
+We are pleased to invite you to submit your valuable research manuscript
+for publication in one of our peer-reviewed journals. *Our aim is to
+provide a prompt review process and notify you of the decision within a few
+weeks*. Upon acceptance, your paper will be published immediately in the
+current issue, ensuring timely visibility and recognition of your work.
+
+All our journals are peer-reviewed, assigned a DOI, and indexed on popular
+platforms such as Google Scholar, Index Copernicus, ResearchGate, Academia,
+and more.
+
+Here are our journals for your consideration:
+
+   1. *International Journal of Environment, Agriculture, and Biotechnology
+   (IJEAB)* =E2=80=93 ISSN: 2456-1878, NAAS Rating (2025): 4.74
+   2. *International Journal of English Literature and Social Science
+   (IJELS)* =E2=80=93 ISSN: 2456-7620
+   3. *International Journal of Language, Literature and Culture (IJLLC)* =
+=E2=80=93
+   ISSN: 2582-9823
+   4. *International Journal of English Language, Education and Literature
+   Studies (IJEEL)* =E2=80=93 ISSN: 2583-3812
+   5. *International Journal of Teaching, Learning and Education (IJTLE)* =
+=E2=80=93
+   ISSN: 2583-4371
+   6. *International Journal of Advanced Engineering Research and Science
+   (IJAERS)* =E2=80=93 ISSN: 2349-6495, CAPES QUALIS
+   7. *International Journal of Advanced Engineering, Management and
+   Science (IJAEMS)* =E2=80=93 ISSN: 2454-1311
+   8. *International Journal of Rural Development, Environment and Health
+   Research* =E2=80=93 ISSN: 2456-8678
+   9. *International Journal of Chemistry, Mathematics and Physics (IJCMP)*=
+ =E2=80=93
+   ISSN: 2456-866X
+   10. *International Journal of Horticulture, Agriculture and Food Science=
+* =E2=80=93
+   ISSN: 2456-8635, NAAS Rating (2025): 3.43
+   11. *International Journal of Language, Literature and Culture (IJLLC)* =
+=E2=80=93
+   ISSN: 2582-9823
+   12. *International Journal of Engineering, Business and Management
+   (IJEBM)* =E2=80=93 ISSN: 2456-7817
+
+You may easily find each journal by searching its name along with the ISSN
+on Google.
+
+For inquiries, feel free to contact us at:
+ijaems.editor@gmail.com
+*WhatsApp: +91-7424950531*
+
+Please save this email for future reference and feel free to share it with
+colleagues and fellow researchers.
+
+Warm regards,
+Jiten Chouhan
+16 July 2025
+
+--00000000000015e297063a07142a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div dir=3D"ltr"><span style=3D"font-family:georgia,serif">Dear=
+ Sir / Madam,</span></div><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_q=
+uote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cla=
+ss=3D"gmail_quote"><div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><font face=3D"georgia, seri=
+f"><div><span style=3D"text-align:justify"><br>We are pleased to invite you=
+ to submit your valuable research manuscript for publication in one of our =
+peer-reviewed journals.=C2=A0</span><b style=3D"text-align:justify">Our aim=
+ is to provide a prompt review process and notify you of the decision withi=
+n a few weeks</b><span style=3D"text-align:justify">. Upon acceptance, your=
+ paper will be published immediately in the current issue, ensuring timely =
+visibility and recognition of your work.</span></div></font><div style=3D"m=
+argin:0px;min-width:0px;padding:0px 0px 20px;width:auto"><div id=3D"m_64045=
+542645671736m_4283732707809111096m_-3627915961048304034m_888335799184115433=
+4m_2608558666822070893m_4196353336304568606m_-758433056255450024m_160935075=
+9324449077m_-8904866159933319000m_-5375998855134515492m_-704770430017422143=
+8m_6901340087169508539m_1813473555410346600m_-4082762324350067154m_47340553=
+41098417079m_-127057490058018117m_1195626075194999438m_-5428820818397455438=
+m_7429976756676007358m_7330132762860971905m_9193972351563810506m_-480335055=
+6517411961m_6136778344423653186m_8582407765938851987m_-3144073109250072746m=
+_-6868781354434211085m_-567783337648289844m_-6174870532447919101m_613913104=
+0296182318m_-5701085224927562062m_-4808968972879012693m_6576819193281837774=
+m_-6618140964359288667m_8270481229389472357m_-7485262365902377513m_46710225=
+2095705445m_825622926627905902m_7022648042640762978m_4917080555404819216m_-=
+1709936211564899170m_-5409687729183957818m_7441177971534474144m_41810770015=
+93217651m_-5677026143886978504m_5701488062981247932gmail-:19j" style=3D"dir=
+ection:ltr;margin:8px 0px 0px;padding:0px;overflow-x:hidden"><div id=3D"m_6=
+4045542645671736m_4283732707809111096m_-3627915961048304034m_88833579918411=
+54334m_2608558666822070893m_4196353336304568606m_-758433056255450024m_16093=
+50759324449077m_-8904866159933319000m_-5375998855134515492m_-70477043001742=
+21438m_6901340087169508539m_1813473555410346600m_-4082762324350067154m_4734=
+055341098417079m_-127057490058018117m_1195626075194999438m_-542882081839745=
+5438m_7429976756676007358m_7330132762860971905m_9193972351563810506m_-48033=
+50556517411961m_6136778344423653186m_8582407765938851987m_-3144073109250072=
+746m_-6868781354434211085m_-567783337648289844m_-6174870532447919101m_61391=
+31040296182318m_-5701085224927562062m_-4808968972879012693m_657681919328183=
+7774m_-6618140964359288667m_8270481229389472357m_-7485262365902377513m_4671=
+02252095705445m_825622926627905902m_7022648042640762978m_491708055540481921=
+6m_-1709936211564899170m_-5409687729183957818m_7441177971534474144m_4181077=
+001593217651m_-5677026143886978504m_5701488062981247932gmail-:19i" style=3D=
+"direction:ltr;font-variant-numeric:normal;font-variant-east-asian:normal;f=
+ont-variant-alternates:normal;font-size-adjust:none;font-kerning:auto;font-=
+feature-settings:normal;font-stretch:normal;line-height:1.5;overflow:auto h=
+idden"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div di=
+r=3D"ltr"><p class=3D"MsoNormal" style=3D"margin:0in 0in 8pt;text-align:jus=
+tify;line-height:22px"><span style=3D"line-height:24px"><font face=3D"georg=
+ia, serif">All our journals are peer-reviewed, assigned a DOI, and indexed =
+on popular platforms such as Google Scholar, Index Copernicus, ResearchGate=
+, Academia, and more.</font></span></p><p class=3D"MsoNormal" style=3D"marg=
+in:0in 0in 8pt;text-align:justify;line-height:22px"><span style=3D"line-hei=
+ght:24px"><font face=3D"georgia, serif">Here are our journals for your cons=
+ideration:</font></span></p><ol start=3D"1" type=3D"1" style=3D"margin-bott=
+om:0in"><li class=3D"MsoNormal" style=3D"margin:0in 0in 8pt;text-align:just=
+ify;line-height:22px"><font face=3D"georgia, serif"><b><span style=3D"line-=
+height:24px">International Journal of Environment, Agriculture, and Biotech=
+nology (IJEAB)</span></b><span style=3D"line-height:24px">=C2=A0=E2=80=93 I=
+SSN: 2456-1878, NAAS Rating (2025): 4.74</span></font></li><li class=3D"Mso=
+Normal" style=3D"margin:0in 0in 8pt;text-align:justify;line-height:22px"><f=
+ont face=3D"georgia, serif"><b><span style=3D"line-height:24px">Internation=
+al Journal of English Literature and Social Science (IJELS)</span></b><span=
+ style=3D"line-height:24px">=C2=A0=E2=80=93 ISSN: 2456-7620</span></font></=
+li><li class=3D"MsoNormal" style=3D"margin:0in 0in 8pt;text-align:justify;l=
+ine-height:22px"><font face=3D"georgia, serif"><b><span style=3D"line-heigh=
+t:24px">International Journal of Language, Literature and Culture (IJLLC)</=
+span></b><span style=3D"line-height:24px">=C2=A0=E2=80=93 ISSN: 2582-9823</=
+span></font></li><li class=3D"MsoNormal" style=3D"margin:0in 0in 8pt;text-a=
+lign:justify;line-height:22px"><font face=3D"georgia, serif"><b><span style=
+=3D"line-height:24px">International Journal of English Language, Education =
+and Literature Studies (IJEEL)</span></b><span style=3D"line-height:24px">=
+=C2=A0=E2=80=93 ISSN: 2583-3812</span></font></li><li class=3D"MsoNormal" s=
+tyle=3D"margin:0in 0in 8pt;text-align:justify;line-height:22px"><font face=
+=3D"georgia, serif"><b><span style=3D"line-height:24px">International Journ=
+al of Teaching, Learning and Education (IJTLE)</span></b><span style=3D"lin=
+e-height:24px">=C2=A0=E2=80=93 ISSN: 2583-4371</span></font></li><li class=
+=3D"MsoNormal" style=3D"margin:0in 0in 8pt;text-align:justify;line-height:2=
+2px"><font face=3D"georgia, serif"><b><span style=3D"line-height:24px">Inte=
+rnational Journal of Advanced Engineering Research and Science (IJAERS)</sp=
+an></b><span style=3D"line-height:24px">=C2=A0=E2=80=93 ISSN: 2349-6495, CA=
+PES QUALIS</span></font></li><li class=3D"MsoNormal" style=3D"margin:0in 0i=
+n 8pt;text-align:justify;line-height:22px"><font face=3D"georgia, serif"><b=
+><span style=3D"line-height:24px">International Journal of Advanced Enginee=
+ring, Management and Science (IJAEMS)</span></b><span style=3D"line-height:=
+24px">=C2=A0=E2=80=93 ISSN: 2454-1311</span></font></li><li class=3D"MsoNor=
+mal" style=3D"margin:0in 0in 8pt;text-align:justify;line-height:22px"><font=
+ face=3D"georgia, serif"><b><span style=3D"line-height:24px">International =
+Journal of Rural Development, Environment and Health Research</span></b><sp=
+an style=3D"line-height:24px">=C2=A0=E2=80=93 ISSN: 2456-8678</span></font>=
+</li><li class=3D"MsoNormal" style=3D"margin:0in 0in 8pt;text-align:justify=
+;line-height:22px"><font face=3D"georgia, serif"><b><span style=3D"line-hei=
+ght:24px">International Journal of Chemistry, Mathematics and Physics (IJCM=
+P)</span></b><span style=3D"line-height:24px">=C2=A0=E2=80=93 ISSN: 2456-86=
+6X</span></font></li><li class=3D"MsoNormal" style=3D"margin:0in 0in 8pt;te=
+xt-align:justify;line-height:22px"><font face=3D"georgia, serif"><b><span s=
+tyle=3D"line-height:24px">International Journal of Horticulture, Agricultur=
+e and Food Science</span></b><span style=3D"line-height:24px">=C2=A0=E2=80=
+=93 ISSN: 2456-8635, NAAS Rating (2025): 3.43</span></font></li><li class=
+=3D"MsoNormal" style=3D"margin:0in 0in 8pt;text-align:justify;line-height:2=
+2px"><font face=3D"georgia, serif"><b><span style=3D"line-height:24px">Inte=
+rnational Journal of Language, Literature and Culture (IJLLC)</span></b><sp=
+an style=3D"line-height:24px">=C2=A0=E2=80=93 ISSN: 2582-9823</span></font>=
+</li><li class=3D"MsoNormal" style=3D"margin:0in 0in 8pt;text-align:justify=
+;line-height:22px"><font face=3D"georgia, serif"><b><span style=3D"line-hei=
+ght:24px">International Journal of Engineering, Business and Management (IJ=
+EBM)</span></b><span style=3D"line-height:24px">=C2=A0=E2=80=93 ISSN: 2456-=
+7817</span></font></li></ol><p class=3D"MsoNormal" style=3D"margin:0in 0in =
+8pt;text-align:justify;line-height:22px"><span style=3D"line-height:24px"><=
+font color=3D"#0000ff" face=3D"georgia, serif">You may easily find each jou=
+rnal by searching its name along with the ISSN on Google.</font></span></p>=
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 8pt;text-align:justify;line-=
+height:22px"><font face=3D"georgia, serif"><span style=3D"line-height:24px"=
+>For inquiries, feel free to contact us at:<br></span><span style=3D"line-h=
+eight:24px"><a href=3D"mailto:ijaems.editor@gmail.com" target=3D"_blank">ij=
+aems.editor@gmail.com</a><br></span><span style=3D"line-height:24px"><b>Wha=
+tsApp: +91-7424950531</b></span></font></p><p class=3D"MsoNormal" style=3D"=
+margin:0in 0in 8pt;text-align:justify;line-height:22px"><span style=3D"line=
+-height:24px"><font color=3D"#000000" face=3D"georgia, serif">Please save t=
+his email for future reference and feel free to share it with colleagues an=
+d fellow researchers.</font></span></p></div><font face=3D"georgia, serif">=
+<br>Warm regards,<br>Jiten Chouhan<br>16 July 2025</font></div></div></div>=
+</div></div></div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div>
+</div></div>
+</div></div>
+</div></div>
+</div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div>
+</div></div>
+</div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+
+--00000000000015e297063a07142a--

@@ -1,0 +1,224 @@
+Return-Path: <es+bncBDH2BL5L2MMRBF422TJAMGQEJ2Z7XUQ@live-haixingapp.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id GMOANQkPVWqY6wAAePqFYg
+	(envelope-from <es+bncBDH2BL5L2MMRBF422TJAMGQEJ2Z7XUQ@live-haixingapp.com>)
+	for <lorenz.leutgeb@falsum.org>; Mon, 13 Jul 2026 18:15:05 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Received: from mail-ej1-x64e.google.com (2a00:1450:4864:20::64e)
+	by mizu1.migadu.com with ESMTPS id cc20a4c8f5324957;
+	Mon, 13 Jul 2026 16:15:05 +0000
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 4.81
+X-Migadu-Queue-Id: cc20a4c8f5324957
+X-Migadu-Country: US
+ARC-Authentication-Results: i=3;
+	mx13.migadu.com;
+	dkim=pass header.d=live-haixingapp.com header.s=google header.b=Q9mv4YhF;
+	spf=pass (mx13.migadu.com: domain of es+bncBDH2BL5L2MMRBF422TJAMGQEJ2Z7XUQ@live-haixingapp.com designates 2a00:1450:4864:20::64e as permitted sender) smtp.mailfrom=es+bncBDH2BL5L2MMRBF422TJAMGQEJ2Z7XUQ@live-haixingapp.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1783959305; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
+	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=C6Igc+lJjTYhiHpakFTCbswFodacBP+UV4S830MEtJQ=;
+	b=o6ecTCYZBzPEB0XeCpJ1eUN6h965uFMybkDh53yDJWjBlTGV1T0D/1exIzDL7UHeG9QxBC
+	sxoU2HoEPHfrnGluRAS3v4WKRrU0u2PlPte+Z2sQKI3SaSfsG4d9SqLAa9zTSG3FGuVaDw
+	/277ABl4SJRLA4tOXTuhd/8sJnxrGOI=
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=live-haixingapp.com header.s=google header.b=Q9mv4YhF;
+	spf=pass (mx13.migadu.com: domain of es+bncBDH2BL5L2MMRBF422TJAMGQEJ2Z7XUQ@live-haixingapp.com designates 2a00:1450:4864:20::64e as permitted sender) smtp.mailfrom=es+bncBDH2BL5L2MMRBF422TJAMGQEJ2Z7XUQ@live-haixingapp.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+X-Migadu-Flow: FLOW_IN
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1783959305; a=rsa-sha256; cv=pass;
+	b=efPAqU3o+PIbxAuMrL5OeN0h2HeR22HsFEi6HTCgLKUFmS82VLyfk2Uhfr1fG2mdaBCeJP
+	/imr299DLzMPLOTHiR04sWR2HWtdh4CUFN2nW2D2mRKcK0uhsxFYK0J7QyWK8xjZAWC91s
+	SDLgP0U3pQwHHn/zInVmihmrc7EW30U=
+X-Spam-Score: 4.81
+Received: by mail-ej1-x64e.google.com with SMTP id a640c23a62f3a-c15e82278cbsf257211666b.2
+        for <lorenz.leutgeb@falsum.org>; Mon, 13 Jul 2026 09:15:05 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1783959305; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=iwcP/APC5Ep2DRDlFwQXioYK2ZqbUSSl2e+i/25VYFBJ3c5I3NqUo9eRVZUTUnkvE1
+         u/cp94uQv55KsVs9+4zud8gDAmm9hQQ1gSIQfb+KPck5v5w5aECy4J68/PqUzvyrJjg6
+         wFoNanqXydewaSW/u+pS6QAfawSRc+bF5Oyzwem5xn7lBmqxpH01Ttf0T0HSvlootEcM
+         uAq7q7P+XP92nHV4+Op5/AVJ5lWsJwFJOSEX597fNrTCOUCypRS/sHiZzloqhjtI7CjG
+         TqDE1/wdibUtOXPS8JldXhccpvasGSJlrozkWEaeUl9ro/NGe9nWtgz+lIxrp7blJt+U
+         bYDQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:content-transfer-encoding
+         :mime-version:message-id:subject:reply-to:from:to:date
+         :dkim-signature;
+        bh=C6Igc+lJjTYhiHpakFTCbswFodacBP+UV4S830MEtJQ=;
+        fh=R+7kzzqh9f0N2+mnF9ZGNYh1H/alJSeK9GeKc0efKPg=;
+        b=pYV1Jh7HNOeqD3j8oEW7n3H046m1COisFhlyKjh+mNdTP7u2w9T8LVem8fkdbU+WnR
+         viiVMZrxxhPAgrk6Hy1RfvXMhcEUAfsEN43COVVxkJDTroM1Z99QK875A+JW6QYW5yaa
+         aCfQHLogIQ9BrzLrlP+6UFZuw8GPNR385SX7dphHTSC98sG4SDKKAqN1HF7KGWOlQk1m
+         kw/s06IFkf2LrqQBVh5z0hVTx1/bLf3D1Pqw18dFZdtJ41aV4pvEZBURYVHpaAiHqjDO
+         fNbppikcrsRBWNZTp8FrSg4XBnxjCgJDUHETDc0g0uDS0uOVuIRRSJn4bQSpQrkUZFgP
+         57kA==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@kebirhost.net header.s=x header.b="UUfVeQc/";
+       spf=pass (google.com: domain of sistem@kebirhost.net designates 89.163.206.197 as permitted sender) smtp.mailfrom=sistem@kebirhost.net;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=kebirhost.net
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=live-haixingapp.com; s=google; t=1783959305; x=1784564105; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:content-transfer-encoding:content-type
+         :mime-version:message-id:subject:reply-to:from:to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C6Igc+lJjTYhiHpakFTCbswFodacBP+UV4S830MEtJQ=;
+        b=Q9mv4YhFzeKIjiyWMXIvkYgLFHxAPFddpvwnCiyAEEFoe46tc+8COsFfwJqi1x4VKx
+         huyEXtifleS0ZjXzqlWvjtD1jCBwRGpA38e1zGGPSwS11RC6xGJyXW++1N3z4ksv665q
+         zEllmC1QLiumipN7w7iSl+y2dsHuJHrFQbYrI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1783959305; x=1784564105;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender
+         :content-transfer-encoding:content-type:mime-version:message-id
+         :subject:reply-to:from:to:date:x-beenthere:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C6Igc+lJjTYhiHpakFTCbswFodacBP+UV4S830MEtJQ=;
+        b=SN/ulDb8b/OOMcI3g6YLjl3GcGTlAsTadlU84NMpamSg81ntJdKom6m0w84YZ46Kjk
+         S4FjEdJWN+hZ2wuIN6bpldoC+k36+i8Vr29l/wjdPsZl9eP87RnOVYRTCIxrxvChHoMO
+         Wr6566dFtxwlrH/DJz1hN5m268veh4kFBGujTiyWqnheEl5VADXul/YQlL5Tnc0GD7FC
+         ZXcUbyRMeGVWgzvP2cpPNkU6egzuVfkj0J/Hc4Cxcrbr9a5CHrSM0cdx+Z+NhGX8HXWR
+         5jyGrg10XehpvCJaaeXhlulXLOOB/tJERYHcdXCeQV+QB6yA7BSlUKRzSK1ibyQsaRAm
+         PBNA==
+X-Forwarded-Encrypted: i=2; AHgh+RrQuJK9jxFPWntwzWX3XZRgJRLPIIkBvVSX7c9W7eFTYU0RRDmD77WNhjhiI1eWVuWCxkKYMbpbTqMOrp0jDQ==@falsum.org
+X-Gm-Message-State: AOJu0YzZdkwqWzVTsz136IwLqUaeXFOBvaCdcWYSaTyLKQ7xtJe4c2MJ
+	LixA8bBjwhsuu8iVtNqZM/fW5NxnrH2jfcX1X/9Q2G5ro4CDZYxLyrLLtmhQxdM92Ih8
+X-Received: by 2002:a17:907:a0c9:b0:c15:d35e:a5b5 with SMTP id a640c23a62f3a-c161e8e87bbmr321777866b.3.1783959304787;
+        Mon, 13 Jul 2026 09:15:04 -0700 (PDT)
+X-BeenThere: es@live-haixingapp.com; h="Aa7YSPRYF49rGsupgTcUtHhb1UjCRS6ZUHOIyskj1OCS0YfyCw=="
+Received: by 2002:a05:6402:4344:b0:698:cfe5:fd56 with SMTP id
+ 4fb4d7f45d1cf-69aa85ecab1ls5948040a12.1.-pod-prod-02-eu; Mon, 13 Jul 2026
+ 09:06:46 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AHgh+RpQ5DvRiSqu6/0YRxS+fDZCymdZ91j3dNLM4Jm1LhxBct+tIeYSXKttQFPIiTVIp/OqKA==@live-haixingapp.com
+X-Received: by 2002:a05:6402:146a:b0:698:351c:97a3 with SMTP id 4fb4d7f45d1cf-69c5ef875d0mr4072233a12.6.1783958806033;
+        Mon, 13 Jul 2026 09:06:46 -0700 (PDT)
+X-BeenThere: service@live-haixingapp.com; h="Aa7YSPQVwIr1Hr/6/INfv9LHcG+7b5DKrqFZT2Kc+6HLUHlqNQ=="
+Received: by 2002:a05:6402:4044:20b0:698:5fad:13c2 with SMTP id
+ 4fb4d7f45d1cf-69aa8519dd7ls586930a12.0.-pod-delta-02-eu; Mon, 13 Jul 2026
+ 09:06:44 -0700 (PDT)
+X-Received: by 2002:a17:907:7b94:b0:c15:e276:5805 with SMTP id a640c23a62f3a-c161f471d9dmr243544466b.8.1783958804400;
+        Mon, 13 Jul 2026 09:06:44 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783958804; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kMf3OH/mfkrQw5FW0OXDA86Vxdo4iWqMwXHYJPuCAaROPXpVPYt/Pj9ViXQxtOkDgR
+         vA8emMRY2WOs4OFnWuXRyEMMyEDR8SulhyHe+f+qBWNpLFPBcM4IU/Oq4HtLeRLvWg0X
+         l8L/oepamuk8s3TL3XHzcVUV661YVZBeY2xQWm6tnHoBkCso5UfKICen0OfW8j0fwPNa
+         8erSmxhylEpMZysnUkCI+MndyJk+hkva6TwqFLUWzFoBjUT1AynZmB0FHnoYAloN5vZ5
+         5b4CjQN/aWaJLTq+ovFiHcEiN8gDYQxiYE+vw50ep4FRHH54Rt/P2KJOlNcv29fv+dkI
+         nrWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:mime-version:message-id:subject:reply-to
+         :from:to:date:dkim-signature;
+        bh=VMGXBpkbzhHeOzy5LC+fFG9eWE2mSeGknM0VebTZrJ0=;
+        fh=4Qp9BNj+A7Pk2csErJmOAChiDWO/muAueq9tdzv+RRU=;
+        b=cHr9GRd1gINgdJo/OsGZFauHVo4woVVuOwF19xpS3eyWMjsDKFE3HzcCX6txCdBOuK
+         QPyj4qChnnjgq9RO96uyNVIRw/Ndp9Fu1ekC3/+tGykj8XpGwV7RZKG0ioYeEslVBW05
+         Ja3l4tPxM+fXsRkVV7w9jBDi3xNiy9Tx5w/j9vxLAtB5KUVcAp8JEI4cMx5CTtlv4Qd3
+         njLoPtrVaxSNn+uqNxuJ//8a4lX/bJVNugloImhGmj8ZRDjEItlJxKUfJvftmQStRJdv
+         vEYLZoon1eKwaGwmTORkyu1K3fJi+ftfo/hT4HeSEKJ6c1MDeEXQOVtYjZhkoM2Y5EtF
+         BWoA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@kebirhost.net header.s=x header.b="UUfVeQc/";
+       spf=pass (google.com: domain of sistem@kebirhost.net designates 89.163.206.197 as permitted sender) smtp.mailfrom=sistem@kebirhost.net;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=kebirhost.net
+Received: from sunucu.kebirhost.net (sunucu.kebirhost.net. [89.163.206.197])
+        by mx.google.com with ESMTPS id a640c23a62f3a-c15fcfcd58csi806170866b.175.2026.07.13.09.06.44
+        for <service@live-haixingapp.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 13 Jul 2026 09:06:44 -0700 (PDT)
+Received-SPF: pass (google.com: domain of sistem@kebirhost.net designates 89.163.206.197 as permitted sender) client-ip=89.163.206.197;
+Received: from sunucu.kebirhost.net ([89.163.206.197] helo=sunucu)
+	by sunucu.kebirhost.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.4)
+	(envelope-from <sistem@kebirhost.net>)
+	id 1wjJB6-0000000Gxcg-0m9n
+	for service@live-haixingapp.com;
+	Mon, 13 Jul 2026 19:06:44 +0300
+Date: Mon, 13 Jul 2026 19:06:44 +0300
+To: service@live-haixingapp.com
+From: "'Kebirhost Destek' via fsg" <service@live-haixingapp.com>
+Reply-To: =?UTF-8?Q?Kebirhost_Destek_B=C3=B6l=C3=BCm=C3=BC?= <destek@kebirhost.net>
+Subject: =?UTF-8?Q?[Destek_#598952]:_*****SPAM*****_Re:_STAMPASI_TICKET:[984721]_Erkennt_alle_Radarb=C3=A4nder_X_K_Ka_und_KI?=
+Message-ID: <4XKBQ1JIPQt4UVrdgvSIx1uH0sAEJ79V73ArJvJesNI@sunucu>
+X-Mailer: PHPMailer 6.10.0 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="b1=_4XKBQ1JIPQt4UVrdgvSIx1uH0sAEJ79V73ArJvJesNI"
+Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: sistem@kebirhost.net
+X-Original-Sender: sistem@kebirhost.net
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@kebirhost.net header.s=x header.b="UUfVeQc/";       spf=pass
+ (google.com: domain of sistem@kebirhost.net designates 89.163.206.197 as
+ permitted sender) smtp.mailfrom=sistem@kebirhost.net;       dmarc=pass
+ (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=kebirhost.net
+X-Original-From: Kebirhost Destek <sistem@kebirhost.net>
+Precedence: list
+Mailing-list: list es@live-haixingapp.com; contact es+owners@live-haixingapp.com
+List-ID: <es.live-haixingapp.com>
+X-Spam-Checked-In-Group: service@live-haixingapp.com
+X-Google-Group-Id: 922962209809
+List-Post: <https://groups.google.com/a/live-haixingapp.com/group/es/post>, <mailto:es@live-haixingapp.com>
+List-Help: <https://support.google.com/a/live-haixingapp.com/bin/topic.py?topic=25838>,
+ <mailto:es+help@live-haixingapp.com>
+List-Archive: <https://groups.google.com/a/live-haixingapp.com/group/es/>
+List-Subscribe: <https://groups.google.com/a/live-haixingapp.com/group/service/subscribe>,
+ <mailto:service+subscribe@live-haixingapp.com>
+List-Unsubscribe: <mailto:googlegroups-manage+922962209809+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/live-haixingapp.com/group/es/subscribe>
+X-TUID: 2NKAsNwu8Tbz
+
+--b1=_4XKBQ1JIPQt4UVrdgvSIx1uH0sAEJ79V73ArJvJesNI
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Merhaba,Talebiniz destek b=C3=B6l=C3=BCm=C3=BCm=C3=BCze ula=C5=9Ft=C4=B1. E=
+n k=C4=B1sa zamanda yan=C4=B1tlanacakt=C4=B1r.Talep No: 598952Konu: *****SP=
+AM***** Re: STAMPASI TICKET:[984721] Erkennt alle Radarb=C3=A4nder X K Ka u=
+nd KIB=C3=B6l=C3=BCm: Teknik Destek=C3=96ncelik: OrtaDurumu: A=C3=A7=C4=B1k=
+Talebinizi m=C3=BC=C5=9Fteri panelinden takip edebilirsiniz.---------------=
+-------------------Kebirhost Internet Services LTD.0850 840 25 25https://ke=
+birhost.net
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to es+unsubscribe@live-haixingapp.com.
+
+--b1=_4XKBQ1JIPQt4UVrdgvSIx1uH0sAEJ79V73ArJvJesNI
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><p><font face=3D"Yu Gothic">Merhaba,<br><br>Talebiniz destek b=
+=C3=B6l=C3=BCm=C3=BCm=C3=BCze ula=C5=9Ft=C4=B1. En k=C4=B1sa zamanda yan=C4=
+=B1tlanacakt=C4=B1r.<br><b>Talep No:</b> 598952<br><b>Konu:</b> *****SPAM**=
+*** Re: STAMPASI TICKET:[984721] Erkennt alle Radarb=C3=A4nder X K Ka und K=
+I<br><b>B=C3=B6l=C3=BCm:</b> Teknik Destek<br><b>=C3=96ncelik:</b> Orta<br>=
+<b>Durumu:</b> A=C3=A7=C4=B1k<br><br>Talebinizi m=C3=BC=C5=9Fteri panelinde=
+n takip edebilirsiniz.<br>----------------------------------<br>Kebirhost I=
+nternet Services LTD.<br>0850 840 25 25<br>https://kebirhost.net</font></p>=
+</body></html>
+
+<p></p>
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to <a href=3D"mailto:es+unsubscribe@live-haixingapp.com">es+unsubscrib=
+e@live-haixingapp.com</a>.<br />
+
+--b1=_4XKBQ1JIPQt4UVrdgvSIx1uH0sAEJ79V73ArJvJesNI--
+

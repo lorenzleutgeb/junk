@@ -1,0 +1,137 @@
+Return-Path: <ramu27kq1a5405@gmail.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id IDOVHACen2ragQAAePqFYg
+	(envelope-from <ramu27kq1a5405@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Tue, 08 Sep 2026 07:32:48 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail-yx1-xb147.google.com (2607:f8b0:4864:20::b147)
+	by mizu0.migadu.com with ESMTPS id a7f9030a43fd07c0;
+	Tue, 08 Sep 2026 05:32:48 +0000
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b="FHFKrTP/";
+	spf=pass (mx13.migadu.com: domain of ramu27kq1a5405@gmail.com designates 2607:f8b0:4864:20::b147 as permitted sender) smtp.mailfrom=ramu27kq1a5405@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+X-Migadu-Spam-Score: -5.77
+X-Spam-Score: -5.77
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b="FHFKrTP/";
+	spf=pass (mx13.migadu.com: domain of ramu27kq1a5405@gmail.com designates 2607:f8b0:4864:20::b147 as permitted sender) smtp.mailfrom=ramu27kq1a5405@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1788845568; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=W0cBLtXkqWKP870pPXuESWjLo+df+1JyAkNLtRf3wNY=;
+	b=wiRlcJVU2Hl6OLPGne+k0b46gP4JBqBE8Y9Z4cNJogj023hLdj7wvUu4sWwSQYR+eXytzo
+	PGkv0dbf+sFKc8Ru+kL5Hx5pmcuhCTYtIP7Qpe0UJ3uyquFXpESOBL62dBf3cuwZHq/smP
+	OXzrKDOOPmNwfcwIAb4iqndozjw9Pt0=
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1788845568; a=rsa-sha256; cv=none;
+	b=T4nHitad56tvluh1acThY5p2vWU3Q0HvOKupBR53C1mCnME6u2n2NKe0hsaRtRQddeMABQ
+	JkaGc42J5Q4hvDs2uv7ZoGH4+9UMBHzzVaOK50o20T08k5uGs1TTvaU3MU2TMFkCUkQlim
+	pTuaCIAHlXfYNtaMFAQu10bAv1RtJUU=
+X-Migadu-Country: US
+X-Migadu-Queue-Id: a7f9030a43fd07c0
+Received: by mail-yx1-xb147.google.com with SMTP id 956f58d0204a3-66c70bf18a1so540912d50.0
+        for <lorenz@leutgeb.xyz>; Mon, 07 Sep 2026 22:32:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1788845567; x=1789450367; darn=leutgeb.xyz;
+        h=content-type:to:from:subject:date:message-id:reply-to:mime-version
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W0cBLtXkqWKP870pPXuESWjLo+df+1JyAkNLtRf3wNY=;
+        b=FHFKrTP/M4lXIaFJEfLnkklNGG0BIpe0R3/3IxRWoj/ucc+Ig9w7O43sxBPM2xWpLe
+         v7jujoVNaOXRtudvWqQtvvSu046GxX4XgtObCGeXZYl1BTDUvcjtEZShPGs+wFIQb59o
+         0bkI3UxXkuMgo6ZK/HpFi3nywD/mzNsBANjoME8Ho7EzaqX1DvrlRB/LzZqFfxvxLbkU
+         f5nLbQ9sgJSOU0WB+pHSyMZic6NyzEd1Un3v6vN4CTg/DQOCeEUQpWiUljsozW6qe8np
+         4mH41JmUIj2WoJSfcxFrT+UFGmutPEDfaF2AW9UnfT+3SQttXpRt1Fm2lGFlYwTQLSTs
+         B92g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1788845567; x=1789450367;
+        h=content-type:to:from:subject:date:message-id:reply-to:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W0cBLtXkqWKP870pPXuESWjLo+df+1JyAkNLtRf3wNY=;
+        b=mMIoePflYPsF0VuPHyzFb+jmw+qRwBnnQyCoCa2cl0XRgMK/GoUxtxigOeJS0YPjKX
+         qDSi+DoHywH3ELXNJ/3Wv3r5T44232eAXWMc9Hegp+2I2tyajmVjg19U3wi/088hpHI3
+         Mog4cwY5sNgjcrkLxxlscbMPOXpugktMBnYYGAbIZwpyj/j03lCwlpapeKj3DLEZhK0k
+         Z2jJh8j/eJd5x5770XiEWXmXdewR0lE7VsV7eeLtEkTBoENy0Kjzo7kyyppONlu02PZW
+         Lv+TqW/3psfC7bfXzPocxrRdMny+62Aaqn3fUa1WmwGOdo4ACJZyln6Q+T5U1+BOFJTy
+         TZiA==
+X-Gm-Message-State: AFuF++l+hddMjIbZ5jXHBBEBlmXrurdRfnj4T1fIY5AwuiI9ZxWT8Lkf
+	7rQbKKzvMyYHpX/tOlRGAk9464ratmiDd7I1XZLVueMh8Mu94+mccDtgx1TQImF6KB+NKL+DDsS
+	4MiN3gg==
+MIME-Version: 1.0
+X-Received: by 2002:a05:690e:b8d:b0:66f:c774:5b4 with SMTP id
+ 956f58d0204a3-66fc77411b8mr4180875d50.78.1788845566680; Mon, 07 Sep 2026
+ 22:32:46 -0700 (PDT)
+Reply-To: sneha@jzuengineering.org
+Message-ID: <autogen-java-2329d9cc-942d-4bf7-a697-5cd41a3301f9@google.com>
+Date: Tue, 08 Sep 2026 05:32:46 +0000
+Subject: =?UTF-8?Q?2026_Submission_Opportunity_=E2=80=93_Engineering_Science?=
+From: JZU Engineering Science <ramu27kq1a5405@gmail.com>
+To: lorenz@leutgeb.xyz
+Content-Type: multipart/alternative; boundary="0000000000008f6426065af210e6"
+X-TUID: Zh3+VnnozDdz
+
+--0000000000008f6426065af210e6
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+Hello Lorenz,
+
+The Editorial Office of JZU Engineering Science Journal is pleased to share  
+this academic communication with members of the research community.
+
+Information regarding the journal's current and forthcoming issues is  
+available through JZU Engineering Science Journal. Researchers who may be  
+considering scholarly dissemination of their work are welcome to review the  
+journal information and publication procedures available on the journal  
+website.
+
+Abstracts or complete manuscripts may be prepared in accordance with the  
+journal requirements.
+
+Thank you for your attention.
+
+Sincerely,
+
+Editorial Office
+JZU Engineering Science
+
+Tuesday, 08 Sep 2026 11:02:46
+
+
+--0000000000008f6426065af210e6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+          <div style=3D"font-family: Arial, sans-serif; font-size:14px; lin=
+e-height:1.6;">
+            <br>Hello Lorenz,<br><br>The Editorial Office of JZU Engineerin=
+g Science Journal is pleased to share this academic communication with memb=
+ers of the research community.
+<br>
+<br>Information regarding the journal's current and forthcoming issues is a=
+vailable through JZU Engineering Science Journal. Researchers who may be co=
+nsidering scholarly dissemination of their work are welcome to review the j=
+ournal information and publication procedures available on the journal webs=
+ite.
+<br>
+<br>Abstracts or complete manuscripts may be prepared in accordance with th=
+e journal requirements.
+<br>
+<br>Thank you for your attention.
+<br>
+<br>Sincerely,
+<br>
+<br>Editorial Office
+<br>JZU Engineering Science
+<br><br>Tuesday, 08 Sep 2026 11:02:46<br>
+          </div>
+       
+--0000000000008f6426065af210e6--

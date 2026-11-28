@@ -1,0 +1,301 @@
+Return-Path: <editor07@zgxshy.net>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id 6MmDOO0pGWqQHAAAePqFYg
+	(envelope-from <editor07@zgxshy.net>)
+	for <lorenz@leutgeb.xyz>; Fri, 29 May 2026 07:53:50 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=zgxshy.net header.s=google header.b=p9oXtmTn;
+	dmarc=pass (policy=reject) header.from=zgxshy.net;
+	spf=pass (aspmx1.migadu.com: domain of editor07@zgxshy.net designates 2a00:1450:4864:20::532 as permitted sender) smtp.mailfrom=editor07@zgxshy.net;
+	arc=pass ("google.com:s=arc-20240605:i=1")
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1780034029;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=yq2il1Ymhl6iP6RpWu4Trmf46IYsBpqQqz5QvhN8Ubk=;
+	b=BP0Ry8DLccNLQNr5xwWQfQea4Vhc+rBNM2zhQQ9pWay3Tp1TDB9gLpXZ0558/YbFbQ/cJh
+	4fct29O2qek+uh8YBnybWeN1AmTCIV/J0LJhvaYbWvbDNjdeoPhdKG3q6dLLhFTGkrtFlS
+	PHj8o1ztlKwJoOUHSY4bXx7pGzVpoOw=
+ARC-Seal: i=2; s=key1; d=leutgeb.xyz; t=1780034029; a=rsa-sha256; cv=pass;
+	b=Yv4oEKgWetH++6tpmPWmMuMeyU5VyzyTdJ7ACe5XGTlrXE2UdR+Cvp1JaboJs6gKekteB0
+	dTYC/Sh7jG8il4zu53gECF1sZABfRTX4yzDlWSEzvXzYWeq/Xsm2CuG7T08MyOa6r/03KP
+	puINii4FvEPxLeFq4vHsDQZlba35y8U=
+ARC-Authentication-Results: i=2;
+	aspmx1.migadu.com;
+	dkim=pass header.d=zgxshy.net header.s=google header.b=p9oXtmTn;
+	dmarc=pass (policy=reject) header.from=zgxshy.net;
+	spf=pass (aspmx1.migadu.com: domain of editor07@zgxshy.net designates 2a00:1450:4864:20::532 as permitted sender) smtp.mailfrom=editor07@zgxshy.net;
+	arc=pass ("google.com:s=arc-20240605:i=1")
+Received: from mail-ed1-x532.google.com (mail-ed1-x532.google.com [IPv6:2a00:1450:4864:20::532])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 4A4439D708
+	for <lorenz@leutgeb.xyz>; Fri, 29 May 2026 05:53:38 +0000 (UTC)
+Received: by mail-ed1-x532.google.com with SMTP id 4fb4d7f45d1cf-68bd9fce347so744099a12.2
+        for <lorenz@leutgeb.xyz>; Thu, 28 May 2026 22:53:38 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1780034017; cv=none;
+        d=google.com; s=arc-20240605;
+        b=EGe3a2pa1ljHCTzkeSn4oZZzmguqDLUs4THPspMfKs2HRl0UcshBVI9L6aJUju5/d2
+         lzKZ7cbXRfvT1CaqWjhgo+KG20DIUopYKH4XR7a5wHg1CiDmOlU98jHqiqEeMQx5tP77
+         STJim1YGcWaxVVZnrViSYRadmt94gB5vzsRSMQZtODTgvXEZfbAxGO5oxZfvWJJpilCu
+         ns7ITNlp3YFrO55Uyw+GSm3ry6clt0pjr8RmGoV0RDMf6xS+kq6NOTGnGT9gEOmS66gP
+         4KdkPIGrW46J1Shs63wEf2eZPOS5rANAqn5zf+176Me6By5XwMGgOpoj0mZegrv2i5+b
+         8DEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:reply-to:from:sender:mime-version
+         :dkim-signature;
+        bh=yq2il1Ymhl6iP6RpWu4Trmf46IYsBpqQqz5QvhN8Ubk=;
+        fh=m7NeCSDvU0y7WZ8d2mlwr7FrB6asxW0r5uOQvf2+ZAk=;
+        b=GJXBPrOfAGWXu2o1iTnE5241C8sJ9amR39wOlOOfSYOHw50h+hOdPwpA41XjQFMmly
+         bItWqTRuggylU/vtZo70V2RSO/CEQpHuRoPuDKw2N62T2Bbb058kVWtfDYkZl8KsMiXE
+         PFCX2DQO3EuEmcxEkcvAA0/13rMdBg1nMZbrtYVLuHQQfkKmAXLin2K3vAn952KP7NHB
+         iUx/kVkvugoaaOnAIMeG4aQt35ZxP7nXS1YdSBSnf/Cky+t8DjMnZE1BniLxdozM8woj
+         cmsknfqg7E2jpK7A6AqqNl3SqjWfNtt6vtU095J+zlz1tI/C2CwU2OvN1yeBjTdVpz7b
+         eYPA==;
+        darn=leutgeb.xyz
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=zgxshy.net; s=google; t=1780034017; x=1780638817; darn=leutgeb.xyz;
+        h=to:subject:message-id:date:reply-to:from:sender:mime-version:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=yq2il1Ymhl6iP6RpWu4Trmf46IYsBpqQqz5QvhN8Ubk=;
+        b=p9oXtmTnMAHNNTEYNlQOFgiaVTjFClvAZSZIrClGM30rZcOtElwIIxXo0mw6wqhTK1
+         P+bQPpWzHldg0rJiGeO/YbFEIOSK0OkJVb1Xp9nnugGjnsIW6KYNt2YKTSjhzWG1E76q
+         b2cOCPzdViZYA2Xb6WEnG9oANe5pSArdf3zSU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1780034017; x=1780638817;
+        h=to:subject:message-id:date:reply-to:from:sender:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=yq2il1Ymhl6iP6RpWu4Trmf46IYsBpqQqz5QvhN8Ubk=;
+        b=eAcwcIJ6E7fRJDcY4smPWp5KJAXdbvyTAVy/WuyjKfhxKYyppTfZLw+UfikfAllHWO
+         ABhWoCEx6t5oamcm/ZezWvdV6wNVcNwaZMyNawsA4FXs6gMCxzftF6HHQCXZD5FLGWg1
+         sSOQv3vgvUJqys8ApRKHPblXHXiDoB260h+jymtUl8XIJSMn0Xb7SiFGiTAlqYkMYeCk
+         Qn3ApFfqjzgkhpphLYCrncCn1X8oIhAdV3G3yLpk0FnjhkXmq9MtM3qS5z9oWw6Bl28b
+         qs/WFLfO3eZkbSWsLizFK01ajxPB8XJ4P6bL3HrlC3+Wl3wD2Dhz+SzuX4r8oFrmYWhY
+         w+bg==
+X-Gm-Message-State: AOJu0YyPNnldoCGUue1aBLvxCSxZcGQJ1QV4MWnMm7CVVSLxnOQ/mw0d
+	KIRmo4kYkVeNOQYz4RNkHRqqpWt5BWsz2DSGOAdzxMOhBHpSbx766oePD/moVSqCTtMwJt4XQnN
+	ijlOdR+R4NfVmuWTrqLHiEPOrUML6YuDDdgiBl91x7McZ5gwwVrKf3g==
+X-Gm-Gg: Acq92OExRkkQ1YVvGFz66egvQjxrrKT/idV0ahbXozBMUsac59whGZhECqyIFBDAHhG
+	5ljZ56dMerDb/f4mMOQFvcuHOATfRxfpcJOylhodDWokgM7HlAfF2SIuJlAmXCPNVaMcfKMTByF
+	uFX8jrZ5G2FSjTf7lgrtYHxAKiYZG94TgDU47+bgQ65pVQI28Az2JKVVUC42hI46lRIDGDEkA3C
+	fYz5iatEZ2IuehG1A2wWGy6vDeSIu9GLjxTOIcTqeoxjs1ZDmGkwyOpASeZg26aVnSIOkQ9F4JU
+	LSXJEOgt7+qrvDy42t0OXSF7Oz9E64Q=
+X-Received: by 2002:a05:6402:3604:b0:689:6c2e:6cdf with SMTP id
+ 4fb4d7f45d1cf-68c1067b1e8mr589296a12.22.1780034017636; Thu, 28 May 2026
+ 22:53:37 -0700 (PDT)
+Received: from 91302273949 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 28 May 2026 22:53:34 -0700
+Received: from 91302273949 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 28 May 2026 22:53:32 -0700
+MIME-Version: 1.0
+Sender: Editor Shawn <editor07@zgxshy.net>
+From: Editor Shawn <editor07@zgxshy.net>
+Reply-To: editorshawn15@gmail.com
+Date: Thu, 28 May 2026 22:53:34 -0700
+X-Google-Sender-Auth: IieFeC0Z8Mris4nRDBq7ftrTsjQ
+X-Gm-Features: AVHnY4JTWX_grv-j2lOJpyAENmnltVBZBPkkD8To6BCkdnRA3fg1ZiFkRZabKiE
+Message-ID: <CAMi8tG1azSm3TvAoK6gOa6UcVHSksjJevTR2hzdgFJkWUNdwPQ@mail.gmail.com>
+Subject: Follow-up: Research Collaboration or Submission Opportunity
+To: Lorenz <lorenz@leutgeb.xyz>
+Content-Type: multipart/alternative; boundary="0000000000004f3cbf0652ee7787"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Spam-Score: 1.42
+X-Migadu-Queue-Id: 4A4439D708
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 1.42
+X-TUID: Xkd9hWGbXwzs
+
+--0000000000004f3cbf0652ee7787
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Dr Leutgeb, Lorenz,
+
+
+
+I am writing to follow up on my earlier email, as I have not received a
+reply and am unsure whether it reached you successfully. If you have
+already responded, kindly disregard this message.
+
+
+
+As we are currently planning content for our forthcoming issue, I would
+like to enquire whether you have any ongoing or upcoming research related
+to technology-driven studies or their applications in scientific and
+engineering contexts. In particular, we are inviting submissions in areas
+including:
+
+=E2=80=A2 Artificial Intelligence
+
+=E2=80=A2 Machine Learning
+
+=E2=80=A2 Big Data and Data Analytics
+
+=E2=80=A2 Internet of Things (IoT)
+
+=E2=80=A2 Cybersecurity
+
+=E2=80=A2 Edge, Fog, and Cloud Computing
+
+=E2=80=A2 Robotics
+
+=E2=80=A2 Smart City Technologies
+
+=E2=80=A2 Digital Twins
+
+=E2=80=A2 Intelligent Information Systems
+
+
+
+Should this correspond to your current or forthcoming research interests, I
+would be pleased to provide full details of the journal and offer any
+assistance you may require.
+
+
+
+I look forward to your reply.
+
+Receiving Editor
+
+Mr Shawn
+
+Whatsapp +60 11-1318 5947
+[image: zgxshy-net]zgxshy-net
+
+--0000000000004f3cbf0652ee7787
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><p class=3D"gmail-paragraph gmail-text-align-type-left" st=
+yle=3D"margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=BF;font-size:12pt"><span =
+style=3D"font-size:11pt;color:rgb(51,51,51);letter-spacing:0pt;vertical-ali=
+gn:baseline">Dear </span><span style=3D"font-size:11pt;color:rgb(51,51,51);=
+letter-spacing:0pt;vertical-align:baseline">D</span><span style=3D"font-siz=
+e:11pt;color:rgb(51,51,51);letter-spacing:0pt;vertical-align:baseline">r</s=
+pan><span style=3D"white-space:pre;font-size:11pt;color:rgb(51,51,51);lette=
+r-spacing:0pt;vertical-align:baseline"> </span><span style=3D"font-size:11p=
+t;color:rgb(51,51,51);letter-spacing:0pt;vertical-align:baseline">Leutgeb, =
+Lorenz,</span><span style=3D"font-size:11pt;color:rgb(51,51,51);letter-spac=
+ing:0pt;vertical-align:baseline" lang=3D"EN-US"></span></p><p class=3D"gmai=
+l-paragraph gmail-text-align-type-left" style=3D"margin:3pt 0pt;font-family=
+:=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;color:rgb=
+(51,51,51);letter-spacing:0pt;vertical-align:baseline" lang=3D"EN-US">=C2=
+=A0</span></p><p class=3D"gmail-paragraph gmail-text-align-type-left" style=
+=3D"line-height:1.3;margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=BF;font-size=
+:12pt"><span style=3D"font-size:11pt;color:rgb(51,51,51);letter-spacing:0pt=
+;vertical-align:baseline">I am writing to follow up on my earlier email, as=
+ I have not received a reply and am unsure whether it reached you successfu=
+lly. If you have already responded, kindly disregard this message.</span><s=
+pan style=3D"font-size:11pt;color:rgb(51,51,51);letter-spacing:0pt;vertical=
+-align:baseline" lang=3D"EN-US"></span></p><p class=3D"gmail-paragraph gmai=
+l-text-align-type-left" style=3D"line-height:1.3;margin:3pt 0pt;font-family=
+:=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;color:rgb=
+(51,51,51);letter-spacing:0pt;vertical-align:baseline" lang=3D"EN-US">=C2=
+=A0</span></p><p class=3D"gmail-paragraph gmail-text-align-type-left" style=
+=3D"line-height:1.3;margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=BF;font-size=
+:12pt"><span style=3D"font-size:11pt;letter-spacing:0pt;vertical-align:base=
+line">As we are currently planning content for our forthcoming issue, I wou=
+ld like to enquire whether you have any ongoing or upcoming research relate=
+d to technology-driven studies or their applications in scientific and engi=
+neering contexts. In particular, we are inviting submissions in areas inclu=
+ding:</span><span style=3D"font-size:11pt;letter-spacing:0pt;vertical-align=
+:baseline" lang=3D"EN-US"></span></p><p class=3D"gmail-paragraph gmail-text=
+-align-type-left" style=3D"margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=BF;fo=
+nt-size:12pt"><span style=3D"font-size:11pt;color:rgb(51,51,51);letter-spac=
+ing:0pt;vertical-align:baseline">=E2=80=A2 Artificial Intelligence</span><s=
+pan style=3D"font-size:11pt;color:rgb(51,51,51);letter-spacing:0pt;vertical=
+-align:baseline" lang=3D"EN-US"></span></p><p class=3D"gmail-paragraph gmai=
+l-text-align-type-left" style=3D"margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=
+=BF;font-size:12pt"><span style=3D"font-size:11pt;color:rgb(51,51,51);lette=
+r-spacing:0pt;vertical-align:baseline">=E2=80=A2 Machine Learning</span><sp=
+an style=3D"font-size:11pt;color:rgb(51,51,51);letter-spacing:0pt;vertical-=
+align:baseline" lang=3D"EN-US"></span></p><p class=3D"gmail-paragraph gmail=
+-text-align-type-left" style=3D"margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=
+=BF;font-size:12pt"><span style=3D"font-size:11pt;color:rgb(51,51,51);lette=
+r-spacing:0pt;vertical-align:baseline">=E2=80=A2 Big Data and Data Analytic=
+s</span><span style=3D"font-size:11pt;color:rgb(51,51,51);letter-spacing:0p=
+t;vertical-align:baseline" lang=3D"EN-US"></span></p><p class=3D"gmail-para=
+graph gmail-text-align-type-left" style=3D"margin:3pt 0pt;font-family:=E7=
+=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;color:rgb(51,=
+51,51);letter-spacing:0pt;vertical-align:baseline">=E2=80=A2 Internet of Th=
+ings (IoT)</span><span style=3D"font-size:11pt;color:rgb(51,51,51);letter-s=
+pacing:0pt;vertical-align:baseline" lang=3D"EN-US"></span></p><p class=3D"g=
+mail-paragraph gmail-text-align-type-left" style=3D"margin:3pt 0pt;font-fam=
+ily:=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;color:=
+rgb(51,51,51);letter-spacing:0pt;vertical-align:baseline">=E2=80=A2 Cyberse=
+curity</span><span style=3D"font-size:11pt;color:rgb(51,51,51);letter-spaci=
+ng:0pt;vertical-align:baseline" lang=3D"EN-US"></span></p><p class=3D"gmail=
+-paragraph gmail-text-align-type-left" style=3D"margin:3pt 0pt;font-family:=
+=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;color:rgb(=
+51,51,51);letter-spacing:0pt;vertical-align:baseline">=E2=80=A2 Edge, Fog, =
+and Cloud Computing</span><span style=3D"font-size:11pt;color:rgb(51,51,51)=
+;letter-spacing:0pt;vertical-align:baseline" lang=3D"EN-US"></span></p><p c=
+lass=3D"gmail-paragraph gmail-text-align-type-left" style=3D"margin:3pt 0pt=
+;font-family:=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11=
+pt;color:rgb(51,51,51);letter-spacing:0pt;vertical-align:baseline">=E2=80=
+=A2 Robotics</span><span style=3D"font-size:11pt;color:rgb(51,51,51);letter=
+-spacing:0pt;vertical-align:baseline" lang=3D"EN-US"></span></p><p class=3D=
+"gmail-paragraph gmail-text-align-type-left" style=3D"margin:3pt 0pt;font-f=
+amily:=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;colo=
+r:rgb(51,51,51);letter-spacing:0pt;vertical-align:baseline">=E2=80=A2 Smart=
+ City Technologies</span><span style=3D"font-size:11pt;color:rgb(51,51,51);=
+letter-spacing:0pt;vertical-align:baseline" lang=3D"EN-US"></span></p><p cl=
+ass=3D"gmail-paragraph gmail-text-align-type-left" style=3D"margin:3pt 0pt;=
+font-family:=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11p=
+t;color:rgb(51,51,51);letter-spacing:0pt;vertical-align:baseline">=E2=80=A2=
+ Digital Twins</span><span style=3D"font-size:11pt;color:rgb(51,51,51);lett=
+er-spacing:0pt;vertical-align:baseline" lang=3D"EN-US"></span></p><p class=
+=3D"gmail-paragraph gmail-text-align-type-left" style=3D"line-height:1.3;ma=
+rgin:3pt 0pt;font-family:=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"=
+font-size:11pt;color:rgb(51,51,51);letter-spacing:0pt;vertical-align:baseli=
+ne">=E2=80=A2 Intelligent Information Systems</span><span style=3D"font-siz=
+e:11pt;color:rgb(51,51,51);letter-spacing:0pt;vertical-align:baseline" lang=
+=3D"EN-US"></span></p><p class=3D"gmail-paragraph gmail-text-align-type-lef=
+t" style=3D"line-height:1.3;margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=BF;f=
+ont-size:12pt"><span style=3D"font-size:11pt;color:rgb(51,51,51);letter-spa=
+cing:0pt;vertical-align:baseline" lang=3D"EN-US">=C2=A0</span></p><p class=
+=3D"gmail-paragraph gmail-text-align-type-left" style=3D"margin:3pt 0pt;fon=
+t-family:=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;l=
+etter-spacing:0pt;vertical-align:baseline">Should this correspond to your c=
+urrent or forthcoming research interests, I would be pleased to provide ful=
+l details of the journal and offer any assistance you may require.</span><s=
+pan style=3D"font-size:11pt;letter-spacing:0pt;vertical-align:baseline" lan=
+g=3D"EN-US"></span></p><p class=3D"gmail-paragraph gmail-text-align-type-le=
+ft" style=3D"margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=BF;font-size:12pt">=
+<span style=3D"font-size:11pt;color:rgb(51,51,51);letter-spacing:0pt;vertic=
+al-align:baseline" lang=3D"EN-US">=C2=A0</span></p><p class=3D"gmail-paragr=
+aph gmail-text-align-type-left" style=3D"margin:3pt 0pt;font-family:=E7=AD=
+=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;letter-spacing:0=
+pt;vertical-align:baseline">I look forward to your reply.<br><br></span></p=
+><div></div><p class=3D"gmail-paragraph gmail-text-align-type-left" style=
+=3D"margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=BF;font-size:12pt"><span sty=
+le=3D"font-size:11pt;letter-spacing:0pt;vertical-align:baseline"></span></p=
+><div class=3D"gmail-document"><div class=3D"gmail-section"><p class=3D"gma=
+il-paragraph gmail-text-align-type-left" style=3D"margin:3pt 0pt;font-famil=
+y:=E7=AD=89=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;color:rg=
+b(51,51,51);letter-spacing:0pt;vertical-align:baseline">Receiving Editor</s=
+pan><span style=3D"font-size:11pt;color:rgb(51,51,51);letter-spacing:0pt;ve=
+rtical-align:baseline" lang=3D"EN-US"></span></p><p class=3D"gmail-paragrap=
+h gmail-text-align-type-left" style=3D"margin:3pt 0pt;font-family:=E7=AD=89=
+=E7=BA=BF;font-size:12pt"><span style=3D"font-size:11pt;color:rgb(51,51,51)=
+;letter-spacing:0pt;vertical-align:baseline">Mr Shawn</span><span style=3D"=
+font-size:11pt;color:rgb(51,51,51);letter-spacing:0pt;vertical-align:baseli=
+ne" lang=3D"EN-US"></span></p><p class=3D"gmail-paragraph gmail-text-align-=
+type-left" style=3D"margin:3pt 0pt;font-family:=E7=AD=89=E7=BA=BF;font-size=
+:12pt"><span style=3D"font-size:11pt;letter-spacing:0pt;vertical-align:base=
+line">Whatsapp  +60 11-1318 5947</span></p></div></div></div>
+<img src=3D"https://zgxshy-net-dot-summer-prism-462512-u0.uc.r.appspot.com/=
+?c=3D1RvXAxDggtsCsREoOv1KgRsQ9fFWaQ2k0k0YJl5GiyhU&amp;q=3D0&amp;r=3D19e724b=
+816a3b905&amp;z=3D1780034012321" alt=3D"zgxshy-net" style=3D"display:none;"=
+><font size=3D"0" style=3D"display:none">zgxshy-net</font>
+
+--0000000000004f3cbf0652ee7787--

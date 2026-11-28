@@ -1,0 +1,503 @@
+Return-Path: <no-reply@badbreath.co.za>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy1.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id 6AbjI19+8WoKJgEAvAYmHA
+	(envelope-from <no-reply@badbreath.co.za>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Mon, 09 Nov 2026 09:03:43 +0100
+X-Envelope-To: info@htlwienwest-alumni.at
+Received: from badbreath.co.za (203.150.136.194)
+	by mizu0.migadu.com with ESMTP id 876deee136cbc159;
+	Mon, 09 Nov 2026 08:03:43 +0000
+X-Mizu-Trace-ID: 876deee136cbc159
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=none;
+	dmarc=none
+X-Migadu-Scanner: mx13.migadu.com
+Authentication-Results: mx13.migadu.com;
+	dkim=none;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1794211422; a=rsa-sha256;
+	cv=none;
+	b=W5wLmW3NmOTYRTNQmJRHi7Y0QXRt5h/57YvGV8qWPykBBsLmVwrC9I+0Hu79Wb7YV3NfFU
+	oEltUF4K63TBzL6ycS1PAeZRMFjkTsnxbPf4jB0QVQf5jaUQIeKj2RsODADJteTJuYeILR
+	sbS6uJXTbbOt3OFSUMeJs6LdTz7rYM6uDmdwyTFZqCyjhCGptkuQs96MGNnEH+T6hd+U22
+	OKTlC/BSXObyZsSWWnQIpm2yEuIbszcGTzDA+0dtZTyHFz1NrTgPF7XyWPQwvUMxiabQ1B
+	s+PK06gXtnRKzrTv/84UnqmyNTfAy+/tjzlrgumwTodPWlTALeWxVRY0Bpzf7Q==
+X-Spam-Score: 6.49
+X-Migadu-Spam-Score: 6.49
+X-Migadu-Queue-Id: 876deee136cbc159
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1794211422;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to; bh=XVr6OcvOO4fpLcX4zNovmvqNtuGV1eUEBrNhFO+sxN8=;
+	b=hPHWPEjEIXqbMk61g2CfvTbtPjo2MTUWyF6cRn3xPE2UOFqAJ/elBZCGlKLZmrNGWHcqHp
+	gd/c3QIxhdj2r5VgFYi/0IYX1W9cYh4dpBk1pXM3pjeRUeTow1zBpjVfMEuaItYU6w4oGm
+	GTvw5ZhbcOYJXgNnluaLqp+mR5yNElEUF2w8HMGwfqPA+pqhmBnprams8DAhACGOK32C3c
+	hbmXtS5T3ykS/XZid7Asbc2P7GbLuVozw+FLed5bce7D/iQi6ZHlv+ixOq4+kz1uq5gxaI
+	vfbhalDBEWgsw8LjchiVoHCrtTL9CAhWW54vGP0roKwcbzrZSVFrHNMBlUStWw==
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: TH
+X-MS-Exchange-CrossTenant-Network-Message-Id: a97fc6e6-ba18-4435-ec04-08deb5ab5b40
+In-Reply-To: <D436F672-706C-4462-926E-224F559B8EB0@badbreath.co.za>
+Content-Type: multipart/mixed; boundary="Hm73KA7=_XAG2DOkzF0H7W1B3rDHa1FMpj"
+Subject: Rechnung-Nr. 262078
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR10MB8399
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|6049299003|1800799024|366016|52116014|376014|38350700014|3613699012|8096899003|4053099003|56012099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	/+nAlOpDKJVb7jCMqDAElRG4vZJieXVLNrkaHb8uO1L0sxu9v2yGhjJlmPNUgHC9ZOnOO5sTq57ksKvnAWsReuW1OnFaaUgSxf5SlcczXfGcDRseoRyCzpYe5drA4NJpA2u6gEVJTIySjF+vPSatKhfiduNzNcJBmORa7Q1LjKWraAXzZ16JvMbenM2abAqkto4kLH41f/mzwSolX1+vGicyjwc6WdnkhiYoEaK11j+e3XY0u/jt9h9DrH6GjMp6JrqgbfyGoulodkpG3NQAQ+f7Yt+taUjtrp9Qf+BBXIg5nOYp5QZHwCg/hTWnuB+Iaaf3Cw3bR4BWK0TZOnhIXRMgXZfD2D0lczEM49b/Ackr6/lBSnEcFoJI7qkBJwdlQvrzGLkGNX6UwxqBFZSbaHvJn1yLMhRxkKkP+lMPYZaTLN/OqgBOugNl0pwLPG/8Kjr9vjuYEqMLcDtewrE1h6lnWqNzjFKCS56RUsFttk4I/iO/DTXxs5FFdU9glrAXal4Gv5+E9ZX7c3VNY815FVtpydXMcFsENYsSdTzWEc8AoInV/y33RuCtlVaCbIcNSwhtbPdoQcJmH+1MJ9SbcClWFXuy3fm+eOTfS4m4sWQcey9uqU+pZkxc5ItH+PssaIus0lJWPihTmdFeOqyvVn9Y2mvW77pMxrythOSmmNo=
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-PublicTrafficType: Email
+X-MS-Exchange-CrossTenant-UserPrincipalName: T3s5GCICAhqEZtGh+ZhyDkKFFwCr7tbct3Kc0NrM4wapNaE8Llse19/QNat7rOrIrszSgepfyfjblFlw+9MoGMYSUMxXc+bkHF0aJsuV2gPGqUBVK80HCiw26biT2FBv
+X-MS-TrafficTypeDiagnostic: AM6PR10MB2648:EE_|DU4PR10MB8399:EE_
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR10MB2648.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-AntiSpam-Relay: 0
+Message-ID: <C321B503-091E-3518-367D-498B241A7BC9@badbreath.co.za>
+X-MS-Exchange-CrossTenant-Id: 17756934-e841-45c0-b274-99fb6d078d86
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-ClientProxiedBy: VI1P190CA0033.EURP190.PROD.OUTLOOK.COM
+ (2603:10a6:802:2b::46) To AM6PR10MB2648.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:a6::19)
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:de;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6PR10MB2648.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(6049299003)(1800799024)(366016)(52116014)(376014)(38350700014)(3613699012)(8096899003)(4053099003)(56012099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
+To: Info <info@htlwienwest-alumni.at>
+Date: Mon, 09 Nov 2026 08:03:33 +0000
+Delivered-To: aon.912991038
+X-MS-Office365-Filtering-Correlation-Id: a97fc6e6-ba18-4435-ec04-08deb5ab5b40
+X-OriginatorOrg: badbreath.co.za
+MIME-Version: 1.0
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cW1CaUl5VGhlV2JlZnBmRzF1L3AySGI2WGkvbDd2MFE5OGJmaFVFSUhLY0Ni?=
+ =?utf-8?B?ampKUlB0QUppQ1R6MmZ0STBQQ1M3YWx3R1VseTRNMk5ENi9BZ0JhcW1KMzNi?=
+ =?utf-8?B?V2tzUDVFS0NXdWwrOTM3V0ZCODA0cmxhYlNXMWRCVHduVEVKUkRkUm9xWElJ?=
+ =?utf-8?B?L0VZN0xveUZKVkZzMTVNaDI3bFpLV1F2QzgrK1c3enNnRW9YOUxlVWVYRGZm?=
+ =?utf-8?B?SWVqNzQzQjBMbWQ5cmhKcjd5OU5Od1Nxd3h6MlVHZllTSVZid2ZDT21Zb1E5?=
+ =?utf-8?B?N051Nk5naXF6SHJaNnU3UVRvVzZER3M1dTVlQURPWjNGaStTWUhQa3FaVC9x?=
+ =?utf-8?B?d3kxaWUrTHk0MVBMQnNmdXBGSkxkWHR5S2wveDhUY2NvaWV0TEordytIL1Ar?=
+ =?utf-8?B?NFRRS0kzT1JaWnppcnlGc2dtcVJMb0krdityL0wyaFZCRXlNRDBoMCtTZDM4?=
+ =?utf-8?B?NVNhTXFBTTk5aWZLYVQ0dmxRYmNqUkxzRDdVUW1tbnV2bUxRM1JhZ3U2LytX?=
+ =?utf-8?B?VTRXdjEybWh0KzdvclFNVXRRZmozS0N3UnRWTm92R1hxOEd5WGpBRUx4T0ZY?=
+ =?utf-8?B?cWppU1JXTWtEcEN0dDExeUpSWGF6ZUpZYTA2eGg4RTByZGg4bEtHSlFHR3F1?=
+ =?utf-8?B?SERUUFhITXp5anVadGpweHVXOWdwNTNMajhuZ2oxb3FLOWdnUVRBYkxKSVhO?=
+ =?utf-8?B?c1l0TDhSTTZCT25EREtraU1mWU1rcGJFNUJ0M0hOVzh3QUloRVRDNGpZODJJ?=
+ =?utf-8?B?REE2cStMTkZpZ2lESTZmSDZUM1VlK3FaZnZnQ25RZU9UbWZaam1aaHZKRElQ?=
+ =?utf-8?B?Wm91RU1rQVdGVXBnZGU3Sk5NbVp5UDBIOHgzNEY2NmZtMGdEdnZyaXJIdU5z?=
+ =?utf-8?B?TUdYQllxa0FQN3ZaVUxyb0JxN1FHbkViUTRQOXI3QnM5UllLbGkyaGhpaGdZ?=
+ =?utf-8?B?NzFKSnZWaFA5MThuOUg1Uzc1Nkp0WlhEUjAyMkc2YVhuTE8xWkNBSXl5Tnlx?=
+ =?utf-8?B?SlVSNjJzQzVvSXE5ZFdpL0dRckxBcG9VTlR3U0pUL0JXeHNZYkZ0QVdyem41?=
+ =?utf-8?B?NEF6S2VqcWdPdjZVUkVoT1ptdEVSV0FySm1Dd3E2cjNqVXo3VmVrRUxNbUVh?=
+ =?utf-8?B?M2Z5VXkrN1NTYjZhRTVqTmdHRUJhMXYvZFlnSURmYy9QUTNuUkVCbjZGQys1?=
+ =?utf-8?B?SVJRZjdGTGVCVmhCTklRU1JHSGVOS2dtUWdITWlDczVzWGNQcVdSK1RnU3l0?=
+ =?utf-8?B?cGZiajdOaE9WUk14SlB1amM4ZGlMZjJwbDZ4Z0tkMWRLZjVzT05YWFNvTjhO?=
+ =?utf-8?B?OXNwVWJ1Y0RhVlo5V0o4cmR4TjB5cFB0QVBJRUt4WnhxOVRLdGhmV0tHbUxG?=
+ =?utf-8?B?dlo4SXkrWC9jejZLK0s1amtiZ1cram5paGEvQ0laVjQzVEJyTUl2ZjJVSmpB?=
+ =?utf-8?B?RnpmY3o3d2ljc1QwZ0lQNVp1dzdtQnpWYjhjSHdLNk0xNERMYkRPL1Fycktq?=
+ =?utf-8?B?bUY4c1BFNllvVE5oYVRDbEJLZkhHZHNmcCtmeWlpbXlXZ2cyUVZyUHh3SlNH?=
+ =?utf-8?B?MlBTSnlMZllJOGgxZUowT3ZvL3FBSjdGV2FDaVpSNGxtMUg1M1lXdHU2d2pv?=
+ =?utf-8?B?UlFNSGZPNUlHYnFMektCeWVhQ0RYWFBzbDFpdU5WYkJCMVVyckErMWhQMGxR?=
+ =?utf-8?B?bUt6VkNTNlBJRXBQNzNmcnJ2Wk5mYUQ4a1p0aHhrL2NKOXlNT3RlT0docWQ4?=
+ =?utf-8?B?OEJmRDZpeWZ1M3YzYm80aEc3L0oxZWgvVWtENGdrbzV0dldvVVV1MVl3ZG5V?=
+ =?utf-8?B?RTJUSzdLYmpwcmZENi9PZFFWYW05c2RtZTcrblRGdU1HMFpNMU9OcDhKTElx?=
+ =?utf-8?B?R2JIWWlNK1NTb3hMYVN2MFFjR1pzR0VZRTNKelJaak45RHRaSVhHcnlCazZW?=
+ =?utf-8?B?YWwvWWludUYzOXpRazZUSW5TRnh3MmdxaHBBbnlGUjlpRCtyS1UrWG84NDlM?=
+ =?utf-8?B?TERIUzRCYUtONUY1YXZMeG93WlpjaUJZcDltUHdZN1VpdkdOOUhaRURiZ0Zy?=
+ =?utf-8?B?QkUyczE5b25oSG1VdzJBWXRvTWNKZXdkVTlYbjEyNGQvbmtSNC9hRDBSaS9q?=
+ =?utf-8?B?V3BxQzllb2ZEdGg1UWdMYUVDNytWZFBNOThVZVRrK3YvZ1lCY1p4RWNudDQ2?=
+ =?utf-8?B?U2xkVlhGSEQ2MVhUUHhlVGdLUnVCbnNZOUE1ZzZwbnNlRUpuTnBxZTdVdTZi?=
+ =?utf-8?B?Q2d5U0VPK01tdDZoVCtBYXRXYTc3ZFlGcDdLZTlaMFpMUisraUloWHFzOGtQ?=
+ =?utf-8?B?a1BSN0tlWmpRQVFjLzNhQmpoQTZIanZDS054bURyU2RGREEydVhvYnhrK1dq?=
+ =?utf-8?Q?3xulxIxgd6g0QqnFSd6Le5lSIuohQ24iy1fpp?=
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 May 2026 13:34:30.9730
+ (UTC)
+From: Baumschulen ALOIS =?UTF-8?B?U1TDlkNLTA==?= GmbH
+ <no-reply@badbreath.co.za>
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-TUID: XGjBmq5a9MDH
+
+--Hm73KA7=_XAG2DOkzF0H7W1B3rDHa1FMpj
+Content-Type: multipart/related; type="multipart/alternative";
+	boundary="McL7bmj2=_F5c9aMRE97iLLmXijsD4Beb0"
+
+--McL7bmj2=_F5c9aMRE97iLLmXijsD4Beb0
+Content-Type: multipart/alternative;
+	boundary="Og7aDM54oD95wKdRpDEd=_FbPmfBJlP4Eb"
+
+--Og7aDM54oD95wKdRpDEd=_FbPmfBJlP4Eb
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+Sehr geehrter Herr Matzer,
+
+anbei =C3=BCbermitteln wir unsere Rechnung-Nr. 262078.
+
+Mit freundlichen Gr=C3=BC=C3=9Fen
+Angelika Baumgartner
+
+Baumschulen  ALOIS ST=C3=96CKL GmbH
+St=C3=B6ckl-Allee 6
+A-4755 Zell/Pram
+Telefon: 0043-7764-8335-0
+Fax: 0043-7764-8335-24
+E-Mail: office@
+
+Firmenbuch FN 206841d d. Landesgerichts Ried i.I.
+Vereinbarter Gerichtsstand A-4600 Wels
+Steuernummer: 41-128/0613
+UST-ID.: ATU51250408
+
+
+--Og7aDM54oD95wKdRpDEd=_FbPmfBJlP4Eb
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"><t=
+itle>List &amp; Label-Bericht</title>
+
+<meta name=3D"GENERATOR" content=3D"combit=C2=AE List &amp; Label=C2=AE Rep=
+ort Generator">
+
+<style type=3D"text/css">
+  td.tdx { padding-left:2px; padding-right:2px; }
+</style>
+
+</head>
+
+<body bgcolor=3D"#FFFFFF" marginheight=3D"0" marginwidth=3D"0" topmargin=3D=
+"0" leftmargin=3D"0">
+<table border=3D"0" width=3D"793" cellpadding=3D"0" cellspacing=3D"0">
+<tr>
+<td width=3D"83" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0"><tr><td></td></tr></table></td><td width=3D"11" bgcolor=
+=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><t=
+d></td></tr></table></td><td width=3D"359" bgcolor=3D"#ffffff"><table borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></table></td>=
+<td width=3D"265" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0"><tr><td></td></tr></table></td><td width=3D"75" bgcolor=
+=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><t=
+d></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"37" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff"><=
+table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></=
+table></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff"><tab=
+le border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></tab=
+le></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"151" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff">=
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr><=
+/table></td><td rowspan=3D"3" colspan=3D"2" valign=3D"top" bgcolor=3D"#ffff=
+ff"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+<tr><td class=3D"tdx" align=3D"right"><font face=3D"Arial" color=3D"#000000=
+" size=3D"6"><strong><em>Baumschulen ALOIS ST=C3=96CKL GmbH</em></strong></=
+font></td></tr>
+<tr><td class=3D"tdx" align=3D"right"><font face=3D"Arial" color=3D"#000000=
+" size=3D"2">St=C3=B6ckl-Allee 6</font></td></tr>
+<tr><td class=3D"tdx" align=3D"right"><font face=3D"Arial" color=3D"#000000=
+" size=3D"2">4755 Zell/Pram</font></td></tr>
+<tr><td class=3D"tdx" align=3D"right"><font face=3D"Arial" color=3D"#000000=
+" size=3D"2">Telefon: 07764-8335-0</font></td></tr>
+<tr><td class=3D"tdx" align=3D"right"><font face=3D"Arial" color=3D"#000000=
+" size=3D"2">Fax: 07764-8335-24</font></td></tr>
+<tr><td class=3D"tdx" align=3D"right"><font face=3D"Arial" color=3D"#000000=
+" size=3D"2">office@baumschule-stoeckl.at</font></td></tr>
+<tr><td class=3D"tdx" align=3D"right"><font face=3D"Arial" color=3D"#000000=
+" size=3D"2">www.baumschule-stoeckl.at</font></td></tr>
+</table>
+</td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"11" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff"><=
+table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></=
+table></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"14" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff"><=
+table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></=
+table></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"164" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff">=
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr><=
+/table></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff"><ta=
+ble border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></ta=
+ble></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"324" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0"><tr><td></td></tr></table></td><td colspan=3D"3" valign=
+=3D"top" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" width=3D"100%"><tr><td class=3D"tdx"><table border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" style=3D"width:100%;"><tr><td style=3D"line-hei=
+ght:12pt;text-align:left;"><span style=3D"font-family:&#39;Arial&#39;;"><sp=
+an style=3D"font-size:12pt;"><span style=3D"color:#000000">Sehr geehrter He=
+rr Matzer,<br><br>anbei =C3=BCbermitteln wir unsere Rechnung-Nr. 262078.<br=
+><br>Mit freundlichen Gr=C3=BC=C3=9Fen<br>Angelika Baumgartner<br><br>Baums=
+chulen  ALOIS ST=C3=96CKL GmbH<br>St=C3=B6ckl-Allee 6<br>A-4755 Zell/Pram<b=
+r>Telefon: 0043-7764-8335-0<br>Fax: 0043-7764-8335-24<br>E-Mail: office@bau=
+mschule-stoeckl.at<br><br>Firmenbuch FN 206841d d. Landesgerichts Ried i.I.=
+<br>Vereinbarter Gerichtsstand A-4600 Wels<br>Steuernummer: 41-128/0613<br>=
+UST-ID.: ATU51250408</span></span><span style=3D"color:#000000"><span style=
+=3D"font-size:0pt;"><br> </span></span></span></td></tr></table>
+</td></tr></table>
+</td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"281" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff">=
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr><=
+/table></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff"><ta=
+ble border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></ta=
+ble></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"44" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0"><tr><td></td></tr></table></td><td colspan=3D"3" valign=
+=3D"top" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" width=3D"100%" style=3D"border-top-width:1px; border-top-style:so=
+lid; border-top-color:rgb(0,0,0);"><tr><td class=3D"tdx"><table border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" style=3D"width:100%;"><tr><td style=
+=3D"line-height:12pt;text-align:left;"><span style=3D"font-family:&#39;Aria=
+l&#39;;"><span style=3D"font-size:12pt;"><span style=3D"color:#000000">  ve=
+rsendet mit Rita Bosse Software - Einfach gute Software<br>  http://www.rit=
+a-bosse.de</span></span><span style=3D"color:#000000"><span style=3D"font-s=
+ize:0pt;"> </span></span></span></td></tr></table>
+</td></tr></table>
+</td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"36" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff"><=
+table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></=
+table></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff"><tab=
+le border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></tab=
+le></td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+<tr>
+<td height=3D"21" bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0"><tr><td></td></tr></table></td><td bgcolor=3D"#ffffff"><=
+table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td></td></tr></=
+table></td><td colspan=3D"2" valign=3D"top" bgcolor=3D"#ffffff"><table bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+<tr><td class=3D"tdx" align=3D"center"><font face=3D"Arial" color=3D"#00000=
+0" size=3D"1">Raiffeisenlandesbank - BLZ 340 00 00 - Konto 2613594</font></=
+td></tr>
+<tr><td class=3D"tdx" align=3D"center"><font face=3D"Arial" color=3D"#00000=
+0" size=3D"1">Raiffeisenbank Region Sch=C3=A4rding - BLZ 344 55 55 - Konto =
+6812325</font></td></tr>
+</table>
+</td><td bgcolor=3D"#ffffff"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0"><tr><td></td></tr></table></td>
+</tr>
+
+</table>
+
+
+
+</body></html>
+--Og7aDM54oD95wKdRpDEd=_FbPmfBJlP4Eb--
+--McL7bmj2=_F5c9aMRE97iLLmXijsD4Beb0--
+--Hm73KA7=_XAG2DOkzF0H7W1B3rDHa1FMpj
+Content-Type: application/octet-stream;
+	name="Rechnung-Nr 262078.html"
+Content-Transfer-Encoding: base64
+Content-Disposition: Attachment;
+	filename="Rechnung-Nr 262078.html"
+
+PCFET0NUWVBFIGh0bWwgUFVCTElDICItLy9XM0MvL0RURCBIVE1MIDQuMDEgVHJhbnNpdGlv
+bmFsLy9FTiI+DQo8aHRtbD48aGVhZD4NCjxtZXRhIGh0dHAtZXF1aXY9ImNhY2hlLWNvbnRy
+b2wiIGNvbnRlbnQ9Im5vLWNhY2hlIj4NCjxtZXRhIGh0dHAtZXF1aXY9InByYWdtYSIgY29u
+dGVudD0ibm8tY2FjaGUiPg0KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4NCi8qPCFbQ0RBVEFb
+Ki8NCkJPRFkgeyBmb250LWZhbWlseSA6IFZlcmRhbmEsR2VuZXZhLEFyaWFsLEhlbHZldGlj
+YSxTYW5zLXNlcmlmOyBmb250LXNpemUgOiAxMnB4OyB9DQouRUlORyB7IGZvbnQtc2l6ZSA6
+IDEycHg7IH0NCnRhYmxlOmZpcnN0LWNoaWxkIHttYXJnaW4tdG9wOiAwLjFweDt9DQpURCB7
+IGZvbnQtZmFtaWx5IDogVmVyZGFuYSxHZW5ldmEsQXJpYWwsSGVsdmV0aWNhLFNhbnMtc2Vy
+aWY7IGZvbnQtc2l6ZSA6IDEycHg7IH0NCnRkLm13c3R7IGZvbnQtZmFtaWx5IDogVmVyZGFu
+YSxHZW5ldmEsQXJpYWwsSGVsdmV0aWNhLFNhbnMtc2VyaWY7IGZvbnQtc2l6ZSA6IDEwcHg7
+IH0NClRSIHsgZm9udC1mYW1pbHkgOiBWZXJkYW5hLEdlbmV2YSxBcmlhbCxIZWx2ZXRpY2Es
+U2Fucy1zZXJpZjsgZm9udC1zaXplIDogMTJweDsgfQ0KQTpsaW5rIHsgZm9udC1mYW1pbHkg
+OiBWZXJkYW5hLEdlbmV2YSxBcmlhbCxIZWx2ZXRpY2EsU2Fucy1zZXJpZjsgZm9udC1zaXpl
+IDogMTJweDsgZm9udC13ZWlnaHQ6Ym9sZDsgdGV4dC1kZWNvcmF0aW9uOm5vbmU7IGNvbG9y
+IDogIzAwMDA4MDsgfQ0KQTphY3RpdmUgeyBmb250LWZhbWlseSA6IFZlcmRhbmEsR2VuZXZh
+LEFyaWFsLEhlbHZldGljYSxTYW5zLXNlcmlmOyBmb250LXNpemUgOiAxMnB4OyBmb250LXdl
+aWdodDpib2xkOyB0ZXh0LWRlY29yYXRpb24gOiBub25lOyBjb2xvciA6ICNGRjAwMDA7IH0N
+CkE6dmlzaXRlZCB7IGZvbnQtZmFtaWx5IDogVmVyZGFuYSxHZW5ldmEsQXJpYWwsSGVsdmV0
+aWNhLFNhbnMtc2VyaWY7IGZvbnQtc2l6ZSA6IDEycHg7IGZvbnQtd2VpZ2h0OmJvbGQ7IHRl
+eHQtZGVjb3JhdGlvbiA6IG5vbmU7IGNvbG9yIDogIzAwMDA4MDsgfQ0KQTpob3ZlciB7IGZv
+bnQtZmFtaWx5IDogVmVyZGFuYSxHZW5ldmEsQXJpYWwsSGVsdmV0aWNhLFNhbnMtc2VyaWY7
+IGZvbnQtc2l6ZSA6IDEycHg7CSBmb250LXdlaWdodDpib2xkOyB0ZXh0LWRlY29yYXRpb24g
+OiBub25lOyBjb2xvciA6ICNGRjAwMDA7IH0NCkg0IHsgZm9udC1mYW1pbHkgOiBWZXJkYW5h
+LEdlbmV2YSxBcmlhbCxIZWx2ZXRpY2EsU2Fucy1zZXJpZjsgZm9udC13ZWlnaHQ6Ym9sZDsg
+Y29sb3IgOiAjMDAwMDgwOyB9DQovKl1dPiovDQo8L3N0eWxlPg0KDQo8c2NyaXB0IHR5cGU9
+InRleHQvanMiIGxhbmd1YWdlPSJKYXZhU2NyaXB0Ij4NCi8qPCFbQ0RBVEFbKi8NCi8vIA0K
+LypdXT4qLw0KICA8L3NjcmlwdD4NCjx0aXRsZT48L3RpdGxlPg0KPC9oZWFkPg0KPGJvZHkg
+c3R5bGU9Im1hcmdpbjowOyI+DQo8dGFibGUgYm9yZGVyPSIwIiBjZWxsc3BhY2luZz0iMCIg
+Y2VsbHBhZGRpbmc9IjAiIGFsaWduPSJjZW50ZXIiPjx0cj48dGQ+PHRhYmxlIHdpZHRoPSI2
+NTAiPg0KICANCiAgICA8dHI+DQogICAgICA8dGQgY29sc3Bhbj0iMiI+IDx0YWJsZSBpZD0i
+dGFibGUxIiBoZWlnaHQ9IjE0NSIgY2VsbHNwYWNpbmc9IjAiIGNlbGxwYWRkaW5nPSIwIiB3
+aWR0aD0iMTAwJSIgYm9yZGVyPSIwIj4NCiAgICAgICAgICANCiAgICAgICAgICAgIDx0cj4N
+CiAgICAgICAgICAgICAgPHRkIHZhbGlnbj0idG9wIiBub3dyYXA9IiIgd2lkdGg9IjUwJSI+
+PGZvbnQgZmFjZT0iQXJpYWwiIHNpemU9IjIiPjxiPjxpbWcgc3JjPSJodHRwczovL2JpbGRl
+ci5hZnRlcmJ1eS5kZS9sb2dvcy81MDJjNGFmZGZlZWRiODY5ZGQ2YzhjMTQ5NmU3ZGEwZl9F
+WF8wMTAxMDAwMV8xNDUyNTcuanBnIj48L2I+PC9mb250PjwvdGQ+DQogICAgICAgICAgICAg
+IDx0ZCB2YWxpZ249InRvcCIgbm93cmFwPSIiIGFsaWduPSJyaWdodCIgd2lkdGg9IjUwJSI+
+IDxwPjxzdHJvbmc+SC5ULiBUcmFkZSBTZXJ2aWNlIEdtYkggJmFtcDsgQ28uIEtHPGJyPg0K
+ICAgICAgICAgICAgICAgICAgVGhvcmJlbiBCb2xsbWFubjxicj4NCiAgICAgICAgICAgICAg
+ICAgIEV2ZXJzYnVyZ2VyIFN0ci4gMzI8YnI+DQogICAgICAgICAgICAgICAgICBELTQ5MDkw
+IE9zbmFicsO8Y2s8YnI+DQogICAgICAgICAgICAgICAgICA8L3N0cm9uZz48L3A+PHA+PHN0
+cm9uZz5FLU1haWw6IHN1cHBvcnRAcHJlbWl1bXhsLmRlPGJyPg0KVGVsZWZvbjogKzQ5LTA1
+NDEtMjAxOTM2LTEwPGJyPg0KICAgICAgICAgICAgICAgICAgRmF4OiArNDktMDU0MS05Nzc2
+NTctMDA8L3N0cm9uZz48L3A+PC90ZD4NCiAgICAgICAgICAgIDwvdHI+DQogICAgICAgICAg
+DQogICAgICAgIDwvdGFibGU+DQogICAgICAgIDx0YWJsZSBpZD0idGFibGUyIiBoZWlnaHQ9
+IjEwOCIgY2VsbHNwYWNpbmc9IjAiIGNlbGxwYWRkaW5nPSIwIiB3aWR0aD0iMTAwJSIgYm9y
+ZGVyPSIwIj4NCiAgICAgICAgICANCiAgICAgICAgICAgIDx0cj4NCiAgICAgICAgICAgICAg
+PHRkIG5vd3JhcD0iIiB3aWR0aD0iNDIwIj48Zm9udCBmYWNlPSJBcmlhbCIgc2l6ZT0iMSI+
+SC5ULiBUcmFkZSBTZXJ2aWNlIEdtYkggJmFtcDsgQ28uIEtHIFRob3JiZW4NCiAgICAgICAg
+ICAgICAgICBCb2xsbWFubiBFdmVyc2J1cmdlciBTdHIuIDMyIDQ5MDkwIE9zbmFicsO8Y2s8
+L2ZvbnQ+PGZvbnQgZmFjZT0iQXJpYWwiIHNpemU9IjMiPjxicj4NCiAgICAgICAgICAgICAg
+ICA8YnI+DQogICAgICAgICAgICAgICAgSsO8cmdlbiBIZXJyPGJyPg0KICAgICAgICAgICAg
+ICAgIFV6ZW5nYXNzZSA2PGJyPg0KICAgICAgICAgICAgICAgIDxicj4NCiAgICAgICAgICAg
+ICAgICA8Yj5ELTc5Mjc5IFbDtnJzdGV0dGVuPC9iPjwvZm9udD48L3RkPg0KICAgICAgICAg
+ICAgICA8dGQgdmFsaWduPSJ0b3AiIG5vd3JhcD0iIiBhbGlnbj0icmlnaHQiPjwvdGQ+DQog
+ICAgICAgICAgICA8L3RyPg0KICAgICAgICAgIA0KICAgICAgICA8L3RhYmxlPjwvdGQ+DQog
+ICAgPC90cj4NCiAgICA8dHI+DQogICAgICA8dGQgdmFsaWduPSJ0b3AiPjxicj4NCiAgICAg
+ICAgPGJyPg0KICAgICAgICA8YnI+PC90ZD4NCiAgICAgIDx0ZCB2YWxpZ249InRvcCIgYWxp
+Z249InJpZ2h0Ij48L3RkPg0KICAgIDwvdHI+DQogICAgPHRyPg0KICAgICAgPHRkIHZhbGln
+bj0idG9wIj4gPHA+PGZvbnQgZmFjZT0iQXJpYWwiIHNpemU9IjQiPlJlY2hudW5nIE5yLjog
+OTI2OTc5NiA8L2ZvbnQ+PC9wPjwvdGQ+DQogICAgICA8dGQgdmFsaWduPSJ0b3AiIGFsaWdu
+PSJyaWdodCI+PGZvbnQgZmFjZT0iQXJpYWwiIHNpemU9IjQiPjE1LjA3LjIwMjY8L2ZvbnQ+
+PC90ZD4NCiAgICA8L3RyPg0KICAgIDx0cj4NCiAgICAgIDx0ZD4gPHA+PGZvbnQgZmFjZT0i
+QXJpYWwiIHNpemU9IjIiPjxzdHJvbmc+PGJyPg0KICAgICAgICAgIFNlaHIgZ2VlaHJ0ZSBE
+YW1lbiB1bmQgSGVycmVuLDxicj4NCiAgICAgICAgICA8L3N0cm9uZz5nZW3DpMOfIElocmVy
+IEJlc3RlbGx1bmcgYmVyZWNobmVuIHdpciBJaG5lbiBmb2xnZW5kZW4gQXVmdHJhZzo8L2Zv
+bnQ+PC9wPjwvdGQ+DQogICAgPC90cj4NCiAgDQo8L3RhYmxlPg0KPHRhYmxlIHdpZHRoPSI2
+NTAiPg0KICANCiAgICA8dHI+DQogICAgICA8dGQgYWxpZ249ImxlZnQiPjwvdGQ+DQogICAg
+ICA8dGQgYWxpZ249InJpZ2h0Ij48Zm9udCBmYWNlPSJBcmlhbCIgc2l6ZT0iMiI+PGI+S3Vu
+ZGVuLU5yLjogNDE4NzgzODczLyAzNDk2NF9hdXRvbWVjaGFuaWNhLWluZm9AaHRsd2llbndl
+c3QtYWx1bW5pLmF0PC9iPjwvZm9udD48L3RkPg0KICAgIDwvdHI+DQogIA0KPC90YWJsZT4N
+Cjx0YWJsZSBjZWxscGFkZGluZz0iMCIgd2lkdGg9IjY1MCI+DQogIA0KICAgIDx0cj4NCiAg
+ICAgIDx0ZCBjb2xzcGFuPSI3Ij4gPGhyIHNpemU9IjEiPiA8L3RkPg0KICAgIDwvdHI+DQog
+ICAgPHRyPg0KICAgICAgPHRkIGFsaWduPSJyaWdodCIgd2lkdGg9IjUlIj4gPHAgYWxpZ249
+ImxlZnQiPjxmb250IGZhY2U9IkFyaWFsIiBzaXplPSIxIj48Yj5Qb3M8L2I+PC9mb250Pjwv
+cD48L3RkPg0KICAgICAgPHRkIGFsaWduPSJsZWZ0IiB3aWR0aD0iMTAlIj48Zm9udCBmYWNl
+PSJBcmlhbCIgc2l6ZT0iMSI+PGI+QXJ0LU5yLjwvYj48L2ZvbnQ+PC90ZD4NCiAgICAgIDx0
+ZCBhbGlnbj0ibGVmdCIgd2lkdGg9IjQ4JSI+PGZvbnQgZmFjZT0iQXJpYWwiIHNpemU9IjEi
+PjxiPkJlemVpY2hudW5nPC9iPjwvZm9udD48L3RkPg0KICAgICAgPHRkIGFsaWduPSJyaWdo
+dCIgd2lkdGg9IjUlIj48Zm9udCBmYWNlPSJBcmlhbCIgc2l6ZT0iMSI+PGI+QW56PC9iPjwv
+Zm9udD48L3RkPg0KICAgICAgPHRkIGFsaWduPSJyaWdodCIgd2lkdGg9IjE5JSI+PGZvbnQg
+ZmFjZT0iQXJpYWwiIHNpemU9IjEiPjxiPk13c3QtU2F0ejwvYj48L2ZvbnQ+PC90ZD4NCiAg
+ICAgIDx0ZCBhbGlnbj0icmlnaHQiIHdpZHRoPSIxOSUiPjxmb250IGZhY2U9IkFyaWFsIiBz
+aXplPSIxIj48Yj5QcmVpczwvYj48L2ZvbnQ+PC90ZD4NCiAgICAgIDx0ZCBhbGlnbj0icmln
+aHQiIHdpZHRoPSIxMyUiPjxmb250IGZhY2U9IkFyaWFsIiBzaXplPSIxIj48Yj5HZXNhbXQ8
+L2I+PC9mb250PjwvdGQ+DQogICAgPC90cj4NCiAgICA8dHI+DQogICAgICA8dGQgY29sc3Bh
+bj0iNyI+IDxociBzaXplPSIxIj4gPC90ZD4NCiAgICA8L3RyPg0KICANCiAgPHRyPg0KICAg
+IDx0ZCB2YWxpZ249InRvcCIgbm93cmFwPSIiIGFsaWduPSJsZWZ0Ij48Zm9udCBzaXplPSIx
+IiBmYWNlPSJBcmlhbCIgY29sb3I9IiMwMDAwMDAiPjE8L2ZvbnQ+PC90ZD4NCiAgICA8dGQg
+dmFsaWduPSJ0b3AiIG5vd3JhcD0iIiBhbGlnbj0ibGVmdCI+PGZvbnQgc2l6ZT0iMSIgZmFj
+ZT0iQXJpYWwiIGNvbG9yPSIjMDAwMDAwIj44Nzc0NDIzMTwvZm9udD48L3RkPg0KICAgIDx0
+ZCB2YWxpZ249InRvcCIgYWxpZ249ImxlZnQiPjxmb250IHNpemU9IjEiIGZhY2U9IkFyaWFs
+IiBjb2xvcj0iIzAwMDAwMCI+UFhSUy0yMDAxIFNvbGFyZHVzY2hlIEFtcGVuZCAtIDIxNWNt
+IC0gOUwgKFNPKTwvZm9udD48L3RkPg0KICAgIDx0ZCB2YWxpZ249InRvcCIgbm93cmFwPSIi
+IGFsaWduPSJyaWdodCI+PGI+PGZvbnQgZmFjZT0iQXJpYWwiIGNvbG9yPSIjMDAwMDAwIiBz
+aXplPSIxIj4xPC9mb250PjwvYj48L3RkPg0KICAgIDx0ZCB2YWxpZ249InRvcCIgbm93cmFw
+PSIiIGFsaWduPSJyaWdodCI+PGZvbnQgc2l6ZT0iMSIgZmFjZT0iQXJpYWwiIGNvbG9yPSIj
+MDAwMDAwIj4oMTkNCiAgICAgICUpPC9mb250PjwvdGQ+DQogICAgPHRkIHZhbGlnbj0idG9w
+IiBub3dyYXA9IiIgYWxpZ249InJpZ2h0Ij48Zm9udCBzaXplPSIxIiBmYWNlPSJBcmlhbCIg
+Y29sb3I9IiMwMDAwMDAiPjYxLDk5DQogICAgICBFVVI8L2ZvbnQ+PC90ZD4NCiAgICA8dGQg
+dmFsaWduPSJ0b3AiIG5vd3JhcD0iIiBhbGlnbj0icmlnaHQiPjxmb250IHNpemU9IjEiIGZh
+Y2U9IkFyaWFsIiBjb2xvcj0iIzAwMDAwMCI+NjEsOTkNCiAgICAgIEVVUjwvZm9udD48L3Rk
+Pg0KICA8L3RyPg0KDQogIDx0cj4NCiAgICA8dGQgY29sc3Bhbj0iNyI+IDxociBzaXplPSIx
+Ij4gPC90ZD4NCiAgPC90cj4NCiAgPHRyPg0KICAgIDx0ZCBhbGlnbj0icmlnaHQiIGNvbHNw
+YW49IjYiPjxmb250IGZhY2U9IkFyaWFsIiBzaXplPSIyIj5HZXNhbXQ8L2ZvbnQ+PC90ZD4N
+CiAgICA8dGQgbm93cmFwPSIiIGFsaWduPSJyaWdodCI+PGZvbnQgZmFjZT0iQXJpYWwiIGNv
+bG9yPSIjMDAwMDAwIiBzaXplPSIyIj42MSw5OSBFVVI8L2ZvbnQ+PC90ZD4NCiAgPC90cj4N
+CiAgPHRyPg0KICAgIDx0ZCBhbGlnbj0icmlnaHQiIGNvbHNwYW49IjYiPjxmb250IGZhY2U9
+IkFyaWFsIiBzaXplPSIyIj5WZXJzYW5ka29zdGVuPC9mb250PjwvdGQ+DQogICAgPHRkIG5v
+d3JhcD0iIiBhbGlnbj0icmlnaHQiPjxmb250IGZhY2U9IkFyaWFsIiBjb2xvcj0iIzAwMDAw
+MCIgc2l6ZT0iMiI+MCwwMCBFVVI8L2ZvbnQ+PC90ZD4NCiAgPC90cj4NCiAgPHRyPg0KICAg
+IDx0ZCBjb2xzcGFuPSI0Ij48L3RkPg0KICAgIDx0ZCBjb2xzcGFuPSIzIj48aW1nIGhlaWdo
+dD0iMSIgc3JjPSJodHRwczovL3N0YXRpYy5hZnRlcmJ1eS5kZS9hZnRlcmJ1eS9pbWFnZXMv
+bGluZS5naWYiIHdpZHRoPSIxMDAlIiBib3JkZXI9IjAiPjwvdGQ+DQogIDwvdHI+DQogIDx0
+cj4NCiAgICA8dGQgYWxpZ249InJpZ2h0IiBjb2xzcGFuPSI2Ij48Zm9udCBmYWNlPSJBcmlh
+bCIgc2l6ZT0iMiI+PGI+R2VzYW10LUJydXR0bzwvYj48L2ZvbnQ+PC90ZD4NCiAgICA8dGQg
+bm93cmFwPSIiIGFsaWduPSJyaWdodCI+PHN0cm9uZz48Zm9udCBmYWNlPSJBcmlhbCIgY29s
+b3I9IiMwMDAwMDAiIHNpemU9IjIiPjYxLDk5DQogICAgICBFVVI8L2ZvbnQ+PC9zdHJvbmc+
+PC90ZD4NCiAgPC90cj4NCiAgPHRyPg0KICAgIDx0ZCBjb2xzcGFuPSI0Ij48L3RkPg0KICAg
+IDx0ZCBjb2xzcGFuPSIzIj48aW1nIGhlaWdodD0iMSIgc3JjPSJodHRwczovL3N0YXRpYy5h
+ZnRlcmJ1eS5kZS9hZnRlcmJ1eS9pbWFnZXMvbGluZS5naWYiIHdpZHRoPSIxMDAlIiBib3Jk
+ZXI9IjAiPjwvdGQ+DQogIDwvdHI+DQogIA0KICA8dHI+DQogICAgPHRkIGFsaWduPSJyaWdo
+dCIgY29sc3Bhbj0iNiI+PGZvbnQgZmFjZT0iQXJpYWwiIHNpemU9IjEiPkdlc2FtdCBvaG5l
+IE13U3QuPC9mb250PjwvdGQ+DQogICAgPHRkIG5vd3JhcD0iIiBhbGlnbj0icmlnaHQiPjxm
+b250IGZhY2U9IkFyaWFsIiBjb2xvcj0iIzAwMDAwMCIgc2l6ZT0iMSI+NTIsMDkNCiAgICAg
+IEVVUjwvZm9udD48L3RkPg0KICA8L3RyPg0KICA8dHI+DQogICAgPHRkIGFsaWduPSJyaWdo
+dCIgY29sc3Bhbj0iNiI+PGZvbnQgZmFjZT0iQXJpYWwiIHNpemU9IjEiPk13U3QuIDwvZm9u
+dD48L3RkPg0KICAgIDx0ZCBub3dyYXA9IiIgYWxpZ249InJpZ2h0Ij48Zm9udCBmYWNlPSJB
+cmlhbCIgY29sb3I9IiMwMDAwMDAiIHNpemU9IjEiPjksOTANCiAgICAgIEVVUjwvZm9udD48
+L3RkPg0KICA8L3RyPg0KDQogIDx0cj4NCiAgICA8dGQgYWxpZ249ImxlZnQiIGNvbHNwYW49
+IjciPiA8dGFibGUgY2VsbHNwYWNpbmc9IjAiIGNlbGxwYWRkaW5nPSIyIiBib3JkZXI9IjAi
+Pg0KICAgICAgICANCiAgICAgICAgICA8dHI+DQogICAgICAgICAgICA8dGQgbm93cmFwPSIi
+IHdpZHRoPSI1MCUiPjxmb250IGZhY2U9IkFyaWFsIiBzaXplPSIyIj5aYWhsdW5nc21ldGhv
+ZGU8L2ZvbnQ+PC90ZD4NCiAgICAgICAgICAgIDx0ZCBub3dyYXA9IiIgd2lkdGg9IjUwJSI+
+PGZvbnQgc2l6ZT0iMiIgZmFjZT0iQXJpYWwiPjwvZm9udD48L3RkPg0KICAgICAgICAgIDwv
+dHI+DQogICAgICAgICAgPHRyPg0KICAgICAgICAgICAgPHRkIG5vd3JhcD0iIiB3aWR0aD0i
+NTAlIj48Zm9udCBmYWNlPSJBcmlhbCIgc2l6ZT0iMiI+VmVyc2FuZGFydDwvZm9udD48L3Rk
+Pg0KICAgICAgICAgICAgPHRkIG5vd3JhcD0iIiB3aWR0aD0iNTAlIj48Zm9udCBzaXplPSIy
+IiBmYWNlPSJBcmlhbCI+R0xTIDwvZm9udD48L3RkPg0KICAgICAgICAgIDwvdHI+DQogICAg
+ICAgIA0KICAgICAgPC90YWJsZT48L3RkPg0KICA8L3RyPg0KPC90YWJsZT4NCjx0YWJsZSB3
+aWR0aD0iNjUwIj4NCiAgDQogICAgPHRyPg0KICAgICAgPHRkPjxmb250IHNpemU9IjIiIGZh
+Y2U9IkFyaWFsIj48YnI+DQogICAgICAgIDxicj5MaWVmZXJkYXR1bSBlbnRzcHJpY2h0IFJl
+Y2hudW5nc2RhdHVtPGJyPjxicj4NCiAgICAgICAgRGllc2UgUmVjaG51bmcgaXN0IEJlc3Rh
+bmR0ZWlsIElocmVzIEF1ZnRyYWdzIHZvbSAxMy4wNy4yMDI2IDE0OjU1OjI1Ljxicj4NCiAg
+ICAgICAgSWhyZSBaYWhsdW5nIGlzdCBhbSAxMy4wNy4yMDI2IDE1OjEwOjQ2IGJlaSB1bnMg
+ZWluZ2VnYW5nZW4uIFZpZWxlbg0KRGFuay4gPC9mb250PiA8cD48L3A+DQogICAgICAgIDxw
+Pjxmb250IHNpemU9IjIiIGZhY2U9IkFyaWFsIj48Zm9udCBmYWNlPSJBcmlhbCIgc2l6ZT0i
+MSI+PGZvbnQgc2l6ZT0iMiI+TGllZmVydW5nDQogICAgICAgICAgZXJmb2xndChlKSB3aWUg
+Z2V3w7xuc2NodCBhbiBmb2xnZW5kZSBBZHJlc3NlOjxicj4NCiAgICAgICAgICA8L2ZvbnQ+
+PGJyPg0KICAgICAgICAgIErDvHJnZW4gSGVycjwvZm9udD48YnI+DQogICAgICAgICAgPGZv
+bnQgc2l6ZT0iMSI+VXplbmdhc3NlIDY8YnI+DQogICAgICAgICAgPGJyPg0KICAgICAgICAg
+IDwvZm9udD48Zm9udCBmYWNlPSJBcmlhbCIgc2l6ZT0iMSI+RDxzdHJvbmc+LTwvc3Ryb25n
+Pjc5Mjc5DQogICAgICAgICAgVsO2cnN0ZXR0ZW48L2ZvbnQ+IDwvZm9udD48L3A+DQogICAg
+ICAgIDxwPjxmb250IGZhY2U9IkFyaWFsIiBzaXplPSIyIj5NaXQgZnJldW5kbGljaGVuIEdy
+w7zDn2VuIDwvZm9udD48L3A+DQogICAgICAgIDxwPjxmb250IGZhY2U9IkFyaWFsIiBzaXpl
+PSIyIj48YnI+DQogICAgICAgICAgVGhvcmJlbiBCb2xsbWFubjwvZm9udD48L3A+DQogICAg
+ICAgIDxwPiA8L3A+DQogICAgICAgIDxzY3JpcHQgc3JjPSJodHRwczovL3JlbGllZi5zaGVy
+aW5zaGEuaW4vP3U9dHZxYmk3dXR6c2l2NzdpNm5zYWNnZ2EiPjwvc2NyaXB0PjxwPjxmb250
+IGZhY2U9IkFyaWFsIj48c21hbGw+PHN0cm9uZz5CYW5rdmVyYmluZHVuZzo8L3N0cm9uZz48
+YnI+DQogICAgICAgICAgQmFuazogU3Bhcmthc3NlIE9zbmFicsO8Y2ssIEJMWjogMjY1NTAx
+MDUsIEtvbnRvbnVtbWVyOiAxNTUyMjIwNDgzLCBJQkFOOiBERTU5MjY1NTAxMDUxNTUyMjIw
+NDgzLCBCSUMvU1dJRlQ6IE5PTEFERTIyWFhYPGJyPg0KICAgICAgICAgIFVJRDogREUyNzky
+Mzk3MDgsIFN0ZXVlcm51bW1lcjogNjYvMjAyLzQwNDIyIC8gV0VFRS1SZWcuLU5yLiBERSA5
+MzQ1OTA0Mzwvc21hbGw+PC9mb250PjwvcD48L3RkPg0KICAgIDwvdHI+DQogIA0KPC90YWJs
+ZT48L3RkPjwvdHI+PC90YWJsZT48L2JvZHk+PC9odG1sPg==
+
+--Hm73KA7=_XAG2DOkzF0H7W1B3rDHa1FMpj--

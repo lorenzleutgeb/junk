@@ -1,0 +1,155 @@
+Return-Path: <editor-stephanie05@zycentre.net>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas with LMTPS
+	id 8GTKEjcoAGcsnScAPvvapA:P1
+	(envelope-from <editor-stephanie05@zycentre.net>)
+	for <lorenz>; Fri, 04 Oct 2024 19:39:03 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id 8GTKEjcoAGcsnScAPvvapA
+	(envelope-from <editor-stephanie05@zycentre.net>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Fri, 04 Oct 2024 19:39:03 +0200
+Received: from mail-qt1-f182.google.com ([209.85.160.182]:47215)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <editor-stephanie05@zycentre.net>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98) id 1swmGa-00000005cKc-0wPE
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 04 Oct 2024 19:39:03 +0200
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-458311b338eso18214941cf.2
+        for <lorenz@mpi-inf.mpg.de>; Fri, 04 Oct 2024 10:39:00 -0700 (PDT)
+X-Notes-Item: [BBBBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MISSING_MIME_VERSION  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROM  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  RBL_SENDERSCORE_REPUT_8  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  REPLYTO_DOM_NEQ_FROM_DOM  INTRODUCTION  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  MIME_BASE64_TEXT_BOGUS  RWL_MAILSPIKE_GOOD  DMARC_NA  GREYLIST  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [H] RCVD_IN_MSPIKE_H3 RCVD_IN_DNSWL_NONE DKIM_SIGNED DKIM_VALID RCVD_IN_MSPIKE_WL BAYES_00 ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=zycentre-net.20230601.gappssmtp.com; s=20230601; t=1728063538; x=1728668338; darn=mpi-inf.mpg.de;
+        h=message-id:date:reply-to:content-transfer-encoding:to:subject:from
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=BdgH4JQgamTIfjVjRTBtBuEElhsTZLeTCwX7YxRXOwM=;
+        b=SIfjQrQIcemECgWbl7x6lAGSMpEVL9a5NlUtKTaA2SOjAaP/mWru9SJLkFPzaZb7jh
+         55mDP+7vpNOYbC0h5+dUC1VXz+FblwYnuwgi7R3I3LC5Sp8V3R96CTqtVaKPAiEbnGCs
+         DHyyRoLUi4hWLfz5beuvgcHKm2gxGhElUbFH0vx6GRK1L4fbcIRh/E/iB1MqJAXbe9RM
+         KDlC9+GkxdKIfHV0kT+1SrRuAS7KMK/Zbk50OU5PTJJVtQUYktGeG9S8+r8kAw1ZB4I7
+         s4f1zN74KlNf9C5RhzjtctGJ/75nEDKVbzStSDX8ogdzvNBfb7xw3lp9mwVI1t6y/n7u
+         mJvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1728063538; x=1728668338;
+        h=message-id:date:reply-to:content-transfer-encoding:to:subject:from
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=BdgH4JQgamTIfjVjRTBtBuEElhsTZLeTCwX7YxRXOwM=;
+        b=eYLsawnU4p2SaPc5jX/erlaAsPfSWDcmMhxvBe7Q0sgJr6jcZvwNt2B+YsQTDGHX/e
+         bogc0e4Cql86HlIyFqMMHpEudAj8RyLPQc2eVDhyaTuJfc7+bwfmkmmGLn48SZvGwyPJ
+         hKP7m+1f9tkJriX6oAWsd8T1feyGZOa8sBb1H91wBvwZc9VXn/RNCLY65pWRWZzxuqsV
+         fAM5Zo5K8ySe3U2f4U5jEgpTROq0gWsIOzeIpdhVSxWWxwUadA4HIL80kKJxw+8GRuDi
+         Tc6nT/2ndQmHA8X7WqRcB86KWDmWZuupWgWlirqaRPc/S70W7iOFt+I/dIMBbOV6/O3b
+         w5kw==
+X-Gm-Message-State: AOJu0YzctZr8B+MNrhoeRML+3xqMPuhkiM5WIsXD7Y0v7DN2rbl+Wm20
+	yncZFbS+UQp8NGEnj9dDRJ7M2kgpWfC7SkIhTSbb6es8RNb39ZlLdb9ha6u19pFp16mfPiwWSJ4
+	9
+X-Google-Smtp-Source: AGHT+IGpfRRMlO6Tb/hFF5Ln7OM+uxJ2UjCvQp81NTHT5dj97AvqR5FKjEuI/5wXwTXV4lw5gJ5bug==
+X-Received: by 2002:a05:6a20:9f95:b0:1d6:d330:2417 with SMTP id adf61e73a8af0-1d6dfac5500mr4585357637.40.1728063086438;
+        Fri, 04 Oct 2024 10:31:26 -0700 (PDT)
+Received: from Editor-Stephanie05 ([107.151.242.130])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-71df0d7d209sm104512b3a.208.2024.10.04.10.31.24
+        for <lorenz@mpi-inf.mpg.de>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Oct 2024 10:31:25 -0700 (PDT)
+From: Editor-Stephanie05 <editor-stephanie05@zycentre.net>
+X-Google-Original-From: "Editor-Stephanie05" <Editor-Stephanie05@zycentre.net>
+Subject: Submit Your Research
+To: lorenz@mpi-inf.mpg.de
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Base64
+Reply-To: "Editor-Stephanie05" <Stephanie@bilpubgroup.com>
+Date: Sat, 5 Oct 2024 01:31:24 +0800
+Message-Id: <20241005013123855.273296@zycentre.net>
+X-Mailer: Foxmail 7.2.21.453[cn]
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 9.8 (+++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: MISSING_MIME_VERSION(2.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: ASN(0.00)
+ Symbol: RBL_SENDERSCORE_REPUT_8(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: INTRODUCTION(2.00)
+ Symbol: REPLYTO_DN_EQ_FROM_DN(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: MIME_BASE64_TEXT(0.10)
+ Symbol: MIME_BASE64_TEXT_BOGUS(1.00)
+ Symbol: RWL_MAILSPIKE_GOOD(-0.10)
+ Symbol: DMARC_NA(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(4.85)
+ Message-ID: 20241005013123855.273296@zycentre.net
+X-RSPAMD-Bar: +++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_MSPIKE_H3 RBL: Good reputation (+3)
+ *      [209.85.160.182 listed in wl.mailspike.net]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.160.182 listed in list.dnswl.org]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ -------------------------------------------------------------------------------
+ * -1.9 Total Score
+X-Spam-MPI-Level: [BBBBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MISSING_MIME_VERSION  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROM  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  RBL_SENDERSCORE_REPUT_8  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  REPLYTO_DOM_NEQ_FROM_DOM  INTRODUCTION  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  MIME_BASE64_TEXT_BOGUS  RWL_MAILSPIKE_GOOD  DMARC_NA  GREYLIST  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [H] RCVD_IN_MSPIKE_H3 RCVD_IN_DNSWL_NONE DKIM_SIGNED DKIM_VALID RCVD_IN_MSPIKE_WL BAYES_00 
+X-MPI-Decontamination: 8DCB03673069277DDAC7DFE2784A5F4D451B5C43
+X-TUID: ckk1BBjSHTYe
+
+RGVhci5Eci4NCg0KSSBob3BlIHlvdSdyZSBkb2luZyB3ZWxsLiBNeSBuYW1lIGlzIFN0ZXBoYW5p
+ZSwgYW5kIEkgYW0gdGhlIFJlY2VpdmUgZWRpdG9ycyBhdCBKb3VybmFsIG9mIEVudmlyb25tZW50
+YWwgJiBFYXJ0aCBTY2llbmNlcy4gSSBoYWQgdGhlIGNoYW5jZSB0byByZWFkIHlvdXIgYXJ0aWNs
+ZSAnU3ltYm9saWMgTW9kZWwgQ29uc3RydWN0aW9uIGZvcj9TYXR1cmF0ZWQgQ29uc3RyYWluZWQg
+SG9ybiBDbGF1c2VzJyByZWNlbnRseSwgYW5kIEkgd2FzIGhpZ2hseSBpbXByZXNzZWQgYnkgdGhl
+IHF1YWxpdHkgYW5kIGltcGFjdCBvZiB5b3VyIHJlc2VhcmNoLg0KDQpKb3VybmFsIG9mIEVudmly
+b25tZW50YWwgJiBFYXJ0aCBTY2llbmNlcyBpcyBhbiBpbnRlcm5hdGlvbmFsIG11bHRpZGlzY2lw
+bGluYXJ5IGpvdXJuYWwgcHVibGlzaGluZyBvcmlnaW5hbCByZXN1bHRzIG9uIGlubm92YXRpdmUg
+YXBwcm9hY2hlcyBhbmQgc2NpZW50aWZpYyBmaW5kaW5ncyBvZiBlbnZpcm9ubWVudGFsICYgZWFy
+dGggc2NpZW5jZXMgYXMgd2VsbCBhcyBzaWduaWZpY2FudCBpbnRlcmFjdGlvbiBiZXR3ZWVuIGh1
+bWFuIGFjdGl2aXRpZXMsIG5hdHVyYWwgcmVzb3VyY2VzLCBlbnZpcm9ubWVudHMsIG9yIGNsaW1h
+dGUgY2hhbmdlcy4NCg0KSm91cm5hbCBvZiBFbnZpcm9ubWVudGFsICYgRWFydGggU2NpZW5jZXMg
+KEpFRVMpIGlzIGluZGV4ZWQvIGluY2x1ZGVkIGJ5OiBTY29wdXMsIEVuZ2luZWVyaW5nIFZpbGxh
+Z2UtR0VPQkFTRSwgQ2hlbWljYWwgQWJzdHJhY3RzIFNlcnZpY2VzIChDQVMpLCBOYXRpb25hbCBM
+aWJyYXJ5IEJvYXJkIG9mIFNpbmdhcG9yZSwgQ05LSSBTY2hvbGFyLCBhbmQgQ1FWSVAuDQoNCklm
+IHlvdSBoYXZlIGEgbWFudXNjcmlwdCB0byBzdWJtaXQgb3IgYXJlIGN1cnJlbnRseSB3cml0aW5n
+LCB3ZSBzaW5jZXJlbHkgaW52aXRlIHlvdSB0byBzdWJtaXQgaXQgdG8gdGhlIEpvdXJuYWwgb2Yg
+RW52aXJvbm1lbnQgYW5kIEVhcnRoIFNjaWVuY2VzLiANCllvdXIgbWFudXNjcmlwdCB3aWxsIHVu
+ZGVyZ28gcmlnb3JvdXMgcGVlciByZXZpZXcgYnkgaW50ZXJuYXRpb25hbCBleHBlcnRzIGFuZCB3
+aWxsIGJlIGltbWVkaWF0ZWx5IHB1Ymxpc2hlZCBvbmxpbmUgb25jZSBhcHByb3ZlZC4gUGxlYXNl
+IG5vdGUgdGhhdCB0aGlzIGpvdXJuYWwgY2hhcmdlcyBhbiBhcnRpY2xlIHByb2Nlc3NpbmcgZmVl
+IChBUEMpLCBhbmQgdGhlIHNwZWNpZmljIGFtb3VudCB3aWxsIGJlIGNvbmZpcm1lZCBhZnRlciBp
+bml0aWFsIHN1Ym1pc3Npb24gYW5kIHJldmlldy4gDQpJZiB5b3UgYXJlIGludGVyZXN0ZWQgaW4g
+c3VibWl0dGluZywgcGxlYXNlIHN1Ym1pdCB5b3VyIHBhcGVyIGFuZCBpbmZvcm0gbWUgb2YgdGhl
+IG1hbnVzY3JpcHQgbnVtYmVyLCBvciBpbmRpY2F0ZSAiU3RlcGhhbmllIEludml0YXRpb24iIGlu
+IHRoZSBzdWJtaXNzaW9uIGluc3RydWN0aW9ucy4gTG9va2luZyBmb3J3YXJkIHRvIHlvdXIgdmFs
+dWFibGUgY29udHJpYnV0aW9uLg0KDQpXYXJtIHJlZ2FyZHMsDQoNClN0ZXBoYW5pZQ0KV2hhdHNB
+cHA6KzYwMTIzMjIwMTk1DQpFZGl0b3JpYWwgT2ZmaWNlDQpKb3VybmFsIG9mIEVudmlyb25tZW50
+YWwgJiBFYXJ0aCBTY2llbmNlcw0KSVNTTjogMjY2MS0zMTkwIChPbmxpbmUpDQo=

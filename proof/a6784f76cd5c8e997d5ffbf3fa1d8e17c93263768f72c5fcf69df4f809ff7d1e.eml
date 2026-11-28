@@ -1,0 +1,151 @@
+Return-Path: <postmaster@e7ad6ce090.nxcli.io>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from mp1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id SNEAJ2jPa2eUoQAA62LTzQ:P1
+	(envelope-from <postmaster@e7ad6ce090.nxcli.io>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 25 Dec 2024 09:24:56 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id SNEAJ2jPa2eUoQAA62LTzQ
+	(envelope-from <postmaster@e7ad6ce090.nxcli.io>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 25 Dec 2024 10:24:56 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none;
+	spf=none (aspmx1.migadu.com: domain of postmaster@e7ad6ce090.nxcli.io has no SPF policy when checking 209.87.149.12) smtp.mailfrom=postmaster@e7ad6ce090.nxcli.io;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1735118696; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-unsubscribe;
+	bh=CphCFxS5RR5MaTZ2pbcRI2XgA9Jh+49qJOaUks82s1w=;
+	b=0Dn8YfsVILk3snhsZ8uyTZNMwfrpe/mntvZ6y5HdqzLpQx+ura4HiGlJ3tIzgS05FUnQAf
+	iRFYYNihaI9iGnxB7rJHSegPlnyz7/FI6ukbHxfFawVHxahkwsnYvQnZtUxIFimlO23yol
+	nAm4BkTg4gkJYacV1TipO/ItutvsHeY=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=none;
+	spf=none (aspmx1.migadu.com: domain of postmaster@e7ad6ce090.nxcli.io has no SPF policy when checking 209.87.149.12) smtp.mailfrom=postmaster@e7ad6ce090.nxcli.io;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1735118696; a=rsa-sha256; cv=none;
+	b=Gs+29KW/G1g7VoxkVbqACRsMxjX6Ma8Utg8zfsYshlQfkXAceT0A1AmHCx7zASAWj6sUPI
+	UQqshO09gMPKhcbuoJ2JRb+kKheQ25jBHspzGGfP3AxJqkOx/iglPTpZ3E1rbiOM/5DMmj
+	y/79Ni0AZ36g35cp7BYL9+VmzBv8peI=
+Received: from cloudhost-2915339.us-midwest-1.nxcli.net (cloudhost-2915339.us-midwest-1.nxcli.net [209.87.149.12])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 0AC1A27610
+	for <lorenz.leutgeb@falsum.org>; Wed, 25 Dec 2024 10:24:55 +0100 (CET)
+Received: (qmail 11680 invoked by uid 10160); 25 Dec 2024 09:18:15 +0000
+Date: 25 Dec 2024 09:18:15 +0000
+Message-ID: <20241225091815.11677.qmail@cloudhost-2915339.us-midwest-1.nxcli.net>
+To: lorenz.leutgeb@falsum.org
+Subject: =?UTF-8?B?WW91ciBOZXRmbGl4IFN1YnNjcmlwdGlvbiBpcyBhdCBSaXNr?=
+X-PHP-Originating-Script: 10160:mail.php
+From: "Netflix Account Services" <7ohyqnbl@netflix-support-center.io>
+Reply-To: 7ohyqnbl@netflix-support-center.io
+Content-Type: text/html; charset=UTF-8
+MIME-Version: 1.0
+List-Unsubscribe: <mailto:unsubscribe@yourdomain.com>
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx12.migadu.com
+X-Migadu-Spam-Score: 9.48
+X-Spam-Score: 9.48
+X-Migadu-Queue-Id: 0AC1A27610
+X-TUID: 5au9/LlBNFLE
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Netflix Payment Reminder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        .email-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .email-header {
+            background-color: #e50914;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+        .email-header img {
+            max-width: 150px;
+            filter: invert(1) grayscale(100%) sepia(100%) saturate(0%) hue-rotate(0deg) brightness(0) contrast(1);
+        }
+        .email-body {
+            padding: 20px;
+            color: #333333;
+            line-height: 1.6;
+        }
+        .email-body h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .email-body p {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .cta {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .cta a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #e50914;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        .cta a:hover {
+            background-color: #d40813;
+        }
+        .email-footer {
+            background-color: #f1f1f1;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #666666;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="email-header">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix Logo">
+        </div>
+        <div class="email-body">
+            <h2>Don’t Miss Out on Your Favorite Shows!</h2>
+            <p>Dear User,<br>Your payment is due soon. Update your payment information to avoid interruptions.</p>
+            <div class="cta">
+                <a href="https://alafrickyherbs.com/t?id=-2672001687655762813-8163">Update Payment Information</a>
+            </div>
+        </div>
+        <div class="email-footer">
+            © 2024 Netflix, Inc. All Rights Reserved.<br>
+            100 Winchester Circle, Los Gatos, CA 95032
+        </div>
+    </div>
+</body>
+</html>
+<!-- Unique-ID: eb2f146e1856621bff021de585394c6b -->

@@ -1,0 +1,625 @@
+Return-Path: <rafael.teo@techsci-press.net>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas with LMTPS
+	id uMs5Bp+uG2fGtDEAPvvapA:P1
+	(envelope-from <rafael.teo@techsci-press.net>)
+	for <lorenz>; Fri, 25 Oct 2024 16:43:43 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id uMs5Bp+uG2fGtDEAPvvapA
+	(envelope-from <rafael.teo@techsci-press.net>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Fri, 25 Oct 2024 16:43:43 +0200
+Received: from mail-qk1-f171.google.com ([209.85.222.171]:48611)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <rafael.teo@techsci-press.net>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98) id 1t4LXP-0000000CtaO-3Ugc
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 25 Oct 2024 16:43:43 +0200
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-7b1539faa0bso140005985a.1
+        for <lorenz@mpi-inf.mpg.de>; Fri, 25 Oct 2024 07:43:39 -0700 (PDT)
+X-Notes-Item: [/]   R_SPF_NA  FROM_HAS_DN  FROM_EQ_ENVFROM  NEURAL_SPAM  BAD_REP_POLICIES  RCVD_COUNT_FIVE  TO_DN_NONE  PREVIOUSLY_DELIVERED  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  MIME_GOOD  RBL_SENDERSCORE_REPUT_7  R_DKIM_ALLOW  DMARC_NA  RWL_MAILSPIKE_POSSIBLE  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  BAYES_SPAM  DKIM_TRACE  
+    [X] URIBL_BLACK RCVD_IN_DNSWL_NONE URIBL_DBL_SPAM RCVD_IN_MSPIKE_H2 DKIM_SIGNED DKIM_VALID BAYES_00 HTML_FONT_FACE_BAD HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=techsci-press-net.20230601.gappssmtp.com; s=20230601; t=1729867418; x=1730472218; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:references:in-reply-to:from:mime-version
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=y6WGPCW/14HTMQ+KCA2AIAq7sHJq8IpN9RusOSmhYj8=;
+        b=R9RNiJqyOvuMCRunzRrCq3cGg9DRi6c6bFZdsClXGcPnIdchkFU28Tk6/tYozFC1fv
+         2NGIGH66bKg8okAwYUKdM5K/oya2sF9KiYVrXgq6ANzsLPaT36AWUKc+ZedGz77wh5RZ
+         onVHKHebniK233elaSykpGoW5w9Mh74MifM+97J8VujiiPYB8IDc8KBE2ZMGQj/1L/6Y
+         bNn/hkaqHqZwoC7aIg1kRo4CupaGhqRSlAf5wkRtRdiPZDqIV+Dzk95et70P1nYeYkO4
+         LLsv2nntus6MqYoLNVkFoCQSgwvATnUjiX2ChYQSlg5xvZLUSPWFBXMYMC00pSTLM7En
+         PLhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1729867418; x=1730472218;
+        h=to:subject:message-id:date:references:in-reply-to:from:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=y6WGPCW/14HTMQ+KCA2AIAq7sHJq8IpN9RusOSmhYj8=;
+        b=TXCY4HNlj7r4xPW2Yn5Fm6k1taM45HpAmhgV/13m6mc61R6ylrxh17oDxBUg/HfBNA
+         3dWeVDJ0BA0P1NeYRzTvOOcQvPPwVEjz0+9uYRlN5YwUfpJBjkw8dCHmJDhrfp0B9WCR
+         24I+Ez0FVUgz9ufKRBmew9KYEk0o7k7CrSz4M3Nkmxkso+5FKgnmLXBJJqS1GOyZGQh6
+         pTRAw62n6pITx0GF4W5HxTHyDuf94brIY3ISO5FWNPUEcgE5Vw4RK1WX1fU4W24fH1bc
+         P0JZcrNHWJqkACOYG+N0c21XyqvvcuJj1x7ExCHg7kBoCAuO9xW2xzRJv/EefHT3BUfY
+         iMlQ==
+X-Gm-Message-State: AOJu0YxNRJjBcF3wF1N4eVYJT+q3QzDBexnhSomaOGOwKt3rq4iJ6f9y
+	a5gUFmXdWNp7sr1GZHHbTDngbLrlmzs04JXnHKq7cIWqWSEP0HqQHGH6/2JXPfpUv60+doAlfWQ
+	20MTyyA1yE460qY0XAilc6a9uCfk47IQlbIv0uybwd+8hsChaOrE=
+X-Google-Smtp-Source: AGHT+IFLAhpE81T9fUCI2udL8Hj4m/WwzZjY1G3LXGncIHestGNxj3z/ZSwU5GAQsXGy34waDjf1P3Of8RwZpPOOeqQ=
+X-Received: by 2002:a05:622a:4d4d:b0:460:39b1:b419 with SMTP id
+ d75a77b69052e-46114727a2dmr143241831cf.46.1729867417820; Fri, 25 Oct 2024
+ 07:43:37 -0700 (PDT)
+Received: from 776393159873 named unknown by gmailapi.google.com with
+ HTTPREST; Fri, 25 Oct 2024 07:43:37 -0700
+Received: from 776393159873 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 23 Oct 2024 07:16:22 -0500
+Received: from 776393159873 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 21 Oct 2024 00:48:12 -0700
+MIME-Version: 1.0
+From: Rafael Teo <rafael.teo@techsci-press.net>
+In-Reply-To: <CAMthf426OUB9_VYtgX3naBYwFyPAxu2WrWd2TG8Ou1wfNOEMQQ@mail.gmail.com>
+References: <CAMthf426OUB9_VYtgX3naBYwFyPAxu2WrWd2TG8Ou1wfNOEMQQ@mail.gmail.com>
+Date: Fri, 25 Oct 2024 07:43:37 -0700
+Message-ID: <CAMthf43y15Wc1WmmGxg=4Ux+ROrSMdUkYjg2UWm4OUccTURhvA@mail.gmail.com>
+Subject: Re: Call for Papers [JIPD] (Scopus indexed)--- "Journal of
+ Infrastructure, Policy and Development" (ISSN: 2572-7931)
+To: lorenz@mpi-inf.mpg.de
+Content-Type: multipart/alternative; boundary="000000000000f2c39906254e241e"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 0.5 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: R_SPF_NA(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: RCVD_COUNT_FIVE(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: RBL_SENDERSCORE_REPUT_7(0.50)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: DMARC_NA(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(0.04)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: CAMthf43y15Wc1WmmGxg=4Ux+ROrSMdUkYjg2UWm4OUccTURhvA@mail.gmail.com
+X-RSPAMD-Bar: /
+X-Spam-MPI-Report: Content analysis details:
+ *  1.7 URIBL_BLACK Contains an URL listed in the URIBL blacklist
+ *      [URI: emailroute.net]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.222.171 listed in list.dnswl.org]
+ *  2.5 URIBL_DBL_SPAM Contains a spam URL listed in the Spamhaus DBL
+ *      blocklist
+ *      [URI: techsci-press-net.emailroute.net]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.222.171 listed in wl.mailspike.net]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_FONT_FACE_BAD BODY: HTML font face is not a word
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * 01.3 Total Score
+X-Spam-MPI-Level: [/]   R_SPF_NA  FROM_HAS_DN  FROM_EQ_ENVFROM  NEURAL_SPAM  BAD_REP_POLICIES  RCVD_COUNT_FIVE  TO_DN_NONE  PREVIOUSLY_DELIVERED  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  MIME_GOOD  RBL_SENDERSCORE_REPUT_7  R_DKIM_ALLOW  DMARC_NA  RWL_MAILSPIKE_POSSIBLE  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  BAYES_SPAM  DKIM_TRACE  
+    [X] URIBL_BLACK RCVD_IN_DNSWL_NONE URIBL_DBL_SPAM RCVD_IN_MSPIKE_H2 DKIM_SIGNED DKIM_VALID BAYES_00 HTML_FONT_FACE_BAD HTML_MESSAGE 
+X-MPI-Decontamination: 097BA704E0DFE3048045B6FB5A17728EFFF58B1C
+X-TUID: EU3UD2kXzD+g
+
+--000000000000f2c39906254e241e
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Colleague,
+
+This is a gentle reminder to ensure that you have received my email.
+
+Have a wonderful day
+Best regards,
+
+On Monday, October 21, 2024 at 5:01 AM, Rafael Teo <
+rafael.teo@techsci-press.net> wrote:
+
+> Dear Colleague,
+>
+>
+>
+> Hope this email finds you well. Thank you for your willingness to open
+> this email in your busy schedule.
+>
+>
+>
+> We cordially invite you to consider contributing your esteemed research to
+>  Journal of Infrastructure, Policy and Development (JIPD).
+>
+>
+>
+> Benefits of publishing with JIPD:
+>
+> 1. Open access (unlimited and free access for readers).
+>
+> 2. Indexed by the SCOPUS & Google Scholar.
+>
+> 3. Fast Publication combined with thorough peer review.
+>
+>
+>
+> Journal of Infrastructure, Policy and Development (JIPD, ISSN 2572-7931) is
+> a multi-disciplinary, double-blind peer-reviewed journal dedicated to
+> publishing high-quality articles on infrastructure, economic development,
+> and public policy. Relevant (but not limited to) topics to JIPD:
+>
+>
+>
+> Education system
+>
+> Healthcare system
+>
+> Social system
+>
+> Innovation of policy
+>
+> Institutional reform
+>
+> Physical infrastructure
+>
+> Urban development
+>
+> Green development
+>
+> Climate-resilient infrastructure
+>
+> Sustainable infrastructure
+>
+> Infrastructure finance
+>
+> Infrastructure governance
+>
+>
+>
+> *If you are willing to submit a paper, could you kindly inform us and
+> provide a tentative title and abstract?* *If you* *need more information,
+> please feel free to let us know.*
+>
+> We look forward to hearing from you.
+>
+>
+>
+> Best regards,
+>
+> Rafael.Teo
+>
+> Editorial Office
+>
+> Journal of Infrastructure, Policy and Development (JIPD)
+>
+> Address: 9650 Telstar Avenue, Unit A, Suit 121, El Monte, CA 91731, USA.
+>
+
+--000000000000f2c39906254e241e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Colleague,<br><br>This is a gentle reminder to ensure that you have re=
+ceived my email.<br><br>Have a wonderful day<br>Best regards,
+<div class=3D"gmail_extra"><br><div class=3D"gmail_quote">On Monday, Octobe=
+r 21, 2024 at 5:01 AM, Rafael Teo &lt;<a href=3D"mailto:rafael.teo@techsci-=
+press.net">rafael.teo@techsci-press.net</a>&gt; wrote:<br><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex"><div dir=3D"ltr"><p class=3D"MsoNormal" align=3D"justify" sty=
+le=3D"margin:0pt;text-indent:0pt;text-align:justify;line-height:22pt;backgr=
+ound-image:initial;background-position:initial;background-size:initial;back=
+ground-repeat:initial;background-origin:initial;background-clip:initial;fon=
+t-family:Calibri;font-size:10.5pt"><span style=3D"font-family:&quot;Times N=
+ew Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;backgro=
+und-image:initial;background-position:initial;background-size:initial;backg=
+round-repeat:initial;background-origin:initial;background-clip:initial">Dea=
+r Colleague,</span><span style=3D"color:rgb(80,0,80);letter-spacing:0pt;fon=
+t-size:10.5pt"></span></p><p class=3D"MsoNormal" align=3D"justify" style=3D=
+"margin:0pt;text-indent:0pt;text-align:justify;line-height:22pt;background-=
+image:initial;background-position:initial;background-size:initial;backgroun=
+d-repeat:initial;background-origin:initial;background-clip:initial;font-fam=
+ily:Calibri;font-size:10.5pt"><span style=3D"font-family:&quot;Times New Ro=
+man&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;background-i=
+mage:initial;background-position:initial;background-size:initial;background=
+-repeat:initial;background-origin:initial;background-clip:initial">=C2=A0</=
+span><span style=3D"color:rgb(80,0,80);letter-spacing:0pt;font-size:10.5pt"=
+></span></p><p class=3D"MsoNormal" align=3D"justify" style=3D"margin:0pt;te=
+xt-indent:0pt;text-align:justify;line-height:22pt;background-image:initial;=
+background-position:initial;background-size:initial;background-repeat:initi=
+al;background-origin:initial;background-clip:initial;font-family:Calibri;fo=
+nt-size:10.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;;colo=
+r:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;background-image:initial;b=
+ackground-position:initial;background-size:initial;background-repeat:initia=
+l;background-origin:initial;background-clip:initial">Hope this email finds =
+you well.</span><span style=3D"font-family:=E5=AE=8B=E4=BD=93;color:rgb(80,=
+0,80);letter-spacing:0pt;font-size:12pt;background-image:initial;background=
+-position:initial;background-size:initial;background-repeat:initial;backgro=
+und-origin:initial;background-clip:initial"><font face=3D"=E5=AE=8B=E4=BD=
+=93">=C2=A0</font></span><span style=3D"font-family:&quot;Times New Roman&q=
+uot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;background-image:=
+initial;background-position:initial;background-size:initial;background-repe=
+at:initial;background-origin:initial;background-clip:initial">Thank you for=
+ your willingness to open this email in your busy schedule.</span><span sty=
+le=3D"color:rgb(80,0,80);letter-spacing:0pt;font-size:10.5pt"></span></p><p=
+ class=3D"MsoNormal" align=3D"justify" style=3D"margin:0pt;text-indent:0pt;=
+text-align:justify;line-height:22pt;background-image:initial;background-pos=
+ition:initial;background-size:initial;background-repeat:initial;background-=
+origin:initial;background-clip:initial;font-family:Calibri;font-size:10.5pt=
+"><span style=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,0,80)=
+;letter-spacing:0pt;font-size:12pt;background-image:initial;background-posi=
+tion:initial;background-size:initial;background-repeat:initial;background-o=
+rigin:initial;background-clip:initial">=C2=A0</span><span style=3D"color:rg=
+b(80,0,80);letter-spacing:0pt;font-size:10.5pt"></span></p><p class=3D"MsoN=
+ormal" align=3D"justify" style=3D"margin:0pt;text-indent:0pt;text-align:jus=
+tify;line-height:22pt;background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial;font-family:Calibri;font-size:10.5pt"><span style=
+=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spaci=
+ng:0pt;font-size:12pt;background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial">We cordially invite you to consider contributing =
+your esteemed research to</span><span style=3D"font-family:=E5=AE=8B=E4=BD=
+=93;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;background-image:i=
+nitial;background-position:initial;background-size:initial;background-repea=
+t:initial;background-origin:initial;background-clip:initial"><font face=3D"=
+=E5=AE=8B=E4=BD=93">=C2=A0</font></span><span style=3D"font-family:&quot;Ti=
+mes New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;ba=
+ckground-image:initial;background-position:initial;background-size:initial;=
+background-repeat:initial;background-origin:initial;background-clip:initial=
+">Journal of Infrastructure, Policy and Development=C2=A0(JIPD).</span><spa=
+n style=3D"color:rgb(80,0,80);letter-spacing:0pt;font-size:10.5pt"></span><=
+/p><p class=3D"MsoNormal" align=3D"justify" style=3D"margin:0pt;text-indent=
+:0pt;text-align:justify;line-height:22pt;background-image:initial;backgroun=
+d-position:initial;background-size:initial;background-repeat:initial;backgr=
+ound-origin:initial;background-clip:initial;font-family:Calibri;font-size:1=
+0.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,=
+0,80);letter-spacing:0pt;font-size:12pt;background-image:initial;background=
+-position:initial;background-size:initial;background-repeat:initial;backgro=
+und-origin:initial;background-clip:initial">=C2=A0</span><span style=3D"col=
+or:rgb(80,0,80);letter-spacing:0pt;font-size:10.5pt"></span></p><p class=3D=
+"MsoNormal" align=3D"justify" style=3D"margin:0pt;text-indent:0pt;text-alig=
+n:justify;line-height:22pt;background-image:initial;background-position:ini=
+tial;background-size:initial;background-repeat:initial;background-origin:in=
+itial;background-clip:initial;font-family:Calibri;font-size:10.5pt"><span s=
+tyle=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-s=
+pacing:0pt;font-size:12pt;background-image:initial;background-position:init=
+ial;background-size:initial;background-repeat:initial;background-origin:ini=
+tial;background-clip:initial">Benefits of publishing with=C2=A0JIPD:</span>=
+<span style=3D"color:rgb(80,0,80);letter-spacing:0pt;font-size:10.5pt"></sp=
+an></p><p class=3D"MsoNormal" align=3D"justify" style=3D"margin:0pt;text-in=
+dent:0pt;text-align:justify;line-height:22pt;background-image:initial;backg=
+round-position:initial;background-size:initial;background-repeat:initial;ba=
+ckground-origin:initial;background-clip:initial;font-family:Calibri;font-si=
+ze:10.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;;color:rgb=
+(80,0,80);letter-spacing:0pt;font-size:12pt;background-image:initial;backgr=
+ound-position:initial;background-size:initial;background-repeat:initial;bac=
+kground-origin:initial;background-clip:initial">1.</span><span style=3D"fon=
+t-family:=E5=AE=8B=E4=BD=93;color:rgb(80,0,80);letter-spacing:0pt;font-size=
+:12pt;background-image:initial;background-position:initial;background-size:=
+initial;background-repeat:initial;background-origin:initial;background-clip=
+:initial"><font face=3D"=E5=AE=8B=E4=BD=93">=C2=A0</font></span><span style=
+=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spaci=
+ng:0pt;font-size:12pt;background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial">Open access (unlimited and free access for reader=
+s).</span><span style=3D"color:rgb(80,0,80);letter-spacing:0pt;font-size:10=
+.5pt"></span></p><p class=3D"MsoNormal" align=3D"justify" style=3D"margin:0=
+pt;text-indent:0pt;text-align:justify;line-height:22pt;background-image:ini=
+tial;background-position:initial;background-size:initial;background-repeat:=
+initial;background-origin:initial;background-clip:initial;font-family:Calib=
+ri;font-size:10.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;=
+;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;background-image:init=
+ial;background-position:initial;background-size:initial;background-repeat:i=
+nitial;background-origin:initial;background-clip:initial">2.</span><span st=
+yle=3D"font-family:=E5=AE=8B=E4=BD=93;color:rgb(80,0,80);letter-spacing:0pt=
+;font-size:12pt;background-image:initial;background-position:initial;backgr=
+ound-size:initial;background-repeat:initial;background-origin:initial;backg=
+round-clip:initial"><font face=3D"=E5=AE=8B=E4=BD=93">=C2=A0</font></span><=
+span style=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);le=
+tter-spacing:0pt;font-size:12pt;background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial">Indexed by the</span><span style=3D"fon=
+t-family:=E5=AE=8B=E4=BD=93;color:rgb(80,0,80);letter-spacing:0pt;font-size=
+:12pt;background-image:initial;background-position:initial;background-size:=
+initial;background-repeat:initial;background-origin:initial;background-clip=
+:initial"><font face=3D"=E5=AE=8B=E4=BD=93">=C2=A0</font></span><span style=
+=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spaci=
+ng:0pt;font-size:12pt;background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial">SCOPUS</span><span style=3D"font-family:=E5=AE=8B=
+=E4=BD=93;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;background-i=
+mage:initial;background-position:initial;background-size:initial;background=
+-repeat:initial;background-origin:initial;background-clip:initial"><font fa=
+ce=3D"=E5=AE=8B=E4=BD=93">=C2=A0</font></span><span style=3D"font-family:&q=
+uot;Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:1=
+2pt;background-image:initial;background-position:initial;background-size:in=
+itial;background-repeat:initial;background-origin:initial;background-clip:i=
+nitial">&amp; Google Scholar.</span><span style=3D"color:rgb(80,0,80);lette=
+r-spacing:0pt;font-size:10.5pt"></span></p><p class=3D"MsoNormal" align=3D"=
+justify" style=3D"margin:0pt;text-indent:0pt;text-align:justify;line-height=
+:22pt;background-image:initial;background-position:initial;background-size:=
+initial;background-repeat:initial;background-origin:initial;background-clip=
+:initial;font-family:Calibri;font-size:10.5pt"><span style=3D"font-family:&=
+quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:=
+12pt;background-image:initial;background-position:initial;background-size:i=
+nitial;background-repeat:initial;background-origin:initial;background-clip:=
+initial">3.</span><span style=3D"font-family:=E5=AE=8B=E4=BD=93;color:rgb(8=
+0,0,80);letter-spacing:0pt;font-size:12pt;background-image:initial;backgrou=
+nd-position:initial;background-size:initial;background-repeat:initial;backg=
+round-origin:initial;background-clip:initial"><font face=3D"=E5=AE=8B=E4=BD=
+=93">=C2=A0</font></span><span style=3D"font-family:&quot;Times New Roman&q=
+uot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;background-image:=
+initial;background-position:initial;background-size:initial;background-repe=
+at:initial;background-origin:initial;background-clip:initial">Fast Publicat=
+ion combined with thorough peer review.</span><span style=3D"color:rgb(80,0=
+,80);letter-spacing:0pt;font-size:10.5pt"></span></p><p class=3D"MsoNormal"=
+ align=3D"justify" style=3D"margin:0pt;text-indent:0pt;text-align:justify;l=
+ine-height:22pt;background-image:initial;background-position:initial;backgr=
+ound-size:initial;background-repeat:initial;background-origin:initial;backg=
+round-clip:initial;font-family:Calibri;font-size:10.5pt"><span style=3D"fon=
+t-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;=
+font-size:12pt;background-image:initial;background-position:initial;backgro=
+und-size:initial;background-repeat:initial;background-origin:initial;backgr=
+ound-clip:initial">=C2=A0</span><span style=3D"color:rgb(80,0,80);letter-sp=
+acing:0pt;font-size:10.5pt"></span></p><p class=3D"MsoNormal" align=3D"just=
+ify" style=3D"margin:0pt;text-indent:0pt;text-align:justify;line-height:22p=
+t;background-image:initial;background-position:initial;background-size:init=
+ial;background-repeat:initial;background-origin:initial;background-clip:ini=
+tial;font-family:Calibri;font-size:10.5pt"><span style=3D"font-family:&quot=
+;Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt=
+;background-image:initial;background-position:initial;background-size:initi=
+al;background-repeat:initial;background-origin:initial;background-clip:init=
+ial">Journal of Infrastructure, Policy and Development (JIPD,=C2=A0ISSN</sp=
+an><span style=3D"font-family:=E5=AE=8B=E4=BD=93;color:rgb(80,0,80);letter-=
+spacing:0pt;font-size:12pt;background-image:initial;background-position:ini=
+tial;background-size:initial;background-repeat:initial;background-origin:in=
+itial;background-clip:initial"><font face=3D"=E5=AE=8B=E4=BD=93">=C2=A0</fo=
+nt></span><span style=3D"font-family:&quot;Times New Roman&quot;;color:rgb(=
+80,0,80);letter-spacing:0pt;font-size:12pt;background-image:initial;backgro=
+und-position:initial;background-size:initial;background-repeat:initial;back=
+ground-origin:initial;background-clip:initial">2572-7931)=C2=A0is a multi-d=
+isciplinary, double-blind peer-reviewed journal dedicated to publishing hig=
+h-quality articles on infrastructure, economic development, and public poli=
+cy.</span><span style=3D"font-family:=E5=AE=8B=E4=BD=93;color:rgb(80,0,80);=
+letter-spacing:0pt;font-size:12pt;background-image:initial;background-posit=
+ion:initial;background-size:initial;background-repeat:initial;background-or=
+igin:initial;background-clip:initial"><font face=3D"=E5=AE=8B=E4=BD=93">=C2=
+=A0</font></span><span style=3D"font-family:&quot;Times New Roman&quot;;col=
+or:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;background-image:initial;=
+background-position:initial;background-size:initial;background-repeat:initi=
+al;background-origin:initial;background-clip:initial">Relevant (but not lim=
+ited to) topics to JIPD:</span><span style=3D"color:rgb(80,0,80);letter-spa=
+cing:0pt;font-size:10.5pt"></span></p><p class=3D"MsoNormal" align=3D"justi=
+fy" style=3D"margin:0pt;text-indent:0pt;text-align:justify;line-height:22pt=
+;background-image:initial;background-position:initial;background-size:initi=
+al;background-repeat:initial;background-origin:initial;background-clip:init=
+ial;font-family:Calibri;font-size:10.5pt"><span style=3D"font-family:&quot;=
+Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;=
+background-image:initial;background-position:initial;background-size:initia=
+l;background-repeat:initial;background-origin:initial;background-clip:initi=
+al">=C2=A0</span><span style=3D"color:rgb(80,0,80);letter-spacing:0pt;font-=
+size:10.5pt"></span></p><div align=3D"center"><table class=3D"gmail-MsoNorm=
+alTable" border=3D"1" cellspacing=3D"0" style=3D"border-collapse:collapse;w=
+idth:1041.95pt;border:none;font-family:&quot;Times New Roman&quot;;font-siz=
+e:10pt"><tbody><tr style=3D"height:22.7pt"><td width=3D"50.0000%" valign=3D=
+"center" style=3D"width:50%;padding:0pt 5.4pt;border-width:1pt;border-style=
+:solid;border-color:windowtext;background-image:initial;background-position=
+:initial;background-size:initial;background-repeat:initial;background-origi=
+n:initial;background-clip:initial"><p class=3D"MsoNormal" align=3D"justify"=
+ style=3D"margin:0pt;text-align:justify;line-height:22pt;font-family:Calibr=
+i;font-size:10.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;;=
+color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt">Education system</spa=
+n><span style=3D"font-size:10.5pt"></span></p></td><td width=3D"50.0000%" v=
+align=3D"center" style=3D"width:50%;padding:0pt 5.4pt;border-left:none;bord=
+er-right:1pt solid windowtext;border-top:1pt solid windowtext;border-bottom=
+:1pt solid windowtext;background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial"><p class=3D"MsoNormal" align=3D"justify" style=3D=
+"margin:0pt;text-align:justify;line-height:22pt;font-family:Calibri;font-si=
+ze:10.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;;color:rgb=
+(80,0,80);letter-spacing:0pt;font-size:12pt">Healthcare system</span><span =
+style=3D"font-size:10.5pt"></span></p></td></tr><tr style=3D"height:22.7pt"=
+><td width=3D"50.0000%" valign=3D"center" style=3D"width:50%;padding:0pt 5.=
+4pt;border-left:1pt solid windowtext;border-right:1pt solid windowtext;bord=
+er-top:none;border-bottom:1pt solid windowtext;background-image:initial;bac=
+kground-position:initial;background-size:initial;background-repeat:initial;=
+background-origin:initial;background-clip:initial"><p class=3D"MsoNormal" a=
+lign=3D"justify" style=3D"margin:0pt;text-align:justify;line-height:22pt;fo=
+nt-family:Calibri;font-size:10.5pt"><span style=3D"font-family:&quot;Times =
+New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt">Socia=
+l system</span><span style=3D"font-size:10.5pt"></span></p></td><td width=
+=3D"50.0000%" valign=3D"center" style=3D"width:50%;padding:0pt 5.4pt;border=
+-left:none;border-right:1pt solid windowtext;border-top:none;border-bottom:=
+1pt solid windowtext;background-image:initial;background-position:initial;b=
+ackground-size:initial;background-repeat:initial;background-origin:initial;=
+background-clip:initial"><p class=3D"MsoNormal" align=3D"justify" style=3D"=
+margin:0pt;text-align:justify;line-height:22pt;font-family:Calibri;font-siz=
+e:10.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;;color:rgb(=
+80,0,80);letter-spacing:0pt;font-size:12pt">Innovation of policy</span><spa=
+n style=3D"font-size:10.5pt"></span></p></td></tr><tr style=3D"height:22.7p=
+t"><td width=3D"50.0000%" valign=3D"center" style=3D"width:50%;padding:0pt =
+5.4pt;border-left:1pt solid windowtext;border-right:1pt solid windowtext;bo=
+rder-top:none;border-bottom:1pt solid windowtext;background-image:initial;b=
+ackground-position:initial;background-size:initial;background-repeat:initia=
+l;background-origin:initial;background-clip:initial"><p class=3D"MsoNormal"=
+ align=3D"justify" style=3D"margin:0pt;text-align:justify;line-height:22pt;=
+font-family:Calibri;font-size:10.5pt"><span style=3D"font-family:&quot;Time=
+s New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt">Ins=
+titutional reform</span><span style=3D"font-size:10.5pt"></span></p></td><t=
+d width=3D"50.0000%" valign=3D"center" style=3D"width:50%;padding:0pt 5.4pt=
+;border-left:none;border-right:1pt solid windowtext;border-top:none;border-=
+bottom:1pt solid windowtext;background-image:initial;background-position:in=
+itial;background-size:initial;background-repeat:initial;background-origin:i=
+nitial;background-clip:initial"><p class=3D"MsoNormal" align=3D"justify" st=
+yle=3D"margin:0pt;text-align:justify;line-height:22pt;font-family:Calibri;f=
+ont-size:10.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;;col=
+or:rgb(80,0,80);letter-spacing:0pt;font-size:12pt">Physical infrastructure<=
+/span><span style=3D"font-size:10.5pt"></span></p></td></tr><tr style=3D"he=
+ight:22.7pt"><td width=3D"50.0000%" valign=3D"center" style=3D"width:50%;pa=
+dding:0pt 5.4pt;border-left:1pt solid windowtext;border-right:1pt solid win=
+dowtext;border-top:none;border-bottom:1pt solid windowtext;background-image=
+:initial;background-position:initial;background-size:initial;background-rep=
+eat:initial;background-origin:initial;background-clip:initial"><p class=3D"=
+MsoNormal" align=3D"justify" style=3D"margin:0pt;text-align:justify;line-he=
+ight:22pt;font-family:Calibri;font-size:10.5pt"><span style=3D"font-family:=
+&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size=
+:12pt">Urban development</span><span style=3D"font-size:10.5pt"></span></p>=
+</td><td width=3D"50.0000%" valign=3D"center" style=3D"width:50%;padding:0p=
+t 5.4pt;border-left:none;border-right:1pt solid windowtext;border-top:none;=
+border-bottom:1pt solid windowtext;background-image:initial;background-posi=
+tion:initial;background-size:initial;background-repeat:initial;background-o=
+rigin:initial;background-clip:initial"><p class=3D"MsoNormal" align=3D"just=
+ify" style=3D"margin:0pt;text-align:justify;line-height:22pt;font-family:Ca=
+libri;font-size:10.5pt"><span style=3D"font-family:&quot;Times New Roman&qu=
+ot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt">Green development=
+</span><span style=3D"font-size:10.5pt"></span></p></td></tr><tr style=3D"h=
+eight:22.7pt"><td width=3D"50.0000%" valign=3D"center" style=3D"width:50%;p=
+adding:0pt 5.4pt;border-left:1pt solid windowtext;border-right:1pt solid wi=
+ndowtext;border-top:none;border-bottom:1pt solid windowtext;background-imag=
+e:initial;background-position:initial;background-size:initial;background-re=
+peat:initial;background-origin:initial;background-clip:initial"><p class=3D=
+"MsoNormal" align=3D"justify" style=3D"margin:0pt;text-align:justify;line-h=
+eight:22pt;font-family:Calibri;font-size:10.5pt"><span style=3D"font-family=
+:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-siz=
+e:12pt">Climate-resilient infrastructure</span><span style=3D"font-size:10.=
+5pt"></span></p></td><td width=3D"50.0000%" valign=3D"center" style=3D"widt=
+h:50%;padding:0pt 5.4pt;border-left:none;border-right:1pt solid windowtext;=
+border-top:none;border-bottom:1pt solid windowtext;background-image:initial=
+;background-position:initial;background-size:initial;background-repeat:init=
+ial;background-origin:initial;background-clip:initial"><p class=3D"MsoNorma=
+l" align=3D"justify" style=3D"margin:0pt;text-align:justify;line-height:22p=
+t;font-family:Calibri;font-size:10.5pt"><span style=3D"font-family:&quot;Ti=
+mes New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt">S=
+ustainable infrastructure</span><span style=3D"font-size:10.5pt"></span></p=
+></td></tr><tr style=3D"height:22.7pt"><td width=3D"50.0000%" valign=3D"cen=
+ter" style=3D"width:50%;padding:0pt 5.4pt;border-left:1pt solid windowtext;=
+border-right:1pt solid windowtext;border-top:none;border-bottom:1pt solid w=
+indowtext;background-image:initial;background-position:initial;background-s=
+ize:initial;background-repeat:initial;background-origin:initial;background-=
+clip:initial"><p class=3D"MsoNormal" align=3D"justify" style=3D"margin:0pt;=
+text-align:justify;line-height:22pt;font-family:Calibri;font-size:10.5pt"><=
+span style=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);le=
+tter-spacing:0pt;font-size:12pt">Infrastructure finance</span><span style=
+=3D"font-size:10.5pt"></span></p></td><td width=3D"50.0000%" valign=3D"cent=
+er" style=3D"width:50%;padding:0pt 5.4pt;border-left:none;border-right:1pt =
+solid windowtext;border-top:none;border-bottom:1pt solid windowtext;backgro=
+und-image:initial;background-position:initial;background-size:initial;backg=
+round-repeat:initial;background-origin:initial;background-clip:initial"><p =
+class=3D"MsoNormal" align=3D"justify" style=3D"margin:0pt;text-align:justif=
+y;line-height:22pt;font-family:Calibri;font-size:10.5pt"><span style=3D"fon=
+t-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;=
+font-size:12pt">Infrastructure governance</span><span style=3D"font-size:10=
+.5pt"></span></p></td></tr></tbody></table></div><p class=3D"MsoNormal" ali=
+gn=3D"justify" style=3D"margin:0pt;text-indent:0pt;text-align:justify;line-=
+height:22pt;background-image:initial;background-position:initial;background=
+-size:initial;background-repeat:initial;background-origin:initial;backgroun=
+d-clip:initial;font-family:Calibri;font-size:10.5pt"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font=
+-size:12pt;background-image:initial;background-position:initial;background-=
+size:initial;background-repeat:initial;background-origin:initial;background=
+-clip:initial">=C2=A0</span><span style=3D"color:rgb(80,0,80);letter-spacin=
+g:0pt;font-size:10.5pt"></span></p><p class=3D"MsoNormal" align=3D"justify"=
+ style=3D"margin:0pt;text-indent:0pt;text-align:justify;line-height:22pt;ba=
+ckground-image:initial;background-position:initial;background-size:initial;=
+background-repeat:initial;background-origin:initial;background-clip:initial=
+;font-family:Calibri;font-size:10.5pt"><b><span style=3D"font-family:&quot;=
+Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;=
+background-image:initial;background-position:initial;background-size:initia=
+l;background-repeat:initial;background-origin:initial;background-clip:initi=
+al">If you are willing to submit a paper, could you kindly inform us and pr=
+ovide a tentative title and abstract?</span></b><b><span style=3D"font-fami=
+ly:=E5=AE=8B=E4=BD=93;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;=
+background-image:initial;background-position:initial;background-size:initia=
+l;background-repeat:initial;background-origin:initial;background-clip:initi=
+al"><font face=3D"=E5=AE=8B=E4=BD=93">=C2=A0</font></span></b><b><span styl=
+e=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spac=
+ing:0pt;font-size:12pt;background-image:initial;background-position:initial=
+;background-size:initial;background-repeat:initial;background-origin:initia=
+l;background-clip:initial">If you</span></b><b><span style=3D"font-family:=
+=E5=AE=8B=E4=BD=93;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;bac=
+kground-image:initial;background-position:initial;background-size:initial;b=
+ackground-repeat:initial;background-origin:initial;background-clip:initial"=
+><font face=3D"=E5=AE=8B=E4=BD=93">=C2=A0</font></span></b><b><span style=
+=3D"font-family:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spaci=
+ng:0pt;font-size:12pt;background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial">need more information, please feel free to let us=
+ know.</span></b><span style=3D"font-family:=E5=AE=8B=E4=BD=93;color:rgb(80=
+,0,80);letter-spacing:0pt;font-size:12pt;background-image:initial;backgroun=
+d-position:initial;background-size:initial;background-repeat:initial;backgr=
+ound-origin:initial;background-clip:initial"><font face=3D"=E5=AE=8B=E4=BD=
+=93">=C2=A0</font></span><span style=3D"color:rgb(80,0,80);letter-spacing:0=
+pt;font-size:10.5pt"></span></p><p class=3D"MsoNormal" align=3D"justify" st=
+yle=3D"margin:0pt;text-indent:0pt;text-align:justify;line-height:22pt;backg=
+round-image:initial;background-position:initial;background-size:initial;bac=
+kground-repeat:initial;background-origin:initial;background-clip:initial;fo=
+nt-family:Calibri;font-size:10.5pt"><span style=3D"font-family:&quot;Times =
+New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;backgr=
+ound-image:initial;background-position:initial;background-size:initial;back=
+ground-repeat:initial;background-origin:initial;background-clip:initial">We=
+ look forward to hearing from you.</span><span style=3D"color:rgb(80,0,80);=
+letter-spacing:0pt;font-size:10.5pt"></span></p><p class=3D"MsoNormal" alig=
+n=3D"justify" style=3D"margin:0pt;text-indent:0pt;text-align:justify;line-h=
+eight:22pt;background-image:initial;background-position:initial;background-=
+size:initial;background-repeat:initial;background-origin:initial;background=
+-clip:initial;font-family:Calibri;font-size:10.5pt"><span style=3D"font-fam=
+ily:&quot;Times New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-=
+size:12pt;background-image:initial;background-position:initial;background-s=
+ize:initial;background-repeat:initial;background-origin:initial;background-=
+clip:initial">=C2=A0</span><span style=3D"color:rgb(80,0,80);letter-spacing=
+:0pt;font-size:10.5pt"></span></p><p class=3D"MsoNormal" align=3D"justify" =
+style=3D"margin:0pt;text-indent:0pt;text-align:justify;line-height:22pt;bac=
+kground-image:initial;background-position:initial;background-size:initial;b=
+ackground-repeat:initial;background-origin:initial;background-clip:initial;=
+font-family:Calibri;font-size:10.5pt"><span style=3D"font-family:&quot;Time=
+s New Roman&quot;;color:rgb(80,0,80);letter-spacing:0pt;font-size:12pt;back=
+ground-image:initial;background-position:initial;background-size:initial;ba=
+ckground-repeat:initial;background-origin:initial;background-clip:initial">=
+Best=C2=A0regards,</span><span style=3D"color:rgb(80,0,80);letter-spacing:0=
+pt;font-size:10.5pt"></span></p><p class=3D"MsoNormal" style=3D"margin:0pt;=
+line-height:19pt;font-family:Calibri;font-size:10.5pt"><span style=3D"font-=
+family:arial,sans-serif;font-size:small">Rafael.Teo</span><br></p><p class=
+=3D"MsoNormal" style=3D"margin:0pt;line-height:19pt;font-family:Calibri;fon=
+t-size:10.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;;lette=
+r-spacing:0pt;font-size:12pt;background-image:initial;background-position:i=
+nitial;background-size:initial;background-repeat:initial;background-origin:=
+initial;background-clip:initial">Editorial Office</span><span style=3D"colo=
+r:rgb(80,0,80);font-size:10.5pt"></span></p><p class=3D"MsoNormal" style=3D=
+"margin:0pt;line-height:19pt;font-family:Calibri;font-size:10.5pt"><span st=
+yle=3D"font-family:&quot;Times New Roman&quot;;letter-spacing:0pt;font-size=
+:12pt;background-image:initial;background-position:initial;background-size:=
+initial;background-repeat:initial;background-origin:initial;background-clip=
+:initial">Journal of Infrastructure, Policy and Development (JIPD)</span><s=
+pan style=3D"color:rgb(80,0,80);font-size:10.5pt"></span></p><p class=3D"Ms=
+oNormal" style=3D"margin:0pt;line-height:22pt;font-family:Calibri;font-size=
+:10.5pt"><span style=3D"font-family:&quot;Times New Roman&quot;;color:rgb(8=
+0,0,80);letter-spacing:0pt;font-size:12pt;background-image:initial;backgrou=
+nd-position:initial;background-size:initial;background-repeat:initial;backg=
+round-origin:initial;background-clip:initial">Address: 9650 Telstar Avenue,=
+=C2=A0Unit A,=C2=A0Suit 121,=C2=A0El Monte,=C2=A0CA 91731, USA.</span></p><=
+/div>
+<img src=3D"http://techsci-press-net.emailroute.net/bZgl7Mzc1No-h6ToxKzTqzH=
+ozLZvBQKDKp8gvM7CJ74h9YeeJGFi931zk6ZeJCqVOo0BjI0VhyegAKfqC8Lhvy5MPIg_DdSkdt=
+fkclfnpeyijKp7D2YJ3jgGdhgux09vOEgvfAKY3gURF6VgpBnw4HKeXgh-U70RfXX5Nxi7rMUaj=
+gmgAkySsyQjR2klkk_j_gW1sIXSwRRX-t" alt=3D""></blockquote></div><br></div><i=
+mg src=3D"http://techsci-press-net.emailroute.net/A5q8AvahVJ2YggjZWRL9IIf2a=
+xHrLP7CSoixjYULnU-qaBwKXczU1YuwyFFisp8YyXzfsCpT-t02v1IVNJz0L4ufhljbileiheOJ=
+3SAnKf-5xb91sNX-RTYehLwuENesYEKYhlpDl3M15aifcBOJpjFehEQt3KVOqfpnEYYdWFgajgm=
+yfw9l2bpt_SiLGM7IrZt-b15N4bMqTuFatt3nkpgzCMXr8sxpM" alt=3D"">
+
+--000000000000f2c39906254e241e--

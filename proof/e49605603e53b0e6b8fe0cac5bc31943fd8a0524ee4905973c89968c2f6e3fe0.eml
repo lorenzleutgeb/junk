@@ -1,0 +1,286 @@
+Return-Path: <res_service@ajobb.net>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id SCqzNNbw1WcUngAAqHPOHw:P1
+	(envelope-from <res_service@ajobb.net>)
+	for <lorenz@leutgeb.xyz>; Sat, 15 Mar 2025 21:27:51 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id SCqzNNbw1WcUngAAqHPOHw
+	(envelope-from <res_service@ajobb.net>)
+	for <lorenz@leutgeb.xyz>; Sat, 15 Mar 2025 22:27:50 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=ajobb.net header.s=aliyun-us-east-1 header.b=eB2+d+U9;
+	spf=pass (aspmx1.migadu.com: domain of res_service@ajobb.net designates 8.221.27.162 as permitted sender) smtp.mailfrom=res_service@ajobb.net;
+	dmarc=pass (policy=none) header.from=ajobb.net
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1742074070; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=z+7mWhHYHoXTmQbo+06nFpr2BPbEq7JrGGvqBYgjhX0=;
+	b=aYsZbaevj9gUjeBAJenKXUmUfoAjz7SLuymHB9xe2/LtRtuVkGEpSrHdtuUbCyd7GJNtCj
+	sQFRXYQS7k3nEOmTRDy567UCX5OvJDT6N/o/d8iXxHpPLa7hn1XBCvz7nIbIfB6M7jH734
+	LW6VyAUbTBoc3QKMvQjf7LXLzCkGyNs=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=ajobb.net header.s=aliyun-us-east-1 header.b=eB2+d+U9;
+	spf=pass (aspmx1.migadu.com: domain of res_service@ajobb.net designates 8.221.27.162 as permitted sender) smtp.mailfrom=res_service@ajobb.net;
+	dmarc=pass (policy=none) header.from=ajobb.net
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1742074070; a=rsa-sha256; cv=none;
+	b=W11jUnKpZMqTstiCPkGLiPuvS8mp8EkEMQe6A10Y6TR6f4KZfPasOfz05m0wieCVVvqe01
+	BUImq0cE1zEezjZXn0pZcfvhx48yi32St8OHMY+sysnQKQbrmt6W3q9dojBLBp/K6G8dyx
+	73PaCFQdM1nwtIoX5351nUqgjHTCzJA=
+Received: from static27-162.uszonea.dm.aliyun.com (static27-162.uszonea.dm.aliyun.com [8.221.27.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 4DEC7442ED
+	for <lorenz@leutgeb.xyz>; Sat, 15 Mar 2025 22:27:47 +0100 (CET)
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:res_service@ajobb.net:batch:184970
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=ajobb.net; s=aliyun-us-east-1;
+	t=1742074060; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=z+7mWhHYHoXTmQbo+06nFpr2BPbEq7JrGGvqBYgjhX0=;
+	b=eB2+d+U9A+JHktQWPaX8RXAZBmsIqzDjAthp8aFLe6YnYQ8KQ4pYL2p4gLQER8SKZ7Qtj5SAeRKtO104joblUCci4TufYOo+pTTUngvljVxguUm39U+G+/XOkyf0FprqkyCY2bDsXJ24vdDR6jjkMxE0Q0Eq5vo5JZLAKV758oY=
+Received: from iZmfui09d3qolaZ(mailfrom:Res_Service@ajobb.net fp:SMTPD_.XusbaA5MK2 cluster:dm-ay35u-a)
+          by smtp.aliyun-inc.com(127.0.0.1);
+          Sun, 16 Mar 2025 05:21:57 +0800
+X-EnvId: 1800000012757599621
+Date: Sat, 15 Mar 2025 17:21:57 -0400 (EDT)
+From: Green Chloe <Res_Service@ajobb.net>
+Reply-To: Res_Service@ajpst.net
+To: lorenz@leutgeb.xyz
+Message-ID: <e08010b5-cc7b-4667-b69d-20999664f23c@ajobb.net>
+Subject: Dear Leutgeb, L.: You Are Invited to Contribute Your
+ Article/Abstract
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Country: CN
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 4.10
+X-Migadu-Queue-Id: 4DEC7442ED
+X-Spam-Score: 4.10
+X-Migadu-Scanner: mx11.migadu.com
+X-TUID: AJThxz/yr9S8
+
+<br/><br/><meta charset=3D'utf-8' /><div style=3D"padding: 25px 26px;backgr=
+ound: #edeeee;color: #282828;font-size: 14px;font-family: Tahoma;line-heigh=
+t: 24px;text-align: left;"> =09<div style=3D"line-height:40px; padding-bott=
+om:18px;">If you want to uns=D5=BDb<span style=3D"letter-spacing:0.4px;">s=
+=CF=B2r</span>ibe from such emails, please <a href=3D"http://www.amjcst.net=
+/us/L1kqZ" border=3D"0" target=3D"_blank" style=3D"text-decoration:none;col=
+or:#0000ff;white-space:nowrap;font-size: 14px;line-height:16px;">cl=D1=96<s=
+pan style=3D"padding-right:0.7px;">c=CE=BA</span> here</a>.</div> =09<div s=
+tyle=3D"width: 780px;"> =09=09<div style=3D"background:#88d3ff;"> =09=09=09=
+<div style=3D"padding:20px 20px 30px;"> =09=09=09=09<div style=3D"color:#20=
+1c78;font-family: Tahoma, Arial, Helvetica, sans-serif; "><span style=3D"fo=
+nt-size:22px;"><font face=3D"Times New Roman">American Jou<span style=3D"le=
+tter-spacing:-0.2px;">rna</span>l of Computer Science and Technology (AJCST=
+)</font></span></div>  =09=09=09=09<div style=3D"padding-top: 16px;"> =09=
+=09=09=09=09<div style=3D"display: table-cell;vertical-align: top;backgroun=
+d: #fffbff;line-height:30px;width: 232px;text-align: center;border-top: 2px=
+ solid #62a1d4;font-size: 14px;">e-I=D0=85<span style=3D"letter-spacing:-0.=
+3px;">=D0=85=CE=9D</span>: 2640-012X</div> =09=09=09=09=09<div style=3D"dis=
+play: table-cell;vertical-align: top;width: 10px;">&nbsp;</div> =09=09=09=
+=09=09<div style=3D"display: table-cell;vertical-align: top;background: #ff=
+fbff;line-height:30px;width: 232px;text-align: center;border-top: 2px solid=
+ #62a1d4;font-size: 14px;">=CE=9F=CE=91<span style=3D"letter-spacing:0.2px;=
+"></span> =D0=88ou<span style=3D"letter-spacing:-0.7px;">rn=D0=B0</span>l</=
+div> =09=09=09=09=09<div style=3D"display: table-cell;vertical-align: top;w=
+idth: 10px;">&nbsp;</div> =09=09=09=09=09<div style=3D"display: table-cell;=
+vertical-align: top;background: #fffbff;line-height:30px;width: 232px;text-=
+align: center;border-top: 2px solid #62a1d4;font-size: 14px;">Fast =CE=A1ap=
+<span style=3D"padding-left:0.5px;">=D0=B5r</span> P=D5=BDbl<span style=3D"=
+letter-spacing:-0.8px;">=D1=96cat</span>=D1=96on</div> =09=09=09=09=09<div =
+style=3D"display: table-cell;vertical-align: top;width: 10px;">&nbsp;</div>=
+ =09=09=09=09</div> =09=09=09</div> =09=09=09 =09=09=09<div style=3D"paddin=
+g:0px; background:#fffbff; border-radius:20px;"> =09=09=09=09<div style=3D"=
+height:10px; line-height:10px; font-size:0;">&nbsp;</div> =09=09=09=09<div =
+style=3D"padding: 20px 20px 20px;"> =09=09=09=09=09<div style=3D"background=
+:#feffff; box-shadow: 3px 4px 16px rgb(0 0 0 / 6%); border: 1px solid #edf6=
+fb;border-radius:10px;padding:15px;"> =09=09=09=09=09=09<div style=3D"paddi=
+ng-bottom: 10px;">Dear Leutgeb, L.,</div><div style=3D"padding: 0px 0px 10p=
+x;">Best wishes for the year ahead!</div> =09=09=09=09=09=09<div style=3D"p=
+adding:0px 0px 10px;">Research can find a global platform on the platform's=
+ <span style=3D"font-weight: bold;">300+ open-acc<span style=3D"letter-spac=
+ing:-1px;">=D0=B5=D1=95=D1=95</span> =CF=B3o=D5=BD<span style=3D"letter-spa=
+cing:-0.3px;">rna</span>ls</span>, which cover an extensive range of discip=
+lines. Over a span of <span style=3D"font-weight: bold;">ten years</span>, =
+more than 115 =D1=98=CE=BFu<span style=3D"letter-spacing:0.8px;">rna</span>=
+ls have maintained a steady stream of p=D5=BDbl<span style=3D"padding-left:=
+0.7px;">i=CF=B2at</span>ions.</div><div style=3D"padding:0px;"><span style=
+=3D"font-style:italic;font-weight:bold;">AJCST</span>, an international =D1=
+=98ou<span style=3D"letter-spacing:0.6px;">rn=D0=B0</span>l presented on th=
+is platform, fosters the sharing of potent ideas amidst a=CF=B2a<span style=
+=3D"padding-left:0.6px;">=D4=81em</span>i=CF=B2s and specialists.</div> =09=
+=09=09=09=09</div> =09=09=09=09</div>=09=09 =09=09=09=09<div style=3D"paddi=
+ng: 0 20px;"> =09=09=09=09=09<div style=3D"background:#feffff; box-shadow: =
+3px 4px 16px rgb(0 0 0 / 6%); border: 1px solid #edf6fb;border-radius:10px;=
+"> =09=09=09=09=09=09<div style=3D" font-size: 17px; color: #fffbff; font-w=
+eight: bold; text-align: center; padding: 6px 15px;background:#3990c3;">Inv=
+ite You to Contribute Your M=D0=B0n<span style=3D"letter-spacing:-0.6px;">=
+=D5=BDsc</span>ripts/Ab=D1=95<span style=3D"padding-left:0.6px;">tra</span>=
+=CF=B2ts</div> =09=09=09=09=09=09<div style=3D"padding-top:16px; padding-le=
+ft:16px; padding-right:16px; padding-bottom:10px;text-align:left;">As a res=
+ult of the expertise shown in your previously pub<span style=3D"letter-spac=
+ing:-0.2px;">li=D1=95</span>=D5=B0ed art<span style=3D"padding-left:0.3px;"=
+>i=D1=81l</span>=D0=B5 <span style=3D"font-style:italic;">"ATLAS: Automated=
+ Amortised Complexity Analysis of Self-adjusting Data Structures"</span>,  =
+we want to invite you to contribute works in your specialized/interested re=
+search fields.</div> =09=09=09=09=09=09<div style=3D"padding: 0 16px 16px;"=
+>S=D5=BD=D0=AC<span style=3D"padding-left:0.6px;">mit</span> your man<span =
+style=3D"letter-spacing:0.9px;">u=D1=95c</span>r=D1=96pt/a=D0=ACs<span styl=
+e=3D"padding-left:0.2px;">tra</span>=D1=81t:<br/> <a href=3D"http://www.amj=
+cst.net/sd/L1kqZ" border=3D"0" target=3D"_blank" style=3D"text-decoration:n=
+one;font-size: 14px;color:#0000ff;white-space:nowrap; font-weight:bold;">ht=
+tp://www.amjcst.net/sd/L1kqZ</a></div> =09=09=09=09=09</div> =09=09=09=09</=
+div> =09=09=09=09 =09=09=09=09<div style=3D"padding:20px;"> =09=09=09=09=09=
+<div style=3D"background:#feffff; box-shadow: 3px 4px 16px rgb(0 0 0 / 6%);=
+ border: 1px solid #edf6fb;border-radius:10px;"> =09=09=09=09=09=09<div sty=
+le=3D" font-size: 17px; color: #fffbff; font-weight: bold; text-align: cent=
+er; padding: 6px 15px;background:#3990c3;">=D0=88o<span style=3D"padding-le=
+ft:0.9px;">=D1=96n</span>ing as Ed=D1=96<span style=3D"padding-left:0.1px;"=
+>t=D0=BEr</span>ial =D0=92o=D0=B0<span style=3D"padding-left:0.7px;">rd</sp=
+an> M=D0=B5m<span style=3D"letter-spacing:-0.4px;">=D0=AC=D0=B5r</span>s/R=
+=D0=B5=CE=BD<span style=3D"padding-left:0.5px;">i=D0=B5w</span>ers</div> =
+=09=09=09=09=09=09<div style=3D"padding:16px;"> =09=09=09=09=09=09=09<div s=
+tyle=3D"padding:0px;text-align:left;"><i>AJCST</i> is seeking for distingui=
+shed and qualified researchers and professors to j=CE=BF<span style=3D"lett=
+er-spacing:0.9px;">=D1=96n</span> us as r=D0=B5v<span style=3D"padding-left=
+:0.8px;">=D1=96=D0=B5w</span>ers or =D0=B5di<span style=3D"padding-left:0.6=
+px;">t=D0=BEr</span>ial m=D0=B5m<span style=3D"letter-spacing:0.3px;">=D0=
+=AC=D0=B5r</span>s. =D0=85ch<span style=3D"padding-right:0.7px;">=CE=BFla</=
+span>rs who express interest and satisfy the requirements are encouraged to=
+ become m=D0=B5m<span style=3D"padding-left:0.7px;">=D0=AC=D0=B5r</span>s o=
+f our =D0=B5=D4=81i<span style=3D"padding-right:0.3px;">tor</span>ial =D0=
+=ACoa<span style=3D"letter-spacing:0.7px;">r=D4=81</span> or r=D0=B5v<span =
+style=3D"letter-spacing:0.8px;">i=D0=B5=E1=B4=A1</span>er team.</div><div s=
+tyle=3D"font-size: 14px;padding-top:10px;">You can =D1=81li<span style=3D"p=
+adding-right:0.4px;">=D1=81=CE=BA</span> the l=D1=96<span style=3D"padding-=
+left:0.9px;">n=CE=BA</span> below to j=CE=BF<span style=3D"letter-spacing:-=
+0.8px;">=D1=96n</span> the =D1=98o=D5=BD<span style=3D"padding-left:0.9px;"=
+>rna</span>l =CE=95di<span style=3D"letter-spacing:-0.1px;">t=CE=BFr</span>=
+ial =D0=92=CE=BFa<span style=3D"letter-spacing:0.9px;">rd</span>/Re=CE=BD<s=
+pan style=3D"letter-spacing:-0.8px;">ie=D4=9D</span>er Team:<br><a href=3D"=
+http://www.amjcst.net/jy/L1kqZ" target=3D"_blank" style=3D"text-decoration:=
+ none;color: #0000ff; font-weight: bold; white-space: nowrap;">http://www.a=
+mjcst.net/jy/L1kqZ</a></div> =09=09=09=09=09=09</div> =09=09=09=09=09</div>=
+ =09=09=09=09</div> =09=09=09=09 =09=09=09=09<div style=3D"padding: 0 20px;=
+"> =09=09=09=09=09<div style=3D"background:#feffff; box-shadow: 3px 4px 16p=
+x rgb(0 0 0 / 6%); border: 1px solid #edf6fb;border-radius:10px;"> =09=09=
+=09=09=09=09<div style=3D"padding:16px 16px 0px;">The quality of a j=D0=BE=
+=D5=BD<span style=3D"padding-left:0.9px;">rna</span>l is always reflected b=
+y the quality of the Ed=D1=96<span style=3D"padding-left:0.4px;">t=D0=BEr</=
+span>ial/R=D0=B5v<span style=3D"padding-left:0.9px;">i=D0=B5=E1=B4=A1</span=
+>er Team Some of the =D0=95d=D1=96<span style=3D"padding-left:0.6px;">tor</=
+span>ial B=D0=BE=D0=B0<span style=3D"padding-left:0.6px;">rd</span> =D0=9C=
+=D0=B5m<span style=3D"padding-right:0.4px;">b=D0=B5r</span>s and R=D0=B5v<s=
+pan style=3D"padding-right:0.3px;">=D1=96=D0=B5w</span>ers of <i>AJCST</i> =
+are listed here.</div> =09=09=09=09=09=09<div style=3D" padding:0px 16px 16=
+px;"> =09=09=09=09=09=09=09<div style=3D"padding:16px 0px; border-radius:6p=
+x;"> =09=09=09=09=09=09=09=09<div style=3D"display:table-cell; vertical-ali=
+gn:top; padding-top:5px; padding-right:8px;">=09 =09=09=09=09=09=09=09=09=
+=09<div style=3D"padding-top:2px;padding-left: 2px; border:2px solid #1b72d=
+1; width:8px; height:8px; text-align:center; border-radius:4px;"> =09=09=09=
+=09=09=09=09=09=09=09<div style=3D"width:6px; height:6px; line-height:6px; =
+background:#1b72d1;font-size:0;">&nbsp;</div> =09=09=09=09=09=09=09=09=09</=
+div> =09=09=09=09=09=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D"d=
+isplay:table-cell;"> =09=09=09=09=09=09=09=09=09<div style=3D"font-weight: =
+bold;"><i>AJCST</i>: E=D4=81=D1=96<span style=3D"letter-spacing:0.3px;">tor=
+</span>ial =D0=92o=D0=B0<span style=3D"padding-right:0.4px;">rd</span> =D0=
+=9C=D0=B5m<span style=3D"padding-left:0.3px;">b=D0=B5r</span>s</div> =09=09=
+=09=09=09=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-top:=
+10px; padding-bottom:6px;"> =09=09=09=09=09=09=09=09=09<div style=3D"paddin=
+g:0px;"><span style=3D"color:#201c78;color:#282828">Mohan H.S.</span>&nbsp;=
+&nbsp;&nbsp;&nbsp;Department of Information Science and Engineering, New Ho=
+rizon College of Engineering,, Bangalore, India</div> =09=09=09=09=09=09=09=
+=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-bottom:6px;"> =09=
+=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><span style=3D"color:#2=
+01c78;color:#282828">Assoc. Prof. Dattatraya Jadhav</span>&nbsp;&nbsp;&nbsp=
+;&nbsp;Department of Electronics and Telecommunication, Keystone School of =
+Engineering Pune, Pune, India</div> =09=09=09=09=09=09=09=09</div> =09=09=
+=09=09=09=09=09=09<div style=3D"padding-bottom:6px;"> =09=09=09=09=09=09=09=
+=09=09<div style=3D"padding:0px;"><span style=3D"color:#201c78;color:#28282=
+8">Ashwin Dobariya</span>&nbsp;&nbsp;&nbsp;&nbsp;Faculty of Computer A=D1=
+=80=D1=80l<span style=3D"letter-spacing:-0.4px;">=D1=96cat</span>=D1=96ons,=
+ Marwadi University, Rajkot, India</div> =09=09=09=09=09=09=09=09</div> =09=
+=09=09=09=09=09=09=09<div style=3D"padding-bottom:6px;"> =09=09=09=09=09=09=
+=09=09=09<div style=3D"padding:0px;"><span style=3D"color:#201c78;color:#28=
+2828">Dr. Yang Jiao</span>&nbsp;&nbsp;&nbsp;&nbsp;Department of Internaltio=
+nal Machine Learning, Amazon, Seattle, United States</div> =09=09=09=09=09=
+=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D" padding:0px;">...</d=
+iv> =09=09=09=09=09=09=09</div> =09=09=09=09=09=09</div> =09=09=09=09=09=09=
+<div style=3D" padding:0px 16px 16px;"> =09=09=09=09=09=09=09<div style=3D"=
+padding:0px; border-radius:6px;"> =09=09=09=09=09=09=09=09<div style=3D"dis=
+play:table-cell; vertical-align:top; padding-top:5px; padding-right:8px;">=
+=09 =09=09=09=09=09=09=09=09=09<div style=3D"padding-top:2px;padding-left: =
+2px; border:2px solid #1b72d1; width:8px; height:8px; text-align:center; bo=
+rder-radius:4px;"> =09=09=09=09=09=09=09=09=09=09<div style=3D"width:6px; h=
+eight:6px; line-height:6px; background:#1b72d1;font-size:0;">&nbsp;</div> =
+=09=09=09=09=09=09=09=09=09</div> =09=09=09=09=09=09=09=09</div> =09=09=09=
+=09=09=09=09=09<div style=3D"display:table-cell;"> =09=09=09=09=09=09=09=09=
+=09<div style=3D"font-weight: bold;"><i>AJCST</i> | Re=E1=B4=A0<span style=
+=3D"padding-left:1px;">ie=D4=9D</span>ers</div> =09=09=09=09=09=09=09=09</d=
+iv> =09=09=09=09=09=09=09=09<div style=3D"padding-top:10px; padding-bottom:=
+6px;"> =09=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><span style=
+=3D"color:#201c78;color:#282828">Assist. Prof. Merrihan Badr Monir Mansour<=
+/span>&nbsp;&nbsp;&nbsp;&nbsp;Faculty of Business Administration, Economics=
+ and Political Science, The British University in Egypt, Cairo, Egypt</div>=
+ =09=09=09=09=09=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D"paddi=
+ng-bottom:6px;"> =09=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><sp=
+an style=3D"color:#201c78;color:#282828">Cheng Yang</span>&nbsp;&nbsp;&nbsp=
+;&nbsp;College of Computer Science and Technology, Soochow University, New =
+Taipei, China</div> =09=09=09=09=09=09=09=09</div> =09=09=09=09=09=09=09=09=
+<div style=3D"padding-bottom:6px;"> =09=09=09=09=09=09=09=09=09<div style=
+=3D"padding:0px;"><span style=3D"color:#201c78;color:#282828">Aziboledia Fr=
+ederick Boye</span>&nbsp;&nbsp;&nbsp;&nbsp;Department of Computer Science, =
+Rivers State University, Port Harcourt, Nigeria</div> =09=09=09=09=09=09=09=
+=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-bottom:6px;"> =09=
+=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><span style=3D"color:#2=
+01c78;color:#282828">Iput Kasiyanto</span>&nbsp;&nbsp;&nbsp;&nbsp;Research =
+Center for Testing Technology and Standards, National Research and Innovati=
+on Agency Republic of Indonesia, South Tangerang, Indonesia</div> =09=09=09=
+=09=09=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D" padding:0px;">=
+...</div> =09=09=09=09=09=09=09</div> =09=09=09=09=09=09</div> =09=09=09=09=
+=09</div> =09=09=09=09</div> =09=09=09<div style=3D"padding:20px;"> =09=09=
+=09=09<div style=3D"background:#feffff; box-shadow: 3px 4px 16px rgb(0 0 0 =
+/ 6%); border: 1px solid #edf6fb;border-radius:10px;"> =09=09=09=09=09<div =
+style=3D"padding:16px;">=D0=A2=D1=96t<span style=3D"padding-right:0.2px;">l=
+e</span> of your =D1=80a=D1=80<span style=3D"padding-left:0.2px;">=D0=B5r</=
+span> is <span style=3D"font-style:italic;">ATLAS: Automated Amortised Comp=
+lexity Analysis of Self-adjusting Data Structures</span> and the detailed =
+=D0=B0b=D1=95<span style=3D"letter-spacing:0.3px;">tr=D0=B0</span>ct: Being=
+ able to argue about the performance of self-adjusting data structures such=
+ as splay trees has been a main objective, when Sleator and Tarjan introduc=
+ed the notion of amortised complexity. Analysing these data structures requ=
+ires sophisticated potential functions, which typically contain logarithmic=
+ expressions. Possibly for these reasons, and despite the recent progress i=
+n automated resource analysis, they have so far eluded automation. In this =
+=D1=80a=D1=80<span style=3D"padding-right:0.7px;">=D0=B5r</span>, we r=D0=
+=B5=D1=80<span style=3D"letter-spacing:0.9px;">ort</span> on the first f<sp=
+an style=3D"letter-spacing:0.8px;">=D5=BDl</span>ly-automated amortised com=
+plexity analysis of self-adjusting data structures. Following earlier work,=
+ our analysis is based on potential function templates with unknown coeffic=
+ients. We make the following contributions: 1) We encode the search for con=
+crete potential function coefficients as an optimisation problem over a sui=
+table constraint system. Our target function steers the search towards coef=
+ficients that minimise the inferred amortised complexity. 2) Automation is =
+achieved by using a linear constraint system in conjunction with suitable l=
+emmata schemes that encapsulate the required non-linear facts about the log=
+arithm. We discuss our choices that achieve a scalable analysis. 3) We pres=
+ent our tool ATLAS and r=D0=B5=D1=80<span style=3D"letter-spacing:0.3px;">o=
+rt</span> on experimental results for splay trees, splay heaps and pairing =
+heaps. We completely automatically infer complexity estimates that match pr=
+evious results (obtained by sophisticated pen-and-=D1=80a=D1=80<span style=
+=3D"letter-spacing:0.8px;">=D0=B5r</span> proofs), and in some cases even i=
+nfer better complexity estimates than previously pu=D0=AC<span style=3D"pad=
+ding-left:0.6px;">lis</span>=D5=B0ed. ? 2021, The A=D5=BDt<span style=3D"pa=
+dding-left:0.4px;">=D2=BBor</span>(s).</div> =09=09=09=09</div> =09=09=09</=
+div>=09=09 =09=09=09 =09=09</div> =09=09</div> =09</div>   </div>=20

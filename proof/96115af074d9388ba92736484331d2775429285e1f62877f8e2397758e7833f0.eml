@@ -1,0 +1,709 @@
+Return-Path: <0101018c975adf19-9f0c4180-6b95-4589-9203-674d662cf7d7-000000@us-west-2.amazonses.com>
+Delivered-To: lorenz
+Received: from max ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id YMcyCsYAh2URKgsAMUk40A:P1
+	(envelope-from <0101018c975adf19-9f0c4180-6b95-4589-9203-674d662cf7d7-000000@us-west-2.amazonses.com>)
+	for <lorenz>; Sat, 23 Dec 2023 16:46:14 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by max with LMTPS
+	id YMcyCsYAh2URKgsAMUk40A
+	(envelope-from <0101018c975adf19-9f0c4180-6b95-4589-9203-674d662cf7d7-000000@us-west-2.amazonses.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Sat, 23 Dec 2023 16:46:14 +0100
+Received: from a27-10.smtp-out.us-west-2.amazonses.com ([54.240.27.10]:59613)
+	by juno.mpi-klsb.mpg.de (envelope-from <0101018c975adf19-9f0c4180-6b95-4589-9203-674d662cf7d7-000000@us-west-2.amazonses.com>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_128_CBC__SHA1:128)
+	(Exim 4.97) id 1rH4CV-0000000EmyJ-1EUN
+	for lorenz@mpi-inf.mpg.de;
+	Sat, 23 Dec 2023 16:46:14 +0100
+X-Notes-Item: [BBB]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  PHISHING  TO_DN_NONE  MIME_GOOD  NEURAL_HAM  R_SPF_ALLOW  ONCE_RECEIVED  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  SUBJ_EXCESS_QP  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  URI_COUNT_ODD  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  DWL_DNSWL_NONE  
+    [H] RCVD_IN_MSPIKE_H5 RCVD_IN_DNSWL_NONE DKIM_SIGNED DKIM_VALID DKIM_VALID_AU RCVD_IN_MSPIKE_WL BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS HTML_FONT_SIZE_LARGE HTML_MESSAGE T_SCC_BODY_TEXT_LINE T_KAM_HTML_FONT_INVALID ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=eq6od7z2xris3ehtj5rugum5spkm24kp; d=ecres.net; t=1703346364;
+	h=Reply-To:Message-ID:From:To:Subject:Date:MIME-Version:Content-Type;
+	bh=79ZwrVmkyXEopFnYKc4aI5U9jcXw8ftRW7qL6jcgSBA=;
+	b=c1GlHICQYwlXXYK224lOueUdB6xJxqmPo0kbae63ueSyhe6O5yUVGyIRVYL4JHtn
+	tWpGkmL5trhbj4NQ16C/VhlxYClk6mxY2x0yCJJDySaP/sKg40mEHPxIeAG5uxvTe2z
+	bcdVtEaEAgksRybJJ7qoCuLKJ5rNo2QHx0wQf/WetDCj90EF62cpf3N7ykAvqWmlBd2
+	lZfEoSJl3csHum+d/gn+cEwArH672eHaAFpVobvho2dK534KIBBdRjWhPFQPeUIogiw
+	SR7iETswqDiL4iBbDtcyn2QoVQ/R+NiZbf0jqYr3WRmOy/DyLsmLo9fCdOQS4bVg64l
+	PWUwaXQ6CQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1703346364;
+	h=Reply-To:Message-ID:From:To:Subject:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=79ZwrVmkyXEopFnYKc4aI5U9jcXw8ftRW7qL6jcgSBA=;
+	b=SVtUo8K9IozXU/72KOXpj9GBZ8uztRXOCvUQ+nT8PDFFnl6SVmFZgy5OGX0g7I0z
+	xUrIvX5i0+8z8+FiaeQqDWyiJbA6RTkfxbsiGfLTZkomwdKqHXkLhUffipiViAIayOF
+	/Xw1WcnuZOo5yyUCckCXw/iQJwW7zxzwtbR3Tzj8=
+Reply-To: info@ecres.net
+Message-ID: <0101018c975adf19-9f0c4180-6b95-4589-9203-674d662cf7d7-000000@us-west-2.amazonses.com>
+From: ECRES 2024 <info@ecres.net>
+To: lorenz@mpi-inf.mpg.de
+Subject: =?windows-1254?Q?The_Best_Renewable_Energy_Conference_(ECRES),_Mallorca_/_Spain_-Deadline_extended?=
+Date: Sat, 23 Dec 2023 15:46:04 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="22b620b758d2d41c458215890017f1ec"
+Feedback-ID: 1.us-west-2.Y7KQd1F+goZOdcY651gKiPR50PhgPfVKNbASpK6vg0w=:AmazonSES
+X-SES-Outgoing: 2023.12.23-54.240.27.10
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 3.2 (+++)
+X-RSPAMD-Report: Action: no action
+ Symbol: RWL_MAILSPIKE_EXCELLENT(-0.40)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: PHISHING(2.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ONCE_RECEIVED(0.10)
+ Symbol: ASN(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: SUBJ_EXCESS_QP(1.20)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: MPI_APONL_SENDER(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Message-ID: 0101018c975adf19-9f0c4180-6b95-4589-9203-674d662cf7d7-000000@us-west-2.amazonses.com
+X-RSPAMD-Bar: +++
+X-Spam-MPI-Report: Content analysis details:
+ *  0.0 RCVD_IN_MSPIKE_H5 RBL: Excellent reputation (+5)
+ *      [54.240.27.10 listed in wl.mailspike.net]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [54.240.27.10 listed in list.dnswl.org]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.2 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.0 HTML_FONT_SIZE_LARGE BODY: HTML font size is large
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 T_SCC_BODY_TEXT_LINE No description available.
+ *  0.0 T_KAM_HTML_FONT_INVALID Test for Invalidly Named or Formatted Colors
+ *       in HTML
+ -------------------------------------------------------------------------------
+ * -1.7 Total Score
+X-Spam-MPI-Level: [BBB]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  PHISHING  TO_DN_NONE  MIME_GOOD  NEURAL_HAM  R_SPF_ALLOW  ONCE_RECEIVED  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  SUBJ_EXCESS_QP  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  URI_COUNT_ODD  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  DWL_DNSWL_NONE  
+    [H] RCVD_IN_MSPIKE_H5 RCVD_IN_DNSWL_NONE DKIM_SIGNED DKIM_VALID DKIM_VALID_AU RCVD_IN_MSPIKE_WL BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS HTML_FONT_SIZE_LARGE HTML_MESSAGE T_SCC_BODY_TEXT_LINE T_KAM_HTML_FONT_INVALID 
+X-MPI-Decontamination: 706D69F44C3E3454726A5DB28790E4E1A320B598
+X-TUID: 4RzIL46JPJc9
+
+--22b620b758d2d41c458215890017f1ec
+Content-Type: text/plain;
+	charset="windows-1254"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+
+
+
+=A0=A0=A0=A0=A0 =A0=A0=A0=A0=A0
+
+9. EUROPEAN CONFERENCE ON RENEWABLE ENERGY SYSTEMS - ECRES
+
+WHO WANTS TO MAKE BOTH=A0CONFERENCE PROCEEDINGS
+
+AND=A0JOURNAL PUBLICATION INDEXED IN SCI, E-SCI AND SCOPUS?=A0
+
+21-23=A0APRIL 2021
+
+www.ecres.net=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0ISTANBUL=
+ / TURKEY
+
+
+
+Dear Colleague,
+
+Account:=A0projenia.net@gmail.com
+
+=A0
+
+We would like to invite you to submit a paper to=A09. European Conference =
+on=20
+Renewable Energy Systems (ECRES).=A0ECRES will be in a hybrid form =
+including=20
+remote and physical presentation opportunities.=A0The event is going to be =
+organized=20
+in Istanbul/Turkey under the technical sponsorship of=A0many international =
+institutions.=20
+The conference is highly international with the participants from all =
+continents=20
+and almost 30 countries=2E
+
+=A0
+
+The=A0submission deadline and special and regular issue journals can be =
+seen=20
+in=A0ecres.net.=A0=A0CLICK FOR PAPER SUBMISSION
+
+=A0
+
+All accepted papers will be published in a special Conference =
+Proceedings=A0under=20
+a specific=A0ISBN.=A0Besides,=A0the extended versions will be delivered to =
+reputable=20
+journals=A0indexed in=A0SCI, E-SCI, SCOPUS, and EBSCO.=A0You can check our =
+previous=20
+journal publications from=A0www.ecres.net=A0.=A0Please note that the =
+official journal=20
+of the event, Journal of Energy Systems (=A0dergipark.org.tr/jes=A0) is =
+also=A0indexed=A0in=20
+SCOPUS.=A0=A0=A0
+
+=A0
+
+All the accepted=A0and presented papers will be directed to the journals =
+for=20
+peer-review process. You can check=A0our earlier published special issues =
+from=20
+past events page=2E
+
+=A0
+
+Special session organizers who have possible regular authors =
+can=A0=A0directly=20
+write to Prof. Dr.=A0E. Kurt (=A0ekurt52tr@yahoo.com=A0) to organize a =
+special session.=20
+Each special session=A0consists of=A0at least 5 registered =
+authors.=A0=A0=A0
+
+=A0
+
+Please feel free to circulate this message among your friends. We would =
+like=20
+to send our greetings and looking forward to seeing you in =
+Istanbul.Organizing=20
+Committee of ECRES
+
+
+=A0
+
+
+
+
+Contact Details:
+E-mail:=A0ecresinfo@gmail.com
+Web:=A0www.ecres.net
+
+If you would like to unsubscribe please=A0click here=A0.
+
+--22b620b758d2d41c458215890017f1ec
+Content-Type: text/html;
+	charset="windows-1254"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta content=3D"text/html; charset=3D" http-equiv=3D"content-type">
+</head>
+<body style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Tahoma, Tahoma">
+<p>
+<table cellSpacing=3D0 cellPadding=3D0 width=3D657 align=3Dcenter border=3D=
+0 style=3D"HEIGHT: 1188px; WIDTH: 657px" bgColor=3Dwhite>
+ =20
+  <tr>
+    <td=20
+    style=3D"FONT-FAMILY: Roboto, RobotoDraft, Helvetica, Arial, sans-serif=
+; MARGIN: 0px">
+      <table style=3D"WIDTH: 100%" cellSpacing=3D0 cellPadding=3D0 width=3D=
+"100%"=20
+      bgColor=3D#ffffff border=3D0>
+       =20
+        <tr>
+          <td=20
+          style=3D"FONT-FAMILY: Roboto, RobotoDraft, Helvetica, Arial, sans=
+-serif; MARGIN: 0px">
+            <table style=3D"WIDTH: 650px; BORDER-BOTTOM: rgb(0,0,0) 1px sol=
+id"=20
+            cellSpacing=3D0 cellPadding=3D0 width=3D"100%" bgColor=3Dwhite =
+border=3D0>
+             =20
+              <tr>
+                <td=20
+                style=3D"FONT-FAMILY: Roboto, RobotoDraft, Helvetica, Arial=
+, sans-serif; MARGIN: 0px"><font=20
+                  color=3D#0000ff size=3D5>
+                  <p align=3Dcenter>&nbsp;</p>
+                  <p align=3Dcenter>
+                  <table style=3D"HEIGHT: 129px; WIDTH: 600px" height=3D129=
+=20
+                  cellSpacing=3D0 cellPadding=3D1 width=3D600=20
+                    border=3D0>
+                    <tr>
+                      <td><img border=3D0=20
+                        alt=3D"" src=3D"https://www.ecres.net/ecres.jpg"></=
+td>
+                      <td>
+                        <p align=3Dcenter><strong><font color=3D#0000ff siz=
+e=3D6=20
+                        face=3D"Bahnschrift Condensed">12. EUROPEAN CONFERE=
+NCE ON=20
+                        <br>RENEWABLE ENERGY SYSTEMS<br><font=20
+                        color=3D#008000>(ECRES=20
+                    2024)</font></font></strong></p></td></tr></table></p>
+                  <p align=3Dcenter><strong><font color=3D#ff0000=20
+                 > <font=20
+                  face=3D"Bahnschrift Condensed"><font size=3D4>WHO WANTS T=
+O MAKE BOTH<span>&nbsp;</span></font></font><font=20
+                  color=3D#000000=20
+                  face=3D"Bahnschrift Condensed"=20
+                  size=3D4>CONFERENCE=20
+                  PROCEEDINGS<br>=20
+                  </font></font></strong><font face=3D"Bell MT"><strong><fo=
+nt=20
+                  color=3D#ff0000=20
+                  ><font=20
+                  face=3D"Bahnschrift Condensed"><font size=3D4>AND<span>&n=
+bsp;</span></font></font></font></strong><font=20
+                  color=3D#ff0000><strong><font size=3D4><font color=3D#000=
+000=20
+                  face=3D"Bahnschrift Condensed">JOURNAL PUBLICATION INDEXE=
+D IN=20
+                  SCI, E-SCI AND=20
+                  SCOPUS?</font></font></strong>&nbsp;</font></font></p>
+                  <p align=3Dcenter><font color=3D#008000 size=3D4=20
+                  face=3D"Bahnschrift Condensed"=20
+                 ><strong>16-17&nbsp;MAY=20
+                  2024<br>Mallorca&nbsp;- Spain</strong></font></p>
+                  <p align=3Dcenter><strong><font size=3D4=20
+                  face=3D"Bahnschrift Condensed">(Physical &amp; Online=20
+                  Participation)</font></strong></p>
+                  <p align=3Dcenter><strong><font color=3D#0000ff><a=20
+                  style=3D"COLOR: rgb(17,85,204)" href=3D"http://rkqm6jh8.r=
+.us-west-2.awstrack.me/L0/http:%2F%2Fwww.ecres.net/1/0101018c975adf19-9f0c4=
+180-6b95-4589-9203-674d662cf7d7-000000/DuIoEYB2p3okDla9QwdmTg-gEr8=3D354"=
+=20
+                  target=3D"_blank"><font=20
+                  color=3D#800080 size=3D5=20
+                  face=3D"Bahnschrift Condensed">www.ecres.net</font></a></=
+font></strong></p></font></td></tr></table>
+            <p>&nbsp;</p></td></tr>
+        <tr>
+          <td=20
+          style=3D"FONT-FAMILY: Roboto, RobotoDraft, Helvetica, Arial, sans=
+-serif; MARGIN: 0px"=20
+          bgColor=3D#ffffff>
+            <table style=3D"WIDTH: 100%" cellSpacing=3D0 cellPadding=3D30=
+=20
+            width=3D"100%" bgColor=3D#ffffff border=3D1>
+             =20
+              <tr>
+                <td=20
+                style=3D"FONT-FAMILY: Roboto, RobotoDraft, Helvetica, Arial=
+, sans-serif; MARGIN: 0px">
+                  <p><font color=3D#800080 size=3D4 face=3D"Bahnschrift Con=
+densed">Dear=20
+                  Colleague,</font></p>
+                  <p><font face=3D"Bahnschrift Condensed"><strong><a=20
+                  href=3D"http://rkqm6jh8.r.us-west-2.awstrack.me/L0/http:%=
+2F%2Fwww.ecer.org%2Fmail%2Fmail%2Funsubscribe%3Fp=3Dlorenz@mpi-inf.mpg.de/1=
+/0101018c975adf19-9f0c4180-6b95-4589-9203-674d662cf7d7-000000/Pwev6ziKxS9wl=
+NLJMT5m2MBi72c=3D354">Click&nbsp;here&nbsp;to=20
+                  report unrequested email and=20
+                  unsubscribe.</a></strong></font></p>
+                  <p><font=20
+                  style=3D"LINE-HEIGHT: 19px"=20
+                  face=3D"Bahnschrift Condensed"><em=20
+                  style=3D"FONT-WEIGHT: 400; FONT-STYLE: normal; LINE-HEIGH=
+T: 19px"><strong=20
+                  style=3D"FONT-WEIGHT: 400; FONT-STYLE: normal; LINE-HEIGH=
+T: 19px">Account:=20
+                  lorenz@mpi-inf.mpg.de</strong></em></font></p>
+                  <p><font=20
+                  style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font style=3D"LINE-HEIGHT: 1=
+9px"=20
+                  face=3D"Bahnschrift Condensed"=20
+                 ><font=20
+                  color=3D#ff0000>Due to many requests, the paper submissio=
+n=20
+                  deadline has been extended to 10 January=20
+                  2024</font>     =20
+                         =20
+                      =20
+                         =20
+                      =20
+                  </font></font></font></p>
+                  <p><font style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font style=3D"LINE-HEIGHT: 1=
+9px"=20
+                  face=3D"Bahnschrift Condensed">We would like to invite yo=
+u to submit a paper to&nbsp;12.=20
+                  European Conference on Renewable Energy Systems (ECRES=20
+                  2024).<span>&nbsp;</span><strong><font color=3D#008000>EC=
+RES 2024 will be=20
+                  held hybrid mode, the participants can present their pape=
+rs physically or=20
+                  online.</font></strong> The event is going to be organize=
+d in=20
+                  Mallorca/Spain under&nbsp;the technical sponsorship=20
+                  of&nbsp;many international institutions. The conference i=
+s=20
+                  highly international with the participants from all conti=
+nents=20
+                  and&nbsp;more than&nbsp;50 countries.</font></font></font=
+></p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font style=3D"LINE-HEIGHT: 1=
+9px"=20
+                  size=3D3=20
+                  face=3D"Bahnschrift Condensed"><strong></strong></font></=
+font></font>&nbsp;</p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font style=3D"LINE-HEIGHT: 1=
+9px"=20
+                  ><font size=3D3><font=20
+                  face=3D"Bahnschrift Condensed"><strong>The&nbsp;submissio=
+n deadline and special and=20
+                  regular issue journals can be seen in<span>&nbsp;<a=20
+                  href=3D"https://rkqm6jh8.r.us-west-2.awstrack.me/L0/https=
+:%2F%2Fwww.ecres.net/1/0101018c975adf19-9f0c4180-6b95-4589-9203-674d662cf7d=
+7-000000/nBAstkOC7lsWB0wR8y_jGR3g3C4=3D354 ">www.ecres.net</a></span></stro=
+ng></font></font></font></font></font></p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font style=3D"LINE-HEIGHT: 1=
+9px"=20
+                  size=3D3=20
+                  face=3D"Bahnschrift Condensed"><span></span></font></font=
+></font>&nbsp;</p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><span><span=20
+                  style=3D"FONT-SIZE: 16px; FONT-FAMILY: Calibri, Helvetica=
+, sans-serif; WHITE-SPACE: normal; WORD-SPACING: 0px; TEXT-TRANSFORM: none;=
+ FLOAT: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: normal; ORPH=
+ANS: 2; WIDOWS: 2; DISPLAY: inline !important; LETTER-SPACING: normal; BACK=
+GROUND-COLOR: rgb(255,255,255); TEXT-INDENT: 0px; font-variant-ligatures: n=
+ormal; font-variant-caps: normal; -webkit-text-stroke-width: 0px; text-deco=
+ration-thickness: initial; text-decoration-style: initial; text-decoration-=
+color: initial"></span></span></font></font></font><font=20
+                  style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font style=3D"LINE-HEIGHT: 1=
+9px"=20
+                  size=3D3=20
+                  face=3D"Bahnschrift Condensed"><span></span></font></font=
+></font>&nbsp;</p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"=20
+                  align=3Dcenter><font style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font style=3D"LINE-HEIGHT: 1=
+9px"=20
+                  size=3D3><span></span></font></font></font><font=20
+                  style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font style=3D"LINE-HEIGHT: 1=
+9px"><font=20
+                  size=3D4=20
+                 ><font=20
+                  face=3D"Bahnschrift Condensed"><a=20
+                  href=3D"https://rkqm6jh8.r.us-west-2.awstrack.me/L0/https=
+:%2F%2Fcmt3.research.microsoft.com%2FECRES2024/1/0101018c975adf19-9f0c4180-=
+6b95-4589-9203-674d662cf7d7-000000/NMj6_RwiFiQG-8-hMXsW0UJCXI4=3D354">CLICK=
+ FOR=20
+                  PAPER SUBMISSION</a><a=20
+                  href=3D"https://rkqm6jh8.r.us-west-2.awstrack.me/L0/https=
+:%2F%2Fcmt3.research.microsoft.com%2FECRES2023/1/0101018c975adf19-9f0c4180-=
+6b95-4589-9203-674d662cf7d7-000000/li-4ka7Zn541Fw3rvTvH4k39vaA=3D354">  =20
+                  </font></a><font face=3D"Bahnschrift Condensed">=20
+                  </font>  =20
+                  </font></font></font></font></p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  size=3D4><font size=3D3 face=3D"Bahnschrift Condensed"=20
+                 ><strong=20
+                  style=3D"FONT-WEIGHT: 400; FONT-STYLE: normal; LINE-HEIGH=
+T: 19px"></strong></font></font>&nbsp;</p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font size=3D3><font=20
+                  face=3D"Bahnschrift Condensed"><strong=20
+                  style=3D"FONT-WEIGHT: 400; FONT-STYLE: normal; LINE-HEIGH=
+T: 19px">All=20
+                  accepted papers will be published in a special Conference=
+=20
+                  Proceedings&nbsp;under a=20
+                  specific&nbsp;ISBN.</strong><span>&nbsp;</span>Besides,&n=
+bsp;the=20
+                  extended versions will be delivered to reputable=20
+                  journals<span>&nbsp;</span><strong>indexed=20
+                  in</strong><span>&nbsp;</span><strong=20
+                  style=3D"FONT-WEIGHT: 400; FONT-STYLE: normal; LINE-HEIGH=
+T: 19px"><strong>SCI,=20
+                  E-SCI, SCOPUS, and EBSCO.</strong><span>&nbsp;</span>You =
+can=20
+                  check our previous journal publications=20
+                  from<span>&nbsp;</span><font=20
+                  color=3D#0000ff>ecres.net</font><span>&nbsp;</span></stro=
+ng>.<span>&nbsp;</span><strong><font=20
+                  color=3D#008040>Please note that the official journal of =
+the=20
+                  event, Journal of Energy Systems (<span>&nbsp;</span><fon=
+t=20
+                  color=3D#0000ff>dergipark.org.tr/jes</font><span>&nbsp;</=
+span>)=20
+                  is also&nbsp;indexed&nbsp;in=20
+                  SCOPUS.</font><span>&nbsp;</span>&nbsp;&nbsp;</strong></f=
+ont></font></p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  size=3D+0><font size=3D3><font=20
+                  size=3D+0=20
+                  face=3D"Bahnschrift Condensed"=20
+                 ></font></font></font>&nbsp;</p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  size=3D+0><font size=3D3><font=20
+                  face=3D"Bahnschrift Condensed"><font size=3D+0><strong>Al=
+l the accepted&nbsp;and=20
+                  presented papers will be directed to the journals for=20
+                  peer-review process.</strong>  =20
+                          =20
+                    You can=20
+                  check</font><span>&nbsp;</span>our earlier published=20
+                  special issues from past events page.</font>   =20
+                      </font></font></p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  style=3D"LINE-HEIGHT: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font=20
+                  size=3D2 face=3D"Bahnschrift Condensed"=20
+                 ></font></font></font></font>&nbsp;</p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  style=3D"LINE-HEIGHT: 19px"><font size=3D+0><font size=3D=
++0><font=20
+                  size=3D3><font=20
+                  face=3D"Bahnschrift Condensed"><strong>Special session or=
+ganizers who have possible=20
+                  regular authors can&nbsp;</strong><span>&nbsp;</span>dire=
+ctly write to=20
+                  the conference chair,&nbsp;Prof. Dr.&nbsp;E. Kurt=20
+                  (<span>&nbsp;</span></font></font></font><a=20
+                  style=3D"COLOR: rgb(17,85,204)" target=3D_blank><font=20
+                  color=3D#000000 size=3D3=20
+                  face=3D"Bahnschrift Condensed"=20
+                 >ekurt52tr@yahoo.com</font></a><font=20
+                  size=3D3><font=20
+                  face=3D"Bahnschrift Condensed"><font size=3D+0><span>&nbs=
+p;</span>) to organize a=20
+                  special session. Each special session&nbsp;consists of&nb=
+sp;at=20
+                  least 5 registered=20
+                  authors.&nbsp;</font><span>&nbsp;</span></font></font></f=
+ont><font=20
+                  size=3D3 face=3D"Bahnschrift Condensed"=20
+                 >&nbsp;</font></font></p><span=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; FLOAT: none; COLOR: rgb(0,0,0); TEXT-A=
+LIGN: left; FONT: 400 12px/14px Geneva, Arial, Helvetica, sans-serif; DISPL=
+AY: inline !important; LETTER-SPACING: normal; BACKGROUND-COLOR: transparen=
+t; TEXT-INDENT: 0px"></span>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  style=3D"LINE-HEIGHT: 19px" size=3D3=20
+                  face=3D"Bahnschrift Condensed"=20
+                 ></font>&nbsp;</p>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"><font=20
+                  size=3D+0><font size=3D3><font=20
+                  face=3D"Bahnschrift Condensed"><font style=3D"LINE-HEIGHT=
+: 19px"=20
+                  color=3D#0000ff><font size=3D+0><font color=3D#000000>Ple=
+ase feel free to circulate this=20
+                  message among your friends. See you in Mallorca, the holi=
+day=20
+                  center of=20
+                  Europe.<br>      =20
+                            =20
+                       =20
+                  </font></font></font></font></font></font></p>
+                  <p><font size=3D+0><font size=3D3><font=20
+                  face=3D"Bahnschrift Condensed"><font style=3D"LINE-HEIGHT=
+: 19px"=20
+                  color=3D#0000ff><font size=3D+0><font color=3D#000000>Pap=
+er submission=20
+                  deadline:&nbsp;<strong><font color=3D#0000ff>10&nbsp;Janu=
+ary=20
+                  2024</font></strong></font></font></font></font></font></=
+font><font size=3D+0><font size=3D3><font=20
+                  face=3D"Bahnschrift Condensed"><font style=3D"LINE-HEIGHT=
+: 19px"=20
+                  color=3D#0000ff><font size=3D+0><font color=3D#000000></p=
+>
+                  <p=20
+                  style=3D"TEXT-DECORATION: none; WHITE-SPACE: normal; WORD=
+-SPACING: 0px; TEXT-TRANSFORM: none; COLOR: rgb(0,0,0); PADDING-BOTTOM: 0px=
+; TEXT-ALIGN: left; PADDING-TOP: 0px; FONT: 400 12px/14px Geneva, Arial, He=
+lvetica, sans-serif; PADDING-LEFT: 0px; MARGIN: 0px; DISPLAY: block; LETTER=
+-SPACING: normal; PADDING-RIGHT: 0px; BACKGROUND-COLOR: transparent; TEXT-I=
+NDENT: 0px"></font></font></font><em=20
+                  style=3D"FONT-WEIGHT: 400; FONT-STYLE: normal; LINE-HEIGH=
+T: 14px"><font=20
+                  style=3D"LINE-HEIGHT: 19px" color=3D#800080 size=3D3 face=
+=3D"Bahnschrift Condensed"=20
+                 >Organizing Committee=20
+                  of ECRES</font></em></font></font></font></p>
+                  <br>
+                  <img alt=3D"" src=3D"https://ecres.net/images/mallorca.jp=
+g">&nbsp;
+                 =20
+                 =20
+                 =20
+                  </td></tr>
+              <tr>
+                <td=20
+                style=3D"FONT-FAMILY: Roboto, RobotoDraft, Helvetica, Arial=
+, sans-serif; MARGIN: 0px">
+                  <p align=3Dcenter>
+                  <table style=3D"WIDTH: 590px" cellSpacing=3D0 cellPadding=
+=3D0=20
+                  width=3D590 align=3Dcenter bgColor=3Dwhite border=3D0>
+                   =20
+                    <tr>
+                      <td=20
+                      style=3D"FONT-FAMILY: Roboto, RobotoDraft, Helvetica,=
+ Arial, sans-serif; MARGIN: 0px"=20
+                      vAlign=3Dtop>
+                        <p align=3Dleft><br></p>
+                        <p align=3Dleft><font color=3D#000000><font size=3D=
+4><font=20
+                        face=3D"Bahnschrift Condensed">Contact=20
+                        Details:<br>E-mail:<span>&nbsp;</span></font></font=
+><a=20
+                        style=3D"COLOR: rgb(17,85,204)" target=3D_blank><fo=
+nt size=3D4=20
+                        face=3D"Bahnschrift Condensed"=20
+                        color=3D#0000ff>ecresinfo@gmail.com</font></a><br><=
+font size=3D4=20
+                        > <font=20
+                        face=3D"Bahnschrift Condensed">Web:<span>&nbsp;</sp=
+an></font><font=20
+                        color=3D#0000ff><font=20
+                        face=3D"Bahnschrift Condensed">ecres.net<br><font=
+=20
+                        color=3D#000000 size=3D2> Projenia R&amp;D, Erciyes=
+ TGB=20
+                        No:67/10 Kayseri,=20
+                        TR</font></font></font></font></font></p>
+                        <p align=3Dleft><font color=3D#000000><font size=3D=
++0><font=20
+                        size=3D4 face=3D"Bahnschrift Condensed">
+                        If you don't want to receive these emails in the fu=
+ture, please=20
+<a href=3D"http://rkqm6jh8.r.us-west-2.awstrack.me/L0/http:%2F%2Fwww.ecer.o=
+rg%2Fmail%2Fmail%2Funsubscribe%3Fp=3Dlorenz@mpi-inf.mpg.de/2/0101018c975adf=
+19-9f0c4180-6b95-4589-9203-674d662cf7d7-000000/9mIizBWn-S4WJzPXx4n7JurLGC4=
+=3D354">unsubscribe</a>.<br></span></font><a=20
+                        title=3Dmailto:unscribe.conference@gmail.com=20
+                        style=3D"COLOR: rgb(17,85,204)"=20
+                        target=3D_blank><span>&nbsp;</span></a><font size=
+=3D4=20
+                        face=3D"Bahnschrift Condensed">.</font></font></fon=
+t></p></td></tr></table></p></td></tr></table></td></tr>
+        <tr>
+          <td=20
+          style=3D"FONT-FAMILY: Roboto, RobotoDraft, Helvetica, Arial, sans=
+-serif; MARGIN: 0px"></td></tr></table></td></tr></table></td></tr></p>
+<img alt=3D"" src=3D"https://rkqm6jh8.r.us-west-2.awstrack.me/I0/0101018c97=
+5adf19-9f0c4180-6b95-4589-9203-674d662cf7d7-000000/WfjKOxa5Ic3LEKBu9ODf8cC6=
+S0A=3D354" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+
+--22b620b758d2d41c458215890017f1ec--

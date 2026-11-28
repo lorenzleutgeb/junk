@@ -1,0 +1,203 @@
+Return-Path: <monica@mail-cbl.net>
+Delivered-To: lorenz
+Received: from zak ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id YPOPHNf6KmoloxkAQ6f/oA:P1
+	(envelope-from <monica@mail-cbl.net>)
+	for <lorenz>; Thu, 11 Jun 2026 20:13:43 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id YPOPHNf6KmoloxkAQ6f/oA
+	(envelope-from <monica@mail-cbl.net>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Thu, 11 Jun 2026 20:13:43 +0200
+Received: from s4447.infoallsend.com ([192.51.188.155]:38145)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <monica@mail-cbl.net>) 
+	with esmtps (TLS1.2:ECDHE_X25519__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wXjuN-00000008ki3-2RdI
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 11 Jun 2026 20:13:43 +0200
+X-Notes-Item: [BBBBBBBBBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MID_RHS_MATCH_FROM  MPI_BODY_RCPTEMAIL  MIME_HTML_ONLY  R_SPF_ALLOW  ASN  MISSING_XM_UA  CT_EXTRA_SEMI  NEURAL_SPAM  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  HAS_X_PRIO_THREE  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  TO_DN_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  DMARC_POLICY_ALLOW  RBL_VIRUSFREE_BOTNET  DBL_SPAM  GREYLIST  FUZZY_RATELIMITED  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  HAS_REPLYTO  BAYES_SPAM                                    
+    [/] URIBL_DBL_SPAM DKIM_VALID_EF DKIM_VALID_AU DKIM_SIGNED DKIM_VALID BAYES_00 MIME_HTML_ONLY HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=m; d=mail-cbl.net;
+ h=Date:To:From:Reply-to:Subject:Message-ID:List-Unsubscribe:MIME-Version:
+ Content-Type:Content-Transfer-Encoding; i=monica@mail-cbl.net;
+ bh=dBsZZfLOzhODndeFhtSyyhiumuIllmxDNywjsIYhVn8=;
+ b=Bh0UwiBRVUbIErZCTz0Ws+aQRRnbhcX5YcmDzEz/TCoKLCvBGMPJB7WX5EtLNmCz9AgjbUuX7trI
+   SgbsfiWjCqqFsuK/YPiNyIXS8iO/uhnUG56Xx5U70FI8CzIxkbw+onkQc3wpwULLKo6nIdGsnbIK
+   n/sijFZIoL5/JQlNcWs=
+Received: by s4447.infoallsend.com for <lorenz@mpi-inf.mpg.de>; Fri, 12 Jun 2026 02:03:30 +0800 (envelope-from <monica@mail-cbl.net>)
+Date: Fri, 12 Jun 2026 02:03:30 +0800
+To: Scientist <lorenz@mpi-inf.mpg.de>
+From: Creative Biolabs <monica@mail-cbl.net>
+Reply-to: Creative Biolabs <support@cbl-forward.net>
+Subject: From microbiome signals to testable MOA hypotheses
+Message-ID: <20260612id27350.2585614@mail-cbl.net>
+X-Priority: 3
+List-Unsubscribe: <mailto: support@cbl-forward.net?subject=unsubscribe>
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8;
+Content-Transfer-Encoding: quoted-printable
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 14.7 (++++++++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: MPI_BODY_RCPTEMAIL(0.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: CT_EXTRA_SEMI(1.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: HAS_X_PRIO_THREE(0.00)
+ Symbol: REPLYTO_DN_EQ_FROM_DN(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: RBL_VIRUSFREE_BOTNET(2.00)
+ Symbol: DBL_SPAM(6.50)
+ Symbol: GREYLIST(0.00)
+ Symbol: FUZZY_RATELIMITED(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(4.89)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: MPI_BODY_RCPTEMAIL(0.00); recipient address in body
+ X-Symbol: MIME_HTML_ONLY(0.20); Message has only an HTML part
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:192.51.188.0/24]
+ X-Symbol: ASN(0.00) [asn:205960, ipnet:192.51.188.0/24, country:HK]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: CT_EXTRA_SEMI(1.00); Content-Type header ends with a semi-colon
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [mail-cbl.net:+]
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: HAS_X_PRIO_THREE(0.00); Message has X-Priority header set to 3 or 4 [3]
+ X-Symbol: REPLYTO_DN_EQ_FROM_DN(0.00); Reply-To display name matches From
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [mail-cbl.net:s=m]
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [mail-cbl.net, quarantine]
+ X-Symbol: RBL_VIRUSFREE_BOTNET(2.00); From address is listed in virusfree.cz BL [192.51.188.155:from]
+ X-Symbol: DBL_SPAM(6.50); A domain in the message is listed in Spamhaus DBL as spam [mail-cbl.net:from_smtp, mail-cbl.net:mid, mail-cbl.net:dkim, mail-cbl.net:from_mime]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: FUZZY_RATELIMITED(0.00); Fuzzy rate limit is reached [rspamd.com]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:~]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [support@cbl-forward.net]
+ X-Symbol: BAYES_SPAM(4.89); Message probably spam, probability:  [99.49%]
+ Message-ID: 20260612id27350.2585614@mail-cbl.net
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: ++++++++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ *  2.5 URIBL_DBL_SPAM Contains a spam URL listed in the Spamhaus DBL
+ *      blocklist
+ *      [URI: mail-cbl.net]
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * 00.5 Total Score
+X-Spam-MPI-Level: [BBBBBBBBBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MID_RHS_MATCH_FROM  MPI_BODY_RCPTEMAIL  MIME_HTML_ONLY  R_SPF_ALLOW  ASN  MISSING_XM_UA  CT_EXTRA_SEMI  NEURAL_SPAM  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  HAS_X_PRIO_THREE  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  TO_DN_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  DMARC_POLICY_ALLOW  RBL_VIRUSFREE_BOTNET  DBL_SPAM  GREYLIST  FUZZY_RATELIMITED  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  HAS_REPLYTO  BAYES_SPAM                                    
+    [/] URIBL_DBL_SPAM DKIM_VALID_EF DKIM_VALID_AU DKIM_SIGNED DKIM_VALID BAYES_00 MIME_HTML_ONLY HTML_MESSAGE 
+X-MPI-Decontamination: B4D2EF8A7C3C6CC18A102D65C9EC4AAB0FF942CA
+X-TUID: BDTF0xv9gKMA
+
+
+<html><head></head><body data-new-gr-c-s-check-loaded=3D"14.1290.0" data-gr=
+-ext-installed=3D"">=0A=0A=0A<meta charset=3D"UTF-8">=0A<meta name=3D"viewp=
+ort" content=3D"width=3Ddevice-width, initial-scale=3D1.0">=0A<meta http-eq=
+uiv=3D"X-UA-Compatible" content=3D"ie=3Dedge">=0A<title>Subject: Re: From m=
+icrobiome signals to testable MOA hypotheses</title>=0A=0A=0A<table class=
+=3D"table1" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-=
+family: Arial,Helvetica,sans-serif !important;margin:auto;margin:0 0 20px;f=
+ont-size:12px;line-height:22.5px;color:#444;">=0A    <tbody>=0A        <tr>=
+=0A            <td style=3D"font-family:inherit !important;">=0A=0A        =
+        <p style=3D"margin: 12px 0;">=0A                    Dear Researcher=
+,=0A                </p>=0A                <p style=3D"margin: 12px 0;">=0A=
+                    I wanted to follow up on functional and MOA prioritizat=
+ion. Before launching larger wet-lab screens, it can be useful to examine w=
+hether candidate strains have plausible target, metabolite, or pathway link=
+s that fit the project hypothesis.=0A                </p>=0A               =
+ <p style=3D"margin: 12px 0;">=0A                    Creative Biolabs can h=
+elp teams <b><a href=3D"http://www.goviewsite.com/do.php?a=3DMjU4NTYxNDssMj=
+czNTA=3D&do=3Dc&url=3DuiaHR0cHM6Ly9saXZlLWJpb3RoZXJhcGV1dGljLmJpb2xhYnNhbnR=
+pYm9keS5jb20vYWktdGFyZ2V0LW1vYS1wcmVkaWN0aW9uLWRydWctZGlzY292ZXJ5Lmh0bQ=3D=
+=3D" target=3D"_blank" style=3D"color:#6DB12E">predict potential targets an=
+d mechanisms</a></b>, with optional connection to downstream assay planning=
+. Would it be helpful to suggest a data-to-hypothesis module for your curre=
+nt candidate set?=0A                </p>=0A=0A                <p style=3D"m=
+argin: 12px 0;">=0A                    Best regards,=0A                </p>=
+=0A                <p style=3D"margin: 12px 0;">=0A                    <str=
+ong>Monica Cole, Ph.D.</strong>=0A                </p>=0A                <p=
+ style=3D"margin-bottom: 15px;margin-top: 12px;">=0A                    <st=
+rong>Creative Biolabs</strong>=0A                    <br>=0A               =
+     <strong>Tel:</strong> <span>1-631-357-2254</span>=0A                  =
+  <br>=0A                    <strong>Email: </strong><a style=3D"color: #6D=
+B12E;" href=3D"mailto:info@biolabsantibody.com" target=3D"_blank">info@biol=
+absantibody.com</a>=0A                </p>=0A                <img src=3D"ht=
+tps://www.biolabsantibody.com/static/images/biolabs.com-1921x690-color.png"=
+ alt=3D"logo.png" width=3D"170">=0A            </td>=0A        </tr>=0A    =
+</tbody>=0A</table>=0A=0A</body><grammarly-desktop-integration data-grammar=
+ly-shadow-root=3D"true"></grammarly-desktop-integration></html><table  widt=
+h=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"font-f=
+amily:Arial, Helvetica, sans-serif; margin:auto; line-height:26px; color:#4=
+44444; background:#FFF; font-size:13px;">=0A   <tr>=0A      <td width=3D"10=
+0%" style=3D"border-bottom:1px solid #CCC;"> </td>=0A   </tr>=0A   <tr>  =
+=0A     <td valign=3D"top"><table cellpadding=3D"0" cellspacing=3D"0" align=
+=3D"center">=0A         <tr>=0A            <td height=3D"50" align=3D"cente=
+r">This email was sent to <span style=3D"color:#1572ab; font-weight:600;"><=
+a href=3D"#" style=3D"color:#1572ab; text-decoration:none;" target=3D"_blan=
+k">lorenz@mpi-inf.mpg.de</a></span></td>=0A         </tr>=0A         <tr>  =
+=0A         <td valign=3D"top" height=3D"30"><table cellpadding=3D"0" cells=
+pacing=3D"0" align=3D"center">=0A           <tr>=0A            <td align=3D=
+"center"  style=3D"text-decoration:underline; color:#1572ab;"><a href=3D"ht=
+tp://www.goviewsite.com/view.php?a=3DMjU4NTYxNDssMjczNTA=3D" style=3D"color=
+:#1572ab;" target=3D"_blank">view online </a></td>=0A            <td width=
+=3D"17"> </td>=0A            <td  align=3D"center" ><a href=3D"http://www.g=
+oviewsite.com/do.php?a=3DMjU4NTYxNDssMjczNTA=3D&do=3Da"style=3D"color:#1572=
+ab;" target=3D"_blank">unsubscribe from this list</a></td>=0A            <t=
+d width=3D"17"> </td>=0A            <td align=3D"center"><a href=3D"http://=
+www.goviewsite.com/do.php?a=3DMjU4NTYxNDssMjczNTA=3D&do=3Du" style=3D"color=
+:#1572ab;" target=3D"_blank">update subscription details</a></td>  =0A     =
+     </tr>=0A          </table></td>=0A          </tr>=0A         <tr>=0A  =
+         <td valign=3D"top" height=3D"50"><table cellpadding=3D"0" cellspac=
+ing=3D"0" align=3D"center">=0A             <tr>=0A               <td>Creati=
+ve Biolabs =C2=B7 SUITE 203, 17 Ramsey Road, Shirley, NY 11967, USA</td>=0A=
+             </tr>=0A           </table></td>=0A         </tr> =0A     </ta=
+ble></td>=0A   </tr>=0A</table><br><img src=3D"http://www.goviewsite.com/do=
+.php?a=3DMjU4NTYxNDssMjczNTA=3D&do=3Db"  border=3D0 width=3D"1" height=3D"0=
+">
+

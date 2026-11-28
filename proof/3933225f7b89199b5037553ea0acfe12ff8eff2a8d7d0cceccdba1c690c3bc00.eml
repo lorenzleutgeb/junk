@@ -1,0 +1,384 @@
+Return-Path: <info@chocofantasygroup.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id 0ER1EUlg62oGCQAAvAYmHA
+	(envelope-from <info@chocofantasygroup.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Wed, 04 Nov 2026 17:41:45 +0100
+X-Envelope-To: said@htlwienwest-alumni.at
+Received: from kol-pro.fastest-server.com (103.49.70.235)
+	by mizu2.migadu.com with ESMTPS id ea5aa54720e803af;
+	Wed, 04 Nov 2026 16:41:45 +0000
+X-Mizu-Trace-ID: ea5aa54720e803af
+Authentication-Results: mx13.migadu.com;
+	dkim=none;
+	spf=softfail (mx13.migadu.com: 103.49.70.235 is neither permitted nor denied by domain of info@chocofantasygroup.com) smtp.mailfrom=info@chocofantasygroup.com;
+	dmarc=none
+X-Migadu-Flow: FLOW_IN
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1793810502;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type;
+	bh=m083UBkonkwq4O/ajCIL63CpwXEn6JVjZuE/dDD9Ync=;
+	b=CrrAjxtLeDnwmmoCAMLC1O2UjzVlyIrvF6/vLdmtBwmxEie5gPCU2Yk/fHTSPW/k5ysdWN
+	W1q3j3+D288zOizUr36FP67xz2favtaLxoO3hI8knFkiI4BX8pYopgk44a3mRftpVmPyci
+	4mD+dQbqWWsObbdi/Hp93NckGuZhAhpAN0bUrI07jui6guW0+4IQrpB1XYOZN7c5NqDmOm
+	Q4XCvtIznMy66ESFW3bYR2G/OuQYrbllbaJvmdAF5AQmVef/0CBgQg0qKMz/gXlaRqJdGe
+	8nnJX6lFzejqgW/qrjdUCIDCtABXZ+YXjFB2fbbPWf4gIO0vwFv9IwnMJw70lQ==
+X-Spam-Score: 6.40
+X-Migadu-Country: IN
+X-Migadu-Queue-Id: ea5aa54720e803af
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=none;
+	spf=softfail (mx13.migadu.com: 103.49.70.235 is neither permitted nor denied by domain of info@chocofantasygroup.com) smtp.mailfrom=info@chocofantasygroup.com;
+	dmarc=none
+X-Migadu-Spam-Score: 6.40
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1793810502; a=rsa-sha256;
+	cv=none;
+	b=J/hvLTbQkYXlICIBkF+NTkCxB3GPEXyuymBFalXDAnjFkZuC4PtaVWmTbCoDmrpGqv2Kma
+	PSVl4AXCmIrQNjhIaakJS25D4kzKIVKWFSO62XkB16S+Muno/YbALjK2oG9Tl4dxZZnTwS
+	/uP4Rmsy3wce75BCLDpxYnqPrf90UZy9CuuGt9IFJ/5qcL91ycIEB1pAKrBuEpF+yP547s
+	yBe9QV296PvaTlKk4n+qft1xbpftF4l4YTjhKnTpfAW9XQbAjPVVPTL2rDKgoDPGEZeAkg
+	FKokHdnz4IH+wA6JJ6BR/A1bW5rg8UQREHPHl+A1xzuxn0q6hBO6Y8kZl1+oVg==
+Received: from [41.90.172.101] (port=1415 helo=217.60.241.31)
+	by kol-pro.fastest-server.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.1)
+	(envelope-from <info@chocofantasygroup.com>)
+	id 1xOe3G-00000003py2-0Yyl
+	for said@htlwienwest-alumni.at;
+	Wed, 04 Nov 2026 22:11:28 +0530
+Message-ID: <8cf4aece3afed4dffc531ab145e64c4603af4330@chocofantasygroup.com>
+From: WKO Regulatorik <info@chocofantasygroup.com>
+To: said@htlwienwest-alumni.at
+Subject: Neue Vorschriften: Jetzt verifizieren
+Date: Wed, 4 Nov 2026 16:41:18 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="a296df7480446e6043e9a06c18dd9183c785"
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - kol-pro.fastest-server.com
+X-AntiAbuse: Original Domain - htlwienwest-alumni.at
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - chocofantasygroup.com
+X-Get-Message-Sender-Via: kol-pro.fastest-server.com: authenticated_id: info@chocofantasygroup.com
+X-Authenticated-Sender: kol-pro.fastest-server.com: info@chocofantasygroup.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-TUID: ZqDyEebDAmj9
+
+--a296df7480446e6043e9a06c18dd9183c785
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+WKO
+
+Sicherheitsregeln 2026: Handlungsbedarf zur Vermeidung von Zugangsverlust
+
+Neue Sicherheitsvorschriften, die 2026 in Kraft treten, verlangen eine st=
+rengere Identit=C3=A4tspr=C3=BCfung. Konten mit veralteten oder unvollst=C3=
+=A4ndigen Angaben k=C3=B6nnen mit eingeschr=C3=A4nktem Zugang oder einer =
+vor=C3=BCbergehenden Sperre rechnen. Um Ihren Zugang sicher und unterbrec=
+hungsfrei zu halten, m=C3=BCssen Sie die Verifizierung jetzt abschlie=C3=9F=
+en.
+
+Was sich =C3=A4ndert: Diensteanbieter sind nun verpflichtet, eine st=C3=A4=
+rkere Authentifizierung und gepr=C3=BCfte Nutzerdaten durchzusetzen. Anme=
+ldungen ausschlie=C3=9Flich per Passwort, unbest=C3=A4tigte Kontaktdaten =
+sowie inaktive Konten unterliegen strengeren Kontrollen. Nutzer, die die =
+Verifizierung nicht abschlie=C3=9Fen, riskieren den Verlust ihres Zugangs=
+ ohne sofortige Wiederherstellungsm=C3=B6glichkeiten.
+
+Ablauf: 5. November 2026
+
+Bitte schlie=C3=9Fen Sie die Verifizierung bis zum 5. November 2026 ab, u=
+m Bu=C3=9Fgelder, Probleme oder sogar Zugangsverlust zu vermeiden.
+
+Weiter
+
+--a296df7480446e6043e9a06c18dd9183c785
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3Dund dir=3Dauto xmlns:o=3Durn:schemas-microsoft-com:office:of=
+fice xmlns:v=3Durn:schemas-microsoft-com:vml xmlns=3D"http://www.w3.org/1=
+999/xhtml"><head>
+  <!--[if !mso]><!-->
+  <meta http-equiv=3DX-UA-Compatible content=3D"IE=3Dedge">
+  <!--<![endif]-->
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+  <meta name=3Dviewport content=3D"width=3Ddevice-width, initial-scale=3D=
+1">
+  <style type=3D"text/css">
+    #outlook a {
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+
+    p {
+      display: block;
+      margin: 13px 0;
+    }
+
+  </style>
+  <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
+  <!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]-->
+  <!--[if !mso]><!-->
+  <link href=3D"https://fonts.googleapis.com/css?family=3DUbuntu:300,400,=
+500,700" rel=3Dstylesheet type=3D"text/css">
+  <style type=3D"text/css">
+    @import url(https://fonts.googleapis.com/css?family=3DUbuntu:300,400,=
+500,700);
+
+  </style>
+  <!--<![endif]-->
+  <style type=3D"text/css">
+    @media only screen and (min-width:480px) {
+      .mj-column-per-100 {
+        width: 100% !important;
+        max-width: 100%;
+      }
+    }
+
+  </style>
+  <style media=3D"screen and (min-width:480px)">
+    .moz-text-html .mj-column-per-100 {
+      width: 100% !important;
+      max-width: 100%;
+    }
+
+  </style>
+<meta name=3DGENERATOR content=3D"-[OUTLOOK_VER]-"></head>
+
+<body style=3D"word-spacing: normal; background-color: rgb(255, 255, 255)=
+;">
+  <div role=3Darticle lang=3Dund style=3D"background-color: rgb(255, 255,=
+ 255);" dir=3Dauto aria-roledescription=3Demail>
+    <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" class=3D"section-1-outlook" role=3D"presentation" s=
+tyle=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" ><tr><td style=3D=
+"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--=
+>
+    <div class=3Dsection-1 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 0px 24px 18px; text-align: center; font=
+-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:552px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 12px; fo=
+nt-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(255, 2=
+55, 255); line-height: 28px; font-family: Ubuntu, Helvetica, Arial, sans-=
+serif; font-size: 28px; font-weight: 700;"><span style=3D"padding: 6px 14=
+px; border-radius: 4px; color: rgb(255, 255, 255); display: inline-block;=
+ background-color: rgb(204, 0, 0);">WKO</span></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 36px; fo=
+nt-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(26, 26=
+, 26); line-height: 34px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 24px; font-weight: 500;">Sicherheitsregeln 2026: Handlungs=
+bedarf zur Vermeidung von Zugangsverlust</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 36px; fo=
+nt-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(26, 26=
+, 26); line-height: 36px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 24px; font-weight: 400;">Neue Sicherheitsvorschriften, die=
+ 2026 in Kraft treten, verlangen eine strengere Identit=C3=A4tspr=C3=BCfu=
+ng. Konten mit veralteten oder unvollst=C3=A4ndigen Angaben k=C3=B6nnen m=
+it eingeschr=C3=A4nktem Zugang oder einer vor=C3=BCbergehenden Sperre rec=
+hnen. Um Ihren Zugang sicher und unterbrechungsfrei zu halten, m=C3=BCsse=
+n Sie die Verifizierung jetzt abschlie=C3=9Fen.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px; font-size: =
+0px;">
+                        <div style=3D"text-align: left; color: rgb(26, 26=
+, 26); line-height: 36px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 24px; font-weight: 400;">Was sich =C3=A4ndert: Diensteanbi=
+eter sind nun verpflichtet, eine st=C3=A4rkere Authentifizierung und gepr=
+=C3=BCfte Nutzerdaten durchzusetzen. Anmeldungen ausschlie=C3=9Flich per =
+Passwort, unbest=C3=A4tigte Kontaktdaten sowie inaktive Konten unterliege=
+n strengeren Kontrollen. Nutzer, die die Verifizierung nicht abschlie=C3=9F=
+en, riskieren den Verlust ihres Zugangs ohne sofortige Wiederherstellungs=
+m=C3=B6glichkeiten.</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-3-outlook" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+    <div class=3Dsection-3 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 0px 24px 24px; text-align: center; font=
+-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:552px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 8px; fon=
+t-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(26, 26=
+, 26); line-height: 36px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 24px; font-weight: 700;">Ablauf: 5. November 2026</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px; font-size: =
+0px;">
+                        <div style=3D"text-align: left; color: rgb(26, 26=
+, 26); line-height: 36px; font-family: Ubuntu, Helvetica, Arial, sans-ser=
+if; font-size: 24px; font-weight: 400;">Bitte schlie=C3=9Fen Sie die Veri=
+fizierung bis zum 5. November 2026 ab, um Bu=C3=9Fgelder, Probleme oder s=
+ogar Zugangsverlust zu vermeiden.</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-2-outlook" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+    <div class=3Dsection-2 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 4px 24px 32px; text-align: center; font=
+-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:552px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px; font-size: =
+0px;">
+                        <table role=3Dpresentation style=3D"line-height: =
+100%; border-collapse: separate;" border=3D0 cellspacing=3D0 cellpadding=3D=
+0>
+                          <tbody>
+                            <tr>
+                              <td align=3Dcenter role=3Dpresentation vali=
+gn=3Dmiddle style=3D"background: rgb(0, 0, 0); border-radius: 32px; borde=
+r: currentColor; border-image: none; cursor: auto; mso-padding-alt: 14px =
+40px;" bgcolor=3D"#000000">
+                                <a style=3D"background: rgb(0, 0, 0); mar=
+gin: 0px; padding: 14px 40px; border-radius: 32px; color: rgb(255, 255, 2=
+55); text-transform: none; line-height: 120%; font-family: Ubuntu, Helvet=
+ica, Arial, sans-serif; font-size: 21px; font-weight: 700; text-decoratio=
+n: none; display: inline-block; mso-padding-alt: 0px;" href=3D"https://al=
+loy-jab-rv-jewel-azalea-9d7633e7.s3.ca-central-1.amazonaws.com/f7Ut0ta.ht=
+ml" target=3D_blank> Weiter </a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+  </div>
+
+
+
+</body></html>
+
+--a296df7480446e6043e9a06c18dd9183c785--

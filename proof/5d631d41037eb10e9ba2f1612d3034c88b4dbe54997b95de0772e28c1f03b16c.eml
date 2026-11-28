@@ -1,0 +1,140 @@
+Return-Path: <rau.adina1@infp.ro>
+Received: from sam.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id qPdQLT5CX2k/TS8A2bMhGA:P1
+	(envelope-from <rau.adina1@infp.ro>); Thu, 08 Jan 2026 06:35:58 +0100
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam.mpi-klsb.mpg.de with LMTPS
+	id qPdQLT5CX2k/TS8A2bMhGA
+	(envelope-from <rau.adina1@infp.ro>); Thu, 08 Jan 2026 06:35:58 +0100
+Received: from infp.infp.ro ([91.212.254.3]:60508)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <rau.adina1@infp.ro>) 
+	with esmtps (TLS1.2:ECDHE_SECP521R1__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.98.2) id 1vdigc-00000007RoB-2fTS;
+	Thu, 08 Jan 2026 06:35:58 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by infp.infp.ro (Postfix) with ESMTP id EA5F212177E;
+	Thu,  8 Jan 2026 07:22:51 +0200 (EET)
+X-Notes-Item: [BBBBBBBB]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  BAD_REP_POLICIES  TO_DN_ALL  RCVD_TLS_LAST  RECEIVED_HELO_LOCALHOST  MIME_GOOD  RCVD_COUNT_THREE  R_DKIM_ALLOW  MID_RHS_MATCH_FROM  HAS_WP_URI  FORGED_RECIPIENTS  GREYLIST  R_UNDISC_RCPT  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  RCPT_COUNT_ONE  ASN  MIME_TRACE  ARC_NA  BAYES_SPAM  DKIM_TRACE  Message: Try again later
+ 
+    [/] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_40 HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Filter: OpenDKIM Filter v2.11.0 infp.infp.ro EA5F212177E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=infp.ro; s=default;
+	t=1767849772; bh=lqxERt8N9zTEcQ/7plT/9o86sq9Z2THAbqJWIAClc9w=;
+	h=Date:From:To:Subject:From;
+	b=qx5EXBDzAi04IvHbqKiz96iuPdAxNcHAyD3wSfl4JQ0l8wgb0BMWDzq8qR2q0oXKd
+	 NKKuKtgL8sVbQd/Qh0WSsAX219R0MqF5n2f7btjDQa5YzNi95yccD8c0LDTFzzOWxn
+	 YtgiRJUu40zWlQAoA6cGJFRwZ5UCXWPiJXhq26wISgfVShbAerFHmMUyRVDRmsDZE2
+	 VVCaLx4kahwTBpcN+vW4TgUNILX0Ezultb560K18dm7JcrETYRIDdLReM9cVvLWCfl
+	 KOqSvaatFV+PM8RE0YOXpd7h8ieZjGR57AypF1xHilryaqioPWcFJsfsjwTCgq2DJK
+	 sFJkJnEBD9Mpg==
+Received: from infp.infp.ro ([127.0.0.1])
+	by localhost (infp.infp.ro [127.0.0.1]) (amavisd-new, port 10024)
+	with LMTP id drFFpKdI3E-M; Thu,  8 Jan 2026 07:22:50 +0200 (EET)
+Received: from webmail.infp.ro (localhost [127.0.0.1])
+	(Authenticated sender: rau.adina)
+	by infp.infp.ro (Postfix) with ESMTPA id 4478B12175F;
+	Thu,  8 Jan 2026 07:22:46 +0200 (EET)
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="=_a7ac71be71dd8fcefffba4c3d9d9ce3a"
+Date: Wed, 07 Jan 2026 21:22:46 -0800
+From: ADMIN <rau.adina1@infp.ro>
+To: undisclosed-recipients:;
+Subject: (Sicherheitsbedenken des Administrators) Aktualisieren Sie Ihr Konto
+Message-ID: <25669680d5b80a21e528c9fdee028452@infp.ro>
+X-Sender: rau.adina1@infp.ro
+User-Agent: Roundcube Webmail/1.0.2
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 8.7 (++++++++)
+X-RSPAMD-Report: Action: soft reject
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: RECEIVED_HELO_LOCALHOST(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: HAS_WP_URI(0.00)
+ Symbol: FORGED_RECIPIENTS(2.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: R_UNDISC_RCPT(3.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: BAYES_SPAM(3.69)
+ Symbol: DKIM_TRACE(0.00)
+ Message: Try again later
+ Message-ID: 25669680d5b80a21e528c9fdee028452@infp.ro
+X-RSPAMD-Bar: ++++++++
+X-RSPAMD-Greylisted: yes
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.0 BAYES_40 BODY: Bayes spam probability is 20 to 40%
+ *      [score: 0.3191]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -0.2 Total Score
+X-Spam-MPI-Level: [BBBBBBBB]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  BAD_REP_POLICIES  TO_DN_ALL  RCVD_TLS_LAST  RECEIVED_HELO_LOCALHOST  MIME_GOOD  RCVD_COUNT_THREE  R_DKIM_ALLOW  MID_RHS_MATCH_FROM  HAS_WP_URI  FORGED_RECIPIENTS  GREYLIST  R_UNDISC_RCPT  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  RCPT_COUNT_ONE  ASN  MIME_TRACE  ARC_NA  BAYES_SPAM  DKIM_TRACE  Message: Try again later
+ 
+    [/] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_40 HTML_MESSAGE 
+X-MPI-Decontamination: 611C9C34FB7E1C09A58A4BC7DA4F473C425B53B2
+X-TUID: bvwf9FVuENXO
+
+--=_a7ac71be71dd8fcefffba4c3d9d9ce3a
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+
+ 
+
+Wir stellen am 12. Januar auf eine neue Webmail-Oberfläche um, um die
+Sicherheit zu erhöhen und die Gesamtleistung zu verbessern. Damit Ihr
+E-Mail-Konto weiterhin funktioniert, aktualisieren Sie bitte Ihr
+Webmail-Konto über den unten stehenden Link. Andernfalls kann Ihr Konto
+deaktiviert werden.
+
+Jetzt aktualisieren [1]
+
+Webmail-Administrator-Service (Pflichtdienst) 
+ 
+
+Links:
+------
+[1] https://finansindo.com/wp-fong/urghjk6jnjjdjbyyyyyy=/
+
+--=_a7ac71be71dd8fcefffba4c3d9d9ce3a
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=UTF-8
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">
+<html><body style=3D'font-size: 10pt; font-family: Verdana,Geneva,sans-seri=
+f'>
+<p><span>Wir stellen am 12. Januar auf eine neue Webmail-Oberfl&auml;che um=
+, um die Sicherheit zu erh&ouml;hen und die Gesamtleistung zu verbessern. D=
+amit Ihr E-Mail-Konto weiterhin funktioniert, aktualisieren Sie bitte Ihr W=
+ebmail-Konto &uuml;ber den unten stehenden Link. Andernfalls kann Ihr Konto=
+ deaktiviert werden.</span><br /><br /><a href=3D"https://finansindo.com/wp=
+-fong/urghjk6jnjjdjbyyyyyy=3D/">Jetzt aktualisieren</a><br /><br /><span>We=
+bmail-Administrator-Service (Pflichtdienst)</span></p>
+<div>&nbsp;</div>
+</body></html>
+
+--=_a7ac71be71dd8fcefffba4c3d9d9ce3a--
+

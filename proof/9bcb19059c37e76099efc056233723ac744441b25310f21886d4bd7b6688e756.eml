@@ -1,0 +1,144 @@
+Return-Path: <nematshafik036@gmail.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id yHqCEjcAg2nSEAEAePqFYg
+	(envelope-from <nematshafik036@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Wed, 04 Feb 2026 09:15:51 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=Sn5bm0f3;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20240605:i=1");
+	spf=pass (aspmx1.migadu.com: domain of nematshafik036@gmail.com designates 2a00:1450:4864:20::530 as permitted sender) smtp.mailfrom=nematshafik036@gmail.com
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1770192951; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=ta5+bIc40GZyRWD/WP1kGzcvrxIGzFDQnw+VF6jN+oQ=;
+	b=loYndrucGUWmLY88NfeIZdc+YWUJvDn0F5G2QaayPb2uSor13ZPHlBXHlrjBGxmeVfpUHt
+	Co603/g4PbsplFtNsOGJ/Ru3FaSA8LRGaMC7ceOg8r25W4pyVbfzn/U0ktQlr5uCBsAIFc
+	kwWqAMRgrp0OArvmp9GrA5XyWOacVCQ=
+ARC-Authentication-Results: i=2;
+	aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=Sn5bm0f3;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20240605:i=1");
+	spf=pass (aspmx1.migadu.com: domain of nematshafik036@gmail.com designates 2a00:1450:4864:20::530 as permitted sender) smtp.mailfrom=nematshafik036@gmail.com
+ARC-Seal: i=2; s=key1; d=leutgeb.xyz; t=1770192951; a=rsa-sha256; cv=pass;
+	b=xI7AMe4fX2UTkOf7XFPoRa+EUUTOc7QYrDssY1DjHPtHN9acYqJix93FAt+sC2DVV8h+IN
+	3c7iQO5p924YZwhj/W3UDDPdstqWY/0hBvvYa09kGvi80p4BxJjU4uUY3EACxqJV2I/Kpn
+	jcsrt4x8YKvV6hxIXLK4zaaSbAPVw6g=
+Received: from mail-ed1-x530.google.com (mail-ed1-x530.google.com [IPv6:2a00:1450:4864:20::530])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id EFAD18D711
+	for <lorenz@leutgeb.xyz>; Wed, 04 Feb 2026 08:15:40 +0000 (UTC)
+Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-65940221f7eso2236438a12.0
+        for <lorenz@leutgeb.xyz>; Wed, 04 Feb 2026 00:15:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1770192940; cv=none;
+        d=google.com; s=arc-20240605;
+        b=GJgC0SKDmsRzfaeAs87X5m3Y2Jblg5rITJ1aC4CLmUNGNwJNClGhZdz1Lg15KM4IDb
+         7Nw195/dS/4+57MOiuZDybYEcngIzDAnOOjHtopL9JDXCLjw675Uwx0KCa/AQwFVm8zz
+         /ATvRXRrHPZUr9xOpxEece8AgTYQVZItDKEhxDULNMZqe255KnMIbs0jUuGWqJh0RkbZ
+         ALiU8Pl6nPkckKChn4YitNPIT8PxxyFPEvicYuwuzwH8TxqbQfe4ElyhJgs4vx+hNbWt
+         UQaaQ+/V0wbmNgPlLdOfT91QyjE8Ew4hpIwVmWozoDn0VskBZgA9ZCHYFpwYCZcYW3b+
+         I50w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:reply-to:mime-version
+         :dkim-signature;
+        bh=ta5+bIc40GZyRWD/WP1kGzcvrxIGzFDQnw+VF6jN+oQ=;
+        fh=whgESu3rYqhv5OQDSRcvS6f71jA6mPgeNR4QpA1O8zw=;
+        b=KDFfSQ7WnAvj9XjnsvDPMfwtJVAkNC1N5yUqIfaygcGfbMdvNQGxjBiy0qUUmRevQo
+         xg+oblSMr7ME4moQ7HMh9uA8V16JHR8BHwvH+OG9msKIK1b4tMsUjFYfnrGqn+vpFgoH
+         1+TmF9p20cVeyezIVvtR1o/3x8wkaQNO17g4qeDSxKw6O3hf+vZ8ynbvv9Vlqqv7l6jw
+         RbWV512qxbesFGbNmHOlrVXkxM8C7M0IRIASOFRmJQglBDPaHRLDUSZEdlkvsmpJSk4u
+         PH29GpGY1DxKwreuQsIUR9vwjgyvEKHVXVlV9xyGKioBlPgf3JZrkNo446SthEk3maME
+         gsiQ==;
+        darn=leutgeb.xyz
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1770192940; x=1770797740; darn=leutgeb.xyz;
+        h=to:subject:message-id:date:from:reply-to:mime-version:from:to:cc
+         :subject:date:message-id:reply-to;
+        bh=ta5+bIc40GZyRWD/WP1kGzcvrxIGzFDQnw+VF6jN+oQ=;
+        b=Sn5bm0f3SSbJP0BcqVI6hJ6gJC14/EVulj2SlUjPpNKIoUTniQqVAF6e+ClV9Yxb2l
+         +7gHwNeRPdDI7sQab+PeQ1GQuqTN8SHncyasi6vgjfJ3ABsguHSdbP3DEcpw3uzvhjpp
+         5UAFWTMB7c5wnM8KLf5kEdswT5Ua7l+zRM9BrCn0tQYkowxKjHFMwy7S4VcUIPcgbiw3
+         sMF2ehY4KdhFvpFlmT4cjpDiFuZ6a4RLf0sTT6Uv/TXZTxqoVPEqjsFlZEAz9cILl3i1
+         3y4l1GEQGCWSjfXQ6GNGA/RcSXb1a1ep+m/i5QllduyveNDZEKq2aicuUtB+QncL2qEQ
+         Ws9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1770192940; x=1770797740;
+        h=to:subject:message-id:date:from:reply-to:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=ta5+bIc40GZyRWD/WP1kGzcvrxIGzFDQnw+VF6jN+oQ=;
+        b=slZD2pIi+PH9N9+znEYewK2ZJ5NSdQbMcTIHFPAcsI0nlm/wKpqvXiW8TBBOyqT5bH
+         xBAytZBDm3ekYCYEWgov+fGgZQqCbjEakt2sSF0lpuZNs54aIEfuSGEvXLM5aszx2jcM
+         Ei5w3wfkuyE4lmAUmvJ3eo7OR1rmgdfbt9I14zI6RW8ME72Pt0qu5wecsQOELpwEXxMr
+         sZJ8B7bn4Kk2D6l3iunlrTiAC1BSrdBSTlFs+TL4ai4a3D+lD77/9QypXWuXZqcjqUQr
+         0wQH+zlaU7tGwPx0tTmbvbVYF6wkT2VcqPthuY1fPuyDhgipSnMpHjYWn1wR6k4hFhGj
+         nJPA==
+X-Forwarded-Encrypted: i=1; AJvYcCUURRqZxVOvGlUa3RVYxZN17bFePQice7QowG82fm/uBSsRojqQWI9aLS6FcUAndHBcFhlvmkc=@leutgeb.xyz
+X-Gm-Message-State: AOJu0YzJkbCh9FZD1VCZiRt0W7wXPS/l6N7/Dc7yERvCecxBq+g6pQSZ
+	GIrfdT05jC4QUbblnwLuhqgX84KXUpU19hBo15AML37m/NPWv3824+vRCPUCAb53qA57etI7LvP
+	3W3619Bt19v2PbajW33yRV4Qy3Q47J+Y=
+X-Gm-Gg: AZuq6aL2vuXssUxAuHHra0lMzeaCFplt+Yr3cG4HrbY6Nx6nJxZbsVVZKVn2Gcz2HGB
+	HKsr4qBQCfCQocB7elR108M84evQAyh7mbGECvKshNNaMjeIYlC+PqKs9xb2ZJnkmuZbio61cB6
+	sXu7OdEPi2Ym3V2uZs9b+QEyggRMZlvtGjceYe296je82SHbgLH/+IblOVy54YnGH27sa7wBuqX
+	FSWPhEJkUt69QbO/w/Fgb9M4XbLQu6zHJ/QP/1jnfQpIwayyFilaBozHLGq+H397mKFIdI=
+X-Received: by 2002:a17:906:fd8e:b0:b8e:92e:d2fa with SMTP id
+ a640c23a62f3a-b8e9f397327mr132247666b.42.1770192939665; Wed, 04 Feb 2026
+ 00:15:39 -0800 (PST)
+MIME-Version: 1.0
+Reply-To: dexterbradley036@gmail.com
+From: Dexter Bradley <dexterbradley036@gmail.com>
+Date: Wed, 4 Feb 2026 00:15:27 -0800
+X-Gm-Features: AZwV_QicnmnTDGyK05m8XPxeIQeByVCJxe1EezHZIhOyXY14TL-u2rqbv43m7bA
+Message-ID: <CABeccWd6LtfqAWwuRcP_UdSToB2xKmEU1btUa6ztkOQ_xDwhRA@mail.gmail.com>
+Subject: Important Email...
+To: undisclosed-recipients:;
+Content-Type: multipart/alternative; boundary="0000000000005a4c150649fb29b1"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 2.96
+X-Spam-Score: 2.96
+X-Migadu-Queue-Id: EFAD18D711
+X-TUID: XO2Qqvk9y7kL
+
+--0000000000005a4c150649fb29b1
+Content-Type: text/plain; charset="UTF-8"
+
+Hello and how are you doing today? I work at Royal Bank of Canada. Our
+records indicate that you are listed as the next of kin to our deceased
+customer, who has a substantial amount in his account. Reply to this email
+at your earliest convenience so that I can direct you on how to process
+your claim.
+
+
+Warm regards,
+Dexter Bradley
+RBC***Royal Bank of Canada
+
+--0000000000005a4c150649fb29b1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr" style=3D"font-size:14px"><font face=3D"ve=
+rdana, sans-serif"><br class=3D"gmail-Apple-interchange-newline">Hello and =
+how are you doing today? I work at Royal Bank of Canada. Our records indica=
+te that you are listed as the next of kin to our deceased customer, who has=
+ a substantial amount in his account. Reply to this email at your earliest =
+convenience so that I can direct you on how to process your claim.</font></=
+div><div dir=3D"ltr" style=3D"font-size:14px"><font face=3D"verdana, sans-s=
+erif"><br></font><div><font face=3D"verdana, sans-serif"><br></font><div><f=
+ont face=3D"verdana, sans-serif"><font style=3D"font-size:13px;color:rgb(38=
+,40,42)">Warm regards,<br clear=3D"none"></font><span style=3D"color:rgb(13=
+6,136,136)">Dexter Bradley</span><br style=3D"color:rgb(136,136,136)"><span=
+ style=3D"color:rgb(136,136,136)">RBC***Royal Bank of Canada</span></font><=
+/div></div></div></div>
+
+--0000000000005a4c150649fb29b1--

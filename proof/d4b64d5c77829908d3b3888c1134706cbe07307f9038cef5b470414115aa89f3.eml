@@ -1,0 +1,170 @@
+Return-Path: <bounce-262_TEXT-115381622-581662-510002774-2@bounce.email.sciani.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id 4KzGGlpUM2e/SgEAPvvapA:P1
+	(envelope-from <bounce-262_TEXT-115381622-581662-510002774-2@bounce.email.sciani.com>)
+	for <lorenz>; Tue, 12 Nov 2024 14:12:58 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id 4KzGGlpUM2e/SgEAPvvapA
+	(envelope-from <bounce-262_TEXT-115381622-581662-510002774-2@bounce.email.sciani.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Tue, 12 Nov 2024 14:12:58 +0100
+Received: from mta.email.researchpublishinginternational.com ([161.71.66.39]:39553)
+	by juno.mpi-klsb.mpg.de (envelope-from <bounce-262_TEXT-115381622-581662-510002774-2@bounce.email.sciani.com>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.98) id 1tAqhT-000000065NO-1aYB
+	for lorenz@mpi-inf.mpg.de;
+	Tue, 12 Nov 2024 14:12:58 +0100
+X-Notes-Item: [/]   FORGED_SENDER  FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  RWL_MAILSPIKE_VERYGOOD  MPI_BODY_RCPTEMAIL  R_SPF_ALLOW  ASN  MISSING_XM_UA  DKIM_MIXED  DKIM_TRACE  DMARC_POLICY_ALLOW  BAYES_HAM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  R_DKIM_PERMFAIL  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  
+    [HHHHH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H4 DKIM_SIGNED DKIM_VALID RCVD_IN_MSPIKE_WL BAYES_00 RCVD_IN_VALIDITY_CERTIFIED RCVD_IN_VALIDITY_SAFE RCVD_IN_VALIDITY_RPBL ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=50dkim1; d=email.sciani.com;
+ h=From:To:Subject:Date:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:
+ Message-ID:Content-Type:Content-Transfer-Encoding; i=chris@email.sciani.com;
+ bh=ZPrk3/HiM6FWLUSb46r2mJN1UT7cpmR338uwHfHHNNs=;
+ b=iv4wrD1bw/T/+yiHthn0DoscAY/bHD+uQ8pw8Ug69r64pvMZ644i0ttvSKCj67SbAfQOAlnMYrH/
+   fUmZxeQ/dd9oU4ohAyhs+kd+3/DSkbjGKfaT7vOQxWBNIFQMyC4NHd0edJ7hSY6s5JO7qvkdH53i
+   7BBOxTzeLYxS4f3+IbLIr5bk/GFdBEOjGVK0okkCP+HaLASAUYaszau617FGkG8et932boc2K1PP
+   VuPxy3EblFRcnnJivDUmSJHZz/7/y13jocfAD2QSqS/XE7QH2ok6x878VElLKGB6QuzZJgnqDjY0
+   GXvacWNVkJqCKYyfdQ8BmdJYK3PPJmlerMcw+A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim50; d=s50.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Unsubscribe:MIME-Version:Message-ID:Content-Type:
+ Content-Transfer-Encoding;
+ bh=ZPrk3/HiM6FWLUSb46r2mJN1UT7cpmR338uwHfHHNNs=;
+ b=RikwtLl6Ukp7px0ARZEaXAYjewCti+ukCe0OtC0SMExS4v8tH7pBMeFxxpQBWFrl31zt7FGkfiNK
+   f/nyEvoL6RzX5dVMgeUapiqTutjpPlkOckcekmbI9LG3DaiQTaFq130HwAHbqztjbcZA4LuP5EGR
+   sHCRzOtUWQ+Xo3B2cVf+7Qo3rOeqv+rML+karbg4HpLh3Qd2VprBkLO+b5bfrqOKY4dOjSYvZSDC
+   Czflyn9Whu1Yk4qedLtgiVK5AbJ1yNBT9ir/CRFvzlhEWM9TP1n77dRrqk0/9o2QqlxsRVaylezd
+   CRGpF5xzJRU8pANmbVsqeXdrs4trXyn8pdHUAQ==
+Received: by mta.email.researchpublishinginternational.com id h6da5e2fmd49 for <lorenz@mpi-inf.mpg.de>; Tue, 12 Nov 2024 13:12:55 +0000 (envelope-from <bounce-262_TEXT-115381622-581662-510002774-2@bounce.email.sciani.com>)
+From: "Chris Temple" <chris@email.sciani.com>
+To: <lorenz@mpi-inf.mpg.de>
+Subject: An animation about An Efficient Subsumption Test Pipeline for BS(LRA) Clauses
+Date: Tue, 12 Nov 2024 07:12:53 -0600
+List-Unsubscribe: <http://click.email.researchpublishinginternational.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiI1MTAwMDI3NzQiLCJzIjoiMTE1MzgxNjIyIiwibGlkIjoiMjYyIiwiaiI6IjU4MTY2MiIsImpiIjoiMiIsImQiOiI1MDAwMDkifQ.1Koifet89wMxBt50Quuthc1r7sN9U7eqhjBSnjnq6iE>, <mailto:leave-fd411676770b40283d50-fe32157170670c7c731672-fec311787462027f-fe3511717564047f721374-ffcd16@leave.email.researchpublishinginternational.com>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+MIME-Version: 1.0
+X-SFMC-Stack: 50
+x-job: 510002774_581662
+Message-ID: <319dcf43-5c27-4bf9-8128-330fd5fb947c@fra3s50mta267.xt.local>
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -0.9 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20)
+ Symbol: MPI_BODY_RCPTEMAIL(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: DKIM_MIXED(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: BAYES_HAM(-0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: R_DKIM_PERMFAIL(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Message-ID: 319dcf43-5c27-4bf9-8128-330fd5fb947c@fra3s50mta267.xt.local
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [161.71.66.39 listed in list.dnswl.org]
+ * -0.0 RCVD_IN_MSPIKE_H4 RBL: Very Good reputation (+4)
+ *      [161.71.66.39 listed in wl.mailspike.net]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ * -3.0 RCVD_IN_VALIDITY_CERTIFIED RBL: Sender in Validity Certification -
+ *      Contact certification@validity.com
+ *      [Excessive Number of Queries | <https://knowledge.validity.com/hc/en-us/articles/20961730681243>]
+ * -2.0 RCVD_IN_VALIDITY_SAFE RBL: Sender in Validity Safe - Contact
+ *      certification@validity.com
+ *      [Excessive Number of Queries | <https://knowledge.validity.com/hc/en-us/articles/20961730681243>]
+ *  1.3 RCVD_IN_VALIDITY_RPBL RBL: Relay in Validity RPBL,
+ *      https://senderscore.org/blocklistlookup/
+ *      [161.71.66.39 listed in bl.score.senderscore.com]
+ -------------------------------------------------------------------------------
+ * -5.6 Total Score
+X-Spam-MPI-Level: [/]   FORGED_SENDER  FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  RWL_MAILSPIKE_VERYGOOD  MPI_BODY_RCPTEMAIL  R_SPF_ALLOW  ASN  MISSING_XM_UA  DKIM_MIXED  DKIM_TRACE  DMARC_POLICY_ALLOW  BAYES_HAM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  R_DKIM_PERMFAIL  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  
+    [HHHHH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H4 DKIM_SIGNED DKIM_VALID RCVD_IN_MSPIKE_WL BAYES_00 RCVD_IN_VALIDITY_CERTIFIED RCVD_IN_VALIDITY_SAFE RCVD_IN_VALIDITY_RPBL 
+X-MPI-Decontamination: C7BE387AC8079F5DAD2B04379D4FC32F3FD64091
+X-TUID: 628I03yqfUAZ
+
+
+
+Dear Dr. Leutgeb,
+
+I hope this message finds you well. I'm writing to introduce you to Science Animated, a leading animation service designed to enhance the impact of your research. Our team specialises in transforming complex scientific concepts into captivating animations that can engage your fellow researchers, students, and the general public.
+
+Here's how our animations can benefit your work:
+
+- Elevate the appeal of your presentations.
+- Strengthen outreach efforts for funding.
+- Facilitate quick peer education.
+- Empower effective and engaging teaching.
+- Attract investors faster.
+
+Our team of expert animators offers a diverse range of animation styles, from 2D and 3D animation to whiteboard animations and more. Additionally, we include an outreach campaign with all our animations to help disseminate your research.
+
+Notably, our clientele includes academic institutions, commercial enterprises, non-profits, clinics, and eLearning platforms, and their feedback can be seen in our outstanding reviews on Feefo, accessible via our website, sciani.com.
+
+To explore how our animations can enhance your paper An Efficient Subsumption Test Pipeline for BS(LRA) Clauses, we offer a 30-minute complimentary consultation to discuss your research objectives and any questions you have.
+
+Alternatively, you can visit our website: sciani.com to view our portfolio, pricing details, and comprehensive service offerings.
+
+We eagerly anticipate the opportunity to partner with you in enhancing science communication.
+
+Kind regards,
+
+Chris Temple
+Partnership Executive
+Science Animated
+T: +44 1453 828 951 (UK)
+
+
+IMPORTANT INFORMATION
+
+This email may contain information that is privileged,
+confidential or otherwise protected from disclosure. It may not
+be used by, or its contents copied or disclosed to, persons other
+than the address(ees). If you have received this email in error,
+please notify the sender immediately and delete the email.
+
+Whilst Science Animated has taken every reasonable precaution to
+minimise the risk of viruses, we cannot accept liability for any
+damage that is sustained as a result of software viruses which
+may be contained in this email. 
+
+As a GDPR-compliant company, we would like to explain why you
+have received this email. As the corresponding author for the
+paper An Efficient Subsumption Test Pipeline for BS(LRA) Clauses, we believe you have a legitimate
+interest in the products and services that Sci Ani offers. Our
+research has identified your email address lorenz@mpi-inf.mpg.de as the
+appropriate contact within your organisation. If you have
+received this email in error or do not wish to receive further
+communications from Sci Ani, please reply with remove in the
+subject line. A54
+
+Research Publishing International LTD, 20 Westend Office Suites,
+Westend, Stonehouse, Gloucestershire, England, GL10 3FA.

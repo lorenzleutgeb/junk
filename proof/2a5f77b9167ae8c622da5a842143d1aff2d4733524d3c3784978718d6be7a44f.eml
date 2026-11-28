@@ -1,0 +1,187 @@
+Return-Path: <qq+bncBCA4DZEPYUIBBQFQXLHAMGQEZOTJSSQ@liuguanfu.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id yLZUGAuazmnOXAAAePqFYg
+	(envelope-from <qq+bncBCA4DZEPYUIBBQFQXLHAMGQEZOTJSSQ@liuguanfu.com>)
+	for <lorenz.leutgeb@falsum.org>; Thu, 02 Apr 2026 18:32:11 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=liuguanfu.com header.s=google header.b=BIs2xVeT;
+	spf=pass (aspmx1.migadu.com: domain of qq+bncBCA4DZEPYUIBBQFQXLHAMGQEZOTJSSQ@liuguanfu.com designates 2a00:1450:4864:20::645 as permitted sender) smtp.mailfrom=qq+bncBCA4DZEPYUIBBQFQXLHAMGQEZOTJSSQ@liuguanfu.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1775147531; a=rsa-sha256; cv=pass;
+	b=GfBJYoPLPzQNOkUQ2QVbTiQLM++KA+i/Ojny8fpQy6U6TE50uTkxIyRVdcy9uOK7LXifjK
+	oWn3LbWt5IvdM5scd6YUDIP5Q92aFXZP+PQqOL2qa8RcoJoS2OvCHqeaFSpJnTCHETFjx/
+	qn8zKBMuzK4qbb8ii0J4kr7z0ST3GWY=
+ARC-Authentication-Results: i=3;
+	aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=liuguanfu.com header.s=google header.b=BIs2xVeT;
+	spf=pass (aspmx1.migadu.com: domain of qq+bncBCA4DZEPYUIBBQFQXLHAMGQEZOTJSSQ@liuguanfu.com designates 2a00:1450:4864:20::645 as permitted sender) smtp.mailfrom=qq+bncBCA4DZEPYUIBBQFQXLHAMGQEZOTJSSQ@liuguanfu.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1775147531;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
+	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=jXwmcAk9+0Bj5SgsqBnY1LwK3TI52lcUW2bYYQXMlfUT/9+pt/B1nxxvqXnAGo/qOBzvu9
+	CLPn3ahCfHsZxsbg1LCPO9U/5IW1ePjy7TlTCJfFM/O2SoYJ4BJCHHbaPI+egdtv0NMlkk
+	xFM0VIi1F+gU1Ij5F52w0xOcjR175i0=
+Received: from mail-ej1-x645.google.com (mail-ej1-x645.google.com [IPv6:2a00:1450:4864:20::645])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 40400B2701
+	for <lorenz.leutgeb@falsum.org>; Thu, 02 Apr 2026 16:32:11 +0000 (UTC)
+Received: by mail-ej1-x645.google.com with SMTP id a640c23a62f3a-b938cb02038sf130884066b.0
+        for <lorenz.leutgeb@falsum.org>; Thu, 02 Apr 2026 09:32:11 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1775147523; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=c8o+NucbD92wbNEsGyXKIGSzKAkXrBcEjwFPca2sbZsPUj1HXLsxadzhzeZo59mVS9
+         8xXQBkXLRO/W8IGwvDtBAKzJ16xeWwsAKHmNmQqQt1+Nj6NXTRsSjYuFGWWeFrj2uaRe
+         wl7vsAjNKpJuIgI0FCwOVMRrclHJM01bwzxgBxxwIK3uRs4nG6dOK1cpgg7giqTTAlH7
+         sDulCZvxbE4m0zj2WaZbMCf24xCRChGp9YmN5Wql/7nT/KNUy7F2LeOmtWFnlGb5FjXT
+         dONPLkZselaf9fyBrRGTMZiMFdFjWSsoVUAc3rs8vXyoW5/t4Wum1PTvAO01ivAvUquE
+         coPQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:content-language:thread-index
+         :content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:reply-to:sender:dkim-signature;
+        bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+        fh=Q2L9UngVThv/ZzpVaNNkJIss1n4o6iXTzfAZx5+ykxk=;
+        b=TWK60EShQs1cYWfveyl/7SoDKtPOA7QI/A0AIWiflq4HAzn9zPrP7RxzDwtR0fEiJc
+         CdBUcYv8l+hkaX1OiKvx0LuQvrSNe8+OaxSOL7cNE4ir+1oPhjwDgO7ngYIINDPr2ZhU
+         ZSuCTeSlZQJxXWKZr4wKF/8BnLcZ8hlmHiIqiUTnrv9ClDZL6WmBPK8WwnZq/aoC+oU4
+         7caV4tp5vK55ZxRD2yMGy7oxazcIZOGVslWuoIeJJfLJRJze1Oq1OOuHZzsxJLV1PIqa
+         JjF9JktVQ3JdFFdR/X8X+MusMiIHggZRYrdxk5wQoAlXQgcVC0yrUBSSebK8826KVT1M
+         BEiw==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@zv-scholtz.de header.s=default header.b=tiptKN7p;
+       spf=pass (google.com: domain of info@zv-scholtz.de designates 89.200.171.10 as permitted sender) smtp.mailfrom=info@zv-scholtz.de
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=liuguanfu.com; s=google; t=1775147523; x=1775752323; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:content-language:thread-index
+         :content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:reply-to:sender:from:to:cc:subject:date:message-id:reply-to;
+        bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+        b=BIs2xVeTWZY/T4sk3mXCt7j/poYmAONTqgYIsSw3CBP32SImgT03YizqgwZZiz+NNX
+         hxCnmgSVnib3RGMLzKTUi4sXimsCdWtw7C246DHd/m3HbWmvdgzenHxvt9vBow4ahheS
+         ZuDc1u6xYG/1LQIfhb4UJ0w3XrIC0xVQwKQCc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1775147523; x=1775752323;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender
+         :content-language:thread-index:content-transfer-encoding
+         :mime-version:message-id:date:subject:to:from:reply-to:x-beenthere
+         :x-beenthere:x-gm-message-state:sender:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+        b=csNIJ+28Dt6jW+BKdBnfR+ZExzDRC98dNczU71MCuxA/Qrzp2yNVmqgkiW3SR6xjDO
+         /OfP4BXPq4SXbOUzcLxu18E9iZBRjnQfZ4dnJQ77nE5LhpIYURAa92lGojTBb5lPauTC
+         Fcupi9seHGxrT0es41OWh7jzULwf+Uc7H+KiU6eL8kPRIdAIsHdnaBO1qqQEJjremdvg
+         2EOMFNMSDor5d9E9lW7WcCg+v0hcLhfHeoLuEDAjJb9CFepAtXbiJelfWFjc9yLO+82E
+         WFD7m1VtYAutsLdp001vX77qca8g0hupAoWbopRORt8/SLalT+eWVRVH1k6ptJU/xQyg
+         Y1mA==
+Sender: qq@liuguanfu.com
+X-Forwarded-Encrypted: i=2; AJvYcCU4lT5OGLVnnnATh4/IzgEHRSXcpjZsTM7RCc1YUNQQ2xcTnVVQ57jqq5SlBFOEVDp5HXQr/+JWTW+Iv5mT7w==@falsum.org
+X-Gm-Message-State: AOJu0Ywp0U9fa+dXC41aW48TyixAeJrKnIRMeolE+nXFVwQpFugIEWNo
+	Nob9ODEdXl6ZlmS62RMhu92XkcyenOyNJ1y4zQ55eS5clixsAqW7yTW6cv2XtB2FB4k=
+X-Received: by 2002:a17:907:971f:b0:b94:827:c580 with SMTP id a640c23a62f3a-b9c46de6638mr178079766b.6.1775147522489;
+        Thu, 02 Apr 2026 09:32:02 -0700 (PDT)
+X-BeenThere: qq@liuguanfu.com; h="AYAyTiL6e6EibIRR7tjqC+WpZzHS4oboMS4I4FTZ8qZejrBtPg=="
+Received: by 2002:a05:6000:4104:b0:43b:906b:255 with SMTP id
+ ffacd0b85a97d-43d1f36c88dls402921f8f.2.-pod-prod-00-eu; Thu, 02 Apr 2026
+ 09:24:31 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AJvYcCXXTsoZREI6PsCiN952qRUKTbzgclZa3oqGe51n1b4ankD4ced0A3BXDcUkpOhjGGrZGA==@liuguanfu.com
+X-Received: by 2002:a05:6000:2389:b0:43b:5091:39db with SMTP id ffacd0b85a97d-43d21199ec7mr5904987f8f.13.1775147071511;
+        Thu, 02 Apr 2026 09:24:31 -0700 (PDT)
+X-BeenThere: fghfhh@liuguanfu.com; h="AYAyTiJ/OG1JCsj37paoAPLdwYi1blZDDteE2GAwBW/2CjsnEA=="
+Received: by 2002:a05:6000:4104:b0:43b:906b:255 with SMTP id
+ ffacd0b85a97d-43d1f36c88dls402912f8f.2.-pod-prod-00-eu; Thu, 02 Apr 2026
+ 09:24:30 -0700 (PDT)
+X-Received: by 2002:a05:6000:25c1:b0:43c:ffd8:e25a with SMTP id ffacd0b85a97d-43d2115ae92mr6115739f8f.5.1775147069445;
+        Thu, 02 Apr 2026 09:24:29 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1775147069; cv=none;
+        d=google.com; s=arc-20240605;
+        b=FPTWDaexLtPYvdA6/S1aweWdLD5UAS/tsVyR8+BSsMvHsi0tYBpJtOO5RwQIkLwC0Y
+         ZAqOTMA1tc19FvGJPMriFRLBRjajtQyIG2s463aXarGxyg58ebeZTdoKLoEPh/eu5l3a
+         r5muIr0GBli0zTXtjqTRDwKCryNHfCAkrUMrsu0eGDUjbDI1NlfZDVaN/p7Gak4Vd+Ka
+         v/58ajButQ0AaFDDr9HDCs9ikCLCnm1xknBprNG20rbrkC4PAgRlPCSWi92siGXsiWJn
+         oMndS1awsLYMGT20hOHBNfC5SVnnzyA4ZZ+kGShoEiuuyTijMBM4ksbNtCMr5Sg4W79l
+         kVvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-language:thread-index:content-transfer-encoding
+         :mime-version:message-id:date:subject:to:from:reply-to
+         :dkim-signature;
+        bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+        fh=pNrQMConUT2No4uErd5x/NO4Aq9rUPK0qsrZ6xNMEEo=;
+        b=SctE+ZNTc8j3zWumIbk+BKZGGVAdly4GLp7xFDJAUe8pSKStorC8nQgkZ1IVT5/A40
+         Kiq+TbEWlfrz58qyBVw3anBuRERJnfpthEZ9m0gsIpdSPFyHzduhpxK3sQOpCWwE1n7k
+         ZL1wix5yQUm7IPfxZFhtJ9GJuvaKf29oQOocxwfUeJiyPNJQyXqYEskHyNnUuMKMWTE5
+         rQj/2HC4tZiFnIb5veVHZJJbK/1kK9FyYbCRTreEjM1FwOy7RYuPhOjasqK0potrimvX
+         uF5CttGKFCwvY4W5nrzwTNpKSlTbg8TrxFWI5caoTYEL7aKaI5pifVMWcMJGXO8dvRRo
+         1lxQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@zv-scholtz.de header.s=default header.b=tiptKN7p;
+       spf=pass (google.com: domain of info@zv-scholtz.de designates 89.200.171.10 as permitted sender) smtp.mailfrom=info@zv-scholtz.de
+Received: from hagenrolfscholz-1.vautronserver.de (1a-7296.antagus.de. [89.200.171.10])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-43d1e555210si7386878f8f.456.2026.04.02.09.24.29
+        for <fghfhh@liuguanfu.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 02 Apr 2026 09:24:29 -0700 (PDT)
+Received-SPF: pass (google.com: domain of info@zv-scholtz.de designates 89.200.171.10 as permitted sender) client-ip=89.200.171.10;
+Received: from Chef (p4ffeb28a.dip0.t-ipconnect.de [79.254.178.138])
+	by hagenrolfscholz-1.vautronserver.de (Postfix) with ESMTPA id EA7186801EA
+	for <fghfhh@liuguanfu.com>; Thu,  2 Apr 2026 18:24:28 +0200 (CEST)
+Received-SPF: pass (hagenrolfscholz-1: connection is authenticated)
+Reply-To: <info@zv-scholtz.de>
+From: "Info - ZV-Scholtz" <info@zv-scholtz.de>
+To: <fghfhh@liuguanfu.com>
+Subject: RE: Aufbewahrungshinweis #1jl6h5dsi
+Date: Thu, 2 Apr 2026 18:24:04 +0200
+Message-ID: <011501dcc2bd$1fe6a910$5fb3fb30$@zv-scholtz.de>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AdzCvR5WUX5uRezFRW2eVbDY1uH8NQ==
+Content-Language: de
+X-Original-Sender: info@zv-scholtz.de
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@zv-scholtz.de header.s=default header.b=tiptKN7p;       spf=pass
+ (google.com: domain of info@zv-scholtz.de designates 89.200.171.10 as
+ permitted sender) smtp.mailfrom=info@zv-scholtz.de
+Precedence: list
+Mailing-list: list qq@liuguanfu.com; contact qq+owners@liuguanfu.com
+List-ID: <qq.liuguanfu.com>
+X-Google-Group-Id: 542533473520
+List-Post: <https://groups.google.com/a/liuguanfu.com/group/qq/post>, <mailto:qq@liuguanfu.com>
+List-Help: <https://support.google.com/a/liuguanfu.com/bin/topic.py?topic=25838>,
+ <mailto:qq+help@liuguanfu.com>
+List-Archive: <https://groups.google.com/a/liuguanfu.com/group/qq/>
+List-Subscribe: <https://groups.google.com/a/liuguanfu.com/group/fghfhh/subscribe>,
+ <mailto:fghfhh+subscribe@liuguanfu.com>
+List-Unsubscribe: <mailto:googlegroups-manage+542533473520+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/liuguanfu.com/group/qq/subscribe>
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 0.39
+X-Spam-Score: 0.39
+X-Migadu-Queue-Id: 40400B2701
+X-TUID: NN4zbvfPM0J4
+
+

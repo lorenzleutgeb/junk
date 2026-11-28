@@ -1,0 +1,227 @@
+Return-Path: <kse+bncBDQZHTMMTUJBBTMQTPGQMGQES2YFYHY@marblerenew.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id 8JQJHIrJpmmzHwAAePqFYg
+	(envelope-from <kse+bncBDQZHTMMTUJBBTMQTPGQMGQES2YFYHY@marblerenew.com>)
+	for <lorenz.leutgeb@falsum.org>; Tue, 03 Mar 2026 12:44:10 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=marblerenew.com header.s=google header.b=iqJboe1s;
+	spf=none (aspmx1.migadu.com: domain of kse+bncBDQZHTMMTUJBBTMQTPGQMGQES2YFYHY@marblerenew.com has no SPF policy when checking 2607:f8b0:4864:20::f48) smtp.mailfrom=kse+bncBDQZHTMMTUJBBTMQTPGQMGQES2YFYHY@marblerenew.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+ARC-Message-Signature: i=4; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1772538250;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:list-id:
+	 list-help:list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=ixvrEaSQ/5aBEMI6X32UQae/d8H5G79GggseXojKbsk=;
+	b=L1cUXtvrox7bcKYguTX5556mQzUtWTFG2sopZw93G1ISMZvaJowNU5+937u3+clZlWNcol
+	ORlkguIZTsN1zqvf9u618KXp2lR6allMwKTp6zSW4iJmUPf3LO3K5ydiCZmt47YKyhzFSW
+	qW47dPiGbsh5pjObJnfQbb3yteFzIBo=
+ARC-Seal: i=4; s=key1; d=falsum.org; t=1772538250; a=rsa-sha256; cv=pass;
+	b=5qWZkQbA6s8V4PglsMyTJd6eOUnhPBsROHnR0wHT4GjrskiZfZu8/ubgPl3Yhm3b7q7//1
+	5wRWwmo9NSbhDd9NW+alyqXtXindV2dJtLrlGsQ/BXwYH8gWe+MIYQ2/ph/NX5q3b43nbi
+	jsKotovCpHhcALewQp6ekIBbJVWiELg=
+ARC-Authentication-Results: i=4;
+	aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=marblerenew.com header.s=google header.b=iqJboe1s;
+	spf=none (aspmx1.migadu.com: domain of kse+bncBDQZHTMMTUJBBTMQTPGQMGQES2YFYHY@marblerenew.com has no SPF policy when checking 2607:f8b0:4864:20::f48) smtp.mailfrom=kse+bncBDQZHTMMTUJBBTMQTPGQMGQES2YFYHY@marblerenew.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+Received: from mail-qv1-xf48.google.com (mail-qv1-xf48.google.com [IPv6:2607:f8b0:4864:20::f48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 074F3F5324
+	for <lorenz.leutgeb@falsum.org>; Tue, 03 Mar 2026 12:43:59 +0100 (CET)
+Received: by mail-qv1-xf48.google.com with SMTP id 6a1803df08f44-899e76aa555sf70971426d6.2
+        for <lorenz.leutgeb@falsum.org>; Tue, 03 Mar 2026 03:43:59 -0800 (PST)
+ARC-Seal: i=3; a=rsa-sha256; t=1772538239; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=GqilJerwUrS//GlblTKIHI/gIjsaOr3gpDyJ/lKXZ1MkQ3nmKAf2RM3avyO1fn+acb
+         P7dvXy7H0nHzZ1eqPK5mh1xinVFmQpM8Pq+VQVv2qYpN56o8XMtMJg6HxJbqJ8Q/yBc1
+         iNSVuFzOVg5lwsF/AcfbNaRiZABYSDvQzxiq0jC2heUo7N0hXrZohfz9VJaAjayRbEu9
+         mtoHnFzxRsf+3OJjqt8sMuumKjOBv4qhLSIPWp12ph+26mXDIEyIe5NXNYcwYcUubQ8G
+         asjk4SxShnqLHOpg6dzamT39qrVoROqDvGxWo0Q5/GNWvCgy2Z3qXDyEg4wkBaOvoxBu
+         Zolw==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=ixvrEaSQ/5aBEMI6X32UQae/d8H5G79GggseXojKbsk=;
+        fh=JFE5mN/5rZ2/t+vYva5CPzSMSCfvCj+PL8Tni4BixKQ=;
+        b=A0HbezBT8TyXUI0j+zP19kOm8hS455gksonvkJYe4Nl8lRenNBUJhSaDLEHlx8DifL
+         Cpi05Ol73xxYHWMXBgkh+qD7FqjzeX/+grck59+wrPHKeSutdoZUKvlwLTlZEpTO0CSE
+         4i+S/Dg86fXGgPTN2Jh6HmNhU132tdzMDdIrZ4vPoPWrkWYtxz+OyQ1p+R9+rSLGknku
+         Ty4D0xOzxX/AD8pt4lkRs0ZnUKDQwNv5xi7Go6RfKfn5r6DJapnJaKL3wnsiAEY97hcH
+         qHZaFtXjYPSCcM8IaYBqMHCLrqbDlfR2wnxSROK4egMYOokKTbtEWyP1TqADYyXLl7su
+         0RRw==;
+        darn=falsum.org
+ARC-Authentication-Results: i=3; mx.google.com;
+       dkim=pass header.i=@marblerenew.com header.s=google header.b=WA4nqeRh;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of info@marblerenew.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=info@marblerenew.com;
+       dara=neutral header.i=@marblerenew.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=marblerenew.com; s=google; t=1772538239; x=1773143039; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=ixvrEaSQ/5aBEMI6X32UQae/d8H5G79GggseXojKbsk=;
+        b=iqJboe1sHruVr5AHbDY+RZ1ymUp3VC5Us3Vo1aCPY5ve9rA4BbSHnFys6BK+PAIOQp
+         wMoUweC8V3q2N5P0N1U0UATulQQ421nG2Gcwg0qNRJYx5Br6MSuAJkIs1qY8qB5WCPHI
+         qJE1yySmH9o2CrlkgXsYeEgLABXUapKtJnTGU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1772538239; x=1773143039;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender:to:subject
+         :message-id:date:from:mime-version:x-gm-gg:x-beenthere:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=ixvrEaSQ/5aBEMI6X32UQae/d8H5G79GggseXojKbsk=;
+        b=K4W/uuf98Gn7uJf5DR9llpIi4CC05Zvz0by0a2MOc/VSeuSdPm8YDLxlHSwJmTfZAf
+         Q2YiTnVV0UoJxcCb3BUX91lYAZ3X1RHYjwIZzEGydGUWT8h2zkAJt1ZQdyUmNorkl+XY
+         eQfkqU7lYeoNU7QV7vRF/Pe5xh0esbIy4FRUeXQJFyIjtwO2MroQpYf8hA2nYwg6fk9X
+         lYKhEBTU3pt+KR8/DJFu25YEy3k++U7HM7mQB0O+pNa7qOgqjWoRx/rYjVF+ss+YllhB
+         MOXBPHVgu+LEwQoCYYNVWkG4aOttpu7aUpHPBK7uFowJ/TGDllgjm1t+R2cA52RKRW7w
+         DyPQ==
+X-Forwarded-Encrypted: i=3; AJvYcCXcAlIX2/Ch7ifDAtjbtvH7JTD2F0XJi0xNZjClk4g63KnIzSgIb4TwxoY2o5BzRGZUuZyBn4lmMd+PP+kmXQ==@falsum.org
+X-Gm-Message-State: AOJu0Yyg484ZjjHum2Wg0vQpsxYZT5il/wSu6Zs1vlqwRW6BIv8DNlHI
+	RJXQwRBsa/dEY8HIYYubuycsbH7SyzkKXiIpz9PlWPhJrUTBj/LAfMhwcF5+mz047XE=
+X-Received: by 2002:a05:6214:2aa6:b0:896:f95e:65d with SMTP id 6a1803df08f44-899d1e26099mr232059846d6.17.1772538238017;
+        Tue, 03 Mar 2026 03:43:58 -0800 (PST)
+X-BeenThere: kse@marblerenew.com; h="AV1CL+FXpJpIhDRu0rrbbIV6ocOPSa5QlljdYI3p/ISFTeuxBA=="
+Received: by 2002:ad4:4d49:0:b0:899:f331:da16 with SMTP id 6a1803df08f44-899f331e049ls39171456d6.2.-pod-prod-02-us;
+ Tue, 03 Mar 2026 03:38:53 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AJvYcCUQWXkn+MTJbVTGhp33hy1nEgABBxewkMOLcD0F2LoL8o1AU51JGNKfKYe6vJ6w/9dgig0=@marblerenew.com
+X-Received: by 2002:a05:6214:248b:b0:89a:717:1e48 with SMTP id 6a1803df08f44-89a071720ccmr52716426d6.58.1772537933198;
+        Tue, 03 Mar 2026 03:38:53 -0800 (PST)
+X-BeenThere: support@marblerenew.com; h="AV1CL+Erln8WzYw1HHXoXNfMasdt4GVjWKZR4HLhme5zOUJ8/g=="
+Received: by 2002:ad4:4d49:0:b0:899:f331:da16 with SMTP id 6a1803df08f44-899f331e049ls39171306d6.2.-pod-prod-02-us;
+ Tue, 03 Mar 2026 03:38:52 -0800 (PST)
+X-Received: by 2002:a05:6102:54a5:b0:5df:b57a:ad28 with SMTP id ada2fe7eead31-5ff3228653emr7762370137.6.1772537932327;
+        Tue, 03 Mar 2026 03:38:52 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1772537932; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=YH3v9ox5xKQ6THyzYokhXVDwyugrYBbr7lHnY9W/+nwd2RbqaX+XTXfi6krwnZE2G1
+         fRryooZLVOYlZZ1KJJ811Qfvymg29rlFgyjlX5dU54bwmBGbiELrKfJ1+mnkvqkZbb/0
+         oYcTvj5uUsN1vaRqEZhEI1jK94CywxgTSIWb4HnQZUTRDEHyapCC9jBAeJGR2TN1BHck
+         JhuQZuTbFVkK+kw9J4GRbJ3DqkhIScy2FR21VoD1QGwrfcTbT+ScJ3GnprqfEp1oOCa5
+         oWn3epS/mcpobKzeCcy7U4gb4z8o7p4I7IRIz2/MMYajPWWD+5zX4vZnG8bGWljqEuV/
+         4VgQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ixvrEaSQ/5aBEMI6X32UQae/d8H5G79GggseXojKbsk=;
+        fh=my6syq7x8LmTR77sVw0dRw3B9iWKfsc0/eXE5mIpOqw=;
+        b=gzbaK6rWVVrqZWMbv80oSmMo7s74HyBxP0lmOpaT6jpwbVaOhzR/r4xrH5l25gntxd
+         7Eu4UGM02SO4YzFBskoQ7va4ZSDCOitrEqng9bsuQYcMRsKkzHuxAEIrmRN2s2bBu6CF
+         IFagrDgTdyXTocvQ1Y5f8SPZVwi1fGFANG/qEcCtiz2qHkL407mIZ5XTt+v1hJnS+fMW
+         Qs4CbJmHJbixfdlwGTL1hIXKfVTfvHarnK3baVdZdfySE5QdEzlKlZjdsYUvB0/LphCj
+         lJnaiJ06fSGGFBjczbabfFRFfFlDpG25k4y/SaVvDydiaJvByuhswShwRdReCfhHgcV1
+         LQPw==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@marblerenew.com header.s=google header.b=WA4nqeRh;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of info@marblerenew.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=info@marblerenew.com;
+       dara=neutral header.i=@marblerenew.com
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id ada2fe7eead31-5ff1e841f76sor4298543137.8.2026.03.03.03.38.52
+        for <support@marblerenew.com>
+        (Google Transport Security);
+        Tue, 03 Mar 2026 03:38:52 -0800 (PST)
+Received-SPF: pass (google.com: domain of info@marblerenew.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+ARC-Seal: i=1; a=rsa-sha256; t=1772537932; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ihdUNjiaP8mjBAYzhL0TQmwAlrl9oKGrHGRXHAjfE1//B5cGudcdViQD2qklkfwpSr
+         q3pim0nz/RaJbHLIUD1Pg9ux0pTO2tUNOiD0H4DGoAZzj8tzDOu+VtauQCyimsGTipP4
+         m/U8x4UDdphfuJS4ROfTSGxEvSUy+X2+yYeC5kJ6l+CJGYB5Sgk6xaDsyWy+oyRmQBRH
+         Dpzv6oC6D+KxO7P+sDsx9HtFnZZRRsS7o6G/YPPsF62sfpJWyD08X2KoWXu4Ji78oGy/
+         PThPpzq0YlVL31NIcsGznDTDJHg6yELFN/1tf1nJ2dt2MagJxGjGuehTmOrCaGJtVEK8
+         Fz1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ixvrEaSQ/5aBEMI6X32UQae/d8H5G79GggseXojKbsk=;
+        fh=my6syq7x8LmTR77sVw0dRw3B9iWKfsc0/eXE5mIpOqw=;
+        b=AmFphqmx5CzvS+THWlFeKUQQcndP2iAmtIUMVvX+C0xMfVxLCUkOqa5fe06ocikiK+
+         V1O8Q1RzTNXKr7cxGaXThsaGdZA7DuFcYqifUOeDEX0uB+x/BJDULusucXLXlA1vrNpL
+         AbA6mO9qRsYCHF1lzBBHEZstzNQcdgoX2/hZBJwxyiuRx9nb4WElV33erL3bmAGeMEs4
+         lfI2hgef4zPzFAMqlViA3x7c5vxctJVaQKJ9U+qu9iyhJ6xzzYl1ywzuzBpSs/pPQJ+2
+         glEebUFY3J+9dwn19qIYsbsWrG6vZymVH18hFIyAnPjqolUxG72Z7wvj9HltCm4CyJZE
+         75Pg==;
+        darn=marblerenew.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Gm-Gg: ATEYQzxcrnp9aOO1l9v53Rrylpqvqrccr3ILczWU8AWgWeaL3eDcZyCKznU9YhuD3Uk
+	vHjlwGC3Mqfd3XZo+GB+2IcPMQ7puPWcc211q96t74aNiDxB623agHERADItCb/k7KAQqhDxVC1
+	fr8PThWtyPnArh5ftftFESdfHZkFHv+WFx0MTKicgbZjoNRGsiNGPpli82XojWeM6sRDHc3sosJ
+	zkhwL1z5wLiwCgMI3gRPF3NvqdY6+pJkzv1HOeCOyeNAC/3nBsYzirancwa9gfmlMV/OPDJdpwp
+	JeMky3i5BjIxPArzdRHciwuIRC1PpvjFOlSIQDm9PCTzcg==
+X-Received: by 2002:a05:6102:511f:b0:5fd:fa9b:1a2 with SMTP id
+ ada2fe7eead31-5ff3253662amr8368976137.28.1772537931888; Tue, 03 Mar 2026
+ 03:38:51 -0800 (PST)
+MIME-Version: 1.0
+From: =?UTF-8?B?w7xiZXJzZXR6ZXIgJ1NvbmFCdWRzJyAu?= <info@marblerenew.com>
+Date: Tue, 3 Mar 2026 11:38:41 +0000
+X-Gm-Features: AaiRm51MWJyzRwlSoIYguPhcNKpP7hv-tmf9AI8bQeqvDcIedxsc9qfsYdgpWFM
+Message-ID: <CAB0k4XAcfCzen54ZNuFs9=deejF8TzyiWOcL_SHLJmsXPF5HzA@mail.gmail.com>
+Subject: -"Selbstbewusst reisen - Jede Sprache sofort sprechen".
+To: support@marblerenew.com
+Content-Type: multipart/alternative; boundary="000000000000c810a1064c1d253f"
+X-Original-Sender: info@marblerenew.com
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@marblerenew.com header.s=google header.b=WA4nqeRh;       arc=pass
+ (i=1);       spf=pass (google.com: domain of info@marblerenew.com designates
+ 209.85.220.41 as permitted sender) smtp.mailfrom=info@marblerenew.com;
+       dara=neutral header.i=@marblerenew.com
+Precedence: list
+Mailing-list: list kse@marblerenew.com; contact kse+owners@marblerenew.com
+List-ID: <kse.marblerenew.com>
+X-Google-Group-Id: 869364343158
+List-Post: <https://groups.google.com/a/marblerenew.com/group/kse/post>, <mailto:kse@marblerenew.com>
+List-Help: <https://support.google.com/a/marblerenew.com/bin/topic.py?topic=25838>,
+ <mailto:kse+help@marblerenew.com>
+List-Archive: <https://groups.google.com/a/marblerenew.com/group/kse/>
+List-Subscribe: <https://groups.google.com/a/marblerenew.com/group/support/subscribe>,
+ <mailto:support+subscribe@marblerenew.com>
+List-Unsubscribe: <mailto:googlegroups-manage+869364343158+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/marblerenew.com/group/kse/subscribe>
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 5.82
+X-Spam-Score: 5.82
+X-Migadu-Queue-Id: 074F3F5324
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: iUZvOZSoMdwU
+
+--000000000000c810a1064c1d253f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+ *140 Sprachen. Kein WLAN n=C3=B6tig* <https://www.marblerenew.com/offiice3=
+24/*>
+
+<https://www.marblerenew.com/offiice324/*>
+
+--000000000000c810a1064c1d253f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><h2>
+    <a target=3D"_blank" rel=3D"noopener noreferrer" href=3D"https://www.ma=
+rblerenew.com/offiice324/*"><span style=3D"color:#616161"><strong>140 Sprac=
+hen. Kein WLAN n=C3=B6tig</strong></span></a>
+</h2>
+<p>
+    <a target=3D"_blank" rel=3D"noopener noreferrer" href=3D"https://www.ma=
+rblerenew.com/offiice324/*"><img src=3D"https://lh7-rt.googleusercontent.co=
+m/formsz/AN7BsVApmwCoyeeAnRHFVg9R72rCjRxR0X7NQe__6J0buGOLnbuBHh4HDTt8dZ9BZL=
+kgpE3x9eCb9cfCawD4FwxFkGkzvP-nvUUl8DNWsSfLLt__j309NPBmOosc5EunfhSocXG2w_RdK=
+4q8OJrvEk1RXoAhD_7cEAtbpZK_PVxMMYGdZM2I2jPr9J6n6CMcoEHbgXGnW_2HFWwfGFzd=3Dw=
+642?key=3Dej2YdvpcDPdlC9d-sE_IRw" width=3D"642" height=3D"2224"></a>
+</p><br></div>
+
+--000000000000c810a1064c1d253f--

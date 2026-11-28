@@ -1,0 +1,607 @@
+Return-Path: <4af21f31.AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlP@a1039269.bnc3.mailjet.com>
+Delivered-To: lorenz
+Received: from sam ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id oCKNI+nL5Giowz0ADozqwA:P1
+	(envelope-from <4af21f31.AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlP@a1039269.bnc3.mailjet.com>)
+	for <lorenz>; Tue, 07 Oct 2025 10:14:33 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam with LMTPS
+	id oCKNI+nL5Giowz0ADozqwA
+	(envelope-from <4af21f31.AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlP@a1039269.bnc3.mailjet.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Tue, 07 Oct 2025 10:14:33 +0200
+Received: from o20.p25.mailjet.com ([185.189.236.20]:37807)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <4af21f31.AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlP@a1039269.bnc3.mailjet.com>) 
+	with utf8esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1v62q6-000000042De-2cEs
+	for lorenz@mpi-inf.mpg.de;
+	Tue, 07 Oct 2025 10:14:33 +0200
+X-Notes-Item: [BBBB]   FORGED_SENDER_MAILLIST  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  TO_DN_NONE  HAS_LIST_UNSUB  PRECEDENCE_BULK  MIME_GOOD  MAILLIST  NEURAL_HAM  RWL_MAILSPIKE_VERYGOOD  REDIRECTOR_URL  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  URIBL_GREY  REDIRECTOR_FALSE  BAD_REP_POLICIES  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  GREYLIST  URI_COUNT_ODD  HTTP_TO_HTTPS  RCPT_COUNT_ONE  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [H] URIBL_GREY RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H4 DKIM_VALID DKIM_SIGNED DKIM_VALID_AU RCVD_IN_MSPIKE_WL BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE HTTPS_HTTP_MISMATCH MAILING_LIST_MULTI ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; q=dns/txt;
+  d=icict.co.uk; i=support@icict.co.uk; s=mailjet; x=1759831407;
+  h=message-id:mime-version:from:from:reply-to:to:to:subject:subject:date:date:list-id:list-unsubscribe-post:
+  list-unsubscribe:feedback-id:precedence:x-campaignid:x-csa-complaints:
+  x-mj-mid:x-mj-smtpguid:x-report-abuse-to:content-type;
+  bh=RM7C3h6at3Fke81LKpdBTLYaqF8SN2Ve5R62WRLmqy0=;
+  b=LFSsEmJEIj4Hpp9HJo+0auuU4thY4lyUIVR65sJjU/K5j/yqVkmStk3hf
+ f+QcHpontpO6D7J9BvvPZgsdOdDKAPQW8K4h8GABNrKZc5aBgGttoQQKIHhv
+ jCshf3efoBt6QokVxb1iSE1YOM+kXUKuJs0jakDJSl8NbuKUJeWgmc=
+Message-Id: <4af21f31.AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlP@mailjet.com>
+MIME-Version: 1.0
+From: "ICICT 2026, London, UK." <support@icict.co.uk>
+Reply-To: support@icict.co.uk
+To: lorenz@mpi-inf.mpg.de
+Subject: 11th ICICT 2026, London, UK - A Hybrid Conference | Proceedings by
+ Springer
+Date: Tue,  7 Oct 2025 08:01:33 +0000 (UTC)
+List-Id: <support.icict.co.uk.xpzk3-m0yt.mj>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe:
+	<mailto:unsub-4af21f31.xpzk3.l2nu0408iznr@bnc3.mailjet.com>,
+	<https://xpzk3.mjt.lu/unsub2?m=AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlPejxBGwnzQyO4ybm0qu2_EQAPmaE&b=4af21f31&e=da57a10d&x=IJhCqcJWnpUX8vo-kWuYvG8XRgsRijokAsBNJMqi5bk>
+Feedback-Id: 42.1039269.1022369:MJ
+Precedence: bulk
+X-CampaignID: 7751734290
+X-CSA-Complaints: csa-complaints@eco.de
+X-MJ-Mid:
+	AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlPejxBGwnzQyO4ybm0qu2_EQAPmaE
+X-MJ-SMTPGUID: 7a3c411b-09f3-4323-b8c9-b9b4aaedbf11
+X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
+	abuse@mailjet.com with a copy of the message
+Content-Type: multipart/alternative; boundary="=-8ntuEnTD66byo8LX/UNM"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 4.7 (++++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FORGED_SENDER_MAILLIST(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PRECEDENCE_BULK(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MAILLIST(-0.11)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20)
+ Symbol: REDIRECTOR_URL(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: URIBL_GREY(2.50)
+ Symbol: REDIRECTOR_FALSE(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: HTTP_TO_HTTPS(0.50)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Message-ID: 4af21f31.AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlP@mailjet.com
+X-RSPAMD-Bar: ++++
+X-Spam-MPI-Report: Content analysis details:
+ *  0.4 URIBL_GREY Contains an URL listed in the URIBL greylist
+ *      [URI: mjt.lu]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [185.189.236.20 listed in list.dnswl.org]
+ * -0.0 RCVD_IN_MSPIKE_H4 RBL: Very Good reputation (+4)
+ *      [185.189.236.20 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.1 HTTPS_HTTP_MISMATCH BODY: No description available.
+ * -1.0 MAILING_LIST_MULTI Multiple indicators imply a widely-seen list
+ *      manager
+ -------------------------------------------------------------------------------
+ * -1.5 Total Score
+X-Spam-MPI-Level: [BBBB]   FORGED_SENDER_MAILLIST  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  TO_DN_NONE  HAS_LIST_UNSUB  PRECEDENCE_BULK  MIME_GOOD  MAILLIST  NEURAL_HAM  RWL_MAILSPIKE_VERYGOOD  REDIRECTOR_URL  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  URIBL_GREY  REDIRECTOR_FALSE  BAD_REP_POLICIES  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  GREYLIST  URI_COUNT_ODD  HTTP_TO_HTTPS  RCPT_COUNT_ONE  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [H] URIBL_GREY RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H4 DKIM_VALID DKIM_SIGNED DKIM_VALID_AU RCVD_IN_MSPIKE_WL BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE HTTPS_HTTP_MISMATCH MAILING_LIST_MULTI 
+X-MPI-Decontamination: BA8C29E2F2F6817089C2B55197F3F730DFFB5D98
+X-TUID: 8riI772Mw/Tc
+
+--=-8ntuEnTD66byo8LX/UNM
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+[Apologies if you receive multiple copies of this CFP]
+
+
+
+[https://ict4sd.org/asset/images/logos/springer-small.jpg]
+
+
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+
+
+
+11th=C2=A0( Proceedings by Springer )=C2=A0=C2=A0ICICT=C2=A02026=C2=A0|=C2=
+=A024=C2=A0- 27=C2=A0February=C2=A02026=C2=A0| London, United Kingdom.=C2=
+=A0
+
+
+
+Eleventh=C2=A0International=C2=A0Congress=C2=A0on Information and Communica=
+tion Technology :=C2=A0https://icict.co.uk/ [https://icict.co.uk/]
+
+
+
+ICICT 2026=C2=A0will be organised in Hybrid Mode [=C2=A024=C2=A0February 20=
+26=C2=A0- Physical Mode || 25-27=C2=A0February 2026=C2=A0- Digital Mode ]
+
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+
+
+
+Manuscript Submission Important Dates=C2=A0:
+
+
+
+
+
+-=C2=A014th October 2025=C2=A0: Regular Paper Submission Deadline
+
+
+
+Publication=C2=A0:=C2=A0All ICICT 2026=C2=A0presented papers will be publis=
+hed in conference proceedings by Springer LNNS. ISSN: 2367-3370, Series :=
+=C2=A0https://www.springer.com/series/15179 [https://www.springer.com/serie=
+s/15179]
+
+
+
+Indexing :=C2=A0Indexed by SCOPUS, EI Compendex, INSPEC, WTI Frankfurt eG, =
+zbMATH, SCImago. All books published in the series are submitted for consid=
+eration in the Web of Science.
+
+
+
+PAPERS SUBMISSION :=C2=A0Submissions of high quality papers in all areas of=
+=C2=A0ICT=C2=A0and its applications.The submissions are handled only throug=
+h the Easychair website at:=C2=A0https://icict.co.uk/call-for-papers.php#se=
+ction02 [https://icict.co.uk/call-for-papers.php#section02]
+
+
+
+Organise=C2=A0&=C2=A0Managed by=C2=A0:=C2=A0Global Knowledge Research=C2=A0=
+Foundation=C2=A0& G R Scholastic LLP
+
+
+
+Venue :=C2=A0
+
+
+
+Physical : America Square Conference Centre,
+London, UK
+
+
+
+Digital Platform : Zoom
+
+
+
+Dear Friends and Colleagues,
+
+
+
+ICICT=C2=A02026=C2=A0invites various research associates to discuss the cur=
+rent status, technical challenges, of the future services and applications,=
+ as part of a rich conference program including Keynote talks, Paper Presen=
+tation as well as Regular and Special Sessions.
+
+
+
+The=C2=A0Eleventh=C2=A0edition of=C2=A0ICT=C2=A0conference=C2=A0will target=
+ state-of-the-art as well as emerging topics pertaining to=C2=A0ICT=C2=A0an=
+d its Supported e-Agriculture and Rural Development Technologies, e-Educati=
+on and Computing Technologies, e-Mining and Inclusive Technologies for impl=
+ementation for Engineering and Managerial Applications through=C2=A0ICT.
+
+
+
+The topics of interest include but are not limited to the following=C2=A0:
+
+
+
+ * Track 1:=C2=A0COMMUNICATIONS
+ * Track 2:=C2=A0INFRASTRUCTURE AND COMPUTATION
+ * Track 3:=C2=A0ENGINEERING APPLICATIONS
+ * Track 4:=C2=A0E-GOVERNANCE AND GOVERNMENT
+ * Track 5:=C2=A0TECHNOLOGY COMPUTATION
+ * Track 6:=C2=A0INTELLIGENT SYSTEMS
+ * Track 7:=C2=A0ELECTRONIC SYSTEMS & CIRCUITS
+ * Track 8:=C2=A0SIGNAL AND IMAGE PROCESSING
+ * Track 9:=C2=A0HEALTH INFORMATICS
+
+
+
+Authors are kindly invited to submit their formatted full papers including =
+results, tables, figures and references. All submissions are handled throug=
+h the=C2=A0Easy=C2=A0Chair at=C2=A0https://icict.co.uk/call-for-papers.php#=
+section02 [https://icict.co.uk/call-for-papers.php#section02]
+
+
+
+For any query, Please write mail on=C2=A0support@icict.co.uk [support@icict=
+.co.uk]=C2=A0or a drop message on=C2=A0https://icict.co.uk/contact. php=C2=
+=A0 [https://icict.co.uk/contact.php]=C2=A0
+
+
+
+Sincerely Yours - Convener ICICT=C2=A02026
+
+
+
+
+CLICK HERE TO UNSUBSCRIBE http://xpzk3.mjt.lu/unsub2?hl=3Den&m=3DAUsAAH3A71=
+MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlPejxBGwnzQyO4ybm0qu2_EQAPmaE&b=3D4=
+af21f31&e=3Dda57a10d&x=3DIJhCqcJWnpUX8vo-kWuYvG8XRgsRijokAsBNJMqi5bk
+=
+
+--=-8ntuEnTD66byo8LX/UNM
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"font-family:verdana,sans-serif"><span style=3D"co=
+lor:#073763">[Apologies if you receive multiple copies of this CFP]</span><=
+/span></span></span></span></span></p>
+
+<p style=3D"text-align: center;"><span style=3D"color: rgb(0, 0, 0); font-f=
+amily: Arial, Helvetica, sans-serif; font-size: 14px;"><img src=3D"https://=
+ict4sd.org/asset/images/logos/springer-small.jpg" alt=3D"" width=3D"200" he=
+ight=3D"55"></span></p>
+ =20
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</span></span></span></span></span><=
+/span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif"><strong>11<sup>th</sup>&nbsp;( Proceedings by Springer )&nbsp;=
+</strong><strong>&nbsp;ICICT&nbsp;2026</strong>&nbsp;|&nbsp;24&nbsp;- 27&nb=
+sp;February&nbsp;2026&nbsp;| London, United Kingdom.&nbsp;</span></span></s=
+pan></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"font-family:verdana,sans-serif"><span style=3D"co=
+lor:#073763"><strong>Eleventh&nbsp;International&nbsp;Congress&nbsp;on Info=
+rmation and Communication Technology :&nbsp;</strong><a href=3D"http://xpzk=
+3.mjt.lu/lnk/AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlPejxBGwnzQy=
+O4ybm0qu2_EQAPmaE/1/Oa8tNMkn41OUuo3chzb5ZQ/aHR0cHM6Ly9pY2ljdC5jby51ay8" sty=
+le=3D"--tw-border-spacing-x:0; --tw-border-spacing-y:0; --tw-translate-x:0;=
+ --tw-translate-y:0; --tw-rotate:0; --tw-skew-x:0; --tw-skew-y:0; --tw-scal=
+e-x:1; --tw-scale-y:1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-=
+scroll-snap-strictness:proximity; --tw-gradient-from-position: ; --tw-gradi=
+ent-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slash=
+ed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-frac=
+tion: ; --tw-ring-inset: ; --tw-ring-offset-width:0px; --tw-ring-offset-col=
+or:#ffffff; --tw-ring-color:rgb(59 130 246 / 0.5); --tw-ring-offset-shadow:=
+0 0 #0000; --tw-ring-shadow:0 0 #0000; --tw-shadow:0 0 #0000; --tw-shadow-c=
+olored:0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-gra=
+yscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; =
+--tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-=
+backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ;=
+ --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ;=
+ --tw-backdrop-sepia: ; color:#1155cc" target=3D"_blank">https://icict.co.u=
+k/</a></span></span></span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif">ICICT 2026&nbsp;will be organised in Hybrid Mode [&nbsp;24<sup=
+></sup>&nbsp;February 2026&nbsp;- Physical Mode || 25-27&nbsp;February 2026=
+&nbsp;- Digital Mode ]</span></span></span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</span></span></span></span></span><=
+/span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif"><strong>Manuscript Submission Important Dates&nbsp;:</strong><=
+br />
+<!--<strong><em>-&nbsp;12<sup>th</sup> September 2025&nbsp;: Early Bird Pap=
+er Submission Deadline</em></strong></span></span></span></span></span></sp=
+an></p> -->
+
+<p><strong><em><span style=3D"font-size:small"><span style=3D"color:#222222=
+"><span style=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"bac=
+kground-color:#ffffff"><span style=3D"color:#073763"><span style=3D"font-fa=
+mily:verdana,sans-serif">-&nbsp;14<sup>th</sup> October 2025&nbsp;: Regular=
+ Paper Submission Deadline</span></span></span></span></span></span></em></=
+strong></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"font-family:verdana,sans-serif"><span style=3D"co=
+lor:#073763"><strong>Publication&nbsp;:&nbsp;</strong>All ICICT 2026&nbsp;p=
+resented papers will be published in conference proceedings by Springer LNN=
+S. ISSN: 2367-3370, Series :&nbsp;<a href=3D"http://xpzk3.mjt.lu/lnk/AUsAAH=
+3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlPejxBGwnzQyO4ybm0qu2_EQAPmaE/2=
+/S7XEPS5OxO48FhtIipk2HA/aHR0cHM6Ly93d3cuc3ByaW5nZXIuY29tL3Nlcmllcy8xNTE3OQ"=
+ style=3D"--tw-border-spacing-x:0; --tw-border-spacing-y:0; --tw-translate-=
+x:0; --tw-translate-y:0; --tw-rotate:0; --tw-skew-x:0; --tw-skew-y:0; --tw-=
+scale-x:1; --tw-scale-y:1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; -=
+-tw-scroll-snap-strictness:proximity; --tw-gradient-from-position: ; --tw-g=
+radient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-s=
+lashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-=
+fraction: ; --tw-ring-inset: ; --tw-ring-offset-width:0px; --tw-ring-offset=
+-color:#ffffff; --tw-ring-color:rgb(59 130 246 / 0.5); --tw-ring-offset-sha=
+dow:0 0 #0000; --tw-ring-shadow:0 0 #0000; --tw-shadow:0 0 #0000; --tw-shad=
+ow-colored:0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw=
+-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia=
+: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; -=
+-tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotat=
+e: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturat=
+e: ; --tw-backdrop-sepia: ; color:#1155cc" target=3D"_blank">https://www.sp=
+ringer.com/series/15179</a></span></span></span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif"><strong>Indexing :</strong>&nbsp;Indexed by SCOPUS, EI Compend=
+ex, INSPEC, WTI Frankfurt eG, zbMATH, SCImago. All books published in the s=
+eries are submitted for consideration in the Web of Science.</span></span><=
+/span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"font-family:verdana,sans-serif"><span style=3D"co=
+lor:#073763"><strong>PAPERS SUBMISSION :</strong>&nbsp;Submissions of high =
+quality papers in all areas of&nbsp;ICT&nbsp;and its applications.The submi=
+ssions are handled only through the Easychair website at:&nbsp;<a href=3D"h=
+ttp://xpzk3.mjt.lu/lnk/AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlP=
+ejxBGwnzQyO4ybm0qu2_EQAPmaE/3/zYaHDcCfvf64oEOl3VGBNw/aHR0cHM6Ly9pY2ljdC5jby=
+51ay9jYWxsLWZvci1wYXBlcnMucGhwI3NlY3Rpb24wMg#section02" style=3D"--tw-borde=
+r-spacing-x:0; --tw-border-spacing-y:0; --tw-translate-x:0; --tw-translate-=
+y:0; --tw-rotate:0; --tw-skew-x:0; --tw-skew-y:0; --tw-scale-x:1; --tw-scal=
+e-y:1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-stri=
+ctness:proximity; --tw-gradient-from-position: ; --tw-gradient-via-position=
+: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-=
+numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-rin=
+g-inset: ; --tw-ring-offset-width:0px; --tw-ring-offset-color:#ffffff; --tw=
+-ring-color:rgb(59 130 246 / 0.5); --tw-ring-offset-shadow:0 0 #0000; --tw-=
+ring-shadow:0 0 #0000; --tw-shadow:0 0 #0000; --tw-shadow-colored:0 0 #0000=
+; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-h=
+ue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow=
+: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contras=
+t: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-i=
+nvert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-s=
+epia: ; color:#1155cc" target=3D"_blank">https://icict.co.uk/call-for-paper=
+s.php#section02</a></span></span></span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif"><strong>Organise&nbsp;&amp;&nbsp;Managed by&nbsp;:&nbsp;</stro=
+ng>Global Knowledge Research&nbsp;Foundation&nbsp;&amp; G R Scholastic LLP<=
+/span></span></span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif"><strong>Venue :&nbsp;</strong></span></span></span></span></sp=
+an></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif">Physical : America Square Conference Centre,
+London, UK</span></span></span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif">Digital Platform : Zoom</span></span></span></span></span></sp=
+an></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><strong><span style=3D"color:#073763"><span style=3D"font-family=
+:verdana,sans-serif">Dear Friends and Colleagues,</span></span></strong></s=
+pan></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif">ICICT&nbsp;2026&nbsp;invites various research associates to di=
+scuss the current status, technical challenges, of the future services and =
+applications, as part of a rich conference program including Keynote talks,=
+ Paper Presentation as well as Regular and Special Sessions.</span></span><=
+/span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif">The&nbsp;Eleventh&nbsp;edition of&nbsp;ICT&nbsp;conference&nbs=
+p;will target state-of-the-art as well as emerging topics pertaining to&nbs=
+p;ICT&nbsp;and its Supported e-Agriculture and Rural Development Technologi=
+es, e-Education and Computing Technologies, e-Mining and Inclusive Technolo=
+gies for implementation for Engineering and Managerial Applications through=
+&nbsp;ICT.</span></span></span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><strong><span style=3D"color:#073763"><span style=3D"font-family=
+:verdana,sans-serif">The topics of interest include but are not limited to =
+the following&nbsp;:</span></span></strong></span></span></span></span></p>
+
+<ul style=3D"list-style-type:disc">
+	<li><span style=3D"font-size:small"><span style=3D"color:#222222"><span st=
+yle=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-co=
+lor:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verda=
+na,sans-serif"><strong>Track 1:</strong>&nbsp;COMMUNICATIONS</span></span><=
+/span></span></span></span></li>
+	<li><span style=3D"font-size:small"><span style=3D"color:#222222"><span st=
+yle=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-co=
+lor:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verda=
+na,sans-serif"><strong>Track 2:</strong>&nbsp;INFRASTRUCTURE AND COMPUTATIO=
+N</span></span></span></span></span></span></li>
+	<li><span style=3D"font-size:small"><span style=3D"color:#222222"><span st=
+yle=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-co=
+lor:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verda=
+na,sans-serif"><strong>Track 3:</strong>&nbsp;ENGINEERING APPLICATIONS</spa=
+n></span></span></span></span></span></li>
+	<li><span style=3D"font-size:small"><span style=3D"color:#222222"><span st=
+yle=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-co=
+lor:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verda=
+na,sans-serif"><strong>Track 4:</strong>&nbsp;E-GOVERNANCE AND GOVERNMENT</=
+span></span></span></span></span></span></li>
+	<li><span style=3D"font-size:small"><span style=3D"color:#222222"><span st=
+yle=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-co=
+lor:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verda=
+na,sans-serif"><strong>Track 5:</strong>&nbsp;TECHNOLOGY COMPUTATION</span>=
+</span></span></span></span></span></li>
+	<li><span style=3D"font-size:small"><span style=3D"color:#222222"><span st=
+yle=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-co=
+lor:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verda=
+na,sans-serif"><strong>Track 6:</strong>&nbsp;INTELLIGENT SYSTEMS</span></s=
+pan></span></span></span></span></li>
+	<li><span style=3D"font-size:small"><span style=3D"color:#222222"><span st=
+yle=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-co=
+lor:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verda=
+na,sans-serif"><strong>Track 7:</strong>&nbsp;ELECTRONIC SYSTEMS &amp; CIRC=
+UITS</span></span></span></span></span></span></li>
+	<li><span style=3D"font-size:small"><span style=3D"color:#222222"><span st=
+yle=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-co=
+lor:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verda=
+na,sans-serif"><strong>Track 8:</strong>&nbsp;SIGNAL AND IMAGE PROCESSING</=
+span></span></span></span></span></span></li>
+	<li><span style=3D"font-size:small"><span style=3D"color:#222222"><span st=
+yle=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-co=
+lor:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verda=
+na,sans-serif"><strong>Track 9:</strong>&nbsp;HEALTH INFORMATICS</span></sp=
+an></span></span></span></span></li>
+</ul>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"font-family:verdana,sans-serif"><span style=3D"co=
+lor:#073763">Authors are kindly invited to submit their formatted full pape=
+rs including results, tables, figures and references. All submissions are h=
+andled through the&nbsp;Easy&nbsp;Chair at&nbsp;<a href=3D"http://xpzk3.mjt=
+.lu/lnk/AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlPejxBGwnzQyO4ybm=
+0qu2_EQAPmaE/4/fk_a5bHVAN8Ch3MFL0QUrg/aHR0cHM6Ly9pY2ljdC5jby51ay9jYWxsLWZvc=
+i1wYXBlcnMucGhwI3NlY3Rpb24wMg#section02" style=3D"--tw-border-spacing-x:0; =
+--tw-border-spacing-y:0; --tw-translate-x:0; --tw-translate-y:0; --tw-rotat=
+e:0; --tw-skew-x:0; --tw-skew-y:0; --tw-scale-x:1; --tw-scale-y:1; --tw-pan=
+-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness:proximit=
+y; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradie=
+nt-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure:=
+ ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw=
+-ring-offset-width:0px; --tw-ring-offset-color:#ffffff; --tw-ring-color:rgb=
+(59 130 246 / 0.5); --tw-ring-offset-shadow:0 0 #0000; --tw-ring-shadow:0 0=
+ #0000; --tw-shadow:0 0 #0000; --tw-shadow-colored:0 0 #0000; --tw-blur: ; =
+--tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --=
+tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdr=
+op-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backd=
+rop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-b=
+ackdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; color:#=
+1155cc" target=3D"_blank">https://icict.co.uk/call-for-papers.php#section02=
+</a></span></span></span></span></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"font-family:verdana,sans-serif"><span style=3D"co=
+lor:#073763">For any query, Please write mail on&nbsp;<a href=3D"mailto:sup=
+port@icict.co.uk" style=3D"--tw-border-spacing-x:0; --tw-border-spacing-y:0=
+; --tw-translate-x:0; --tw-translate-y:0; --tw-rotate:0; --tw-skew-x:0; --t=
+w-skew-y:0; --tw-scale-x:1; --tw-scale-y:1; --tw-pan-x: ; --tw-pan-y: ; --t=
+w-pinch-zoom: ; --tw-scroll-snap-strictness:proximity; --tw-gradient-from-p=
+osition: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-=
+ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing=
+: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width:0px;=
+ --tw-ring-offset-color:#ffffff; --tw-ring-color:rgb(59 130 246 / 0.5); --t=
+w-ring-offset-shadow:0 0 #0000; --tw-ring-shadow:0 0 #0000; --tw-shadow:0 0=
+ #0000; --tw-shadow-colored:0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw=
+-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-satur=
+ate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdro=
+p-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-b=
+ackdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw=
+-backdrop-saturate: ; --tw-backdrop-sepia: ; color:#1155cc" target=3D"_blan=
+k">support@icict.co.uk</a>&nbsp;or a drop message on&nbsp;<a href=3D"http:/=
+/xpzk3.mjt.lu/lnk/AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5MlPejxBG=
+wnzQyO4ybm0qu2_EQAPmaE/5/48mw6ldkG9jAAkNV7VuUcA/aHR0cHM6Ly9pY2ljdC5jby51ay9=
+jb250YWN0LnBocA" style=3D"--tw-border-spacing-x:0; --tw-border-spacing-y:0;=
+ --tw-translate-x:0; --tw-translate-y:0; --tw-rotate:0; --tw-skew-x:0; --tw=
+-skew-y:0; --tw-scale-x:1; --tw-scale-y:1; --tw-pan-x: ; --tw-pan-y: ; --tw=
+-pinch-zoom: ; --tw-scroll-snap-strictness:proximity; --tw-gradient-from-po=
+sition: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-o=
+rdinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing:=
+ ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width:0px; =
+--tw-ring-offset-color:#ffffff; --tw-ring-color:rgb(59 130 246 / 0.5); --tw=
+-ring-offset-shadow:0 0 #0000; --tw-ring-shadow:0 0 #0000; --tw-shadow:0 0 =
+#0000; --tw-shadow-colored:0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-=
+contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-satura=
+te: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop=
+-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-ba=
+ckdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-=
+backdrop-saturate: ; --tw-backdrop-sepia: ; color:#1155cc" target=3D"_blank=
+">https://icict.co.uk/contact. php&nbsp;</a>&nbsp;</span></span></span></sp=
+an></span></span></p>
+
+<p><span style=3D"font-size:small"><span style=3D"color:#222222"><span styl=
+e=3D"font-family:Arial,Helvetica,sans-serif"><span style=3D"background-colo=
+r:#ffffff"><span style=3D"color:#073763"><span style=3D"font-family:verdana=
+,sans-serif">Sincerely Yours - Convener ICICT&nbsp;2026</span></span></span=
+></span></span></span></p>
+
+ =20
+</div><center><span style=3D"font-size: 12px;"><a href=3D"http://xpzk3.mjt.=
+lu/unsub2?hl=3Den&amp;m=3DAUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMvAA_bpQBo5=
+MlPejxBGwnzQyO4ybm0qu2_EQAPmaE&amp;b=3D4af21f31&amp;e=3Dda57a10d&amp;x=3DIJ=
+hCqcJWnpUX8vo-kWuYvG8XRgsRijokAsBNJMqi5bk">CLICK HERE TO UNSUBSCRIBE</a></s=
+pan></center>
+                                                       =20
+<img src=3D"http://xpzk3.mjt.lu/oo/AUsAAH3A71MAAc4KFBIAAFzm8QoAAAAAIlEAAoMv=
+AA_bpQBo5MlPejxBGwnzQyO4ybm0qu2_EQAPmaE/826f5e03/e.gif" height=3D"1" width=
+=3D"1" alt=3D"" border=3D"0" style=3D"height:1px;width:1px;border:0;"/>
+=
+
+--=-8ntuEnTD66byo8LX/UNM--
+

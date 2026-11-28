@@ -1,0 +1,117 @@
+Return-Path: <angebot@peligoss.com>
+Received: from mp0.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id cI7QHJgHr2cN9AAAqHPOHw:P1
+	(envelope-from <angebot@peligoss.com>); Fri, 14 Feb 2025 10:06:32 +0100
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id cI7QHJgHr2cN9AAAqHPOHw
+	(envelope-from <angebot@peligoss.com>); Fri, 14 Feb 2025 10:06:32 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=peligoss.com header.s=mail header.b=oDzTo+qo;
+	spf=pass (aspmx1.migadu.com: domain of angebot@peligoss.com designates 162.19.131.236 as permitted sender) smtp.mailfrom=angebot@peligoss.com;
+	dmarc=pass (policy=quarantine) header.from=peligoss.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1739523992;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-id:
+	 dkim-signature; bh=CwW1bQuxa7YB3XvH4V8rEcDS97zjcIXro2F2LbD25c4=;
+	b=FW9k9WxgztfVvVy7z4npwk+tqaXq2rLQ/Nxf9+dVjsOK4VUPSOLIw5/EfcCkamgOFmRrH6
+	sUsIww+beIirA5GPD9FoqQncSKGu5Z5zy+7eNyUQKl80C8f8C9I21yAnZWYVY0GWMt0qZy
+	nerZp/5mSJt1DNcB/bx1HyUG0vq21m2aWU99ZbIfkaskwUs0dy4FquLDhN+EG91F4tpT0s
+	JC2mquI44SVaJmXM3SxsfBrOw8cOEp8KAYVTMAcSaZOTDl6kj9rGJo4eL7JyxBoG7W5zHE
+	A/Nzo2Tu6mxQouPWQRiiRnpOc9s9QgsZU4TlrkKD0T1dQluPKDlyg93cCWV+Ag==
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1739523992; a=rsa-sha256;
+	cv=none;
+	b=MtSzyGKWxA5jgbFml0KAdKf61pzg2cyPzUF6SfjUsbdyXWLiuCz8NniX5H7GGuzYF5KZC/
+	/zD8fn6vtaavs2p8k4vsB0Yvbj0e/xS/LovwT1ZVYAKBg+CIH4Nf7kl/jnH4aFyTIlfQmv
+	MINSIvUF4RiAj1gBIdCYKuTiuQbZWkd6DzagIWiFfHlfT1i+G9BOvyum4BYu7LsYJCkXxU
+	M2iySblhE0ETNPLPBZAGVS1iT8UL6gRYFLs4y212r0qNVvfgM6YY5CxqoO4SmQcibrqayA
+	hPWbzrFgOVhxU5Ggkl5SHaswwAM5jExnQdrc+bam7IruoM5TFdMI6GAWMRMrew==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=peligoss.com header.s=mail header.b=oDzTo+qo;
+	spf=pass (aspmx1.migadu.com: domain of angebot@peligoss.com designates 162.19.131.236 as permitted sender) smtp.mailfrom=angebot@peligoss.com;
+	dmarc=pass (policy=quarantine) header.from=peligoss.com
+Received: from s236.peligoss.com (s236.peligoss.com [162.19.131.236])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 053595CFDE
+	for <kontakt@htlwienwest-alumni.at>; Fri, 14 Feb 2025 10:06:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=peligoss.com; s=mail; h=Content-Type:Content-Transfer-Encoding:MIME-Version
+	:List-Id:Message-Id:Date:From:Subject:To:Sender:Reply-To:Cc:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=CwW1bQuxa7YB3XvH4V8rEcDS97zjcIXro2F2LbD25c4=; b=oDzTo+qoN34S8iqMV2naqdWYRu
+	DP9ojLZeHmGu7zYqI8D4x1LifGxE8Yb3PTvJbcnXrlQX7cCNb1v7qotZV9mVoJ9tGlQtWq2ZaWztF
+	mBZyKu7V2yaBQuW2EvCOxaHA655TKh9WbPk+tcklI0H+wlQJVGsAnhVdEOt1QRotS2/U1cNB+rOVE
+	epBTEubWdSOaPUeLNRclIWF78LBhBF4c3LzQDk1DsUVDXOSC22aj0aecx34xEwze3rFhn2mS2XWIi
+	ZlWj4TWsyBz0Mnc6fTHxGNz2wrNXQeD+3Bl6HIIEna8jO9fN4eV8QY5swcru65GbAdLPEquQa3xno
+	d8i73f6A==;
+Received: from admin by s232.peligoss.com with local (Exim 4.96)
+	(envelope-from <angebot@peligoss.com>)
+	id 1tirIF-00HFRz-00
+	for kontakt@htlwienwest-alumni.at;
+	Fri, 14 Feb 2025 08:43:27 +0000
+To: kontakt@htlwienwest-alumni.at
+Subject: Ihr Angebot Nr. 25-1765 vom 14.02.2025 / PV-Anlage
+From: "Erik Rupprecht" <angebot@peligoss.com>
+Date: Fri, 14 Feb 2025 09:43:26 +0100
+Message-Id: <00fbadba4636aed9065ab0f3334720ed0c38f2@peligoss.com>
+X-SWM-BOUNCE: B42_02_04_B7A
+List-Id: <2143-115723.localhost>
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="iso-8859-1"
+X-Migadu-Country: FR
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 7.87
+X-Spam-Score: 7.87
+X-Migadu-Queue-Id: 053595CFDE
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: +KQeA/XRrdK4
+
+<!DOCTYPE html>
+<html><head><meta http-equiv=3D"content-type" content=3D"text/html; charset=
+=3Diso-8859-1" /><title>Ihr Angebot Nr. 25-1765 vom 14.02.2025 / PV-Anlage<=
+/title></head><body><div><span style=3D"font-family:Arial;">Guten Tag,<br /=
+><br />wir freuen uns, Ihnen mitteilen zu k&ouml;nnen, dass die Preise f&uu=
+ml;r Solaranlagen die Strom erzegen, kurz PV-Anlagen, im Februar erneut ges=
+unken sind. F&uuml;r alle Eigent&uuml;mer von Wohn- und Gewerbeimmobilien g=
+ibt es viele M&ouml;glichkeiten, eine solche Anlage zu g&uuml;nstigen Kondi=
+tionen zu erhalten.<br /><br />Als Immobilienbesitzer haben Sie zudem Anspr=
+uch auf eine Vielzahl von bundesweiten und regionalen F&ouml;rderungen, die=
+ Sie ebenfalls in Anspruch nehmen sollten. Die F&ouml;rderm&ouml;glichkeite=
+n sind vielf&auml;ltig und oft un&uuml;bersichtlich. Auf unserem kostenlose=
+n Informationsportal k&ouml;nnen Sie genau pr&uuml;fen, welche F&ouml;rderu=
+ngen Ihnen in Ihrer Region zustehen und erhalten einen &Uuml;berblick &uuml=
+;ber alle gef&ouml;rderten Anlagen, die zu Ihrem Dachtyp passen:<br /><br /=
+><a href=3D"https://www.peligoss.com/link.php?link=3DB42_02_04_B7A_B7A_1C40=
+B-85F-01-BDF9C09ADDDAAACA89E1FC3AF9408FF8-977B45138EBC53FDE">F&ouml;rder&uu=
+ml;bersicht und unverbindlicher Preisvergleich</a><br /><br />Warum sollten=
+ Sie sich gerade jetzt mit dem Thema besch&auml;ftigen? Wir erleben gerade =
+einen politischen Umbruch und es ist ungewiss, wie lange all diese F&ouml;r=
+derungen bestehen bleiben. Als Faustregel gilt: Jede F&ouml;rderung, die Si=
+e jetzt in den n&auml;chsten Tagen oder Wochen beantragen, bekommen Sie auc=
+h. Sollten die F&ouml;rderungen auslaufen, k&ouml;nnte es zu sp&auml;t sein=
+=2E<br /><br />Tendenziell gibt es jetzt im Winter die gr&ouml;&szlig;ten R=
+abatte auf PV-Anlagen, da viele Menschen glauben, dass eine Anlage erst im =
+Fr&uuml;hjahr oder Sommer installiert werden kann. Die Auftragsb&uuml;cher =
+der Solarfirmen sind derzeit leer, aus diesem Grund warten enorme Rabatte a=
+uf Sie, die Sie nutzen sollten.<br /><br />Alle Anlagen sind heute so effiz=
+ient, dass wirklich jedes Dach mit einer entsprechenden PV-Anlage ausgestat=
+tet werden kann, unabh&auml;ngig von der Dachform oder der Ausrichtung. So =
+kann jeder bis zu 100% seines Strombedarfs selbst erzeugen und durch den Ve=
+rkauf des Stroms an das Stromnetz zus&auml;tzliche Einnahmen erzielen.<br /=
+>Nutzen Sie das kommende Wochenende, um sich auf unserem Portal zu informie=
+ren.<br /><br />Einen sonnigen Freitag w&uuml;nscht Ihnen<br /><br />Erik R=
+upprecht</span></div><img src=3D"https://www.peligoss.com/ostat.php?link=3D=
+B42_02_04_B7A_1C40B-85F-01-BDF9C09ADDDAAACA89E1FC3AF9408FF8-977B45138EBC53F=
+DE" border=3D"0" style=3D"width:1px;height:1px;" alt=3D"" /></body></html>

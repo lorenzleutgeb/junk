@@ -1,0 +1,521 @@
+Return-Path: <site@ibch.ru>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy1.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id pQuWEQqi42pW0wAAvAYmHA
+	(envelope-from <site@ibch.ru>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Thu, 29 Oct 2026 20:44:10 +0100
+X-Envelope-To: matthias@htlwienwest-alumni.at
+Received: from mx.ibch.ru (194.85.9.142)
+	by mizu0.migadu.com with ESMTPS id ae31ec22b8311359;
+	Thu, 29 Oct 2026 19:44:10 +0000
+X-Mizu-Trace-ID: ae31ec22b8311359
+X-Migadu-Queue-Id: ae31ec22b8311359
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1793303050;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=TX6hZmDa5/pn3IGQo3xqVZkD5QOMJsaAaJc8rLX4Rzc=;
+	b=DdfujlmB7WS1wlqdcXoBssLZtH5VCcJ6DXGphcT5wDBEpPFEu610J/KjbhsRO5R27Y4dWs
+	+pBxSEfr3IuOmRpWqnvGUL3x74dIZ/PSDUcjPWxgEAZJt2omzvp5rGHbm4ouIadnQEEpsS
+	irKSq/RjVUMXEzcnOGGeoBtLvSszTgCqRrERNy1P0rEsWa4zdfYNtacFVgJfzmfk5tVcR4
+	/iWbZR8tm1uyPDhnzsKnJTOVUlU7c0G5kg7rcWHpIn5QVlatHfV89pDr5CCdAvN2WRUVP1
+	S100I36SLe8ZKTTzW/qkcW7yvKTB8hMIfARpyf7kiMjPvk5AOOpthCqu9y7bBg==
+X-Migadu-Spam-Score: -1.54
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=ibch.ru header.s=dkim header.b=BIT801Te;
+	spf=pass (mx13.migadu.com: domain of site@ibch.ru designates 194.85.9.142 as permitted sender) smtp.mailfrom=site@ibch.ru;
+	dmarc=pass (policy=reject) header.from=ibch.ru
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Country: RU
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1793303050; a=rsa-sha256;
+	cv=none;
+	b=u3ctiiOtWn1ZPn9HvfC6zhN8IQ6SX8jY2iVcjTLuT8dLP9tMwaMeLRBqCYOrMCeC0Em7pD
+	owDepoihxVmlH2a7GxyX+gjxNEr/gqqEImTwdrtzw+qz8srUeoJYndmroFQxldiKzT8oE+
+	UMOW9zZk9DqJJEiw6BQo9J5FYNd21tT9AYGdHO6fw3ZLX83JNQEnQKxSm8ntBpvK/UvbCs
+	JjCaNP/Yd7Jz5DsKaijhsnbYx/jbN7DE0ZtuzrXb9HbFwQ5I3TUrpUhg17JVu8CAExFOkB
+	sFGw5rIOde+sXFcuUZZyyiclOibm+M8vh2Tg49mFYcoyULU24hWslES0k262QA==
+X-Spam-Score: -1.54
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=ibch.ru header.s=dkim header.b=BIT801Te;
+	spf=pass (mx13.migadu.com: domain of site@ibch.ru designates 194.85.9.142 as permitted sender) smtp.mailfrom=site@ibch.ru;
+	dmarc=pass (policy=reject) header.from=ibch.ru
+Message-ID: <8860298276b2989506ace5744085c2060e4e@ibch.ru>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibch.ru; s=dkim;
+	t=1793303046;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type;
+	bh=TX6hZmDa5/pn3IGQo3xqVZkD5QOMJsaAaJc8rLX4Rzc=;
+	b=BIT801TeeVHZqqF+acY4aocVx+/AGnJvtJHePCAgvjrjHO6ZAzrISv5t1YVlj3eSqTHudP
+	vl8cKl6TNCvJykF9mjv2vAYEf+NBoP7fb8JhUQY9y3US+3AVPI0WG7bYxmW8BYWUj16hhe
+	Ful5PbB41YnBASLK+2R/7ChOu2qJBr53veacXBZw8Bse5zlyurbFkPyKGvGCRp5u8MrWdQ
+	KyBpMkomWjmQLoR7TdPS+lVX3wftY/P+dpvkaTji4vBey4/plQhJk0lUioipx9Edn4hnDE
+	QjIZv0I8MQlJwb0cjvPSMBVSVaJfwH7EgELQk3wSfzNRyUCS39t2hlxb3GjR3g==
+Authentication-Results: mx.ibch.ru;
+	auth=pass smtp.mailfrom=site@ibch.ru
+From: Hypo Vorarlberg Login <site@ibch.ru>
+To: matthias@htlwienwest-alumni.at
+Subject: =?utf-8?B?Qml0dGUgaGFuZGVsbiBTaWUgamV0enQg4oCTIElocmUgRGF0ZW4=?=
+Date: Thu, 29 Oct 2026 19:43:59 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="2389c06b9f5b77ccef45365da801b8a3e5"
+X-Spamd-Bar: -----
+X-TUID: +3BGnilQVbYn
+
+--2389c06b9f5b77ccef45365da801b8a3e5
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hypo Voralberg
+
+Nutzungsbedingungen
+
+Um die Sicherheit und den Schutz aller unserer Nutzer zu gew=C3=A4hrleist=
+en, haben wir unsere Nutzungsbedingungen aktualisiert.
+
+Wir bitten Sie, Ihre unten aufgef=C3=BChrten Daten zu =C3=BCberpr=C3=BCfe=
+n und zu best=C3=A4tigen, damit Ihr Konto auf dem neuesten Stand bleibt u=
+nd Sie unsere Dienste weiterhin unter optimalen Bedingungen nutzen k=C3=B6=
+nnen.
+
+Vielen Dank f=C3=BCr Ihr Vertrauen und Ihre Mitarbeit.
+
+Frist: 31. Oktober 2026
+
+Bitte best=C3=A4tigen Sie Ihre Daten bis sp=C3=A4testens 31. Oktober 2026=
+. So vermeiden Sie Einschr=C3=A4nkungen, m=C3=B6gliche Bu=C3=9Fgelder sow=
+ie einen Verlust Ihres Zugangs.
+
+Jetzt =C3=BCberpr=C3=BCfen
+
+Hypo Voralberg =C2=B7 Diese E-Mail wurde automatisch erstellt.
+
+--2389c06b9f5b77ccef45365da801b8a3e5
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3Dund dir=3Dauto xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:=
+o=3Durn:schemas-microsoft-com:office:office xmlns:v=3Durn:schemas-microso=
+ft-com:vml><head>
+  <!--[if !mso]><!-->
+  <meta http-equiv=3DX-UA-Compatible content=3D"IE=3Dedge">
+  <!--<![endif]-->
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+  <meta name=3Dviewport content=3D"width=3Ddevice-width, initial-scale=3D=
+1">
+  <style type=3D"text/css">
+    #outlook a {
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+
+    p {
+      display: block;
+      margin: 13px 0;
+    }
+
+  </style>
+  <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
+  <!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]-->
+  <!--[if !mso]><!-->
+  <link href=3D"https://fonts.googleapis.com/css?family=3DUbuntu:300,400,=
+500,700" rel=3Dstylesheet type=3D"text/css">
+  <style type=3D"text/css">
+    @import url(https://fonts.googleapis.com/css?family=3DUbuntu:300,400,=
+500,700);
+
+  </style>
+  <!--<![endif]-->
+  <style type=3D"text/css">
+    @media only screen and (min-width:480px) {
+      .mj-column-per-100 {
+        width: 100% !important;
+        max-width: 100%;
+      }
+    }
+
+  </style>
+  <style media=3D"screen and (min-width:480px)">
+    .moz-text-html .mj-column-per-100 {
+      width: 100% !important;
+      max-width: 100%;
+    }
+
+  </style>
+<meta name=3DGENERATOR content=3D"-[OUTLOOK_VER]-"></head>
+
+<body style=3D"word-spacing: normal; background-color: rgb(238, 243, 246)=
+;">
+  <div role=3Darticle lang=3Dund style=3D"background-color: rgb(238, 243,=
+ 246);" dir=3Dauto aria-roledescription=3Demail>
+    <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" class=3D"section-1-outlook" role=3D"presentation" s=
+tyle=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" ><tr><td style=3D=
+"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--=
+>
+    <div class=3Dsection-1 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 32px 40px 0px; text-align: center; font=
+-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:520px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 20px; fo=
+nt-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(0, 119=
+, 182); text-transform: uppercase; line-height: 16px; letter-spacing: 1.5=
+px; font-family: Helvetica, Arial, sans-serif; font-size: 13px; font-weig=
+ht: 700;">Hypo Voralberg</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 24px; fo=
+nt-size: 0px;">
+                        <p style=3D"margin: 0px; width: 48px; font-size: =
+1px; border-top-color: rgb(0, 119, 182); border-top-width: 2px; border-to=
+p-style: solid;">
+                        </p>
+                        <!--[if mso | IE]><table align=3D"left" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:solid 2px #00=
+77B6;font-size:1px;margin:0px;width:48px;" role=3D"presentation" width=3D=
+"48px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px; font-size: =
+0px;">
+                        <div style=3D"text-align: left; color: rgb(0, 59,=
+ 92); line-height: 34px; letter-spacing: 0.3px; font-family: Helvetica, A=
+rial, sans-serif; font-size: 28px; font-weight: 700;">Nutzungsbedingungen=
+</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-2-outlook" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+    <div class=3Dsection-2 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 24px 40px 8px; text-align: center; font=
+-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:520px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 16px; fo=
+nt-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(51, 86=
+, 110); line-height: 26px; font-family: Helvetica, Arial, sans-serif; fon=
+t-size: 15px;">Um die Sicherheit und den Schutz aller unserer Nutzer zu g=
+ew=C3=A4hrleisten, haben wir unsere Nutzungsbedingungen aktualisiert.</di=
+v>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 16px; fo=
+nt-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(51, 86=
+, 110); line-height: 26px; font-family: Helvetica, Arial, sans-serif; fon=
+t-size: 15px;">Wir bitten Sie, Ihre unten aufgef=C3=BChrten Daten zu =C3=BC=
+berpr=C3=BCfen und zu best=C3=A4tigen, damit Ihr Konto auf dem neuesten S=
+tand bleibt und Sie unsere Dienste weiterhin unter optimalen Bedingungen =
+nutzen k=C3=B6nnen.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px; font-size: =
+0px;">
+                        <div style=3D"text-align: left; color: rgb(51, 86=
+, 110); line-height: 26px; font-family: Helvetica, Arial, sans-serif; fon=
+t-size: 15px;">Vielen Dank f=C3=BCr Ihr Vertrauen und Ihre Mitarbeit.</di=
+v>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-5-outlook" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+    <div class=3Dsection-5 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 20px 40px 0px; text-align: center; font=
+-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:520px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td style=3D"padding: 18px 20px; font-size: 0px;">
+                        <!--[if mso | IE]><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" =
+style=3D"width:520px;" width=3D"520" bgcolor=3D"#f2f8fc" ><tr><td style=3D=
+"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--=
+>
+                        <div style=3D"background: rgb(242, 248, 252); mar=
+gin: 0px auto; border-radius: 6px; overflow: hidden; max-width: 520px;">
+                          <table align=3Dcenter role=3Dpresentation style=
+=3D"background: rgb(242, 248, 252); width: 100%; border-collapse: separat=
+e;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                            <tbody>
+                              <tr>
+                                <td style=3D"padding: 18px 20px; border-r=
+adius: 6px; border: 1px solid rgb(207, 227, 240); border-image: none; tex=
+t-align: center; font-size: 0px; direction: ltr;">
+                                  <!--[if mso | IE]><table role=3D"presen=
+tation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D=
+"" style=3D"vertical-align:top;width:478px;" ><![endif]-->
+                                  <div class=3D"mj-column-per-100 mj-outl=
+ook-group-fix" style=3D"width: 100%; text-align: left; font-size: 0px; ve=
+rtical-align: top; display: inline-block; direction: ltr;">
+                                    <table width=3D"100%" role=3Dpresenta=
+tion style=3D"vertical-align: top;" border=3D0 cellspacing=3D0 cellpaddin=
+g=3D0>
+                                      <tbody>
+                                        <tr>
+                                          <td align=3Dleft style=3D"paddi=
+ng: 0px 0px 8px; font-size: 0px;">
+                                            <div style=3D"text-align: lef=
+t; color: rgb(0, 119, 182); text-transform: uppercase; line-height: 16px;=
+ letter-spacing: 1.2px; font-family: Helvetica, Arial, sans-serif; font-s=
+ize: 12px; font-weight: 700;">Frist: 31. Oktober 2026</div>
+                                          </td>
+                                        </tr>
+                                        <tr>
+                                          <td align=3Dleft style=3D"paddi=
+ng: 0px; font-size: 0px;">
+                                            <div style=3D"text-align: lef=
+t; color: rgb(51, 86, 110); line-height: 24px; font-family: Helvetica, Ar=
+ial, sans-serif; font-size: 15px;">Bitte best=C3=A4tigen Sie Ihre Daten b=
+is sp=C3=A4testens 31. Oktober 2026. So vermeiden Sie Einschr=C3=A4nkunge=
+n, m=C3=B6gliche Bu=C3=9Fgelder sowie einen Verlust Ihres Zugangs.</div>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                  <!--[if mso | IE]></td></tr></table><![=
+endif]-->
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <!--[if mso | IE]></td></tr></table><![endif]-->
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-3-outlook" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+    <div class=3Dsection-3 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 28px 40px 36px; text-align: center; fon=
+t-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:520px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dcenter style=3D"padding: 0px; font-size=
+: 0px;">
+                        <table role=3Dpresentation style=3D"width: 100%; =
+line-height: 100%; border-collapse: separate;" border=3D0 cellspacing=3D0=
+ cellpadding=3D0>
+                          <tbody>
+                            <tr>
+                              <td align=3Dcenter role=3Dpresentation vali=
+gn=3Dmiddle style=3D"background: rgb(0, 119, 182); border-radius: 6px; bo=
+rder: currentColor; border-image: none; cursor: auto; mso-padding-alt: 15=
+px 40px;" bgcolor=3D"#0077b6">
+                                <a style=3D"background: rgb(0, 119, 182);=
+ margin: 0px; padding: 15px 40px; border-radius: 6px; color: rgb(255, 255=
+, 255); text-transform: none; line-height: 120%; letter-spacing: 0.3px; f=
+ont-family: Ubuntu, Helvetica, Arial, sans-serif; font-size: 15px; font-w=
+eight: 700; text-decoration: none; display: inline-block; mso-padding-alt=
+: 0px;" href=3D"https://mount-verdant-pine-jx-82ed3963.s3.sa-east-1.amazo=
+naws.com/7gY.html" target=3D_blank> Jetzt =C3=BCberpr=C3=BCfen </a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-4-outlook" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+    <div class=3Dsection-4 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 0px 40px 32px; text-align: center; font=
+-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:520px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dcenter style=3D"padding: 0px 0px 20px; =
+font-size: 0px;">
+                        <p style=3D"margin: 0px auto; width: 100%; font-s=
+ize: 1px; border-top-color: rgb(226, 235, 241); border-top-width: 1px; bo=
+rder-top-style: solid;">
+                        </p>
+                        <!--[if mso | IE]><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:solid 1px #e2=
+ebf1;font-size:1px;margin:0px auto;width:520px;" role=3D"presentation" wi=
+dth=3D"520px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dcenter style=3D"padding: 0px; font-size=
+: 0px;">
+                        <div style=3D"text-align: center; color: rgb(125,=
+ 151, 168); line-height: 18px; font-family: Helvetica, Arial, sans-serif;=
+ font-size: 12px;">Hypo Voralberg =C2=B7 Diese E-Mail wurde automatisch e=
+rstellt.</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+  </div>
+
+
+
+</body></html>
+
+--2389c06b9f5b77ccef45365da801b8a3e5--

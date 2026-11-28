@@ -1,0 +1,212 @@
+Return-Path: <j.feedback@sjams.net>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id 0JLkJgRB62dHnwAAqHPOHw:P1
+	(envelope-from <j.feedback@sjams.net>)
+	for <lorenz@leutgeb.xyz>; Tue, 01 Apr 2025 01:27:32 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id 0JLkJgRB62dHnwAAqHPOHw
+	(envelope-from <j.feedback@sjams.net>)
+	for <lorenz@leutgeb.xyz>; Tue, 01 Apr 2025 03:27:32 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=sjams.net header.s=aliyun-eu-central-1 header.b=ZbrNvI9L;
+	dmarc=pass (policy=none) header.from=sjams.net;
+	spf=pass (aspmx1.migadu.com: domain of j.feedback@sjams.net designates 47.245.195.72 as permitted sender) smtp.mailfrom=j.feedback@sjams.net
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1743470852; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=ZmxVglxi3yWe8hdZmk9+Wu4bb6yAzbSxhBgH9SOGa4s=;
+	b=lsZBUe5JQRoYuIDTS1E+LjqpBOv91r97FKVFD5XwxdeKOmZJUfctFNpUoKaGOW/jr+wIDl
+	f+CqWEPeOcG4RxUrP31LUvLuCPD/59OtQXEvFhTh8Veg6O0p0Bg4/zQUXaqCFAUo0UxD8s
+	Oi4vp6S7Xfi6DgxCMMT1QyBdObcxgik=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=sjams.net header.s=aliyun-eu-central-1 header.b=ZbrNvI9L;
+	dmarc=pass (policy=none) header.from=sjams.net;
+	spf=pass (aspmx1.migadu.com: domain of j.feedback@sjams.net designates 47.245.195.72 as permitted sender) smtp.mailfrom=j.feedback@sjams.net
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1743470852; a=rsa-sha256; cv=none;
+	b=lPXev5MhIxus5x5wzGzR3Z7fB1RDk6x4Qmz0wuyoXwiwKJH1uoRdH8Q8SD917VmwJ2HgJP
+	ZY4FcntpkfAA8E/rym+OxUtgw5hlNUSkKCEWH8TLxCU+1bJKkS6DwCdUamu1As16LsjMy3
+	Fa3LZLB8hio54rn9K1vZYcLarqAhvIA=
+Received: from static195-72.de.dm.aliyun.com (static195-72.de.dm.aliyun.com [47.245.195.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 2B0807D82C
+	for <lorenz@leutgeb.xyz>; Tue, 01 Apr 2025 03:27:32 +0200 (CEST)
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:j.feedback@sjams.net:vip_superior_SmtpBatch:48263
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=sjams.net; s=aliyun-eu-central-1;
+	t=1743470852; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=ZmxVglxi3yWe8hdZmk9+Wu4bb6yAzbSxhBgH9SOGa4s=;
+	b=ZbrNvI9Lqs9hGFQQxvHZfRldI2s65+go1JcHci2BhuD6VfUPWnX5Odaly2ChIE2ISRpM3KjGK9DGGH1yy4lmwWj3x3JD2N07Lqjelxx4ndbUS7FjY7yP42weZVzp4gLs0XTJbLBoMUWlWEekeHe3MRbulqxZgMF9kC9VWxSgDXc=
+Received: from iZxg3z5xg1gx3pZ(mailfrom:j.feedback@sjams.net fp:SMTPD_-----AM0OUQ cluster:dm-ay35de-a)
+          by smtp.aliyun-inc.com(33.27.98.165);
+          Tue, 01 Apr 2025 09:21:44 +0800
+X-EnvId: 13288187933
+Date: Tue, 1 Apr 2025 09:21:44 +0800 (CST)
+From: Thompson Emily <j.feedback@sjams.net>
+Reply-To: j.feedback@sjcssp.net
+To: lorenz@leutgeb.xyz
+Message-ID: <6c5122bd-6314-4f86-9094-09d66e15008f@sjams.net>
+Subject: Dear Leutgeb, L.: Make Your Conference Proceedings or Abstract Book
+ Accessible Through Publication
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: CN
+X-Migadu-Scanner: mx10.migadu.com
+X-Spam-Score: 7.75
+X-Migadu-Queue-Id: 2B0807D82C
+X-Migadu-Spam-Score: 7.75
+X-TUID: h22vrMralVyO
+
+<br/><br/><meta charset=3D'utf-8' /><div style=3D"color: #171717;font-size:=
+ 15px;font-family: Tahoma, Arial, sans-serif;line-height: 24px;"> =09<div s=
+tyle=3D"background: #e9f6fc;text-align: center;padding: 30px 0;">         <=
+div style=3D"display: inline-block;width: 740px;background: #fef9f7;text-al=
+ign: left;">             <div style=3D"padding: 20px;font-size: 23px;font-w=
+eight: bold;background: #4c89a9;color: #fffefe;line-height: 34px;">Make You=
+r =D0=A1on<span style=3D"letter-spacing:0.9px;">fere</span>n=CF=B2e =CE=A1r=
+o<span style=3D"letter-spacing:0.2px;">c=D0=B5=D0=B5</span>dings or Ab=D1=
+=95<span style=3D"padding-left:0.9px;">tra</span>=D1=81t Book A=D1=81=D1=81=
+<span style=3D"letter-spacing:-0.3px;">=D0=B5ss</span>ible Through Publ<spa=
+n style=3D"letter-spacing:0.3px;">i=D1=81=D0=B0t</span>ion</div>           =
+  <div style=3D"padding: 20px;">                 <div style=3D"padding-bott=
+om: 12px;">Dear Leutgeb, L.,</div>                 <div style=3D"padding-bo=
+ttom: 30px;">Are you at the helm of =D0=BErg<span style=3D"padding-right:1p=
+x;">an=D1=96</span>z=D1=96ng a c=CE=BFn<span style=3D"letter-spacing:-0.5px=
+;">f=D0=B5r=D0=B5</span>nc=D0=B5, webinar, or =E1=B4=A1or<span style=3D"pad=
+ding-left:0.4px;">k=D1=95h</span>op? Work with us to ensure the professiona=
+l publ<span style=3D"letter-spacing:-0.3px;">=D1=96cat</span>=D1=96=CE=BFn =
+of your =CF=B2on<span style=3D"padding-left:0.4px;">f=D0=B5r=D0=B5</span>n=
+=CF=B2=D0=B5 pr=D0=BE<span style=3D"letter-spacing:0.3px;">=E1=B4=84ee</spa=
+n>dings or a=D0=AC=D1=95<span style=3D"padding-right:0.9px;">tra</span>ct b=
+ook, boosting their international visibility.</div>                 <div st=
+yle=3D"display: inline-block;font-size: 18px;font-weight: bold;color: #fffe=
+fe;padding: 10px 15px;background: #d19872;">Five Formats for Your =CE=A1=D5=
+=BDbl<span style=3D"padding-left:0.9px;">icat</span>ion Needs</div>        =
+         <div style=3D"padding: 15px;background: #fffefe;border: 1px solid =
+#f1f1f1;border-radius: 8px;border-top-left-radius: 0;">                    =
+ <div style=3D"display: table-cell;vertical-align: middle;padding-right: 15=
+px;">                         <div style=3D"padding: 0px;">S=D5=BD=D0=AC<sp=
+an style=3D"padding-right:0.3px;">mit</span>ted =D1=80a=D1=80<span style=3D=
+"padding-right:1px;">=D0=B5r</span>s or =D0=B0b=D1=95<span style=3D"letter-=
+spacing:0.8px;">tr=D0=B0</span>cts to the c=CE=BFn<span style=3D"padding-ri=
+ght:1px;">f=D0=B5r=D0=B5</span>nc=D0=B5 may be included in the c=D0=BEn<spa=
+n style=3D"letter-spacing:-0.8px;">f=D0=B5r=D0=B5</span>nc=D0=B5 pro<span s=
+tyle=3D"padding-right:0.7px;">cee</span>=D4=81=D1=96ngs, =D0=B0b=D1=95<span=
+ style=3D"letter-spacing:-0.6px;">tr=D0=B0</span>ct book, or a dedicated j=
+=CE=BF=D5=BD<span style=3D"padding-left:0.1px;">rna</span>l special i=D1=95=
+=D1=95<span style=3D"padding-right:1px;">u=D0=B5</span>. A comprehensive ar=
+ray of p=D5=BDb<span style=3D"padding-left:0.4px;">lis</span>=D2=BBing =D1=
+=95er<span style=3D"padding-left:0.7px;">vi=E1=B4=84</span>es is available =
+to address your specific requirements. Five customized choices are availabl=
+e, allowing you to pick the most suitable one.</div>                       =
+  <div style=3D"padding: 10px 0 0;">=D0=A1li<span style=3D"padding-right:0.=
+9px;">=E1=B4=84k</span> here to explore a range of diverse p=D5=BD=D0=ACl<s=
+pan style=3D"padding-right:0.8px;">icat</span>ion opportunities:<br><a href=
+=3D"http://www.amjcst.net/cp/Z4QqO" border=3D"0" target=3D"_blank" style=3D=
+"text-decoration:none;font-weight:bold;font-size:14px;color:#0000ff;white-s=
+pace:nowrap;">http://www.amjcst.net/cp/Z4QqO</a></div>                     =
+</div>                     <div style=3D"display: table-cell;vertical-align=
+: middle;width: 230px;">                         <div style=3D"font-weight:=
+ bold;padding: 4px 6px;background: #fffefe;border: 1px solid #f1f1f1;color:=
+ #1a91cf;">C=CE=BFn<span style=3D"padding-right:0.9px;">f=D0=B5r=D0=B5</spa=
+n>nc=D0=B5 Pro<span style=3D"padding-right:0.6px;">=D1=81ee</span>d=D1=96ng=
+s</div>                         <div style=3D"height: 4px;line-height: 4px;=
+">&nbsp;</div>                         <div style=3D"font-weight: bold;padd=
+ing: 4px 6px;background: #fffefe;border: 1px solid #f1f1f1;color: #1a91cf;"=
+>Special =CE=99=D1=95=D1=95<span style=3D"padding-left:0.1px;">ue</span></d=
+iv>                         <div style=3D"height: 4px;line-height: 4px;">&n=
+bsp;</div>                         <div style=3D"font-weight: bold;padding:=
+ 4px 6px;background: #fffefe;border: 1px solid #f1f1f1;color: #1a91cf;">Ab=
+=D1=95<span style=3D"letter-spacing:-1px;">tra</span>=CF=B2t Book</div>    =
+                     <div style=3D"height: 4px;line-height: 4px;">&nbsp;</d=
+iv>                         <div style=3D"font-weight: bold;padding: 4px 6p=
+x;background: #fffefe;border: 1px solid #f1f1f1;color: #1a91cf;">J=CE=BF=D5=
+=BD<span style=3D"padding-right:0.3px;">rna</span>l</div> =09=09=09=09=09=
+=09<div style=3D"height: 4px;line-height: 4px;">&nbsp;</div>               =
+          <div style=3D"font-weight: bold;padding: 4px 6px;background: #fff=
+efe;border: 1px solid #f1f1f1;color: #1a91cf;">Book</div>                  =
+   </div>                 </div>                 <div style=3D"height: 30px=
+;line-height: 30px;">&nbsp;</div>                 <div style=3D"display: in=
+line-block;font-size: 18px;font-weight: bold;color: #fffefe;padding: 10px 1=
+5px;background: #d19872;">Provide Details to =CE=A1=D5=BDb<span style=3D"pa=
+dding-left:0.3px;">lis</span>h Con<span style=3D"letter-spacing:-0.3px;">f=
+=D0=B5r=D0=B5</span>n=E1=B4=84=D0=B5 =D0=A0r=CE=BF<span style=3D"letter-spa=
+cing:-0.2px;">cee</span>dings or Ab=D1=95<span style=3D"padding-left:0.6px;=
+">tr=D0=B0</span>cts</div>                 <div style=3D"padding: 15px;back=
+ground: #fffefe;">Ready to expand your =D1=81on<span style=3D"padding-right=
+:1px;">f=D0=B5r=D0=B5</span>n=D1=81=D0=B5=E2=80=99s worldwide audience? <sp=
+an style=3D"font-weight:bold;">Cl=D1=96<span style=3D"letter-spacing:-0.9px=
+;">c=CE=BA</span> here to =D1=95u=D0=AC<span style=3D"letter-spacing:0.1px;=
+">mit</span> your c=D0=BEn<span style=3D"padding-right:0.9px;">f=D0=B5r=D0=
+=B5</span>nc=D0=B5 details now</span>: <br><a href=3D"http://www.amjcst.net=
+/cp/Z4QqO" border=3D"0" target=3D"_blank" style=3D"text-decoration:none;fon=
+t-weight:bold;font-size:14px;color:#0000ff;white-space:nowrap;">http://www.=
+amjcst.net/cp/Z4QqO</a></div> =09=09=09=09<div style=3D"height: 30px;line-h=
+eight: 30px;">&nbsp;</div> =09=09=09=09<div style=3D"display: inline-block;=
+font-size: 18px;font-weight: bold;color: #fffefe;padding: 10px 15px;backgro=
+und: #d19872;">Pr=D0=BE<span style=3D"letter-spacing:-0.2px;">=D1=80=D0=BEs=
+</span>al Su=D0=AC<span style=3D"letter-spacing:-0.4px;">mi=D1=95</span>=D1=
+=95ion Instructions</div>                 <div style=3D"padding: 15px;backg=
+round: #fffefe;border: 1px solid #f1f1f1;border-radius: 8px;border-top-left=
+-radius: 0;">                     <ul style=3D"margin: 0;padding-left: 17px=
+;">                         <li style=3D"padding-bottom: 6px;">Share the ne=
+cessary details about your c=D0=BEn<span style=3D"padding-left:0.4px;">f=D0=
+=B5r=D0=B5</span>nc=D0=B5: w=D0=B5=D0=AC<span style=3D"letter-spacing:-0.2p=
+x;">sit</span>=D0=B5, theme, and expected sub<span style=3D"letter-spacing:=
+0.5px;">m=D1=96s</span>s=D1=96=CE=BFns.</li>                         <li st=
+yle=3D"padding-bottom: 6px;">Indicate your preferred format(s) for your pub=
+l<span style=3D"letter-spacing:0.5px;">=D1=96c=D0=B0t</span>=D1=96on.</li> =
+                        <li style=3D"padding-bottom: 0px;">It=E2=80=99s tim=
+e to sit down and discuss the timeline and promotional activities in detail=
+.</li>                     </ul>                 </div>                 <di=
+v style=3D"padding-top: 20px;">Detailed =D0=B0=D0=ACs<span style=3D"letter-=
+spacing:0.2px;">tr=D0=B0</span>ct of the pu=D0=AC<span style=3D"letter-spac=
+ing:-1px;">l=D1=96s</span>hed =D0=B0rt<span style=3D"letter-spacing:-0.3px;=
+">icl</span>=D0=B5 (<span style=3D"font-style:italic;">ATLAS: Automated Amo=
+rtised Complexity Analysis of Self-adjusting Data Structures</span>): Being=
+ able to argue about the performance of self-adjusting data structures such=
+ as splay trees has been a main objective, when Sleator and Tarjan introduc=
+ed the notion of amortised complexity. Analysing these data structures requ=
+ires sophisticated potential functions, which typically contain logarithmic=
+ expressions. Possibly for these reasons, and despite the recent progress i=
+n automated resource analysis, they have so far eluded automation. In this =
+=D1=80a=D1=80<span style=3D"letter-spacing:-1px;">=D0=B5r</span>, we r=D0=
+=B5p<span style=3D"letter-spacing:-0.5px;">=CE=BFrt</span> on the first f<s=
+pan style=3D"letter-spacing:0.4px;">=D5=BDl</span>ly-automated amortised co=
+mplexity analysis of self-adjusting data structures. Following earlier work=
+, our analysis is based on potential function templates with unknown coeffi=
+cients. We make the following contributions: 1) We encode the search for co=
+ncrete potential function coefficients as an optimisation problem over a su=
+itable constraint system. Our target function steers the search towards coe=
+fficients that minimise the inferred amortised complexity. 2) Automation is=
+ achieved by using a linear constraint system in conjunction with suitable =
+lemmata schemes that encapsulate the required non-linear facts about the lo=
+garithm. We discuss our choices that achieve a scalable analysis. 3) We pre=
+sent our tool ATLAS and r=D0=B5p<span style=3D"letter-spacing:-0.7px;">=D0=
+=BErt</span> on experimental results for splay trees, splay heaps and pairi=
+ng heaps. We completely automatically infer complexity estimates that match=
+ previous results (obtained by sophisticated pen-and-=D1=80=D0=B0=D1=80<spa=
+n style=3D"padding-left:0.1px;">er</span> proofs), and in some cases even i=
+nfer better complexity estimates than previously pub<span style=3D"letter-s=
+pacing:-0.7px;">l=D1=96=D1=95</span>hed. ? 2021, The =CE=91=D5=BDt<span sty=
+le=3D"letter-spacing:0.9px;">hor</span>(s).</div>             </div> =09=09=
+=09<div style=3D"height: 10px;line-height: 10px;background: #fffefe;">&nbsp=
+;</div> =09=09=09<div style=3D"padding: 15px 20px;background:#fef9f7;">If y=
+ou don't want to receive such emails, please <a href=3D"http://www.amjcst.n=
+et/us/Z4QqO" border=3D"0" target=3D"_blank" style=3D"color:#0000ff;white-sp=
+ace:nowrap;">=CF=B2li<span style=3D"padding-right:0.6px;">=CF=B2=CE=BA</spa=
+n> here</a> to un=D1=95ub<span style=3D"letter-spacing:0.1px;">=D1=95cr</sp=
+an>ib=D0=B5.</div>         </div>     </div> </div>=20

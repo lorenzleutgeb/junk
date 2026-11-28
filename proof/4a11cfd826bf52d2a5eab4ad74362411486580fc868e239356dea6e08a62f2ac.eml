@@ -1,0 +1,386 @@
+Return-Path: <Andreas.Abbas@ibm.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id hS7tEifXxGonGD0APvvapA:P1
+	(envelope-from <Andreas.Abbas@ibm.com>)
+	for <lorenz>; Tue, 06 Oct 2026 13:10:31 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id hS7tEifXxGonGD0APvvapA
+	(envelope-from <Andreas.Abbas@ibm.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Tue, 06 Oct 2026 13:10:31 +0200
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:47942)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <Andreas.Abbas@ibm.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1xE33z-0000000559Q-0wSB
+	for lorenz@mpi-inf.mpg.de;
+	Tue, 06 Oct 2026 13:10:30 +0200
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 696A5bC53478123
+	for <lorenz@mpi-inf.mpg.de>; Tue, 6 Oct 2026 11:10:25 GMT
+X-Notes-Item: [G]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  BAYES_HAM  RCVD_COUNT_FIVE  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  PREVIOUSLY_DELIVERED  R_DKIM_ALLOW  MIME_GOOD  SUBJECT_ENDS_QUESTION  NEURAL_HAM  TO_DN_ALL  RWL_MAILSPIKE_VERYGOOD  URI_COUNT_ODD  DWL_DNSWL_LOW  R_SPF_ALLOW  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  RCVD_IN_DNSWL_LOW  ARC_ALLOW  RCVD_IN_DNSWL_NONE  DKIM_TRACE                            
+    [HH] RCVD_IN_DNSWL_LOW DKIM_VALID_AU DKIM_VALID ARC_SIGNED DKIM_SIGNED ARC_VALID DKIM_VALID_EF BAYES_00 HTML_MESSAGE RCVD_IN_MSPIKE_H4 RCVD_IN_MSPIKE_WL ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
+	content-type:date:from:message-id:mime-version:subject:to; s=
+	pp1; bh=DySqM37PsvDn3cJMXjl5QQLPDce79jER/uTYJx79Zg4=; b=JbDqj1Lk
+	1vBOZXzARDKH1gL78+Vrrc6FR8lqkBWSjnfF2evgZxtSgfWLbSDxvl06wIMzZAOc
+	5TUZPggpaQJtxCMD2qRHBk09YFQXmeec7jzE83qIxl0DdE1RDxHYoZywv7aoKiB1
+	vCQdiJzC0UK4wuIJ2M+ri7CNYAbSz4350gGthdvyMwUiTIbo3uy0g7oLibMfgzRV
+	CZWqRSxc5zbTFeuNV4A9sv0o4EO8PVxiQuwWajrwrCIFo+RCFVeMg+mskbcT8Jjm
+	9hAm3QJEf3cQO7zpPTn4BpEwg4AYOo/etL6DNulBIRx6NOx8WkIQ1zF1awrPe4EX
+	+hGLVCY8vJgTBw==
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011048.outbound.protection.outlook.com [40.93.194.48])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4h2s74qn3a-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <lorenz@mpi-inf.mpg.de>; Tue, 06 Oct 2026 11:10:24 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Nix/sP7sTMdDCKfJt2K74YERglbcFNqqgpU0/TFQYRB/i8SVhYN9WQlKFuqpWP0rfwRJzAc31U6cqLw59T26uSqs2/U3MgxtJzItc9hpgqxiilMx33KBqBj+iMrDQTdguvlFvlxZeQDzkt5TtevivuVD5vG2cU/GtmuCorKNemFByU2wpsLvEuNL/zBlLl6GkSvxzomMUrzcCXealSxXOMYxQEKKLZX1i8wAd/vh3gcVRKmmgmPaw/QV5J3J8JUIHlKtKc/2++en7HTItulzcAHt0kIlpWycJjmAhtEKURYn8IlvZ4SmrtY075z4jFDz3W4qZApv/ktGkFv6zZSwIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DySqM37PsvDn3cJMXjl5QQLPDce79jER/uTYJx79Zg4=;
+ b=X1KZBo+KvU3thc4FnKHTj1v0IrHN1zFMRWR8RfKEZ0pomYRRQn2h8CDKiMnzUYKhJeKpnIlfVVptw751OsYzRyi+u829TDE+Nv4UK+MyLmVbaGwk98FYrMVXyq82l+KwC0NW7gEsZPt26skRVucvZWr9Cm1nq+g0Qbp1wOSY53H696l+YlNDUQgSVLPrp5jpRgA5Rh135bmAI4PfP/uUabKAZNsrtOGTOFCZqFIQEYntSLPpoK6t41a6mfZc7zQYFgLodI09Oxg7JEkZZhZeYcuuhXGTYaugnNiw9vaKZW5r4a3RUDty79DGxuEl5HCSPk8ghyxIJ7BZrbHbH6LKKA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=ibm.com; dmarc=pass action=none header.from=ibm.com; dkim=pass
+ header.d=ibm.com; arc=none
+Received: from DS0PR15MB6188.namprd15.prod.outlook.com (2603:10b6:8:12f::8) by
+ DM4PR15MB6299.namprd15.prod.outlook.com (2603:10b6:8:185::15) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.472.20; Tue, 6 Oct 2026 11:10:21 +0000
+Received: from DS0PR15MB6188.namprd15.prod.outlook.com
+ ([fe80::c5b8:67e5:b9e0:7b02]) by DS0PR15MB6188.namprd15.prod.outlook.com
+ ([fe80::c5b8:67e5:b9e0:7b02%4]) with mapi id 15.21.0472.016; Tue, 6 Oct 2026
+ 11:10:21 +0000
+From: Andreas Abbas <Andreas.Abbas@ibm.com>
+To: Lorenz Leutgeb <lorenz@mpi-inf.mpg.de>
+Subject: =?iso-8859-1?Q?Welche_Prozesse_kosten_Ihre_Teams_unn=F6tig_Zeit=3F?=
+Thread-Topic:
+ =?iso-8859-1?Q?Welche_Prozesse_kosten_Ihre_Teams_unn=F6tig_Zeit=3F?=
+Thread-Index: AQHdVYNHpRvWVnxUCk+OfAMM47dsxg==
+Date: Tue, 6 Oct 2026 11:10:21 +0000
+Message-ID: <6ac4d71d4eaa1_167354327511@melody-worker-email-render.mail>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=ibm.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS0PR15MB6188:EE_|DM4PR15MB6299:EE_
+x-ms-office365-filtering-correlation-id: 13584ce9-d676-4e02-5d96-08df239a69da
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|23010399003|3109299003|7049299003|69100299015|366016|1800799024|18002099003|10067099003|8096899003|38070700021|56012099006|11063799006;
+x-microsoft-antispam-message-info:
+ V+0GFeoOedU4pEufXlKOuQVTiKxR4yc9Ze+EhKYfSTIjdRJMpqd5bSQGVEfKZt0Q/CrvSQLnpMDVodceWn8WWIEDinAq+JAb+cyRQDqyt3fYD2+Z7l9rYkF6JUZ5+51pHHozvQxH4wcnUzHauNDCuKWly2g3c5mYuXVeQikrUfoH7AUna4MdzJZXGisfNNuaBYIp0H5JLrnVDc9Mx5lpEDRgP5DaC2LdbcS5hDMjibivt5fBgdrX1AolZ+U7XSczlkknO8k0xamnriL9fC++55Lt79XSf5jLh6FACbwFIFujNnb/Qr1ra16UsGXrZJHP36sSiTK3kePv1V/rtjYlrMOHODEOdbU90P0xhGdpGS/SwYDV1q8r3qgQFGo7p2pCqWpBWxOr1pYBp5pHA2IwHfawNFqrPfJjGpXyHHoSaJjuz8v/3JjotJANCoRZoaYlBVhf1LssYUVCfQYP4gaXs1kdN219UkPEyECVaOB9BxephZBGKKec4lWaMGNmvEgACIcxLYbDoyhZzEju9DycY2u343C4a7AvRXAWlHD+6qsmofMwwoXwOxviBF001RUJiGMfvPPzbCR5n5x1g41VR5gwOKCwXES9ihzlRN3L8tWDUHvUlwvP7CHGp8OVTA+GK40bVrxuxGjez32nlZNtsRWhVjuXHakVza1fKJH0otMMFqcKjg44O80d58QsTcdw
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:de;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR15MB6188.namprd15.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(3109299003)(7049299003)(69100299015)(366016)(1800799024)(18002099003)(10067099003)(8096899003)(38070700021)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?KIT9E5RnrBR9shSXztujkkmG/+I65gEzGVNXcgxxVwTAGZxrsktEJV+iKw?=
+ =?iso-8859-1?Q?dQfJNH6okHn6aTsU2Foq7/1K80uvg7CbPydfUDPnzXc6IZXWlQyg8imyW/?=
+ =?iso-8859-1?Q?g6/CUP4RrCN53urGLuUsmA3M+tsyNgAWBJuthX1jGi0WT8CNkBktkL+0f3?=
+ =?iso-8859-1?Q?HPLRVW6/VBu97UsBo5q1SWUuEDogxNlUD6aK/e6OUv3FzRk9Rdoc6Pmvld?=
+ =?iso-8859-1?Q?jJPdNsayQqsZfgpollNYEO5u58e3PMG13y/uBYpHbzJKx2XljqA28ea7Sg?=
+ =?iso-8859-1?Q?jVv1J4aGKtHwyE7qg87KaVkIB4ti3jd4Znca4X7ato6uOUdlg1MPiA5GQ6?=
+ =?iso-8859-1?Q?/b1WXj8aV2Pp6kaBgO5fScPkwcWrdGkb5WtVDogrQmVpEs2z3VnyHRq8Ob?=
+ =?iso-8859-1?Q?T9OGkpwzLPTIdv1iFubYwHhSuPvQZ24BUsUci6/Uu/+tX5PD7uIYT+bJQZ?=
+ =?iso-8859-1?Q?2YIIfBYfzhgG2nTjnKiQOTuM/jTmAASW4G+e4BO7Yhx+0g5lLlCXoLrwFk?=
+ =?iso-8859-1?Q?jWPdmrovBCtWKw2ChNMaMeqO2zOKNmHX5vOOyMU0oyoQb8ekN+iZUC3PDw?=
+ =?iso-8859-1?Q?stcVDxRIH2pxCHLGm7UcZdxQn9aT1tQtraXn4xseYQpC23GHmUGqZk9kxM?=
+ =?iso-8859-1?Q?EcQp7zIcUrHsgdAo4MQKA3lbEabEO7fSLtfhy3cNtb5nLMH0YbDOsmJ9ZS?=
+ =?iso-8859-1?Q?LPfeoTyn/q0pxIL/rh4dq11QSSKrEQ6hLk/mD4jZ+gv+kpLqj2Il2rBhoY?=
+ =?iso-8859-1?Q?gpSjjlaiJusT/5m9Nk7u2mDTD9RkDbeZJwW2l+De1I0XzuqgRCrgoD7+Hf?=
+ =?iso-8859-1?Q?/uMRpDELBE15exqSCzb8ekdhxcDKlK/41Rafe5ZElT5PzAdZgh1UqUQ5KF?=
+ =?iso-8859-1?Q?Nf4he9wY9JyZeaTDkOPJwLxNZzPcUq3FvNGtoOvqHGRn/GhE3qtCEY8zsd?=
+ =?iso-8859-1?Q?I8Zl3QVe0RO9AEPnwamsYJABoHbTxr9fpkri7bFkWm0mgt8f0+PEmvlAAW?=
+ =?iso-8859-1?Q?XXtUxQYbq+sadcsp+qm46tmL0aJURb09irUHTg5jNQUj8OJmYda8KfUvob?=
+ =?iso-8859-1?Q?pvpWtt1WVMkQZtX2fNPN0Sqd0gySMzLEZiYrjZ8H6M37MKXnWONKXk6ftg?=
+ =?iso-8859-1?Q?bIJ0hJFZuO0YB1gPkhJKR13GYy0MbmPBiaxVHvC7/lKTQ9qDIMqXTNfMCy?=
+ =?iso-8859-1?Q?nsP0ulJqFRnhQlaJHyJqB1iC9Xy6fl7YFVxtqSKuyrFL4GBybw70Rs6Q9p?=
+ =?iso-8859-1?Q?AY4A5Wxz23zaY4CHWsC9gs1ZDDSnNe0wiTx845j1F1NSmhLpz5PxqyzaEZ?=
+ =?iso-8859-1?Q?3I8AGQ84owk7xuZQSt+ZM3djmYDKRQ/MZgBjMXG86s8eCGf3H6PFd96Slp?=
+ =?iso-8859-1?Q?cNx9FFntgQYrYQieSr7Xy4U8Nl1mPvYmttxcjj7iEMH+XHu6SxWyhNX/1n?=
+ =?iso-8859-1?Q?7lKoIix+Dbq9rd2uU6Qtch8QFNovRTcYvJBQOLNDXpMGfXOolrI6LrzDEs?=
+ =?iso-8859-1?Q?V6Dpi3RyiL5hPixX7nerJiiQ6NiZo/DKIxZDBTix8/1GNpPSHy92tYQK8V?=
+ =?iso-8859-1?Q?ejs083Mi7wPu4wcK2zWYL6X9ETG12dCD+/lv/u6n+zx9i505cfObQXumrk?=
+ =?iso-8859-1?Q?MN4vLf+QJtE8tP6kad6qcE+kb3yLi/vnOrEcJy6ThHmR4FswlGM/AlLxl/?=
+ =?iso-8859-1?Q?Xnuv3jmXWpymp/8jotfkQRIfSvQUjBd4bm5SvtkvcoRVbHOJvHe15vei4/?=
+ =?iso-8859-1?Q?ozdmtkaJUnt2WgTfqs3sdW3CUsx608jOCA3s34FFaMmfVz5cynfv8HzMDA?=
+ =?iso-8859-1?Q?iETU0UGFow=3D=3D?=
+Content-Type: multipart/alternative;
+	boundary="_000_6ac4d71d4eaa1167354327511melodyworkeremailrendermail_"
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked:
+	w7cDUNcoHLwQD/C2Xq+EMjOZK+OJAEPwHOG0bzj58GNwb5P7jkwtXYGb0Sk2uJrW7qZFhxysvs29jcDT5GWbx8xrhpOfGzc5nzErxuSmToYDvUXVYZ7iqTCA4cgrsYenEqanmDdfE7x39cDTjgWWhzQZ7d2B5tWFY2TWxz29bQSOvKUvIrgvEPFB0c3zoMHP81NUGXZSj02jULoamHO7rYrmakwhJr+WO/cjUOd7FaeVGoVeN0HyOFPiXH+3bwcXFdXnnRtKapXQBaWzJPMYnjoYb6w3YnP7Ilrwqi/BVyjS4htEz+JQ+zl9l7nGeDqnGNhVJ51J10BYuYqOOS3n2g==
+X-OriginatorOrg: ibm.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR15MB6188.namprd15.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 13584ce9-d676-4e02-5d96-08df239a69da
+X-MS-Exchange-CrossTenant-originalarrivaltime: 06 Oct 2026 11:10:21.7230
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: fcf67057-50c9-4ad4-98f3-ffca64add9e9
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Jm82n0ieVmVFh5xbEMUWUa1sU6OaLCmCSn2y1uWthprVelzIYn8nv0IeDT45RZ52r4mJ1dFF+mSLq7HYCi/bzA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR15MB6299
+X-Proofpoint-ORIG-GUID: RBnV0bDk-J-cB3NcQ0x-36YRag3Iqsg4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMDA2MDA0NCBTYWx0ZWRfX3ZZdRewRCBtP
+ blOkmdu6s5LyqGxvHLHP9rk3Ln2p3IZRTQBE2zzjJ7pRz2fLOIf7iorSmAQg6i66R3U5oCKDpR+
+ lK/s92VY70YGV/3vXn3mkdCkEypPEfw=
+X-Proofpoint-GUID: RBnV0bDk-J-cB3NcQ0x-36YRag3Iqsg4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMDA2MDA0NCBTYWx0ZWRfX2FA9fg5uj38f
+ ecyr1GtOwEaWz+lrTaXzS6kFPHeDvz3lUYWHWOhabTZv4n6bINgyMShU6kV5DXUSaGcyCX+wKPk
+ idc1DcfAvpHwOyPauswBWciD43m8XDBxCTvjOMJTge2gWityyycxevoF/2S5OelxldN0mBwz8NP
+ F5BvGstiWmfvFpfes6Gu8gCBv6sb/0E3Z/oOdc5JeFzahhn7ST07IYSZiEFP4WOIqdcHkoR9lIO
+ dZjP+ygURyZjUy0ylezAahx0zXd5D091cFfBaXJRXojvEnHiLPK2WTi602L24GYPwox20J16KDb
+ lRQD+rcteBF1UF2e3QP8+ZZB/ntxKFYca2k1GB8yDBS5Us2/HCYPaw9aqk8BEpTCvUOZL0b1GhO
+ vWTbitf99S17Fup+qpNVz/mRzYW5FhfkSkr4QMRxmzgYzLQfDwxFB1MhLBO/zJIgfAuQYckSBkK
+ fJhu8Nszh8hZ48uLP3g==
+X-Authority-Analysis: v=2.4 cv=fM2sTpae c=1 sm=1 tr=0 ts=6ac4d720 cx=c_pps
+ a=56tib/hgGBcemyuyLZC9AQ==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=660iZSQnnn4A:10
+ a=Mrz3sjv-sVQA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=SoHsv9b2AAAA:8
+ a=GnqnB-TPsaeW_nO_VmMA:9 a=lqcHg5cX4UMA:10 a=wPNLvfGTeEIA:10
+ a=QlBrbCsT6JOzUzOu__kA:9 a=Baa31aQUG1dBGt6T:21 a=_W_S_7VecoQA:10
+ a=pnPkZkZwVDrTX-oFCHnz:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.134,FMLib:17.12.100.49
+ definitions=2026-10-06_03,2026-10-05_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 spamscore=0 lowpriorityscore=0
+ phishscore=0 adultscore=0 malwarescore=0 clxscore=1011 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2609040000 definitions=main-2610060044
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -1.3 (-)
+X-RSPAMD-Report: Action: no action
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: BAYES_HAM(-0.00)
+ Symbol: RCVD_COUNT_FIVE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: SUBJECT_ENDS_QUESTION(1.00)
+ Symbol: NEURAL_HAM(-0.00)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: DWL_DNSWL_LOW(-1.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCVD_IN_DNSWL_LOW(-0.10)
+ Symbol: ARC_ALLOW(-1.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [ibm.com, reject]
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: BAYES_HAM(-0.00); Message probably ham, probability:  [27.62%]
+ X-Symbol: RCVD_COUNT_FIVE(0.00); Message has 5-7 Received headers [5]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [ibm.com:s=pp1]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: SUBJECT_ENDS_QUESTION(1.00); Subject ends with a question mark
+ X-Symbol: NEURAL_HAM(-0.00); Neural network HAM [-1.000]
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20); From address is listed in Mailspike RWL - very good reputation [148.163.156.1:from]
+ X-Symbol: URI_COUNT_ODD(1.00); Odd number of URIs in multipart/alternative message [7]
+ X-Symbol: DWL_DNSWL_LOW(-1.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, low trust [ibm.com:dkim]
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:148.163.156.1]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ASN(0.00) [asn:26211, ipnet:148.163.156.0/23, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: RCVD_IN_DNSWL_LOW(-0.10); Sender listed at https://www.dnswl.org, low trust [148.163.156.1:from]
+ X-Symbol: ARC_ALLOW(-1.00); ARC checks success [microsoft.com:s=arcselector10001:i=1]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [40.93.194.48:received]
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [ibm.com:+]
+ Message-ID: 6ac4d71d4eaa1_167354327511@melody-worker-email-render.mail
+ X-Milter-Del: X-Spam
+X-Spam-MPI-Report: Content analysis details:
+ * -0.7 RCVD_IN_DNSWL_LOW RBL: Sender listed at https://www.dnswl.org/, low
+ *      trust
+ *      [148.163.156.1 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.0 ARC_SIGNED Message has a ARC signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 ARC_VALID Message has a valid ARC signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_MSPIKE_H4 RBL: Very Good reputation (+4)
+ *      [148.163.156.1 listed in wl.mailspike.net]
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ -------------------------------------------------------------------------------
+ * -2.9 Total Score
+X-Spam-MPI-Level: [G]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  BAYES_HAM  RCVD_COUNT_FIVE  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  PREVIOUSLY_DELIVERED  R_DKIM_ALLOW  MIME_GOOD  SUBJECT_ENDS_QUESTION  NEURAL_HAM  TO_DN_ALL  RWL_MAILSPIKE_VERYGOOD  URI_COUNT_ODD  DWL_DNSWL_LOW  R_SPF_ALLOW  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  RCVD_IN_DNSWL_LOW  ARC_ALLOW  RCVD_IN_DNSWL_NONE  DKIM_TRACE                            
+    [HH] RCVD_IN_DNSWL_LOW DKIM_VALID_AU DKIM_VALID ARC_SIGNED DKIM_SIGNED ARC_VALID DKIM_VALID_EF BAYES_00 HTML_MESSAGE RCVD_IN_MSPIKE_H4 RCVD_IN_MSPIKE_WL 
+X-MPI-Decontamination: 530E994BF754AA4AFD3104A365A2198DC3EDF9BB
+X-TUID: SJtSUfQEi7Qa
+
+--_000_6ac4d71d4eaa1167354327511melodyworkeremailrendermail_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+Sehr geehrter Herr Leutgeb,
+
+viele Kliniken stehen vor derselben Herausforderung: mehr Arbeit, begrenzte=
+ Ressourcen.
+
+Trotzdem verbringen Mitarbeitende t=E4glich Zeit mit Formularen, R=FCckfrag=
+en, Dateneingabe und administrativen Routinen.
+
+Deshalb sprechen wir aktuell mit Kliniken dar=FCber, wo KI Prozesse vereinf=
+achen und Kosten reduzieren kann, statt lediglich Informationen bereitzuste=
+llen.
+
+Welcher Prozess verursacht aktuell den gr=F6=DFten Aufwand?
+Mit freundlichen Gr=FC=DFen
+
+Andreas Abbas
+Digital Sales Developer - Inbound Digital Sales DACH
+Digital Sales DACH
+Phone:  0049 7034 9499200
+E-mail: andreas.abbas@ibm.com<mailto:Noemi.Illesova1@ibm.com>
+[https://salesloft-sdr.s3.amazonaws.com/assets/attachments/original/627db5e=
+0025f4ede9f58c4ced5423ff45174b651.png?1730717345]
+
+
+Opt-Out-Erkl=E4rung<https://nds.naids.ibm.com/t/11687/sc/184e95cb-1142-4453=
+-a422-028d1e4d655b/NB2HI4DTHIXS62LCNUXGE2L2F5BGI6LWONBQ=3D=3D=3D=3D/MQYTONZ=
+THA4GCNRUGQ2DKYRUMYYDCOLDGA4TGZJQGE3DSMJXMEZTEMLDMI4WINRX/ibm-biz-bdyvsc> W=
+enn Sie von IBM in Zukunft keine E-Mails dieser Art mehr erhalten wollen.
+Datenschutz<https://nds.naids.ibm.com/t/11687/sc/184e95cb-1142-4453-a422-02=
+8d1e4d655b/NB2HI4DTHIXS653XO4XGSYTNFZRW63JPMRSS2ZDFF5YHE2LWMFRXS=3D=3D=3D/H=
+FSTSOJUMU4WKYJXGU2DMMBXMI3GMZRQHA2DENRQGFTDANLBMRSTQMDFGYYWKMLE/www-ibm-com=
+-de-de-privacy>: In unseren aktualisierten Datenschutzbestimmungen erfahren=
+ Sie mehr dar=FCber, wie IBM Ihre personenbezogenen Daten verarbeitet.
+
+IBM Deutschland GmbH
+Vorsitzender des Aufsichtsrats: Ivo K=F6rner
+Gesch=E4ftsf=FChrung: Wolfgang Wendt (Vorsitzender), Dr. Andreas Buchelt, D=
+r. Frank Kohls, Christine Rupp
+Sitz der Gesellschaft: Ehningen / Registergericht: Amtsgericht Stuttgart, H=
+RB 14562
+
+
+--_000_6ac4d71d4eaa1167354327511melodyworkeremailrendermail_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
+1">
+</head>
+<body>
+<div style=3D"font-family:sans-serif;font-size:14.666667px;">
+<div class=3D"sales_loft_wrapper" style=3D"font-family: sans-serif; font-si=
+ze: 11pt;">
+<div style=3D"font-family: sans-serif; font-size: 11pt;">
+<div>
+<div style=3D"font-family: Arial; font-size: 11pt;">
+<p><span style=3D"font-family: sans-serif, helvetica, arial; font-size: 11p=
+t;">Sehr geehrter Herr Leutgeb,</span></p>
+<p><span style=3D"font-family: sans-serif, helvetica, arial; font-size: 11p=
+t;">viele Kliniken stehen vor derselben Herausforderung: mehr Arbeit, begre=
+nzte Ressourcen.</span></p>
+<p><span style=3D"font-family: sans-serif, helvetica, arial; font-size: 11p=
+t;">Trotzdem verbringen Mitarbeitende t=E4glich Zeit mit Formularen, R=FCck=
+fragen, Dateneingabe und administrativen Routinen.</span></p>
+<p><span style=3D"font-family: sans-serif, helvetica, arial; font-size: 11p=
+t;">Deshalb sprechen wir aktuell mit Kliniken dar=FCber, wo KI Prozesse ver=
+einfachen und Kosten reduzieren kann, statt lediglich Informationen bereitz=
+ustellen.</span></p>
+<p><span style=3D"font-family: sans-serif, helvetica, arial; font-size: 11p=
+t;">Welcher Prozess verursacht aktuell den gr=F6=DFten Aufwand?<br>
+</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class=3D"sl-signature">
+<div class=3D"sales_loft_wrapper" style=3D"font-family: sans-serif; font-si=
+ze: 11pt;">
+<p class=3D"MsoNormal" style=3D"margin-bottom: 12.0pt;"><span style=3D"font=
+-size: 11pt;"><b><span lang=3D"EN-GB">Mit freundlichen Gr=FC=DFen<br>
+<br>
+Andreas Abbas<br>
+</span></b>Digital Sales <span lang=3D"EN-GB">Develop</span>er - Inbound Di=
+gital Sales DACH<span lang=3D"EN-GB">&nbsp;</span></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size: 11pt;">Digital Sales&nbsp;=
+<span lang=3D"EN-GB">DACH</span></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size: 11pt;">Phone: &nbsp;<span =
+lang=3D"EN-GB">0049 7034 9499200</span></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size: 12.0pt;">E-=
+mail:&nbsp;</span><span style=3D"font-size: 12.0pt;"><a title=3D"mailto:Noe=
+mi.Illesova1@ibm.com" href=3D"mailto:Noemi.Illesova1@ibm.com" target=3D"_bl=
+ank" rel=3D"noopener"><span lang=3D"EN-US" style=3D"color: #467886;">andrea=
+s.abbas@ibm.com</span></a></span><span lang=3D"EN-GB" style=3D"font-size: 1=
+2.0pt;">&nbsp;</span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-GB" style=3D"font-size: 12.0pt;"><i=
+mg alt=3D"" src=3D"https://salesloft-sdr.s3.amazonaws.com/assets/attachment=
+s/original/627db5e0025f4ede9f58c4ced5423ff45174b651.png?1730717345"></span>=
+</p>
+</div>
+</div>
+<br>
+<br>
+<div class=3D"sl-email-footer mceNonEditable">
+<div style=3D"font-family: Calibri, Arial, Helvetica, sans-serif; font-size=
+: 11pt;">
+<span style=3D"font-size: 9pt;"><a href=3D"https://nds.naids.ibm.com/t/1168=
+7/sc/184e95cb-1142-4453-a422-028d1e4d655b/NB2HI4DTHIXS62LCNUXGE2L2F5BGI6LWO=
+NBQ=3D=3D=3D=3D/MQYTONZTHA4GCNRUGQ2DKYRUMYYDCOLDGA4TGZJQGE3DSMJXMEZTEMLDMI4=
+WINRX/ibm-biz-bdyvsc" target=3D"_blank" rel=3D"noopener">Opt-Out-Erkl=E4run=
+g</a>
+ Wenn Sie von IBM in Zukunft keine E-Mails dieser Art mehr erhalten wollen.=
+</span><br>
+<span style=3D"font-size: 9pt;"><a href=3D"https://nds.naids.ibm.com/t/1168=
+7/sc/184e95cb-1142-4453-a422-028d1e4d655b/NB2HI4DTHIXS653XO4XGSYTNFZRW63JPM=
+RSS2ZDFF5YHE2LWMFRXS=3D=3D=3D/HFSTSOJUMU4WKYJXGU2DMMBXMI3GMZRQHA2DENRQGFTDA=
+NLBMRSTQMDFGYYWKMLE/www-ibm-com-de-de-privacy" target=3D"_blank" rel=3D"noo=
+pener">Datenschutz</a>:
+ In unseren aktualisierten Datenschutzbestimmungen erfahren Sie mehr dar=FC=
+ber, wie IBM Ihre personenbezogenen Daten verarbeitet.</span>
+</div>
+<div style=3D"font-family: Calibri, Arial, Helvetica, sans-serif; font-size=
+: 11pt;">
+<span style=3D"font-size: 9pt;">&nbsp;</span></div>
+<div style=3D"font-family: Calibri, Arial, Helvetica, sans-serif; font-size=
+: 11pt;">
+<span style=3D"font-size: 9pt;">IBM Deutschland GmbH<br>
+Vorsitzender des Aufsichtsrats: Ivo K=F6rner<br>
+Gesch=E4ftsf=FChrung: Wolfgang Wendt (Vorsitzender), Dr. Andreas Buchelt, D=
+r. Frank Kohls, Christine Rupp<br>
+Sitz der Gesellschaft: Ehningen / Registergericht: Amtsgericht Stuttgart, H=
+RB 14562</span></div>
+</div>
+</div>
+<img alt=3D"" width=3D"1" height=3D"1" src=3D"https://nds.naids.ibm.com/t/1=
+1687/open/184e95cb-1142-4453-a422-028d1e4d655b.gif">
+</body>
+</html>
+
+--_000_6ac4d71d4eaa1167354327511melodyworkeremailrendermail_--

@@ -1,0 +1,538 @@
+Return-Path: <BBE2025@conf.icbbeconf.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp2.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id kJCQDQ6r/GcyLgEAe85BDQ:P1
+	(envelope-from <BBE2025@conf.icbbeconf.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 14 Apr 2025 06:28:30 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id kJCQDQ6r/GcyLgEAe85BDQ
+	(envelope-from <BBE2025@conf.icbbeconf.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 14 Apr 2025 08:28:30 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=conf.icbbeconf.com header.s=qcloud header.b=ao5zjmd5;
+	spf=pass (aspmx1.migadu.com: domain of BBE2025@conf.icbbeconf.com designates 43.132.251.34 as permitted sender) smtp.mailfrom=BBE2025@conf.icbbeconf.com;
+	dmarc=pass (policy=none) header.from=conf.icbbeconf.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1744612110;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 list-unsubscribe:dkim-signature;
+	bh=qHey5uI7rmtk4n7hGYZJBq762MNdbupfhKY6U6glyZM=;
+	b=tVX3+LsYIXOXRGMcEYSHPrHHmfmXTN6K2nKglJadeRoUeM9MPmp4kzNgAVobX2JRg+MbFc
+	Gak8PjaPavLMx8gcSKkMm+yOcjKfYGg4MaOHAh3HekofSO8JcbiGeYTkTFro6qOrqZ2J/X
+	bU1sNwTxpTYQMPUDNXAzNkBui+n4P6w=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=conf.icbbeconf.com header.s=qcloud header.b=ao5zjmd5;
+	spf=pass (aspmx1.migadu.com: domain of BBE2025@conf.icbbeconf.com designates 43.132.251.34 as permitted sender) smtp.mailfrom=BBE2025@conf.icbbeconf.com;
+	dmarc=pass (policy=none) header.from=conf.icbbeconf.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1744612110; a=rsa-sha256; cv=none;
+	b=dFhMZTQnkW2GjqR6X6s6qAb/KbJe/G9E2iQUrAnpXsO4VqZ0GrUi+6ggYiX1iSOpkgbTCI
+	eFDTLzRZFuXMrRfodvPXtAaNlcFEr0XdOUPa9o8MwQWQTJA1uuxYC7z4KsR/gKjxUHbIjn
+	BMJ18PVLvkHRO/2/vjrz6ZeVn1a2O0Y=
+Received: from ptr-hk-43-132-251-34.qcloudmail.com (ptr-hk-43-132-251-34.qcloudmail.com [43.132.251.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 88E9DDB9F
+	for <lorenz@leutgeb.xyz>; Mon, 14 Apr 2025 08:28:15 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=qcloud; d=conf.icbbeconf.com; t=1744612087; h=from:to:subject:
+ content-type:content-transfer-encoding;
+ bh=qHey5uI7rmtk4n7hGYZJBq762MNdbupfhKY6U6glyZM=;
+ b=ao5zjmd5B44lDHy31/3pWaWBSh2cAiuCRtdG41KUoxcf3U7q2d//WBuHgsZxCUuKd/KINT
+ EqgKQvvVbMgvHydSHLnRs5POgJTMJKczTbC+ElTE49gcDnWvpNMNQlLM4MhD/qEsOGHOnk
+ Aj1YtCb0iY9B1CxywtwmMyrodFMQ2yE=
+Date: Mon, 14 Apr 2025 14:28:07 +0800
+List-Unsubscribe: <https://sescache.intl.tencent-cloud.com/prod_html/Unsubscribe3.html?region=hk&language=2&upn=9c170ba0e2e987addd7e53d13179b2d1434dff3192801f9cdd7b9c8f666c0c9b23f1f5b51b5d07547d9ff9be228f50499458e0b79f4df0026f32e0af6a410bbcf396d6f4a96b2022d8d8b6ab774be598ecf10456e4cee96f761ecadae89aecaa5652aea9c119dec2f2a48905faef06a5d3e3bed7c896023e2922e4e812923e438c3fd2889e8956100ff6c96d0e7fc234a05b276be9086be8392b446c7a3c42d7aae9a58a5fad9edf0d6ebfa9728b7e917ae52b2b1f795aa2b865fb99059ea0d4ca3b29502ef9b7738459ea4a2995792a0d0ff76133f446259765209ab61fb6b73ab8f94d7e7d64ed97e3fae4e3e983e732f317ef067faac9d010962c307b99f9bf50b5e044bc65698b6dd4ef0e04c705>
+Message-Id: <9fe18cfb28a44c44b4028a08803322a6.20250414.1744612087@qcloudmail.com>
+To: lorenz@leutgeb.xyz
+From: =?UTF-8?b?QkJFMjAyNee7hOWnlOS8mg==?= <BBE2025@conf.icbbeconf.com>
+Subject: Invitation from BBE 2025
+Mime-Version: 1.0
+Content-Type: multipart/mixed;
+ boundary=fe11d01dd62be30ac40c10f0a1c6d4c6095551550be8fabbd712853a77f8
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: CN
+X-Migadu-Spam-Score: 7.82
+X-Spam-Score: 7.82
+X-Migadu-Queue-Id: 88E9DDB9F
+X-Migadu-Scanner: mx12.migadu.com
+X-TUID: LM4iQCWCHre2
+
+--fe11d01dd62be30ac40c10f0a1c6d4c6095551550be8fabbd712853a77f8
+Content-Type: multipart/alternative;
+ boundary=c13bd02ed117acf2bc211f50a92a5b146fe947cb137eccf6795e90a43744
+
+--c13bd02ed117acf2bc211f50a92a5b146fe947cb137eccf6795e90a43744
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=UTF-8
+
+<html><head><title></title><style>
+@font-face{
+font-family:"Times New Roman";
+}
+
+@font-face{
+font-family:"=E5=AE=8B=E4=BD=93";
+}
+
+@font-face{
+font-family:"Wingdings";
+}
+
+@font-face{
+font-family:"Calibri";
+}
+
+p.MsoNormal{
+mso-style-name:=E6=AD=A3=E6=96=87;
+mso-style-parent:"";
+margin:0pt;
+margin-bottom:.0001pt;
+mso-pagination:none;
+text-align:justify;
+text-justify:inter-ideograph;
+font-family:Calibri;
+mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';
+font-size:10.5000pt;
+mso-font-kerning:1.0000pt;
+}
+
+span.10{
+font-family:'Times New Roman';
+}
+
+span.15{
+font-family:'Times New Roman';
+color:rgb(0,0,255);
+text-decoration:underline;
+text-underline:single;
+}
+
+span.16{
+font-family:'Times New Roman';
+mso-ansi-font-weight:bold;
+}
+
+p.p{
+mso-style-name:"=E6=99=AE=E9=80=9A\(=E7=BD=91=E7=AB=99\)";
+margin-top:5.0000pt;
+margin-right:0.0000pt;
+margin-bottom:5.0000pt;
+margin-left:0.0000pt;
+mso-margin-top-alt:auto;
+mso-margin-bottom-alt:auto;
+mso-pagination:none;
+text-align:left;
+font-family:Calibri;
+mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';
+font-size:12.0000pt;
+}
+
+span.msoIns{
+mso-style-type:export-only;
+mso-style-name:"";
+text-decoration:underline;
+text-underline:single;
+color:blue;
+}
+
+span.msoDel{
+mso-style-type:export-only;
+mso-style-name:"";
+text-decoration:line-through;
+color:red;
+}
+
+table.MsoNormalTable{
+mso-style-name:=E6=99=AE=E9=80=9A=E8=A1=A8=E6=A0=BC;
+mso-style-parent:"";
+mso-style-noshow:yes;
+mso-tstyle-rowband-size:0;
+mso-tstyle-colband-size:0;
+mso-padding-alt:0.0000pt 5.4000pt 0.0000pt 5.4000pt;
+mso-para-margin:0pt;
+mso-para-margin-bottom:.0001pt;
+mso-pagination:widow-orphan;
+font-family:'Times New Roman';
+font-size:10.0000pt;
+mso-ansi-language:#0400;
+mso-fareast-language:#0400;
+mso-bidi-language:#0400;
+}
+@page{mso-page-border-surround-header:no;
+	mso-page-border-surround-footer:no;}@page Section0{
+margin-top:72.0000pt;
+margin-bottom:72.0000pt;
+margin-left:90.0000pt;
+margin-right:90.0000pt;
+size:595.3000pt 841.9000pt;
+layout-grid:15.6000pt;
+mso-header-margin:42.5500pt;
+mso-footer-margin:49.6000pt;
+}
+div.Section0{page:Section0;}</style></head><body style=3D"tab-interval:21pt=
+;text-justify-trim:punctuation;"><div class=3D"Section0" style=3D"layout-gr=
+id:15.6000pt;"><p class=3D"MsoNormal"><span><a href=3D"mailto:infoconferenc=
+e@163.com"><u><span class=3D"15" style=3D"mso-spacerun:'yes';font-family:=
+=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';color:=
+rgb(0,0,255);
+text-decoration:underline;text-underline:single;">infoconference@163.com</s=
+pan></u></a></span><span style=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=
+=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0</span><span style=3D"mso-spacerun:'yes';=
+font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=
+=3D"mso-spacerun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=
+=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span style=3D"mso-spac=
+erun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">Dear Dr. Leutgeb,</span><span style=3D"mso-spac=
+erun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=3D"mso-spacerun:'=
+yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span s=
+tyle=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-fa=
+mily:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">I hope this email finds you well.</span><span s=
+tyle=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-fa=
+mily:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=
+=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family=
+:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span s=
+tyle=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-fa=
+mily:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">On behalf of the organizing committee, I am ple=
+ased to invite you to serve as a member of the Technical Program Committee =
+(TPC) for the 2025 International Conference on Bioinformatics and Biomedica=
+l Engineering (BBE 2025) </span><span style=3D"mso-spacerun:'yes';font-fami=
+ly:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">which will be held in Wuhan, China during Decem=
+ber 10-12, 2025. </span><span style=3D"mso-spacerun:'yes';font-family:Calib=
+ri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=3D"mso-spacerun:'=
+yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span s=
+tyle=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-fa=
+mily:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">BBE 2025 endeavors to establish a platform for =
+exchanging the most recent research findings and and sharing cutting-edge a=
+dvancements in bioinformatics, bomputational biology and biomedical enginee=
+ring. As a respected expert in the related field, your insights and experti=
+se would greatly contribute to the success of the conference.</span><span s=
+tyle=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-fa=
+mily:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=
+=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family=
+:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span s=
+tyle=3D"mso-spacerun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=
+=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">We sincerely hope you will accept this invitation and join us i=
+n shaping an outstanding technical program for</span><span style=3D"mso-spa=
+cerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0BBE 2025</span><span style=3D"mso-spaceru=
+n:'yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">. </span><span style=3D"mso-spacerun:'yes';font-family:=E5=AE=
+=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">Would you be available for this conference?</sp=
+an><span style=3D"mso-spacerun:'yes';font-family:Calibri;mso-fareast-font-f=
+amily:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=3D"mso-spacerun:'=
+yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span style=3D"mso-spac=
+erun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">In addition, are you interested in participatin=
+g at this event as an invited speaker? </span><span style=3D"mso-spacerun:'=
+yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=
+=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family=
+:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span s=
+tyle=3D"mso-spacerun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=
+=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">For more information about the conference, please visit</span><=
+span style=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-f=
+ont-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0</span><span><a rel=3D"nofollow noopener"=
+ target=3D"_blank" href=3D"https://1256243538-hk.callback.cloudses.com/api/=
+webhook?upn=3Deb4ffc552935405db76234bb9508379531e821f03c2b482f09949e7a29950=
+af35b8c9dc2efee9a741c1669d259ff41f4e009c3cc552210730598683c1efc163fd88b8d9a=
+fb8d5a074af90b70ba42e9dc04d2bd14802334546dd9b2b1ff7e77333aa7d893281b71a6c2d=
+d2c1f8fa6b7886ba9c7eb277dd3343c3c8c62b3f36109223c2e6753b56c068f4a4e5dbf0ed0=
+2189c52b6922ad7ad4294100f3b345cd5098ddbbf603fb5be9e48e558706b498d947ffa978c=
+1e6244b4bacf5c420a74c5a718fe93bb52fb5826a2070cd7c3205d8a3e324017b4536ba90ae=
+7d43b37a1e733e32c3fdae85a8198322ec286f5ba4046c5437632740a409af24bcf0f58e93e=
+a9baa803d6dda11b0ff85e24e02199a14aa61f995e489d31390d06cf36bbfd8f956a2d23a50=
+a16839a172cfac53d5349ead7b9f00c039bd00468b39f5105202c65e9b83cb0df7aadcd0d0b=
+10e6b962fd2"><u><span class=3D"15" style=3D"mso-spacerun:'yes';font-family:=
+=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';color:=
+rgb(0,0,255);
+text-decoration:underline;text-underline:single;font-size:10.5000pt;
+mso-font-kerning:1.0000pt;">https://www.icbbeconf.com/</span></u></a></span=
+><span style=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii=
+-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">.</span><span style=3D"mso-spacerun:'yes';font-=
+family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=3D"mso-spacerun:'=
+yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span style=3D"mso-spac=
+erun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">Thank you for considering this </span><span style=3D"mso-spacer=
+un:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">invitation</span><span style=3D"mso-spacerun:'y=
+es';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">. We look forward to your positive response!</span><span style=
+=3D"mso-spacerun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=
+=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=3D"mso-spacerun:'=
+yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span style=3D"mso-spac=
+erun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">Best regards,</span><span style=3D"mso-spacerun=
+:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=
+=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family=
+:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">Mengqin Chen</span><span style=3D"mso-spacerun:=
+'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=
+=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family=
+:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">Conference Secretary</span><span style=3D"mso-s=
+pacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=
+=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family=
+:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">BBE 2025 </span><span style=3D"mso-spacerun:'ye=
+s';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;"></span></p><p class=3D"MsoNormal" style=3D"tab-=
+stops:left blank 80.1500pt ;"><span style=3D"mso-spacerun:'yes';font-family=
+:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">Email: </span><span><a href=3D"mailto:infoconfe=
+rence@163.com"><span style=3D"mso-spacerun:'yes';font-family:Calibri;mso-fa=
+reast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">infoconference@163.com</span></a></span><span style=3D"mso-spac=
+erun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0</span><span style=3D"mso-spacerun:'yes';=
+font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=3D"mso-spacerun:'=
+yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">Tel: + 86 13237144835</span><span style=3D"mso-=
+spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri=
+;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;"></span></p><p class=3D"MsoNormal"><span style=
+=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family=
+:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">Website: </span><span><a rel=3D"nofollow noopen=
+er" target=3D"_blank" href=3D"https://1256243538-hk.callback.cloudses.com/a=
+pi/webhook?upn=3Deb4ffc552935405db76234bb9508379531e821f03c2b482f09949e7a29=
+950af35b8c9dc2efee9a741c1669d259ff41f4fbeea155179457cf6645f7d02246e98378119=
+2a8f7ecbf9ab4f6b1bcc2e367711234a79e71d0ba4e0f3f0d90a0ec325d41b30404eb578bb5=
+0f603a496555525520d7edf2bac91b8211c86da754cb068cced506865c37466d44358bbb220=
+d3db31d145474fcd4b461997455908a22a1708755ad0f1ec676c1a45b84903f24184c4189d1=
+13facc5bb37ba70724f64a08d031fd9530e61dcb646b6665aa3c7de231916792084c75ee288=
+8351783bcecc4acf1b35bc02b67f5307c68a241431444ddf4466185421e7c9d0105b5e95083=
+35e8384f21b15d2d6f1db632cb4ca85965e72f9b81205c59df1f7d966d8133785e7c7b669d5=
+f2db244f52d0fc72e4c36c28655d3a5bbd6209a8a2b9bc4f35f7a2ff5abc9e41a5ba53b4d6c=
+4a06d474d642d5"><u><span class=3D"15" style=3D"mso-spacerun:'yes';font-fami=
+ly:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';color:=
+rgb(0,0,255);
+text-decoration:underline;text-underline:single;font-size:10.5000pt;
+mso-font-kerning:1.0000pt;">www.icbbeconf.com</span></u></a></span><span st=
+yle=3D"mso-spacerun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-fam=
+ily:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0=C2=A0=C2=A0</span><span style=3D"mso-spa=
+cerun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;"></span></p><div style=3D"overflow: hidden;">
+    <a target=3D"_blank" style=3D"background-color: cornflowerblue; padding=
+: 6px 20px; border-radius: 5px; color: #fff; font-size: 15px; text-decorati=
+on: none;display: inline-block;" rel=3D"nofollow noopener" href=3D"https://=
+1256243538-hk.callback.cloudses.com/api/webhook?upn=3Deb4ffc552935405db7623=
+4bb9508379531e821f03c2b482f09949e7a29950af35b8c9dc2efee9a741c1669d259ff41f4=
+40e00deed4b8e0fcf501ff5db3067e351a7b6ceea794257a950287ed28c47acf5979069ae32=
+31e8fb94b9cbfbfac7cfdd382855e263b46541630103f8d0264d6ebff704e5c70352af3c522=
+c0835d88b73c4720688b5858c168dec1351af68d47eb050c03ef19eb79f66cc4d93a04875d5=
+af5bb5016bc6590ab3fc1513200c27cff8a5f112d1ce0f8306df8874862cbbc4b136de7a7e5=
+f54337a4b42696f100c054bd8e4ea746237dd74dcacbd0b7c1b7d50d2a2769a5b04d18d22f0=
+4452b94d156937cc2242fbac6397a863f35702534cbbe2d4da91b1857a60e3b75dbc6d02453=
+05baa96d6e5c7d943041eaae65a2b7a1eb41543357162928f2f0cd9dd803a2dae65a57d53c2=
+1babcaf33f1e9c23535db3e1e4b2fb240487121a29fd08731bea51e095e2269aa1419a76108=
+19129c2a">Unsubscribe</a> =C2=A0 <a target=3D"_blank" style=3D"background-c=
+olor: cornflowerblue; padding: 6px 20px; border-radius: 5px; color: #fff; f=
+ont-size: 15px; text-decoration: none;display: inline-block;" rel=3D"nofoll=
+ow noopener" href=3D"https://1256243538-hk.callback.cloudses.com/api/webhoo=
+k?upn=3Deb4ffc552935405db76234bb9508379531e821f03c2b482f09949e7a29950af35b8=
+c9dc2efee9a741c1669d259ff41f440e00deed4b8e0fcf501ff5db3067e351a7b6ceea79425=
+7a950287ed28c47acf5979069ae3231e8fb94b9cbfbfac7cfdd382855e263b46541630103f8=
+d0264d6ebff704e5c70352af3c522c0835d88b73c4720688b5858c168dec1351af68d47eb05=
+0c03ef19eb79f66cc4d93a04875d5af5bb5016bc6590ab3fc1513200c27cff8a5f112d1ce0f=
+8306df8874862cbbc4b136de7a7e5f54337a4b42696f100c054bd8e4ea746237dd74dcacbd0=
+b7c1b7d50d2a2769a5b04d18d22f04452b94d156937cc2242fbac6397a863f35702534cbbe2=
+d4da91b1857a60e3b75dbc6d0245305baa96d6e5c7d943041eaae65a2b7a1eb415433571629=
+28f2f0cd9dd803a2dae65a57d53c21babcaf33f1e9c23535db3e1e4b2fb240487121a29fd08=
+731bea51e095e2269aa1419a7610819129c2a">Complaint</a>
+</div><p class=3D"MsoNormal" style=3D"margin-top:3.0000pt;margin-bottom:5.0=
+000pt;mso-margin-bottom-alt:auto;
+mso-pagination:widow-orphan;"><span style=3D"mso-spacerun:'yes';font-family=
+:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span style=3D"mso-spac=
+erun:'yes';font-family:=E5=AE=8B=E4=BD=93;mso-ascii-font-family:Calibri;
+mso-hansi-font-family:Calibri;mso-bidi-font-family:'Times New Roman';font-s=
+ize:10.5000pt;
+mso-font-kerning:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span s=
+tyle=3D"mso-spacerun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=
+=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span style=3D"mso-spac=
+erun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">=C2=A0</span></p><p class=3D"MsoNormal"><span style=3D"mso-spac=
+erun:'yes';font-family:Calibri;mso-fareast-font-family:=E5=AE=8B=E4=BD=93;
+mso-bidi-font-family:'Times New Roman';font-size:10.5000pt;mso-font-kerning=
+:1.0000pt;">=C2=A0</span></p></div><div align=3D"center"><a href=3D"https:/=
+/1256243538-hk.callback.cloudses.com/api/webhook?upn=3Deb4ffc552935405db762=
+34bb9508379531e821f03c2b482f09949e7a29950af35b8c9dc2efee9a741c1669d259ff41f=
+4d87b0b5d3796f407392d3fad655d6a32533ab1e40e2b9a589140f13172314d5e4acc336520=
+b0f4722f4054402c743b4e4c5e830e32f7d3c8f0cc2a83ba33b6ad5987ddfc65d7c2eb9aed0=
+97d7c42e1609923e6b2f750cba7b400c52acc781a0d25e44c4ac470e77362523b818371880d=
+97246718e2a0bf14fa73c84a1127133104239beb57a5e14d1a8311e59548312fe77fcb5252f=
+8bc9dee22745d481762643d970303a2fc07773efd8bc5bc655e304da099e08d370cb885ea25=
+ab60dc367251d21b7f48f82e6a213eac33637f07e3bc0173d357576d2fb7affc8e904d0b5db=
+3d9a54ffb19bbcddaa7b42b8b3f522c69a6f25ae6c25d1f1dad9cdcf98fbd5e1de1ca627025=
+eb46dc9322f5e4b6c0c480ab1296f51a3aa06a34a0fa46b5a4ad8887cd50206688651bdb6b6=
+cd832dc4db1d35a89a32fd16a13d0841f0a6c528d8df5c2f08139cee7ef991f1bb7a464c890=
+1f585b727f8677c993d7ecd14e1b0abdeec07410e2b0d63e0c0a64a9aea46742704db19d06e=
+3b3137d3f635a74d2bbc9a4282c306ae59e518533883aede9ff1fd12209a0f6e78f355a4d43=
+e8a684a91f7304d127af465bc19083384f35adbaf0c92d7d23a20322643b36bc794676072b0=
+e9ac4e6c877f4b0d36952b6887b95952b1e48d4e0b53090e512f1722fb44c5683281bbab289=
+95ccfa0cc12cb45f0204b230d41a0eee005b524ef5c67425a5dd3754a3458a46f3ab20b2754=
+0165b5302ea72222febb7e87a51754f76555d0752666a861231ffd695046d7ee342a67f69b9=
+41213b3d3fbd2d661c29c26b675ff23300e80fa654f17857399d145b63fab3f0cc45d105a59=
+7f24304453cad34b40b4f98ab4b8a6e5bf35c69e3bdddd97dda52fbb82aea6790be1d5bac62=
+5775f1230a946047a7f1adc7b2d781122fa12b3ed67f83a341bfcf48f84ee1ec28b67befce7=
+ff2612a2d6e306768831e3844fefaaebcebe6540ead2f798d7754d187b227a27e281aac9088=
+e8ec45e44b64dc7a087257dd991e985b7ae56144bcb4a180e26b5726d9252e6645bf739dea3=
+32d010a8f79b20095ec82b159010dc87dae8cd23f087da15d225c2759fec9e86a011f156de4=
+0f4277acb7dd476b753808b69ca00f9937dde1db63753b067911e1f12bd199afd2171332bbc=
+281b9314ae72a8b01b68415d3a605e05d4c556c3ee8bccd059854b18ebd7ddfc975832b2d2b=
+aa5ce60b17c7731242c403a82dd9186fef3a8260c0bbee0b5ec81671f87d5857052ca6d9290=
+3ba55c9f5c420b2795a678a1a">Click here to unsubscribe</a></div><img src=3D"h=
+ttps://1256243538-hk.callback.cloudses.com/api/webhook?upn=3D7f5fc2d81bf997=
+57e3e56e8e756f73cb46e600d0d6464e78e6d6547552024425e57ec0540030395b1e2dc1a03=
+96a6aba7f97c5e22c3c1005795ca1f81aebbfa6ca46f8745520b24c8b01fe0d3eab605373c7=
+f1547a8d8f148baaaea08c5ccbc595ae800bba16ead93f4e92c53ad4da14f361fc2a8643462=
+e30fa21991118d7dcd4992c410080dc6d28da82521ae4a549cf3f5062bef0c0d4a1b7bbe2e4=
+99597718dee6c8d0081c013d3e44cfcce00f3011bfc98cecbff9a0955b36ffd969f5556c39a=
+2c03f19361761ff20b342abf4ff7d7ca2c4401a65b9f6ab8fd17c01d4af74c988ee5ca84f26=
+c1b10636e0aad667f33eb8aaa7a48ed9de865a89a5efeaf1af7c6af0576eac608a483aebd3d=
+565e4eb3421a8d614c2be90adc1827513bfe6544917695b6d325eafcdb7cbdf7d847e" alt=
+=3D"" height=3D"1" width=3D"1" border=3D"0" style=3D"height:1px !important;=
+width:1px !important;border-width:0 !important;margin-top:0 !important;marg=
+in-bottom:0 !important;margin-right:0 !important;margin-left:0 !important;p=
+adding-top:0 !important;padding-bottom:0 !important;padding-right:0 !import=
+ant;padding-left:0 !important;"/></body></html>=
+
+--c13bd02ed117acf2bc211f50a92a5b146fe947cb137eccf6795e90a43744--
+
+--fe11d01dd62be30ac40c10f0a1c6d4c6095551550be8fabbd712853a77f8--

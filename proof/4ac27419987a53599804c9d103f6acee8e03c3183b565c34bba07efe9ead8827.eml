@@ -1,0 +1,251 @@
+Return-Path: <christina011@scipress.top>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id AFXiE9st62n7nhwA0JsgaQ:P1
+	(envelope-from <christina011@scipress.top>)
+	for <lorenz>; Fri, 24 Apr 2026 10:46:19 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id AFXiE9st62n7nhwA0JsgaQ
+	(envelope-from <christina011@scipress.top>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Fri, 24 Apr 2026 10:46:19 +0200
+Received: from mail-dl1-f49.google.com ([74.125.82.49]:46131)
+	by juno.mpi-klsb.mpg.de (envelope-from <christina011@scipress.top>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1wGCAx-0000000APM3-2a3x
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 24 Apr 2026 10:46:18 +0200
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-12dbd0f8063so3547563c88.0
+        for <lorenz@mpi-inf.mpg.de>; Fri, 24 Apr 2026 01:46:15 -0700 (PDT)
+X-Notes-Item: [BBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MISSING_MIME_VERSION  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROM  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  NEURAL_SPAM  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  DMARC_POLICY_ALLOW  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  ABUSE_SURBL  RWL_MAILSPIKE_GOOD  GREYLIST  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: MISSING_MIME_VERSION(2.00); MIME-Version header is missing in MIME message
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [text/plain]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:74.125.0.0/16]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ASN(0.00) [asn:15169, ipnet:74.125.0.0/16, country:US]
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [scipress-top.20251104.gappssmtp.com:+]
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [scipress.top, none]
+ X-Symbol: REPLYTO_DN_EQ_FROM_DN(0.00); Reply-To display name matches From
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [scipress-top.20251104.gappssmtp.com:s=20251104]
+ X-Symbol: RCVD_COUNT_THREE(0.00); Message has 3-5 Received headers [3]
+ X-Symbol: MIME_BASE64_TEXT(0.10); Has text part encoded in base64
+ X-Symbol: ABUSE_SURBL(5.00); A domain in the message is listed in SURBL as abused [scipress.top:from_smtp, scipress.top:mid, scipress.top:from_mime]
+ X-Symbol: RWL_MAILSPIKE_GOOD(-0.10); From address is listed in Mailspike RWL - good reputation [74.125.82.49:from]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [74.125.82.49:from]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [sherry@bilpubgroup.com]
+ X-Symbol: BAYES_SPAM(0.01); Message probably spam, probability:  [46.94%]
+ 
+ X-Milter-Del: X-Spam
+    [/] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H3 DKIM_VALID DKIM_SIGNED RCVD_IN_MSPIKE_WL BAYES_00 FROM_SUSPICIOUS_NTLD_FP FROM_SUSPICIOUS_NTLD ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=scipress-top.20251104.gappssmtp.com; s=20251104; t=1777020374; x=1777625174; darn=mpi-inf.mpg.de;
+        h=message-id:date:reply-to:content-transfer-encoding:to:subject:from
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=6+LQXYVB6TCjB0Hpf6ufmX3lzt3QGTH4aEUkvovQko4=;
+        b=NIT6zTUUS2jKJszI1R9rLmvd86lAgdGPbCSB0ibF6DxD5XrCOJi3IsXQsvsS6nnm0T
+         ldSrOc9z9cjNDE1kZnTCJL5mzlTo1vXoYX7PjVO5rqvmGfjGysra/gmVBaXTzoMirheb
+         NHu5Hvc8T76DCzayv7on79QcH+WxfPhYvUmS5P1HkH5M6hA+N7xJuTgI2lsO6s1pzsH0
+         K3a38qCgNqGt1/dDEqLWv1K7raSkj14Qa4mqViUK+P1JukewOFDwjS9Yk7yaAVmUcZ5B
+         cSvyIuXFVKDf3ogZcHI5sgNLwB2lg3N6/Af8H6YPD9I9bTDApczgWWR2jHmQ8VVXD2iG
+         Q2Gw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1777020374; x=1777625174;
+        h=message-id:date:reply-to:content-transfer-encoding:to:subject:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=6+LQXYVB6TCjB0Hpf6ufmX3lzt3QGTH4aEUkvovQko4=;
+        b=oNrK777TQtBfHcbwUObCWYZmn8Ws4PNPPPY84oMaw6MJ5wSEmxAeT+bhHxdaxfctwU
+         ABGfdxRGywoX7UqP2hz31miO+emfDBuXMQr7Iy5ExKgF+b8HFI5ScrtdZoeZ+OoRZ7k4
+         ib2gMq6Uy6ALe1sU9kkfbIWbXk1o5hRsTwdcQWl+nNbGcozXYZFeRQjNWljBcYW7VW8V
+         Gk0eEnYgZZIZ8VZUebpg/60gY5+oWn5TWzsc2SBnzaDYVzL/4lMi5EF+k2sg31LMbgCO
+         A48aUxmK5HmW8AYDg4jnh5AXQ9l0w6LSITJ92r/3RBlAqmOZXFh0DjV8kux57UuzOokp
+         oBlQ==
+X-Gm-Message-State: AOJu0YwG3X4a7D/RT3fVI5PCQan9B+G/x7IfG2VM5q2PASUyKebx84QH
+	pFZPV9HN/Y8Nzd7M9BlgS0fzK96qtnShmD0aXI9hdCFRYxYn7yZbcnNGaRXEhPadsxNqPvy/5LN
+	5fFJ2og==
+X-Gm-Gg: AeBDiesC3jYcDpfOHvevE7DFAstVZ4M+BltEHGR48/Y5Aji5CFG2WjQ/DgYUqNAPWuM
+	rN+5MtMOEe4rDffSx54TRqNfbGAFwfvcBT+xFxhaBw4o/c98mJZrBETyqD3TxJF1iSUWSbLEYWY
+	MbH+QzsAKNRUza1zTR2koZmGa4gzWEbn2AnpkBvUWOaHpZxIBAgTCif4uSnO9sOt1QE7WXiH5Bq
+	o5Q8nxo+VEVDMqk4hnML/Byon6j4E5CoL+ZiBmsuYVhJKs4ux7Lpt7CF065xCNNH3u6dBO5hOTE
+	JgsrwU1WiwfL73AXzkbK3oWXykhM8nFT3h4++5rLXKR7wun/I0W6fe2D+wTSI/rrfTPCDyaZCGx
+	9Rw75eEQxmECWcBHlGJPBoI0lI7MeQ98yxZJC+ZG7lIUHSX80I3WQ45cXg92ZrAVLW2/bg42Zwz
+	/YyCRMaBFdJedST5nn9c7wGF2J9VUB3TLyyFfQtPRctn32Nbvp4aQY
+X-Received: by 2002:a05:6a00:21cb:b0:82c:dde3:f2ef with SMTP id d2e1a72fcca58-82f8c99c1d4mr28123372b3a.50.1777019882432;
+        Fri, 24 Apr 2026 01:38:02 -0700 (PDT)
+Received: from christina011 ([23.139.132.206])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-82f8e9d6adbsm29028429b3a.18.2026.04.24.01.38.01
+        for <lorenz@mpi-inf.mpg.de>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 24 Apr 2026 01:38:02 -0700 (PDT)
+From: "christina011" <christina011@scipress.top>
+Subject: Publish Your Research for Free in
+ =?UTF-8?B?Sm91cm5hbMKgb2bCoExpbmd1aXN0aWNz?= Education Research
+To: lorenz@mpi-inf.mpg.de
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Base64
+Reply-To: "christina011" <sherry@bilpubgroup.com>
+Date: Fri, 24 Apr 2026 16:37:57 +0800
+Message-Id: <20260424163757239.74498@scipress.top>
+X-Mailer: Foxmail 7.2.21.453[cn]
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 7.0 (+++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: MISSING_MIME_VERSION(2.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: ASN(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: REPLYTO_DN_EQ_FROM_DN(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: MIME_BASE64_TEXT(0.10)
+ Symbol: ABUSE_SURBL(5.00)
+ Symbol: RWL_MAILSPIKE_GOOD(-0.10)
+ Symbol: GREYLIST(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(0.01)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: MISSING_MIME_VERSION(2.00); MIME-Version header is missing in MIME message
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [text/plain]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:74.125.0.0/16]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ASN(0.00) [asn:15169, ipnet:74.125.0.0/16, country:US]
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [scipress-top.20251104.gappssmtp.com:+]
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [scipress.top, none]
+ X-Symbol: REPLYTO_DN_EQ_FROM_DN(0.00); Reply-To display name matches From
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [scipress-top.20251104.gappssmtp.com:s=20251104]
+ X-Symbol: RCVD_COUNT_THREE(0.00); Message has 3-5 Received headers [3]
+ X-Symbol: MIME_BASE64_TEXT(0.10); Has text part encoded in base64
+ X-Symbol: ABUSE_SURBL(5.00); A domain in the message is listed in SURBL as abused [scipress.top:from_smtp, scipress.top:mid, scipress.top:from_mime]
+ X-Symbol: RWL_MAILSPIKE_GOOD(-0.10); From address is listed in Mailspike RWL - good reputation [74.125.82.49:from]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [74.125.82.49:from]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [sherry@bilpubgroup.com]
+ X-Symbol: BAYES_SPAM(0.01); Message probably spam, probability:  [46.94%]
+ Message-ID: 20260424163757239.74498@scipress.top
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [74.125.82.49 listed in list.dnswl.org]
+ * -0.0 RCVD_IN_MSPIKE_H3 RBL: Good reputation (+3)
+ *      [74.125.82.49 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 FROM_SUSPICIOUS_NTLD_FP From abused NTLD
+ *  1.0 FROM_SUSPICIOUS_NTLD From abused NTLD
+ -------------------------------------------------------------------------------
+ * 00.1 Total Score
+X-Spam-MPI-Level: [BBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MISSING_MIME_VERSION  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROM  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  NEURAL_SPAM  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  DMARC_POLICY_ALLOW  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  ABUSE_SURBL  RWL_MAILSPIKE_GOOD  GREYLIST  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: MISSING_MIME_VERSION(2.00); MIME-Version header is missing in MIME message
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [text/plain]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:74.125.0.0/16]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ASN(0.00) [asn:15169, ipnet:74.125.0.0/16, country:US]
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [scipress-top.20251104.gappssmtp.com:+]
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [scipress.top, none]
+ X-Symbol: REPLYTO_DN_EQ_FROM_DN(0.00); Reply-To display name matches From
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [scipress-top.20251104.gappssmtp.com:s=20251104]
+ X-Symbol: RCVD_COUNT_THREE(0.00); Message has 3-5 Received headers [3]
+ X-Symbol: MIME_BASE64_TEXT(0.10); Has text part encoded in base64
+ X-Symbol: ABUSE_SURBL(5.00); A domain in the message is listed in SURBL as abused [scipress.top:from_smtp, scipress.top:mid, scipress.top:from_mime]
+ X-Symbol: RWL_MAILSPIKE_GOOD(-0.10); From address is listed in Mailspike RWL - good reputation [74.125.82.49:from]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [74.125.82.49:from]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [sherry@bilpubgroup.com]
+ X-Symbol: BAYES_SPAM(0.01); Message probably spam, probability:  [46.94%]
+ 
+ X-Milter-Del: X-Spam
+    [/] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H3 DKIM_VALID DKIM_SIGNED RCVD_IN_MSPIKE_WL BAYES_00 FROM_SUSPICIOUS_NTLD_FP FROM_SUSPICIOUS_NTLD 
+X-MPI-Decontamination: B46EFC0587C3A2FE072D1FB366A3B99C742798F0
+X-TUID: bF+kIC421x0e
+
+RGVhciBEci4gTGV1dGdlYiwgTG9yZW56LA0KDQpIb3BlIHRoaXMgbWVzc2FnZSBmaW5kcyB5b3Ug
+d2VsbC4NCg0KT24gYmVoYWxmIG9mIHRoZSBFZGl0b3JpYWwgQm9hcmQgb2YgSm91cm5hbMKgb2bC
+oExpbmd1aXN0aWNzIEVkdWNhdGlvbiBSZXNlYXJjaCAoSkxFUiwgSVNTTjogMjYzMC01MDk3KSAs
+IHdlIHdvdWxkIGxpa2UgdG8gY29yZGlhbGx5IGludml0ZSB5b3UgdG8gY29uc2lkZXIgc3VibWl0
+dGluZyBhIHJlc2VhcmNoIGFydGljbGUgb3IgYSByZXZpZXcgcGFwZXIgdG8gb3VyIGpvdXJuYWwu
+IEFzIG91ciBpbnZpdGVkIGF1dGhvciwgeW91IHdpbGwgYmUgb2ZmZXJlZCAqKkEgRnVsbCBXYWl2
+ZXIqKiBvZiB0aGUgQXJ0aWNsZSBQcm9jZXNzaW5nIENoYXJnZSAoQVBDKS4gDQoNCkpMRVIgaXMg
+YW4gaW50ZXJuYXRpb25hbCwgcGVlci1yZXZpZXdlZCwgb3Blbi1hY2Nlc3Mgam91cm5hbC4gSXTi
+gJlzIHNjb3BlIGluY2x1ZGVzLCBidXQgaXMgbm90IGxpbWl0ZWQgdG8sIFNvY2lvbGluZ3Vpc3Rp
+Y3MsIFBzeWNob2xpbmd1aXN0aWNzIGFuZCBlZHVjYXRpb24sIENvbXB1dGF0aW9uYWwgbGluZ3Vp
+c3RpY3MgYW5kIGRldmVsb3BtZW50LCBOYXJyYXRpdmUgcmVzZWFyY2guIEFuZCBpdCBmb2N1c2Vz
+IG9uIHRoZSBzY2llbnRpZmljIGFuZCBzeXN0ZW1hdGljIHRoZW9yZXRpY2FsIHJlc2VhcmNoIG9m
+IExhbmd1YWdlLg0KDQpXZSBoaWdobHkgYXBwcmVjaWF0ZSB5b3VyIHJlc2VhcmNoIGluIHRoZSBs
+aW5ndWlzdGljcyBmaWVsZCBhbmQgd291bGQgYmUgaG9ub3JlZCB0byBjb25zaWRlciBhIHN1Ym1p
+c3Npb24gZnJvbSB5b3UgZm9yIG9uZSBvZiBvdXIgdXBjb21pbmcgaXNzdWVzLg0KDQpJZiB5b3Ug
+d2lzaCwgeW91IGFyZSB3ZWxjb21lIHRvIHNlbmQgbWUgdGhlIHRlbnRhdGl2ZSB0aXRsZSBhbmQg
+YWJzdHJhY3Qgb2YgeW91ciBtYW51c2NyaXB0IGluIGFkdmFuY2UsIGFuZCB3ZSB3b3VsZCBiZSBo
+YXBweSB0byBjb25maXJtIGl0cyBzdWl0YWJpbGl0eSBmb3IgdGhlIGpvdXJuYWzigJlzIHNjb3Bl
+LiANCg0KVGhhbmsgeW91IHZlcnkgbXVjaCBmb3IgeW91ciB0aW1lIGFuZCBjb25zaWRlcmF0aW9u
+LiBXZSBzaW5jZXJlbHkgbG9vayBmb3J3YXJkIHRvIHlvdXIgcmVzcG9uc2UuDQoNCldhcm0gcmVn
+YXJkcywNClNoZXJyeSBXYW5nDQpKb3VybmFswqBvZsKgTGluZ3Vpc3RpY3MgRWR1Y2F0aW9uIFJl
+c2VhcmNoDQpzaGVycnlAYmlscHViZ3JvdXAuY29tDQo=

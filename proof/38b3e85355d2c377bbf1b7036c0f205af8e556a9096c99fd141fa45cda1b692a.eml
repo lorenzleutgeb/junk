@@ -1,0 +1,702 @@
+Return-Path: <bounce+bounce_687c48db31ea0943555655@surgeryauctores.org>
+Delivered-To: lorenz
+Received: from zak ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas with LMTPS
+	id SPLDEAScfGiImSYAQ6f/oA:P1
+	(envelope-from <bounce+bounce_687c48db31ea0943555655@surgeryauctores.org>)
+	for <lorenz>; Sun, 20 Jul 2025 09:34:28 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id SPLDEAScfGiImSYAQ6f/oA
+	(envelope-from <bounce+bounce_687c48db31ea0943555655@surgeryauctores.org>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Sun, 20 Jul 2025 09:34:28 +0200
+Received: from list1.surgeryauctores.org ([51.222.141.211]:49148)
+	by juno.mpi-klsb.mpg.de (envelope-from <bounce+bounce_687c48db31ea0943555655@surgeryauctores.org>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1udOYz-000000031rL-1499
+	for lorenz@mpi-inf.mpg.de;
+	Sun, 20 Jul 2025 09:34:28 +0200
+Received: from mail.surgeryauctores.org (mail.surgeryauctores.org [5.255.122.100])
+	by list1.surgeryauctores.org (Postfix) with ESMTPA id 9F17ED25BA
+	for <lorenz@mpi-inf.mpg.de>; Sun, 20 Jul 2025 07:27:13 +0000 (UTC)
+X-Notes-Item: [BBBBBBBB]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  MISSING_XM_UA  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  TAGGED_FROM  TO_DN_ALL  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  URIBL_BLACK  GREYLIST  URI_COUNT_ODD  R_DKIM_PERMFAIL  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  HAS_REPLYTO  BAYES_SPAM  
+    [/] URIBL_BLACK RCVD_IN_MSPIKE_H5 DKIM_SIGNED DKIM_INVALID RCVD_IN_MSPIKE_WL BAYES_00 DATE_IN_PAST_03_06 HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=surgeryauctores.org;
+	s=202506; t=1752996433;
+	bh=GxmNMN+aGyfJTk3tn8ltoft4qbHUwpVTQUfM6ANagXQ=;
+	h=Date:Subject:From:Reply-To:To:List-Unsubscribe:From;
+	b=p5HM+I5XypnBFAQLodoeWdGQJLStV1p1P4TbihOffT1I4TPni+CecmpNyvaEATmRM
+	 CFxtYHmn+autZC0i0owInKMS1ce62tdnixT1eEdhaz2rxxRuytGY7OtQ5VqJO4A/HB
+	 8Ote9f2Tr/7S+iHitCP2iLXrCb6VFARo9JUPlyQRSfrfAzt7X++gkTOC0BcOnE5e7v
+	 816AY3/lXR2aIRnt7nkYcYIk70PQiCm7xZZPvZUYFC3ud46XaFGbJidY6psfTRY7Xy
+	 vHblZg0ig7RnpEaP2wJF6GUK3LHdUFdKLpzkJIMHYqCGJi6zR+8P1c7ANpx2HtD7Ky
+	 wGGOWWr3c60Zg==
+Message-ID: <d3670e48d80d69374e7fc88f2de9e02c@swift.generated>
+Date: Sun, 20 Jul 2025 01:39:38 +0000
+Subject: Clinical Reports
+From: Lea Sanchez <jcotc@surgeryauctores.org>
+Reply-To: jcotc@surgeryauctores.org
+To: LorenzLeutgeb <lorenz@mpi-inf.mpg.de>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1752975578_c5178a0f60864115f0442107f072d993_=_"
+X-EMAIL-ID: 23
+List-Unsubscribe: <mailto:bounce+unsubscribe_687c48db31ea0943555655@surgeryauctores.org>,
+ <https://mail.surgeryauctores.org/email/unsubscribe/687c48db31ea0943555655>
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 8.4 (++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: RWL_MAILSPIKE_EXCELLENT(-0.40)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: URIBL_BLACK(7.50)
+ Symbol: GREYLIST(0.00)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: R_DKIM_PERMFAIL(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Message-ID: d3670e48d80d69374e7fc88f2de9e02c@swift.generated
+X-RSPAMD-Bar: ++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ *  1.7 URIBL_BLACK Contains an URL listed in the URIBL blacklist
+ *      [URI: surgeryauctores.org]
+ * -1.0 RCVD_IN_MSPIKE_H5 RBL: Excellent reputation (+5)
+ *      [51.222.141.211 listed in wl.mailspike.net]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ *  0.1 DKIM_INVALID DKIM or DK signature exists, but is not valid
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.6 DATE_IN_PAST_03_06 Date: is 3 to 6 hours before Received: date
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * 00.6 Total Score
+X-Spam-MPI-Level: [BBBBBBBB]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  MISSING_XM_UA  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  TAGGED_FROM  TO_DN_ALL  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  URIBL_BLACK  GREYLIST  URI_COUNT_ODD  R_DKIM_PERMFAIL  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  HAS_REPLYTO  BAYES_SPAM  
+    [/] URIBL_BLACK RCVD_IN_MSPIKE_H5 DKIM_SIGNED DKIM_INVALID RCVD_IN_MSPIKE_WL BAYES_00 DATE_IN_PAST_03_06 HTML_MESSAGE 
+X-MPI-Decontamination: 8F12298B032763A5EDAF8FBA2A5AF9E4B4A66439
+X-TUID: PCKMAZ6lBJ2o
+
+
+--_=_swift_1752975578_c5178a0f60864115f0442107f072d993_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+=C2=A0
+
+Journal of Clinical Research and Reports
+
+=C2=A0
+
+E-ISS=
+N: 2690-1919
+
+Impact Factor: 3.79
+
+Hello !Dear Dr. =C2=A0LorenzLeut=
+geb=E2=80=8D =C2=A0=E2=80=8D,
+Greetings from=C2=A0Journal of Clinical Res=
+earch and Reports
+[https://mail.surgeryauctores.org/r/42931eb0266a397a521=
+9b341c?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQ=
+iO2k6MTtpOjE4O31zOjU6ImVtYWlsIjtpOjIzO3M6NDoic3RhdCI7czoyMjoiNjg3YzQ4ZGIzMW=
+VhMDk0MzU1NTY1NSI7czo0OiJsZWFkIjtzOjY6IjYyNjI2NSI7czo3OiJjaGFubmVsIjthOjE6e=
+3M6NToiZW1haWwiO2k6MjM7fX0%3D&]=C2=A0!
+We are delighted to update you tha=
+t JCRR is planning to release Volume
+20 Issue 2 by the end of this month,=
+ Journal accepts Case Reports,
+Reviews/Mini Reviews, Short Commentaries, =
+Editorials, Perspectives
+etc.,
+=C2=A0=E2=80=8DWe appreciate your profes=
+sionalism and knowledge in the field.
+We would like to invite you to subm=
+it your unpublished manuscripts for
+publication in our journal as well. S=
+ubmitting your manuscript by end
+of the August 18th 2025,=C2=A0would be h=
+ighly appreciated.
+If your manuscript is prepared and ready for submissio=
+n, please send
+it as an attachment to this email (or) info@auctorespublis=
+hing.com
+(Please mention the editorial coordinator name=C2=A0"=C2=A0Lea S=
+anchez=C2=A0" with
+your Submission)
+If you are interested in joining ou=
+r Editorial Board, please send us
+your CV, short biography, research inte=
+rests, and a recent photograph.
+Appreciate it if you could provide your a=
+cknowledgment within 24 hrs.
+Note: All Medicine Manuscripts will fall und=
+er the scope of Journal of
+Clinical Research and Reports (JCRR).
+Lookin=
+g forward to your prompt submission.
+Anticipating your Submission
+Best =
+Regards,
+Lea Sanchez,
+Editorial Coordinator,
+Journal of Clinical Rese=
+arch and Reports,
+Auctores Publishing LLC, USA.
+Office: +1-(302)-520-26=
+44
+
+Disclaimer:=C2=A0If you do not wish to receive any emails from us, =
+please
+give a reply as Unsubscribe.
+
+=C2=A0
+
+=C2=A0
+
+=C2=
+=A0
+
+=C2=A0
+
+--_=_swift_1752975578_c5178a0f60864115f0442107f072d993_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.=
+w3.org/TR/html4/loose.dtd"><!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Tra=
+nsitional//EN" "http://www.w3.org/TR/html4/loose.dtd"><html xmlns=3D"http:/=
+/www.w3.org/1999/xhtml" lang=3D"en" style=3D"" class=3D""><head>
+        <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Du=
+tf-8" />
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1" />
+        <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+        <meta name=3D"robots" content=3D"noindex, nofollow" />
+        <title>Clinical Reports</title>
+        <style type=3D"text/css">
+            body, table, td, a{-webkit-text-size-adjust: 100%; -ms-text-siz=
+e-adjust: 100%;}
+            table, td{mso-table-lspace: 0pt; mso-table-rspace: 0pt;}
+            img{border: 0; height: auto; line-height: 100%; outline: none; =
+text-decoration: none; -ms-interpolation-mode: bicubic;}
+            table{border-collapse: collapse !important;}
+            body{font-family: 'Open Sans', Verdana, Arial, sans-serif; heig=
+ht: 100% !important; margin: 0 !important; padding: 0 !important; width: 10=
+0% !important; -webkit-font-smoothing: antialiased !important; font-smoothi=
+ng: antialiased !important;}
+            div[style*=3D"margin: 16px 0;"] { margin:0 !important; }
+            a[x-apple-data-detectors] {
+                color: inherit !important;
+                text-decoration: none !important;
+                font-size: inherit !important;
+                font-family: inherit !important;
+                font-weight: inherit !important;
+                line-height: inherit !important;
+            }
+            @media only screen and (min-width: 660px) {
+                .shrinker {
+                    padding: 0 55px !important;
+                }
+                .c4 {
+                    width: 35% !important;
+                    float: left !important;
+                    display: block !important;
+                }
+                .c8 {
+                    width: 60% !important;
+                    padding-left: 5% !important;
+                    float: left !important;
+                    display: block !important;
+                }
+            }
+            @media only screen and (max-width: 660px) {
+                .shrinker {
+                    width: 100% !important;
+                }
+                .c1,.c2,.c3,.c4,.c5,.c6,.c7,.c8,.c10,.c11,.c12 {
+                    width: 100% !important;
+                    float: left !important;
+                    display: block;
+                    padding: 0 !important;
+                    margin: 10px 0;
+                }
+            }
+        </style>
+        <!--[if !mso]><!---->
+        <style type=3D"text/css">
+            /* Opens sans font */
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://mail.surgeryauctores.org/themes/aurora/asse=
+ts/open-sans/OpenSans-Regular.WOFF') format('woff'),
+                   url('https://mail.surgeryauctores.org/themes/aurora/asse=
+ts/open-sans/OpenSans-Regular.ttf')  format('truetype');=20
+              font-weight: 300;
+            }
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://mail.surgeryauctores.org/themes/aurora/asse=
+ts/open-sans/OpenSans-Italic.WOFF') format('woff'),
+                   url('https://mail.surgeryauctores.org/themes/aurora/asse=
+ts/open-sans/OpenSans-Italic.ttf')  format('truetype');=20
+              font-weight: 300;
+              font-style: italic;
+            }
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://mail.surgeryauctores.org/themes/aurora/asse=
+ts/open-sans/OpenSans-SemiBold.WOFF') format('woff'),
+                   url('https://mail.surgeryauctores.org/themes/aurora/asse=
+ts/open-sans/OpenSans-SemiBold.ttf')  format('truetype');=20
+              font-weight: 700;
+            }
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://mail.surgeryauctores.org/themes/aurora/asse=
+ts/open-sans/OpenSans-SemiBoldItalic.WOFF') format('woff'),
+                   url('https://mail.surgeryauctores.org/themes/aurora/asse=
+ts/open-sans/OpenSans-SemiBoldItalic.ttf')  format('truetype');=20
+              font-weight: 700;
+              font-style: italic;
+            }
+        </style>
+        <!--<![endif]-->
+                                      </head>
+    <body style=3D"margin:0; padding:0;" class=3D"ui-sortable">
+    <!--[if mso]>
+    <style type=3D"text/css">
+    body, table, td {font-family: 'Open Sans', Verdana, Arial, sans-serif; =
+!important;}
+    </style>
+    <![endif]-->
+    <table width=3D"100%" height=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0" align=3D"center">
+        <tbody><tr>
+            <td width=3D"100%" valign=3D"top" align=3D"center">
+                <center>
+                    <!-- START HERO -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <div data-slot-container=3D"1" class=3D"ui-=
+sortable">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif;" class=3D"shrinker ui-sort=
+able" data-slot-container=3D"1">
+                                            <div data-slot=3D"text"><table =
+align=3D"center" bgcolor=3D"#00bf9a" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"max-width:660px; background: #00bf9a;" width=3D"100%"><=
+tbody><tr><td align=3D"center" bgcolor=3D"#00bf9a" class=3D"shrinker" style=
+=3D"font-family: 'Open Sans', Verdana, Arial, sans-serif; background: #00bf=
+9a; padding: 0 15px;"><table align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" style=3D"max-width:550px; background: #ffffff" width=3D=
+"100%"><tbody><tr><td height=3D"40" style=3D"font-size: 40px; line-height: =
+40px;">=C2=A0</td></tr><tr><td align=3D"center" style=3D"padding: 0 15px" v=
+align=3D"top"><span style=3D"font-family: Georgia,serif;"><span style=3D"fo=
+nt-size: 24px;"><span style=3D"color: rgb(41, 105, 176);"><strong>Journal o=
+f Clinical Research and Reports<br /></strong></span></span></span></td></t=
+r><tr><td height=3D"20" style=3D"font-size: 20px; line-height: 20px;">=
+=C2=A0<table align=3D"center" cellpadding=3D"0" cellspacing=3D"0"><tbody><t=
+r><td><span style=3D"font-family: Tahoma,Geneva,sans-serif;"><span style=3D=
+"color: rgb(226, 80, 65);"><strong>E-ISSN: 2690-1919</strong></span></span>=
+</td></tr><tr><td align=3D"center"><br /></td></tr></tbody></table></td></t=
+r><tr><td align=3D"center" style=3D"padding: 0 15px" valign=3D"top"><table =
+align=3D"center" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td align=
+=3D"center"><table align=3D"center" cellpadding=3D"0" cellspacing=3D"0"><tb=
+ody><tr><td align=3D"center"><span style=3D"font-family: Georgia,serif;"><s=
+pan style=3D"font-size: 18px;"><strong>Impact Factor: 3.79</strong></span><=
+/span></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody=
+></table></td></tr></tbody></table></div></td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END HERO -->
+                    <!-- START SECTION 1 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                            <div data-slot=3D"text" class=
+=3D""><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" style=3D"max-width:550px; background: #ffffff" width=3D"100%"><thead><t=
+r><th><span style=3D"color: rgb(0, 0, 0);"><span style=3D"font-size: 18px;"=
+><span style=3D"font-family: Times New Roman,Times,serif;"><br /></span></s=
+pan></span></th></tr></thead><tbody><tr><td height=3D"30" style=3D"font-siz=
+e: 30px; line-height: 30px;"><div style=3D"text-align: justify;"><span styl=
+e=3D"color: rgb(0, 0, 0);"><span style=3D"font-size: 18px;"><span style=3D"=
+font-family: Times New Roman,Times,serif;"><strong>Hello !</strong></span><=
+/span></span></div><span style=3D"color: rgb(0, 0, 0);"><span style=3D"font=
+-size: 18px;"><span style=3D"font-family: Times New Roman,Times,serif;"><st=
+rong>Dear Dr. =C2=A0<span class=3D"atwho-inserted" data-atwho-at-query=3D"{=
+f" data-fr-verified=3D"true">LorenzLeutgeb</span>=E2=80=8D =C2=A0=E2=80=
+=8D,<br /></strong>Greetings from=C2=A0</span></span><span style=3D"color: =
+rgb(0, 0, 0);"><a href=3D"https://mail.surgeryauctores.org/r/42931eb0266a39=
+7a5219b341c?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZX=
+ZlbnQiO2k6MTtpOjE4O31zOjU6ImVtYWlsIjtpOjIzO3M6NDoic3RhdCI7czoyMjoiNjg3YzQ4Z=
+GIzMWVhMDk0MzU1NTY1NSI7czo0OiJsZWFkIjtzOjY6IjYyNjI2NSI7czo3OiJjaGFubmVsIjth=
+OjE6e3M6NToiZW1haWwiO2k6MjM7fX0%3D&"><span style=3D"font-size: 18px;"><span=
+ style=3D"font-family: Times New Roman,Times,serif;"><strong>Journal of Cli=
+nical Research and Reports</strong></span></span></a><span style=3D"color: =
+rgb(0, 0, 0);"><span style=3D"font-size: 18px;"><span style=3D"font-family:=
+ Times New Roman,Times,serif;">=C2=A0!<br />We are delighted to update you =
+that <strong>JCRR</strong> is planning to release <strong>Volume 20 Issue 2=
+</strong> by the end of this month, Journal accepts Case Reports, Reviews/M=
+ini Reviews, Short Commentaries, Editorials, Perspectives etc.,<br />=C2=
+=A0=E2=80=8DWe appreciate your professionalism and knowledge in the field.<=
+br />We would like to invite you to submit your unpublished manuscripts for=
+ publication in our journal as well. Submitting your manuscript by end of t=
+he <strong>August 18th 2025,=C2=A0</strong>would be highly appreciated.<br =
+/>If your manuscript is prepared and ready for submission, <strong>please s=
+end it as an attachment to this email (or) <u>info@auctorespublishing.com</=
+u></strong><br /></span></span></span></span></span><span style=3D"color: r=
+gb(0, 168, 133);"><span style=3D"font-size: 18px;"><span style=3D"font-fami=
+ly: Times New Roman,Times,serif;"><strong><u>(Please mention the editorial =
+coordinator name=C2=A0</u>"=C2=A0</strong></span></span></span><span style=
+=3D"color: rgb(0, 0, 0);"><span style=3D"font-size: 18px;"><span style=3D"f=
+ont-family: Times New Roman,Times,serif;"><strong>Lea Sanchez</strong></spa=
+n></span></span><span style=3D"color: rgb(0, 168, 133);"><span style=3D"fon=
+t-size: 18px;"><span style=3D"font-family: Times New Roman,Times,serif;"><s=
+trong>=C2=A0" <u>with your Submission)</u></strong></span></span></span><sp=
+an style=3D"color: rgb(0, 0, 0);"><span style=3D"font-size: 18px;"><span st=
+yle=3D"font-family: Times New Roman,Times,serif;"><br />If you are interest=
+ed in joining our <strong>Editorial Board,</strong> please send us your CV,=
+ short biography, research interests, and a recent photograph. Appreciate i=
+t if you could provide your acknowledgment within 24 hrs.<br /><strong>Note=
+:</strong> All Medicine Manuscripts will fall under the scope of <strong>Jo=
+urnal of Clinical Research and Reports</strong> (JCRR).<br />Looking forwar=
+d to your prompt submission.<br />Anticipating your Submission<br /><strong=
+>Best Regards,<br />Lea Sanchez,<br />Editorial Coordinator,<br />Journal o=
+f Clinical Research and Reports,<br />Auctores Publishing LLC, USA.<br />Of=
+fice: +1-(302)-520-2644</strong></span></span></span><br /><span style=3D"c=
+olor: rgb(0, 0, 0);"><span style=3D"font-size: 18px;"><span style=3D"font-f=
+amily: Times New Roman,Times,serif;"><br /></span></span><span style=3D"fon=
+t-size: 12px;"><span style=3D"font-family: Times New Roman,Times,serif;"><s=
+trong>Disclaimer:=C2=A0</strong>If you do not wish to receive any emails fr=
+om us, please give a reply as Unsubscribe.</span></span><span style=3D"font=
+-size: 18px;"><span style=3D"font-family: Times New Roman,Times,serif;"><br=
+ /><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ style=3D"max-width:550px; background: #ffffff" width=3D"100%"><tbody><tr><=
+td align=3D"center" style=3D"padding: 0 30px" valign=3D"top"><br /></td></t=
+r></tbody></table><div style=3D"text-align: justify;"><br /></div></span></=
+span></span></td></tr><tr><td align=3D"center" style=3D"padding: 0 30px" va=
+lign=3D"top"><span style=3D"color: rgb(0, 0, 0);"><span style=3D"font-size:=
+ 18px;"><span style=3D"font-family: Times New Roman,Times,serif;"><br /></s=
+pan></span></span></td></tr></tbody></table></div>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 1-->
+                    <!-- START SECTION 2 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 2 -->
+                    <!-- START SECTION 3 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 3 -->
+                    <!-- START SECTION 4 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 4 -->
+                   <!-- START COMPANY INFO -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td height=3D"15" style=3D"font-siz=
+e: 15px; line-height: 15px;">=C2=A0</td>
+                                    </tr>
+                                    <tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; color:#212121; text-transf=
+orm: uppercase;" data-slot-container=3D"1" class=3D"ui-sortable">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td height=3D"15" style=3D"font-siz=
+e: 15px; line-height: 15px;">=C2=A0</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END COMPANY INFO -->
+                    <!-- START COPYRIGHT -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; color:#212121; text-transf=
+orm: uppercase;" data-slot-container=3D"1" class=3D"ui-sortable">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td height=3D"20" style=3D"font-siz=
+e: 20px; line-height: 20px;">=C2=A0</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END COPYRIGHT -->
+                    <!-- START SOCIAL -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" height=3D"100%=
+" valign=3D"top" width=3D"100%" data-slot-container=3D"1" class=3D"ui-sorta=
+ble">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td height=3D"40" style=3D"font-siz=
+e: 40px; line-height: 40px;">=C2=A0</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SOCIAL -->
+                    <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                    </tr>
+                    </table>
+                    <![endif]-->
+                </center>
+            </td>
+        </tr>
+    </tbody></table>             =20
+    <div style=3D"display:none; white-space:nowrap; font:15px courier; line=
+-height:0;">
+    </div>
+<img height=3D"1" width=3D"1" src=3D"https://mail.surgeryauctores.org/email=
+/687c48db31ea0943555655.gif" alt=3D"" /></body></html>
+
+--_=_swift_1752975578_c5178a0f60864115f0442107f072d993_=_--
+

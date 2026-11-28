@@ -1,0 +1,864 @@
+Return-Path: <mittallax241@gmail.com>
+Delivered-To: lorenz
+Received: from maniac ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas with LMTPS
+	id sNQJCJZYj2kYjyIAOyvQ4w:P1
+	(envelope-from <mittallax241@gmail.com>)
+	for <lorenz>; Fri, 13 Feb 2026 18:00:06 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac with LMTPS
+	id sNQJCJZYj2kYjyIAOyvQ4w
+	(envelope-from <mittallax241@gmail.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Fri, 13 Feb 2026 18:00:06 +0100
+Received: from mail-dl1-f53.google.com ([74.125.82.53]:43349)
+	by juno.mpi-klsb.mpg.de (envelope-from <mittallax241@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1vqwWQ-00000006BHM-1tr6
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 13 Feb 2026 18:00:05 +0100
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1233bb90317so2440736c88.1
+        for <lorenz@mpi-inf.mpg.de>; Fri, 13 Feb 2026 09:00:02 -0800 (PST)
+X-Notes-Item: [B]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  MIME_GOOD  ALIAS_RESOLVED  NEURAL_HAM  MID_RHS_MATCH_FROMTLD  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  ARC_ALLOW  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  SUSPICIOUS_RECIPS  RCVD_TLS_LAST  R_DKIM_ALLOW  RWL_MAILSPIKE_GOOD  FREEMAIL_TO  MIME_TRACE  RCPT_COUNT_TWELVE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [/] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_SIGNED ARC_VALID DKIM_VALID ARC_SIGNED DKIM_VALID_EF BAYES_00 DEAR_SOMETHING FREEMAIL_ENVFROM_END_DIGIT FREEMAIL_FROM RCVD_IN_MSPIKE_H3 HTML_MESSAGE RCVD_IN_MSPIKE_WL ;
+    name=$DNSBLSite
+ARC-Seal: i=1; a=rsa-sha256; t=1771002000; cv=none;
+        d=google.com; s=arc-20240605;
+        b=gVgYHyFGs6zQ7oYPWEavnx7XotrJcgy9T1ecsHnaqMsoXGmyHU8WHRIiG410jnTM2H
+         5A+WZ7W0F5htkdBLv3NKiKCH4Wmr0X5MOgkbLWAAWGfL77rFJ/Rs+DzpERRK0hsZeoR7
+         8UiAA7F5XZG3lKuOLft7d3hcK2WSPTZcHbIZeKdiPdryqHM6MieYQtYtckcYgo0umnrl
+         oem9ldfg1O/3oAs9dIoePj7lJw6yCFYaUcFXKbW9o1HssGJd06t7oihF02Tn13/Ocs4m
+         aH1pz1tFiPrJRUp8JxRkihWv0rFZIByKOdmmrhG3xkwb5RAOlInNQQbuGy06D4TzspPq
+         lEhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=GKTxC8Sz6FOMtrkeDEWJ7fQ61IjGvEiq2BXKlsuBRqY=;
+        fh=0vY7CeQcg5tuAhJq5sl9t1x1H0bElWqt5JMp0OMo6ho=;
+        b=lsX4HBeCHAMEevHEd/W9jn1/gc+aEUucbBlU/5vf1WHCrxpfw+uRan0ALpfmlxSe55
+         rZf+KZp/EwLNtgYQiiz+/Xr/cZHwmhvtpEdNAJ2zMQeDgjBa+84LSmGJWRIlbvIHHMxI
+         OljkpnoJ5lWF2qMXWP7KIzYpRnlG9g3MFe4Gb/tXet4DkVylgRDJggaOd0o/7xLnA+CK
+         zzSrwymaSBIW5LZfMb/UwlhN2w4YJIJGv9OQ5RinC719qEwiVlej8y97F8tD+SMDB025
+         /O/TdbS5wcClXEiqT20s70tF79Bg5L/GeTlyeMfqHGiIn3YurMfTVNz/hRCbyTjGkjAg
+         u22g==;
+        darn=mpi-inf.mpg.de
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1771002000; x=1771606800; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=GKTxC8Sz6FOMtrkeDEWJ7fQ61IjGvEiq2BXKlsuBRqY=;
+        b=IY8ywwvyl9MGdtTufxof7mWMB6x26ss0gmBgHgJjG/tUdQCeBJNS4uGJaFTKVi1cmM
+         suPHIZRW6l0pk1upGMv5qdSEGTJNE0o7vRKmEfLD73tOll/YjbQLa0rqHPyN8Hpd+sKB
+         GwAX55qoGb5fj9XGk5tZH/b77KttKDxNLY7TIgQjCbg6MuD2xRndPX73SOOZ/pwf10DM
+         D5b2NRBb7J6SCDACFul3kLwQBz2/mEKcn8VwIQW1kOgWR7EopHkI03ty+S/28o3oIItP
+         RL6bIrCbql4PfKAUZdDaa3jDY7xjdwg8Vz/Pq9BHZZmS/EhJOXFcZ2G+4Nf6pfZFoHml
+         oKPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1771002000; x=1771606800;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=GKTxC8Sz6FOMtrkeDEWJ7fQ61IjGvEiq2BXKlsuBRqY=;
+        b=Mb7Yb7sj+dTCHpkbkHj5xqHrLgtSTZlPRIrP4o7Oqoue5eaQujR8BFLYDrfb0q/TW2
+         9vdtL6XUBWjHc80XM2mEuDVwXc/z/vOOIki1DQyOd4s5+knPbTlCc80Nk2t/clufqOVf
+         +wBmVeLT1j8lG0phuPu/hDKOIolkWwTyIeyJT01cLft2jj4e03w2+qmR673vQvIkD7S2
+         s2t6hrF4rkblCWTXAtW0Y+IG9YMe/RIgKJakRMgkar8EymnO0SG2w4frqne8HwilYaBq
+         /lGRKXTZYDJeBDlF7bLk1wzWeq8dufY11Rga2PBQN6sa1kBZ6mLQTaqfdxxCKLu4FKoF
+         AfKw==
+X-Forwarded-Encrypted: i=1; AJvYcCVs8qhGlB1DRgSRbSO5mMDxQq2m7mDbcynFwPA+B51eeY6o8GISbKpuJTrd5fMvM50dAstW/bc=@mpi-inf.mpg.de
+X-Gm-Message-State: AOJu0YyuOrWVJ17q+dSBYE2CdeOMJ3wBNrEOPHBcYtwJNAxdenlY9AeA
+	6dknwt+8FbpXBWPLSNsbpjDq2b+KUbxSTDILP3zAcFlT7asPPoHfYaiLJ6bF+/gitO6htPtkwFd
+	6bWwDkHiDnWKF5fu6rkZ7ph/Bu6eQR6k=
+X-Gm-Gg: AZuq6aIOqSfH/wHkdJxvHm9KJU+gkj0gm3mJmUKl9KzBPWwxZEhKN9GMO5EMTVFMuwL
+	9FA4/TZNloNDFNpQcgpdQuoYTTEzJgV7rC+gFyu7H6TLolZR4Fspkxlfin+cSTQCqMzd9OcyqxH
+	OEEdjpS45vAdpaL+HjHiFeIVox7lezEL5wmqk+gfWUOE+ZEJCraxTbHqs35kytiel3Y1ixgHoAf
+	yEkhua2kJHiaUpibrw/mrZeHXBc9ygNYcG0RKZ6IysxlpcMyFQJo5MBSt+vdvW630RObnE/Q72w
+	2cLt1BgWyEqW2GwWDCs1o+GZtVfyRs/BpXcEnHtGPy8jFi5VedGszXcBh5M3F1UelXE7LI3E6lI
+	Mn9A=
+X-Received: by 2002:a05:7022:395:b0:119:e569:f84d with SMTP id
+ a92af1059eb24-12740fc2887mr356673c88.4.1771002000424; Fri, 13 Feb 2026
+ 09:00:00 -0800 (PST)
+MIME-Version: 1.0
+References: <CAKxTys0Ng0fftHZi8XK=A3_BBvN7gtqOEA5yT0hpqth7mfHpSg@mail.gmail.com>
+ <CAKxTys2dcTF=ovkSGA4ROLyFAQ9EhA71Bgrv0gFyikuzEg9xUg@mail.gmail.com>
+ <CAKxTys0hO_fqck_oG24sbM2QHiWAcPPoGF0=cAAKBWQGVcvtOQ@mail.gmail.com>
+ <CAKxTys2ndp23us11P_wrHxRTCObjFxUx_2Vb0dS1VzXZo_JvOA@mail.gmail.com>
+ <CAKxTys0REZjPpD563g2h28XbsExDdMmJPZ9NoX9P4=+8hBvKtA@mail.gmail.com>
+ <CAKxTys1ReNL3cy0XOYjwuOBGtddN4-H+tKGSdpF0TKmJWcP2Gg@mail.gmail.com>
+ <CAKxTys3vSsbQLMkpzVcCyfHJiYAzENmKVKFQnbsecP3HJHAcsQ@mail.gmail.com>
+ <CAKxTys3q=AmX6z6gt2zgnSRkbgPj-AtwVrJESpBnJiQJVH0D9w@mail.gmail.com>
+ <CAKxTys1ZGRbHe8fAJAjQ61PgQ+RWn8rd=QSScRnsbsJP3UjS_w@mail.gmail.com>
+ <CAKxTys1zzkN8j3kKWOqwVkwKQXZoTMDUEY79JzT2W-5hNj20hw@mail.gmail.com>
+ <CAKxTys11Dyf=FTFoRhxyREF5Y47V=drjW6rrzGWu9SzLYhErWg@mail.gmail.com>
+ <CAKxTys3xLWkRz6JsgAdgXvjnBh3LW8rwN_g7szqgPg8zFmfbgw@mail.gmail.com>
+ <CAKxTys35beNGA9NvAQKQn3TegL6R+U13n19fX4a08wNy8_ixCw@mail.gmail.com>
+ <CAKxTys2maktTYCzc86SOb2t1pV-WT9fw3RwtMg0qNBLuXnBs-g@mail.gmail.com>
+ <CAKxTys2g9g64kT-6X=KNGYCHYAP4JJmV2KYD0HYheB8A64r+GQ@mail.gmail.com>
+ <CAKxTys2YqOQtGX-00nCdDLVhkscANnXpwXMaDXWtLw3RQLM_iQ@mail.gmail.com>
+ <CAKxTys2hP=NJ=2wPy8xoNSEc_pRx8LTXF1i9eZoiHkX15rUz0A@mail.gmail.com>
+ <CAKxTys2=BT6YwkOmogy_z8VAkiTbRu1=Os5uOANJ1i16iurivw@mail.gmail.com>
+ <CAKxTys1LM0DsrZgXLksVRVYpkiUddTKFeWE61tzL4U2YgBLN7Q@mail.gmail.com>
+ <CAKxTys3dCGdJaLJZ-Wjv0cs4irPYZE--Bp8NidVHtQTaA+Wi=g@mail.gmail.com>
+ <CAKxTys1FY4f4Vpi8pFXeFFEkQmR1z-pOi=4nwNYv3HD1Ex4wZw@mail.gmail.com>
+ <CAKxTys3asv2nw8BJ+26sWdvCt_4DhRS1CwaZnW6jbdfOrToppQ@mail.gmail.com>
+ <CAKxTys1CWoHyf8yUp=G=uhJ8_wbraExb0Uf_MaQvmqPGQqoPJg@mail.gmail.com>
+ <CAKxTys2aUQ6G6z6j1Fj7AT7aXez9-dN1DYBdeWaNsTtAcXZ_xA@mail.gmail.com>
+ <CAKxTys00UztbETp4auH87UK1VzB5nPWw17WhyWfPNAN4TGg63Q@mail.gmail.com>
+ <CAKxTys2NVFtiUbbr-SEEfVQ3YrjsgGwfMAeMLyjP0_=br5L04Q@mail.gmail.com>
+ <CAKxTys00UvbrXzPE+rvp1U5gh-LDVfH9LhBjYYd2_DgMXkEqAQ@mail.gmail.com>
+ <CAKxTys3Kf2LqJxp20+qEwNNKsqXZxATQkfYDxejr6C6yfBpWWw@mail.gmail.com>
+ <CAKxTys2hHKp6=QeudNiU_N1vb2_AJbxnwQ3B8wJd4gsnZvCpYw@mail.gmail.com>
+ <CAKxTys0s+TWsMHER3RKaH7iPY_jzibitTLB1GXf16GNJd3==3w@mail.gmail.com>
+ <CAKxTys2bBoE3BtQPw_ZoSXam672+Sm1jj9Q6Zk1mUWgxhrAzPA@mail.gmail.com>
+ <CAKxTys1ADvjcjtsCaiXU1nuZMrpK4G0gtYWVj8vyqTvhXDgARQ@mail.gmail.com>
+ <CAKxTys3GmEMyYWD7k1jUCDifLtjT0iBJjwOK9Jn+SHPmAFGxRg@mail.gmail.com>
+ <CAKxTys2pnQwd1GKS=Cn6VRUPm44Y3mc-m+PumTTkiDUtafH_3Q@mail.gmail.com>
+ <CAKxTys3roGTCRViT1VjdGjf7VDPzMKH55wne=aaw0+E5upUa1Q@mail.gmail.com>
+ <CAKxTys31jipmu_n3__PYb=tn6L=csAyc8cf-7bjs5PRq8q11bg@mail.gmail.com>
+ <CAKxTys3d3HhxZ9UTmzjrAvmrPXiDw1Frj_pK7inUH5XyjSgyvg@mail.gmail.com>
+ <CAKxTys3wSk7TM7j_Ak+e2cNtn68qiu2D8BsisustT1qaXYztNg@mail.gmail.com>
+ <CAKxTys2THfd46aPW_iVBSrFEYYUhmqK7nTzDqo_Q2NSsinP3VA@mail.gmail.com>
+ <CAKxTys1Z8bkVqJt+mVGantj7M0Kfvu7j91u=O7=H0Lq7O7o9+A@mail.gmail.com>
+ <CAKxTys1SyiYr_wYo377Jq5CySqhC-1EfiHVrUsrs-_Gpoh8xFw@mail.gmail.com>
+ <CAKxTys1pF=38NGhrWgYNZ8uBmvF8kgkr5gM-YajF-LikJ1KFVw@mail.gmail.com>
+ <CAKxTys2fxG1ROqDDWEX56LZv7yiyZpusZpk3BOZanXhNxDgP9A@mail.gmail.com>
+ <CAKxTys1ZG1kTmpBu9PitiQVGVyHHJ+msHyVFHJCvhYmtCZYnsQ@mail.gmail.com>
+ <CAKxTys1CL_S1JEaXVEjp1fHPoy_Mj13Rh1GBAynrCa-PhaADnA@mail.gmail.com>
+ <CAKxTys2JZopA63PP5JgmDSeL3LBpS7twXecxphYEZdbsQjkP4w@mail.gmail.com>
+ <CAKxTys1Lysqn0oON88EH1jqqtjHCZmK9jufJiO7yage3W8vQFw@mail.gmail.com>
+ <CAKxTys1mZDfBdG1x-B9q_kW+A8x7PPnU665qABepaY25BOomGA@mail.gmail.com>
+ <CAKxTys0_Pv-yj4JWsoD=jPVTWSFupvJcTZOazwyLzHzaV=f0rg@mail.gmail.com>
+ <CAKxTys0=TCiAWypHidJgHZHFw+19mr-Lkc2VZugRDXR2kqN-4g@mail.gmail.com>
+ <CAKxTys0zoVvyfGrekTcfz6VVN7jvjDM35CE9fBg+BZCaXri0Pw@mail.gmail.com>
+ <CAKxTys0HNvuRR7QKGt5vRdK=GB-edK=VWe+ZkPYcwWRBrB1nVw@mail.gmail.com>
+ <CAKxTys0Q507mdnJ1UsC07vR3neRzgfS+jgZ7m3fRuSfsD4O0gw@mail.gmail.com>
+ <CAKxTys2gxRPXVTcHx6ZTZSYOHzCUCMWna2B9JcAbN8GJWdSLbg@mail.gmail.com>
+ <CAKxTys0oc_rENLYikTbg8v0nz11UbbK-VrytfekW-f_Ct6uLaA@mail.gmail.com>
+ <CAKxTys0zF6NTRRBAWfvDzkOMk1L=o1ijbPxQGja3f7z3Q7OLKw@mail.gmail.com>
+ <CAKxTys0RFYRUY-PbETGSBtsgB1eYHh7H2oNzMqziJ8P30QyrZw@mail.gmail.com>
+ <CAKxTys2w_16i-Wm2cUyfomq8pb8EMY+SfyovfOPC7dKU4hFwww@mail.gmail.com>
+ <CAKxTys0NT1__SQ+pZuFFOh-0u+qAGiUjL3+B3ojgRUU-FBg2JA@mail.gmail.com>
+ <CAKxTys0TA4Hsmpc5QddSdZxhn_4RJ=eVhZQ1T-Vt7+w+oLu3QA@mail.gmail.com>
+ <CAKxTys2-zcnF4ZLuTm+H8TaR2c6GeO8sU=zM2oD=3iVD6Bozfg@mail.gmail.com>
+ <CAKxTys2gKPnH0y2bGn7RE0My00i1NYGYo0VQVoc7Y1ygb0j2oA@mail.gmail.com>
+ <CAKxTys0KORxyd7OS1oKAyzss+9h4Y=_8mZ=79arAz08r28vMrA@mail.gmail.com>
+ <CAKxTys2xsUptrKBRSU_xJQpKtR7z5kTWpDrONdcCZUnX3ks8_Q@mail.gmail.com>
+ <CAKxTys1vOagdfTzWwYoCyCt9KxCmeyKPhpvxGxZLLfGF0xx+DA@mail.gmail.com>
+ <CAKxTys0bmZ935Bh_G104RHSf8J7H0az4gDS1eijheeXVA5XEmg@mail.gmail.com>
+ <CAKxTys0N9iQpsPt5=Yv_CyvV6cBZunPKRW9_MnU6+H7xTajY9A@mail.gmail.com>
+ <CAKxTys2+tgsTPLD8Wge7S4GBi0mCb0+LVrPpeuZc4WSmQJczog@mail.gmail.com>
+ <CAKxTys2hqO_VK_-tZQg5PEYNpN0SZoU8vLCXTmVTc=tNM989HQ@mail.gmail.com>
+ <CAKxTys0cDkxxFQFwBROW_Qi1Uy8QQ8TPzOL_D7Jtiem9nzkcsg@mail.gmail.com>
+ <CAKxTys1_qai-ibZMpOUS7kcqwxZi1oXg1hQ9tM-fX-+de6MUxA@mail.gmail.com>
+ <CAKxTys27MWoB4PDUTJ-mBT0g9sQ+OS7JG5qLMi=P6YF__Yy9Wg@mail.gmail.com>
+ <CAKxTys2+aArfpadmdmfHrYxoatv_4bF8iCt6oawJ2aToJeLQ7w@mail.gmail.com>
+ <CAKxTys0pH24mu217oa7X8YybobhaMhV_8wLv=Xk_xgFn-8a6bg@mail.gmail.com>
+ <CAKxTys2iAAO3dKTh=g-XSCuxpdrrT9=HjGyEE_eKfTAsmUTJOQ@mail.gmail.com>
+ <CAKxTys1KwfW_QDnFjrt_3Pc1g8SkUJpEbm5y2P0jXBXpd4tp7w@mail.gmail.com>
+ <CAKxTys3+VcWYN3mb7CL-06PDBjYkdSS629muWsLkrXxm9N96Mw@mail.gmail.com>
+ <CAKxTys2vJXsteufOZr=2panpkCH2rL2XGioOPM3BYpW5GTJygQ@mail.gmail.com>
+ <CAKxTys0kjVv3imuPg3fdae3uy_NV9WVbBs1G65CNvmtJfgbRRw@mail.gmail.com>
+ <CAKxTys2CeOv7q0XM-i-YX7C-8Xt-0NQC6peN8o0vJpGR4HwmfQ@mail.gmail.com>
+ <CAKxTys1jvqqgPoYVnuydOVLOY8x06O6o_kF2DwE53WGb-S3FTw@mail.gmail.com>
+ <CAKxTys1uLfmys5b4Ljir_EXUvFhe=KPPVtBZM9rpNLRnyc3S8Q@mail.gmail.com>
+ <CAKxTys107R_3RJqp854rS27b30e-2x+fSLiP8+i+DXW=0=9Fqg@mail.gmail.com>
+ <CAKxTys2kBFKLsvMWP=vM6L15guyk1vkOUN1AUsdK55DaoFFHig@mail.gmail.com>
+ <CAKxTys2XXwGjB2ohgyrJHcfV8Rs-2RagHCUm4Cy21vjhfnNf=Q@mail.gmail.com>
+ <CAKxTys1+QtkTCOh=uQLNsG351UP+mSTMax7nqgMKoZioaTXZNw@mail.gmail.com>
+ <CAKxTys0pJTp+ekS-dTNc6CC7JKkZj4TSgfxG9vEVyKxttqLrmQ@mail.gmail.com>
+ <CAKxTys0NVK6FSt1M6jjnK_mhjFHDSyyObcXNEgWPgZB1BtWyHg@mail.gmail.com>
+ <CAKxTys1zMGXyq12VE74F9xoei9+Jku2iN+T5=P0j4ky=MrU8sA@mail.gmail.com>
+ <CAKxTys0tyutR7QB6RK9vQWj02JW7K=rVX-DxBr9VWDSkmSkKmA@mail.gmail.com>
+ <CAKxTys3zWWOw+1y4SH5yrrgY6xLRudPNw+GRuYD_sk2Wi6xREg@mail.gmail.com>
+ <CAKxTys2cG+ncos3iBJoetjb+W6CoUX7PKnKfb3xBqnBm+wVYSg@mail.gmail.com>
+ <CAKxTys33ox7VchkHaEn68TBv42vVT9pFATm+x4wgbWnScM6yjQ@mail.gmail.com>
+ <CAKxTys2T64qikpK6Q78fPrYjHZmfni3aAtfVQYKFkT-vvXRMcQ@mail.gmail.com>
+ <CAKxTys2uOCg_9sS4cJcq_oZxSrs9XbxPMZyVb0vfNuvCbStAPg@mail.gmail.com>
+ <CAKxTys0Xn0YRJdHWBFEbK-GJaNLuBWO-MS70J+EjKDivEsBZXg@mail.gmail.com>
+ <CAKxTys2kSKwX4z1pTmfAi479L-uzZf3bzOFAUyzBUEcJc4G2cw@mail.gmail.com>
+ <CAKxTys0iUOXTnGWQcMPPFnZvPQ9axYgukBf=NqKjxXCotp-Zjg@mail.gmail.com>
+ <CAKxTys2OKbmLp4en1fc8+abP7Fv0PCjAjguLe+OKY9ouAAcW=g@mail.gmail.com>
+ <CAKxTys2+ziXRAKPkyoY=_Dr0T+++XV2jj6qWziJzeW25bRGWyw@mail.gmail.com>
+ <CAKxTys0BYWfkaFRLwba0jDOp39uPa=AEM427s4vPSngt1_24qg@mail.gmail.com>
+ <CAKxTys0eX6_ZYrDbWm6njQPN6hk6+wfipVwJHvfU4q3T4stxdQ@mail.gmail.com>
+ <CAKxTys0JzRpgKpnkCuKb7jnNQqEdz7GH37xTcQZ9Mxd83-a_og@mail.gmail.com>
+ <CAKxTys2niFYhp_wgtg+H4CS9vyrGEhejnwZnSuzbAV92XbSktA@mail.gmail.com>
+ <CAKxTys1cUH7Xm8XhERiQR394RgH02aiUhfQB6v2aSoOg=QPJrw@mail.gmail.com>
+ <CAKxTys2h0RzJiR5EK1kWZbWtZrs3QXfidn2xkifVfcD=xvbGHA@mail.gmail.com>
+ <CAKxTys1D+Sm6dHpF9_ZD+QmxH9v4d6Mzw2weaniV+gwDV-B2sw@mail.gmail.com>
+ <CAKxTys07G7GU8p2112ov+fq9O0MjO==UMN_Gq6mbSkvQTx6UEg@mail.gmail.com>
+ <CAKxTys2-_SAVRDZOB5fYxg8NhTEfetJysKpMgyJHRxrxR72cjQ@mail.gmail.com>
+ <CAKxTys2x11hv7hTnsP4+eodNB8P58ncSMiffvgJk1eBEhc1idQ@mail.gmail.com>
+ <CAKxTys39L1ME9CUpwhJ+oY7QJZjd_Ks=UTTYa1D-zS9BcGSxNw@mail.gmail.com>
+ <CAKxTys1LUqXMAVkJLnHa3f7=JAaOUBVwz6vUaQKxtoKzE8nhRQ@mail.gmail.com>
+ <CAKxTys2EEYzjADVEqeESYqcb3+vbaGh85K=FewK8LQEvj8VcsA@mail.gmail.com>
+ <CAKxTys1YWciMivYJu_frQ-23q1mRaRcweFnqmWUV2ynEiXWkAQ@mail.gmail.com>
+ <CAKxTys3fCOx6WGHV7NeTpX+G_w21aoObbLCOGmeXLahXgRq9gw@mail.gmail.com>
+ <CAKxTys3h7vFXrDkGTjSWq21QANp3iiM20qPWEpoVm2C6X0YsRw@mail.gmail.com>
+ <CAKxTys3u79yF1q1DhrnzR+q5EQ5D117zr+4q0WrrmHV8sFV08w@mail.gmail.com>
+ <CAKxTys0VsWuTtWCTzT6oH48=+9fsjr-yKtdgHDmX2SQXa0UYnw@mail.gmail.com>
+ <CAKxTys2AjQhw2WUX14U332jbGdTOtKKxhB4ka7Oy=uqNs_kg8Q@mail.gmail.com>
+ <CAKxTys2oa3ZyrdRA+-boO6Ph-wE37DdQH9T6k6E0u-xDmEKO3w@mail.gmail.com>
+ <CAKxTys3dgoA5uN5TvydCQTOXo7LProL9CSSGUzEVJqbbwFU5sw@mail.gmail.com>
+ <CAKxTys1+Fc5G5Ow1+UzyzjV96NhTnmED+Xd-LULLviCWEbuJ5g@mail.gmail.com>
+ <CAKxTys2wVzWztEn3wHzTL4pNWfzALY_NRuBDBJvVRmk3b7We=A@mail.gmail.com>
+ <CAKxTys0Dk9J3_wEikhe=A2qW0m4S65u6oKW38j63d9FQkJrrbw@mail.gmail.com>
+ <CAKxTys0aKJogUwXZ8enyCZHU3yLF9XkJzC_5Djf=Zi43XSqh+w@mail.gmail.com>
+ <CAKxTys0bTMcK2SFEwv37CKrrP2zXKvZqjeXNDUEsBMnpYL_SCg@mail.gmail.com>
+ <CAKxTys0r831Fm5TAEf8600SUz8cmnt250DLFmfE7MF7ASzAfdA@mail.gmail.com>
+ <CAKxTys1Z=4kM6NvQfuAtvt2OXOc8rz6dcnr=a2bNz0fBQOrRDg@mail.gmail.com>
+ <CAKxTys2qur7fAbKYpUOU9BkpeeQs=yQQe4oeAHVuvW094QyviQ@mail.gmail.com>
+ <CAKxTys2i_41mZ7ExCjOyyLcbphy85aN7L=LOQY-1ju+Dz+ehCA@mail.gmail.com>
+ <CAKxTys2kSWdczes3dP69XipUT0=ymEDYFAE4qqaJAAYV9BPDSA@mail.gmail.com>
+ <CAKxTys1jEnRDja43vojRKeh01mPzJ4di6PvYx_rSVCKusZTonQ@mail.gmail.com>
+ <CAKxTys1rDssYfVjeiLEBy6Ke+iJJN=gAfAyRHFQ97bMHoeMTDA@mail.gmail.com>
+ <CAKxTys1FnVzNZF-BA7=4R5N-XNr+7A7G0ZvWvCreCWA904yUuw@mail.gmail.com>
+ <CAKxTys3-mitPZau266XQzfjhHZfbYZwFsakN9NZmxBq08gR53g@mail.gmail.com>
+ <CAKxTys2KMT-z5HJ06DBuqNvJ5OjjeP=0X-mc2g1m0gWH2zY4nw@mail.gmail.com>
+ <CAKxTys11LzsW3ZO1Z0Qt8yLKmDq-zKTDWn+S3zmBkO2s_s_EQw@mail.gmail.com>
+ <CAKxTys3AAV7+rgaZFK3FyfSEsJAesdeM6_9wMDx=b9__jmGVuw@mail.gmail.com>
+ <CAKxTys1LRAkbfud0V98xMX3ecxAP-YoVzjSjVhVT4uyX+Y+_Ww@mail.gmail.com>
+ <CAKxTys39fdaEJq0Va6DH7rVRGdEHVoijJNy775tH0VOqcwOkew@mail.gmail.com>
+ <CAKxTys1=0vvVjcOE+aM0S9nUO6ULymUWc5KFi8CbX6m7Cjdxyg@mail.gmail.com>
+ <CAKxTys18553UvQomS5pJMj0VSrwqEB5SbYJpCAgZ7WiBgq4a+g@mail.gmail.com>
+ <CAKxTys0oKXth7XZyhophkkXcHTU4-w=35xkoB3ncw_EiXJFwjw@mail.gmail.com>
+ <CAKxTys0j-1QobCEw-z_mB=gb8HnVxC5OAZc84OiPoRYP4iYpGQ@mail.gmail.com> <CAKxTys1_V9fc5FCA8PeQZuSF3DvTpR4ffW-vrxqg+HtgXERCWg@mail.gmail.
+In-Reply-To: <CAKxTys31E-_KqR2=AMUCBwWQm+Qte0-ZF=9193CfZKsEuUkQrQ@mail.gmail.com>
+From: Amara <mittallax241@gmail.com>
+Date: Fri, 13 Feb 2026 22:29:46 +0530
+X-Gm-Features: AZwV_QhTvELC-Wztn667GswCyap12HKKHNUos1t72zQNopIizSjy4OO_OW3mORE
+Message-ID: <CAKxTys0M-yFHUYpFy-YuAu==0+AqdSRTKZy+E6W7JgxvEuTwTg@mail.gmail.com>
+Subject: Research Paper Publication and Translation Services 13 February 2026
+To: frederic.precioso@univ-cotedazur.fr, julien.muller@ezako.com, 
+	jiyang.zhang@utexas.edu, yuki.liu@utexas.edu, gligoric@utexas.edu, 
+	legunsen@cornell.edu, august@utexas.edu, Olivia.Boorom@ku.edu, 
+	Miriam.Lense@vanderbilt.edu, maria.c.alviar-guzman@vumc.org, 
+	elvira@fdi.ucm.es, gilles.dowek@ens-paris-saclay.fr, yoni206@gmail.com, 
+	ying1123@stanford.edu, axi.weininger@tum.de, ashok@in.tum.de, 
+	Krishnendu.Chatterjee@ist.ac.at, jan.kretinsky@in.tum.de, 
+	mbromber@mpi-inf.mpg.de, lorenz@mpi-inf.mpg.de, weidenb@mpi-inf.mpg.de, 
+	patrick.koopmann@tu-dresden.de, sophie.tourret@inria.fr, 
+	weidenbach@mpi-inf.mpg.de, jpvijay121@gmail.com
+Content-Type: multipart/alternative; boundary="00000000000021c3e2064ab78959"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.4 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_SOME(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: ALIAS_RESOLVED(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: ARC_ALLOW(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: SUSPICIOUS_RECIPS(1.50)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: RWL_MAILSPIKE_GOOD(-0.10)
+ Symbol: FREEMAIL_TO(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCPT_COUNT_TWELVE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Message-ID: CAKxTys0M-yFHUYpFy-YuAu==0+AqdSRTKZy+E6W7JgxvEuTwTg@mail.gmail.com
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [74.125.82.53 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 ARC_VALID Message has a valid ARC signature
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.0 ARC_SIGNED Message has a ARC signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  2.0 DEAR_SOMETHING BODY: Contains 'Dear (something)'
+ *  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+ *      digit
+ *      [mittallax241(at)gmail.com]
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [mittallax241(at)gmail.com]
+ * -0.0 RCVD_IN_MSPIKE_H3 RBL: Good reputation (+3)
+ *      [74.125.82.53 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ -------------------------------------------------------------------------------
+ * 00.0 Total Score
+X-Spam-MPI-Level: [B]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  MIME_GOOD  ALIAS_RESOLVED  NEURAL_HAM  MID_RHS_MATCH_FROMTLD  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  ARC_ALLOW  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  SUSPICIOUS_RECIPS  RCVD_TLS_LAST  R_DKIM_ALLOW  RWL_MAILSPIKE_GOOD  FREEMAIL_TO  MIME_TRACE  RCPT_COUNT_TWELVE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [/] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_SIGNED ARC_VALID DKIM_VALID ARC_SIGNED DKIM_VALID_EF BAYES_00 DEAR_SOMETHING FREEMAIL_ENVFROM_END_DIGIT FREEMAIL_FROM RCVD_IN_MSPIKE_H3 HTML_MESSAGE RCVD_IN_MSPIKE_WL 
+X-MPI-Decontamination: AA149B8930439575EB8AC15B8B9F1FD8E5E56068
+X-TUID: PAfo+ApJEu6D
+
+--00000000000021c3e2064ab78959
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Sir/Madam,
+
+We invite you and your colleagues to submit research papers for fast-track
+publication in our reputed journal. All accepted papers are published with
+a DOI and are indexed on Google Scholar, ensuring global visibility and
+academic recognition. Kindly share this information with other researchers
+and your colleagues also.
+
+1. International Journal of English Language, Education and Literature
+Studies (IJEEL) ISSN: 2583-3812, www.ijeel.org, Email;
+chiefeditor.ijeel@gmail.com
+
+2. International Journal of Language, Literature and Culture (IJLLC). ISSN:
+2582-9823, https://aipublications.com/, Email:
+editor.aipublications@gmail.com
+
+3. International Journal of Teaching, Learning and Education Development
+(IJTLE), ISSN: 2583-4371, https://ijtle.com, Email: editor.ijtle@gmail.com
+
+4. International Journal of Advanced Engineering, Management, and Science
+(IJAEMS).  ISSN: 2454-1311, https://ijaems.com/, Email:
+ijaems.editor@gmail.com
+
+5. International Journal of Advanced Engineering Research and Science
+(IJAERS), ISSN:2349-6495(P)| 2456-1908(O), CAPES, https://ijaers.com/,
+Email: editor.ijaers@gmail.com
+
+6. International Journal of Environment, Agriculture, and Biotechnology
+(IJEAB). ISSN: 2456-1878, https://ijeab.com/, editor.ijeab@gmail.com
+
+For the upcoming conference (Online) and Registration for Certificate
+requirement of presentation, Session Chair, Speaker, Editor, Reviewer,
+Award of Excellence (in different field), Please visit:
+https://irdcp.org/conferences, Email: conference.irdcp@gmail.com
+
+Queries on WhatSapp: +91-7424950531
+
+You can also avail our professional paper writing assistance services and
+translation services.
+
+Thanks and Regards
+Chitresh Bhati
+Editor
+
+--00000000000021c3e2064ab78959
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr" class=
+=3D"gmail_attr"><span style=3D"background-color:transparent;font-family:geo=
+rgia,serif">Dear Sir/Madam,</span></div><div dir=3D"ltr"><div class=3D"gmai=
+l_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div =
+class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div di=
+r=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_q=
+uote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cla=
+ss=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"=
+ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"=
+><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D=
+"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr">=
+<div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div=
+ dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmai=
+l_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div =
+class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div styl=
+e=3D"margin:0px;min-width:0px;padding:0px 0px 20px;width:auto;font-family:&=
+quot;Google Sans&quot;,Roboto,RobotoDraft,Helvetica,Arial,sans-serif;font-s=
+ize:medium"><div><div id=3D"m_-4205706270511290945m_-3075113607366491392m_-=
+734686677734650085m_-5751572989926401892m_1793106557612639346m_-16282711463=
+78424635m_-6659631356954475598m_-7913429749088610215m_4573531913476619090m_=
+-8275999256186698718m_1689757206956801515m_6657996784369129412m_16669419126=
+25736666m_-6271078653381676820m_-7125377280222614707m_-3276010500542817704m=
+_-6298789211609964845m_4245163921778528953m_4735170012400713512m_3041369469=
+547538567m_-3566317751828863783m_-362300070994047902m_6159420007198928446m_=
+3391089862204184604m_2900206107359989320m_-4739989778357388585m_-8046377845=
+656939274m_8148706663933421239m_4936438433921395854m_2094615833949595525m_2=
+950211510955563598m_6295673403765170021m_714192579544204050m_-5019438713915=
+110308m_6438564270462489278m_2758874457417155775m_-799113982467673819m_9089=
+059905179093149m_8015001843742310654m_1990528008479769951m_2311008763746913=
+116m_1591786634978903886m_4466879657318310496m_1133478753724653082m_-138961=
+7194310534553m_8530518915900517810m_-6574014606734673493m_80079258449328608=
+44m_7314251688406873132m_-1903525185557344040m_7706739201762081256m_8576767=
+965008076m_-3559614721699141873m_4723121851724623566m_-4599297547823359456m=
+_-7617645389384092668m_2576280054000086269m_-3989156165553194029m_846228294=
+9217889375m_6776428909328308721m_1095077834910779348m_-3939916448012784593m=
+_-1215591698057270419m_-5435474262707519226m_-2306207227997307775m_-2555851=
+196334445181m_-3845431800761690647m_-5004714983456597336m_-7579600053186232=
+962m_8435069743865881985m_-292212017874989552m_-9132746824524571701m_-44202=
+86444559095820m_-852255720271383064m_-7334540294163186058m_4056039148916762=
+583m_5907935668831406241m_-2024828376718951041m_-1631083572744895850m_56949=
+28114559166026m_-8919977126048605147m_3440784998335776370m_-323765993993079=
+3274m_5682771685041674177m_653711719055537141m_4786053621543648652m_6569320=
+023317129062m_8661968951881988217m_4797972488677230400m_-583081950182601439=
+1m_-5107480516770169268m_7830244640462044725m_7067496134948157920m_76529530=
+28146641823m_-5218207674391256729m_8408919673954605748m_-141939261968162157=
+9m_-4670204032631136601m_1087812581934942335m_7518098025264611292m_39137514=
+86670960892m_7799682128672257518m_-2847559764641384583m_4035422019909417317=
+m_7792575319341717747m_-7143764145068936969m_6912005751758498163m_-56099159=
+88748629860m_-4856083877536095070m_1273057973892321703m_4333642034251220677=
+m_-9129901046141034995m_-8520059086841607826m_469686283426816553m_-55698321=
+5754163442m_660073750377675638m_-8389296643211887833m_-2366110018937417437m=
+_-7825970485940472368m_8146254517785801488m_4104537610004598797m_2189252764=
+989217171m_5693394054154014207m_-5893908486051220669m_8794094511126662665m_=
+-6247583735166463450m_6790074617631361463m_-3951989805170957949m_8337068345=
+213604987m_-8621926696097293409m_-2247089451518449725m_5630314291739303018m=
+_3292717363423181727m_-5103859963868086524m_-2220590660986354564m_-34352656=
+04597977862m_7044659124170151145m_3846707530646949575m_-2462275466415098316=
+m_-5867717076825028432m_-8793487294877001011m_-4692211935261909149m_-915650=
+7300621775429m_8840227104394185743m_-4783265866097714351m_-2399419903505868=
+803m_6561959200050415214m_5948059986056376717m_5120933068076040428m_-571520=
+4721927884368m_-1766817569929254902m_-1134989556938318818m_-283265330993887=
+2774m_-6849604707544904989m_-6973665675377423720m_-5254584740673331629m_-12=
+27031744504166880m_-8938307259219927074m_2649322845766000808m_-444163636594=
+3166048m_-5406879599303918152m_8242035027971597416m_-3236388452351992584m_7=
+641309943336333230m_7658007293097974688m_-6349037321536901392m_-64256884726=
+81907681m_-7880690698208067387m_-1859968333070881611m_7343872637130252274m_=
+4281206152839420287m_5468688395368442528m_5734952661052539116m_-90211304160=
+20609226m_-3987612000008191411m_177298265569101197m_7762957827851751632m_-4=
+19200809654077386m_-7290353028336152532m_8984512605065244775m_1320214690847=
+496615m_-3565999507957627968m_2453716288928123236m_-2107575586244705972m_-4=
+966602687438166702m_5267778143082688194m_-605252197490174609m_-146974010477=
+564136m_2203837057511562076m_-5830278022191254838m_-9072400850715337655m_-9=
+002639322748302370m_-85680875960490182m_-5030688292142734083m_2916936880133=
+876316m_-2648924289547965535m_-2509431564931589129m_649388771323233580m_-48=
+73476645136082653m_-3706278848029943160m_1461764668144212238m_-318016862659=
+2095232m_-3404324731917232068m_-1424611673796902700m_-7942765756343577839gm=
+ail-:19f" style=3D"direction:ltr;margin:8px 0px 0px;padding:0px;font-size:0=
+.875rem;overflow-x:hidden"><div id=3D"m_-4205706270511290945m_-307511360736=
+6491392m_-734686677734650085m_-5751572989926401892m_1793106557612639346m_-1=
+628271146378424635m_-6659631356954475598m_-7913429749088610215m_45735319134=
+76619090m_-8275999256186698718m_1689757206956801515m_6657996784369129412m_1=
+666941912625736666m_-6271078653381676820m_-7125377280222614707m_-3276010500=
+542817704m_-6298789211609964845m_4245163921778528953m_4735170012400713512m_=
+3041369469547538567m_-3566317751828863783m_-362300070994047902m_61594200071=
+98928446m_3391089862204184604m_2900206107359989320m_-4739989778357388585m_-=
+8046377845656939274m_8148706663933421239m_4936438433921395854m_209461583394=
+9595525m_2950211510955563598m_6295673403765170021m_714192579544204050m_-501=
+9438713915110308m_6438564270462489278m_2758874457417155775m_-79911398246767=
+3819m_9089059905179093149m_8015001843742310654m_1990528008479769951m_231100=
+8763746913116m_1591786634978903886m_4466879657318310496m_113347875372465308=
+2m_-1389617194310534553m_8530518915900517810m_-6574014606734673493m_8007925=
+844932860844m_7314251688406873132m_-1903525185557344040m_770673920176208125=
+6m_8576767965008076m_-3559614721699141873m_4723121851724623566m_-4599297547=
+823359456m_-7617645389384092668m_2576280054000086269m_-3989156165553194029m=
+_8462282949217889375m_6776428909328308721m_1095077834910779348m_-3939916448=
+012784593m_-1215591698057270419m_-5435474262707519226m_-2306207227997307775=
+m_-2555851196334445181m_-3845431800761690647m_-5004714983456597336m_-757960=
+0053186232962m_8435069743865881985m_-292212017874989552m_-91327468245245717=
+01m_-4420286444559095820m_-852255720271383064m_-7334540294163186058m_405603=
+9148916762583m_5907935668831406241m_-2024828376718951041m_-1631083572744895=
+850m_5694928114559166026m_-8919977126048605147m_3440784998335776370m_-32376=
+59939930793274m_5682771685041674177m_653711719055537141m_478605362154364865=
+2m_6569320023317129062m_8661968951881988217m_4797972488677230400m_-58308195=
+01826014391m_-5107480516770169268m_7830244640462044725m_7067496134948157920=
+m_7652953028146641823m_-5218207674391256729m_8408919673954605748m_-14193926=
+19681621579m_-4670204032631136601m_1087812581934942335m_7518098025264611292=
+m_3913751486670960892m_7799682128672257518m_-2847559764641384583m_403542201=
+9909417317m_7792575319341717747m_-7143764145068936969m_6912005751758498163m=
+_-5609915988748629860m_-4856083877536095070m_1273057973892321703m_433364203=
+4251220677m_-9129901046141034995m_-8520059086841607826m_469686283426816553m=
+_-556983215754163442m_660073750377675638m_-8389296643211887833m_-2366110018=
+937417437m_-7825970485940472368m_8146254517785801488m_4104537610004598797m_=
+2189252764989217171m_5693394054154014207m_-5893908486051220669m_87940945111=
+26662665m_-6247583735166463450m_6790074617631361463m_-3951989805170957949m_=
+8337068345213604987m_-8621926696097293409m_-2247089451518449725m_5630314291=
+739303018m_3292717363423181727m_-5103859963868086524m_-2220590660986354564m=
+_-3435265604597977862m_7044659124170151145m_3846707530646949575m_-246227546=
+6415098316m_-5867717076825028432m_-8793487294877001011m_-469221193526190914=
+9m_-9156507300621775429m_8840227104394185743m_-4783265866097714351m_-239941=
+9903505868803m_6561959200050415214m_5948059986056376717m_512093306807604042=
+8m_-5715204721927884368m_-1766817569929254902m_-1134989556938318818m_-28326=
+53309938872774m_-6849604707544904989m_-6973665675377423720m_-52545847406733=
+31629m_-1227031744504166880m_-8938307259219927074m_2649322845766000808m_-44=
+41636365943166048m_-5406879599303918152m_8242035027971597416m_-323638845235=
+1992584m_7641309943336333230m_7658007293097974688m_-6349037321536901392m_-6=
+425688472681907681m_-7880690698208067387m_-1859968333070881611m_73438726371=
+30252274m_4281206152839420287m_5468688395368442528m_5734952661052539116m_-9=
+021130416020609226m_-3987612000008191411m_177298265569101197m_7762957827851=
+751632m_-419200809654077386m_-7290353028336152532m_8984512605065244775m_132=
+0214690847496615m_-3565999507957627968m_2453716288928123236m_-2107575586244=
+705972m_-4966602687438166702m_5267778143082688194m_-605252197490174609m_-14=
+6974010477564136m_2203837057511562076m_-5830278022191254838m_-9072400850715=
+337655m_-9002639322748302370m_-85680875960490182m_-5030688292142734083m_291=
+6936880133876316m_-2648924289547965535m_-2509431564931589129m_6493887713232=
+33580m_-4873476645136082653m_-3706278848029943160m_1461764668144212238m_-31=
+80168626592095232m_-3404324731917232068m_-1424611673796902700m_-79427657563=
+43577839gmail-:19g" style=3D"direction:ltr;font-variant-numeric:normal;font=
+-variant-east-asian:normal;font-variant-alternates:normal;font-size-adjust:=
+none;font-kerning:auto;font-feature-settings:normal;font-stretch:normal;fon=
+t-size:small;line-height:1.5;font-family:Arial,Helvetica,sans-serif;overflo=
+w:auto hidden"><div dir=3D"ltr"><span style=3D"background-color:transparent=
+;font-family:georgia,serif"><br>We invite you and your colleagues to submit=
+ research papers for fast-track publication in our reputed journal. All acc=
+epted papers are published with a DOI and are indexed on Google Scholar, en=
+suring global visibility and academic recognition. Kindly share this inform=
+ation with other researchers and your colleagues also.<br></span><span styl=
+e=3D"background-color:transparent;font-family:georgia,serif"><br>1. Interna=
+tional Journal of English Language, Education and Literature Studies (IJEEL=
+) ISSN: 2583-3812,=C2=A0</span><a href=3D"http://www.ijeel.org/" target=3D"=
+_blank">www.ijeel.org</a><span style=3D"background-color:transparent;font-f=
+amily:georgia,serif">, Email;=C2=A0</span><a href=3D"mailto:chiefeditor.ije=
+el@gmail.com" target=3D"_blank">chiefeditor.ijeel@gmail.com</a><br style=3D=
+"font-family:georgia,serif"><span style=3D"background-color:transparent;fon=
+t-family:georgia,serif"><br>2. International Journal of Language, Literatur=
+e and Culture (IJLLC). ISSN: 2582-9823,=C2=A0</span><a href=3D"https://aipu=
+blications.com/" target=3D"_blank">https://aipublications.com/</a><span sty=
+le=3D"background-color:transparent;font-family:georgia,serif">, Email:=C2=
+=A0</span><a href=3D"mailto:editor.aipublications@gmail.com" target=3D"_bla=
+nk">editor.aipublications@gmail.com</a><br style=3D"font-family:georgia,ser=
+if"><span style=3D"background-color:transparent;font-family:georgia,serif">=
+<br>3. International Journal of Teaching, Learning and Education Developmen=
+t (IJTLE), ISSN: 2583-4371,=C2=A0</span><a href=3D"https://ijtle.com/" targ=
+et=3D"_blank">https://ijtle.com</a><span style=3D"background-color:transpar=
+ent;font-family:georgia,serif">, Email:=C2=A0</span><a href=3D"mailto:edito=
+r.ijtle@gmail.com" target=3D"_blank">editor.ijtle@gmail.com</a><br style=3D=
+"font-family:georgia,serif"><span style=3D"background-color:transparent;fon=
+t-family:georgia,serif"><br>4. International Journal of Advanced Engineerin=
+g, Management, and Science (IJAEMS).=C2=A0 ISSN: 2454-1311,=C2=A0</span><a =
+href=3D"https://ijaems.com/" target=3D"_blank">https://ijaems.com/</a><span=
+ style=3D"background-color:transparent;font-family:georgia,serif">, Email:=
+=C2=A0</span><a href=3D"mailto:ijaems.editor@gmail.com" target=3D"_blank">i=
+jaems.editor@gmail.com</a><br style=3D"font-family:georgia,serif"><span sty=
+le=3D"background-color:transparent;font-family:georgia,serif"><br>5. Intern=
+ational Journal of Advanced Engineering Research and Science (IJAERS), ISSN=
+:2349-6495(P)| 2456-1908(O), CAPES,=C2=A0</span><a href=3D"https://ijaers.c=
+om/" target=3D"_blank">https://ijaers.com/</a><span style=3D"background-col=
+or:transparent;font-family:georgia,serif">, Email:=C2=A0</span><a href=3D"m=
+ailto:editor.ijaers@gmail.com" target=3D"_blank">editor.ijaers@gmail.com</a=
+><br style=3D"font-family:georgia,serif"><span style=3D"background-color:tr=
+ansparent;font-family:georgia,serif"><br>6. International Journal of Enviro=
+nment, Agriculture, and Biotechnology (IJEAB). ISSN: 2456-1878,=C2=A0</span=
+><a href=3D"https://ijeab.com/" target=3D"_blank">https://ijeab.com/</a><sp=
+an style=3D"background-color:transparent;font-family:georgia,serif">,</span=
+><span style=3D"background-color:transparent;font-family:georgia,serif">=C2=
+=A0</span><a href=3D"mailto:editor.ijeab@gmail.com" target=3D"_blank">edito=
+r.ijeab@gmail.com</a><br style=3D"font-family:georgia,serif"><span style=3D=
+"background-color:transparent;font-family:georgia,serif"><br>For the upcomi=
+ng conference (Online) and Registration for Certificate requirement of pres=
+entation, Session Chair, Speaker, Editor, Reviewer, Award of Excellence (in=
+ different field), Please visit:=C2=A0</span><a href=3D"https://irdcp.org/c=
+onferences" target=3D"_blank">https://irdcp.org/conferences</a><span style=
+=3D"background-color:transparent;font-family:georgia,serif">, Email:=C2=A0<=
+/span><a href=3D"mailto:conference.irdcp@gmail.com" target=3D"_blank">confe=
+rence.irdcp@gmail.com</a><br style=3D"font-family:georgia,serif"><span styl=
+e=3D"background-color:transparent;font-family:georgia,serif"><br>Queries on=
+ WhatSapp: +91-7424950531<br></span><span style=3D"background-color:transpa=
+rent;font-family:georgia,serif"><br>You can also avail our professional pap=
+er writing assistance services and translation services.<br></span><span st=
+yle=3D"background-color:transparent;font-family:georgia,serif"><br>Thanks a=
+nd Regards<br></span><span style=3D"background-color:transparent;font-famil=
+y:georgia,serif">Chitresh Bhati<br></span><span style=3D"background-color:t=
+ransparent;font-family:georgia,serif">Editor</span></div></div></div></div>=
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div></div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+
+--00000000000021c3e2064ab78959--

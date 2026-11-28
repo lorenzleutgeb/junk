@@ -1,0 +1,409 @@
+Return-Path: <tpc@iaria.org>
+Delivered-To: lorenz
+Received: from max ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id sBv7C+5s02VIuz8AMUk40A:P1
+	(envelope-from <tpc@iaria.org>)
+	for <lorenz>; Mon, 19 Feb 2024 15:59:58 +0100
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by max with LMTPS
+	id sBv7C+5s02VIuz8AMUk40A
+	(envelope-from <tpc@iaria.org>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Mon, 19 Feb 2024 15:59:58 +0100
+Received: from host.thinkmind.org ([72.52.166.97]:41632)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <tpc@iaria.org>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.97) id 1rc57W-0000000C2Ne-3geB
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 19 Feb 2024 15:59:58 +0100
+X-Notes-Item: [/]   RCVD_TLS_ALL  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  MID_RHS_NOT_FQDN  RECEIVED_SPAMHAUS_PBL  R_DKIM_ALLOW  MIME_GOOD  HAS_X_SOURCE  DMARC_NA  HAS_X_AS  NEURAL_HAM  HAS_X_GMSV  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  RCPT_COUNT_ONE  ASN  MIME_TRACE  ARC_NA  HAS_X_ANTIABUSE  DKIM_TRACE  
+    [/] DKIM_VALID_EF DKIM_VALID DKIM_VALID_AU DKIM_SIGNED BAYES_00 HTML_MESSAGE T_SCC_BODY_TEXT_LINE MIXED_HREF_CASE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=iaria.org;
+	s=default; h=Content-Type:MIME-Version:Message-ID:Date:Subject:To:From:Sender
+	:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=hDGeJQgud14HpyLpwchrwPEr2msx+SRk3Ts12aLK8Bc=; b=n0P6vJb0XeyKDfTD3KRZ+Qj8Wp
+	hxyjX8iu2x5PFvkekd8h7/R2F7dMHxOLRjPeB5ndCm1OS4JA2MA4gvtKtxswDOEFiScb66Blzq1tl
+	b0Io/pUNzMSuyZal4x+fL+agnflYTzEt8lY4LaAaDWRNbJwpjbYCcakJNTNiKZMzxhTeG26OXUa/Z
+	QtKandkjBRfmLHryLbVRqc1zUIfmMZ8fXS1Q/0bzzQrTQJbj0Py+EHxxUJjhhHAe22xCfUNUMiWKC
+	Mi9Q4tJPoNcajo3ApKbFdMST+jYjtHUGXBhbnU67vFOMAiTmY0K2U23+g8N/5dHXlkNHt52BbhH2D
+	3KlYAKEg==;
+Received: from pool-100-14-228-53.phlapa.fios.verizon.net ([100.14.228.53]:53552 helo=cosma-y3)
+	by host.thinkmind.org with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+	(Exim 4.96.2)
+	(envelope-from <tpc@iaria.org>)
+	id 1rc57T-000534-2N
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 19 Feb 2024 09:59:47 -0500
+From: "IARIA Committees" <tpc@iaria.org>
+To: lorenz@mpi-inf.mpg.de
+Subject: VALID 2024 || Invitation for committee membership || September
+ 29 - October 03, 2024 - Venice, Italy
+Date: Mon, 19 Feb 2024 09:59:47 -0500
+X-Mailer: POST SoftNet - VALID 2023 TPC INVITE
+Message-ID: <5EC50280.1DA631A@cosma-y3>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="----=13180023_6310_4222_0172_360710494446"
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - host.thinkmind.org
+X-AntiAbuse: Original Domain - mpi-inf.mpg.de
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - iaria.org
+X-Get-Message-Sender-Via: host.thinkmind.org: authenticated_id: tpc@iaria.org
+X-Authenticated-Sender: host.thinkmind.org: tpc@iaria.org
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 0.0 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: MID_RHS_NOT_FQDN(0.50)
+ Symbol: RECEIVED_SPAMHAUS_PBL(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: HAS_X_SOURCE(0.00)
+ Symbol: DMARC_NA(0.00)
+ Symbol: HAS_X_AS(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: HAS_X_GMSV(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: HAS_X_ANTIABUSE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: 5EC50280.1DA631A@cosma-y3
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 T_SCC_BODY_TEXT_LINE No description available.
+ *  2.0 MIXED_HREF_CASE Has href in mixed case
+ -------------------------------------------------------------------------------
+ * -0.1 Total Score
+X-Spam-MPI-Level: [/]   RCVD_TLS_ALL  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  MID_RHS_NOT_FQDN  RECEIVED_SPAMHAUS_PBL  R_DKIM_ALLOW  MIME_GOOD  HAS_X_SOURCE  DMARC_NA  HAS_X_AS  NEURAL_HAM  HAS_X_GMSV  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  RCPT_COUNT_ONE  ASN  MIME_TRACE  ARC_NA  HAS_X_ANTIABUSE  DKIM_TRACE  
+    [/] DKIM_VALID_EF DKIM_VALID DKIM_VALID_AU DKIM_SIGNED BAYES_00 HTML_MESSAGE T_SCC_BODY_TEXT_LINE MIXED_HREF_CASE 
+X-MPI-Decontamination: F3B5E9714910C235BCE549A3D9DBBCC5DC4DCCEA
+X-TUID: k/ZOPmPPDoJI
+
+------=13180023_6310_4222_0172_360710494446
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+
+VALID 2024, The Sixteenth International Conference on Advances in System Te=
+sting and Validation Lifecycle
+
+Invitation:
+We are in the process of re-inviting the program committee members and invi=
+ting new committee members for VALID 2024, The Sixteenth International Conf=
+erence on Advances in System Testing and Validation Lifecycle
+We would greatly appreciate you accept our invitation to join the VALID 202=
+4 committee.
+VALID 2024 is scheduled to be September 29 - October 03, 2024 in Venice, It=
+aly, under the SoftNet 2024 umbrella.
+The Board and Chairs count on program committee members to:
+- submit papers and/or encourage their teams/entourage to contribute
+- help review 1-2 papers
+- disseminate the Call for Papers, frequently emailed by the logistics
+- recommend new program committee members
+- suggest topics to update the Call for Papers
+Please reply to the invitation to tpc@iaria.org with your most up to date a=
+ffiliation and a few topics of interest. We would like to post the committe=
+e as soon as possible and start distributing the Call for Papers. Make sure=
+ to include your topics of interest so as to facilitate the reviewing assig=
+nments.
+
+On behalf of the IARIA Board:
+Lasse Berntzen, University of South-Eastern Norway, Norway
+Luigi Lavazza, Universit=C3=A0 dell'Insubria - Varese, Italy
+
+VALID 2024 Tracks (for topics and submission details, see Call for Papers o=
+n the site)
+Trends and achievements
+Testing and validating Industry 4.0 applications; Testing and validating In=
+ternet of Things (IoT) systems; Big Datasets validation; Validate patch gen=
+eration systems; Automation in defect prediction models; Automated test sui=
+te for time-continuous models; Learning semantics for defect prediction; Va=
+riability and bug-finding; Mining sandboxes; Validation confidence quantifi=
+cation; Validating mission-critical applications; Validating accessibility =
+requirements; Validation prediction-oriented applications; Validation of hi=
+gh-risk applications and systems; Testing and validation of Internet of Veh=
+icle (IoV) systems
+Robust design methodologies
+Designing methodologies for robust systems; Secure software techniques; Ind=
+ustrial real-time software; Defect avoidance; Cost models for robust system=
+s; Design for testability; Design for reliability and variability; Design f=
+or adaptation and resilience; Design for fault-tolerance and fast recovery;=
+ Design for manufacturability, yield and reliability; Design for testabilit=
+y in the context of model-driven engineering
+Vulnerability discovery and resolution
+Vulnerability assessment; On-line error detection; Vulnerabilities in hardw=
+are security; Self-calibration; Alternative inspections; Non-intrusive vuln=
+erability discovery methods; Embedded malware detection
+Defects and Debugging
+Debugging techniques; Component debug; System debug; Software debug; Hardwa=
+re debug; System debug; Power-ground defects; Full-open defects in intercon=
+necting lines; Physical defects in memories and microprocessors; Zero-defec=
+t principles
+Diagnosis
+Diagnosis techniques; Advances in silicon debug and diagnosis; Error diagno=
+sis; History-based diagnosis; Multiple-defect diagnosis; Optical diagnostic=
+s; Testability and diagnosability; Diagnosis and testing in mo bile environ=
+ments
+System and feature testing
+Test strategy for systems-in-package; Testing embedded systems; Testing hig=
+h-speed systems; Testing delay and performance; Testing communication traff=
+ic and QoS/SLA metrics; Testing robustness; Software testing; Hardware test=
+ing; Supply-chain testing; Memory testing; Microprocessor testing; Mixed-si=
+gnal production test; Testing multi-voltage domains; Interconnection and co=
+mpatibility testing; SAT procedures for application to testing and formal v=
+erification
+Testing techniques and mechanisms
+Fundamentals for digital and analog testing; Emerging testing methodologies=
+; Engineering test coverage; Designing testing suites; Statistical testing;=
+ Functional testing; Parametric testing; Defect- and data-driven testing; A=
+utomated testing; Embedded testing; Autonomous self-testing; Low cost testi=
+ng; Optimized testing; Testing systems and devices; Test standards
+Testing of wireless communications systems
+Testing of mobile wireless communication systems; Testing of wireless senso=
+r networks; Testing of radio-frequency identification systems; Testing of a=
+d-hoc networks; Testing methods for emerging standards; Hardware-based prot=
+otyping of wireless communication systems; Physical layer performance verif=
+ication; On-chip testing of wireless communication systems; Modeling and si=
+mulation of wireless channels; Noise characterization and validation; Case =
+studies and industrial applications of test instruments;
+Software verification and validation
+High-speed interface verification and fault-analysis; Software testing theo=
+ry and practice; Model-based testing; Verification metrics; Service/applica=
+tion specific testing; Model checking; OO software testing; Testing embedde=
+d software; Quality assurance; Empirical studies for verification and valid=
+ation; Software inspection techniques; Software testing tools; New approach=
+es for software reliability verification and validation
+Quality-assessment of software architectures and legacy systems
+Quality-Assessment of Software Architectures and Legacy systems; Quality-as=
+sessment of software architectures; Validation and verification of software=
+ architecture; Automatic analysis of legacy code; Strategies for isolating =
+legacy code and improving the design quality; Metrics for evaluating archit=
+ectural quality characteristics; Tools for quality assessments of software =
+architectures; Techniques and tools for testing legacy systems
+Testing and validation of run-time evolving systems
+Automated testing for run-time evolving systems; Testing and validation of =
+evolving systems; Testing and validation of self-controlled systems; Testin=
+g compile-time versus run-time dependency for evolving systems; On-line val=
+idation and testing of evolving at run-time systems; Modeling for testabili=
+ty of evolving at run-time systems; Near real-time and real-time monitoring=
+ of run-time evolving systems; Verification and validation of reflective mo=
+dels for testing; Verification and validation of fault tolerance in run-tim=
+e evolving systems
+Feature-oriented testing
+Testing user interfaces and user-driven features; Privacy testing; Ontology=
+ accuracy testing; Testing semantic matching; Testing certification process=
+es; Testing authentication mechanisms; Testing biometrics methodologies and=
+ mechanisms; Testing cross-nation systems; Testing system interoperability;=
+ Testing system safety; Testing system robustness; Testing temporal constra=
+ints; Testing transaction-based properties; Directed energy test capabiliti=
+es /microwave, laser, etc./; Testing delay and latency metrics
+Domain-oriented testing
+Testing autonomic and autonomous systems; Testing intrusion prevention syst=
+ems; Firewall testing; Information assurance testing; Testing social networ=
+k systems; Testing recommender systems; Testing biometric systems; Testing =
+diagnostic systems; Testing on-line systems; Testing financial systems; Tes=
+ting life threatening systems; Testing emergency systems; Testing sensor-ba=
+sed systems; Testing testing systems
+
+If you no longer wish to receive news of IARIA events, just reply to that e=
+ffect.
+IARIA
+PO Box 7827
+Wilmington, DE 19803
+
+------=13180023_6310_4222_0172_360710494446
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<HTML><HEAD>
+<META http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+<META name=3D"GENERATOR" content=3D"MSHTML 11.00.10570.1001"></HEAD>
+<BODY>
+<TABLE width=3D"100%" bordercolor=3D"#0033ff" bgcolor=3D"#cceae9" border=3D=
+"5"
+cellpadding=3D"10">
+<TBODY>
+<TR>
+<TD bgcolor=3D"#33ccff">
+<P align=3D"center">&nbsp;</P>
+<P align=3D"center" style=3D"font-size: 24px;"><STRONG>VALID 2024, The
+Sixteenth International Conference on Advances in System Testing and
+Validation Lifecycle</STRONG></P>
+<P align=3D"center">&nbsp;</P></TD></TR>
+<TR>
+<TD>
+<P align=3D"center"><BR></P>
+<P><STRONG>Invitation:</STRONG></P>
+<P>We are in the process of <STRONG>re-inviting the program committee
+members</STRONG> and <STRONG>inviting new committee members</STRONG> for
+<STRONG><A href=3D"https://www.iaria.org/conferences2024/VALID24.html">VALI=
+D
+2024</A>, The Sixteenth International Conference on Advances in System
+Testing and Validation Lifecycle</STRONG></P>
+<P>We would greatly appreciate you accept our <STRONG>invitation to join
+the VALID 2024 committee</STRONG>.</P>
+<P><A
+href=3D"https://www.iaria.org/conferences2024/VALID24.html"><STRONG>VALID
+2024</STRONG></A> is scheduled to be <STRONG>September 29 - October 03,
+2024 in Venice, Italy</STRONG>, under the <A href=3D"https://www.iaria.org/=
+conferences2024/SoftNet24.html"><STRONG>SoftNet
+2024</STRONG></A> umbrella.</P>
+<P><STRONG>The Board and Chairs count on program committee members
+to:</STRONG></P>
+<UL>
+<LI>submit papers and/or encourage their teams/entourage to
+contribute</LI>
+<LI> help review 1-2 papers</LI>
+<LI>disseminate the Call for Papers, frequently emailed by the
+logistics</LI>
+<LI>recommend new program committee members</LI>
+<LI>suggest topics to update the Call for Papers</LI></UL>
+<P><STRONG>Please reply</STRONG> to the invitation to tpc@iaria.org with
+your most up to date affiliation and a few topics of interest. We would
+like to post the committee as soon as possible and start distributing the
+Call for Papers. Make sure to include your topics of interest so as to
+facilitate the reviewing assignments.<BR></P>
+<HR width=3D"100%" size=3D"3">
+<P><STRONG>On behalf of the IARIA Board:</STRONG></P>
+<P>Lasse Berntzen, University of South-Eastern Norway,  Norway</P>
+<P>Luigi Lavazza, Universit=C3=A0 dell'Insubria - Varese,  Italy</P>
+<HR width=3D"100%" size=3D"3">
+<P><STRONG>VALID 2024 Tracks (for topics and submission details, see <A
+href=3D"https://www.iaria.org/conferences2024/CfPVALID24.html">Call for
+Papers</A> on the site)</STRONG></P>
+<P><STRONG>Trends and achievements</STRONG></P>
+<P> Testing and validating Industry 4.0 applications; Testing and
+validating Internet of Things (IoT) systems; Big Datasets validation;
+Validate patch generation systems; Automation in defect prediction models;
+Automated test suite for time-continuous models; Learning semantics for
+defect prediction; Variability and bug-finding; Mining sandboxes;
+Validation confidence quantification; Validating mission-critical
+applications; Validating accessibility requirements; Validation
+prediction-oriented applications;&nbsp; Validation of high-risk
+applications and systems; Testing and validation of Internet of Vehicle
+(IoV) systems</P>
+<P><STRONG>Robust design methodologies</STRONG></P>
+<P> Designing methodologies for robust systems; Secure software
+techniques; Industrial real-time software; Defect avoidance; Cost models
+for robust systems; Design for testability; Design for reliability and
+variability; Design for adaptation and resilience; Design for
+fault-tolerance and fast recovery; Design for manufacturability, yield and
+reliability; Design for testability in the context of model-driven
+engineering</P>
+<P><STRONG>Vulnerability discovery and resolution</STRONG></P>
+<P> Vulnerability assessment; On-line error detection; Vulnerabilities in
+hardware security; Self-calibration; Alternative inspections;
+Non-intrusive vulnerability discovery methods; Embedded malware
+detection</P>
+<P><STRONG>Defects and Debugging</STRONG></P>
+<P> Debugging techniques; Component debug; System debug; Software debug;
+Hardware debug; System debug; Power-ground defects; Full-open defects in
+interconnecting lines; Physical defects in memories and microprocessors;
+Zero-defect principles</P>
+<P><STRONG>Diagnosis</STRONG></P>
+<P> Diagnosis techniques; Advances in silicon debug and diagnosis; Error
+diagnosis; History-based diagnosis; Multiple-defect diagnosis; Optical
+diagnostics; Testability and diagnosability; Diagnosis and testing in mo
+bile environments</P>
+<P><STRONG>System and feature testing</STRONG></P>
+<P> Test strategy for systems-in-package; Testing embedded systems;
+Testing high-speed systems; Testing delay and performance; Testing
+communication traffic and QoS/SLA metrics; Testing robustness; Software
+testing; Hardware testing; Supply-chain testing; Memory testing;
+Microprocessor testing; Mixed-signal production test; Testing
+multi-voltage domains; Interconnection and compatibility testing; SAT
+procedures for application to testing and formal verification</P>
+<P><STRONG>Testing techniques and mechanisms</STRONG></P>
+<P> Fundamentals for digital and analog testing; Emerging testing
+methodologies; Engineering test coverage; Designing testing suites;
+Statistical testing; Functional testing; Parametric testing; Defect- and
+data-driven testing; Automated testing; Embedded testing; Autonomous
+self-testing; Low cost testing; Optimized testing; Testing systems and
+devices; Test standards</P>
+<P><STRONG>Testing of wireless communications systems</STRONG></P>
+<P> Testing of mobile wireless communication systems; Testing of wireless
+sensor networks; Testing of radio-frequency identification systems;
+Testing of ad-hoc networks; Testing methods for emerging standards;
+Hardware-based prototyping of wireless communication systems; Physical
+layer performance verification; On-chip testing of wireless communication
+systems; Modeling and simulation of wireless channels; Noise
+characterization and validation; Case studies and industrial applications
+of test instruments;</P>
+<P><STRONG>Software verification and validation</STRONG></P>
+<P> High-speed interface verification and fault-analysis; Software testing
+theory and practice; Model-based testing; Verification metrics;
+Service/application specific testing; Model checking; OO software testing;
+Testing embedded software; Quality assurance; Empirical studies for
+verification and validation; Software inspection techniques; Software
+testing tools; New approaches for software reliability verification and
+validation</P>
+<P><STRONG>Quality-assessment of software architectures and legacy
+systems</STRONG></P>
+<P> Quality-Assessment of Software Architectures and Legacy systems;
+Quality-assessment of software architectures; Validation and verification
+of software architecture; Automatic analysis of legacy code; Strategies
+for isolating legacy code and improving the design quality; Metrics for
+evaluating architectural quality characteristics; Tools for quality
+assessments of software architectures; Techniques and tools for testing
+legacy systems</P>
+<P><STRONG>Testing and validation of run-time evolving
+systems</STRONG></P>
+<P> Automated testing for run-time evolving systems; Testing and
+validation of evolving systems; Testing and validation of self-controlled
+systems; Testing compile-time versus run-time dependency for evolving
+systems; On-line validation and testing of evolving at run-time systems;
+Modeling for testability of evolving at run-time systems; Near real-time
+and real-time monitoring of run-time evolving systems; Verification and
+validation of reflective models for testing; Verification and validation
+of fault tolerance in run-time evolving systems</P>
+<P><STRONG>Feature-oriented testing</STRONG></P>
+<P> Testing user interfaces and user-driven features; Privacy testing;
+Ontology accuracy testing; Testing semantic matching; Testing
+certification processes; Testing authentication mechanisms; Testing
+biometrics methodologies and mechanisms; Testing cross-nation systems;
+Testing system interoperability; Testing system safety; Testing system
+robustness; Testing temporal constraints; Testing transaction-based
+properties; Directed energy test capabilities /microwave, laser, etc./;
+Testing delay and latency metrics</P>
+<P><STRONG>Domain-oriented testing</STRONG></P>
+<P> Testing autonomic and autonomous systems;&nbsp; Testing intrusion
+prevention systems; Firewall testing;&nbsp; Information assurance testing;
+Testing social network systems; Testing recommender systems; Testing
+biometric systems;&nbsp; Testing diagnostic systems; Testing on-line
+systems; Testing financial systems; Testing&nbsp;life
+threatening&nbsp;systems; Testing emergency systems; Testing sensor-based
+systems;&nbsp; Testing testing systems</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>If you no longer wish to receive news of IARIA events, just reply to
+that effect.<BR> IARIA<BR> PO Box 7827<BR> Wilmington, DE
+19803</P></TD></TR></TBODY></TABLE></BODY></HTML>
+------=13180023_6310_4222_0172_360710494446--
+

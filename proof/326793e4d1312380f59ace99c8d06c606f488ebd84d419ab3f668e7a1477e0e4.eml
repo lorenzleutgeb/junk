@@ -1,0 +1,172 @@
+Return-Path: <fuh+bncBCNN7HU6VQBBBMEMTTGQMGQEGYHDO2Q@kmpfb001.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id cCoiIIYHp2m1ogAAePqFYg
+	(envelope-from <fuh+bncBCNN7HU6VQBBBMEMTTGQMGQEGYHDO2Q@kmpfb001.com>)
+	for <lorenz.leutgeb@falsum.org>; Tue, 03 Mar 2026 17:08:38 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=kmpfb001.com header.s=google header.b=g9NwvqeQ;
+	spf=pass (aspmx1.migadu.com: domain of fuh+bncBCNN7HU6VQBBBMEMTTGQMGQEGYHDO2Q@kmpfb001.com designates 2a00:1450:4864:20::347 as permitted sender) smtp.mailfrom=fuh+bncBCNN7HU6VQBBBMEMTTGQMGQEGYHDO2Q@kmpfb001.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1772554118;
+	h=from:from:sender:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:list-id:
+	 list-help:list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=jz1Rrap3bR044mEq0eHAd+cmuMJ1E+5UrZ5wxqi7A6g=;
+	b=djmmoRekzlIJndcMF/DgABkti9/fG4aQ/Fus6MWV5+wp4X99R7KSS9aGuRbj1v09egF/5z
+	w/IkL1toMEpmX7eRS3OdhekSncUgVJvBFRO9yMjMrci9Dm1OzLOtK6al1bttL7gZQoND2Z
+	/oEegHgqTVApTesOmSCZIBAHVBeud1Y=
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1772554118; a=rsa-sha256; cv=pass;
+	b=HwlfOAYYMIXka5NVuF69hzqacheH66/0g0ysxlXsU7R/Oqug2qKlKavQwtUM7+Ot0ENJn7
+	4J9dyu9ze88RWoYPRT7au3WQYd9pONXRg0trf5cUIjRZ6WeeZrkeS3Bsuw7H8VWlM76ldO
+	qKu6bkK+pjHrsE1NXtv+7v719ZNI24s=
+ARC-Authentication-Results: i=3;
+	aspmx1.migadu.com;
+	dkim=pass header.d=kmpfb001.com header.s=google header.b=g9NwvqeQ;
+	spf=pass (aspmx1.migadu.com: domain of fuh+bncBCNN7HU6VQBBBMEMTTGQMGQEGYHDO2Q@kmpfb001.com designates 2a00:1450:4864:20::347 as permitted sender) smtp.mailfrom=fuh+bncBCNN7HU6VQBBBMEMTTGQMGQEGYHDO2Q@kmpfb001.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+Received: from mail-wm1-x347.google.com (mail-wm1-x347.google.com [IPv6:2a00:1450:4864:20::347])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 548F3F39D3
+	for <lorenz.leutgeb@falsum.org>; Tue, 03 Mar 2026 17:08:38 +0100 (CET)
+Received: by mail-wm1-x347.google.com with SMTP id 5b1f17b1804b1-4834dfcaa8asf6943485e9.1
+        for <lorenz.leutgeb@falsum.org>; Tue, 03 Mar 2026 08:08:38 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1772554115; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=h4I85H8DK4g2NXwocS1wbn6V2wj/3k7Xt4QNveupakQgX/z6vg7yMamLZoj/cfdLf1
+         qQwowOUy2MqqxVssRguPCx3sWAe7tRhpEhyGfAZfTVsAmEX1E6flqhv4v9pgJv18qc1g
+         3AM4tQtQ541LCc54nux+uAcX83HesY/jPBwpCuADKEQuz1ETpIf4CT3B3OiP7+wh51N+
+         zTY3NFKopQ9rVnFdvkLtei6CNvqcF5A/LwV4MOHGZqpbGn12BcvaiXMaCcsxw5ZnYwhg
+         3W/QeNmSqcjB6MSQwglvDxV4Q4ETUPn1Z8V27hWHpC3Uxut4kYhHfAskJeyeMYIlLcSD
+         ttAw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:date:message-id:from:subject:to
+         :mime-version:sender:dkim-signature;
+        bh=jz1Rrap3bR044mEq0eHAd+cmuMJ1E+5UrZ5wxqi7A6g=;
+        fh=Fpqai1Zm2MaAVdGphvip/hmE6+vHsSaifjnq5lCccDY=;
+        b=Ktlaw270pW+fnvSUn8c1EfnuPOa7iTSNXzZfINs1b1Le3tqY009etUyLGHJhuw7iSg
+         R1iwgxH90S1C4qhGBN1ERIPjL04Q6lSeWiUPWraInwOMolCAM5CAnUjCoSFMqec8G+WD
+         kwaTF1ues904ok9jonpR7tlfJnXbjTtZwMmRwEvmIcOXOzFosDSYNZB+DkT74B9E1cxn
+         zMB6vg6aHxOVmCUsgJQfgmVW4n7bSOpES94vAnDqIDYiroeOwwi4w2ciwxrNYEFnDl7O
+         yCdaYB2QWN2XP8RiiV8pD9BxLGRvOQJPnOFzTqm+AiYqlmOQYNRi/i36dFVI401IDaKx
+         Qnag==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       spf=none (google.com: vmail@bpop3.flashnet.at does not designate permitted sender hosts) smtp.mailfrom=vmail@bpop3.flashnet.at
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kmpfb001.com; s=google; t=1772554115; x=1773158915; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:date:message-id:from:subject:to:mime-version
+         :sender:from:to:cc:subject:date:message-id:reply-to;
+        bh=jz1Rrap3bR044mEq0eHAd+cmuMJ1E+5UrZ5wxqi7A6g=;
+        b=g9NwvqeQK2+GwziaKhIXRfjNoVlxSS1sUTwzw9ZiZYa5h3AujxH82QedvW0Ql+K7xH
+         hX802f9ByzpxHY8/iKxbnYf+dlGWeLl18SFc5qBfA7atfecNS86kWwZtFthZmb3XRsa6
+         unpKsT6lgqWM3uRTk0ekJnGs9LKgUQ0a4ivv8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1772554115; x=1773158915;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender:date:message-id
+         :from:subject:to:x-beenthere:mime-version:x-beenthere
+         :x-gm-message-state:sender:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=jz1Rrap3bR044mEq0eHAd+cmuMJ1E+5UrZ5wxqi7A6g=;
+        b=I9Qu1y+m8OT5HpsQV0ZKrer+2OPRYLOehCSI83TZrqDeh2gL5uMpE8YL7lYCH/cmZX
+         CgZGveGGVPkZE7JMiXFMutJ77F9++QVLlulGw3osxq6MmjGZpzdA9Q0jRdFax5bP0M+X
+         Tkc8QCJb11x584xUvA/X4Mhe3V8sSN7dOa+E2TXGNUTqy+xvnS+piqqyu/CoTXOLsqTS
+         kDemRUALJgyd4KfCkIco/kbuTcQDKz/PPpSoia6FuKmPua3yqtglurczLyXex4kjnCpe
+         QBtA0y1u3DOsz/RwlKKQTn3njyfeeFoYQmaViL1VkCu4GOtuIsLY6TCWcXoK2ExYI46G
+         zuyg==
+Sender: fuh@kmpfb001.com
+X-Forwarded-Encrypted: i=2; AJvYcCXtck9XH9VnbC6oUzI7wNnLuwO7m9b40uqzh/eJ1aJ+B1/4KeXM/B9sEzYc7KfMzap5GMJmPE2X113z0BPASA==@falsum.org
+X-Gm-Message-State: AOJu0YxiSwD08ZB5FuxnRuPsLvGCGP4mm3Gbzz7SC3PuQITeb03MZHrq
+	1sS+XuoOegs403VrgCYocBRJbKI7h8y4j0vRHCrO8xx9FY3qyjJyldMDgBoPolS4WVI=
+X-Received: by 2002:a05:600c:c16e:b0:477:5ca6:4d51 with SMTP id 5b1f17b1804b1-483c9bba8ddmr158090695e9.3.1772554115053;
+        Tue, 03 Mar 2026 08:08:35 -0800 (PST)
+X-BeenThere: fuh@kmpfb001.com; h="AV1CL+G0DYTalZh5fQj0mP8e0yPr1tUzvhbjpy8G4NAUtEXRVw=="
+Received: by 2002:a05:600c:1986:b0:477:a252:a832 with SMTP id
+ 5b1f17b1804b1-483bf2c563dls51189875e9.1.-pod-prod-05-eu; Tue, 03 Mar 2026
+ 08:02:55 -0800 (PST)
+X-Forwarded-Encrypted: i=2; AJvYcCXMQ5CUuQDtEkuYdyvaaXFY+W3E7GXez1RtpZFepJJqYu6dLZrJ7yHkQrA2H7PZgqGBPq4=@kmpfb001.com
+X-Received: by 2002:a05:600c:3b18:b0:483:7432:a761 with SMTP id 5b1f17b1804b1-483c9bc558bmr278749665e9.24.1772553774839;
+        Tue, 03 Mar 2026 08:02:54 -0800 (PST)
+MIME-Version: 1.0
+X-BeenThere: infsdsdd9996ddsd@kmpfb001.com; h="AV1CL+H64JYHbQraNAQYLQ1jlaygbsbuGBjc5MAeuGkNwHpr0A=="
+Received: by 2002:a05:600c:1986:b0:477:a252:a832 with SMTP id
+ 5b1f17b1804b1-483bf2c563dls51189505e9.1.-pod-prod-05-eu; Tue, 03 Mar 2026
+ 08:02:52 -0800 (PST)
+X-Received: by 2002:a05:6000:40c9:b0:439:ba50:f0b3 with SMTP id ffacd0b85a97d-439ba50f4ddmr11126611f8f.26.1772553772168;
+        Tue, 03 Mar 2026 08:02:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1772553772; cv=none;
+        d=google.com; s=arc-20240605;
+        b=DZ6Z5BBweQFK9m4w0vSIaNxeSXgzqeoJiJ3l/AlhRXzjIW0Mdv4BCXjgM4wB4Azf11
+         qJpB7ze97j0CCfdu5RahQl538W0dPUI8wv6kiQUs+KqqLugKfAGzKGgj8FWvgxzqs2N/
+         EtCUi0Hs3Q9ytJleWI28OUfpjOjvmN302hDn8uxZw7eYlOF9jAhSlFUbUOFUClc/cMKq
+         jH/J2k78vRainIwrDsZqPdloDmlRWYQUj4wcSCAuslvfDC27hql5a73Ccl1HP7sYIeiE
+         I1NwaQObWUD4EF7CwZlGpdwBk0TFjGU2k5eGAZiDdl3oZAf/CNCt0bLVzt7nsbPEL6CP
+         wHGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=date:message-id:from:subject:to;
+        bh=jz1Rrap3bR044mEq0eHAd+cmuMJ1E+5UrZ5wxqi7A6g=;
+        fh=AX7YpNhvRoF5wyqVVQ+hZHO21LpYsMBNdBpnyuP8PAw=;
+        b=LTX0C238PdQvbLDPrGykXZWCYouRoV+ZIjl5aBnPlX1dzyMGTqhAn5ee6pF8RhYzWF
+         fLpkaVoksWs+sx3MFITK8XGRN91efyIQNSD4g7VV7kyNAhCc/9MuxcSsXlmWigANYx81
+         bNg0XnzTx9l1vSHtaLKX789MUEM5fPyztXDj5PrsVyrrRiPqeuu8sD7s2WDxNY4z9kix
+         t4QB9IO9bW3+PGdf3D2woJnchN7hwWUx2Jz4B7MFEeakNDjG7Fam96X9gjP/tLOkVNnQ
+         +Y6d055mhsEWyMvsT2oQqCs9vyLgdoi1jL/uKUcDC6NrF9Q54huBPbnuXTJ7vSk1tPix
+         8gbA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       spf=none (google.com: vmail@bpop3.flashnet.at does not designate permitted sender hosts) smtp.mailfrom=vmail@bpop3.flashnet.at
+Received: from bpop3.flashnet.at (bpop3.flashnet.at. [85.236.232.48])
+        by mx.google.com with ESMTP id ffacd0b85a97d-439bce54631si8844419f8f.111.2026.03.03.08.02.52
+        for <infsdsdd9996ddsd@kmpfb001.com>;
+        Tue, 03 Mar 2026 08:02:52 -0800 (PST)
+Received-SPF: none (google.com: vmail@bpop3.flashnet.at does not designate permitted sender hosts) client-ip=85.236.232.48;
+Received: by bpop3.flashnet.at (Postfix, from userid 1001)
+	id F2980142; Tue,  3 Mar 2026 17:02:51 +0100 (CET)
+To: infsdsdd9996ddsd@kmpfb001.com
+Subject: Neue E-Mailadresse
+From: Tischlerei Lohinger<buero@lohinger.com>
+Message-Id: <20260303160251.F2980142@bpop3.flashnet.at>
+Date: Tue,  3 Mar 2026 17:02:51 +0100 (CET)
+X-Original-Sender: buero@lohinger.com
+X-Original-Authentication-Results: mx.google.com;       spf=none (google.com:
+ vmail@bpop3.flashnet.at does not designate permitted sender hosts) smtp.mailfrom=vmail@bpop3.flashnet.at
+Precedence: list
+Mailing-list: list fuh@kmpfb001.com; contact fuh+owners@kmpfb001.com
+List-ID: <fuh.kmpfb001.com>
+X-Google-Group-Id: 869364343158
+List-Post: <https://groups.google.com/a/kmpfb001.com/group/fuh/post>, <mailto:fuh@kmpfb001.com>
+List-Help: <https://support.google.com/a/kmpfb001.com/bin/topic.py?topic=25838>,
+ <mailto:fuh+help@kmpfb001.com>
+List-Archive: <https://groups.google.com/a/kmpfb001.com/group/fuh/>
+List-Subscribe: <https://groups.google.com/a/kmpfb001.com/group/infsdsdd9996ddsd/subscribe>,
+ <mailto:infsdsdd9996ddsd+subscribe@kmpfb001.com>
+List-Unsubscribe: <mailto:googlegroups-manage+869364343158+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/kmpfb001.com/group/fuh/subscribe>
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: -1.15
+X-Spam-Score: -1.15
+X-Migadu-Queue-Id: 548F3F39D3
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: BHeDuoDvGOrv
+
+Guten Tag,
+diese E-Mail-Adresse gibt es nicht mehr 
+
+Bitte senden Sie alle E-Mails an 
+office@obo-tischlerei.at
+Vielen Dank.
+

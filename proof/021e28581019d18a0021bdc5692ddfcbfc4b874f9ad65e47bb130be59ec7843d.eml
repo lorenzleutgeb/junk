@@ -1,0 +1,1116 @@
+Return-Path: <010001922211f762-16af0b01-d6b4-4e16-a73c-63bbc49d08b9-000000@amazonses.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas with LMTPS
+	id EE3CK6k08mYHShgAPvvapA:P1
+	(envelope-from <010001922211f762-16af0b01-d6b4-4e16-a73c-63bbc49d08b9-000000@amazonses.com>)
+	for <lorenz>; Tue, 24 Sep 2024 05:40:25 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id EE3CK6k08mYHShgAPvvapA
+	(envelope-from <010001922211f762-16af0b01-d6b4-4e16-a73c-63bbc49d08b9-000000@amazonses.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Tue, 24 Sep 2024 05:40:25 +0200
+Received: from a48-131.smtp-out.amazonses.com ([54.240.48.131]:37377)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <010001922211f762-16af0b01-d6b4-4e16-a73c-63bbc49d08b9-000000@amazonses.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98) id 1sswPW-00000001d3C-2Hzv
+	for lorenz@mpi-inf.mpg.de;
+	Tue, 24 Sep 2024 05:40:25 +0200
+X-Notes-Item: [BBBBBBBB]   ARC_NA  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  PHISHING  TO_DN_NONE  EXT_CSS  HAS_LIST_UNSUB  PRECEDENCE_BULK  MIME_GOOD  NEURAL_HAM  ONCE_RECEIVED  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  RCVD_TLS_ALL  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  DMARC_NA  RWL_MAILSPIKE_GOOD  GREYLIST  URI_COUNT_ODD  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [/] DKIM_VALID_EF DKIM_VALID DKIM_SIGNED BAYES_00 RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H3 RCVD_IN_MSPIKE_WL HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE LONG_IMG_URI T_KAM_HTML_FONT_INVALID ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1727148455;
+	h=Message-ID:Date:Subject:From:Reply-To:To:MIME-Version:Content-Type:List-Unsubscribe:Feedback-ID;
+	bh=r753rN76NNOdxDMsB1O+xxzAhM5afC9MOPfUf+x3tQg=;
+	b=MYXAEWLtH500TXZJwCScpFQkneZL6j+PtpYTLgUm/qhRGIk8sAHsiev4kHefKNKc
+	GqLo8HqZNx6PWTHaydC4gPk0oSJlqecd2ioW8T2/rLqcQ+8Q+w2INJVVVzaDY29ZxGl
+	jUdwkOPvR9Ys1jsftJywKZKzePjL5shQ5uHEvGY8=
+Message-ID: <010001922211f762-16af0b01-d6b4-4e16-a73c-63bbc49d08b9-000000@email.amazonses.com>
+Date: Tue, 24 Sep 2024 03:27:35 +0000
+Subject: 4th International Conference ICECMSN 2024 - Proceedings by Procedia
+ (Elsevier) Journal | 28-29 November 2024, Hindusthan Institute of Technology,
+ India
+From: "Intl.conf-HiTech" <conf-meeting@icecmsn.com>
+Reply-To: conf-meeting@icecmsn.com
+To: lorenz@mpi-inf.mpg.de
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1727148454_e91d7f203c6273858805ee30b870a8b2_=_"
+X-Acelle-Subscriber-Id: aa8fb3b120674
+X-Acelle-Sending-Server-Id: 66f22aeb6ef0c
+X-Acelle-Message-Id: 1727148454299373.66f231a692ce4@icecmsn.com
+X-Acelle-Customer-Id: 5f2288002eb13
+X-Acelle-Campaign-Id: 66f22aeb6ef0c
+Precedence: bulk
+List-Unsubscribe: <https://emailapp.tittu.in/c/aa8fb3b120674/unsubscribe/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t>
+Feedback-ID: ::1.us-east-1.VKrw06+QWDA9/Ge/389tn77WYHq55RmfPj4jz8xAyh0=:AmazonSES
+X-SES-Outgoing: 2024.09.24-54.240.48.131
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 8.6 (++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: ARC_NA(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: PHISHING(2.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: EXT_CSS(1.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PRECEDENCE_BULK(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: ONCE_RECEIVED(0.10)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: DMARC_NA(0.00)
+ Symbol: RWL_MAILSPIKE_GOOD(-0.10)
+ Symbol: GREYLIST(0.00)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(4.33)
+ Message-ID: 010001922211f762-16af0b01-d6b4-4e16-a73c-63bbc49d08b9-000000@email.amazonses.com
+X-RSPAMD-Bar: ++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [54.240.48.131 listed in list.dnswl.org]
+ * -0.0 RCVD_IN_MSPIKE_H3 RBL: Good reputation (+3)
+ *      [54.240.48.131 listed in wl.mailspike.net]
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.0 LONG_IMG_URI Image URI with very long path component - web bug?
+ *  0.0 T_KAM_HTML_FONT_INVALID Test for Invalidly Named or Formatted Colors
+ *       in HTML
+ -------------------------------------------------------------------------------
+ * -0.0 Total Score
+X-Spam-MPI-Level: [BBBBBBBB]   ARC_NA  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  PHISHING  TO_DN_NONE  EXT_CSS  HAS_LIST_UNSUB  PRECEDENCE_BULK  MIME_GOOD  NEURAL_HAM  ONCE_RECEIVED  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  RCVD_TLS_ALL  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  DMARC_NA  RWL_MAILSPIKE_GOOD  GREYLIST  URI_COUNT_ODD  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [/] DKIM_VALID_EF DKIM_VALID DKIM_SIGNED BAYES_00 RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H3 RCVD_IN_MSPIKE_WL HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE LONG_IMG_URI T_KAM_HTML_FONT_INVALID 
+X-MPI-Decontamination: 29E3A80474BF8AE4BA469AF63EAD07E614D77D5E
+X-TUID: atdC3O533JFg
+
+
+--_=_swift_1727148454_e91d7f203c6273858805ee30b870a8b2_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+ICECMSN 2024
+
+4th International Conference on Evolutionary Computing and 
+Mobile Sustainable Networks
+
+28 - 29 November 2024
+
+Organized by
+
+Coimbatore, 
+India
+
+We are pleased to invite you to attend the 4th International 
+Conference on Evolutionary Computing and Mobile Sustainable Networks (ICECMSN 
+2024), an international conference focusing on all computing and 
+communication technologies. This event will be held on 28-29 November 2024 at 
+Hindusthan Institute of Technology (HiTech) Campus, Coimbatore, India (Both 
+physically and virtually). 4th ICECMSN brings together leading researchers, 
+industry professionals, and policymakers from around the globe to discuss 
+cutting-edge research advancements.
+
+Publishing History:
+
+[2023](https://emailapp.tittu.in/p/aHR0cHM6Ly93d3cuc2NpZW5jZWRpcmVjdC5jb20vam91cm5hbC9wcm9jZWRpYS1jb21wdXRlci1zY2llbmNlL3ZvbC8yMzAvc3VwcGwvQw/click/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t)
+
+[2021](https://emailapp.tittu.in/p/aHR0cHM6Ly9saW5rLnNwcmluZ2VyLmNvbS9ib29rLzEwLjEwMDcvOTc4LTk4MS0xNi05NjA1LTM/click/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t)
+
+[2020](https://emailapp.tittu.in/p/aHR0cHM6Ly9saW5rLnNwcmluZ2VyLmNvbS9ib29rLzEwLjEwMDcvOTc4LTk4MS0xNS01MjU4LTg/click/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t)
+
+
+For more information and to submit your abstract, please visit our 
+conference website:
+
+
+[www.icecmsn.com](https://emailapp.tittu.in/p/aHR0cHM6Ly9pY2VjbXNuLmNvbS8yMDI0Lw/click/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t)
+
+
+We look forward to receiving your research article and welcoming you to the 
+conference!
+
+Sincerely,4th ICECMSN 2024 Organizing Committee
+
+[This is a 
+tracking pixel]
+
+--_=_swift_1727148454_e91d7f203c6273858805ee30b870a8b2_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html><html lang="en" 
+style='box-sizing:border-box;--blue:#007bff;--indigo:#6610f2;--purple:#6f42c1;--pink:#e83e8c;--red:#dc3545;--orange:#fd7e14;--yellow:#ffc107;--green:#28a745;--teal:#20c997;--cyan:#17a2b8;--white:#fff;--gray:#6c757d;--gray-dark:#343a40;--primary:#007bff;--secondary:#6c757d;--success:#28a745;--info:#17a2b8;--warning:#ffc107;--danger:#dc3545;--light:#f8f9fa;--dark:#343a40;--breakpoint-xs:0;--breakpoint-sm:576px;--breakpoint-md:768px;--breakpoint-lg:992px;--breakpoint-xl:1200px;--font-family-sans-serif:-apple-system,BlinkMacSystemFont,"Segoe 
+UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color 
+Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color 
+Emoji";--font-family-monospace:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation 
+Mono","Courier 
+New",monospace;font-family:sans-serif;line-height:1.15;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent'><head 
+style="box-sizing:border-box">
+    <meta http-equiv="Content-Type" 
+content="text/html; charset=UTF-8" style="box-sizing:border-box">
+    <meta 
+name="viewport" content="width=device-width, initial-scale=1, 
+shrink-to-fit=no" style="box-sizing:border-box">
+    <meta name="description" 
+content="" style="box-sizing:border-box">
+    <meta name="author" 
+content="Mark Otto, Jacob Thornton, and Bootstrap contributors" 
+style="box-sizing:border-box">
+    <meta name="generator" 
+content="AcelleSystemLayouts" style="box-sizing:border-box">
+    
+
+    <link 
+href="https://emailapp.tittu.in/assets/YXBwL2N1c3RvbWVycy81ZjIyODgwMDJlYjEzL2hvbWUvdGVtcGxhdGVzLzY2ZjIyYjBjZWZjYzcvY3Nz/bootstrap.min.css" 
+rel="stylesheet" style="box-sizing:border-box">
+    <link 
+href="https://emailapp.tittu.in/assets/YXBwL2N1c3RvbWVycy81ZjIyODgwMDJlYjEzL2hvbWUvdGVtcGxhdGVzLzY2ZjIyYjBjZWZjYzcvY3Nz/custom.css" 
+rel="stylesheet" style="box-sizing:border-box">
+  <link 
+href="https://fonts.googleapis.com/icon?family=Material+Icons" 
+rel="stylesheet" style="box-sizing:border-box"><link 
+href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" 
+rel="stylesheet" style="box-sizing:border-box">
+                
+            
+<link rel="stylesheet" type="text/css" id="u0" 
+href="https://emailapp.tittu.in/builder/iframe/tinymce/skins/ui/oxide-dark/skin.min.css" 
+style="box-sizing:border-box"><link rel="stylesheet" type="text/css" id="u1" 
+href="https://emailapp.tittu.in/builder/iframe/tinymce/skins/ui/oxide-dark/content.inline.min.css" 
+style="box-sizing:border-box"><style type="text/css" 
+style="box-sizing:border-box">.lf-progress {
+  -webkit-appearance: none;
+  
+-moz-apperance: none;
+  width: 100%;
+  /* margin: 0 10px; */
+  height: 4px;
+  
+border-radius: 3px;
+  cursor: pointer;
+}
+.lf-progress:focus {
+  outline: 
+none;
+  border: none;
+}
+.lf-progress::-moz-range-track {
+  cursor: pointer;
+  
+background: none;
+  border: none;
+  outline: none;
+}
+
+.lf-progress::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  
+height: 13px;
+  width: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: 
+#0fccce;
+  cursor: pointer;
+}
+.lf-progress::-moz-range-thumb {
+  
+-moz-appearance: none !important;
+  height: 13px;
+  width: 13px;
+  border: 0;
+
+  border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+
+.lf-progress::-ms-track {
+  width: 100%;
+  height: 3px;
+  cursor: pointer;
+  
+background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+.lf-progress::-ms-fill-lower {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.lf-progress::-ms-fill-upper {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.lf-progress::-ms-thumb {
+  border: 0;
+  height: 15px;
+  width: 15px;
+  
+border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+
+.lf-progress:focus::-ms-fill-lower {
+  background: #ccc;
+}
+
+.lf-progress:focus::-ms-fill-upper {
+  background: #ccc;
+}
+
+.lf-player-container :focus {
+  outline: 0;
+}
+.lf-popover {
+  position: 
+relative;
+}
+
+.lf-popover-content {
+  display: inline-block;
+  position: 
+absolute;
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, 
+-10px);
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+  transition: all 0.3s 
+cubic-bezier(0.75, -0.02, 0.2, 0.97);
+}
+
+.lf-popover-content.hidden {
+  
+opacity: 0;
+  visibility: hidden;
+  transform: translate(0, 0px);
+}
+
+
+.lf-player-btn-container {
+  display: flex;
+  align-items: center;
+}
+
+.lf-player-btn {
+  cursor: pointer;
+  fill: #999;
+  width: 14px;
+}
+
+
+.lf-player-btn.active {
+  fill: #555;
+}
+
+.lf-popover {
+  position: relative;
+
+}
+
+.lf-popover-content {
+  display: inline-block;
+  position: absolute;
+  
+background-color: #ffffff;
+  opacity: 1;
+
+  transform: translate(0, -10px);
+  
+box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+  transition: all 0.3s 
+cubic-bezier(0.75, -0.02, 0.2, 0.97);
+  padding: 10px;
+}
+
+
+.lf-popover-content.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: 
+translate(0, 0px);
+}
+
+.lf-arrow {
+  position: absolute;
+  z-index: -1;
+  
+content: '';
+  bottom: -9px;
+  border-style: solid;
+  border-width: 10px 10px 
+0px 10px;
+}
+
+.lf-left-align,
+.lf-left-align .lfarrow {
+  left: 0;
+  right: 
+unset;
+}
+
+.lf-right-align,
+.lf-right-align .lf-arrow {
+  right: 0;
+  left: 
+unset;
+}
+
+.lf-text-input {
+  border: 1px #ccc solid;
+  border-radius: 5px;
+  
+padding: 3px;
+  width: 60px;
+  margin: 0;
+}
+
+.lf-color-picker {
+  display: 
+flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 
+90px;
+}
+
+.lf-color-selectors {
+  display: flex;
+  flex-direction: column;
+  
+justify-content: space-between;
+}
+
+.lf-color-component {
+  display: flex;
+  
+flex-direction: row;
+  font-size: 12px;
+  align-items: center;
+  
+justify-content: center;
+}
+
+.lf-color-component strong {
+  width: 40px;
+}
+
+
+.lf-color-component input[type='range'] {
+  margin: 0 0 0 10px;
+}
+
+
+.lf-color-component input[type='number'] {
+  width: 50px;
+  margin: 0 0 0 
+10px;
+}
+
+.lf-color-preview {
+  font-size: 12px;
+  display: flex;
+  
+flex-direction: column;
+  align-items: center;
+  justify-content: 
+space-between;
+  padding-left: 5px;
+}
+
+.lf-preview {
+  height: 60px;
+  width: 
+60px;
+}
+
+.lf-popover-snapshot {
+  width: 150px;
+}
+.lf-popover-snapshot h5 {
+  
+margin: 5px 0 10px 0;
+  font-size: 0.75rem;
+}
+.lf-popover-snapshot a {
+  
+display: block;
+  text-decoration: none;
+}
+.lf-popover-snapshot a:before {
+  
+content: '&#10620;';
+  margin-right: 5px;
+}
+.lf-popover-snapshot .lf-note {
+  
+display: block;
+  margin-top: 10px;
+  color: #999;
+}
+.lf-player-controls > 
+div {
+  margin-right: 5px;
+  margin-left: 5px;
+}
+.lf-player-controls > 
+div:first-child {
+  margin-left: 0px;
+}
+.lf-player-controls > div:last-child 
+{
+  margin-right: 0px;
+}
+</style><link 
+href="https://fonts.googleapis.com/icon?family=Material+Icons" 
+rel="stylesheet" style="box-sizing:border-box"><link 
+href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" 
+rel="stylesheet" style="box-sizing:border-box">
+                
+            
+<link rel="stylesheet" type="text/css" id="u0" 
+href="https://emailapp.tittu.in/builder/iframe/tinymce/skins/ui/oxide-dark/skin.min.css" 
+style="box-sizing:border-box"><link rel="stylesheet" type="text/css" id="u1" 
+href="https://emailapp.tittu.in/builder/iframe/tinymce/skins/ui/oxide-dark/content.inline.min.css" 
+style="box-sizing:border-box"><style type="text/css" 
+style="box-sizing:border-box">.lf-progress {
+  -webkit-appearance: none;
+  
+-moz-apperance: none;
+  width: 100%;
+  /* margin: 0 10px; */
+  height: 4px;
+  
+border-radius: 3px;
+  cursor: pointer;
+}
+.lf-progress:focus {
+  outline: 
+none;
+  border: none;
+}
+.lf-progress::-moz-range-track {
+  cursor: pointer;
+  
+background: none;
+  border: none;
+  outline: none;
+}
+
+.lf-progress::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  
+height: 13px;
+  width: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: 
+#0fccce;
+  cursor: pointer;
+}
+.lf-progress::-moz-range-thumb {
+  
+-moz-appearance: none !important;
+  height: 13px;
+  width: 13px;
+  border: 0;
+
+  border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+
+.lf-progress::-ms-track {
+  width: 100%;
+  height: 3px;
+  cursor: pointer;
+  
+background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+.lf-progress::-ms-fill-lower {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.lf-progress::-ms-fill-upper {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.lf-progress::-ms-thumb {
+  border: 0;
+  height: 15px;
+  width: 15px;
+  
+border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+
+.lf-progress:focus::-ms-fill-lower {
+  background: #ccc;
+}
+
+.lf-progress:focus::-ms-fill-upper {
+  background: #ccc;
+}
+
+.lf-player-container :focus {
+  outline: 0;
+}
+.lf-popover {
+  position: 
+relative;
+}
+
+.lf-popover-content {
+  display: inline-block;
+  position: 
+absolute;
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, 
+-10px);
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+  transition: all 0.3s 
+cubic-bezier(0.75, -0.02, 0.2, 0.97);
+}
+
+.lf-popover-content.hidden {
+  
+opacity: 0;
+  visibility: hidden;
+  transform: translate(0, 0px);
+}
+
+
+.lf-player-btn-container {
+  display: flex;
+  align-items: center;
+}
+
+.lf-player-btn {
+  cursor: pointer;
+  fill: #999;
+  width: 14px;
+}
+
+
+.lf-player-btn.active {
+  fill: #555;
+}
+
+.lf-popover {
+  position: relative;
+
+}
+
+.lf-popover-content {
+  display: inline-block;
+  position: absolute;
+  
+background-color: #ffffff;
+  opacity: 1;
+
+  transform: translate(0, -10px);
+  
+box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+  transition: all 0.3s 
+cubic-bezier(0.75, -0.02, 0.2, 0.97);
+  padding: 10px;
+}
+
+
+.lf-popover-content.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: 
+translate(0, 0px);
+}
+
+.lf-arrow {
+  position: absolute;
+  z-index: -1;
+  
+content: '';
+  bottom: -9px;
+  border-style: solid;
+  border-width: 10px 10px 
+0px 10px;
+}
+
+.lf-left-align,
+.lf-left-align .lfarrow {
+  left: 0;
+  right: 
+unset;
+}
+
+.lf-right-align,
+.lf-right-align .lf-arrow {
+  right: 0;
+  left: 
+unset;
+}
+
+.lf-text-input {
+  border: 1px #ccc solid;
+  border-radius: 5px;
+  
+padding: 3px;
+  width: 60px;
+  margin: 0;
+}
+
+.lf-color-picker {
+  display: 
+flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 
+90px;
+}
+
+.lf-color-selectors {
+  display: flex;
+  flex-direction: column;
+  
+justify-content: space-between;
+}
+
+.lf-color-component {
+  display: flex;
+  
+flex-direction: row;
+  font-size: 12px;
+  align-items: center;
+  
+justify-content: center;
+}
+
+.lf-color-component strong {
+  width: 40px;
+}
+
+
+.lf-color-component input[type='range'] {
+  margin: 0 0 0 10px;
+}
+
+
+.lf-color-component input[type='number'] {
+  width: 50px;
+  margin: 0 0 0 
+10px;
+}
+
+.lf-color-preview {
+  font-size: 12px;
+  display: flex;
+  
+flex-direction: column;
+  align-items: center;
+  justify-content: 
+space-between;
+  padding-left: 5px;
+}
+
+.lf-preview {
+  height: 60px;
+  width: 
+60px;
+}
+
+.lf-popover-snapshot {
+  width: 150px;
+}
+.lf-popover-snapshot h5 {
+  
+margin: 5px 0 10px 0;
+  font-size: 0.75rem;
+}
+.lf-popover-snapshot a {
+  
+display: block;
+  text-decoration: none;
+}
+.lf-popover-snapshot a:before {
+  
+content: '&#10620;';
+  margin-right: 5px;
+}
+.lf-popover-snapshot .lf-note {
+  
+display: block;
+  margin-top: 10px;
+  color: #999;
+}
+.lf-player-controls > 
+div {
+  margin-right: 5px;
+  margin-left: 5px;
+}
+.lf-player-controls > 
+div:first-child {
+  margin-left: 0px;
+}
+.lf-player-controls > div:last-child 
+{
+  margin-right: 0px;
+}
+</style><link 
+href="https://fonts.googleapis.com/icon?family=Material+Icons" 
+rel="stylesheet" style="box-sizing:border-box"><link 
+href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" 
+rel="stylesheet" style="box-sizing:border-box">
+                
+            
+</head>
+  <body class="builderjs-layout" spellcheck="false" 
+style="box-sizing:border-box;margin:0;font-family: Roboto, Arial, Helvetica, 
+Verdana;font-size: 17px;font-weight:400;line-height: 
+1.8;color:#212529;text-align:left;background-color:#fff">    
+    <div 
+builder-element="PageElement" class="" style="box-sizing:border-box"><div 
+builder-element="BlockElement" style="padding-top: 15px;padding-bottom: 
+0px;opacity: 1;box-sizing:border-box" class="">
+                    <div 
+class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <p builder-element="" builder-inline-edit="" 
+id="mce_0" style="position: relative;text-align: 
+right;box-sizing:border-box;margin-top:0;margin-bottom:1rem" 
+spellcheck="false" class=""><span style="font-family: 'book antiqua', 
+palatino, serif;color: #e67e23;font-size: 24pt;box-sizing:border-box"><strong 
+style="box-sizing:border-box;font-weight:bolder">ICECMSN 
+2024</strong></span></p></div>
+                </div><div 
+builder-element="BlockElement" style="padding-top: 0px;padding-bottom: 
+0px;opacity: 1;text-align: left;box-sizing:border-box" class="">
+             
+       <div class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <table width="100%" 
+style="box-sizing:border-box;border-collapse:collapse">
+            <tbody 
+style="box-sizing:border-box"><tr style="box-sizing:border-box">
+             
+   <td class="text-left" 
+style="text-align:left!important;box-sizing:border-box">
+                <img 
+builder-element="" 
+src="https://emailapp.tittu.in/assets/YXBwL2N1c3RvbWVycy81ZjIyODgwMDJlYjEzL2hvbWUvdGVtcGxhdGVzLzY2ZjIyYjBjZWZjYzc/ICECMSN_logo.png" 
+width="200px" class="image-after-change" style="width: 200px;height: 
+auto;box-sizing:border-box;vertical-align:middle;border-style:none">
+         
+       </td>
+                <td class="text-right pr-2" 
+style="box-sizing:border-box;padding-right:.5rem!important;text-align:right!important">
+
+                <a builder-element="" builder-inline-edit="" href="" 
+style="color: rgb(51, 51, 51);position: 
+relative;box-sizing:border-box;text-decoration:none;background-color:transparent" 
+id="mce_7" spellcheck="false" class=""><span style="font-size: 
+18pt;box-sizing:border-box"><strong 
+style="box-sizing:border-box;font-weight:bolder"><span style="font-family: 
+'book antiqua', palatino, serif;box-sizing:border-box">4th International 
+Conference on Evolutionary Computing and Mobile Sustainable 
+Networks</span></strong></span></a>
+                </td>
+            </tr>
+  
+      </tbody></table></div>
+                </div><div 
+builder-element="BlockElement" style="padding-top: 0px;padding-bottom: 
+0px;opacity: 1;box-sizing:border-box" class="">
+                    <div 
+class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <p builder-element="" builder-inline-edit="" 
+id="mce_8" style="position: relative;text-align: 
+center;box-sizing:border-box;margin-top:0;margin-bottom:1rem" 
+spellcheck="false" class=""><span style="font-size: 14pt;color: 
+#ba372a;box-sizing:border-box"><strong 
+style="box-sizing:border-box;font-weight:bolder"><span style="font-family: 
+'book antiqua', palatino, serif;box-sizing:border-box">28 - 29 November 
+2024</span></strong></span></p></div>
+                </div><div 
+builder-element="BlockElement" style="padding-top: 0px;padding-bottom: 
+0px;opacity: 1;text-align: center;box-sizing:border-box" class="">
+           
+         <div class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <p builder-element="" builder-inline-edit="" 
+id="mce_9" style="position: 
+relative;box-sizing:border-box;margin-top:0;margin-bottom:1rem" 
+spellcheck="false" class=""><span style="color: 
+#0e5b2a;box-sizing:border-box"><strong 
+style="box-sizing:border-box;font-weight:bolder"><span style="font-family: 
+'book antiqua', palatino, serif;box-sizing:border-box">Organized 
+by</span></strong></span></p></div>
+                </div><div 
+builder-element="BlockElement" style="padding-top: 0px;padding-bottom: 
+0px;opacity: 1;box-sizing:border-box" class="">
+                    <div 
+class="container" style="text-align: 
+center;box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <img id="nAWJp" builder-element="" 
+class="image-after-change" 
+src="https://emailapp.tittu.in/assets/YXBwL2N1c3RvbWVycy81ZjIyODgwMDJlYjEzL2hvbWUvdGVtcGxhdGVzLzY2ZjIyYjBjZWZjYzc/hitech.jpg" 
+style="width: 38%;height: 
+auto;box-sizing:border-box;vertical-align:middle;border-style:none"></div>
+   
+             </div><div builder-element="BlockElement" style="padding-top: 
+0px;padding-bottom: 0px;opacity: 1;text-align: center;box-sizing:border-box" 
+class="">
+                    <div class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <p builder-element="" builder-inline-edit="" 
+id="mce_10" style="position: 
+relative;box-sizing:border-box;margin-top:0;margin-bottom:1rem" 
+spellcheck="false" class=""><span style="font-family: 'book antiqua', 
+palatino, serif;font-size: 12pt;box-sizing:border-box">Coimbatore, 
+India</span></p></div>
+                </div><div 
+builder-element="BlockElement" style="padding-top: 0px;padding-bottom: 
+0px;opacity: 1;box-sizing:border-box" class="">
+                    <div 
+class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <p builder-element="" builder-inline-edit="" 
+id="mce_16" style="position: 
+relative;box-sizing:border-box;margin-top:0;margin-bottom:1rem" 
+spellcheck="false" class=""><span style="font-family: verdana, geneva, 
+sans-serif;font-size: 10pt;display: block;text-align: 
+justify;box-sizing:border-box"><span style="font-family: verdana, geneva, 
+sans-serif;box-sizing:border-box"><span style="font-size: 
+10pt;box-sizing:border-box">We are pleased to invite you to attend the 
+</span></span><span style="font-family: verdana, geneva, 
+sans-serif;box-sizing:border-box"><span style="font-size: 
+13.3333px;box-sizing:border-box"><b 
+style="box-sizing:border-box;font-weight:bolder">4th International Conference 
+on Evolutionary Computing and Mobile Sustainable Networks (ICECMSN 
+2024)</b></span></span><span style="font-family: verdana, geneva, 
+sans-serif;box-sizing:border-box"><span style="font-size: 
+10pt;box-sizing:border-box">, an international conference focusing on all 
+computing and communication technologies. This event will be held on <strong 
+style="box-sizing:border-box;font-weight:bolder">28-29 November 2024 
+</strong></span></span><span style="font-family: verdana, geneva, 
+sans-serif;box-sizing:border-box"><span style="font-size: 
+10pt;box-sizing:border-box">at <b 
+style="box-sizing:border-box;font-weight:bolder">Hindusthan Institute of 
+Technology (HiTech) Campus, Coimbatore, India</b></span></span><span 
+style="font-family: verdana, geneva, sans-serif;box-sizing:border-box"><span 
+style="font-size: 10pt;box-sizing:border-box"> <span style="color: 
+#0018ff;box-sizing:border-box">(Both physically and virtually)</span>. 4th 
+ICECMSN  brings together leading researchers, industry professionals, and 
+policymakers from around the globe to discuss cutting-edge research 
+advancements.</span></span></span></p></div>
+                </div><div 
+builder-element="BlockElement" style="padding-top: 0px;padding-bottom: 
+0px;opacity: 1;box-sizing:border-box" class="">
+                    <div 
+class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <div id="gOCJ6" 
+builder-element="CellContainerElement" style="display: flex;flex-wrap: 
+wrap;box-sizing:border-box" data-layout="3-7">
+                <div 
+style="width: 33.333333%;box-sizing:border-box" 
+builder-element="CellElement"><div builder-element="BlockElement" 
+style="padding-top: 15px;padding-bottom: 15px;opacity: 
+1;box-sizing:border-box" class="">
+                    <div class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px;padding: 0">
+                    <div style="box-sizing:border-box">
+   
+         <div class="text-center" 
+style="box-sizing:border-box;text-align:center!important">
+                
+  
+          </div>
+            
+            <p builder-element="" 
+builder-inline-edit="" id="mce_13" style="position: 
+relative;box-sizing:border-box;margin-top:0;margin-bottom:1rem" 
+spellcheck="false" class=""><strong 
+style="box-sizing:border-box;font-weight:bolder"><span style="font-family: 
+'book antiqua', palatino, serif;box-sizing:border-box">Publishing 
+History:</span></strong><br style="box-sizing:border-box"><span 
+style="text-decoration: underline;box-sizing:border-box"><a 
+href="https://emailapp.tittu.in/p/aHR0cHM6Ly93d3cuc2NpZW5jZWRpcmVjdC5jb20vam91cm5hbC9wcm9jZWRpYS1jb21wdXRlci1zY2llbmNlL3ZvbC8yMzAvc3VwcGwvQw/click/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t" 
+target="_blank" rel="noopener" style="box-sizing:border-box;color: 
+#136bf5;text-decoration:none;background-color:transparent"><span 
+style="font-family: 'book antiqua', palatino, 
+serif;box-sizing:border-box">2023</span></a></span><br 
+style="box-sizing:border-box"><a 
+href="https://emailapp.tittu.in/p/aHR0cHM6Ly9saW5rLnNwcmluZ2VyLmNvbS9ib29rLzEwLjEwMDcvOTc4LTk4MS0xNi05NjA1LTM/click/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t" 
+target="_blank" rel="noopener" style="box-sizing:border-box;color: 
+#136bf5;text-decoration:none;background-color:transparent"><span 
+style="text-decoration: underline;box-sizing:border-box"><span 
+style="font-family: 'book antiqua', palatino, 
+serif;box-sizing:border-box">2021</span></span></a><br 
+style="box-sizing:border-box"><a 
+href="https://emailapp.tittu.in/p/aHR0cHM6Ly9saW5rLnNwcmluZ2VyLmNvbS9ib29rLzEwLjEwMDcvOTc4LTk4MS0xNS01MjU4LTg/click/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t" 
+target="_blank" rel="noopener" style="box-sizing:border-box;color: 
+#136bf5;text-decoration:none;background-color:transparent"><span 
+style="text-decoration: underline;box-sizing:border-box"><span 
+style="font-family: 'book antiqua', palatino, 
+serif;box-sizing:border-box">2020</span></span></a></p>
+        </div></div>
+ 
+               </div></div>
+                <div style="width: 
+66.666667%;box-sizing:border-box" builder-element="CellElement"><div 
+builder-element="BlockElement" style="padding-top: 15px;padding-bottom: 
+15px;opacity: 1;box-sizing:border-box" class="">
+                    <div 
+class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px;padding: 0">
+                    <div style="box-sizing:border-box">
+   
+         <div class="text-center" 
+style="box-sizing:border-box;text-align:center!important">
+                
+<img builder-element="" class="image-after-change" 
+src="https://emailapp.tittu.in/assets/YXBwL2N1c3RvbWVycy81ZjIyODgwMDJlYjEzL2hvbWUvdGVtcGxhdGVzLzY2ZjIyYjBjZWZjYzc/Procedia_1.jpg" 
+width="100%" 
+style="box-sizing:border-box;vertical-align:middle;border-style:none">
+       
+     </div>
+            
+            
+        </div></div>
+                
+</div></div>
+            </div></div>
+                </div><div 
+builder-element="BlockElement" style="padding-top: 0px;padding-bottom: 
+0px;opacity: 1;box-sizing:border-box" class="">
+                    <div 
+class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <div style="box-sizing:border-box">
+            
+<div class="text-center" 
+style="box-sizing:border-box;text-align:center!important">
+                
+<img builder-element="" class="image-after-change" 
+src="https://emailapp.tittu.in/assets/YXBwL2N1c3RvbWVycy81ZjIyODgwMDJlYjEzL2hvbWUvdGVtcGxhdGVzLzY2ZjIyYjBjZWZjYzc/Submission_Open.png" 
+width="100%" style="width: 40%;height: 
+auto;box-sizing:border-box;vertical-align:middle;border-style:none">
+         
+   </div>
+            
+            <p builder-element="" 
+builder-inline-edit="" id="mce_19" style="position: 
+relative;box-sizing:border-box;margin-top:0;margin-bottom:1rem" 
+spellcheck="false" class=""><strong 
+style="box-sizing:border-box;font-weight:bolder"><span style="font-family: 
+verdana, geneva, sans-serif;font-size: 12pt;display: block;text-align: 
+center;box-sizing:border-box">For more information and to submit your 
+abstract, please visit our conference website:</span></strong></p>
+        
+</div></div>
+                </div><div builder-element="BlockElement" 
+style="padding-top: 0px;padding-bottom: 0px;opacity: 1;box-sizing:border-box" 
+class="">
+                    <div class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <div class="text-center" 
+style="box-sizing:border-box;text-align:center!important">
+            <a 
+builder-element="ButtonElement" data-style="style_1" builder-inline-edit="" 
+class="btn btn-primary btn-lg mr-2" style="display: inline-block;font-weight: 
+400;color: rgb(255, 255, 255);text-align: center;vertical-align: 
+middle;user-select: none;border: 1px solid rgb(222, 226, 193);padding: 
+0.375rem 0.75rem;font-size: 1rem;line-height: 1.5;border-radius: 
+0.25rem;transition: color 0.15s ease-in-out 0s, background-color 0.15s 
+ease-in-out 0s, border-color 0.15s ease-in-out 0s, box-shadow 0.15s 
+ease-in-out 0s;background-color: rgb(217, 221, 187);position: 
+relative;-webkit-appearance:button;box-sizing:border-box;cursor:pointer;text-decoration:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;border-color:#007bff;margin-right:.5rem!important" 
+id="mce_20" spellcheck="false" 
+href="https://emailapp.tittu.in/p/aHR0cHM6Ly9pY2VjbXNuLmNvbS8yMDI0Lw/click/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t" 
+type="submit"><span style="color: #0018ff;font-size: 
+14pt;box-sizing:border-box"><strong 
+style="box-sizing:border-box;font-weight:bolder">www.icecmsn.com</strong></span></a>
+
+        </div></div>
+                </div><div 
+builder-element="BlockElement" style="padding-top: 0px;padding-bottom: 
+0px;opacity: 1;box-sizing:border-box" class="">
+                    <div 
+class="container" 
+style="box-sizing:border-box;width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;max-width: 
+760px">
+                    <p builder-element="" builder-inline-edit="" 
+id="mce_0" style="position: relative;font-size: 
+14px;box-sizing:border-box;margin-top:0;margin-bottom:1rem" 
+spellcheck="false" class=""><span style="font-size: 
+10pt;box-sizing:border-box"><span style="font-family: verdana, geneva, 
+sans-serif;box-sizing:border-box">We look forward to receiving your research 
+article and welcoming you to the conference!<br 
+style="box-sizing:border-box"><br style="box-sizing:border-box"></span><span 
+style="font-family: verdana, geneva, 
+sans-serif;box-sizing:border-box">Sincerely,<br 
+style="box-sizing:border-box"></span><span style="font-family: verdana, 
+geneva, sans-serif;box-sizing:border-box">4th ICECMSN 2024 Organizing 
+Committee</span></span></p></div>
+                </div></div>
+  
+<img 
+alt="This is a tracking pixel" 
+src="https://emailapp.tittu.in/p/MTcyNzE0ODQ1NDI5OTM3My42NmYyMzFhNjkyY2U0QGljZWNtc24uY29t/open" 
+width="0" height="0" style="visibility:hidden"></body></html>
+
+--_=_swift_1727148454_e91d7f203c6273858805ee30b870a8b2_=_--

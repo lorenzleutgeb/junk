@@ -1,0 +1,440 @@
+Return-Path: <010e01a1be71784d-4715d658-7d13-423d-a3c9-b587ad81dbb6-000000@mail.natha.co.id>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id mOHVBfxD8Wp7nAAAvAYmHA
+	(envelope-from <010e01a1be71784d-4715d658-7d13-423d-a3c9-b587ad81dbb6-000000@mail.natha.co.id>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Mon, 09 Nov 2026 04:54:36 +0100
+X-Envelope-To: said@htlwienwest-alumni.at
+Received: from e232-4.smtp-out.ap-southeast-1.amazonses.com (23.251.232.4)
+	by mizu1.migadu.com with ESMTPS id 93f4e769d795d61f;
+	Mon, 09 Nov 2026 03:54:36 +0000
+X-Mizu-Trace-ID: 93f4e769d795d61f
+X-Migadu-Spam-Score: -2.78
+X-Migadu-Flow: FLOW_IN
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1794196471;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=W48RswLFKOvj6T/NksHCL7YckToPDl1fZ+olYt1jGNg=;
+	b=j/G2qoK3TWYmrUe4m8rSeVFjBt27kxNKSm+KQII1cAhYABn3lvcB+Jobzcc1vaeJ/8fP8e
+	CvURYD6XSrkxdhTcyW7QvnCQ5tlkksXs8lF8EZr0v6Nri7kh15ynFeFj+dLagIQNdS1X/7
+	CIWvLPpzUsrC8Ym6kZBJpo4ZKCTWCj5liu3YSBbqEwrUhrYGhRFOHnVfZr6WVoxgwo5l6f
+	uOcZa462ZWaE5qI+b7KPMQ0kwZGC34G5U6LaIoxm2n/FhMp52rWJwfPyAf+RJFgS2m5PDW
+	CWficyd4sZZBt6O+cmweUN8LRR32E5a1LXz7fJtnggIHe7a/FZgmlTt+bNl9uA==
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=natha.co.id header.s=nabqnir7hebrqjkk4hm5it6lzi2fwlco header.b=ExJDmCaE;
+	dkim=pass header.d=amazonses.com header.s=33l4t57s6hxgsng3hsnbfahbdkoubkgb header.b="GwNg7R/e";
+	dkim=none ("invalid DKIM record") header.d=natha.co.id header.s=default header.b=AA+VbG4O;
+	spf=pass (mx13.migadu.com: domain of 010e01a1be71784d-4715d658-7d13-423d-a3c9-b587ad81dbb6-000000@mail.natha.co.id designates 23.251.232.4 as permitted sender) smtp.mailfrom=010e01a1be71784d-4715d658-7d13-423d-a3c9-b587ad81dbb6-000000@mail.natha.co.id;
+	dmarc=pass (policy=none) header.from=natha.co.id
+X-Migadu-Queue-Id: 93f4e769d795d61f
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1794196471; a=rsa-sha256;
+	cv=none;
+	b=JSO4wnBukeeRMOcamtwvLem3/tjdXR8rNpKyuR6Oc/3TUuTAIfDQsrvocTpon2jb+PZxjN
+	eTGv5jSy9nyFLgA2gbDMqQAIadz9wnWl/m/yFvJHojqCK/rV56ykFBt4XFgPwR4zHvC3cP
+	kiCztstm2WTW7Me93QSpdvnWq1W/I4vqkZ2EpWvfe+4rTVtnBdTkRMG5FZjEAEscbJ4Clm
+	FI+3k3/5OlnXoX+8YtQ30Q4q+qaI9jLRuV80nWlniLIgwpua1cvIdRHj9Fmd1e7KcGgm1o
+	OeXFMlfn5ExO3l95xkflOi9HxyRwYtNkL4Ixwxluo+GTCFsMdi2Wpdq7EMk7dQ==
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=natha.co.id header.s=nabqnir7hebrqjkk4hm5it6lzi2fwlco header.b=ExJDmCaE;
+	dkim=pass header.d=amazonses.com header.s=33l4t57s6hxgsng3hsnbfahbdkoubkgb header.b="GwNg7R/e";
+	dkim=none ("invalid DKIM record") header.d=natha.co.id header.s=default header.b=AA+VbG4O;
+	spf=pass (mx13.migadu.com: domain of 010e01a1be71784d-4715d658-7d13-423d-a3c9-b587ad81dbb6-000000@mail.natha.co.id designates 23.251.232.4 as permitted sender) smtp.mailfrom=010e01a1be71784d-4715d658-7d13-423d-a3c9-b587ad81dbb6-000000@mail.natha.co.id;
+	dmarc=pass (policy=none) header.from=natha.co.id
+X-Spam-Score: -2.78
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=nabqnir7hebrqjkk4hm5it6lzi2fwlco; d=natha.co.id; t=1794196470;
+	h=Message-ID:From:To:Subject:Date:MIME-Version:Content-Type;
+	bh=zXr86wSQIfAHW95f5UbkonSZjUfyO4eAmeNtdPIHgyE=;
+	b=ExJDmCaE7GWTEuPVjsQ2SLL1Ljpau9aJc4vNi5fr2nYA5Hgv43c4+wEb0nxgYIgU
+	hTW7185lQ3burvEkbGr7b2zffd4KJX3rNr244/F2g1PHAfX1qDZLYeMMZd8S5Pw7Tk7
+	qEyEviP8KAE6FSY6e9NMdMdS89tgJhfvCxVX20Ts=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=33l4t57s6hxgsng3hsnbfahbdkoubkgb; d=amazonses.com; t=1794196470;
+	h=Message-ID:From:To:Subject:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=zXr86wSQIfAHW95f5UbkonSZjUfyO4eAmeNtdPIHgyE=;
+	b=GwNg7R/e7mNTC4MbVTM5uwpiEqLxYDD0K2a3aMNjj2ZNTmXMSMLJ5Mlw8skIC49D
+	HWeX+TOLlrrRfhP+wGUne9B7zdb9SZ7sTZH21Ko0J129ut6Ob6q2vT1gYTyPKE9yYo/
+	OJu3uYTfKKzkLeaYPBAfluwvXI0yj0hZWDnB8SGE=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=natha.co.id;
+	s=default; t=1794196469;
+	bh=W48RswLFKOvj6T/NksHCL7YckToPDl1fZ+olYt1jGNg=; h=From:To:Subject;
+	b=AA+VbG4Oi5pNkTBqNlsSu8bPEKhOZ0/E1MxezhGApNIMCNNwPAhQ7K6hVkIjNkwXG
+	 ff6xTfGqDM91F1wKmXAXKQj037CRy001QQG9ghang/A7DEXVPx5odt+aBlba8VgqUz
+	 pYsl2EbipeB64uo9aI9DfkE9/1cIIvGGdfCwn7cVg+38j/BZuNN4gxvg39VN51phpj
+	 yAyQ1L341Ft+Ylqcsz94uO2ON2n/23FPnS6VfoyTOeJAybeQKu78le3cAo37q66B3I
+	 JT//Msov+2BFlqBnjcuUAcSKSPViGV2ewBUrE93JBM7XasQrjxzX52zlaR379QmM3R
+	 8Q9HxoaqglXSg==
+Authentication-Results: plesk.josano.co.id;
+        spf=pass (sender IP is 170.79.52.125) smtp.mailfrom=admin@natha.co.id smtp.helo=217.60.241.14
+Received-SPF: pass (plesk.josano.co.id: connection is authenticated)
+Message-ID: <010e01a1be71784d-4715d658-7d13-423d-a3c9-b587ad81dbb6-000000@ap-southeast-1.amazonses.com>
+From: Hypo Vorarlberg Erinnerungs-Service <admin@natha.co.id>
+To: said@htlwienwest-alumni.at
+Subject: Hypo Vorarlberg: Bitte handeln Sie bis 10. November 2026
+Date: Mon, 9 Nov 2026 03:54:29 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="a0d39a31ed9ab0bcff551cf571b4eb8ec370"
+X-PPP-Message-ID: 
+ <179419646961.1674230.13920092304978353771@plesk.josano.co.id>
+X-PPP-Vhost: natha.co.id
+Feedback-ID: ::1.ap-southeast-1.JZofp+JWutf3QwIeVF8kZL1R2USTS0TO+720CmbkWHk=:AmazonSES
+X-SES-Outgoing: 2026.11.09-23.251.232.4
+X-TUID: aKOOrVmp31sw
+
+--a0d39a31ed9ab0bcff551cf571b4eb8ec370
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Aktualisierung unserer Nutzungsbedingungen =E2=80=93 bitte pr=C3=BCfen Si=
+e die Hinweise zur sicheren Best=C3=A4tigung.
+
+AKTUALISIERUNG UNSERER
+NUTZUNGSBEDINGUNGEN 2027
+
+Um die Sicherheit und den Schutz aller unserer Nutzer zu gew=C3=A4hrleist=
+en, haben wir unsere Nutzungsbedingungen aktualisiert.
+
+Wir bitten Sie, Ihre Angaben bis zum 10. November 2026 in der offiziellen=
+ Hypo Vorarlberg Banking-Umgebung zu =C3=BCberpr=C3=BCfen und zu best=C3=A4=
+tigen, damit Ihr Konto auf dem neuesten Stand bleibt und Sie unsere Diens=
+te weiterhin unter optimalen Bedingungen nutzen k=C3=B6nnen.
+
+Vielen Dank f=C3=BCr Ihr Vertrauen und Ihre Mitarbeit.
+
+Jetzt =C3=BCberpr=C3=BCfen
+
+--a0d39a31ed9ab0bcff551cf571b4eb8ec370
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3Dund dir=3Dauto xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:=
+v=3Durn:schemas-microsoft-com:vml xmlns:o=3Durn:schemas-microsoft-com:off=
+ice:office><head>
+  <!--[if !mso]><!-->
+  <meta http-equiv=3DX-UA-Compatible content=3D"IE=3Dedge">
+  <!--<![endif]-->
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+  <meta name=3Dviewport content=3D"width=3Ddevice-width, initial-scale=3D=
+1">
+  <style type=3D"text/css">
+    #outlook a {
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+
+    p {
+      display: block;
+      margin: 13px 0;
+    }
+
+  </style>
+  <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
+  <!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]-->
+  <!--[if !mso]><!-->
+  <link href=3D"https://fonts.googleapis.com/css?family=3DUbuntu:300,400,=
+500,700" rel=3Dstylesheet type=3D"text/css">
+  <style type=3D"text/css">
+    @import url(https://fonts.googleapis.com/css?family=3DUbuntu:300,400,=
+500,700);
+
+  </style>
+  <!--<![endif]-->
+  <style type=3D"text/css">
+    @media only screen and (min-width:480px) {
+      .mj-column-per-100 {
+        width: 100% !important;
+        max-width: 100%;
+      }
+    }
+
+  </style>
+  <style media=3D"screen and (min-width:480px)">
+    .moz-text-html .mj-column-per-100 {
+      width: 100% !important;
+      max-width: 100%;
+    }
+
+  </style>
+  <style type=3D"text/css">
+    @media only screen and (max-width:479px) {
+      table.mj-full-width-mobile {
+        width: 100% !important;
+      }
+
+      td.mj-full-width-mobile {
+        width: auto !important;
+      }
+    }
+
+  </style>
+<meta name=3DGENERATOR content=3D"-[OUTLOOK_VER]-"></head>
+
+<body style=3D"word-spacing: normal; background-color: rgb(255, 255, 255)=
+;">
+  <div style=3D"color: rgb(255, 255, 255); line-height: 1px; overflow: hi=
+dden; font-size: 1px; display: none; max-height: 0px; max-width: 0px; opa=
+city: 0;">Aktualisierung unserer Nutzungsbedingungen =E2=80=93 bitte pr=C3=
+=BCfen Sie die Hinweise zur sicheren Best=C3=A4tigung.</div>
+  <div role=3Darticle lang=3Dund style=3D"background-color: rgb(255, 255,=
+ 255);" dir=3Dauto aria-roledescription=3Demail>
+    <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" class=3D"section-1-outlook" role=3D"presentation" s=
+tyle=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" ><tr><td style=3D=
+"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--=
+>
+    <div class=3Dsection-1 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 24px 52px 16px; text-align: center; fon=
+t-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:496px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px; font-size: =
+0px;">
+                        <table role=3Dpresentation style=3D"border-collap=
+se: collapse; border-spacing: 0px;" border=3D0 cellspacing=3D0 cellpaddin=
+g=3D0>
+                          <tbody>
+                            <tr>
+                              <td style=3D"width: 130px;">
+                                <img width=3D130 height=3Dauto style=3D"b=
+order: 0px currentColor; border-image: none; width: 100%; height: auto; f=
+ont-size: 13px; text-decoration: none; display: block;" alt=3D"Hypo Vorar=
+lberg" src=3D"https://www.hypovbg.at/_assets/6ce605b8ce4a57f8bfb6ca9dd015=
+a2d3/Frontend/images/logo-hypo-vorarlberg.svg">
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-2-outlook" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#ffffff" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+    <div class=3Dsection-2 style=3D"background: rgb(255, 255, 255); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+255, 255, 255); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 8px 40px; text-align: center; font-size=
+: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:520px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dcenter style=3D"padding: 0px; font-size=
+: 0px;">
+                        <div style=3D"text-align: center; color: rgb(0, 5=
+0, 79); line-height: 1.25; letter-spacing: 0.5px; font-family: Ubuntu, He=
+lvetica, Arial, sans-serif; font-size: 30px; font-weight: 700;">AKTUALISI=
+ERUNG UNSERER<br>NUTZUNGSBEDINGUNGEN 2027</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-3-outlook" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#f3f7fa" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+    <div class=3Dsection-3 style=3D"background: rgb(243, 247, 250); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+243, 247, 250); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 16px 52px 12px; text-align: center; fon=
+t-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:496px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 8px; fon=
+t-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(0, 50,=
+ 79); line-height: 1.6; font-family: Ubuntu, Helvetica, Arial, sans-serif=
+; font-size: 16px;">Um die Sicherheit und den Schutz aller unserer Nutzer=
+ zu gew=C3=A4hrleisten, haben wir unsere Nutzungsbedingungen aktualisiert=
+.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px 0px 8px; fon=
+t-size: 0px;">
+                        <div style=3D"text-align: left; color: rgb(0, 50,=
+ 79); line-height: 1.6; font-family: Ubuntu, Helvetica, Arial, sans-serif=
+; font-size: 16px;">Wir bitten Sie, Ihre Angaben bis zum <b>10. November =
+2026</b> in der offiziellen Hypo Vorarlberg Banking-Umgebung zu =C3=BCber=
+pr=C3=BCfen und zu best=C3=A4tigen, damit Ihr Konto auf dem neuesten Stan=
+d bleibt und Sie unsere Dienste weiterhin unter optimalen Bedingungen nut=
+zen k=C3=B6nnen.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3Dleft style=3D"padding: 0px; font-size: =
+0px;">
+                        <div style=3D"text-align: left; color: rgb(0, 50,=
+ 79); line-height: 1.6; font-family: Ubuntu, Helvetica, Arial, sans-serif=
+; font-size: 16px;">Vielen Dank f=C3=BCr Ihr Vertrauen und Ihre Mitarbeit=
+.</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"section-4-outlook" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D"#f3f7fa" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+    <div class=3Dsection-4 style=3D"background: rgb(243, 247, 250); margi=
+n: 0px auto; max-width: 600px;">
+      <table align=3Dcenter role=3Dpresentation style=3D"background: rgb(=
+243, 247, 250); width: 100%;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+        <tbody>
+          <tr>
+            <td style=3D"padding: 12px 52px 24px; text-align: center; fon=
+t-size: 0px; direction: ltr;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:496px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"width: 100%; text-align: left; font-size: 0px; vertical-align: top; d=
+isplay: inline-block; direction: ltr;">
+                <table width=3D"100%" role=3Dpresentation style=3D"vertic=
+al-align: top;" border=3D0 cellspacing=3D0 cellpadding=3D0>
+                  <tbody>
+                    <tr>
+                      <td align=3Dcenter style=3D"padding: 0px; font-size=
+: 0px;">
+                        <table role=3Dpresentation style=3D"width: 100%; =
+line-height: 100%; border-collapse: separate;" border=3D0 cellspacing=3D0=
+ cellpadding=3D0>
+                          <tbody>
+                            <tr>
+                              <td align=3Dcenter role=3Dpresentation vali=
+gn=3Dmiddle style=3D"background: rgb(18, 134, 200); border-radius: 5px; b=
+order: currentColor; border-image: none; cursor: auto; mso-padding-alt: 1=
+2px 40px;" bgcolor=3D"#1286c8">
+                                <a style=3D"background: rgb(18, 134, 200)=
+; margin: 0px; padding: 12px 40px; border-radius: 5px; color: rgb(255, 25=
+5, 255); text-transform: none; line-height: 120%; font-family: Ubuntu, He=
+lvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; text-decor=
+ation: none; display: inline-block; mso-padding-alt: 0px;" href=3D"https:=
+//narrows-scribe-lantern-fn-grainy-06735633.s3.ap-southeast-2.amazonaws.c=
+om/pUW2AlAZ.html" target=3D_blank> Jetzt =C3=BCberpr=C3=BCfen </a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+  </div>
+
+
+
+
+</body></html>
+
+--a0d39a31ed9ab0bcff551cf571b4eb8ec370--

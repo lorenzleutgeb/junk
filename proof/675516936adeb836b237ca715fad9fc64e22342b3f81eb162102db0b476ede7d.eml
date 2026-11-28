@@ -1,0 +1,220 @@
+Return-Path: <capacitacion.pcyb@cizcalli.gob.mx>
+Delivered-To: lorenz
+Received: from max ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id AAlSO6lv/Gnbyh4AMUk40A:P1
+	(envelope-from <capacitacion.pcyb@cizcalli.gob.mx>)
+	for <lorenz>; Thu, 07 May 2026 12:55:38 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by max with LMTPS
+	id AAlSO6lv/Gnbyh4AMUk40A
+	(envelope-from <capacitacion.pcyb@cizcalli.gob.mx>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Thu, 07 May 2026 12:55:38 +0200
+Received: from mail.cizcalli.gob.mx ([187.217.66.201]:42628)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <capacitacion.pcyb@cizcalli.gob.mx>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wKwOC-0000000Fmb2-1FkT;
+	Thu, 07 May 2026 12:55:37 +0200
+Received: from mail.cizcalli.gob.mx (localhost [127.0.0.1])
+	(Authenticated sender: capacitacion.pcyb@cizcalli.gob.mx)
+	by mail.cizcalli.gob.mx (Postfix) with ESMTPA id 16650103C8D81C;
+	Thu,  7 May 2026 03:30:56 -0600 (CST)
+X-Notes-Item: [BBBBB]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_GOOD  FORGED_RECIPIENTS  MID_RHS_MATCH_FROM  GREYLIST  R_UNDISC_RCPT  BAD_REP_POLICIES  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ARC_NA  ASN  MIME_TRACE  RCPT_COUNT_ONE  NEURAL_SPAM  BAYES_SPAM  DKIM_TRACE  X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [cizcalli.gob.mx, quarantine]
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [cizcalli.gob.mx:s=default]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: FORGED_RECIPIENTS(2.00); Recipients are not the same as RCPT TO: mail command [m:, s:lengauer@mpi-inf.mpg.de, s:library@mpi-inf.mpg.de, s:lorenz@mpi-inf.mpg.de]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: R_UNDISC_RCPT(3.00); Recipients are absent or undisclosed
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:187.217.66.201:c]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: ASN(0.00) [asn:8151, ipnet:187.217.64.0/20, country:MX]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAYES_SPAM(0.00); Message probably spam, probability:  [41.89%]
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [cizcalli.gob.mx:+]
+ 
+ X-Milter-Del: X-Spam
+    [HH] DKIM_VALID DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU BAYES_00 TRACKER_ID HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Filter: OpenDKIM Filter v2.11.0 mail.cizcalli.gob.mx 16650103C8D81C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cizcalli.gob.mx;
+	s=default; t=1778146256;
+	bh=yZ/s4c0XGW4WRFDyK2qQIi7MRuguOJ6V2zqd/GEsw30=;
+	h=Date:From:To:Subject:From;
+	b=G3Nal7e+SNavHGdelfsPYsD8GnzyGnlMobf566hL13giGlYhQFp6+ikQujUMxTAb7
+	 kVUW+N3cE2k3+A2mhy8675psBwKeBzGFrhX0JTmSSg/3G+VN9BhWWy4IgNnen3je+K
+	 HHV7lS5rVx8krcc+rNgQyO7/2khgzserdlqYGQ/GMrU/7Yl3xviA9xwnUO1ntSFwBW
+	 +2IiWkEOx0ux5zz179Uc6ISCQVE7sbNa+z9zUZHN9BWcwKKWtetxePeGTA4f94QDFb
+	 TTKVPWIhJw4VeOSL+jud6NY+KWgHDa7sdL3ncH1gknWwftbICz63QaKI9GKIOSOwou
+	 Dco0U+8IRy26Q==
+MIME-Version: 1.0
+Date: Thu, 07 May 2026 02:30:55 -0700
+From: IT Help Desk <capacitacion.pcyb@cizcalli.gob.mx>
+To: undisclosed-recipients:;
+Subject: Webmail-Admin-Mitteilung
+User-Agent: Roundcube Webmail/1.5.2
+Message-ID: <7957546a60d10bfc069f18ee130150f7@cizcalli.gob.mx>
+X-Sender: capacitacion.pcyb@cizcalli.gob.mx
+Content-Type: multipart/alternative;
+ boundary="=_d8044eb73708ab1910f148c1a8a04cf2"
+X-Rspamd-Server: mail.cizcalli.gob.mx
+X-Spamd-Result: default: False [4.44 / 20.00];
+	R_UNDISC_RCPT(3.00)[];
+	FORGED_RECIPIENTS(2.00)[m:,s:laura.tolosi@mpi-inf.mpg.de,s:lengauer@mpi-inf.mpg.de,s:library@mpi-inf.mpg.de,s:lorenz@mpi-inf.mpg.de,s:mail@mpi-inf.mpg.de,s:mario.albrecht@mpi-inf.mpg.de,s:markus.list@mpi-inf.mpg.de,s:mbr@mpi-inf.mpg.de,s:mchardy@mpi-inf.mpg.de,s:mduance@mpi-inf.mpg.de];
+	GENERIC_REPUTATION(-0.46)[-0.45590938106915];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	BAYES_HAM(-0.00)[40.02%];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_COUNT_ZERO(0.00)[0];
+	FROM_EQ_ENVFROM(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_ALL(0.00)[]
+X-Rspamd-Queue-Id: 16650103C8D81C
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 5.0 (+++++)
+X-RSPAMD-Report: Action: no action
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: FORGED_RECIPIENTS(2.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: R_UNDISC_RCPT(3.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [cizcalli.gob.mx, quarantine]
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [cizcalli.gob.mx:s=default]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: FORGED_RECIPIENTS(2.00); Recipients are not the same as RCPT TO: mail command [m:, s:lengauer@mpi-inf.mpg.de, s:library@mpi-inf.mpg.de, s:lorenz@mpi-inf.mpg.de]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: R_UNDISC_RCPT(3.00); Recipients are absent or undisclosed
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:187.217.66.201:c]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: ASN(0.00) [asn:8151, ipnet:187.217.64.0/20, country:MX]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAYES_SPAM(0.00); Message probably spam, probability:  [41.89%]
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [cizcalli.gob.mx:+]
+ Message-ID: 7957546a60d10bfc069f18ee130150f7@cizcalli.gob.mx
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +++++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.1 TRACKER_ID BODY: Incorporates a tracking ID number
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -2.0 Total Score
+X-Spam-MPI-Level: [BBBBB]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_GOOD  FORGED_RECIPIENTS  MID_RHS_MATCH_FROM  GREYLIST  R_UNDISC_RCPT  BAD_REP_POLICIES  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ARC_NA  ASN  MIME_TRACE  RCPT_COUNT_ONE  NEURAL_SPAM  BAYES_SPAM  DKIM_TRACE  X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [cizcalli.gob.mx, quarantine]
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [cizcalli.gob.mx:s=default]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: FORGED_RECIPIENTS(2.00); Recipients are not the same as RCPT TO: mail command [m:, s:lengauer@mpi-inf.mpg.de, s:library@mpi-inf.mpg.de, s:lorenz@mpi-inf.mpg.de]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: R_UNDISC_RCPT(3.00); Recipients are absent or undisclosed
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:187.217.66.201:c]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: ASN(0.00) [asn:8151, ipnet:187.217.64.0/20, country:MX]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAYES_SPAM(0.00); Message probably spam, probability:  [41.89%]
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [cizcalli.gob.mx:+]
+ 
+ X-Milter-Del: X-Spam
+    [HH] DKIM_VALID DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU BAYES_00 TRACKER_ID HTML_MESSAGE 
+X-MPI-Decontamination: 9995F378385767DA5CB8909092FC7405D047946F
+X-TUID: 6uuixNpTCl/b
+
+--=_d8044eb73708ab1910f148c1a8a04cf2
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+
+
+
+-- 
+ACHTUNG:
+
+Wir haben eine Sicherheitslücke in unserem System festgestellt. Wir 
+aktualisieren unseren Webmail-Server, um die Sicherheit zu verbessern.
+
+Bitte klicken Sie HIER, [1] um Ihr E-Mail-Konto aktiv zu halten.
+
+Vielen Dank für Ihre Mitarbeit beim Schutz Ihrer Daten.
+
+Links:
+------
+[1] https://defence24bd.com/nnix3432/5h5yyyyt/
+--=_d8044eb73708ab1910f148c1a8a04cf2
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=UTF-8
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3DUTF-8" /></head><body style=3D'font-size: 10pt; font-family: Verdana,Gen=
+eva,sans-serif'>
+<p><br /></p>
+<div id=3D"signature">-- <br />
+<p><strong><span style=3D"font-size: 10pt;">ACHTUNG:</span></strong><br /><=
+br /><span>Wir haben eine Sicherheitsl&uuml;cke in unserem System festgeste=
+llt. Wir aktualisieren unseren Webmail-Server, um die Sicherheit zu verbess=
+ern.</span><br /><br /><span style=3D"font-size: 12pt; color: #ba372a;"><a =
+style=3D"color: #ba372a;" href=3D"https://defence24bd.com/nnix3432/5h5yyyyt=
+/"><span style=3D"color: #e03e2d; font-size: 14pt;"><span style=3D"color: #=
+169179;">Bitte klicken Sie HIER,</span></span></a></span><span><span style=
+=3D"font-size: 12pt; color: #ba372a;">&nbsp;</span>um Ihr E-Mail-Konto akti=
+v zu halten.</span><br /><br /><span>Vielen Dank f&uuml;r Ihre Mitarbeit be=
+im Schutz Ihrer Daten.</span></p>
+</div>
+</body></html>
+
+--=_d8044eb73708ab1910f148c1a8a04cf2--

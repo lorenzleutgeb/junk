@@ -1,0 +1,615 @@
+Return-Path: <bnc-cVJPT3JYSWRqTVRVODB6QUZ5K1ZoQT09@s1.mx1.sendsafe3.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id LsE9HjFs6GpUxxQAPvvapA:P1
+	(envelope-from <bnc-cVJPT3JYSWRqTVRVODB6QUZ5K1ZoQT09@s1.mx1.sendsafe3.com>)
+	for <lorenz>; Mon, 02 Nov 2026 11:55:45 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id LsE9HjFs6GpUxxQAPvvapA
+	(envelope-from <bnc-cVJPT3JYSWRqTVRVODB6QUZ5K1ZoQT09@s1.mx1.sendsafe3.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Mon, 02 Nov 2026 11:55:45 +0100
+Received: from s84.mx2.sendinbx.com ([185.153.231.84]:59818)
+	by juno.mpi-klsb.mpg.de (envelope-from <bnc-cVJPT3JYSWRqTVRVODB6QUZ5K1ZoQT09@s1.mx1.sendsafe3.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1xNphW-00000005JDY-0313
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 02 Nov 2026 11:55:45 +0100
+Received: by s84.mx2.sendinbx.com (Postfix, from userid 10000)
+	id D2C5B9CFAA; Mon,  2 Nov 2026 13:55:40 +0300 (+03)
+X-Notes-Item: [BBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  HAS_X_POS  HAS_LIST_UNSUB  PHISHING  TO_DN_NONE  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  MPI_BODY_RCPTEMAIL  RWL_MAILSPIKE_POSSIBLE  BAYES_SPAM  R_SPF_ALLOW  ASN  MISSING_XM_UA  R_DKIM_ALIGNED  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  HAS_X_PRIO_THREE  HAS_PHPMAILER_SIG  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  URI_COUNT_ODD  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  ARC_NA  HAS_REPLYTO  REPLYTO_EQ_FROM                                   
+    [HH] DKIM_VALID DKIM_VALID_AU DKIM_SIGNED BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS RCVD_IN_MSPIKE_H2 HTML_MESSAGE ;
+    name=$DNSBLSite
+To: lorenz@mpi-inf.mpg.de
+Subject: 
+ =?UTF-8?Q?Academic_meetings_in_Istanbul,_Turkiye_=E2=80=93_December_18-20?=
+X-PHP-Originating-Script: 10000:class.phpmailer-2.php
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt;  s=general;
+	t=1793616940; c=relaxed/simple;
+	h=From:To:Subject;
+	d=arste.org; i=conference@arste.org;
+	z=From:=20ARSTE=20Office=20<conference@arste.org>
+	|To:=20lorenz@mpi-inf.mpg.de=0A
+	|Subject:=20=3D?UTF-8?Q?Academic_meetings_in_Istanbul,_Turkiye_=3DE2=3D80=3D93_December_18-20?=3D;
+	bh=lTjNSGfHkftUyTrzmpckxWWD+C9sfhXiLjEqC/+H/XQ=;
+	b=HwFX2unRjb2Lum4gdyL3khH97wTss2ByXVwuS3c7IKIe0kJ2TTMc0AzqpzAfapC49K7FhXUKcgJKXAsJ23g1id93y7CGmj6uHra8oFNHqfCRSqs4skzszRJpaTmbfZMDWJDjy2edC2LBXO0K/a0huDsqF/EGTVYeCosufGeuGkU=
+Date: Mon, 2 Nov 2026 13:55:40 +0300
+List-Unsubscribe: 
+ <mailto:bnc-cVJPT3JYSWRqTVRVODB6QUZ5K1ZoQT09@s1.mx1.sendsafe3.com?subject=unsubscribe>,<https://trck1.gitlyme.com/i/unsubscribe.php?link=ZEFuT0ZZcXBTY293TjlGb1o5Y3JBQ1ZNSnEyeU0xTy9JWml6T3loWllKTT0=>
+From: ARSTE Office <conference@arste.org>
+Reply-To: ARSTE Office <conference@arste.org>
+Message-ID: <5f91d816ec1c388beb79a1ca011ec814@arste.org>
+X-Priority: 3
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Sender: conference@arste.org
+Feedback-ID: 269192147:5178334:s1-mx1-sendsafe3:sendinboxmail
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="b1_5f91d816ec1c388beb79a1ca011ec814"
+X-PPP-Message-ID: 
+ <179361694066.2599158.17631811374755160742@s84.mx2.sendinbx.com>
+X-PPP-Vhost: sendinbx.com
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 3.3 (+++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: HAS_X_POS(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PHISHING(2.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(-0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: MPI_BODY_RCPTEMAIL(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: R_DKIM_ALIGNED(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: HAS_X_PRIO_THREE(0.00)
+ Symbol: HAS_PHPMAILER_SIG(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: REPLYTO_EQ_FROM(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [conference@arste.org, bnc-cVJPT3JYSWRqTVRVODB6QUZ5K1ZoQT09@s1.mx1.sendsafe3.com]
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: HAS_X_POS(0.00); Has X-PHP-Originating-Script header
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: PHISHING(2.00); Phished URL [arste.org->gitlyme.com]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: NEURAL_HAM(-0.00); Neural network HAM [-1.000]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: MPI_BODY_RCPTEMAIL(0.00); recipient address in body
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [185.153.231.84:from]
+ X-Symbol: BAYES_SPAM(0.00); Message probably spam, probability:  [29.76%]
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:185.153.231.84]
+ X-Symbol: ASN(0.00) [asn:218608, ipnet:185.153.231.0/24, country:TR]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: R_DKIM_ALIGNED(0.00); DKIM signing domain is aligned with the From domain [strict]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [arste.org:+]
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [arste.org, quarantine]
+ X-Symbol: HAS_X_PRIO_THREE(0.00); Message has X-Priority header set to 3 or 4 [3]
+ X-Symbol: HAS_PHPMAILER_SIG(0.00); PHPMailer signature
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [arste.org:s=general]
+ X-Symbol: URI_COUNT_ODD(1.00); Odd number of URIs in multipart/alternative message [17]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [conference@arste.org, bnc-cVJPT3JYSWRqTVRVODB6QUZ5K1ZoQT09@s1.mx1.sendsafe3.com]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [conference@arste.org]
+ X-Symbol: REPLYTO_EQ_FROM(0.00); Reply-To header is identical to From header
+ Message-ID: 5f91d816ec1c388beb79a1ca011ec814@arste.org
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [185.153.231.84 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -2.0 Total Score
+X-Spam-MPI-Level: [BBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  HAS_X_POS  HAS_LIST_UNSUB  PHISHING  TO_DN_NONE  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  MPI_BODY_RCPTEMAIL  RWL_MAILSPIKE_POSSIBLE  BAYES_SPAM  R_SPF_ALLOW  ASN  MISSING_XM_UA  R_DKIM_ALIGNED  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  HAS_X_PRIO_THREE  HAS_PHPMAILER_SIG  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  URI_COUNT_ODD  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  ARC_NA  HAS_REPLYTO  REPLYTO_EQ_FROM                                   
+    [HH] DKIM_VALID DKIM_VALID_AU DKIM_SIGNED BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS RCVD_IN_MSPIKE_H2 HTML_MESSAGE 
+X-MPI-Decontamination: EF307C112B9A0E112DA73C4254623B99189AF6AF
+X-TUID: Zp4cfKtUomBa
+
+--b1_5f91d816ec1c388beb79a1ca011ec814
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+@media only screen and (min-width: 670px) {=0A.u-row {=0Awidth: 650px !impo=
+rtant;=0A}=0A.u-row .u-col {=0Avertical-align: top;=0A}=0A.u-row .u-col-100=
+ {=0Awidth: 650px !important;=0A}=0A}=0A@media only screen and (max-width: =
+670px) {=0A.u-row-container {=0Amax-width: 100% !important;=0Apadding-left:=
+ 0px !important;=0Apadding-right: 0px !important;=0A}=0A.u-row {=0Awidth: 1=
+00% !important;=0A}=0A.u-row .u-col {=0Adisplay: block !important;=0Awidth:=
+ 100% !important;=0Amin-width: 320px !important;=0Amax-width: 100% !importa=
+nt;=0A}=0A.u-row .u-col > div {=0Amargin: 0 auto;=0A}=0A}=0Abody{margin:0;p=
+adding:0}table,td,tr{border-collapse:collapse;vertical-align:top}p{margin:0=
+}.ie-container table,.mso-container table{table-layout:fixed}*{line-height:=
+inherit}a[x-apple-data-detectors=3Dtrue]{color:inherit!important;text-decor=
+ation:none!important}=0Atable, td { color: #000000; } #u_body a { color: #0=
+24b89; text-decoration: underline; }=0ABuilding the Future of Science Toget=
+her in =C4=B0stanbul=0ADear Colleague,=0AYou are welcome to join the 4th In=
+ternational Conference on Academic Studies in Science and Education (ICASSE=
+) and the 4th International Conference on Academic Studies in Science, Engi=
+neering and Technology (ICASET), organized by ARSTE.The conferences will be=
+ held at Nippon Hotel on December 18-20, 2026, in =C4=B0stanbul, Turkiye, w=
+ith both in-person and online presentation options available.=0AThese event=
+s aim to bring together researchers, academicians, and professionals from d=
+ifferent disciplines to share recent research findings and foster interdisc=
+iplinary collaboration.=0AMore than 10 countries are already represented am=
+ong the registered participants, including the USA, Portugal, Indonesia, Li=
+thuania, Kosovo and several other countries. The conferences provide an int=
+ernational platform for researchers, academicians, and professionals to sha=
+re recent research findings and foster academic collaboration.=0AConference=
+s Highlights=0AInternational peer-reviewed academic presentations=0APublica=
+tion opportunities in indexed journals and book chapters no additional fees=
+.=0AAll accepted papers will be published in conference proceedings with IS=
+BN=0AHybrid participation (online / on-site)=0AFor conference details and r=
+egistration, please visit:=0AICASSE 2026 =E2=80=93 Social Science & Educati=
+on=0Ahttps://arste.org/icasse=0AICASET 2026 =E2=80=93 Engineering & Technol=
+ogy=0Ahttps://arste.org/icaset=0AWe look forward to your valuable contribut=
+ions and participation.=0ABest regards.=0AUpcoming ARSTE Conferences in 202=
+6=0ANovember 11-14, 2026 - Antalya, T=C3=BCrkiye - Accommodation and meals =
+are Included!=0AInternational Conference on Academic Studies in Technology =
+and Education (ICASTE)=0AInternational Conference on Advences in Health, En=
+gineering and Science (ICAHES)=0AFor information on all upcoming ARSTE conf=
+erences, please visit ARSTE or join the WhatsApp Group.=0AFor any questions=
+ or assistance, please contact us at +90 506 916 78 81=0AE-Mail lorenz@mpi-=
+inf.mpg.de, Unsubscribe  -  Report unauthorized send =0ACopyright =C2=A9 20=
+26=0A
+
+--b1_5f91d816ec1c388beb79a1ca011ec814
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head></head><body><meta http-equiv=3D'Content-Type' content=3D'text/=
+html; charset=3Dutf-8' />=0A=0A<table width=3D'100%' height=3D'126' border=
+=3D'0' cellspacing=3D'0' cellpadding=3D'0' class=3D'header' style=3D'border=
+-collapse: collapse;'>=0A<tbody>=0A<tr>=0A<td align=3D'center' valign=3D'to=
+p' class=3D'title' width=3D'100%' style=3D''>=0A=0A<!DOCTYPE HTML PUBLIC "-=
+//W3C//DTD XHTML 1.0 Transitional //EN" "http://www.w3.org/TR/xhtml1/DTD/xh=
+tml1-transitional.dtd">=0A<html xmlns=3D"http://www.w3.org/1999/xhtml" xmln=
+s:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:=
+office:office">=0A<head>=0A<!--[if gte mso 9]>=0A<xml>=0A  <o:OfficeDocumen=
+tSettings>=0A    <o:AllowPNG/>=0A    <o:PixelsPerInch>96</o:PixelsPerInch>=
+=0A  </o:OfficeDocumentSettings>=0A</xml>=0A<![endif]-->=0A  <meta http-equ=
+iv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">=0A  <meta name=
+=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.0">=0A  <m=
+eta name=3D"x-apple-disable-message-reformatting">=0A  <!--[if !mso]><!--><=
+meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge"><!--<![endif]-->=
+=0A  =0A  =0A    <style type=3D"text/css">=0A      =0A      @media only scr=
+een and (min-width: 670px) {=0A        .u-row {=0A          width: 650px !i=
+mportant;=0A        }=0A=0A        .u-row .u-col {=0A          vertical-ali=
+gn: top;=0A        }=0A=0A        =0A            .u-row .u-col-100 {=0A    =
+          width: 650px !important;=0A            }=0A          =0A      }=
+=0A=0A      @media only screen and (max-width: 670px) {=0A        .u-row-co=
+ntainer {=0A          max-width: 100% !important;=0A          padding-left:=
+ 0px !important;=0A          padding-right: 0px !important;=0A        }=0A=
+=0A        .u-row {=0A          width: 100% !important;=0A        }=0A=0A  =
+      .u-row .u-col {=0A          display: block !important;=0A          wi=
+dth: 100% !important;=0A          min-width: 320px !important;=0A          =
+max-width: 100% !important;=0A        }=0A=0A        .u-row .u-col > div {=
+=0A          margin: 0 auto;=0A        }=0A=0A}=0A    =0Abody{margin:0;padd=
+ing:0}table,td,tr{border-collapse:collapse;vertical-align:top}p{margin:0}.i=
+e-container table,.mso-container table{table-layout:fixed}*{line-height:inh=
+erit}a[x-apple-data-detectors=3Dtrue]{color:inherit!important;text-decorati=
+on:none!important}=0A=0A=0Atable, td { color: #000000; } #u_body a { color:=
+ #024b89; text-decoration: underline; }=0A    </style>=0A  =0A  =0A=0A</hea=
+d>=0A=0A<body class=3D"clean-body u_body" style=3D"margin: 0;padding: 0;-we=
+bkit-text-size-adjust: 100%;background-color: #ffffff;color: #000000">=0A  =
+<!--[if IE]><div class=3D"ie-container"><![endif]-->=0A  <!--[if mso]><div =
+class=3D"mso-container"><![endif]-->=0A  <table role=3D"presentation" id=3D=
+"u_body" style=3D"border-collapse: collapse;table-layout: fixed;border-spac=
+ing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;min-=
+width: 320px;Margin: 0 auto;background-color: #ffffff;width:100%" cellpaddi=
+ng=3D"0" cellspacing=3D"0">=0A  <tbody>=0A  <tr style=3D"vertical-align: to=
+p">=0A    <td style=3D"word-break: break-word;border-collapse: collapse !im=
+portant;vertical-align: top">=0A    <!--[if (mso)|(IE)]><table role=3D"pres=
+entation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><=
+tr><td align=3D"center" style=3D"background-color: #ffffff;" bgcolor=3D"#ff=
+ffff"><table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" bord=
+er=3D"0" width=3D"650" align=3D"center" style=3D"border-collapse: collapse;=
+"><tr><td style=3D"padding:0;"><![endif]-->=0A    =0A=0A=0A<div class=3D"u-=
+row-container" style=3D"padding: 0px;background-color: transparent;">=0A  <=
+div class=3D"u-row" style=3D"margin: 0 auto;min-width: 320px;max-width: 650=
+px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;b=
+ackground-color: transparent;">=0A    <div style=3D"border-collapse: collap=
+se;display: table;width: 100%;height: 100%;background-color: transparent;">=
+=0A      <!--[if (mso)|(IE)]><table role=3D"presentation" width=3D"100%" ce=
+llpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0p=
+x;background-color: transparent;"><table role=3D"presentation" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100%"><tr style=3D"backgroun=
+d-color: transparent;"><![endif]-->=0A      =0A<!--[if (mso)|(IE)]><td alig=
+n=3D"center" width=3D"650" style=3D"width: 650px;border-top: 0px solid tran=
+sparent;border-left: 0px solid transparent;border-right: 0px solid transpar=
+ent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-=
+radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><table role=3D"presen=
+tation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr=
+><td style=3D"padding: 0px;"><![endif]-->=0A<div class=3D"u-col u-col-100" =
+style=3D"max-width: 320px;min-width: 650px;display: table-cell;vertical-ali=
+gn: top;">=0A  <div style=3D"height: 100%;width: 100% !important;border-rad=
+ius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;">=0A  <!--[if=
+ (!mso)&(!IE)]><!--><div style=3D"box-sizing: border-box; height: 100%; pad=
+ding: 0px;border-top: 0px solid transparent;border-left: 0px solid transpar=
+ent;border-right: 0px solid transparent;border-bottom: 0px solid transparen=
+t;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;">=
+<!--<![endif]-->=0A  =0A<table style=3D"font-family:arial,helvetica,sans-se=
+rif;" role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D"10=
+0%" border=3D"0">=0A  <tbody>=0A    <tr>=0A      <td style=3D"overflow-wrap=
+:break-word;word-break:break-word;padding:0px 0px 10px;font-family:arial,he=
+lvetica,sans-serif;" align=3D"left">=0A        =0A<table role=3D"presentati=
+on" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">=0A  <t=
+r>=0A    <td style=3D"padding-right: 0px;padding-left: 0px;" align=3D"cente=
+r">=0A      <a href=3D"https://trck1.gitlyme.com/c/click.php?hash=3DZEFuT0Z=
+ZcXBTY293TjlGb1o5Y3JBT1g5Z1BSQnRENW9MOG1MWHdFQ05hbEhacitka3JCcnhFTC9MM3NzUG=
+xkL3RGbnZsUmJqYjBwV21LTGphOXoxM0E9PQ=3D=3D" target=3D"_blank">=0A      <!--=
+[if mso]><img align=3D"center" border=3D"0" src=3D"https://assets.unlayer.c=
+om/projects/199088/1790062022050-Gemini_Generated_Image_y4fx5ey4fx5ey4fx.jf=
+if?w=3D1300px" alt=3D"" title=3D"" style=3D"outline: none;text-decoration: =
+none;-ms-interpolation-mode: bicubic;clear: both;display: inline-block !imp=
+ortant;border: none;float: none;" width=3D"650" height=3D"325"/><![endif]--=
+><!--[if !mso]><!--><img align=3D"center" border=3D"0" src=3D"https://asset=
+s.unlayer.com/projects/199088/1790062022050-Gemini_Generated_Image_y4fx5ey4=
+fx5ey4fx.jfif?w=3D1300px" alt=3D"" title=3D"" style=3D"outline: none;text-d=
+ecoration: none;-ms-interpolation-mode: bicubic;clear: both;display: inline=
+-block !important;border: none;height: auto;float: none;width: 100%;max-wid=
+th: 650px;" width=3D"650"/><!--<![endif]-->=0A      </a>=0A    </td>=0A  </=
+tr>=0A</table>=0A=0A      </td>=0A    </tr>=0A  </tbody>=0A</table>=0A=0A  =
+<!--[if (!mso)&(!IE)]><!--></div><!--<![endif]-->=0A  </div>=0A</div>=0A<!-=
+-[if (mso)|(IE)]></td></tr></table></td><![endif]-->=0A      <!--[if (mso)|=
+(IE)]></tr></table></td></tr></table><![endif]-->=0A    </div>=0A  </div>=
+=0A</div>=0A=0A=0A=0A=0A=0A<div class=3D"u-row-container" style=3D"padding:=
+ 0px;background-color: transparent;">=0A  <div class=3D"u-row" style=3D"mar=
+gin: 0 auto;min-width: 320px;max-width: 650px;overflow-wrap: break-word;wor=
+d-wrap: break-word;word-break: break-word;background-color: transparent;">=
+=0A    <div style=3D"border-collapse: collapse;display: table;width: 100%;h=
+eight: 100%;background-color: transparent;">=0A      <!--[if (mso)|(IE)]><t=
+able role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0"><tr><td style=3D"padding: 0px;background-color: transparent=
+;"><table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" width=3D"100%"><tr style=3D"background-color: transparent;"><![endif=
+]-->=0A      =0A<!--[if (mso)|(IE)]><td align=3D"center" width=3D"650" styl=
+e=3D"background-color: #fc9e08;width: 650px;border-top: 0px solid transpare=
+nt;border-left: 0px solid transparent;border-right: 0px solid transparent;b=
+order-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radiu=
+s: 0px; -moz-border-radius: 0px;" valign=3D"top"><table role=3D"presentatio=
+n" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td =
+style=3D"padding: 0px;"><![endif]-->=0A<div class=3D"u-col u-col-100" style=
+=3D"max-width: 320px;min-width: 650px;display: table-cell;vertical-align: t=
+op;">=0A  <div style=3D"background-color: #fc9e08;height: 100%;width: 100% =
+!important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radiu=
+s: 0px;">=0A  <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing: border-b=
+ox; height: 100%; padding: 0px;border-top: 0px solid transparent;border-lef=
+t: 0px solid transparent;border-right: 0px solid transparent;border-bottom:=
+ 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-=
+border-radius: 0px;"><!--<![endif]-->=0A  =0A<table style=3D"font-family:ar=
+ial,helvetica,sans-serif;" role=3D"presentation" cellpadding=3D"0" cellspac=
+ing=3D"0" width=3D"100%" border=3D"0">=0A  <tbody>=0A    <tr>=0A      <td s=
+tyle=3D"overflow-wrap:break-word;word-break:break-word;padding:10px;font-fa=
+mily:arial,helvetica,sans-serif;" align=3D"left">=0A        =0A  <!--[if ms=
+o]><table role=3D"presentation" width=3D"100%"><tr><td><![endif]-->=0A    <=
+h1 style=3D"margin: 0px; color: #ffffff; line-height: 140%; text-align: cen=
+ter; word-wrap: break-word; font-size: 17px; font-weight: 700;"><span>Build=
+ing the Future of Science Together in =C4=B0stanbul</span></h1>=0A  <!--[if=
+ mso]></td></tr></table><![endif]-->=0A=0A      </td>=0A    </tr>=0A  </tbo=
+dy>=0A</table>=0A=0A  <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]-->=0A =
+ </div>=0A</div>=0A<!--[if (mso)|(IE)]></td></tr></table></td><![endif]-->=
+=0A      <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->=0A=
+    </div>=0A  </div>=0A</div>=0A=0A=0A=0A=0A=0A<div class=3D"u-row-contain=
+er" style=3D"padding: 0px;background-color: transparent;">=0A  <div class=
+=3D"u-row" style=3D"margin: 0 auto;min-width: 320px;max-width: 650px;overfl=
+ow-wrap: break-word;word-wrap: break-word;word-break: break-word;background=
+-color: transparent;">=0A    <div style=3D"border-collapse: collapse;displa=
+y: table;width: 100%;height: 100%;background-color: transparent;">=0A      =
+<!--[if (mso)|(IE)]><table role=3D"presentation" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;backgro=
+und-color: transparent;"><table role=3D"presentation" cellpadding=3D"0" cel=
+lspacing=3D"0" border=3D"0" width=3D"100%"><tr style=3D"background-color: t=
+ransparent;"><![endif]-->=0A      =0A<!--[if (mso)|(IE)]><td align=3D"cente=
+r" width=3D"650" style=3D"background-color: #ffffff;width: 650px;border-top=
+: 0px solid transparent;border-left: 0px solid transparent;border-right: 0p=
+x solid transparent;border-bottom: 0px solid transparent;border-radius: 0px=
+;-webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><tabl=
+e role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0"><tr><td style=3D"padding: 0px;"><![endif]-->=0A<div class=3D"u=
+-col u-col-100" style=3D"max-width: 320px;min-width: 650px;display: table-c=
+ell;vertical-align: top;">=0A  <div style=3D"background-color: #ffffff;heig=
+ht: 100%;width: 100% !important;border-radius: 0px;-webkit-border-radius: 0=
+px; -moz-border-radius: 0px;">=0A  <!--[if (!mso)&(!IE)]><!--><div style=3D=
+"box-sizing: border-box; height: 100%; padding: 0px;border-top: 0px solid t=
+ransparent;border-left: 0px solid transparent;border-right: 0px solid trans=
+parent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-bord=
+er-radius: 0px; -moz-border-radius: 0px;"><!--<![endif]-->=0A  =0A<table st=
+yle=3D"font-family:arial,helvetica,sans-serif;" role=3D"presentation" cellp=
+adding=3D"0" cellspacing=3D"0" width=3D"100%" border=3D"0">=0A  <tbody>=0A =
+   <tr>=0A      <td style=3D"overflow-wrap:break-word;word-break:break-word=
+;padding:10px;font-family:arial,helvetica,sans-serif;" align=3D"left">=0A  =
+      =0A  <div style=3D"font-family: inherit; font-size: 13px; font-weight=
+: 400; letter-spacing: 0px; line-height: 150%; text-align: justify; word-wr=
+ap: break-word;">=0A    <p style=3D"line-height: 150%;">Dear Colleague,</p>=
+=0A<p style=3D"line-height: 150%;">=C2=A0</p>=0A<p style=3D"line-height: 15=
+0%;">You are welcome to join the<em> 4th International Conference on Academ=
+ic Studies in Science and Education (ICASSE)</em> and the <em>4th Internati=
+onal Conference on Academic Studies in Science, Engineering and Technology =
+(ICASET)</em>, organized by <a rel=3D"noopener" href=3D"https://trck1.gitly=
+me.com/c/click.php?hash=3DZEFuT0ZZcXBTY293TjlGb1o5Y3JBT1g5Z1BSQnRENW9MOG1MW=
+HdFQ05hbWFYenQycEd2cWovNDdGZUFjMUZSQg=3D=3D" target=3D"_blank">ARSTE</a>.=
+=C2=A0The conferences will be held at<strong> Nippon Hotel </strong>on<stro=
+ng> December 18-20, 2026, </strong>in<strong> =C4=B0stanbul, Turkiye</stron=
+g>, with both <span style=3D"text-decoration: underline; line-height: 19.5p=
+x;"><em>in-person</em></span> and <span style=3D"text-decoration: underline=
+; line-height: 19.5px;"><em>online</em></span> presentation options availab=
+le.</p>=0A<p style=3D"line-height: 150%;">=C2=A0</p>=0A<p style=3D"line-hei=
+ght: 150%;">These events aim to bring together researchers, academicians, a=
+nd professionals from different disciplines to share recent research findin=
+gs and foster interdisciplinary collaboration.</p>=0A<p style=3D"line-heigh=
+t: 150%;">=C2=A0</p>=0A<p style=3D"line-height: 150%;">More than 10 countri=
+es are already represented among the registered participants, including the=
+ USA, Portugal, Indonesia, Lithuania, Kosovo and several other countries. T=
+he conferences provide an international platform for researchers, academici=
+ans, and professionals to share recent research findings and foster academi=
+c collaboration.</p>=0A<p style=3D"line-height: 150%;">=C2=A0</p>=0A<p styl=
+e=3D"line-height: 150%;"><strong>Conferences Highlights</strong></p>=0A<ul>=
+=0A<li style=3D"line-height: 19.5px;">International peer-reviewed academic =
+presentations</li>=0A<li style=3D"line-height: 19.5px;">Publication opportu=
+nities in indexed journals and book chapters no additional fees.</li>=0A<li=
+ style=3D"line-height: 19.5px;">All accepted papers will be published in co=
+nference proceedings with ISBN</li>=0A<li style=3D"line-height: 19.5px;">Hy=
+brid participation (online / on-site)</li>=0A</ul>=0A<p style=3D"line-heigh=
+t: 150%;">For conference details and registration, please visit:</p>=0A<ul>=
+=0A<li style=3D"line-height: 19.5px;"><a rel=3D"noopener" href=3D"https://t=
+rck1.gitlyme.com/c/click.php?hash=3DZEFuT0ZZcXBTY293TjlGb1o5Y3JBT1g5Z1BSQnR=
+ENW9MOG1MWHdFQ05hbEhacitka3JCcnhFTC9MM3NzUGxkL3RGbnZsUmJqYjBwV21LTGphOXoxM0=
+E9PQ=3D=3D" target=3D"_blank"><strong>ICASSE 2026</strong> =E2=80=93 Social=
+ Science & Education</a><br><span style=3D"letter-spacing: 0px; line-height=
+: 19.5px;"><a rel=3D"noopener" href=3D"https://trck1.gitlyme.com/c/click.ph=
+p?hash=3DZEFuT0ZZcXBTY293TjlGb1o5Y3JBT1g5Z1BSQnRENW9MOG1MWHdFQ05hbEhacitka3=
+JCcnhFTC9MM3NzUGxkL0hENFhzeSsxSFdXYjlGc3k5VUhGV3c9PQ=3D=3D" target=3D"_blan=
+k">https://arste.org/icasse<br></a></span><span style=3D"letter-spacing: 0p=
+x; line-height: 19.5px;"><br></span></li>=0A<li style=3D"line-height: 19.5p=
+x;"><a rel=3D"noopener" href=3D"https://trck1.gitlyme.com/c/click.php?hash=
+=3DZEFuT0ZZcXBTY293TjlGb1o5Y3JBT1g5Z1BSQnRENW9MOG1MWHdFQ05hbEhacitka3JCcnhF=
+TC9MM3NzUGxkL1VsV01SNHowZmdBMUR0TlE3cE1FbkE9PQ=3D=3D" target=3D"_blank"><st=
+rong>ICASET 2026</strong> =E2=80=93 Engineering & Technology</a><br><a rel=
+=3D"noopener" href=3D"https://trck1.gitlyme.com/c/click.php?hash=3DZEFuT0ZZ=
+cXBTY293TjlGb1o5Y3JBT1g5Z1BSQnRENW9MOG1MWHdFQ05hbEhacitka3JCcnhFTC9MM3NzUGx=
+kL1VsV01SNHowZmdBMUR0TlE3cE1FbkE9PQ=3D=3D" target=3D"_blank">https://arste.=
+org/icaset</a></li>=0A</ul>=0A<p style=3D"line-height: 150%;">We look forwa=
+rd to your valuable contributions and participation.</p>=0A<p style=3D"line=
+-height: 150%;">=C2=A0</p>=0A<p style=3D"line-height: 150%;">Best regards.<=
+/p>=0A  </div>=0A=0A      </td>=0A    </tr>=0A  </tbody>=0A</table>=0A=0A  =
+<!--[if (!mso)&(!IE)]><!--></div><!--<![endif]-->=0A  </div>=0A</div>=0A<!-=
+-[if (mso)|(IE)]></td></tr></table></td><![endif]-->=0A      <!--[if (mso)|=
+(IE)]></tr></table></td></tr></table><![endif]-->=0A    </div>=0A  </div>=
+=0A</div>=0A=0A=0A=0A=0A=0A<div class=3D"u-row-container" style=3D"padding:=
+ 0px;background-color: transparent;">=0A  <div class=3D"u-row" style=3D"mar=
+gin: 0 auto;min-width: 320px;max-width: 650px;overflow-wrap: break-word;wor=
+d-wrap: break-word;word-break: break-word;background-color: transparent;">=
+=0A    <div style=3D"border-collapse: collapse;display: table;width: 100%;h=
+eight: 100%;background-color: transparent;">=0A      <!--[if (mso)|(IE)]><t=
+able role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0"><tr><td style=3D"padding: 0px;background-color: transparent=
+;"><table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" width=3D"100%"><tr style=3D"background-color: transparent;"><![endif=
+]-->=0A      =0A<!--[if (mso)|(IE)]><td align=3D"center" width=3D"650" styl=
+e=3D"background-color: #024b89;width: 650px;border-top: 0px solid transpare=
+nt;border-left: 0px solid transparent;border-right: 0px solid transparent;b=
+order-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radiu=
+s: 0px; -moz-border-radius: 0px;" valign=3D"top"><table role=3D"presentatio=
+n" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td =
+style=3D"padding: 0px;"><![endif]-->=0A<div class=3D"u-col u-col-100" style=
+=3D"max-width: 320px;min-width: 650px;display: table-cell;vertical-align: t=
+op;">=0A  <div style=3D"background-color: #024b89;height: 100%;width: 100% =
+!important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radiu=
+s: 0px;">=0A  <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing: border-b=
+ox; height: 100%; padding: 0px;border-top: 0px solid transparent;border-lef=
+t: 0px solid transparent;border-right: 0px solid transparent;border-bottom:=
+ 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-=
+border-radius: 0px;"><!--<![endif]-->=0A  =0A<table style=3D"font-family:ar=
+ial,helvetica,sans-serif;" role=3D"presentation" cellpadding=3D"0" cellspac=
+ing=3D"0" width=3D"100%" border=3D"0">=0A  <tbody>=0A    <tr>=0A      <td s=
+tyle=3D"overflow-wrap:break-word;word-break:break-word;padding:10px;font-fa=
+mily:arial,helvetica,sans-serif;" align=3D"left">=0A        =0A  <!--[if ms=
+o]><table role=3D"presentation" width=3D"100%"><tr><td><![endif]-->=0A    <=
+h1 style=3D"margin: 0px; color: #ffffff; line-height: 140%; text-align: lef=
+t; word-wrap: break-word; font-size: 14px; font-weight: 700;"><span><span>U=
+pcoming ARSTE Conferences in 2026</span></span></h1>=0A  <!--[if mso]></td>=
+</tr></table><![endif]-->=0A=0A      </td>=0A    </tr>=0A  </tbody>=0A</tab=
+le>=0A=0A  <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]-->=0A  </div>=0A<=
+/div>=0A<!--[if (mso)|(IE)]></td></tr></table></td><![endif]-->=0A      <!-=
+-[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->=0A    </div>=
+=0A  </div>=0A</div>=0A=0A=0A=0A=0A=0A<div class=3D"u-row-container" style=
+=3D"padding: 0px;background-color: transparent;">=0A  <div class=3D"u-row" =
+style=3D"margin: 0 auto;min-width: 320px;max-width: 650px;overflow-wrap: br=
+eak-word;word-wrap: break-word;word-break: break-word;background-color: tra=
+nsparent;">=0A    <div style=3D"border-collapse: collapse;display: table;wi=
+dth: 100%;height: 100%;background-color: transparent;">=0A      <!--[if (ms=
+o)|(IE)]><table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cell=
+spacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;background-color: =
+transparent;"><table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" border=3D"0" width=3D"100%"><tr style=3D"background-color: transparent;=
+"><![endif]-->=0A      =0A<!--[if (mso)|(IE)]><td align=3D"center" width=3D=
+"650" style=3D"width: 650px;border-top: 0px solid transparent;border-left: =
+0px solid transparent;border-right: 0px solid transparent;border-bottom: 0p=
+x solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-bor=
+der-radius: 0px;" valign=3D"top"><table role=3D"presentation" width=3D"100%=
+" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding=
+: 0px;"><![endif]-->=0A<div class=3D"u-col u-col-100" style=3D"max-width: 3=
+20px;min-width: 650px;display: table-cell;vertical-align: top;">=0A  <div s=
+tyle=3D"height: 100%;width: 100% !important;border-radius: 0px;-webkit-bord=
+er-radius: 0px; -moz-border-radius: 0px;">=0A  <!--[if (!mso)&(!IE)]><!--><=
+div style=3D"box-sizing: border-box; height: 100%; padding: 0px;border-top:=
+ 0px solid transparent;border-left: 0px solid transparent;border-right: 0px=
+ solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;=
+-webkit-border-radius: 0px; -moz-border-radius: 0px;"><!--<![endif]-->=0A  =
+=0A<table style=3D"font-family:arial,helvetica,sans-serif;" role=3D"present=
+ation" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" border=3D"0">=0A =
+ <tbody>=0A    <tr>=0A      <td style=3D"overflow-wrap:break-word;word-brea=
+k:break-word;padding:10px;font-family:arial,helvetica,sans-serif;" align=3D=
+"left">=0A        =0A  <div style=3D"font-family: inherit; font-size: 13px;=
+ font-weight: 400; line-height: 150%; text-align: left; word-wrap: break-wo=
+rd;">=0A    <p style=3D"line-height: 150%;"><strong>November 11-14, 2026 - =
+Antalya, T=C3=BCrkiye - <span style=3D"text-decoration: underline; line-hei=
+ght: 19.5px; color: rgb(0, 0, 0);"><span style=3D"line-height: 19.5px;">Acc=
+ommodation and meals are Included!</span></span></strong></p>=0A<ul>=0A<li =
+style=3D"line-height: 19.5px;"><a rel=3D"noopener" href=3D"https://trck1.gi=
+tlyme.com/c/click.php?hash=3DZEFuT0ZZcXBTY293TjlGb1o5Y3JBT1g5Z1BSQnRENW9MOG=
+1MWHdFQ05ha003Q2hrNFI0N1hPTHNJOUdabVB1MGZST0dOcG1rTjd5ZXhRK0ZOYVJqTEE9PQ=3D=
+=3D" target=3D"_blank">International Conference on Academic Studies in Tech=
+nology and Education (ICASTE)</a></li>=0A<li style=3D"line-height: 19.5px;"=
+><a rel=3D"noopener" href=3D"https://trck1.gitlyme.com/c/click.php?hash=3DZ=
+EFuT0ZZcXBTY293TjlGb1o5Y3JBT1g5Z1BSQnRENW9MOG1MWHdFQ05ha003Q2hrNFI0N1hPTHNJ=
+OUdabVB1MDRhK05qR2hmeDBBZ0o3Snp5NWUzUlE9PQ=3D=3D" target=3D"_blank">Interna=
+tional Conference on Advences in Health, Engineering and Science (ICAHES)</=
+a></li>=0A</ul>=0A  </div>=0A=0A      </td>=0A    </tr>=0A  </tbody>=0A</ta=
+ble>=0A=0A  <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]-->=0A  </div>=0A=
+</div>=0A<!--[if (mso)|(IE)]></td></tr></table></td><![endif]-->=0A      <!=
+--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->=0A    </div>=
+=0A  </div>=0A</div>=0A=0A=0A=0A=0A=0A<div class=3D"u-row-container" style=
+=3D"padding: 0px;background-color: transparent;">=0A  <div class=3D"u-row" =
+style=3D"margin: 0 auto;min-width: 320px;max-width: 650px;overflow-wrap: br=
+eak-word;word-wrap: break-word;word-break: break-word;background-color: tra=
+nsparent;">=0A    <div style=3D"border-collapse: collapse;display: table;wi=
+dth: 100%;height: 100%;background-color: transparent;">=0A      <!--[if (ms=
+o)|(IE)]><table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cell=
+spacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;background-color: =
+transparent;"><table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" border=3D"0" width=3D"100%"><tr style=3D"background-color: transparent;=
+"><![endif]-->=0A      =0A<!--[if (mso)|(IE)]><td align=3D"center" width=3D=
+"650" style=3D"background-color: #fafafa;width: 650px;border-top: 0px solid=
+ transparent;border-left: 0px solid transparent;border-right: 0px solid tra=
+nsparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-bo=
+rder-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><table role=3D"p=
+resentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+"><tr><td style=3D"padding: 0px;"><![endif]-->=0A<div class=3D"u-col u-col-=
+100" style=3D"max-width: 320px;min-width: 650px;display: table-cell;vertica=
+l-align: top;">=0A  <div style=3D"background-color: #fafafa;height: 100%;wi=
+dth: 100% !important;border-radius: 0px;-webkit-border-radius: 0px; -moz-bo=
+rder-radius: 0px;">=0A  <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing=
+: border-box; height: 100%; padding: 0px;border-top: 0px solid transparent;=
+border-left: 0px solid transparent;border-right: 0px solid transparent;bord=
+er-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: =
+0px; -moz-border-radius: 0px;"><!--<![endif]-->=0A  =0A<table style=3D"font=
+-family:arial,helvetica,sans-serif;" role=3D"presentation" cellpadding=3D"0=
+" cellspacing=3D"0" width=3D"100%" border=3D"0">=0A  <tbody>=0A    <tr>=0A =
+     <td style=3D"overflow-wrap:break-word;word-break:break-word;padding:10=
+px;font-family:arial,helvetica,sans-serif;" align=3D"left">=0A        =0A  =
+<div style=3D"font-size: 12px; line-height: 1.4;  text-align: left; word-wr=
+ap: break-word;">=0A    <p style=3D"margin: 0px; margin-block: 0px;"><span>=
+For information on all upcoming ARSTE conferences, please visit </span><a h=
+ref=3D"https://trck1.gitlyme.com/c/click.php?hash=3DZEFuT0ZZcXBTY293TjlGb1o=
+5Y3JBT1g5Z1BSQnRENW9MOG1MWHdFQ05ha003Q2hrNFI0N1hPTHNJOUdabVB1ME1Cc1IzN0YyK0=
+dLQ29GbXJydnVZekE9PQ=3D=3D" target=3D"_blank" rel=3D"noopener"><span style=
+=3D"font-weight: bold">ARSTE</span></a><span> or join the </span><a href=3D=
+"https://trck1.gitlyme.com/c/click.php?hash=3DZEFuT0ZZcXBTY293TjlGb1o5Y3JBT=
+1g5Z1BSQnRENW9MOG1MWHdFQ05hbmFDZHo3YlVUUFVYU3BURllCV09Xc2ErR1J3cFVjU1pjTDRC=
+K0VON2FMTjNaWVd1eWRvL1RFZUVCV1llWXVsSlE9" target=3D"_blank" rel=3D"noopener=
+"><span style=3D"font-weight: bold">WhatsApp Group</span></a><span>.</span>=
+</p>=0A  </div>=0A=0A      </td>=0A    </tr>=0A  </tbody>=0A</table>=0A=0A =
+ <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]-->=0A  </div>=0A</div>=0A<!=
+--[if (mso)|(IE)]></td></tr></table></td><![endif]-->=0A      <!--[if (mso)=
+|(IE)]></tr></table></td></tr></table><![endif]-->=0A    </div>=0A  </div>=
+=0A</div>=0A=0A=0A=0A=0A=0A<div class=3D"u-row-container" style=3D"padding:=
+ 0px;background-color: transparent;">=0A  <div class=3D"u-row" style=3D"mar=
+gin: 0 auto;min-width: 320px;max-width: 650px;overflow-wrap: break-word;wor=
+d-wrap: break-word;word-break: break-word;background-color: transparent;">=
+=0A    <div style=3D"border-collapse: collapse;display: table;width: 100%;h=
+eight: 100%;background-color: transparent;">=0A      <!--[if (mso)|(IE)]><t=
+able role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0"><tr><td style=3D"padding: 0px;background-color: transparent=
+;"><table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" width=3D"100%"><tr style=3D"background-color: transparent;"><![endif=
+]-->=0A      =0A<!--[if (mso)|(IE)]><td align=3D"center" width=3D"650" styl=
+e=3D"background-color: #f4f4f4;width: 650px;border-top: 0px solid transpare=
+nt;border-left: 0px solid transparent;border-right: 0px solid transparent;b=
+order-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radiu=
+s: 0px; -moz-border-radius: 0px;" valign=3D"top"><table role=3D"presentatio=
+n" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td =
+style=3D"padding: 0px;"><![endif]-->=0A<div class=3D"u-col u-col-100" style=
+=3D"max-width: 320px;min-width: 650px;display: table-cell;vertical-align: t=
+op;">=0A  <div style=3D"background-color: #f4f4f4;height: 100%;width: 100% =
+!important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radiu=
+s: 0px;">=0A  <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing: border-b=
+ox; height: 100%; padding: 0px;border-top: 0px solid transparent;border-lef=
+t: 0px solid transparent;border-right: 0px solid transparent;border-bottom:=
+ 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-=
+border-radius: 0px;"><!--<![endif]-->=0A  =0A<table style=3D"font-family:ar=
+ial,helvetica,sans-serif;" role=3D"presentation" cellpadding=3D"0" cellspac=
+ing=3D"0" width=3D"100%" border=3D"0">=0A  <tbody>=0A    <tr>=0A      <td s=
+tyle=3D"overflow-wrap:break-word;word-break:break-word;padding:10px;font-fa=
+mily:arial,helvetica,sans-serif;" align=3D"left">=0A        =0A  <div style=
+=3D"font-size: 12px; line-height: 1.4;  text-align: left; word-wrap: break-=
+word;">=0A    <p style=3D"margin: 0px; margin-block: 0px;"><span>For any qu=
+estions or assistance, please contact us at </span><a href=3D"https://trck1=
+.gitlyme.com/c/click.php?hash=3DZEFuT0ZZcXBTY293TjlGb1o5Y3JBT1g5Z1BSQnRENW9=
+MOG1MWHdFQ05hbFpJUkR3b0hIZ2Irbktwci8xUi9QdXBKaFhUdFlMSmtPQzdMRTgwS3BYSjloZW=
+N5MXo4c3N6QzFJWHJWaTlxTFU9" target=3D"_blank" rel=3D"noopener"><span>+90 50=
+6 916 78 81</span></a></p>=0A  </div>=0A=0A      </td>=0A    </tr>=0A  </tb=
+ody>=0A</table>=0A=0A  <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]-->=0A=
+  </div>=0A</div>=0A<!--[if (mso)|(IE)]></td></tr></table></td><![endif]-->=
+=0A      <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->=0A=
+    </div>=0A  </div>=0A</div>=0A=0A=0A=0A    <!--[if (mso)|(IE)]></td></tr=
+></table></td></tr></table><![endif]-->=0A    </td>=0A  </tr>=0A  </tbody>=
+=0A  </table>=0A  <!--[if mso]></div><![endif]-->=0A  <!--[if IE]></div><![=
+endif]-->=0A</body>=0A=0A</html>=0A=0A=0A</td>=0A</tr>=0A</tbody>=0A</table=
+>=0A=0A<table width=3D'100%' border=3D'0' cellspacing=3D'0' cellpadding=3D'=
+0' class=3D'footer' style=3D''>=0A<tbody>=0A<tr>=0A<td align=3D'center'><p =
+style=3D'font-family: Arial, Helvetica, sans-serif; font-size: 11px; color:=
+#999999; font-weight: normal;'>=0AE-Mail lorenz@mpi-inf.mpg.de, <a href=3D'=
+https://trck1.gitlyme.com/i/unsubscribe.php?link=3DZEFuT0ZZcXBTY293TjlGb1o5=
+Y3JBQ1ZNSnEyeU0xTy9JWml6T3loWllKTT0=3D' style =3D 'color:#808080;' title=3D=
+'Unsubscribe'>Unsubscribe</a>  -  <a href=3D'https://trck1.gitlyme.com/i/un=
+authorized.php?link=3DZEFuT0ZZcXBTY293TjlGb1o5Y3JBQ1ZNSnEyeU0xTy9JWml6T3loW=
+llKTT0=3D' style =3D 'color:#808080;' title=3D'Report unauthorized send'>Re=
+port unauthorized send</a> <br>=0A=0A=C2=A0=0A<img src=3D'https://trck1.git=
+lyme.com/i/readlink.php?link=3DQ1VOOUFKemZXandTMXpway9jWHJvVWw4S01QbzJ5RkVh=
+blowWUQrYWtFQm1kNjZPeEVQVmd5NTRJOTJ1amZNTnBFelIrdnBYUUxKdk1kb2pkVzVWeWc9PQ=
+=3D=3D&image=3D.jpg' style=3D'display:none;width:1px; height:1px;' height=
+=3D'1' weight=3D'10' alt=3D''></p>=0A<p style=3D'font-family: Arial, Helvet=
+ica, sans-serif; font-size: 11px; color:#999999; font-weight: normal;'>=0AC=
+opyright =C2=A9 2026<br><br><a href=3D'https://trck1.gitlyme.com/c/click.ph=
+p?hash=3DZEFuT0ZZcXBTY293TjlGb1o5Y3JBT1g5Z1BSQnRENW9MOG1MWHdFQ05hbWNJOXk0Tm=
+dmZmN4MWdjd3dyUlg2N3NLVDBJdEsxQWNXeEJzRXFyczJsUnc9PQ=3D=3D'  title=3D'This =
+message was delivered to you using the Send Inbox Mail agent service provid=
+er. ' alt=3D'This message was delivered to you using the Send Inbox Mail ag=
+ent service provider. ' ><img src=3D'https://cdn.sendinbxml.com/images/send=
+-inbox-mail-footer.png' width=3D'125' height=3D'16' title=3D'This message w=
+as delivered to you using the Send Inbox Mail agent service provider. ' alt=
+=3D'This message was delivered to you using the Send Inbox Mail agent servi=
+ce provider. '></a></p></td>=0A</tr>=0A</tbody>=0A</table>=0A</body></html>=
+=0A
+
+
+--b1_5f91d816ec1c388beb79a1ca011ec814--
+

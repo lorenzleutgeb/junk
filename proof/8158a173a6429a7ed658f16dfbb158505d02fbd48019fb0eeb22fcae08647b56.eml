@@ -1,0 +1,128 @@
+Return-Path: <editor024@omniscipublish.net>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id oO/mCyTUIWgOcQEAqHPOHw:P1
+	(envelope-from <editor024@omniscipublish.net>)
+	for <lorenz@leutgeb.xyz>; Mon, 12 May 2025 10:57:40 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id oO/mCyTUIWgOcQEAqHPOHw
+	(envelope-from <editor024@omniscipublish.net>)
+	for <lorenz@leutgeb.xyz>; Mon, 12 May 2025 12:57:40 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=omniscipublish.net header.s=google header.b=H5U3GIzw;
+	spf=pass (aspmx1.migadu.com: domain of editor024@omniscipublish.net designates 2607:f8b0:4864:20::434 as permitted sender) smtp.mailfrom=editor024@omniscipublish.net;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1747047457; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=UTYooProHK2v/fjS/Vv37IaD0rcvgYhKZAia+OMXgo0=;
+	b=Qus5Oigae7mBPFNKwwcvv7y5rc84MoxWRJzJAHJQailrmfZkFKsl9loj47408WiIUjawuk
+	UxaRSMjtW1NRySsnwlm/qj0QBv/a0hJhUisafKQA6GIGBT4K4vUOiOXDw6aCUNC1DJLrWn
+	HhX8VDekkOtHG23z6tO7fvjkpNzAYwE=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=omniscipublish.net header.s=google header.b=H5U3GIzw;
+	spf=pass (aspmx1.migadu.com: domain of editor024@omniscipublish.net designates 2607:f8b0:4864:20::434 as permitted sender) smtp.mailfrom=editor024@omniscipublish.net;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1747047457; a=rsa-sha256; cv=none;
+	b=Yd6HHbFrq/ef3mSf3v0y14/+Qz4cCrHmtszZwNtabQk25DEZ/aZylDJ/CLpqh9gjPPtD5Q
+	bfjtd2XnzH0Ofw6MF+CQKillkz7UBwpNf8kS5RsUIyhZtUa9d32Tthl50Vqr25IrlLqPOL
+	EI9HNCrdBjAsaBo9fwG0t5JEVOXpfAQ=
+Received: from mail-pf1-x434.google.com (mail-pf1-x434.google.com [IPv6:2607:f8b0:4864:20::434])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 5A7BC897AE
+	for <lorenz@leutgeb.xyz>; Mon, 12 May 2025 12:57:25 +0200 (CEST)
+Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-7425bd5a83aso878303b3a.0
+        for <lorenz@leutgeb.xyz>; Mon, 12 May 2025 03:57:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=omniscipublish.net; s=google; t=1747047444; x=1747652244; darn=leutgeb.xyz;
+        h=message-id:date:reply-to:content-transfer-encoding:to:subject:from
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=UTYooProHK2v/fjS/Vv37IaD0rcvgYhKZAia+OMXgo0=;
+        b=H5U3GIzwa0bePYG2EUG0B8M6khnHX4p+MC2hMVd4kOXD9XTJB2t2KFl91l+BD1JMlZ
+         LhrMd0oROJ58+OSj/KZVV7wDZnaY6csutDktIT65O6Fa9M+m1KZP9F4llu2pNOGHLQVT
+         dF0perM2JU4FIrTf7QWIFNrJ8GckQ2e4aVMSYZsYnctVjoIlvsoi0CuAw8gPcRxYThjI
+         z1vx67hD0MezoK16w8FN7+T/akZhuNH4QqXpCGQzI/dnH7RUcfShDBzWh8baIQ1wnh76
+         JM3SXj/CZTvKK1DAsTBJpBs8rSjgv+ExcncklxM8FBOrF+hJWXqo7ke9NI9CS8JzShjb
+         5E/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1747047444; x=1747652244;
+        h=message-id:date:reply-to:content-transfer-encoding:to:subject:from
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=UTYooProHK2v/fjS/Vv37IaD0rcvgYhKZAia+OMXgo0=;
+        b=mRf7Qcu3lLdlX+h53EdzHzinTTT+jgLq3DiLtWG+gpZ4W07IkYlNrbrhqwLll/Xbz7
+         Q5cY4IzrF2CCtGpbANJ4bWhIOMYq56fgmw0Rlz7zalKgBTTfshI+ldvi813h6JSCIBvk
+         fjt1GUvm8v33wcwyL8idlVDjZvNAEI56ePmYeW290BwBB44NjU6mUewkywxEwennUnw7
+         8ZnDaaITfEX1qDKIF+GA6Y3N9JePLrxHLppbPOKNp6eKuLxbvfvvnpi9odYBrPr9pR/L
+         MFQsUZhgM9pEnKyE28TeWMjoEeQTWtSFTwEthNnH1PASEbKjqdW7G+EblHcDlNkg3PIQ
+         g+tA==
+X-Gm-Message-State: AOJu0YzFVjQtrWw0k+8Qoo5deLXMLdpxDRmG7thTFM8Da499swNXPsJJ
+	mTt8TvE5b6tKQ69KsPhsZg0AjilvPmohkNFdzml4O9CaZFQS+IGWdIOk/dx9jQGkjiIPpDHP5rP
+	4
+X-Gm-Gg: ASbGnct3KyekU/dDUHj6mTGzuutsdMqfxTqK/YACjVqhUTHwWSrbTrj2UpZgKQgwrOT
+	IqZvZ3HZHDPzleOTR62LXS1WByXXITQv2w/tff3jImfvwLXb1dCribNhbWgbKgGe6/g9nsGBlJH
+	4J/ZTfOK8wDfUaQ1gYvBl4MEPkUgcHrIjBU8FhYv5pxahqgZ1e+YJKMT9Wm5/Ox3UoRc15hR03/
+	VqylNqQBkUofLYgB6bBftXAn0M35wm2/1kGvT7GGLoqal+nmoAjsldRamBUFatoMqumm0wsNUkz
+	kgXUpQl1RZ003t04GGa6ivpvHaKKEExVFECThgnNyG3Y6EslvmC7/nDhNPvCddsLsOriYxm7O70
+	AuA==
+X-Google-Smtp-Source: AGHT+IHJQExCn4iqzD89lZFCxTExI8yFGRsn1xTB0WI9KRT5ZtWBUVa8bv8bDzI1JG1T0niMDK3CKw==
+X-Received: by 2002:a05:6a20:3193:b0:215:e1cc:6356 with SMTP id adf61e73a8af0-215e1cc657bmr1169351637.13.1747047443563;
+        Mon, 12 May 2025 03:57:23 -0700 (PDT)
+Received: from editor024 ([1.86.247.17])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-74237a0ffb6sm5753698b3a.111.2025.05.12.03.57.22
+        for <lorenz@leutgeb.xyz>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 12 May 2025 03:57:23 -0700 (PDT)
+From: "editor024" <editor024@omniscipublish.net>
+Subject: Call for Papers: Your Views Deserve to be Seen [Engineering
+ Technology Trends]
+To: lorenz@leutgeb.xyz
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Base64
+Reply-To: "editor024" <Rachel.Tan@omniscient.sg>
+Date: Mon, 12 May 2025 18:57:21 +0800
+Message-Id: <20250512185720583.11398@omniscipublish.net>
+X-Mailer: Foxmail 7.2.21.453[cn]
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: 1.52
+X-Spam-Score: 1.52
+X-Migadu-Queue-Id: 5A7BC897AE
+X-Migadu-Scanner: mx12.migadu.com
+X-TUID: jkcYs70tEnBD
+
+SGkgRGVhciBEci5MLiBMZXV0Z2ViLA0KDQpOaWNlIGRheSEgSG9wZSB0aGlzIGVtYWlsIGZpbmRz
+IHlvdSB3ZWxsLg0KDQpJJ20gUmFjaGVsIFRhbiBhbmQgdGhlIG1hbmFnaW5nIGVkaXRvciBvZiBF
+bmdpbmVlcmluZyBUZWNobm9sb2d5IFRyZW5kcy4gDQoNCkluIGxpZ2h0IG9mIHlvdXIgZXhwZXJ0
+aXNlIGFuZCBjb250cmlidXRpb25zIGluIHRoaXMgZmllbGQsIEkgc2luY2VyZWx5IGludml0ZSB5
+b3UgdG8gY29udHJpYnV0ZSBhbiBhcnRpY2xlIHRvIG91ciBqb3VybmFsLiANCg0KQ291bGQgeW91
+IHBsZWFzZSBsZXQgdXMga25vdyB5b3VyIGRlY2lzaW9uIGFib3V0IHRoZSByZXF1ZXN0LiBZb3Ug
+Y2FuIGFsc28gcmVjb21tZW5kIGFydGljbGVzIHRvIHVzLg0KDQoNCkpvdXJuYWwgSW5kZXhpbmc6
+IENOS0ksIEdvb2dsZSBTY2hvbGFyLCBSZXNlYXJjaCBCaWIsIEotR2F0ZSwgTXkgU2NpZW5jZSBX
+b3JrLCBDcm9zc3JlZi4NCg0KVHlwZXMgb2YgTWFudXNjcmlwdHM6IE9yaWdpbmFsIFJlc2VhcmNo
+IEFydGljbGUsIFJldmlldywgQ2FzZSBSZXBvcnQsIEVkaXRvcmlhbCwgUGVyc3BlY3RpdmUsIE9w
+aW5pb24sIENvbW1lbnRhcnksIExldHRlciB0byB0aGUgRWRpdG9yLg0KDQoNCkVuZ2luZWVyaW5n
+IFRlY2hub2xvZ3kgVHJlbmRzIChQcmludDoyOTcyLTQ4M1ggT25saW5lOjI5NzItNDg0OO+8iWlz
+IGFuIGludGVybmF0aW9uYWwgYWNhZGVtaWMgam91cm5hbCBhaW1lZCBhdCBwcm9tb3RpbmcgcmVz
+ZWFyY2ggYW5kIGtub3dsZWRnZSBleGNoYW5nZSBpbiB0aGUgZmllbGQgb2YgZW5naW5lZXJpbmcg
+dGVjaG5vbG9neS4gVGhpcyBqb3VybmFsIGlzIGRlZGljYXRlZCB0byB0cmFja2luZyBhbmQgcmVw
+b3J0aW5nIG9uIHRoZSBsYXRlc3QgdHJlbmRzLCBkZXZlbG9wbWVudHMsIGFuZCBpbm5vdmF0aW9u
+cyBpbiB0aGUgZmllbGQgb2YgZW5naW5lZXJpbmcgdGVjaG5vbG9neS4gV2UgZW5jb3VyYWdlIGVu
+Z2luZWVyaW5nIGFuZCB0ZWNobm9sb2d5IHByYWN0aXRpb25lcnMsIHNjaG9sYXJzLCBhbmQgcmVz
+ZWFyY2hlcnMgdG8gc2hhcmUgdGhlaXIgcmVzZWFyY2ggYWNoaWV2ZW1lbnRzLCB0ZWNobm9sb2dp
+Y2FsIGFwcGxpY2F0aW9ucywgYW5kIHByYWN0aWNhbCBleHBlcmllbmNlcy4gV2Ugd2VsY29tZSBv
+cmlnaW5hbCBhbmQgaGlnaC1xdWFsaXR5IHJlc2VhcmNoIHBhcGVycywgdGVjaG5pY2FsIHJlcG9y
+dHMsIGFuZCByZXZpZXcgYXJ0aWNsZXMgY292ZXJpbmcgdmFyaW91cyBlbmdpbmVlcmluZyBhbmQg
+dGVjaG5pY2FsIGZpZWxkcy4NCg0KRm9yIG1vcmUgaW5mb3JtYXRpb24gYWJvdXQgdGhlIGpvdXJu
+YWwsIHBsZWFzZSBjbGljazrCoA0KaHR0cHM6Ly9vanMub21uaXNjaWVudC5zZy9pbmRleC5waHAv
+ZXR0DQoNCkZlZWwgZnJlZSB0byByZXBseSBmb3IgYW55IHF1ZXN0aW9ucyBvciBjb25jZXJuLg0K
+DQpLaW5kIHJlZ2FyZHMNCg0KDQpSYWNoZWwgVGFuIA0KQXNzaXN0YW5jZSBFZGl0b3INCk9tbmlz
+Y2llbnQgUHRlLiBMdGQuDQo=

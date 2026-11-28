@@ -1,0 +1,193 @@
+Return-Path: <avnis@betawebsite.co.uk>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id KN41LYWkZGnKTQEAePqFYg
+	(envelope-from <avnis@betawebsite.co.uk>)
+	for <lorenz.leutgeb@falsum.org>; Mon, 12 Jan 2026 08:36:37 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=betawebsite-co-uk.20230601.gappssmtp.com header.s=20230601 header.b=khn9SCcz;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of avnis@betawebsite.co.uk has no SPF policy when checking 2607:f8b0:4864:20::644) smtp.mailfrom=avnis@betawebsite.co.uk
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1768203397;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=Qo9qeVJeXElHYbSbO+mbb01xk0QCpLMRZVDx9sYXY9s=;
+	b=RcWHijypaxb13JrTxjZ0pEsJ1kbWzckBDZo1N1ih+wDRFPircgopJAVZbjFnJUDDLKY52G
+	ipjpVfZVpgJ2L1ayGmfHTz8wzvPlUnae5nwJMT93EWFlLxtMcm1gpTTj+2pMEcNaC1umQE
+	xHzMfKO/i+HVoH+L3LoIs2RUL4xQ9nA=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=betawebsite-co-uk.20230601.gappssmtp.com header.s=20230601 header.b=khn9SCcz;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of avnis@betawebsite.co.uk has no SPF policy when checking 2607:f8b0:4864:20::644) smtp.mailfrom=avnis@betawebsite.co.uk
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1768203397; a=rsa-sha256; cv=none;
+	b=M+WdZuNqMqFJM+RMp23kPfsN5Xzpru8xEQWpyju/3sNAbhc5dABRGfgLNj3O3ftnc9wu7z
+	SmtprCInJdN3uGcQ3htPa8/Jai0XM+mVxIbIyUyuJbwzp7PlLtlnv5O8ob1XGPcNy4/fJe
+	qp32dBr4GIoUl4tv4stMtiB+ETDwxsQ=
+Received: from mail-pl1-x644.google.com (mail-pl1-x644.google.com [IPv6:2607:f8b0:4864:20::644])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 68F6C6C856
+	for <lorenz.leutgeb@falsum.org>; Mon, 12 Jan 2026 07:36:27 +0000 (UTC)
+Received: by mail-pl1-x644.google.com with SMTP id d9443c01a7336-2a0d06ffa2aso44880845ad.3
+        for <lorenz.leutgeb@falsum.org>; Sun, 11 Jan 2026 23:36:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=betawebsite-co-uk.20230601.gappssmtp.com; s=20230601; t=1768203385; x=1768808185; darn=falsum.org;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=Qo9qeVJeXElHYbSbO+mbb01xk0QCpLMRZVDx9sYXY9s=;
+        b=khn9SCczu/iXMDZGL9Q72zeAg2Xe92DSUPU/wJVRwZ9vOf6QcZGtnqSViQQUa51n62
+         IminLh9YAuPfWhsbi1o/8D4UxVFioYM9jqi2DBtw90h9/jxMgZ0loO/szRwdZwSZY9ZZ
+         ZfbulI1Kwt0WFsN5kp4AI8XMhALCz3oRbZYUYTcnenh1AVLX9uKpm8fXDBJRqO4MZYrx
+         yCsr0ZvWpN/g/QUoQfkx9vg7wsPFvxp7H0q1e7y/POTWMpOjbMHlNqNThDLVbuh1iuJF
+         d8ArjqlqIQ/6WfXu5qgLhih9tn65QC+DtdzraYbwyIaCrfeWLwudHuz/sDF/Fc274kJy
+         ptvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1768203385; x=1768808185;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=Qo9qeVJeXElHYbSbO+mbb01xk0QCpLMRZVDx9sYXY9s=;
+        b=fKarpddOqgT1yt+VHjGXTT1V3uHs1dF4773SQaBkKTSdsUQrdSEcCpnBoY9oCxEMSn
+         dwZ3ziAbnKpX0HRmjFfxdQfo2YV5AgMKmoscB5jGbQAL2qnzck88cDaO8lWDmzuc39wG
+         32MWrx5QUSWdQ0ug5xHzwOWqv0XCaz2FiSlEB00M/gS1xNwp5AXlHq0lPx91UQ4MUuE+
+         cKzRMKoC+XLT5+HdcO3RGalmX9ZBPESOgrWNz64a6dx+eQcEbRnnWQT4fcM9QdsISpcJ
+         j5APXqMpu/6TiR/Sk3MElG60jCgJ+82KWqnlVjNHpsJtZg+pXS1u2o8faxPzeEbR4zYM
+         I2+w==
+X-Gm-Message-State: AOJu0Yz3OyOIujK5y+B5V6pU9EeIOLt2vU2QGipDAgKb1xfFkoMPZKzM
+	DbmxQbpiyOOPPuaBM026DLOHAduWpR4ir2ZRLCv5GmWC91dZKaLHs30B9xfxj6ETFTCmz+9LhYT
+	jusrA
+X-Gm-Gg: AY/fxX7+zJ1I0KuDGHm7OAtQyJHym4ZH0CNkZuhALOd3l2pSvYOzlIKkHlNUDSsmIwY
+	0gDjvGnhJB8muZEpOvGK7tAmml182jwBN7a28i8XRaOKLIXPzXG3RYboygg7jvOUC8IQmtqBSW3
+	D5oCLBoKMkJN/pcxc4aLWgxKlSXth/tEovKSg9NiorTtRRVJ9+PY0TG1YZaSliIt2Nq7jd0Ocn1
+	6zg4yvn1W5TaQhi2mv6X2rLFbro3MuOtYN8+1UBG8x7z8e34ICuVy/4+sC+emlXkF0ZpPFGDeRE
+	lUK6xab7Ohq+c8ZQuOX3dIXgpRW6qiyj98XVTf8GUEvb8h9LKVXBEdr5Ghg3/324Ra/04PgVXFN
+	Gj88yTJGP4dJJ28njUHsVojSpppxS2DsvcCDBbM4nTPFoqGAbxe261s+QYg41o+PHb/SHz9VSqz
+	2gaHrYn95Zewf5mJYpX/is7j2LtH1iVu2KRxW0tD/7cg==
+X-Google-Smtp-Source: AGHT+IEiXCl/sYKYeaidtvtkI/fovzh5rIjxXiyPiv4HrbajeT285tD/gdKUYDC+uoTNQIwZvDUROw==
+X-Received: by 2002:a17:903:2ec4:b0:2a0:8be7:e3d7 with SMTP id d9443c01a7336-2a3ee4b8dfbmr177868325ad.57.1768203385174;
+        Sun, 11 Jan 2026 23:36:25 -0800 (PST)
+Received: from Vikas ([2409:40d2:1163:4fc9:91a1:249c:1737:ae7])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2a3e3c3a4f1sm162088175ad.8.2026.01.11.23.36.23
+        for <lorenz.leutgeb@falsum.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 11 Jan 2026 23:36:24 -0800 (PST)
+From: "Avni" <avnis@betawebsite.co.uk>
+To: <lorenz.leutgeb@falsum.org>
+Subject: Designer / Developer
+Date: Mon, 12 Jan 2026 12:58:28 +0530
+Message-ID: <42ef01dc8396$2cb2ca40$86185ec0$@co.uk>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_42F0_01DC83C4.466B0640"
+X-Mailer: Microsoft Office Outlook 12.0
+Thread-Index: AdyDfRDaQsHr9mpFRWmq/r+QzpXx5g==
+Content-Language: en-us
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 3.32
+X-Spam-Score: 3.32
+X-Migadu-Queue-Id: 68F6C6C856
+X-TUID: xjlx3Vag4mDV
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_42F0_01DC83C4.466B0640
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+
+
+I'm reaching out regarding website or app development support. We work with
+Shopify, WordPress, Wix, React, and PHP.
+
+
+
+India-based team, flexible pricing, global experience.
+
+
+
+Can I send you our portfolio?
+
+
+
+Kind Regards,
+Avni
+Business Consultant (INDIA)
+
+ 
+
+
+------=_NextPart_000_42F0_01DC83C4.466B0640
+Content-Type: text/html;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><META =
+HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Dus-ascii"><meta name=3DGenerator content=3D"Microsoft Word 12 =
+(filtered medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:10.0pt;
+	margin-left:0in;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoNoSpacing, li.MsoNoSpacing, div.MsoNoSpacing
+	{mso-style-priority:1;
+	margin:0in;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DEN-US><div =
+class=3DWordSection1><p class=3DMsoNoSpacing>Hello,<br><br></p><p =
+class=3DMsoNoSpacing>I&#8217;m reaching out regarding website or app =
+development support. We work with Shopify, WordPress, Wix, React, and =
+PHP.<br><br></p><p class=3DMsoNoSpacing>India-based team, flexible =
+pricing, global experience.<br><br></p><p class=3DMsoNoSpacing>Can I =
+send you our portfolio?<br><br></p><p class=3DMsoNoSpacing>Kind =
+Regards,<br><b>Avni</b><br>Business Consultant (INDIA)</p><p =
+class=3DMsoNoSpacing><span =
+style=3D'font-size:12.0pt'><o:p>&nbsp;</o:p></span></p></div></body></htm=
+l>
+------=_NextPart_000_42F0_01DC83C4.466B0640--
+

@@ -1,0 +1,135 @@
+Return-Path: <hello@nawazdhandala.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id UF2pOvd1HmiYJgEA62LTzQ:P1
+	(envelope-from <hello@nawazdhandala.com>)
+	for <lorenz@leutgeb.xyz>; Fri, 09 May 2025 21:39:04 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id UF2pOvd1HmiYJgEA62LTzQ
+	(envelope-from <hello@nawazdhandala.com>)
+	for <lorenz@leutgeb.xyz>; Fri, 09 May 2025 23:39:04 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=nawazdhandala.com header.s=google header.b=egdF8RpX;
+	spf=pass (aspmx1.migadu.com: domain of hello@nawazdhandala.com designates 2607:f8b0:4864:20::d33 as permitted sender) smtp.mailfrom=hello@nawazdhandala.com;
+	dmarc=pass (policy=reject) header.from=nawazdhandala.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1746826739;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=pgqpq3ApPG/nskhO2nPFifoquEtSs+bFUZQvWcHlPV8=;
+	b=rFDurAF0au9KhWPtN1SZzCYPwp4TYi+C0Xt3XX3Pzv+zEI/oeQouJyGlvJFxMf3ii2BQU+
+	ihHVIduo3rjuzr+JZCskr5G3Q6AEXJ+Gbxcy3BZMEcYeuvaIUOZGMGRtNhZf6wqwh4xlYi
+	/y28x2QQKC271/vJ8lf99qOZUUlDZwc=
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1746826739; a=rsa-sha256; cv=none;
+	b=YG0DyTHwzx9bbXjKuFC5qUumJN6GoQo+0COCS5K3jYx5FtrfjqEhiKPUmlXsJxEQ7sHcQn
+	Nt2jCYzsQ41QVOFT3l/RjRc6yY7ViEfZxPi3aIJ1YKqC7jTmkjgpzh1IJDZwC7OBavdI7N
+	QY7/cAuEjudXBWq5UkITUz8B38D/LYk=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=nawazdhandala.com header.s=google header.b=egdF8RpX;
+	spf=pass (aspmx1.migadu.com: domain of hello@nawazdhandala.com designates 2607:f8b0:4864:20::d33 as permitted sender) smtp.mailfrom=hello@nawazdhandala.com;
+	dmarc=pass (policy=reject) header.from=nawazdhandala.com
+Received: from mail-io1-xd33.google.com (mail-io1-xd33.google.com [IPv6:2607:f8b0:4864:20::d33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 2BD877B788
+	for <lorenz@leutgeb.xyz>; Fri, 09 May 2025 23:38:58 +0200 (CEST)
+Received: by mail-io1-xd33.google.com with SMTP id ca18e2360f4ac-864a22fcdf2so85266739f.0
+        for <lorenz@leutgeb.xyz>; Fri, 09 May 2025 14:38:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=nawazdhandala.com; s=google; t=1746826730; x=1747431530; darn=leutgeb.xyz;
+        h=content-transfer-encoding:mime-version:subject:message-id:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to;
+        bh=pgqpq3ApPG/nskhO2nPFifoquEtSs+bFUZQvWcHlPV8=;
+        b=egdF8RpXs+XLFOyAdebZOLdtTmfz37KSbcl6VdP0BEDtxV5pfNGlz1zzhungvuBnPU
+         oaKRDKSLtFnP+SmZU9J0YYBUZjf+ZEGayOZ217/mQPJw+uQ7CiWViy9skyn7Q8rsnFO2
+         4vYfo61f0Lhv/qWzyqkEztUwHP9mPvdwqNjG+vtO5tTIyBihs9GvxEz6BKfTcLorpHLs
+         VoHtCZ0FIfk9fnuaT0JACD/pRTiKUmBx7fdecl51HjbEQclISaKOr+7OYyLG1bpdYAsQ
+         wsHJkWYHT43hcIWZTl+R6mdYinYm/7ouI6DivZjmvvXImsdJsSrEIEAQjpHQCGdiTL3R
+         ADkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1746826730; x=1747431530;
+        h=content-transfer-encoding:mime-version:subject:message-id:to:from
+         :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=pgqpq3ApPG/nskhO2nPFifoquEtSs+bFUZQvWcHlPV8=;
+        b=V2vdREh6v8irUvGK92PPMTyeFzJwIsvrSRv5i00xUARoiV+NZUyuPDOo+FkbdP6R5B
+         QDfLNL+GcvJWLFLSDPKzFP53IG652kGH8QXPBe1rQpFgDV8ubefLtArMN84qyM09pvH0
+         bNxdqkMsRqtZdpHVdsblkaK6dQu4VI5TPtUoBeH7glyvMc01Li+AYbJKUvH0SYetbUaK
+         2HD4YLYxVI5CUG+L+oszjwsGvwu1jsCAFIHi05U01ggruZ9xiJMhwXDHPttOuz+/vuEE
+         3ZXmKd0okYQur4WxD3fRRSWh8cSHI4HZ4wRBis4uFdDGDokAtIi+Z9sLH5GQWwllGl4/
+         vMWw==
+X-Gm-Message-State: AOJu0Yzv8f5p8jBtm8IlrYzwT/F4QhAvCErk0QWq7OgXL7VD9iqhRuEa
+	qNjvpi+AFejivQD2ZFuYJmq6rFQglODKTcFjpMuEvRVlpLIrTkgD89uOf55NuNxu4c9+JBbC864
+	IdjI=
+X-Gm-Gg: ASbGncuvkXDqm4jmjA+37jxm7sCZmjnnNW4DGS+8gcsJsWSLqOzYcnf4WPYnR7U6fLh
+	/8AkjnDm4is+Qg88KHPjFKx+xBp0mH6RN3e6SwWnzKon08YIGGTawaka3GC4wjcUGsRQNvF0wyh
+	vJEfILC2FVOOM5EHMRxAwoJNSteNisL9ubg5Z/gKmme9dDFWuf5f2sluRvEPHE+BU8LUeg4//ss
+	IkMoPJ84JW4T4x/sFZ0L0RFrNpTchEOt6IRsi9zehWP0GbPSTp08azMNSGEEtUlm4mU3VEkohCw
+	jiUIueLYsXctJHyNPzWLzb1/wAtRpDcz5cXMwQ+q8mDYzeHnfwMRfEYVWN9PGw2KRZJoDZoVCUi
+	Mr0xxcOTzhyYsHPjmgn8Md99hACa27cDbMy5x
+X-Google-Smtp-Source: AGHT+IGcRHbtQB4sE9FrwVLNqiqyCgHg/hWC4cY2Ylx3Y5+d4liaE7Beh2nOYwXbLS1LwXb9J/A3zg==
+X-Received: by 2002:a05:6602:29c9:b0:85e:16e9:5e8d with SMTP id ca18e2360f4ac-867550e2fdemr1220724039f.7.1746826730265;
+        Fri, 09 May 2025 14:38:50 -0700 (PDT)
+Received: from nawazdhandala.com (131.64.66.34.bc.googleusercontent.com. [34.66.64.131])
+        by smtp.gmail.com with ESMTPSA id 8926c6da1cb9f-4fa224de1c4sm578838173.37.2025.05.09.14.38.49
+        for <lorenz@leutgeb.xyz>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 09 May 2025 14:38:49 -0700 (PDT)
+Date: Fri, 09 May 2025 21:38:49 +0000
+From: Nawaz Dhandala <hello@nawazdhandala.com>
+To: lorenz@leutgeb.xyz
+Message-ID: <0196b6fc-9807-7e62-956c-bcb0e4c5b3b2@nawazdhandala.com>
+Subject: =?UTF-8?Q?Fellow_OSS_dev_=E2=80=93_looking_for_feedback?=
+Mime-Version: 1.0
+Content-Type: multipart/mixed;
+ boundary="--==_mimepart_681e75e974ee7_1819fc644b";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: -0.09
+X-Spam-Score: -0.09
+X-Migadu-Queue-Id: 2BD877B788
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: TL3EH13XI9vs
+
+
+----==_mimepart_681e75e974ee7_1819fc644b
+Content-Type: multipart/alternative;
+ boundary="--==_mimepart_681e75e974d54_1819fc64346";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+
+----==_mimepart_681e75e974d54_1819fc64346
+Content-Type: text/plain;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi, I came across your work on docker and thought you might like OneUptim=
+e, an open source observability platform I built: https://github.com/oneu=
+ptime/oneuptime. Would love your thoughts / feedback. =0D
+=E2=80=93 Nawaz=0D
+
+----==_mimepart_681e75e974d54_1819fc64346
+Content-Type: text/html;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hi, I came across your work on docker and thought y=
+ou might like OneUptime, an open source observability platform I built: <=
+a href=3D"https://github.com/oneuptime/oneuptime" rel=3D"noopener norefer=
+rer" target=3D"_blank">https://github.com/oneuptime/oneuptime</a>. Would =
+love your thoughts / feedback. </div><div><br></div><div>=E2=80=93 Nawaz<=
+/div><div><br></div></div>=
+
+----==_mimepart_681e75e974d54_1819fc64346--
+
+----==_mimepart_681e75e974ee7_1819fc644b--

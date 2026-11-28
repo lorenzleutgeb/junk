@@ -1,0 +1,191 @@
+Return-Path: <oussema.bouaziz@grenoble-inp.fr>
+Received: from max ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id 0KOkCrMUKWpqrAkAMUk40A:P1
+	(envelope-from <oussema.bouaziz@grenoble-inp.fr>); Wed, 10 Jun 2026 09:39:31 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by max with LMTPS
+	id 0KOkCrMUKWpqrAkAMUk40A
+	(envelope-from <oussema.bouaziz@grenoble-inp.fr>); Wed, 10 Jun 2026 09:39:31 +0200
+Received: from m-mtaout-01.grenoble-inp.fr ([195.220.30.174]:42914)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <oussema.bouaziz@grenoble-inp.fr>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wXDX5-00000003Pdj-2EIA;
+	Wed, 10 Jun 2026 09:39:30 +0200
+Received: from localhost (localhost [127.0.0.1])
+	by m-mtaout-01.grenoble-inp.fr (Postfix) with ESMTP id 4A7BB112447C;
+	Wed, 10 Jun 2026 09:39:26 +0200 (CEST)
+Received: from m-mtaout-01.grenoble-inp.fr ([127.0.0.1])
+ by localhost (m-mtaout-01.grenoble-inp.fr [127.0.0.1]) (amavis, port 10032)
+ with ESMTP id 7m3fFO1daiIS; Wed, 10 Jun 2026 09:39:26 +0200 (CEST)
+Received: from localhost (localhost [127.0.0.1])
+	by m-mtaout-01.grenoble-inp.fr (Postfix) with ESMTP id 8B861112447A;
+	Wed, 10 Jun 2026 09:39:25 +0200 (CEST)
+X-Notes-Item: [B]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_FIVE  HAS_XOIP  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  DWL_DNSWL_LOW  R_SPF_ALLOW  ASN  BAD_REP_POLICIES  DKIM_TRACE  MISSING_TO  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_FROM_DOM  REPLYTO_DN_EQ_FROM_DN  RCVD_TLS_LAST  RECEIVED_HELO_LOCALHOST  R_DKIM_ALLOW  RCVD_IN_DNSWL_MED  SUSPICIOUS_AUTH_ORIGIN  ARC_NA  MIME_TRACE  RCVD_DKIM_ARC_DNSWL_MED  BAYES_SPAM  HAS_REPLYTO                             
+    [/] RCVD_IN_DNSWL_MED DKIM_VALID_EF DKIM_VALID_AU DKIM_SIGNED DKIM_VALID BAYES_20 MISSING_HEADERS HTML_MESSAGE REPLYTO_WITHOUT_TO_CC ;
+    name=$DNSBLSite
+DKIM-Filter: OpenDKIM Filter v2.10.3 m-mtaout-01.grenoble-inp.fr 8B861112447A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=grenoble-inp.fr;
+	s=6a432245-5c0c-4be1-a27f-cd9e6504d156; t=1781077165;
+	bh=mqzgaKl8oOHA0uQ18se/PCz8GfQQ5e319PG9w7vWrac=;
+	h=Date:From:Message-ID:MIME-Version;
+	b=QlQCiv+/TPOg1Fzys7RPdagd9Qy4IzmNERqrNlVjIMvQvzinzZfOSn3J+pYOMmkBm
+	 6WRgXKylAEmtNhc0m1iBG3ZfVHV6EfHRwGZZwA/bpLDQVU6dg2Quqxqbz8zaWsCpcb
+	 tMXI9GnLMEturqhwOl88pOl5OS3AvC/Bt0j61/WausJo1aORUmwlR5FvhFqHHjefCc
+	 QiPuUYaAVwUqTi0vLLw9aGgtnUn27e2IzJEI85aU30P81meDd8MQdB1jfL3QByU1xi
+	 WyP5RBVf8QpnTwRCBQVXJJ/Oa5pHIKBsfJc7rH6ipfJpV0Q3W+YtXs+sGMxCgIuTaZ
+	 gp1awYZwXB6og==
+X-Virus-Scanned: amavis at m-mtaout-01.grenoble-inp.fr
+Received: from m-mtaout-01.grenoble-inp.fr ([127.0.0.1])
+ by localhost (m-mtaout-01.grenoble-inp.fr [127.0.0.1]) (amavis, port 10026)
+ with ESMTP id JnfcAfQzLoq9; Wed, 10 Jun 2026 09:39:25 +0200 (CEST)
+Received: from m-store-02.grenoble-inp.fr (m-store-02.grenoble-inp.fr [195.220.30.23])
+	by m-mtaout-01.grenoble-inp.fr (Postfix) with ESMTP id ED2881124474;
+	Wed, 10 Jun 2026 09:39:23 +0200 (CEST)
+Date: Wed, 10 Jun 2026 09:39:23 +0200 (CEST)
+From: Admin <oussema.bouaziz@grenoble-inp.fr>
+Reply-To: Admin <noreply@mpg.de>
+Message-ID: <2107952605.59608257.1781077163919.JavaMail.zimbra@grenoble-inp.fr>
+Subject: Wichtiger Hinweis: Sofortiges Handeln erforderlich
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="=_b6972bb7-9aed-490b-a5ef-cca669666862"
+X-Originating-IP: [63.185.94.2]
+X-Mailer: Zimbra 9.0.0_GA_4718 (ZimbraWebClient - GC109 (Win)/9.0.0_GA_4737)
+Thread-Index: /qPvfGSDSUby7V5aXAq7JD8qLtD6ew==
+Thread-Topic: Wichtiger Hinweis: Sofortiges Handeln erforderlich
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.2 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_FIVE(0.00)
+ Symbol: HAS_XOIP(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: DWL_DNSWL_LOW(-1.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: MISSING_TO(2.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: REPLYTO_DN_EQ_FROM_DN(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: RECEIVED_HELO_LOCALHOST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: RCVD_IN_DNSWL_MED(-0.20)
+ Symbol: SUSPICIOUS_AUTH_ORIGIN(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCVD_DKIM_ARC_DNSWL_MED(-0.50)
+ Symbol: BAYES_SPAM(1.09)
+ Symbol: HAS_REPLYTO(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_FIVE(0.00); Message has 5-7 Received headers [6]
+ X-Symbol: HAS_XOIP(0.00); Has X-Originating-IP header
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: DWL_DNSWL_LOW(-1.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, low trust [grenoble-inp.fr:dkim]
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:195.220.30.0/24]
+ X-Symbol: ASN(0.00) [asn:2200, ipnet:195.220.0.0/16, country:FR]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [grenoble-inp.fr:+]
+ X-Symbol: MISSING_TO(2.00); To header is missing
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [grenoble-inp.fr, none]
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: REPLYTO_DN_EQ_FROM_DN(0.00); Reply-To display name matches From
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: RECEIVED_HELO_LOCALHOST(0.00); Localhost HELO seen in Received header
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [grenoble-inp.fr:s=6a432245-5c0c-4be1-a27f-cd9e6504d156]
+ X-Symbol: RCVD_IN_DNSWL_MED(-0.20); Sender listed at https://www.dnswl.org, medium trust [195.220.30.174:from]
+ X-Symbol: SUSPICIOUS_AUTH_ORIGIN(0.00); Message authenticated, but from a suspicios origin (potentially an injector)
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: RCVD_DKIM_ARC_DNSWL_MED(-0.50); Sufficiently DKIM/ARC signed and received from IP with medium trust at DNSWL
+ X-Symbol: BAYES_SPAM(1.09); Message probably spam, probability:  [82.50%]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [noreply@mpg.de]
+ Message-ID: 2107952605.59608257.1781077163919.JavaMail.zimbra@grenoble-inp.fr
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ * -2.3 RCVD_IN_DNSWL_MED RBL: Sender listed at https://www.dnswl.org/,
+ *      medium trust
+ *      [195.220.30.174 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.0 BAYES_20 BODY: Bayes spam probability is 5 to 20%
+ *      [score: 0.1860]
+ *  1.0 MISSING_HEADERS Missing To: header
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.6 REPLYTO_WITHOUT_TO_CC No description available.
+ -------------------------------------------------------------------------------
+ * 00.1 Total Score
+X-Spam-MPI-Level: [B]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_FIVE  HAS_XOIP  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  DWL_DNSWL_LOW  R_SPF_ALLOW  ASN  BAD_REP_POLICIES  DKIM_TRACE  MISSING_TO  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_FROM_DOM  REPLYTO_DN_EQ_FROM_DN  RCVD_TLS_LAST  RECEIVED_HELO_LOCALHOST  R_DKIM_ALLOW  RCVD_IN_DNSWL_MED  SUSPICIOUS_AUTH_ORIGIN  ARC_NA  MIME_TRACE  RCVD_DKIM_ARC_DNSWL_MED  BAYES_SPAM  HAS_REPLYTO                             
+    [/] RCVD_IN_DNSWL_MED DKIM_VALID_EF DKIM_VALID_AU DKIM_SIGNED DKIM_VALID BAYES_20 MISSING_HEADERS HTML_MESSAGE REPLYTO_WITHOUT_TO_CC 
+X-MPI-Decontamination: 7D1FA91F94A725FA56C2A39D87106C0D03CC7AF8
+X-TUID: Fgo6y8EHKcMg
+
+--=_b6972bb7-9aed-490b-a5ef-cca669666862
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+
+
+
+
+Sehr geehrter Nutzer,=20
+
+wir m=F6chten Sie dar=FCber informieren, dass Ihr E-Mail-Konto dringend akt=
+ualisiert werden muss, um die Sicherheit zu erh=F6hen, die Leistung zu verb=
+essern und den ununterbrochenen Zugriff auf die E-Mail-Dienste zu gew=E4hrl=
+eisten.=20
+
+[ https://freemanjones1993.wixsite.com/my-site-3 | Klicken Sie hier, um Ihr=
+ Konto zu aktualisieren ] .=20
+
+Bitte f=FChren Sie die erforderliche Aktualisierung innerhalb der n=E4chste=
+n 48 Stunden durch, um Unterbrechungen im Betrieb Ihres E-Mail-Kontos zu ve=
+rmeiden.=20
+
+Wir danken Ihnen f=FCr Ihre umgehende Bearbeitung dieser Angelegenheit.=20
+
+Mit freundlichen Gr=FC=DFen,=20
+das IT-Support-Team=20
+
+--=_b6972bb7-9aed-490b-a5ef-cca669666862
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><div style=3D"font-family: arial, helvetica, sans-serif; font-s=
+ize: 12pt; color: #000000"><div><br></div><div><br></div><div data-marker=
+=3D"__SIG_PRE__"><p><span style=3D"font-size: 10pt;" data-mce-style=3D"font=
+-size: 10pt;">Sehr geehrter Nutzer,</span><br><br><span style=3D"font-size:=
+ 10pt;" data-mce-style=3D"font-size: 10pt;">wir m=F6chten Sie dar=FCber inf=
+ormieren, dass Ihr E-Mail-Konto dringend aktualisiert werden muss, um die S=
+icherheit zu erh=F6hen, die Leistung zu verbessern und den ununterbrochenen=
+ Zugriff auf die E-Mail-Dienste zu gew=E4hrleisten.</span><br><br><span sty=
+le=3D"font-size: 10pt;" data-mce-style=3D"font-size: 10pt;"><a href=3D"http=
+s://freemanjones1993.wixsite.com/my-site-3">Klicken Sie hier, um Ihr Konto =
+zu aktualisieren</a>.</span><br><br><span style=3D"font-size: 10pt;" data-m=
+ce-style=3D"font-size: 10pt;">Bitte f=FChren Sie die erforderliche Aktualis=
+ierung innerhalb der n=E4chsten 48 Stunden durch, um Unterbrechungen im Bet=
+rieb Ihres E-Mail-Kontos zu vermeiden.</span><br><br><span style=3D"font-si=
+ze: 10pt;" data-mce-style=3D"font-size: 10pt;">Wir danken Ihnen f=FCr Ihre =
+umgehende Bearbeitung dieser Angelegenheit.</span><br><br><span style=3D"fo=
+nt-size: 10pt;" data-mce-style=3D"font-size: 10pt;">Mit freundlichen Gr=FC=
+=DFen,</span><br><span style=3D"font-size: 10pt;" data-mce-style=3D"font-si=
+ze: 10pt;">das IT-Support-Team</span><br data-mce-bogus=3D"1"></p></div></d=
+iv></body></html>
+--=_b6972bb7-9aed-490b-a5ef-cca669666862--

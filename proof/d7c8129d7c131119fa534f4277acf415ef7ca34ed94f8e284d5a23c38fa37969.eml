@@ -1,0 +1,207 @@
+Return-Path: <support@4ec8c7d668.nxcli.io>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id QFVhGPDb+mnzKgEAePqFYg
+	(envelope-from <support@4ec8c7d668.nxcli.io>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 06 May 2026 08:13:04 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=4ec8c7d668.nxcli.io header.s=default header.b=BPK435p4;
+	spf=none (aspmx1.migadu.com: domain of support@4ec8c7d668.nxcli.io has no SPF policy when checking 8.36.41.63) smtp.mailfrom=support@4ec8c7d668.nxcli.io;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1778047984; a=rsa-sha256; cv=none;
+	b=fWLxEoZS5g0L0ae8RGu043iPAjiKarNlshc/cUxP7qysqv0T/gpPRFmDlMW2sNAtmbCPNO
+	KlsdmkiQ+/0+woSBe6nFwg9Hnzh6t6SFjn1+7c+iATUlKUFpBXGHg2BD7dWakCy2I6M4Lw
+	ZIwPGeELD0Q7LMuWI2vqU8yAYdyRfOM=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=4ec8c7d668.nxcli.io header.s=default header.b=BPK435p4;
+	spf=none (aspmx1.migadu.com: domain of support@4ec8c7d668.nxcli.io has no SPF policy when checking 8.36.41.63) smtp.mailfrom=support@4ec8c7d668.nxcli.io;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1778047984;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=rya82A8JWA5++vQl+N8EgOcebFkgVSQJvUawvQJ9qLc=;
+	b=mHLshA/Argb5DOMg1QNodnmjuanfSdx6wXghOmMKVAEyEUWuYeyCWo5zKCp0WWvCk9hcmD
+	lAHwoMp5O2D5A1VtDFh0WmbKoPI8cC+Xk3aqOezyOtXW2qfd9rDlx+zagyz9JP2BZnB6/G
+	YeuoReX5lEQIaph2hMLOLtgL1bczEds=
+Received: from cloudhost-10309517.us-midwest-1.nxcli.net (cloudhost-10309517.us-midwest-1.nxcli.net [8.36.41.63])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 2B9769679F
+	for <lorenz.leutgeb@falsum.org>; Wed, 06 May 2026 06:12:53 +0000 (UTC)
+Comment: DomainKeys? See http://domainkeys.sourceforge.net/
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws;
+  s=default; d=4ec8c7d668.nxcli.io;
+  b=aM9TujjxQ4WPkV5FybV0gCZXG0UI/7yTC7g62Z92iK2dERi/6Qx0HHIGFItpQlbhGwT/sibWGJYbpw8R3fxKWh84TDE4ImwtPDjB22zYFn+jCi0H1MFT3CJi9192PBwiLFKVlcfcXGB3gzWwCOfXAyj6pPdyzVVPUGtXjZxUHZi7qlhR5tVsVWk+wSYcPUyqSHIsS0Tfz8rF5EyAC1ejMhZPP9w4MWViT2s1luDDK3RPTPCg+WOY1BJvxfIjn5mMNldl1iG7oiiirCvsgnzGjlqwcrxRII+2p4djXIib8InRx5zIeEfHZ7EUfBk4FKT42QJwNVWbWVtNOthlkgC8oQ==;
+  h=Received:To:Subject:X-PHP-Originating-Script:Date:From:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed; d=4ec8c7d668.nxcli.io; h=
+	to:subject:date:from:message-id:mime-version:content-type
+	:content-transfer-encoding; s=default; bh=Avtq5nomS/0i3AtL7DhOkD
+	EN5khFJg73952Ximb9iM0=; b=BPK435p4/OuAV2pNf4IDUyTXkV+WqBjhz5TKjg
+	czbYZ0HzV3n6UUL0OzStOgPFxkNJZQ+wkAaygmsu0aATOKXxxLp9LmCa4OzxeGpY
+	N1cN9ZgFuXUm4sUgMaQSGnJWaimCIGku9rIDsTBvaElINtHoixz+1S5KN4A5m7Pk
+	KtlpzhlGpVunaE22r6JhXHNnvPK7LIqOUFC+VdO8POnSzYGvXJamYmA6eAtFoumq
+	GHMTJD7HTg1JhRzf4Va9Em0ikXHTj3BRnXvl6UY91lKrP8iFTWT0nd9cpszMRu29
+	au+EF3cAjR5aUtZvaxHGoRQhcwt0Aua9TulDUq8LZf763gcQ==
+Received: (qmail 30702 invoked by uid 10081); 6 May 2026 04:32:38 +0000
+To: lorenz.leutgeb@falsum.org
+Subject: New Device/IP Login
+X-PHP-Originating-Script: 10081:dmarc.php
+Date: Wed, 6 May 2026 04:32:38 +0000
+From: "Metamask.io" <support@4ec8c7d668.nxcli.io>
+Message-ID: <832ffc0e3b58c6f04628fe0f7a6287cf@4ec8c7d668.nxcli.io>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="b1_832ffc0e3b58c6f04628fe0f7a6287cf"
+Content-Transfer-Encoding: 8bit
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 5.29
+X-Spam-Score: 5.29
+X-Migadu-Queue-Id: 2B9769679F
+X-TUID: GOHeNhqHu4GY
+
+
+This is a multi-part message in MIME format.
+
+--b1_832ffc0e3b58c6f04628fe0f7a6287cf
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+
+Security Notice
+
+
+
+
+
+  
+  
+    
+      
+        
+        
+          
+            MetaMask
+            Account 
+            security notification
+        
+          
+            Unusual 
+            sign-in activity detected
+            Hello, 
+            
+            We 
+            detected a recent sign-in attempt to your account from an IP address 
+            or device that may be unfamiliar. If this was you, no urgent action 
+            is required. However, we recommend reviewing your account security 
+            settings and enabling two-factor authentication if it is not already 
+            active. 
+            
+              
+              
+                
+                  Detected IP: 
+                  80.140.29.185 
+                  
+                  Date and time: 
+                  Wed 
+                  May 6 2026 04:55:24 GMT 0200 (CEST)
+                  Approximate 
+                  location: Europe/Berlin
+            If 
+            you do not recognize this activity, please go directly to your 
+            official account security page to reset your password and enable 
+            two-factor authentication. 
+            
+              
+              
+                Review 
+                  security settings 
+             
+             The 
+            MetaMask Security Team 
+        
+          
+            You 
+            are receiving this email because security activity was detected on 
+            your wallet. If you need help, contact support only through our 
+            official 
+website
+
+
+--b1_832ffc0e3b58c6f04628fe0f7a6287cf
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html lang="en"><head><title>Security Notice</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="GENERATOR" content="MSHTML 11.00.10570.1001"></head>
+<body style="FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #1f2937; PADDING-BOTTOM: 0px; PADDING-TOP: 0px; PADDING-LEFT: 0px; MARGIN: 0px; PADDING-RIGHT: 0px; BACKGROUND-COLOR: #f4f6f8">
+<table role="presentation" style="PADDING-BOTTOM: 30px; PADDING-TOP: 30px; PADDING-LEFT: 0px; PADDING-RIGHT: 0px; BACKGROUND-COLOR: #f4f6f8" cellspacing="0" cellpadding="0" width="100%" border="0">
+  <tbody>
+  <tr>
+    <td align="center">
+      <table role="presentation" style="OVERFLOW: hidden; MAX-WIDTH: 620px; BORDER-TOP: #e5e7eb 1px solid; BORDER-RIGHT: #e5e7eb 1px solid; BORDER-BOTTOM: #e5e7eb 1px solid; BORDER-LEFT: #e5e7eb 1px solid; BACKGROUND-COLOR: #ffffff; border-radius: 10px" cellspacing="0" cellpadding="0" width="100%" border="0">
+        <tbody>
+        <tr>
+          <td style="COLOR: #ffffff; PADDING-BOTTOM: 28px; TEXT-ALIGN: left; PADDING-TOP: 28px; PADDING-LEFT: 32px; PADDING-RIGHT: 32px; BACKGROUND-COLOR: #111827">
+            <h1 style="FONT-SIZE: 22px; FONT-WEIGHT: 700; MARGIN: 0px; LINE-HEIGHT: 1.35">MetaMask</h1>
+            <p style="FONT-SIZE: 14px; COLOR: #d1d5db; MARGIN: 8px 0px 0px">Account 
+            security notification</p></td></tr>
+        <tr>
+          <td style="PADDING-BOTTOM: 32px; PADDING-TOP: 32px; PADDING-LEFT: 32px; PADDING-RIGHT: 32px">
+            <h2 style="FONT-SIZE: 22px; COLOR: #111827; MARGIN: 0px 0px 16px; LINE-HEIGHT: 1.35">Unusual 
+            sign-in activity detected</h2>
+            <p style="FONT-SIZE: 15px; COLOR: #374151; MARGIN: 0px 0px 16px; LINE-HEIGHT: 1.7">Hello, 
+            </p>
+            <p style="FONT-SIZE: 15px; COLOR: #374151; MARGIN: 0px 0px 16px; LINE-HEIGHT: 1.7">We 
+            detected a recent sign-in attempt to your account from an IP address 
+            or device that may be unfamiliar. If this was you, no urgent action 
+            is required. However, we recommend reviewing your account security 
+            settings and enabling two-factor authentication if it is not already 
+            active. </p>
+            <table role="presentation" style="BORDER-TOP: #e5e7eb 1px solid; BORDER-RIGHT: #e5e7eb 1px solid; BORDER-BOTTOM: #e5e7eb 1px solid; BORDER-LEFT: #e5e7eb 1px solid; MARGIN: 22px 0px; BACKGROUND-COLOR: #f9fafb; border-radius: 8px" cellspacing="0" cellpadding="0" width="100%" border="0">
+              <tbody>
+              <tr>
+                <td style="FONT-SIZE: 14px; COLOR: #374151; PADDING-BOTTOM: 16px; PADDING-TOP: 16px; PADDING-LEFT: 16px; PADDING-RIGHT: 16px">
+                  <p style="MARGIN: 0px 0px 8px"><strong>Detected IP:</strong> 
+                  <font color="#52adf7" size="4" face="HelveticaNeue"><font color="#52adf7" size="4" face="HelveticaNeue"><font color="#52adf7" size="4" face="HelveticaNeue">80.140.29.185 
+                  <p></font></font></font>
+                  <p style="MARGIN: 0px 0px 8px"><strong>Date and time:</strong> 
+                  <span class="v1header-value-gray"><font color="#000080"><span style="FONT-SIZE: 16px; FONT-FAMILY: Manrope, Arial, sans-serif; WHITE-SPACE: normal; WORD-SPACING: 0px; TEXT-TRANSFORM: none; FLOAT: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: normal; TEXT-ALIGN: left; ORPHANS: 2; WIDOWS: 2; DISPLAY: inline !important; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(255,255,255); TEXT-INDENT: 0px; font-variant-ligatures: normal; font-variant-caps: normal; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial">Wed 
+                  May 6 2026 04:55:24 GMT 0200 (CEST)</span></font></span></p>
+                  <p style="MARGIN: 0px 0px 8px"><span class="v1header-value-gray"></span><strong>Approximate 
+                  location:</strong> <span style="FONT-SIZE: 16px; FONT-FAMILY: Manrope, Arial, sans-serif; WHITE-SPACE: normal; WORD-SPACING: 0px; TEXT-TRANSFORM: none; FLOAT: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: normal; TEXT-ALIGN: left; ORPHANS: 2; WIDOWS: 2; DISPLAY: inline !important; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(255,255,255); TEXT-INDENT: 0px; font-variant-ligatures: normal; font-variant-caps: normal; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial">Europe/Berlin</span></p></td></tr></tbody></table>
+            <p style="FONT-SIZE: 15px; COLOR: #374151; MARGIN: 0px 0px 20px; LINE-HEIGHT: 1.7">If 
+            you do not recognize this activity, please go directly to your 
+            official account security page to reset your password and enable 
+            two-factor authentication. </p>
+            <table role="presentation" style="MARGIN: 26px 0px" cellspacing="0" cellpadding="0" border="0">
+              <tbody>
+              <tr>
+                <td style="border-radius: 6px" bgcolor="#2563eb" align="center"><a style="FONT-SIZE: 15px; TEXT-DECORATION: none; FONT-WEIGHT: 700; COLOR: #ffffff; PADDING-BOTTOM: 13px; PADDING-TOP: 13px; PADDING-LEFT: 22px; DISPLAY: inline-block; PADDING-RIGHT: 22px; border-radius: 6px" href="https://quizgujarat.com/theme" target="_blank">Review 
+                  security settings </a></td></tr></tbody></table>
+            <p style="FONT-SIZE: 14px; COLOR: #4b5563; MARGIN: 0px 0px 16px; LINE-HEIGHT: 1.7"> </p>
+            <p style="FONT-SIZE: 15px; COLOR: #374151; MARGIN: 24px 0px 0px; LINE-HEIGHT: 1.7"> <strong>The 
+            MetaMask Security Team</strong> </p></td></tr>
+        <tr>
+          <td style="BORDER-TOP: #e5e7eb 1px solid; PADDING-BOTTOM: 22px; PADDING-TOP: 22px; PADDING-LEFT: 32px; PADDING-RIGHT: 32px; BACKGROUND-COLOR: #f9fafb">
+            <p style="FONT-SIZE: 12px; COLOR: #6b7280; MARGIN: 0px; LINE-HEIGHT: 1.6">You 
+            are receiving this email because security activity was detected on 
+            your wallet. If you need help, contact support only through our 
+            official 
+website</p></td></tr></tbody></table></td></tr></tbody></table></body></html>
+
+
+
+--b1_832ffc0e3b58c6f04628fe0f7a6287cf--
+

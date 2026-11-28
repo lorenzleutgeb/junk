@@ -1,0 +1,227 @@
+Return-Path: <postmaster@5268cf43cf.nxcli.net>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp0.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id qMUNAifKPmi2ygAAqHPOHw:P1
+	(envelope-from <postmaster@5268cf43cf.nxcli.net>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Tue, 03 Jun 2025 12:10:47 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id qMUNAifKPmi2ygAAqHPOHw
+	(envelope-from <postmaster@5268cf43cf.nxcli.net>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Tue, 03 Jun 2025 12:10:47 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of postmaster@5268cf43cf.nxcli.net has no SPF policy when checking 165.84.218.220) smtp.mailfrom=postmaster@5268cf43cf.nxcli.net
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1748945446;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type; bh=6/LVUR59u+Qae0oExAAJolBkMBMToqQnLEazHdMO8PQ=;
+	b=KsAIrq/rnIlNBRi4INH+cXpPsamxfr0nbTHNJpJFGTOHy3BmDBuZpE/8qjGJ0gIFEtNXGj
+	9qT9UrCxLX/sZGYJe0bm6XS09zE+9FKk7+Y/vXu+piIoAFSioN6A5ZQfMt7mYNSp2qqSEc
+	nvMPpMRIpszS++9Dn9xz0Oll+jKqXh0+UZSfrsXPPKppsNQf3AV10uEa4QutV1scX6xbJc
+	oVFg7bNdC+9X6NlWn6wI3xdZeFfiFB1WkWy2r+dqZS4tHjE8FUrpzDqo+ZJs7ZGiMOFXEX
+	VxjiXwCvbtxyS+pjEqP6sq55xfLR6du7ZazKeDRa9MY/8dJeSm9F6HZo31TqrQ==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=none;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of postmaster@5268cf43cf.nxcli.net has no SPF policy when checking 165.84.218.220) smtp.mailfrom=postmaster@5268cf43cf.nxcli.net
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1748945446; a=rsa-sha256;
+	cv=none;
+	b=IyMU6RshaxJVgJVlu4Iw84bntJy/Zgi0DJofjVLJ9+UtNB7zkB31avya8hp0u9zh4BXXfY
+	Y6IKosB1uGtJsx1/8HL/LoekOV986h8vOgj7mWPfJ2mgiU5SuYeGBntxDHhBTFPIGe7qSF
+	hsaxJzei4/ye4sf/HBRV08RZs0UXGS+FJ5IPT/vkgbZxjWyVdMuS7F9Xwg4O7/x9MqMDmF
+	8vjVkqg81BDBN8tTkpTOjO52FiVF+WDVqNKEWCH9r/ZpUnHmlSvEbf8JQsGH1Ivx5mQR8v
+	KZTXEw2eaTZtkkOxxVjmFxRWTiSCFxUMweD4LQ9mRtRQO3buqHDOOfK+2kxEjw==
+Received: from cloudhost-2686959.uk-south-2.nxcli.net (cloudhost-2686959.uk-south-2.nxcli.net [165.84.218.220])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id AE2206ED24
+	for <kontakt@htlwienwest-alumni.at>; Tue, 03 Jun 2025 12:10:36 +0200 (CEST)
+Received: (qmail 26052 invoked by uid 10063); 3 Jun 2025 11:10:32 +0100
+Date: 3 Jun 2025 11:10:32 +0100
+Message-ID: <20250603101032.26044.qmail@cloudhost-2686959.uk-south-2.nxcli.net>
+To: kontakt@htlwienwest-alumni.at
+Subject: Wichtiger Hinweis: Reaktivieren Sie Ihren Zugang
+X-PHP-Originating-Script: 10063:clude.php
+MIME-Version: 1.0
+Content-type: text/html; charset=UTF-8
+From: Paypal <support@5268cf43cf.nxcli.net>
+Reply-To: support@5268cf43cf.nxcli.net
+X-Migadu-Country: GB
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx11.migadu.com
+X-Migadu-Spam-Score: 6.88
+X-Spam-Score: 6.88
+X-Migadu-Queue-Id: AE2206ED24
+X-TUID: XeYy7vXAklme
+
+
+<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+</head>
+<body>
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+	<tbody>
+		<tr>
+			<td bgcolor="#faf8f5" style="FONT-SIZE: 0px">&nbsp;</td>
+			<td align="center" bgcolor="#faf8f5" class="mobContent" width="640">
+			<table border="0" cellpadding="0" cellspacing="0" dir="ltr" width="100%">
+				<tbody>
+					<tr>
+						<td>
+						<table border="0" cellpadding="0" cellspacing="0" width="100%">
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>
+									<table border="0" cellpadding="0" cellspacing="0" dir="ltr" width="100%">
+										<tbody>
+											<tr>
+												<td style="PADDING-BOTTOM: 25px; PADDING-TOP: 15px; PADDING-LEFT: 20px; PADDING-RIGHT: 20px"><img alt="PayPal" shrinktofit="true" src="https://www.refurbed.fr/assets/image/logos/logo_pay_paypal.svg" style="display: block; border-width: 0px; border-style: solid; width: 55px; height: 55px;" title="PayPal" /></td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<table border="0" cellpadding="0" cellspacing="0" class="ppsans" dir="ltr" width="100%">
+				<tbody>
+					<tr>
+						<td valign="top" width="640">
+						<table border="0" cellpadding="0" cellspacing="0" width="100%">
+							<tbody>
+								<tr height="63">
+									<td style="PADDING-BOTTOM: 30px; PADDING-TOP: 0px; PADDING-LEFT: 35px; PADDING-RIGHT: 35px">
+									<p class="ppsans" dir="ltr" style="font-size: 32px; color: rgb(0, 28, 100); margin: 0px; line-height: 38px;">Verifizierung Erforderlich</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table border="0" cellpadding="0" cellspacing="0" width="100%">
+							<tbody>
+								<tr>
+									<td class="ppsans" style="PADDING-BOTTOM: 25px; PADDING-TOP: 0px; PADDING-LEFT: 35px; PADDING-RIGHT: 35px">
+									<p class="ppsans" dir="ltr" style="FONT-SIZE: 14px; COLOR: #001435; MARGIN: 0px; LINE-HEIGHT: 20px"><span style="font-size:18px;"><span style="font-family:tahoma,geneva,sans-serif;">Aufgrund ungew&ouml;hnlicher Aktivit&auml;ten und Transaktionen auf Ihrem Konto stellen Sie bitte sicher, dass keine anderen Nutzer oder Tools Zugriff auf Ihr Konto haben und dass Sie unsere Nutzungsbedingungen einhalten. Um zu verhindern, dass Ihr Konto vor&uuml;bergehend eingeschr&auml;nkt oder dauerhaft deaktiviert wird, &uuml;berpr&uuml;fen Sie bitte Ihre Identit&auml;t.</span></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table border="0" cellpadding="0" cellspacing="0" dir="ltr" width="100%">
+							<tbody>
+								<tr>
+									<td style="PADDING-BOTTOM: 25px; PADDING-TOP: 0px; PADDING-LEFT: 35px; PADDING-RIGHT: 35px">
+									<table border="0" cellpadding="0" cellspacing="0" dir="ltr">
+										<tbody>
+											<tr>
+												<td align="center" class="paypal-button-primary" style="BACKGROUND-COLOR: #003087; border-radius: 50px"><span style="font-family:tahoma,geneva,sans-serif;"><span style="font-size:18px;"><a class="paypal-button paypal-button-primary" href="https://checkout.shopify.com/gift_cards/75787436282/1dc8218767bb8efc1b95b5100b51cb96" style="font-size: 18px; cursor: pointer; text-decoration-line: none; border-width: 2px; border-style: solid; border-color: rgb(0, 48, 135); min-width: 150px; color: rgb(255, 255, 255); padding: 12px 35px; display: inline-block; line-height: 22px; border-radius: 50px;" target="_blank">&Uuml;berpr&uuml;fung der Identit&auml;t</a></span></span></td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table border="0" cellpadding="0" cellspacing="0" width="100%">
+							<tbody>
+								<tr>
+									<td align="center" class="ppsans" style="PADDING-BOTTOM: 25px; PADDING-TOP: 0px; PADDING-LEFT: 35px; PADDING-RIGHT: 35px">
+									<p class="ppsans" dir="ltr" style="FONT-SIZE: 14px; COLOR: #001435; MARGIN: 0px; LINE-HEIGHT: 20px"><span style="font-size:16px;"><span style="font-family:tahoma,geneva,sans-serif;">Wichtiger Hinweis: PayPal ist nicht f&uuml;r Ihr Konto verantwortlich. Wenn Sie Ihr Konto nicht verifiziert haben, gehen Sie ein Risiko ein.</span></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+					<tr>
+						<td width="640">
+						<table border="0" cellpadding="0" cellspacing="0" dir="ltr" width="100%">
+							<tbody>
+								<tr>
+									<td>
+									<table border="0" cellpadding="0" cellspacing="0" width="100%">
+										<tbody>
+											<tr>
+												<td valign="top" width="120"><img alt="PayPal" border="0" height="100" shrinktofit="true" src="https://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/layout/images/paypal-rebranding/footer-logo-with-crop-2x.png" style="DISPLAY: block" width="283" />
+												<hr class="footerDivider" style="border-top-style: solid; border-top-color: rgb(198, 198, 198); margin: 0px 35px;" /></td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table border="0" cellpadding="0" cellspacing="0" dir="ltr" style="MARGIN-BOTTOM: 0px" width="100%">
+							<tbody>
+								<tr>
+									<td style="PADDING-BOTTOM: 20px; PADDING-TOP: 20px; PADDING-LEFT: 20px; PADDING-RIGHT: 20px">
+									<table border="0" cellpadding="0" cellspacing="0" dir="ltr">
+										<tbody>
+											<tr>
+												<td align="center" valign="middle" width="60"><a target="_blank"><img alt="Twitter" border="0" height="28" shrinktofit="true" src="https://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/layout/images/quantum_leap/footer-social-icons_x.png" style="DISPLAY: block" width="28" /></a></td>
+												<td align="center" valign="middle" width="60"><a target="_blank"><img alt="Instagram" border="0" height="28" shrinktofit="true" src="https://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/layout/images/paypal-rebranding/footer-social-icons_instagram-2x.png" style="DISPLAY: block" width="28" /></a></td>
+												<td align="center" valign="middle" width="60"><a target="_blank"><img alt="Facebook" border="0" height="28" shrinktofit="true" src="https://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/layout/images/paypal-rebranding/footer-social-icons_facebook-2x.png" style="DISPLAY: block" width="28" /></a></td>
+												<td align="center" valign="middle" width="60"><a target="_blank"><img alt="LinkedIn" border="0" height="28" shrinktofit="true" src="https://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/layout/images/paypal-rebranding/footer-social-icons_linkedin-2x.png" style="DISPLAY: block" width="28" /></a></td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<table border="0" cellpadding="0" cellspacing="0" style="PADDING-BOTTOM: 20px; PADDING-TOP: 5px; PADDING-LEFT: 35px; PADDING-RIGHT: 35px" width="100%">
+				<tbody>
+					<tr>
+						<td class="ppsans" width="600">
+						<table border="0" cellpadding="0" cellspacing="0" width="100%">
+							<tbody>
+								<tr>
+									<td style="FONT-SIZE: 11px; PADDING-BOTTOM: 5px; PADDING-TOP: 5px; PADDING-LEFT: 0px; LINE-HEIGHT: 13px; PADDING-RIGHT: 0px">
+									<p class="ppsans" dir="ltr" style="margin: 0px;">&nbsp;</p>
+
+									<div dir="ltr">Copyright &copy; 1999-2025&nbsp;PayPal. Alle Rechte vorbehalten.<br />
+									PayPal (Europe) S. &agrave; r.l. et Cie, S.C.A. Soci&eacute;t&eacute; en commandite par actions. Eingetragener Firmensitz: 22-24 Boulevard Royal, L-2449 Luxembourg RCS Luxembourg B 118 349</div>
+
+									<div dir="ltr">PayPal RT000397:at_AT(at-AT):1.7.3:65720ffbf3e4c</div>
+									<img alt="" border="0" height="1" shrinktofit="true" src="imap://gerold_peters%40t-online%2Ede@secureimap.t-online.de:993/fetch%3EUID%3E.INBOX.Trash%3E41288" width="1" /></td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+			<td bgcolor="#faf8f5" style="FONT-SIZE: 0px">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+</body>
+</html>

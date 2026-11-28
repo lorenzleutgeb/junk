@@ -1,0 +1,171 @@
+Return-Path: <ridhi@bestweba2zsolution.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id UEP9CvXN62ka+gAAePqFYg
+	(envelope-from <ridhi@bestweba2zsolution.com>)
+	for <lorenz.leutgeb@falsum.org>; Fri, 24 Apr 2026 22:09:25 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=bestweba2zsolution-com.20251104.gappssmtp.com header.s=20251104 header.b=rSOvUZtC;
+	spf=pass (aspmx1.migadu.com: domain of ridhi@bestweba2zsolution.com designates 2607:f8b0:4864:20::52b as permitted sender) smtp.mailfrom=ridhi@bestweba2zsolution.com;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1777061365; a=rsa-sha256; cv=none;
+	b=SYBiE3HPlbQg5uAmd9ebLnahuPO1XytDeHTZvlynSwtoSdhkxP53pyIfDYkP6ZAc/unNSP
+	tdWn7K871LkOnG2j2/Mrfg1OtugJxde1JVtbjj0WMeTcChPn2c5uKBn0+QqXVlzEz9ZZy0
+	6geKa7lLmGub2t50KtDug3HK6tlIv3M=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=bestweba2zsolution-com.20251104.gappssmtp.com header.s=20251104 header.b=rSOvUZtC;
+	spf=pass (aspmx1.migadu.com: domain of ridhi@bestweba2zsolution.com designates 2607:f8b0:4864:20::52b as permitted sender) smtp.mailfrom=ridhi@bestweba2zsolution.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1777061365;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=CWUz8Rl+d9W+RwwBh7QCus0hmB1Dl/EomNBCp7PNYKI=;
+	b=i60DrrL38YPmJxLu+MZD9ws6783gzGEiqjFoUxu8l1x2oKHkBqi9WQ2fL3qChWLW+N8yXO
+	yzX3bpR4YlLzGNfZUl0ZyjHrVbz7rmMkS4omVxJ12fVHC61433sBavq9XksAOREWvBQPGa
+	VKB2JhE8wkuOYNX61H2p5VMgph25Tw0=
+Received: from mail-pg1-x52b.google.com (mail-pg1-x52b.google.com [IPv6:2607:f8b0:4864:20::52b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id AF12A13EF09
+	for <lorenz.leutgeb@falsum.org>; Fri, 24 Apr 2026 22:09:14 +0200 (CEST)
+Received: by mail-pg1-x52b.google.com with SMTP id 41be03b00d2f7-c70f91776fcso3265765a12.0
+        for <lorenz.leutgeb@falsum.org>; Fri, 24 Apr 2026 13:09:14 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bestweba2zsolution-com.20251104.gappssmtp.com; s=20251104; t=1777061233; x=1777666033; darn=falsum.org;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=CWUz8Rl+d9W+RwwBh7QCus0hmB1Dl/EomNBCp7PNYKI=;
+        b=rSOvUZtCdXH3LKGPUIz+fjYvrPCVf6qEg00end1+zIaxi6WbebSh/NhrBxx1N2DVZq
+         BQD+TN2XCVHMSuITIDqxoZZgVFNoywV4l7wjcg3umTFfp9xuXXIYTAVhg9YDhg2AWg4n
+         vp4bREAg7GTAHxwXw78bOX5ErjnsRlP3PHE4swa6TiVAHtMJiGaaEN7slcgkHRypdT9v
+         ZDLj5SLF70KGmtBPad98MiOEk2qNOhoAyMtV028hgZtzQ7xByjomcDWKJN5PTNEpO2v2
+         O1eDDR7EeiRilWN9sURbWTGDjJuhGbMPYeJ3GEUi7lHg4mahXQ2RuDXT3XXkjDcIHWek
+         dJQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1777061233; x=1777666033;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=CWUz8Rl+d9W+RwwBh7QCus0hmB1Dl/EomNBCp7PNYKI=;
+        b=FBkTlRY3Th4XNfHciKFluRnoSDZptLKRb/SZZ8uA4Z30ov8YGTjJN5LZLCRc+TRhui
+         MedByLA4jkM34mFZNVRCkcfqxRza7gJzUcmK/wyZC+DayriKDbw/WLqJ87SwhMZg/t0J
+         xEUCxEuUXN9Ybq2Dzix4jvobP3WMaZxPTyATEaUMtqQqJcMBQ7nF+l4b8HhCUlxeY3Dw
+         F00PFdMvTW9MalX2+CmnsdLjDvOV5faCJofzuK5XKPnxCHvE17uGzobOykQZQSQqCApj
+         Ymr75nJI0swMTuu/9O1aqHpYTLSBugwZejGRNWfBnXmndOdCOxdAwpqa1X8Z9x72HB5I
+         HqQA==
+X-Gm-Message-State: AOJu0Yw3JoOvHD7RCkSk5keG9IpIlX5MdTlFdk+Tt9mXJ6YphhEJB9q7
+	Ysfj9mj6qU+6RvR8IX5BuJ6UcxjC8ghBrt5OXgR9ZlKgwsP00NMSonKK215k7ziRjJ+qhK02wm7
+	h5HQr
+X-Gm-Gg: AeBDiesuZIltv9u8Ag+sxIULQHGj9h1BB54BOq9hW4AIt1L6kHgTnmy0TmO5/ZJaU0L
+	i+0YpONVfiKjTmuVsDXm+zbrqBcmWbpBVfJ1iOizU3SFz5KdnDSzX1BsWoBqIrxj6yZ3mf5z15/
+	Q8iCYpxz8/19w/NNQmpJSL4lmJq6vIcY6bZQPogt6wLrdWtiBcMSuZYNFDWQIM/kNZu1t9YUdP9
+	hI+EUdPQtR9KuoyzWUXG1a00PkNxsaqgBMXTB9To3xMB4kG6UP6yq1dqw7UkkEhR5cIrfS71R/l
+	NqWS6vCVE/n8Icnh7OQ58xHu8iZ3hDjD0b2WZnJ8k3IjgGOI7ZE1qNO5JXHrpbnXJ2ucYSonNe1
+	RLxrvgx5rCwHF+quIF1PdUkfwF3O1Yf1FNWIrY4XgZfzKN8GewG8z/wZokRQLboKP5rF7zARI7h
+	KAi9hbF6khmFcqmfZeGOs7KHpkxVSJlLntuvhOwdI6sl1qaMEQ/Ir2eWBZxjg=
+X-Received: by 2002:a05:6a21:1644:b0:39b:f25a:28d7 with SMTP id adf61e73a8af0-3a08d687945mr38615467637.3.1777061232648;
+        Fri, 24 Apr 2026 13:07:12 -0700 (PDT)
+Received: from DESKTOPO7UHN3S ([2409:40e3:30a7:6dac:ed35:8ee1:8fa2:18ec])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-c7976f9dfc8sm20526406a12.12.2026.04.24.13.07.11
+        for <lorenz.leutgeb@falsum.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 24 Apr 2026 13:07:12 -0700 (PDT)
+From: "Ridhi" <ridhi@bestweba2zsolution.com>
+To: <lorenz.leutgeb@falsum.org>
+Subject: App ?
+Date: Sat, 25 Apr 2026 01:22:30 +0530
+Message-ID: <781401dcd425$efe4a5d0$cfadf170$@bestweba2zsolution.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_7815_01DCD454.099CE1D0"
+X-Mailer: Microsoft Outlook 14.0
+Thread-Index: AdzT8sywhAerxfskRVSyjThvwcrswg==
+Content-Language: en-gb
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 4.60
+X-Spam-Score: 4.60
+X-Migadu-Queue-Id: AF12A13EF09
+X-TUID: eKWmVEEfqvYo
+
+This is a multipart message in MIME format.
+
+------=_NextPart_000_7815_01DCD454.099CE1D0
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Hi,
+ 
+Sorry for disturbing you,
+ 
+Do you want to develop a mobile app for your business?
+ 
+If you are interested, I can send you our Packages with the best offer.
+ 
+Regards,
+Ridhi,
+
+
+------=_NextPart_000_7815_01DCD454.099CE1D0
+Content-Type: text/html;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><META =
+HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Dus-ascii"><meta name=3DGenerator content=3D"Microsoft Word 14 =
+(filtered medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DEN-GB><div =
+class=3DWordSection1><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Cambria","serif"'>Hi,<br>&nbsp;<br=
+>Sorry for disturbing you,<br>&nbsp;<br>Do you want to develop a mobile =
+app for your business?<br>&nbsp;<br>If you are interested, I can send =
+you our Packages with the best =
+offer.<br>&nbsp;<br>Regards,<br>Ridhi,</span><span =
+style=3D'font-family:"Cambria","serif"'><o:p></o:p></span></p></div></bod=
+y></html>
+------=_NextPart_000_7815_01DCD454.099CE1D0--
+

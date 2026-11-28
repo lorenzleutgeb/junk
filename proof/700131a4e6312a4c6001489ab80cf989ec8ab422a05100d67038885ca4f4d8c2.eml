@@ -1,0 +1,750 @@
+Return-Path: <random_ODAwMDAwMDA0MDA3MDg2ODkxMF9sb3JlbnpAbXBpLWluZi5tcGcuZGUkMjAyNXRhbGVudA==@mail.2024gesf.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id 0KIkDvb7P2dIsBAAPvvapA:P1
+	(envelope-from <random_ODAwMDAwMDA0MDA3MDg2ODkxMF9sb3JlbnpAbXBpLWluZi5tcGcuZGUkMjAyNXRhbGVudA==@mail.2024gesf.com>)
+	for <lorenz>; Fri, 22 Nov 2024 04:35:18 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id 0KIkDvb7P2dIsBAAPvvapA
+	(envelope-from <random_ODAwMDAwMDA0MDA3MDg2ODkxMF9sb3JlbnpAbXBpLWluZi5tcGcuZGUkMjAyNXRhbGVudA==@mail.2024gesf.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Fri, 22 Nov 2024 04:35:18 +0100
+Received: from out25-25.sg.a.dm.aliyun.com ([8.219.25.25]:54539)
+	by juno.mpi-klsb.mpg.de (envelope-from <random_ODAwMDAwMDA0MDA3MDg2ODkxMF9sb3JlbnpAbXBpLWluZi5tcGcuZGUkMjAyNXRhbGVudA==@mail.2024gesf.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98) id 1tEKRq-00000006QBU-3uvV
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 22 Nov 2024 04:35:18 +0100
+X-Notes-Item: [BB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  MIME_HTML_ONLY  R_SPF_ALLOW  ASN  NEURAL_SPAM  BAD_REP_POLICIES  SUBJ_EXCESS_BASE64  REPLYTO_DOM_NEQ_TO_DOM  REPLYTO_DOM_NEQ_FROM_DOM  DKIM_TRACE  HAS_X_PRIO_THREE  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  XM_UA_NO_VERSION  R_DKIM_ALLOW  DMARC_NA  FORGED_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_REPLYTO  RCVD_IN_DNSWL_NONE  BAYES_SPAM  HAS_REPLYTO  
+    [HH] RCVD_IN_DNSWL_NONE RCVD_IN_VALIDITY_CERTIFIED RCVD_IN_VALIDITY_SAFE RCVD_IN_VALIDITY_RPBL DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 FROM_STARTS_WITH_NUMS FREEMAIL_REPLYTO_END_DIGIT MIME_HTML_ONLY HTML_MESSAGE MIME_QP_LONG_LINE UNPARSEABLE_RELAY HTML_MIME_NO_HTML_TAG FREEMAIL_FORGED_REPLYTO ;
+    name=$DNSBLSite
+X-AliDM-RcptTo: bG9yZW56QG1waS1pbmYubXBnLmRl
+Feedback-ID: default:2025talent@mail.2024gesf.com:batch:155836
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.2024gesf.com; s=aliyun-ap-southeast-1;
+	t=1732246506; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=W4VJI8IbgTOnUaWNW5mW9ZeAuQ2II6Nw1wX5rxtgp2E=;
+	b=feBCmpUk53CjoYTHzqI8EY+dUDo4NrLi+ixQiV71ujZaLcM3zjmO7FZpK6ymmOWx+zo+tqh0ZKeoc+sPxxo5pfzrHKBMTcVum8cIMGGoPWgxqPbAMk7YHaWUOpPSAwjY7NPRwzHLoFv4s2B60Tcv2/cNSCkbFnNERfyCBQJ/lDY=
+Received: from chitu-hsf(mailfrom:2025talent@mail.2024gesf.com fp:ma_8000000040070868909 cluster:dm-ay35sg-a)
+          by smtp.aliyun-inc.com(127.0.0.1);
+          Fri, 22 Nov 2024 11:34:50 +0800
+Date: Fri, 22 Nov 2024 11:34:50 +0800
+From: "Siy Liu" <2025talent@mail.2024gesf.com>
+To:  <lorenz@mpi-inf.mpg.de>
+Reply-To:  <yjkj2303@qq.com>
+Message-ID: <d953165e-7fd6-4c70-973e-f159dfe06fdf@alibaba.com>
+Subject: =?UTF-8?B?SW52aXRhdGlvbiBmb3Igb3ZlcnNlYXMgdGFsZW50cyB0byBhcHBseSBmb3IgdGhlIEdsb2Jh?=
+  =?UTF-8?B?bCBFeGNlbGxlbnQgU2NpZW50aXN0cyBGdW5kIDIwMjUgaW4gQ2hpbmE=?=
+X-Priority: 3
+X-Mailer: Alimail-Mailagent
+MIME-Version: 1.0
+X-EnvId: 8000000040070868910
+X-Mailer: Alimail-Mailagent
+X-AliDM-Settings: eyJVbnN1YnNjcmliZSI6eyJGaWx0ZXJMZXZlbCI6ImRlZmF1bHQiLCJMaW5rVHlwZSI6ImRlZmF1bHQifSwiVmVyc2lvbiI6IjEuMCJ9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 2.1 (++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: SUBJ_EXCESS_BASE64(1.50)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: HAS_X_PRIO_THREE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: XM_UA_NO_VERSION(0.01)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: DMARC_NA(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_REPLYTO(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Message-ID: d953165e-7fd6-4c70-973e-f159dfe06fdf@alibaba.com
+X-RSPAMD-Bar: ++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [8.219.25.25 listed in list.dnswl.org]
+ * -3.0 RCVD_IN_VALIDITY_CERTIFIED RBL: Sender in Validity Certification -
+ *      Contact certification@validity.com
+ *      [Excessive Number of Queries | <https://knowledge.validity.com/hc/en-us/articles/20961730681243>]
+ * -2.0 RCVD_IN_VALIDITY_SAFE RBL: Sender in Validity Safe - Contact
+ *      certification@validity.com
+ *      [Excessive Number of Queries | <https://knowledge.validity.com/hc/en-us/articles/20961730681243>]
+ *  1.3 RCVD_IN_VALIDITY_RPBL RBL: Relay in Validity RPBL,
+ *      https://senderscore.org/blocklistlookup/
+ *      [8.219.25.25 listed in bl.score.senderscore.com]
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.7 FROM_STARTS_WITH_NUMS From: starts with several numbers
+ *  0.2 FREEMAIL_REPLYTO_END_DIGIT Reply-To freemail username ends in digit
+ *      [yjkj2303(at)qq.com]
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.0 MIME_QP_LONG_LINE RAW: Quoted-printable line longer than 76 chars
+ *  0.0 UNPARSEABLE_RELAY Informational: message has unparseable relay lines
+ *  0.4 HTML_MIME_NO_HTML_TAG HTML-only message, but there is no HTML tag
+ *  2.1 FREEMAIL_FORGED_REPLYTO Freemail in Reply-To, but not From
+ -------------------------------------------------------------------------------
+ * -2.2 Total Score
+X-Spam-MPI-Level: [BB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  MIME_HTML_ONLY  R_SPF_ALLOW  ASN  NEURAL_SPAM  BAD_REP_POLICIES  SUBJ_EXCESS_BASE64  REPLYTO_DOM_NEQ_TO_DOM  REPLYTO_DOM_NEQ_FROM_DOM  DKIM_TRACE  HAS_X_PRIO_THREE  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  XM_UA_NO_VERSION  R_DKIM_ALLOW  DMARC_NA  FORGED_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_REPLYTO  RCVD_IN_DNSWL_NONE  BAYES_SPAM  HAS_REPLYTO  
+    [HH] RCVD_IN_DNSWL_NONE RCVD_IN_VALIDITY_CERTIFIED RCVD_IN_VALIDITY_SAFE RCVD_IN_VALIDITY_RPBL DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 FROM_STARTS_WITH_NUMS FREEMAIL_REPLYTO_END_DIGIT MIME_HTML_ONLY HTML_MESSAGE MIME_QP_LONG_LINE UNPARSEABLE_RELAY HTML_MIME_NO_HTML_TAG FREEMAIL_FORGED_REPLYTO 
+X-MPI-Decontamination: 69C44BBB8BEC1A63351B77A5D92BAB2BE969CA84
+X-TUID: AxBsgz2Xs/Vb
+
+<p><span style=3D"font-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; color: rg=
+b(141, 22, 2); letter-spacing: 1px;"><strong style=3D""><span style=3D"font-si=
+ze:32px"></span></strong></span></p><p><span style=3D"font-size:32px;font-fami=
+ly:=E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91, Microsoft YaHei"><strong><span style=3D=
+"color: rgb(141, 22, 2); letter-spacing: 1px;">Invitation for Dr.</span><span =
+style=3D"color: rgb(192, 0, 0); letter-spacing: 1px;">Leutgeb Lorenz</span><sp=
+an style=3D"color: rgb(141, 22, 2); letter-spacing: 1px;">&nbsp;to apply for t=
+he Global Excellent Scientists Fund 2025 in China</span></strong></span></p><p=
+ style=3D"margin-top:3px;margin-right:0;margin-bottom:3px;margin-left:0;text-i=
+ndent:0;text-autospace:ideograph-numeric;line-height:150%"><strong><span style=
+=3D"line-height: 150%; color: rgb(216, 37, 7); letter-spacing: 0px;font-family=
+:arial, helvetica, sans-serif;;font-size:18px">PROJECT POSITIONING</span></str=
+ong></p><p style=3D"margin-top:3px;margin-right:0;margin-bottom:3px;margin-lef=
+t:0;text-indent:0;text-autospace:ideograph-numeric;line-height:150%"><span sty=
+le=3D"color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:1=
+8px"><span style=3D"letter-spacing: 0px;">The</span><span style=3D"letter-spac=
+ing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">Global Excellent =
+Scientists</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=
+=3D"letter-spacing: 0px;">Fund 2025</span><span style=3D"letter-spacing: 0px;"=
+>&nbsp;</span><span style=3D"letter-spacing: 0px;">in China</span><span style=3D=
+"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">aims =
+to attract and</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span s=
+tyle=3D"letter-spacing: 0px;">encourage overseas</span><span style=3D"letter-s=
+pacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">talents</span>=
+<span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacin=
+g: 0px;">(including non-Chinese foreign talents)</span><span style=3D"letter-s=
+pacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">with</span><sp=
+an style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: =
+0px;">outstanding achievements</span><span style=3D"letter-spacing: 0px;">&nbs=
+p;</span><strong><span style=3D"letter-spacing: 0px;">in</span></strong><span =
+style=3D"letter-spacing: 0px;">&nbsp;</span><strong><span style=3D"letter-spac=
+ing: 0px;">Natural</span></strong><strong><span style=3D"letter-spacing: 0px;"=
+>&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">Science,</=
+span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></stro=
+ng><strong><span style=3D"letter-spacing: 0px;">Engineering</span></strong><st=
+rong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><span =
+style=3D"letter-spacing: 0px;">Technology,</span></strong><strong><span style=3D=
+"letter-spacing: 0px;">&nbsp;</span></strong><strong><span style=3D"letter-spa=
+cing: 0px;">Economics,</span></strong><strong><span style=3D"letter-spacing: 0=
+px;">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">Manage=
+ment</span></strong><strong><span style=3D"letter-spacing: 0px;">,</span></str=
+ong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong=
+><span style=3D"letter-spacing: 0px;">Culture and Arts,</span></strong><span s=
+tyle=3D"letter-spacing: 0px;">etc. to return to China (come to China) to pursu=
+e their careers.</span></span></p><p style=3D"margin-top:3px;margin-right:0;ma=
+rgin-bottom:3px;margin-left:0;text-indent:0;text-autospace:ideograph-numeric;l=
+ine-height:150%"><strong><span style=3D"line-height: 150%; color: rgb(216, 37,=
+ 7); letter-spacing: 0px;font-family:arial, helvetica, sans-serif;font-size:18=
+px">CANDIDATE QUALIFICATIONS</span></strong></p><p style=3D"margin-top:0;margi=
+n-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-au=
+tospace:ideograph-numeric;line-height:150%"><strong><span style=3D"letter-spac=
+ing: 0px; color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-si=
+ze:18px">01</span></strong></p><p style=3D"margin-top:3px;margin-right:0;margi=
+n-bottom:3px;margin-left:0;text-indent:0;text-autospace:ideograph-numeric;line=
+-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family:arial, helvetica,=
+ sans-serif;font-size:18px"><span style=3D"letter-spacing: 0px;">For</span><sp=
+an style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: =
+0px;">applicants born</span><span style=3D"letter-spacing: 0px;">&nbsp;</span>=
+<strong><span style=3D"letter-spacing: 0px;">before</span></strong><span style=
+=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">1<=
+/span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-=
+spacing: 0px;">January 1985</span><span style=3D"letter-spacing: 0px;">,</span=
+><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spaci=
+ng: 0px;">they</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span s=
+tyle=3D"letter-spacing: 0px;">must have</span><span style=3D"letter-spacing: 0=
+px;">&nbsp;</span><strong><span style=3D"letter-spacing: 0px;">PhD</span></str=
+ong><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-sp=
+acing: 0px;">degree</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><s=
+trong><span style=3D"letter-spacing: 0px;">in</span></strong><span style=3D"le=
+tter-spacing: 0px;">&nbsp;</span><strong><span style=3D"letter-spacing: 0px;">=
+Natural Science,</span></strong><strong><span style=3D"letter-spacing: 0px;">&=
+nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">Engineering<=
+/span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></str=
+ong><strong><span style=3D"letter-spacing: 0px;">Technology,</span></strong><s=
+trong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><span=
+ style=3D"letter-spacing: 0px;">Economics, Management,</span></strong><strong>=
+<span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><span style=
+=3D"letter-spacing: 0px;">Culture and Arts,</span></strong><span style=3D"lett=
+er-spacing: 0px;">etc.</span><span style=3D"letter-spacing: 0px;">&nbsp;</span=
+><span style=3D"letter-spacing: 0px;">And</span><span style=3D"letter-spacing:=
+ 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">should hold positions=
+ equivalent to</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><strong=
+><span style=3D"letter-spacing: 0px;">associate professor or above</span></str=
+ong><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-sp=
+acing: 0px;">in</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span =
+style=3D"letter-spacing: 0px;">renowned</span><span style=3D"letter-spacing: 0=
+px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">universities and scient=
+ific research institutions</span><span style=3D"letter-spacing: 0px;">,</span>=
+<span style=3D"letter-spacing: 0px;">&nbsp;or</span><span style=3D"letter-spac=
+ing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">senior profession=
+al positions</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span sty=
+le=3D"letter-spacing: 0px;">in internationally renowned companies.</span></spa=
+n></p><p style=3D"margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;te=
+xt-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%=
+"><strong><span style=3D"letter-spacing: 0px; color: rgb(0, 0, 0);font-family:=
+arial, helvetica, sans-serif;font-size:18px">02</span></strong></p><p style=3D=
+"margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;paddi=
+ng:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><span style=3D"=
+color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px"><=
+span style=3D"letter-spacing: 0px;">For</span><span style=3D"letter-spacing: 0=
+px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">applicants bor</span><s=
+pan style=3D"letter-spacing: 0px;">n</span><span style=3D"letter-spacing: 0px;=
+">&nbsp;</span><strong><span style=3D"letter-spacing: 0px;">after</span></stro=
+ng><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spa=
+cing: 0px;">1</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span st=
+yle=3D"letter-spacing: 0px;">January 1985,</span><span style=3D"letter-spacing=
+: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">they</span><span sty=
+le=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">=
+must</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"le=
+tter-spacing: 0px;">have</span><span style=3D"letter-spacing: 0px;">&nbsp;</sp=
+an><strong><span style=3D"letter-spacing: 0px;">PhD</span></strong><span style=
+=3D"letter-spacing: 0px;">&nbsp;degree </span><strong><span style=3D"letter-sp=
+acing: 0px;">in</span></strong><span style=3D"letter-spacing: 0px;">&nbsp;</sp=
+an><strong><span style=3D"letter-spacing: 0px;">Natural Science,</span></stron=
+g><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><=
+span style=3D"letter-spacing: 0px;">Engineering Technology,</span></strong><st=
+rong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><span =
+style=3D"letter-spacing: 0px;">Economics, Management,</span></strong><strong><=
+span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><span style=3D=
+"letter-spacing: 0px;">Culture and Arts,</span></strong><span style=3D"letter-=
+spacing: 0px;">etc.</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><s=
+pan style=3D"letter-spacing: 0px;">And </span><strong><span style=3D"letter-sp=
+acing: 0px;">no less than</span></strong><strong><span style=3D"letter-spacing=
+: 0px;">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">36+=
+</span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></st=
+rong><strong><span style=3D"letter-spacing: 0px;">consecutive</span></strong><=
+strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><spa=
+n style=3D"letter-spacing: 0px;">months</span></strong><strong><span style=3D"=
+letter-spacing: 0px;">&nbsp;</span></strong><strong><span style=3D"letter-spac=
+ing: 0px;">working experience</span></strong><strong><span style=3D"letter-spa=
+cing: 0px;">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;"=
+>outside mainland China</span></strong><span style=3D"letter-spacing: 0px;">&n=
+bsp;</span><span style=3D"letter-spacing: 0px;">after completing their PhD.</s=
+pan><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-sp=
+acing: 0px;">They</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><spa=
+n style=3D"letter-spacing: 0px;">must currently</span><span style=3D"letter-sp=
+acing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">hold</span><spa=
+n style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0=
+px;">an</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><strong><span =
+style=3D"letter-spacing: 0px;">official</span></strong><strong><span style=3D"=
+letter-spacing: 0px;">&nbsp;</span></strong><strong><span style=3D"letter-spac=
+ing: 0px;">full-time</span></strong><strong><span style=3D"letter-spacing: 0px=
+;">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">position=
+ </span></strong><span style=3D"letter-spacing: 0px;">in</span><span style=3D"=
+letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">renown=
+ed</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"lett=
+er-spacing: 0px;">universities and scientific research institutions</span><spa=
+n style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0=
+px;">or internationally renowned companies.</span><span style=3D"letter-spacin=
+g: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">Applicants</span><s=
+pan style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing:=
+ 0px;">who with outstanding performance can apply for an exception from the 36=
+-months</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D=
+"letter-spacing: 0px;">requirement.</span></span></p><p style=3D"margin-top:0;=
+margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;te=
+xt-autospace:ideograph-numeric;line-height:150%"><strong><span style=3D"letter=
+-spacing: 0px; color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;fo=
+nt-size:18px">03</span></strong></p><p style=3D"margin-top:0;margin-right:0;ma=
+rgin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideo=
+graph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family=
+:arial, helvetica, sans-serif;font-size:18px"><span style=3D"letter-spacing: 0=
+px;">Applicants</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span =
+style=3D"letter-spacing: 0px;">should not be currently working in Mainland Chi=
+na, or the applicant is already working in Mainland China but the commencement=
+ date of</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D=
+"letter-spacing: 0px;">employment should be </span><span style=3D"letter-spaci=
+ng: 0px;">after</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span =
+style=3D"letter-spacing: 0px;">1 January 2024.</span></span></p><p style=3D"ma=
+rgin-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:=
+0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><strong><span styl=
+e=3D"letter-spacing: 0px; color: rgb(0, 0, 0);font-family:arial, helvetica, sa=
+ns-serif;font-size:18px">04</span></strong></p><p style=3D"margin-top:0;margin=
+-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-aut=
+ospace:ideograph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);=
+font-family:arial, helvetica, sans-serif;font-size:18px"><span style=3D"letter=
+-spacing: 0px;">Applicants</span><span style=3D"letter-spacing: 0px;">&nbsp;</=
+span><span style=3D"letter-spacing: 0px;">are open to working full-time (i.e. =
+spending minimally 9 months per year in China) in China for at least 3 years i=
+f they get successfully selected for the Talent Fund. (Note: Experts are not e=
+xpected to physically be in China until the beginning of 2027)</span></span></=
+p><p style=3D"margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-i=
+ndent:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><s=
+trong><span style=3D"letter-spacing: 0px; color: rgb(0, 0, 0);font-family:aria=
+l, helvetica, sans-serif;font-size:18px">05</span></strong></p><p style=3D"mar=
+gin-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0=
+ 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><span style=3D"colo=
+r: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px"><span=
+ style=3D"letter-spacing: 0px;">Experts who have made outstanding achievements=
+ that are highly regarded by their peers and who are recognized as leading res=
+earchers in their field are</span><span style=3D"letter-spacing: 0px;">&nbsp;<=
+/span><span style=3D"letter-spacing: 0px;">also welcome to apply for the talen=
+t fund.</span></span></p><p style=3D"margin-top:3px;margin-right:0;margin-bott=
+om:3px;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-n=
+umeric;line-height:150%"><strong><span style=3D"line-height: 150%; color: rgb(=
+216, 37, 7); letter-spacing: 0px;font-family:arial, helvetica, sans-serif;font=
+-size:18px">SALARY AND WELFARE</span></strong></p><p style=3D"margin-top:3px;m=
+argin-right:0;margin-bottom:3px;margin-left:0;text-indent:0;text-autospace:ide=
+ograph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-famil=
+y:arial, helvetica, sans-serif;font-size:18px"><span style=3D"letter-spacing: =
+0px;">If selected, you will receive a</span><span style=3D"letter-spacing: 0px=
+;">&nbsp;</span><strong><span style=3D"letter-spacing: 0px;">salary</span></st=
+rong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><span =
+style=3D"letter-spacing: 0px;">from your employer</span><span style=3D"letter-=
+spacing: 0px;">&nbsp;</span><strong><span style=3D"letter-spacing: 0px;">AND</=
+span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></stro=
+ng><span style=3D"letter-spacing: 0px;">a</span><span style=3D"letter-spacing:=
+ 0px;">&nbsp;</span><strong><span style=3D"letter-spacing: 0px;">monetary rewa=
+rd</span></strong><span style=3D"letter-spacing: 0px;">&nbsp;</span><span styl=
+e=3D"letter-spacing: 0px;">from the</span><span style=3D"letter-spacing: 0px;"=
+>&nbsp;</span><span style=3D"letter-spacing: 0px;">Global</span><span style=3D=
+"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">Excel=
+lent Scientists Fund.</span></span></p><p style=3D"margin-top:0;margin-right:0=
+;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:i=
+deograph-numeric;line-height:150%"><strong><span style=3D"letter-spacing: 0px;=
+ color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px">=
+01</span></strong></p><p style=3D"margin-top:0;margin-right:0;margin-bottom:0;=
+margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;=
+line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family:arial, helvet=
+ica, sans-serif;font-size:18px"><span style=3D"letter-spacing: 0px;">The</span=
+><span style=3D"letter-spacing: 0px;">&nbsp;</span><strong><span style=3D"lett=
+er-spacing: 0px;">salary</span></strong><strong><span style=3D"letter-spacing:=
+ 0px;">&nbsp;</span></strong><span style=3D"letter-spacing: 0px;">will be</spa=
+n><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spac=
+ing: 0px;">between 500 thousand</span><span style=3D"letter-spacing: 0px;">&nb=
+sp;</span><span style=3D"letter-spacing: 0px;">and</span><span style=3D"letter=
+-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">2 million yu=
+an RMB annually,</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span=
+ style=3D"letter-spacing: 0px;">the exact salary will be determined on a case-=
+by-case basis.</span></span></p><p style=3D"margin-top:0;margin-right:0;margin=
+-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograp=
+h-numeric;line-height:150%"><strong><span style=3D"letter-spacing: 0px; color:=
+ rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px">02</spa=
+n></strong></p><p style=3D"margin-top:0;margin-right:0;margin-bottom:0;margin-=
+left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;line-he=
+ight:150%"><span style=3D"color: rgb(0, 0, 0);font-family:arial, helvetica, sa=
+ns-serif;font-size:18px"><span style=3D"letter-spacing: 0px;">The</span><span =
+style=3D"letter-spacing: 0px;">&nbsp;</span><strong><span style=3D"letter-spac=
+ing: 0px;">monetary</span></strong><strong><span style=3D"letter-spacing: 0px;=
+">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">reward</s=
+pan></strong><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"=
+letter-spacing: 0px;">will be</span><span style=3D"letter-spacing: 0px;">&nbsp=
+;</span><span style=3D"letter-spacing: 0px;">between</span><span style=3D"lett=
+er-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">500</span>=
+<span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacin=
+g: 0px;">thousand</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><spa=
+n style=3D"letter-spacing: 0px;">and</span><span style=3D"letter-spacing: 0px;=
+">&nbsp;</span><span style=3D"letter-spacing: 0px;">2</span><span style=3D"let=
+ter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">million</=
+span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-s=
+pacing: 0px;">yuan</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><sp=
+an style=3D"letter-spacing: 0px;">RMB</span><span style=3D"letter-spacing: 0px=
+;">&nbsp;</span><span style=3D"letter-spacing: 0px;">annually</span><span styl=
+e=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">f=
+or 3 years</span><span style=3D"letter-spacing: 0px;">.</span></span></p><p st=
+yle=3D"margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0=
+;padding:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><strong><=
+span style=3D"letter-spacing: 0px; color: rgb(0, 0, 0);font-family:arial, helv=
+etica, sans-serif;font-size:18px">03</span></strong></p><p style=3D"margin-top=
+:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 =
+;text-autospace:ideograph-numeric;line-height:150%"><span style=3D"color: rgb(=
+0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px"><span style=3D=
+"letter-spacing: 0px;">There will be additional</span><span style=3D"letter-sp=
+acing: 0px;">&nbsp;</span><strong><span style=3D"letter-spacing: 0px;">subsidi=
+es</span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></=
+strong><span style=3D"letter-spacing: 0px;">including</span><span style=3D"let=
+ter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">housing</=
+span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-s=
+pacing: 0px;">subsidies,</span><span style=3D"letter-spacing: 0px;">&nbsp;</sp=
+an><span style=3D"letter-spacing: 0px;">necessary</span><span style=3D"letter-=
+spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">insurance and=
+ help with children's school enrollment.</span></span></p><p style=3D"margin-t=
+op:3px;margin-right:0;margin-bottom:3px;margin-left:0;text-indent:0;padding:0 =
+0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><strong><span style=3D=
+"line-height: 150%; color: rgb(216, 37, 7); letter-spacing: 0px;font-family:ar=
+ial, helvetica, sans-serif;font-size:18px">EMPLOYER</span></strong></p><p styl=
+e=3D"margin-top:3px;margin-right:0;margin-bottom:3px;margin-left:0;text-indent=
+:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><span s=
+tyle=3D"color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size=
+:18px"><span style=3D"letter-spacing: 0px;">Companies,</span><span style=3D"le=
+tter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">universi=
+ties and research institutes in</span><span style=3D"letter-spacing: 0px;">&nb=
+sp;</span><span style=3D"letter-spacing: 0px;">China.</span></span></p><p styl=
+e=3D"margin-top:3px;margin-right:0;margin-bottom:3px;margin-left:0;text-indent=
+:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><strong=
+><span style=3D"line-height: 150%; color: rgb(216, 37, 7); letter-spacing: 0px=
+;font-family:arial, helvetica, sans-serif;font-size:18px">APPLICATION PROCEDUR=
+E</span></strong></p><p style=3D"margin-top:0;margin-right:0;margin-bottom:0;m=
+argin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;l=
+ine-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family:arial, helveti=
+ca, sans-serif;font-size:18px"><span style=3D"letter-spacing: 0px;">If</span><=
+span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing=
+: 0px;">you</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span styl=
+e=3D"letter-spacing: 0px;">are</span><span style=3D"letter-spacing: 0px;">&nbs=
+p;</span><span style=3D"letter-spacing: 0px;">having</span><span style=3D"lett=
+er-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">reservatio=
+ns</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"lett=
+er-spacing: 0px;">about</span><span style=3D"letter-spacing: 0px;">&nbsp;</spa=
+n><span style=3D"letter-spacing: 0px;">this</span><span style=3D"letter-spacin=
+g: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">opportunity,</span>=
+<span style=3D"letter-spacing: 0px;">&nbsp;</span><strong><span style=3D"lette=
+r-spacing: 0px;">we</span></strong><strong><span style=3D"letter-spacing: 0px;=
+">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">are</span=
+></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><=
+strong><span style=3D"letter-spacing: 0px;">happy</span></strong><strong><span=
+ style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><span style=3D"l=
+etter-spacing: 0px;">to</span></strong><strong><span style=3D"letter-spacing: =
+0px;">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">arran=
+ge</span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></=
+strong><strong><span style=3D"letter-spacing: 0px;">for</span></strong><strong=
+><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><span styl=
+e=3D"letter-spacing: 0px;">a</span></strong><strong><span style=3D"letter-spac=
+ing: 0px;">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">=
+Zoom</span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span>=
+</strong><strong><span style=3D"letter-spacing: 0px;">meeting</span></strong><=
+strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><spa=
+n style=3D"letter-spacing: 0px;">with</span></strong><strong><span style=3D"le=
+tter-spacing: 0px;">&nbsp;</span></strong><strong><span style=3D"letter-spacin=
+g: 0px;">you</span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp=
+;</span></strong><strong><span style=3D"letter-spacing: 0px;">to</span></stron=
+g><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><=
+span style=3D"letter-spacing: 0px;">address</span></strong><strong><span style=
+=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><span style=3D"letter-=
+spacing: 0px;">your</span></strong><strong><span style=3D"letter-spacing: 0px;=
+">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">concerns<=
+/span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></str=
+ong><strong><span style=3D"letter-spacing: 0px;">over</span></strong><strong><=
+span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><strong><span style=3D=
+"letter-spacing: 0px;">a</span></strong><strong><span style=3D"letter-spacing:=
+ 0px;">&nbsp;</span></strong><strong><span style=3D"letter-spacing: 0px;">vide=
+o</span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></s=
+trong><strong><span style=3D"letter-spacing: 0px;">call</span></strong><span s=
+tyle=3D"letter-spacing: 0px;">.</span><span style=3D"letter-spacing: 0px;">&nb=
+sp;</span><span style=3D"letter-spacing: 0px;">We</span><span style=3D"letter-=
+spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">understand</s=
+pan><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-sp=
+acing: 0px;">that</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><spa=
+n style=3D"letter-spacing: 0px;">it</span><span style=3D"letter-spacing: 0px;"=
+>&nbsp;</span><span style=3D"letter-spacing: 0px;">is</span><span style=3D"let=
+ter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">important=
+</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter=
+-spacing: 0px;">to</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><sp=
+an style=3D"letter-spacing: 0px;">establish</span><span style=3D"letter-spacin=
+g: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">trust</span><span s=
+tyle=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;=
+">before</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D=
+"letter-spacing: 0px;">you</span><span style=3D"letter-spacing: 0px;">&nbsp;</=
+span><span style=3D"letter-spacing: 0px;">send</span><span style=3D"letter-spa=
+cing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">us</span><span s=
+tyle=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;=
+">your</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"=
+letter-spacing: 0px;">information.</span><span style=3D"letter-spacing: 0px;">=
+&nbsp;</span><span style=3D"letter-spacing: 0px;">We</span><span style=3D"lett=
+er-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">are</span>=
+<span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacin=
+g: 0px;">happy</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span s=
+tyle=3D"letter-spacing: 0px;">to</span><span style=3D"letter-spacing: 0px;">&n=
+bsp;</span><span style=3D"letter-spacing: 0px;">assist</span><span style=3D"le=
+tter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">you</spa=
+n><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spac=
+ing: 0px;">in</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span st=
+yle=3D"letter-spacing: 0px;">the</span><span style=3D"letter-spacing: 0px;">&n=
+bsp;</span><span style=3D"letter-spacing: 0px;">best</span><span style=3D"lett=
+er-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">possible</=
+span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-s=
+pacing: 0px;">way</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><spa=
+n style=3D"letter-spacing: 0px;">we</span><span style=3D"letter-spacing: 0px;"=
+>&nbsp;</span><span style=3D"letter-spacing: 0px;">can.</span></span></p><p st=
+yle=3D"margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0=
+;padding:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><strong><=
+span style=3D"letter-spacing: 0px; color: rgb(0, 0, 0);font-family:arial, helv=
+etica, sans-serif;font-size:18px">Step 1</span></strong></p><p style=3D"margin=
+-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 =
+0 0 ;text-autospace:ideograph-numeric;line-height:150%"><span style=3D"color: =
+rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px"><span st=
+yle=3D"letter-spacing: 0px;">Please fill out the online</span><span style=3D"l=
+etter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">applica=
+tion form:</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><a href=3D"=
+https://wj.qq.com/s2/14016637/gfbx/"><span style=3D"font-family:arial, helveti=
+ca, sans-serif;font-size:18pxfont-family:arial, helvetica, sans-serif"><span s=
+tyle=3D"letter-spacing: 0px;">https://wj.qq.com/s2/14016637/gfbx/</span></span=
+></a><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-s=
+pacing: 0px;">as soon as possible</span><span style=3D"letter-spacing: 0px;">&=
+nbsp;</span><strong><span style=3D"letter-spacing: 0px;">Before</span></strong=
+><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spaci=
+ng: 0px;">December</span><span style=3D"letter-spacing: 0px;">&nbsp;3</span><s=
+pan style=3D"letter-spacing: 0px;">1</span><sup><span style=3D"letter-spacing:=
+ 0px; vertical-align: super;">st</span></sup><span style=3D"letter-spacing: 0p=
+x;">&nbsp;</span><span style=3D"letter-spacing: 0px;">2024</span><span style=3D=
+"letter-spacing: 0px;">.</span></span></p><p style=3D"margin-top:0;margin-righ=
+t:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospac=
+e:ideograph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-=
+family:arial, helvetica, sans-serif;font-size:18px"><a href=3D"http://"><span =
+style=3D"font-family:arial, helvetica, sans-serif;font-size:18pxfont-family:ar=
+ial, helvetica, sans-serif"></span></a><span style=3D"letter-spacing: 0px;">Pl=
+ease</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><strong><span sty=
+le=3D"letter-spacing: 0px;">NOTE</span></strong><span style=3D"letter-spacing:=
+ 0px;">:</span></span></p><p style=3D"margin-top:0;margin-right:0;margin-botto=
+m:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-nume=
+ric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family:arial, he=
+lvetica, sans-serif;font-size:18px"><span style=3D"letter-spacing: 0px;">1.Thi=
+s is the </span><strong><span style=3D"letter-spacing: 0px;">Second round of i=
+nvitation</span></strong><span style=3D"letter-spacing: 0px;">. If you have al=
+ready responded to our First invitation for GESF 2025 in China, there is</span=
+><strong><span style=3D"letter-spacing: 0px;">&nbsp;no need to reply again</sp=
+an></strong><span style=3D"letter-spacing: 0px;">.</span></span></p><p style=3D=
+"margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;paddi=
+ng:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><span style=3D"=
+color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px"><=
+span style=3D"letter-spacing: 0px;">2</span><span style=3D"letter-spacing: 0px=
+;">.We </span><strong><span style=3D"letter-spacing: 0px;">only</span></strong=
+><span style=3D"letter-spacing: 0px;">&nbsp;accept online applications, not vi=
+a email.</span><span style=3D"letter-spacing: 0px;">But feel free to </span><s=
+pan style=3D"letter-spacing: 0px;">use email for subsequent communication</spa=
+n><span style=3D"letter-spacing: 0px;">.</span><span style=3D"letter-spacing: =
+0px;">&nbsp;Please </span><strong><span style=3D"letter-spacing: 0px;">include=
+ your personal email account</span></strong><span style=3D"letter-spacing: 0px=
+;">&nbsp;(such as Gmail, Yahoo, or Hotmail) either in the online application</=
+span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-s=
+pacing: 0px;">or in your response email </span><strong><span style=3D"letter-s=
+pacing: 0px;">for alternative contact purposes</span></strong><span style=3D"l=
+etter-spacing: 0px;">.</span></span></p><p style=3D"margin-top:0;margin-right:=
+0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:=
+ideograph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-fa=
+mily:arial, helvetica, sans-serif;font-size:18px"><span style=3D"letter-spacin=
+g: 0px;">3</span><span style=3D"letter-spacing: 0px;">.If you are unable to ac=
+cess the online application form, please use </span><strong><span style=3D"let=
+ter-spacing: 0px;">Virtual Private Network or Network Agent</span></strong><sp=
+an style=3D"letter-spacing: 0px;">. If you have any other questions, please </=
+span><span style=3D"letter-spacing: 0px;">contact us via</span><span style=3D"=
+letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">WeChat=
+ ID (</span><span style=3D"letter-spacing: 0px;">18327190321</span><span style=
+=3D"letter-spacing: 0px;">)</span><span style=3D"letter-spacing: 0px;">&nbsp;<=
+/span><span style=3D"letter-spacing: 0px;">Whatsapp</span><span style=3D"lette=
+r-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">ID (86</spa=
+n><span style=3D"letter-spacing: 0px;">18327190321</span><span style=3D"letter=
+-spacing: 0px;">)</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><spa=
+n style=3D"letter-spacing: 0px;">or email:</span><span style=3D"letter-spacing=
+: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">yjkj230</span><span =
+style=3D"letter-spacing: 0px;">3</span><span style=3D"letter-spacing: 0px;">@q=
+q.com</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"l=
+etter-spacing: 0px;">for help.</span></span></p><p style=3D"margin-top:0;margi=
+n-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-au=
+tospace:ideograph-numeric;line-height:150%"><strong><span style=3D"letter-spac=
+ing: 0px; color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-si=
+ze:18px">Step 2</span></strong></p><p style=3D"margin-top:0;margin-right:0;mar=
+gin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideog=
+raph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family:=
+arial, helvetica, sans-serif;font-size:18px"><span style=3D"letter-spacing: 0p=
+x;">Once we confirm your eligibility to apply</span><span style=3D"letter-spac=
+ing: 0px;">&nbsp;</span><strong><span style=3D"letter-spacing: 0px;">AND</span=
+></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><=
+span style=3D"letter-spacing: 0px;">receive all necessary documents intended f=
+or 2025 GESF application,</span><span style=3D"letter-spacing: 0px;">&nbsp;</s=
+pan><span style=3D"letter-spacing: 0px;">we will</span><span style=3D"letter-s=
+pacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">recommend you =
+to relevant</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span styl=
+e=3D"letter-spacing: 0px;">companies or universities</span><span style=3D"lett=
+er-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">in China</=
+span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-s=
+pacing: 0px;">based on your field of research.</span><span style=3D"letter-spa=
+cing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">Once a company (=
+or university,</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span s=
+tyle=3D"letter-spacing: 0px;">institute) expresses an interest in you,</span><=
+span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing=
+: 0px;">you will jointly apply for the talent fund</span><span style=3D"letter=
+-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">with the com=
+pany (or university,</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><=
+span style=3D"letter-spacing: 0px;">institute).</span><span style=3D"letter-sp=
+acing: 0px;">&nbsp;</span></span></p><p style=3D"margin-top:0;margin-right:0;m=
+argin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ide=
+ograph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-famil=
+y:arial, helvetica, sans-serif;font-size:18px"><span style=3D"letter-spacing: =
+0px;">Please</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><strong><=
+span style=3D"letter-spacing: 0px;">NOTE</span></strong><span style=3D"letter-=
+spacing: 0px;">:</span></span></p><p style=3D"margin-top:0;margin-right:0;marg=
+in-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideogr=
+aph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family:a=
+rial, helvetica, sans-serif;font-size:18px"><span style=3D"letter-spacing: 0px=
+;">We will </span><span style=3D"letter-spacing: 0px;">sign an exclusive servi=
+ce agreement </span><span style=3D"letter-spacing: 0px;">with you</span><span =
+style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px=
+;">and then</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span styl=
+e=3D"letter-spacing: 0px;">help</span><span style=3D"letter-spacing: 0px;">&nb=
+sp;</span><span style=3D"letter-spacing: 0px;">you revise, refine and submit y=
+our applicati</span><span style=3D"letter-spacing: 0px;">on documents in</span=
+><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spaci=
+ng: 0px;">March 2025.</span></span></p><p style=3D"margin-top:0;margin-right:0=
+;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:i=
+deograph-numeric;line-height:150%"><strong><span style=3D"letter-spacing: 0px;=
+ color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px">=
+Step 3</span></strong></p><p style=3D"margin-top:0;margin-right:0;margin-botto=
+m:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-nume=
+ric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family:arial, he=
+lvetica, sans-serif;font-size:18px"><span style=3D"letter-spacing: 0px;">Outst=
+anding candidates may be invited to China for the interview (if there is a</sp=
+an><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spa=
+cing: 0px;">need for</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><=
+span style=3D"letter-spacing: 0px;">interview) , and th</span><span style=3D"l=
+etter-spacing: 0px;">e final</span><span style=3D"letter-spacing: 0px;">&nbsp;=
+</span><span style=3D"letter-spacing: 0px;">results wi</span><span style=3D"le=
+tter-spacing: 0px;">l</span><span style=3D"letter-spacing: 0px;">l be</span><s=
+pan style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing:=
+ 0px;">announced in</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><s=
+pan style=3D"letter-spacing: 0px;">December 2025.</span></span></p><p style=3D=
+"margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;paddi=
+ng:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><strong><span s=
+tyle=3D"color: rgb(216, 37, 7); letter-spacing: 0px;font-family:arial, helveti=
+ca, sans-serif;font-size:18px">OTHER INSTRUCTIONS:</span></strong></p><p style=
+=3D"margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;pa=
+dding:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150%"><span style=3D=
+"color: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px">=
+<span style=3D"letter-spacing: 0px;"></span></span></p><p style=3D"margin-top:=
+0;margin-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;=
+text-autospace:ideograph-numeric;line-height:150%"><span style=3D"color:#00000=
+0;font-family:arial, helvetica, sans-serif;font-size:18px"><span style=3D"lett=
+er-spacing: 0px;">1</span><span style=3D"letter-spacing: 0px;">.</span><span s=
+tyle=3D"letter-spacing: 0px;">I</span><span style=3D"letter-spacing: 0px;">f y=
+ou are selected, you don't have to come to China immediately, you have up to a=
+ year to consider and prepare.</span></span></p><p style=3D"margin-top:0;margi=
+n-right:0;margin-bottom:0;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-au=
+tospace:ideograph-numeric;line-height:150%"><span style=3D"color:#000000;font-=
+family:arial, helvetica, sans-serif;font-size:18px"><span style=3D"letter-spac=
+ing: 0px;">2</span><span style=3D"letter-spacing: 0px;">.</span><span style=3D=
+"letter-spacing: 0px;">Regardless of whether you are successfully selected or =
+not, we hope</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span sty=
+le=3D"letter-spacing: 0px;">to maintain long-term contact with you</span><span=
+ style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0p=
+x;">as there may be some short term, part-time, and consulting opportunities a=
+re available for you.</span></span></p><p style=3D"margin-top: 0;margin-bottom=
+: 0;margin-left: 0;text-indent: 0;padding: 0;line-height: 150%"><span style=3D=
+"color:#000000;font-family:arial, helvetica, sans-serif;font-size:18px"><span =
+style=3D"letter-spacing: 0px;">3.</span><strong><span style=3D"letter-spacing:=
+ 0px;">In addition to</span></strong><span style=3D"letter-spacing: 0px;">&nbs=
+p;</span><span style=3D"letter-spacing: 0px;">applying for a talent fund, if y=
+ou are interested in setting up a company in China to sell your products or lo=
+oking for sales agents</span><span style=3D"letter-spacing: 0px;">&nbsp;</span=
+><span style=3D"letter-spacing: 0px;">or</span><span style=3D"letter-spacing: =
+0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">investment funds</span=
+><span style=3D"letter-spacing: 0px;">, you can also send us the relevant docu=
+ments</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"l=
+etter-spacing: 0px;">such as</span><span style=3D"letter-spacing: 0px;">&nbsp;=
+</span><span style=3D"letter-spacing: 0px;">Business plans</span><span style=3D=
+"letter-spacing: 0px;">, and we will help you set up your company,</span><span=
+ style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0p=
+x;">explore the market and find customers in China.</span></span></p><p style=3D=
+"margin-top: 0;margin-bottom: 0;margin-left: 0;text-indent: 0;padding: 0;line-=
+height: 150%"><span style=3D"color:#000000;font-family:arial, helvetica, sans-=
+serif;font-size:18px"><span style=3D"letter-spacing: 0px;">4</span><span style=
+=3D"letter-spacing: 0px;">. If you know any friends who are interested in retu=
+rning to China ( or coming to China) to innovate, start a business, or seek em=
+ployment, please also </span><strong><span style=3D"letter-spacing: 0px;">kind=
+ly recommend me</span></strong><span style=3D"letter-spacing: 0px;">&nbsp;and =
+ask them to contact me.</span></span></p><p style=3D"margin-top:3px;margin-rig=
+ht:0;margin-bottom:3px;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autos=
+pace:ideograph-numeric;line-height:150%"><strong><span style=3D"line-height: 1=
+50%; color: rgb(216, 37, 7); letter-spacing: 0px;font-family:arial, helvetica,=
+ sans-serif;font-size:18px">ABOUT US</span></strong></p><p style=3D"margin-top=
+:3px;margin-right:0;margin-bottom:3px;margin-left:0;text-indent:0;padding:0 0 =
+0 0 ;text-autospace:ideograph-numeric;line-height:150%"><span style=3D"color: =
+rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px"><span st=
+yle=3D"letter-spacing: 0px;">Meet Technology (Wuhan) Co., Ltd. is a consulting=
+ company. At present, it has served more than 100 cities or regions across the=
+ country, held more than</span><span style=3D"letter-spacing: 0px;">&nbsp;</sp=
+an><span style=3D"letter-spacing: 0px;">500</span><span style=3D"letter-spacin=
+g: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">meetings, forums, c=
+ompetitions, training, project investigation and other activities,</span><span=
+ style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0p=
+x;">provided service to</span><span style=3D"letter-spacing: 0px;">&nbsp;</spa=
+n><span style=3D"letter-spacing: 0px;">more than 5000 overseas high-level tale=
+nts for</span><span style=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D=
+"letter-spacing: 0px;">companies,universities</span><span style=3D"letter-spac=
+ing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;">or</span><span st=
+yle=3D"letter-spacing: 0px;">&nbsp;</span><span style=3D"letter-spacing: 0px;"=
+>research institutes in</span><span style=3D"letter-spacing: 0px;">&nbsp;</spa=
+n><span style=3D"letter-spacing: 0px;">China. And we have achieved more than 5=
+0 success cases with national and provincial talent funds.</span></span></p><p=
+ style=3D"margin-top:3px;margin-right:0;margin-bottom:3px;margin-left:0;text-i=
+ndent:0;text-autospace:ideograph-numeric;line-height:150%"><span style=3D"colo=
+r: rgb(0, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px"><span=
+ style=3D"letter-spacing: 0px;">If you do not want to receive emails from us, =
+please send &quot;</span><strong><span style=3D"letter-spacing: 0px;">unsubscr=
+ibe</span></strong><span style=3D"letter-spacing: 0px;">&quot;.</span></span><=
+/p><p style=3D"margin-top:3px;margin-right:0;margin-bottom:3px;margin-left:0;t=
+ext-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;line-height:150=
+%"><strong><span style=3D"line-height: 150%; color: rgb(216, 37, 7); letter-sp=
+acing: 0px;font-family:arial, helvetica, sans-serif;font-size:18px">CONTACT US=
+</span></strong></p><p style=3D"margin-top:3px;margin-right:0;margin-bottom:3p=
+x;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-numeri=
+c;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family:arial, helv=
+etica, sans-serif;font-size:18px"><strong><span style=3D"letter-spacing: 0px;"=
+>CONTACT:</span></strong><span style=3D"letter-spacing: 0px;">&nbsp;</span><sp=
+an style=3D"letter-spacing: 0px;">Siy</span><span style=3D"letter-spacing: 0px=
+;">&nbsp;</span><span style=3D"letter-spacing: 0px;">Li</span><span style=3D"l=
+etter-spacing: 0px;">u</span></span></p><p style=3D"margin-top:3px;margin-righ=
+t:0;margin-bottom:3px;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autosp=
+ace:ideograph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);fon=
+t-family:arial, helvetica, sans-serif;font-size:18px"><strong><span style=3D"l=
+etter-spacing: 0px;">TEL:</span></strong><strong><span style=3D"letter-spacing=
+: 0px;">&nbsp;</span></strong><span style=3D"letter-spacing: 0px;">+</span><sp=
+an style=3D"letter-spacing: 0px;">86-</span><span style=3D"letter-spacing: 0px=
+;">18327190321</span></span></p><p style=3D"margin-top:3px;margin-right:0;marg=
+in-bottom:3px;margin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideo=
+graph-numeric;line-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family=
+:arial, helvetica, sans-serif;font-size:18px"><strong><span style=3D"letter-sp=
+acing: 0px;">WeChat ID:</span></strong><strong><span style=3D"letter-spacing: =
+0px;">&nbsp;</span></strong><span style=3D"letter-spacing: 0px;">18327190321</=
+span></span></p><p style=3D"margin-top:3px;margin-right:0;margin-bottom:3px;ma=
+rgin-left:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;li=
+ne-height:150%"><span style=3D"color: rgb(0, 0, 0);font-family:arial, helvetic=
+a, sans-serif;font-size:18px"><strong><span style=3D"letter-spacing: 0px;">Wha=
+tsApp</span></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span=
+></strong><strong><span style=3D"letter-spacing: 0px;">ID:</span></strong><str=
+ong><span style=3D"letter-spacing: 0px;">&nbsp;</span></strong><span style=3D"=
+letter-spacing: 0px;">18327190321</span></span></p><p style=3D"margin-top:3px;=
+margin-right:0;margin-bottom:3px;margin-left:0;text-indent:0;padding:0 0 0 0 ;=
+text-autospace:ideograph-numeric;line-height:150%"><span style=3D"color: rgb(0=
+, 0, 0);font-family:arial, helvetica, sans-serif;font-size:18px"><strong><span=
+ style=3D"letter-spacing: 0px;">EMAIL:</span></strong><strong><span style=3D"l=
+etter-spacing: 0px;">&nbsp;</span></strong><span style=3D"font-family:arial, h=
+elvetica, sans-serif;font-size:18pxfont-family:arial, helvetica, sans-serif"><=
+span style=3D"letter-spacing: 0px;">yjkj230</span><span style=3D"letter-spacin=
+g: 0px;">3</span><span style=3D"letter-spacing: 0px;">@qq.com</span></span></s=
+pan></p><p style=3D"margin-top:3px;margin-right:0;margin-bottom:3px;margin-lef=
+t:0;text-indent:0;padding:0 0 0 0 ;text-autospace:ideograph-numeric;line-heigh=
+t:150%"><span style=3D"color: rgb(0, 0, 0);font-family:arial, helvetica, sans-=
+serif;font-size:18px"><strong><span style=3D"letter-spacing: 0px;">WEBSITE:</s=
+pan></strong><strong><span style=3D"letter-spacing: 0px;">&nbsp;</span></stron=
+g><span style=3D"font-family:arial, helvetica, sans-serif;font-size:18pxfont-f=
+amily:arial, helvetica, sans-serif"><span style=3D"letter-spacing: 0px;">http:=
+//www.1000help.com</span></span></span></p><p><span style=3D"color: rgb(0, 0, =
+0);font-family:arial, helvetica, sans-serif;font-size:18px">&nbsp;</span></p><=
+p><br/></p>

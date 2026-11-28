@@ -1,0 +1,122 @@
+Return-Path: <zachary@extrainspirelyiron.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id WFu3OkgI8mn5WAEAePqFYg
+	(envelope-from <zachary@extrainspirelyiron.com>)
+	for <lorenz@leutgeb.xyz>; Wed, 29 Apr 2026 15:31:53 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=extrainspirelyiron.com header.s=google header.b=RVvFGR3B;
+	spf=pass (aspmx1.migadu.com: domain of zachary@extrainspirelyiron.com designates 2607:f8b0:4864:20::f2a as permitted sender) smtp.mailfrom=zachary@extrainspirelyiron.com;
+	dmarc=pass (policy=reject) header.from=extrainspirelyiron.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1777469512; a=rsa-sha256; cv=none;
+	b=BxmKlo8MyPvU0aHcfRqBJ1HH0qAMMrA03kOCrcF0W28kQRz5rQnVm1VAU9uGL6C8fcOJZT
+	lROxx3NuNilFZnjD2jrLM8sY3N2/MN2MCPukKene/9bGmUFylNrPLNpKKJyShEzCJ0sgoO
+	dzFlb1LNfHFvWTzOo4tUQrBtpbdDcrg=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=extrainspirelyiron.com header.s=google header.b=RVvFGR3B;
+	spf=pass (aspmx1.migadu.com: domain of zachary@extrainspirelyiron.com designates 2607:f8b0:4864:20::f2a as permitted sender) smtp.mailfrom=zachary@extrainspirelyiron.com;
+	dmarc=pass (policy=reject) header.from=extrainspirelyiron.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1777469512;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=TNotWKmfXijnkKoMevCnBZ4MaGwgN9anvY6ipp7vsYI=;
+	b=NurDMQ6v43LJs5qxL4KvzQcoZJDf87QayAHBTxYbR70VOEG0arXJWoghaec6cb/vwKiZXM
+	qp6xbiXbgpdZq3zlGbyjgAjaanoBT19uvLpIUdD1MbnOnHf8zSI+CWHTxBvnYq9J18bqdd
+	xm+HX5e+LqjKhSwyqNXvvbvsxR/un6Q=
+Received: from mail-qv1-xf2a.google.com (mail-qv1-xf2a.google.com [IPv6:2607:f8b0:4864:20::f2a])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 722F8126BB5
+	for <lorenz@leutgeb.xyz>; Wed, 29 Apr 2026 15:31:51 +0200 (CEST)
+Received: by mail-qv1-xf2a.google.com with SMTP id 6a1803df08f44-8a032383008so122953946d6.1
+        for <lorenz@leutgeb.xyz>; Wed, 29 Apr 2026 06:31:51 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=extrainspirelyiron.com; s=google; t=1777469509; x=1778074309; darn=leutgeb.xyz;
+        h=mime-version:date:content-transfer-encoding:subject:to:from
+         :message-id:from:to:cc:subject:date:message-id:reply-to;
+        bh=TNotWKmfXijnkKoMevCnBZ4MaGwgN9anvY6ipp7vsYI=;
+        b=RVvFGR3B7ABp/KBV9Hv164QNrMuRCIBMZ2Dn+FrOkwgcqyKMscb1YBr35nN7Oks31g
+         ntz9v90YeGNo7iU/5yoPBIKUeKOfqjeLujm7ej7iFm0HHpFoTOvJqKw0S20o96F1pdxB
+         f5YzywM4TLU2ebIToTOVIwCNb8JNyy1dqaO2euk5JMbrgUTwkpHSSO56j7O6ANp4rgIu
+         Bg0GNkvpz/gzzGw/9wqzJkQuaEbIDQGU08hRJoRJm0EKesUKF5qohoDY8KgK3a8dONm9
+         SQQAGjEWyzcTUVUucSW6/JuatlGDnwQW8QKMOBSyJwIs4VGG5PhzRJJynBXu9qR2TNUv
+         pa5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1777469509; x=1778074309;
+        h=mime-version:date:content-transfer-encoding:subject:to:from
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=TNotWKmfXijnkKoMevCnBZ4MaGwgN9anvY6ipp7vsYI=;
+        b=JMjgPkRn0GitTtOqeljptDNbDtYmlkrRKKo0xFJs7adpIHh9t7/AuMXopO+UzDEsAb
+         MT7Zh+xHo4fIvFDhc4Z6RJj7EcnMTmSW9Ne9G2TGzRnOlzUUdIFQSBvj3lvROX7bdqmV
+         SHexwXNyZwENcFMFqi5FUazZUgDm0jjg47qZzWQ+OtqiHkSdRI4BhiqB3y2HsBEiwfud
+         zxkm8qBzOfTvXhFz7uNPQS5/Gy7OQFmVWLExD50Gqrrqr/2JfIeIS9iTuLytizvGK90w
+         J7bUPSD2EpkQ2a5Y6Imui/p+h4Q6adbwxDUQNOV8ZI4ToQo1IeOQJweFOODfeX5Mhcfd
+         wE3Q==
+X-Gm-Message-State: AOJu0YwSdOguQHKuYiWUSJWLh7Crxv+KFheTuskcG+mcZtvQMbC4QoI3
+	1vJidSNV4F0debqVRtod06yJHiEpK/+uAWyyA5lWsOKJg98vZr9wVt7zAEnOdb6BtwX4WSiAcNs
+	LyF1O
+X-Gm-Gg: AeBDiesr3CSyC6zjuzV6uGChioJVImkH02n0Oepu6biwhelSrdU07B6sxtLJ+dcrXBk
+	kiXFrb4k8qylleVnb8wkqlnqamhVfGUVsMwkbtro0aSHYiG/FwkOej4LEkRgz/Y4jpJ7d509fwl
+	fwibsE7YNUHp2KFl8xT8poJA7qMXhmHKe/i06uZi6Nml/Ov9YTInvpDB1hm4cN5hBKsasG6SziK
+	3RNfOknrJ8FMLhGtYi78FIy0joR0+TlFvBNPafga2cYBhvbl7QVxWPMMHLg8TzJjp04P9rp7xuN
+	mW1PcwxMb1g8En+XqRoZCguy3DXZCTKclyc/RtgS4jCaRUqPH2g8cVB5/0tWNs915uxM3/1hsEC
+	XL0w2wvrglRUPrfkWDZ2VZiNKoeNvlo4n2+2lR6KBjgiL7z72r5o85PdhaXZA0oKG42ROqAX9fc
+	SLOVDqiXFOwO2OHX0iX3uAfw+NgHr0ywMMcfJ9rmr+5nd2PuWR0gHMWb/JWYdPZ+xHugfMo/pXE
+	eLucIO4dv4GPHDC296uH9y5I7rgoDl09Hf7ZR95d0R5C6FF5tMdZY3pi2pb4S7vezME442UUTvH
+	+Q==
+X-Received: by 2002:a05:6214:5e09:b0:8ae:700e:b72e with SMTP id 6a1803df08f44-8b3edd80380mr58376636d6.34.1777469508549;
+        Wed, 29 Apr 2026 06:31:48 -0700 (PDT)
+Received: from 019dd970-458a-7f7c-8762-9c12bd5348d1.local (ec2-3-149-10-37.us-east-2.compute.amazonaws.com. [3.149.10.37])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-8b3ef70b5c9sm18865066d6.18.2026.04.29.06.31.48
+        for <lorenz@leutgeb.xyz>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 29 Apr 2026 06:31:48 -0700 (PDT)
+Message-ID: <019dd970-458a-7f7c-8762-9c12bd5348d1@extrainspirelyiron.com>
+X-Mail-Abuse-Inquiries:
+ https://app.instantly.ai/privacy/report-abuse/019dd970-458a-7f7c-8762-9c12bd5348d1
+From: Zachary Thomas <zachary@extrainspirelyiron.com>
+To: lorenz@leutgeb.xyz
+Subject: Just added 1TB of proxies to this email
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 29 Apr 2026 13:31:47 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 6.91
+X-Spam-Score: 6.91
+X-Migadu-Queue-Id: 722F8126BB5
+X-TUID: 0aRgc7OZ3FxN
+
+Hi,
+
+I just added 1tb of premium resi proxies to this email. just create an=
+ account at Geonode Proxies and you'll see it (promise this is real, check =
+first if possible!)
+
+We power proxies for about 10k teams running scrapy, =
+playwright, , httpx, that sort of thing. thought some Python folks might =
+want to try it.
+
+No CC needed, 7 days to stress test it for yourself =
+(countdown's on the dashboard after you log in).
+
+2.6M owned IPs, not =
+shared pools. Same infra our paying customers use.
+
+just tell me if you want a different email and I'll take care of it.
+
+ps. sending from a weird mailbox because our marketing platform had an =
+issue - it's legit though, just sign up and you'll see the 1tb
+
+Thanks,
+Zachary

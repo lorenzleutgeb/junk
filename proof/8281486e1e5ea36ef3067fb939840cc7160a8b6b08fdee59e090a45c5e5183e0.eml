@@ -1,0 +1,123 @@
+Return-Path: <asiyah@mikroasia.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy2.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id eK/bHw7x9GqjfQEAvAYmHA
+	(envelope-from <asiyah@mikroasia.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Wed, 11 Nov 2026 23:49:50 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+X-Spam: YES
+Received: from relay.idcloudhost.com (103.193.179.117)
+	by mizu0.migadu.com with ESMTPS id 8da908836e34b3f1;
+	Wed, 11 Nov 2026 22:49:50 +0000
+X-Mizu-Trace-ID: 8da908836e34b3f1
+X-Migadu-Flow: FLOW_IN
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=fail ("headers rsa verify failed") header.d=mikroasia.com header.s=default header.b="rl9/hyCe";
+	spf=pass (mx13.migadu.com: domain of asiyah@mikroasia.com designates 103.193.179.117 as permitted sender) smtp.mailfrom=asiyah@mikroasia.com;
+	dmarc=none
+X-Spam: yes
+X-Migadu-Scanner: mx13.migadu.com
+X-Spam-Score: 13.75
+Authentication-Results: mx13.migadu.com;
+	dkim=fail ("headers rsa verify failed") header.d=mikroasia.com header.s=default header.b="rl9/hyCe";
+	spf=pass (mx13.migadu.com: domain of asiyah@mikroasia.com designates 103.193.179.117 as permitted sender) smtp.mailfrom=asiyah@mikroasia.com;
+	dmarc=none
+X-Migadu-Country: ID
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1794437387;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=J5pAcAGNeFzG9fD2C3+56Iy/zh4TYs+uC3V9QkdWDYU=;
+	b=RRchS/FE6P+2vk/Wc55+jIQ88OVUBxSkZ9MqUmI30+jyoqvFCYaIEV++g3pVxKQlpzyrRB
+	A7z4Q6R3AGphKmFgqQDzjrCw4uS/sDZyGeU3vJtpq3r6fO5LzHj75DqBlLVPf1BOfUKjbY
+	ni6WPQjx9B64ejvLBMkDuu6imlQGl+UeQe1VFwfN8f45XAUOw5MNi96jXNHByTk0FDHCcx
+	tExLPBHVTfd8w4HDn6pAVpFysTXSICgIhoJLYB16g7HFVEYGdolLFHlrMNddlxqiC+d2Xa
+	6eUo08Z/ajOCL2nsMh9B9czETldzgXGwTl0jra6ABSnmTeLwqFwaibI2SaeRoA==
+X-Migadu-Queue-Id: 8da908836e34b3f1
+X-Migadu-Spam: Yes
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1794437387; a=rsa-sha256;
+	cv=none;
+	b=Y+2v2wZUd09IMoTd6ERizNzbQ4I85txdrTY0iDoFZ9V+FHSFCtaKr3gomF81vAV+vj45V4
+	gmd0Q8h5+d3DKzBouHDsN1x46CBLezHND4pDiqsFNnRDVt4pDR0JjPv0Rp6rsrBWsOD42z
+	ir2biO5UvmvheHxWm3Rgk29NEAeCstPrheoyddYaNjQtqMoFmmRdK0Q+YUqV2tiz7Tlklc
+	hqNQ+TiKLu6XxCen8r7l89bV8Hh6YwvzNquyLjaqvU9N2Vfb6rP9AnZGYPE4q4VP1qD6WW
+	KVYWzdUqhy0t/QMJPi+ByoytxT+mWHa0+ZQFsIf0UVm4pL+JjlJUx/R4vVvvHg==
+X-Migadu-Spam-Score: 13.75
+Received: from relay.idcloudhost.com (localhost.localdomain [127.0.0.1])
+	by relay.idcloudhost.com (Proxmox) with ESMTP id DF0E61D681F;
+	Thu, 12 Nov 2026 04:07:13 +0700 (WIB)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mikroasia.com;
+	 h=cc:content-transfer-encoding:content-type:content-type:date
+	:from:from:message-id:mime-version:reply-to:reply-to:subject
+	:subject:to:to; s=default; bh=J5pAcAGNeFzG9fD2C3+56Iy/zh4TYs+uC3
+	V9QkdWDYU=; b=rl9/hyCeTwPCPY7THRkdjiyYPuhZnK6w8hcnjiPlKKbOrNUM+e
+	bxTMe34K3CnSIZZD+bRqvNtzQ2yYq45LIwFWARfZYyYXDUVshD0JtP5xWJuv9jdT
+	D+yKBKtfQyQYQsjpmyoe4ywd7Ex3h0kVP0eWjMxw/hC3amwBbvVgWz8LKM9v8ZrL
+	WgGGweITPm5Ki/QBrb7NEddfzjv5Ma5SMeq+HL2okScRrUk913+mHhWfRsTKCEFQ
+	hGPWQcIk2dReYvss8ZvmagT1nSXsTrXgojbCHrZxk703Eb5VOr9wyxekpVZ2pgEv
+	VkbkkNjbvlS3RTii76PFH62aVvSpxhFTMMmA==
+Received: from iix1530.idcloudhost.com (iix1530.idcloudhost.com [103.76.121.179])
+	by relay.idcloudhost.com (Proxmox) with ESMTPS id D0F461D67C1;
+	Thu, 12 Nov 2026 04:06:29 +0700 (WIB)
+Received: from [172.59.117.8] (port=52235 helo=googlemail.com)
+	by iix1530.idcloudhost.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.1)
+	(envelope-from <asiyah@mikroasia.com>)
+	id 1xRFWa-000000088Mu-2zzm;
+	Thu, 12 Nov 2026 04:06:28 +0700
+Message-ID: <2ff818b34783a9a2847e3799ea2e059b44b43c@mikroasia.com>
+Reply-To: Robert <asiyah@mikroasia.com>
+From: Robert <asiyah@mikroasia.com>
+To: Pauline <bapgqnrp@hotmail.com>
+Subject: casino leads , forex leads , dating leads for sale
+Date: Wed, 11 Nov 2026 22:05:56 +0100
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Mailbox-Spam: Yes
+X-TUID: VBE+ngjmWOEr
+
+Hello
+
+I sell casino leads (depositors) , forex leads (depositors) , dating lead=
+s.
+
+All leads/records contain all information, such as name, email, phone num=
+ber, address, and more.
+
+Almost all geos (countrys) are available.
+
+The price for 100k leads/records is $400 (minimum)
+The price for 200k leads/records is $500
+The price for 300k leads/records is $600
+The price for 400k leads/records is $700
+The price for 500k leads/records is $800
+The price for 1 million leads/records is $1000
+
+If you want more, ask me.
+
+All databases are from 2024 to 2026
+
+If you are interested contact me on Telegram at @robertqx7 or @robertqx77=
+ or @robertxq777 , if an username does not work just try another.
+
+I accept only bitcoin or another cryptocurrency as payment method.
+
+Do not reply to this email, instead, contact me on Telegram if you are in=
+terested!
+
+Best regards,
+Robert
+
+
+
+
+
+
+uheuxcmpccboxpcjsqhjsopobmaakcuabrapdkvqz
+

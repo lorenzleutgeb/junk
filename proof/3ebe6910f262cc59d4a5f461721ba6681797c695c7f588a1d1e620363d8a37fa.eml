@@ -1,0 +1,307 @@
+Return-Path: <bounce+bounce_6aea62787adeb942979511@otolaryngologypublishers.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id mO+uGRp+6mq+wAAAePqFYg
+	(envelope-from <bounce+bounce_6aea62787adeb942979511@otolaryngologypublishers.com>)
+	for <lorenz@leutgeb.xyz>; Wed, 04 Nov 2026 01:36:42 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail2.scicollaborae.com (193.187.255.141)
+	by mizu1.migadu.com with ESMTPS id 1b63f224a74857c7;
+	Wed, 04 Nov 2026 00:36:42 +0000
+X-Mizu-Trace-ID: 1b63f224a74857c7
+X-Spam-Score: 5.34
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=otolaryngologypublishers.com header.s=mail2 header.b=cKmktsjc;
+	spf=pass (mx13.migadu.com: domain of bounce+bounce_6aea62787adeb942979511@otolaryngologypublishers.com designates 193.187.255.141 as permitted sender) smtp.mailfrom=bounce+bounce_6aea62787adeb942979511@otolaryngologypublishers.com;
+	dmarc=pass (policy=quarantine) header.from=otolaryngologypublishers.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1793752601; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-unsubscribe:dkim-signature;
+	bh=BhdWRU67fUaaYpt0ZVuCON/Hm5WUAm1ym/xdLOk6I84=;
+	b=GDMpLVDN7KKt1D0T29DV/rO8oFxCNa8n/0oghZmB8ps9qfyjZI8SJpA30mq/Yd1xr+eLrd
+	7erxiKqb3Tx5H1DcfkJ5reRoG3MPHxgKST6P7CqUAz7MNpf9/Zsy3LVk0nA+mhs63X9C9a
+	kzeB7lk5jGDNtR1zCJ/6wfpUwofx6iM=
+X-Migadu-Queue-Id: 1b63f224a74857c7
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: DE
+X-Migadu-Spam-Score: 5.34
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1793752601; a=rsa-sha256; cv=none;
+	b=LeJ2jxxdxe77zUQoAtwAY9EwbUBvk9aiiL/P46kYln4DGgeHKx3LEe1V5NCLpFpIb3/13o
+	XoWukIb3TJCtft0EDw1MHmQh2relGdeHR/py2dABrq9/aXSyUXa0T+dkS5FrdgfDyxyyxt
+	7lqnNL5+EC6SmzDo0LyeIuYrSYE4AV0=
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=otolaryngologypublishers.com header.s=mail2 header.b=cKmktsjc;
+	spf=pass (mx13.migadu.com: domain of bounce+bounce_6aea62787adeb942979511@otolaryngologypublishers.com designates 193.187.255.141 as permitted sender) smtp.mailfrom=bounce+bounce_6aea62787adeb942979511@otolaryngologypublishers.com;
+	dmarc=pass (policy=quarantine) header.from=otolaryngologypublishers.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=otolaryngologypublishers.com; s=mail2; t=1793752600;
+	bh=foK4ivRpiFbAuHM14vRQsYCLHaM++am01DL0/9xk2PE=;
+	h=Date:Subject:From:Reply-To:To:List-Unsubscribe:From;
+	b=cKmktsjcc8KQseryMHLSRuGYwi+G9I4NrxTrfIUOEBdccP2Bj2KB88I//Ag8osRGk
+	 TA7b5P6ekj0JEm4ESOV6Fnz1e9HlIfHFGmEVxTuKvpU70+oulGrOiroldl1TG3T16U
+	 nSCoAUUHyi5uIm8Mz8yU4YNb3AW7TknpEwi834nTqbbCOngeR/+3qu9DFeoqgsqdy3
+	 j6a3SQsu8bOiioNHBD4NabECcpy23pKmI3W9+xFCqO9Vn8Owdvl9+4Hk7gEdDl26x3
+	 7lROaILUL6BdM66dwm6CANw4SkxbYQ4sSm2GqK7TMFQe329K/TMyJ94cGiRVOnfVOc
+	 PqJd/lWNMP57w==
+Received: from mwn22.worldscientex.com (mwn22.novetra.biz [5.255.124.51])
+	by mail2.scicollaborae.com (Postfix) with ESMTPA id 8D608BD735
+	for <lorenz@leutgeb.xyz>; Wed,  4 Nov 2026 00:36:40 +0000 (UTC)
+Message-ID: <d2ff256ba968b337037b5232be4bac06@swift.generated>
+Date: Wed, 04 Nov 2026 04:08:48 +0530
+Subject: Follow-Up: Manuscript Submission =?utf-8?Q?=E2=80=93?= OOAJ
+From: Cane Hoffman <contact@otolaryngologypublishers.com>
+Reply-To: contact@otolaryngologypublishers.com
+To: Lorenz Leutgeb <lorenz@leutgeb.xyz>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1793745528_865d5dd837ff115ef34767e3fed3b263_=_"
+X-EMAIL-ID: 40
+List-Unsubscribe: <mailto:bounce+unsubscribe_6aea62787adeb942979511@otolaryngologypublishers.com>,
+ <https://mwn22.worldscientex.com/email/unsubscribe/6aea62787adeb942979511>
+X-TUID: f/vKc8fdq2Ox
+
+
+--_=_swift_1793745528_865d5dd837ff115ef34767e3fed3b263_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Dear Lorenz Leutgeb=E2=80=8D,
+
+Greetings from the Otolaryngology Open A=
+ccess Journal (OOAJ)!
+
+I hope you are doing well.
+
+We wanted to fol=
+low up on our previous invitation to contribute your
+recent research to O=
+OAJ. We would be delighted to have the opportunity
+to consider your valua=
+ble work for publication.
+
+We welcome research in Otolaryngology, ENT, =
+Rhinology, Otology,
+Neurotology, Laryngology, and Head and Neck Surgery.=
+
+
+You can submit your manuscript through our online submission system.=
+
+[https://mwn22.worldscientex.com/r/67cea71f3474a8be9f54df8c6?ct=3DYTo1On=
+tzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjQwO31zO=
+jU6ImVtYWlsIjtpOjQwO3M6NDoic3RhdCI7czoyMjoiNmFlYTYyNzg3YWRlYjk0Mjk3OTUxMSI7=
+czo0OiJsZWFkIjtzOjY6IjQyNzkzMCI7czo3OiJjaGFubmVsIjthOjE6e3M6NToiZW1haWwiO2k=
+6NDA7fX0%3D&]
+
+We look forward to your response.
+
+Kind regards,
+C=
+ane Hoffman
+
+Unsubscribe to no longer receive emails from us. | Having =
+trouble reading this email? Click here.
+
+--_=_swift_1793745528_865d5dd837ff115ef34767e3fed3b263_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><!DOCTYPE html><!DOCTYPE html><html xmlns=3D"http://www.w3.o=
+rg/1999/xhtml" xmlnsv=3D"urn:schemas-microsoft-com:vml" xmlnso=3D"urn:schem=
+as-microsoft-com:office:office" class=3D" responsejs " style=3D""><head>
+    <title>
+        Follow-Up: Manuscript Submission =E2=80=93 OOAJ
+    </title>
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+" />
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1" />
+    <link href=3D"https://fonts.googleapis.com/css?family=3DOpen+Sans:300,4=
+00,500,700" rel=3D"stylesheet" type=3D"text/css" />
+    <style type=3D"text/css">
+        #outlook a {
+            padding: 0;
+        }
+        .ReadMsgBody {
+            width: 100%;
+        }
+        .ExternalClass {
+            width: 100%;
+        }
+        .ExternalClass * {
+            line-height: 100%;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table,
+        td {
+            border-collapse: collapse;
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+        p {
+            display: block;
+            margin: 13px 0;
+        }
+        @media only screen and (max-width:480px) {
+            @-ms-viewport {
+                width: 320px;
+            }
+            @viewport {
+                width: 320px;
+            }
+        }
+        body {
+            font-family: "Open Sans", Helvetica, Arial, sans-serif !importa=
+nt;
+            font-size:14px;
+            line-height:1.6;
+            text-align:left;
+            color:#414141;
+        }
+        div[data-slot=3D"text"] {
+            font-size:14px !important;
+            line-height:1.6 !important;
+            text-align:left !important;
+            color:#414141 !important;
+            margin-bottom: 10px !important;
+        }
+        div[style=3D"clear:both"] {
+            margin-bottom: 20px !important;
+        }
+        .imagecard {
+            background: #eeeeee !important;
+        }
+        .imagecard-caption {
+            font-size:12px !important;
+            line-height:1.6 !important;
+            text-align:center !important;
+            color:#414141 !important;
+            background: #eeeeee !important;
+            padding: 10px !important;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0 !important;
+            margin-bottom: 10px !important;
+        }
+        .outlook-group-fix { width:100% !important; }
+        @media only screen and (min-width:480px) {
+            .mj-column-per-100 {
+                width: 100% !important;
+            }
+        }
+    </style>
+                                      </head>
+<body style=3D"background-color:#ffffff;" class=3D"ui-sortable">
+    <div data-section-wrapper=3D"1" style=3D"background-color:#ffffff;">
+        <div data-section=3D"1" style=3D"Margin:0px auto;border-radius:4px;=
+max-width:600px;">
+            <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" style=3D"width:100%;border-radius:4px;">
+                <tbody>
+                    <tr>
+                        <td style=3D"direction:ltr;padding:20px 0;text-alig=
+n:center;vertical-align:top;">
+                            <div data-slot-container=3D"1" class=3D"mj-colu=
+mn-per-100 outlook-group-fix ui-sortable" style=3D"font-size:13px;text-alig=
+n:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+                                <table background=3D"#FFFFFF" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%">
+                                    <tbody>
+                                        <tr>
+                                            <td style=3D"background-color:#=
+FFFFFF;vertical-align:top;padding:20px 20px;">
+                                                <table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%">
+                                                    <tbody><tr>
+                                                        <td align=3D"left" =
+style=3D"padding:0;word-break:break-word;">
+                                                            <div data-slot=
+=3D"text" style=3D"font-family:'Open Sans', Helvetica, Arial, sans-serif;fo=
+nt-size:14px;line-height:1.6;text-align:left;color:#414141;" data-param-pad=
+ding-top=3D""><span style=3D"font-size: 14px;"><span style=3D"font-family: =
+Georgia,serif;"><strong>Dear <span class=3D"atwho-inserted" data-atwho-at-q=
+uery=3D"{first" data-fr-verified=3D"true">Lorenz Leutgeb</span>=E2=80=8D,</=
+strong></span></span><br /><br /><span style=3D"font-size: 14px;"><span sty=
+le=3D"font-family: Georgia,serif;">Greetings from the <strong>Otolaryngolog=
+y Open Access Journal (OOAJ)!</strong></span></span><br /><br /><span style=
+=3D"font-size: 14px;"><span style=3D"font-family: Georgia,serif;">I hope yo=
+u are doing well.</span></span><br /><br /><span style=3D"font-size: 14px;"=
+><span style=3D"font-family: Georgia,serif;">We wanted to follow up on our =
+previous invitation to contribute your recent research to <strong>OOAJ</str=
+ong>. We would be delighted to have the opportunity to consider your valuab=
+le work for publication.</span></span><br /><br /><span style=3D"font-size:=
+ 14px;"><span style=3D"font-family: Georgia,serif;">We welcome research in =
+Otolaryngology, ENT, Rhinology, Otology, Neurotology, Laryngology, and Head=
+ and Neck Surgery.</span></span><br /><br /><span style=3D"font-size: 14px;=
+"><span style=3D"font-family: Georgia,serif;">You can submit your manuscrip=
+t through our <a href=3D"https://mwn22.worldscientex.com/r/67cea71f3474a8be=
+9f54df8c6?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZl=
+bnQiO2k6MTtpOjQwO31zOjU6ImVtYWlsIjtpOjQwO3M6NDoic3RhdCI7czoyMjoiNmFlYTYyNzg=
+3YWRlYjk0Mjk3OTUxMSI7czo0OiJsZWFkIjtzOjY6IjQyNzkzMCI7czo3OiJjaGFubmVsIjthOj=
+E6e3M6NToiZW1haWwiO2k6NDA7fX0%3D&"><strong>online submission system.</stron=
+g></a></span></span><br /><br /><span style=3D"font-size: 14px;"><span styl=
+e=3D"font-family: Georgia,serif;">We look forward to your response.</span><=
+/span><br /><br /><span style=3D"font-size: 14px;"><span style=3D"font-fami=
+ly: Georgia,serif;">Kind regards,</span></span><br /><span style=3D"font-si=
+ze: 14px;"><span style=3D"font-family: Georgia,serif;"><strong>Cane Hoffman=
+</strong></span></span></div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody></table>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div data-slot-container=3D"1" class=3D"mj-colu=
+mn-per-100 outlook-group-fix ui-sortable" style=3D"font-size:13px;text-alig=
+n:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+                                <table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"vertical-align:top;" width=3D"1=
+00%">
+                                    <tbody><tr>
+                                        <td align=3D"left" style=3D"padding=
+:20px 20px;word-break:break-word;">
+                                            <div data-slot=3D"text" style=
+=3D"font-family:'Open Sans', Helvetica, Arial, sans-serif!important;font-si=
+ze:12px!important;line-height:1.4!important;text-align:left!important;color=
+:#999999!important;">
+                                                <a href=3D"https://mwn22.wo=
+rldscientex.com/email/unsubscribe/6aea62787adeb942979511">Unsubscribe</a> t=
+o no longer receive emails from us. | <a href=3D"https://mwn22.worldsciente=
+x.com/email/view/6aea62787adeb942979511">Having trouble reading this email?=
+ Click here.</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<img height=3D"1" width=3D"1" src=3D"https://mwn22.worldscientex.com/email/=
+6aea62787adeb942979511.gif" alt=3D"" /></body></html>
+
+--_=_swift_1793745528_865d5dd837ff115ef34767e3fed3b263_=_--
+

@@ -1,0 +1,228 @@
+Return-Path: <ac+bncBDQZHTMMTUJBBGVPUDGQMGQEWPLQLAY@go1001000.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id gF9yNTcZqGkrzAAAePqFYg
+	(envelope-from <ac+bncBDQZHTMMTUJBBGVPUDGQMGQEWPLQLAY@go1001000.com>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 04 Mar 2026 12:36:23 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=go1001000.com header.s=google header.b="Wa/I0r2n";
+	spf=pass (aspmx1.migadu.com: domain of ac+bncBDQZHTMMTUJBBGVPUDGQMGQEWPLQLAY@go1001000.com designates 2607:f8b0:4864:20::848 as permitted sender) smtp.mailfrom=ac+bncBDQZHTMMTUJBBGVPUDGQMGQEWPLQLAY@go1001000.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+ARC-Message-Signature: i=4; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1772624183;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:list-id:
+	 list-help:list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=1n3GDbciXCyPv6zWQpZLOoTx+XC1+VwjSFBR7Fco1Yc=;
+	b=4ndTZj7F9GHigF5ZT1sUUU9mTQu7cpNOcbur1Y1pdm9Q8Dqg+2pcKNchXXaOFCgm45rMd4
+	3E1wasaVuqTosopEKlTPmUw8EbQwwKolpE3PKs4Qpbyj4RXXqZjGZxHQlfPFIoFb0wajW0
+	fvBcwFlPylSKeORAY03roiMtkUGip9Y=
+ARC-Seal: i=4; s=key1; d=falsum.org; t=1772624183; a=rsa-sha256; cv=pass;
+	b=wN2/LSDqpiPNiXVrVb2pGqjCk2fcCIGG5kd64XZ/dDGoIEL2MpFhvZdUvcnwY3CUStbM7q
+	CpTy1T3NMuK9bt9ppgQZ6+dCkYMJHNVtFTBxRI0bFsCVwGZwsxrIpzh84kQqxcOBUJvdPs
+	bH5ZysphgLQBzO62a7aeOBCDcBf+jEI=
+ARC-Authentication-Results: i=4;
+	aspmx1.migadu.com;
+	dkim=pass header.d=go1001000.com header.s=google header.b="Wa/I0r2n";
+	spf=pass (aspmx1.migadu.com: domain of ac+bncBDQZHTMMTUJBBGVPUDGQMGQEWPLQLAY@go1001000.com designates 2607:f8b0:4864:20::848 as permitted sender) smtp.mailfrom=ac+bncBDQZHTMMTUJBBGVPUDGQMGQEWPLQLAY@go1001000.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+Received: from mail-qt1-x848.google.com (mail-qt1-x848.google.com [IPv6:2607:f8b0:4864:20::848])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id C598E97D42
+	for <lorenz.leutgeb@falsum.org>; Wed, 04 Mar 2026 11:36:23 +0000 (UTC)
+Received: by mail-qt1-x848.google.com with SMTP id d75a77b69052e-506b3fb32a1sf2768501cf.0
+        for <lorenz.leutgeb@falsum.org>; Wed, 04 Mar 2026 03:36:23 -0800 (PST)
+ARC-Seal: i=3; a=rsa-sha256; t=1772624180; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=LxazAK2TYoLUAs4Kt8EVedIcOMkzZUNVdXRvNnb+pyOhuS1N2BrkGj4Icxz1zKo1jo
+         NG/ayCk9/i43OCK09UFnldSjJhlMEY70ef9rwz68Fh1OEJLQImDva/sccnlK591XLvNd
+         mNrnO6PmAn+LoEqCF2PQ69UsLa842z2fMrJoJdN/KhyCuivBQHm4UpM9hAPXOoQjnQ8p
+         g27NcLIKFsdNUnJZ1CbSk/0FwSORrRY3nm/NB/1jNVEL6yvNdy7TmPyJR8cpDH33gHzw
+         Ap142DltEP+m/7fYjE0/GYyBpeJy2o+7fiGeE4VJY0XCaUuMMVdKycD/RQN2tyKa089C
+         CSEw==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=1n3GDbciXCyPv6zWQpZLOoTx+XC1+VwjSFBR7Fco1Yc=;
+        fh=LmOjYjhNa5Uji+nX395xdPbSJHoYbqLL+3m4M1CqyMU=;
+        b=L60sfkA+jHAGZjlNXyjzQBhanrhD7aywmA6zRCgiW5d0YpCk4POYHyYxxIFQuzuzcp
+         HOF7OVkBxUiYqTathjea1Lj+PSWtN1sh9JFvk1yKbyk5cdJ4ENDmtMLxIZxu2b4klQVd
+         /rQbujoiQtCpFv9R2UEn7+IcjJo5xWZK07Y6+fFb4+POAdSeE+4WwAOSSHDNJCP2BW9q
+         YDA5eY34IZSNaJIJnYjNp511pnD6r7ai6GeRl90SMPtawqdc8QWxqmicXnIJCCVTDyhG
+         mPQLbYaX6WrW0y5BLe1qcLAn0g3MX3y85PLPE3ylxpYMTFonwpC3QPQle3tGh6U+O9Qm
+         zyBQ==;
+        darn=falsum.org
+ARC-Authentication-Results: i=3; mx.google.com;
+       dkim=pass header.i=@go1001000.com header.s=google header.b=R7tmHkxk;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of info@go1001000.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=info@go1001000.com;
+       dara=neutral header.i=@go1001000.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=go1001000.com; s=google; t=1772624180; x=1773228980; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=1n3GDbciXCyPv6zWQpZLOoTx+XC1+VwjSFBR7Fco1Yc=;
+        b=Wa/I0r2n8a/rfJw76XzQ9brpznX2serXJPZrSCUsUGLv1gZcppTsJNEociUGkBfZ4V
+         fd3c3H8eAEV1C5JtMYRNcMqx6Y/j1tuOkSCIov98ziWQUO24K6Nb+LSyw5XSEwXRqMxa
+         B5kotfL4a6XD6st8Igkg+RPPYVVskFcViM00s=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1772624180; x=1773228980;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender:to:subject
+         :message-id:date:from:mime-version:x-gm-gg:x-beenthere:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=1n3GDbciXCyPv6zWQpZLOoTx+XC1+VwjSFBR7Fco1Yc=;
+        b=a/BzSc017BTZsAm2SZrGGiSkUFSGwYTHsSFObb59N3tMn7bT/tnnb3jSRxkzYFuNY2
+         Z9Ii2KW1Xw6agSSkj36Q3hOCqYFJ5n4i1kazXGt/m1quTqScACGk2Wbi8vdHvhiSZAJe
+         MuuypahbRpm7iDVbkzHh5JQ2zqVV+hQmSjihlC0R5GllsfrQw3RJUoih0+j9Us+aDKoM
+         I0qYLEfSgBmiaz0UcVctr/PsMynjKcQtV1Oau3JLb4Q6NV7r+Nkf3VNZw94WwWfo2N2y
+         Igpz/6PbULQgBFv4Hk8dO50ZLUXSa+3o5MNCx1ra0qg9K2Ow0p3YbS2+coVoJydUb720
+         IuFg==
+X-Forwarded-Encrypted: i=3; AJvYcCVYJ/KzvAvgrkrkpV4HnAY9vBsQbfDED0SCMV6tr/a38ZIvygK43KDXzHUmQq1TCzLvEsCuxajaeL2MJHUUeA==@falsum.org
+X-Gm-Message-State: AOJu0YyzUGiBtxEG+GOfsRO1E+wwak0w6Gdyep7MH7mcE5Jji0epB7Hq
+	jCef2GT+SR15WaUf3JW9dGc5ZkQ6Uz0oUBD8jxyJBSOW5z9Kt/XJlaSt+iO2rGF4MPE=
+X-Received: by 2002:ac8:59cb:0:b0:506:1edb:2cf8 with SMTP id d75a77b69052e-508db241a7cmr19012861cf.8.1772624179154;
+        Wed, 04 Mar 2026 03:36:19 -0800 (PST)
+X-BeenThere: ac@go1001000.com; h="AV1CL+GPRzZ5g5SRj3tGuIwunUnwUvcmzBEGAx03ovycPlSLFg=="
+Received: by 2002:a05:622a:30e:b0:4ed:79e0:cd99 with SMTP id
+ d75a77b69052e-5073bc47536ls141535941cf.0.-pod-prod-06-us; Wed, 04 Mar 2026
+ 03:29:30 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AJvYcCVFLeusKiLXAjWSuncg/Rd7rv/w6qZBqUNiVUHaHrIeMwim+HB0TFYyhj2KFGUeXJTI8Q==@go1001000.com
+X-Received: by 2002:a05:622a:1b87:b0:4f3:5827:c96d with SMTP id d75a77b69052e-508db35a62emr17305771cf.46.1772623770229;
+        Wed, 04 Mar 2026 03:29:30 -0800 (PST)
+X-BeenThere: support@go1001000.com; h="AV1CL+EkMhhHYorxt9gj8gCj+UyHRZ3awwv9IuFRvYGN5UkzMA=="
+Received: by 2002:ad4:596c:0:b0:89a:1a93:3389 with SMTP id 6a1803df08f44-89a1a933702ls9663406d6.2.-pod-prod-06-us;
+ Wed, 04 Mar 2026 03:29:29 -0800 (PST)
+X-Received: by 2002:a05:6102:c8a:b0:5ff:a606:3d0e with SMTP id ada2fe7eead31-5ffaaee6b25mr604444137.23.1772623769085;
+        Wed, 04 Mar 2026 03:29:29 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1772623769; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=gG76BnK24iX/rTQSQDKtlnQ7YctCv70Pm7lOLPBYVFh+TubE6+aRxEhnALooCBl1RU
+         iEhRtf/uF2fMcjfEo+yoty3VME9qclzT4kgbjAvLE5yjnnv2/GXT93bILnjGJGoiDe8b
+         48iPHzDJ8B9KBeeG4k/VvLL6IxwfQQUGr2XL67Qu3YIAR/veSbEY/QJvFcaPKkOptGue
+         VSR5yzlJ7WEhGYiVmlChfFTtJ4cx4cEwZWuZHagdF+mL2WNksFRQ0MHcPNiHXDsmSMOH
+         lofNPRgPPBgZ2HUmKAQQ4DhA8U2X+sfNG8WIimKkGyQ9NYld8/d1d+ZCs90w9Y6GHeOj
+         3NfQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=1n3GDbciXCyPv6zWQpZLOoTx+XC1+VwjSFBR7Fco1Yc=;
+        fh=HvWfG4D7Irn3KxPUbVcseDpHJO+lZ2kSXzXpFuzZuUE=;
+        b=YW1jtdFj1pj5cVR7UvidRBU3uYL3HPo7iYkMBsP6hVt+8N4p/XqUHrSCbUM5PE/JKd
+         QMxnVbqVjYP1ahBstisnYwd1EVFfpr/nOXNQlfEZk5QDZwuBJ6p60eOO5zlxaVOgHX/P
+         ohjmJpDCX19dWi3Eut2jFDzbyQlv74c1laW4SIIbdV6+I4U10PTayOwFJ0QD9sGSCSin
+         EAOK4/TT4TXDmuG+O/9YG7C6oKHkmbho6+xppwEs4YAg7tEXSRjH3+VIIot/uj/ngCw9
+         1S8Sk/hLhXnty7VQXVD3q6qjJOP/6X05pfaAKJA2SfjjObNw6kOEBKr0a4NVPvK2yTbl
+         RVsQ==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@go1001000.com header.s=google header.b=R7tmHkxk;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of info@go1001000.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=info@go1001000.com;
+       dara=neutral header.i=@go1001000.com
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id ada2fe7eead31-5ff1e9f155csor1864302137.9.2026.03.04.03.29.29
+        for <support@go1001000.com>
+        (Google Transport Security);
+        Wed, 04 Mar 2026 03:29:29 -0800 (PST)
+Received-SPF: pass (google.com: domain of info@go1001000.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+ARC-Seal: i=1; a=rsa-sha256; t=1772623768; cv=none;
+        d=google.com; s=arc-20240605;
+        b=is34qwn6oId8Plx8ZwcdVcv/Kai1NfOasx5aUsZk3Gz85yPC+42l+4q6YYMBHvxbqR
+         hToZDsUtnf6AXuSM9KlAb5Ag+rGk9hj4LrGVTWlW2ZA+JmSfKl1XPIlOkLgp/HPnzAo1
+         1k5YOyiHHxTAii23cI06XWXMB/eK39uC2IDz2+4NdmdLuSnIKHWkTLWbLzRGJah52cH9
+         dHVwXiqgdIX34GFHuN2mar3VvCeGR0QInRddmaAbQSMWl7okOi4xfwjbAWwcntwVijGF
+         hwUC47EyiCTurUPZgBUm6MO6U9yNNCmyM0RO+kiueMWpqSHyLu0SyTSZGC7dCh1yzVsf
+         +yhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=1n3GDbciXCyPv6zWQpZLOoTx+XC1+VwjSFBR7Fco1Yc=;
+        fh=HvWfG4D7Irn3KxPUbVcseDpHJO+lZ2kSXzXpFuzZuUE=;
+        b=WU26EsQGEM2nGd3i48DzOBdqNOFQHDO6a93SLE72Tg0mMj3y7PrVe2NfPHYX6XAZhK
+         jUykj2xs2ZRsiMIZXvlV4qNMnZ4FQR6Hrz0JTQ0Cts9ggB+MU3roavvvmr13YZk1hCC/
+         QF/yXlHVPEdLom4EIshcS5saMifafdPheJxaio2Z8KJ/2yzPQGY4oAZneaoDwLED0CpW
+         3qFYrZeQlr4dHhAeOFdeSdYCovinbBpJTj1pozzaRKxMkM6vAlbiIIW7nvCYHhIQsyqG
+         BFjZ1+IlVmtufhRqbW8vNeyE38gnctBoJ538wudhbB/Nt7VrxpVoUWAuAHx1rfLXF6vD
+         Dn6A==;
+        darn=go1001000.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Gm-Gg: ATEYQzycjYvEVQtc5V24U+PvZVH2BwFMSa60a8WIVFWMbqN1XWRIejolxY36muOdL/U
+	2fSbNISlODYygzLHebjIpERX4eWmFJxkVWHxWlBsvF+hfhvNWQ1ZIM87+cfWYupvFftfqONoSVu
+	X5yrmf7Jff60O3HROpNtVzr+SmnJ4rpLIabUE+pCXY4O3HXToamnalByTWDAsLI2cTZbdLtJnvY
+	gyz6MasOCnwDKiCWDeWysE5e/kMmG4eisrSx2evWjjaidZtgmH/ofF6giTvR+kfWL2annuGQVyz
+	n120SZzyoLyHuTvJ4e/mS42dRANVdH+M+knAirLytUTFHg==
+X-Received: by 2002:a05:6102:4406:b0:5ff:2426:94ed with SMTP id
+ ada2fe7eead31-5ffaaf568d0mr675869137.28.1772623768616; Wed, 04 Mar 2026
+ 03:29:28 -0800 (PST)
+MIME-Version: 1.0
+From: Radar_fallen Schutz <info@go1001000.com>
+Date: Wed, 4 Mar 2026 11:29:17 +0000
+X-Gm-Features: AaiRm52QQEPO_Xh2gWOu131_aZB5pbnCo_xRDJkO7fyyhUCm7yf9pyvMwd0L1tQ
+Message-ID: <CAB0k4XCgvpXz6X7aO_JZVywJeb9Z5rxX0fOYtJcGwTqMKjaunQ@mail.gmail.com>
+Subject: ~"360 Grad Radarerkennung bis zu 500 Meter".
+To: support@go1001000.com
+Content-Type: multipart/alternative; boundary="0000000000000c8f0a064c31224a"
+X-Original-Sender: info@go1001000.com
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@go1001000.com header.s=google header.b=R7tmHkxk;       arc=pass
+ (i=1);       spf=pass (google.com: domain of info@go1001000.com designates
+ 209.85.220.41 as permitted sender) smtp.mailfrom=info@go1001000.com;
+       dara=neutral header.i=@go1001000.com
+Precedence: list
+Mailing-list: list ac@go1001000.com; contact ac+owners@go1001000.com
+List-ID: <ac.go1001000.com>
+X-Google-Group-Id: 869364343158
+List-Post: <https://groups.google.com/a/go1001000.com/group/ac/post>, <mailto:ac@go1001000.com>
+List-Help: <https://support.google.com/a/go1001000.com/bin/topic.py?topic=25838>,
+ <mailto:ac+help@go1001000.com>
+List-Archive: <https://groups.google.com/a/go1001000.com/group/ac/>
+List-Subscribe: <https://groups.google.com/a/go1001000.com/group/support/subscribe>,
+ <mailto:support+subscribe@go1001000.com>
+List-Unsubscribe: <mailto:googlegroups-manage+869364343158+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/go1001000.com/group/ac/subscribe>
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 0.08
+X-Spam-Score: 0.08
+X-Migadu-Queue-Id: C598E97D42
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: DC5Z9d6Z8eX2
+
+--0000000000000c8f0a064c31224a
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+ *Erkennt alle Radarb=C3=A4nder X K Ka und KI*
+<https://www.go1001000.com/invidia14/*>
+
+<https://www.go1001000.com/inviidiaa15/*>
+
+--0000000000000c8f0a064c31224a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><h2>
+    <a target=3D"_blank" rel=3D"noopener noreferrer" href=3D"https://www.go=
+1001000.com/invidia14/*"><span style=3D"color:#37474f"><i><strong>Erkennt a=
+lle Radarb=C3=A4nder X K Ka und KI</strong></i></span></a>
+</h2>
+<p>
+    <a target=3D"_blank" rel=3D"noopener noreferrer" href=3D"https://www.go=
+1001000.com/inviidiaa15/*"><img src=3D"https://blogger.googleusercontent.co=
+m/img/b/R29vZ2xl/AVvXsEhmWGFplQr55g_9fJge1v-2nwsMv6i16vnIMq949kLeEQrEuM-hLB=
+Np2u95IsgiqlclDyU1xGuvua307cpARytJ0Y89pwhodEfkttE_4-AlijybF0hRjx0pKC4i6GXIl=
+GV3KlmT374_y_ehrwddNEpVldzKuTPe9bt6f_Gd9s5nncHSZor5d3KCp_DQs5gS/s2468/2dd95=
+64dfrrr.jpg" width=3D"634" height=3D"2468"></a>
+</p><br></div>
+
+--0000000000000c8f0a064c31224a--

@@ -1,0 +1,412 @@
+Return-Path: <by+bncBCXKB5HQSMERBGMSSDHAMGQEI4BRWRI@yinoce.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id IGDRMBsKxGkytAAAePqFYg
+	(envelope-from <by+bncBCXKB5HQSMERBGMSSDHAMGQEI4BRWRI@yinoce.com>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 25 Mar 2026 17:15:23 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=yinoce.com header.s=google header.b=LVtSwpa6;
+	spf=pass (aspmx1.migadu.com: domain of by+bncBCXKB5HQSMERBGMSSDHAMGQEI4BRWRI@yinoce.com designates 2607:f8b0:4864:20::447 as permitted sender) smtp.mailfrom=by+bncBCXKB5HQSMERBGMSSDHAMGQEI4BRWRI@yinoce.com;
+	dmarc=fail reason="SPF not aligned (relaxed), DKIM not aligned (relaxed)" header.from=dubichem.com (policy=none);
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1774455323; a=rsa-sha256; cv=pass;
+	b=EL02KjJzmpOsfS3nsQPN2rBVoKagwHwOItIHKzTbNJb2fJaQLEDFGO36R4VkWgvsJoN7nx
+	Hza4UsWaAGrwPw7YyHIGXGmciC9mqO0KIngzaIoGaV/oE7rmbf8Hv18fAg2p6XegCrxqO+
+	MMOvsPBvzVlZZFd3zMaW82QMhCEMMFg=
+ARC-Authentication-Results: i=3;
+	aspmx1.migadu.com;
+	dkim=pass header.d=yinoce.com header.s=google header.b=LVtSwpa6;
+	spf=pass (aspmx1.migadu.com: domain of by+bncBCXKB5HQSMERBGMSSDHAMGQEI4BRWRI@yinoce.com designates 2607:f8b0:4864:20::447 as permitted sender) smtp.mailfrom=by+bncBCXKB5HQSMERBGMSSDHAMGQEI4BRWRI@yinoce.com;
+	dmarc=fail reason="SPF not aligned (relaxed), DKIM not aligned (relaxed)" header.from=dubichem.com (policy=none);
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1774455323;
+	h=from:from:sender:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-help:list-unsubscribe:
+	 list-subscribe:list-post:dkim-signature;
+	bh=fv8eui3F5+UBK5BUCt0T3U+tOSoqbD98SG1N2FvjkUA=;
+	b=HD1CKDYPo4WW2IO6UOdEYC6lFQTTysZZD22OUprlEQCvTiVuQidI0DwOrUwYEH+PGu3J2o
+	SHRUlNOfgXakyu18I+9SloRjO7qdQiCKHw/V/rgmA8BbZ7H9nuyeOpVMEsDCs1Kx61k8yX
+	2/5Gb7R7rt5XT2LIBsokVULHhYFuRL0=
+Received: from mail-pf1-x447.google.com (mail-pf1-x447.google.com [IPv6:2607:f8b0:4864:20::447])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 6D48E91BBE
+	for <lorenz.leutgeb@falsum.org>; Wed, 25 Mar 2026 16:15:23 +0000 (UTC)
+Received: by mail-pf1-x447.google.com with SMTP id d2e1a72fcca58-82a6c70f1f8sf50416b3a.0
+        for <lorenz.leutgeb@falsum.org>; Wed, 25 Mar 2026 09:15:23 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1774455308; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=WyW+a9HOuRN+T1aXGdX7KvWc97iauKWBvQx0ek6CDIm6matEvTQV+pz7C1UobicDBl
+         i3ReB4lJoZLCiWfiGWbVeVKmVpuJ2t4khAlmRqC4rgchJIzULLeiqou8x2Tldc5UigeL
+         fJQiRvjR/g7mCrOEOj37lIejL5smxmep+DNMBEBMQS7m7IMg+INmyhL7krNNEfW/2lhQ
+         UEJN8FrpMrPSYLK9Lf6vav7vk3/fXyPljvUd/eicL9OxAwfj0QzVdxk9sciank1ygYdx
+         zj3toL85/PuTkOu7xJ7AASPCVp/1M5me2bLzgOrR2ebxKXg2Ya3rRF8woTr869sA3fhd
+         ky3w==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:date:message-id:subject:to:from:precedence
+         :mime-version:sender:dkim-signature;
+        bh=fv8eui3F5+UBK5BUCt0T3U+tOSoqbD98SG1N2FvjkUA=;
+        fh=59LvjRiIffJDoIY43CoZNAY2usYhHJ8GYjTm809sxg0=;
+        b=PXfEtNFMBxSD0+KnwfsdKjJdXZozrorWfVGeHKYfwS9RUt3DF7maM8RrsckSB7uR5X
+         VHNv5FliZ0PzjH5B/EPEBU9vQCdod40L4IMvH/AZLmbmiMZCo39UQv1LGngaG63TGx/F
+         haCP8cXb4Z1NLKFR40zTOWsS8MyIeLWEeds3JRyNib54xV9oxT2XZw9aLBdmKv+eln4B
+         JCJN5z3qBHbGNRqGt9Gz4FNiN59kdhUPtsZmPyGnCBG2HtuXdBM5UrTpFsF/5GSrbH1f
+         XbEEO5lYiYFYbx+inmiLgiDbMabWAzIKG7hF4B9chpG7TAQXqPkyGnhvxOyCVQRvYGuX
+         Vg8w==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@dubichem.com header.s=default header.b=YdFF+UZ0;
+       spf=none (google.com: mail@dubichem.com does not designate permitted sender hosts) smtp.mailfrom=mail@dubichem.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=dubichem.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=yinoce.com; s=google; t=1774455308; x=1775060108; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:x-original-authentication-results
+         :x-original-sender:date:message-id:subject:to:from:precedence
+         :mime-version:sender:from:to:cc:subject:date:message-id:reply-to;
+        bh=fv8eui3F5+UBK5BUCt0T3U+tOSoqbD98SG1N2FvjkUA=;
+        b=LVtSwpa67Z5IQQ9XaBqox3907bMghiooIsAFfTk89N6BHjNQGVNZKGqqoxAYsGeNpy
+         SgdN7QfhEyI0ZGY9Q+oHXzSR5+lR6t2HJOw/9YO4owchOshxZYLyyBGu7g3xOxqznDA3
+         Wt3FZe5rYZanqINNnPLbWSjFVRfBvocpyzPqg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1774455308; x=1775060108;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list
+         :x-original-authentication-results:x-original-sender:date:message-id
+         :subject:to:from:precedence:mime-version:x-beenthere:x-beenthere
+         :x-gm-message-state:sender:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=fv8eui3F5+UBK5BUCt0T3U+tOSoqbD98SG1N2FvjkUA=;
+        b=ii57gsLO6JdGyAriyoLapcyz0SB2bfIgZj4J3a6u0tTWt37Cb/6MxqwigZuCa7axfK
+         V2P0oicT8AvmXb/4dZF7LsVsDkhw2mZY4cF81nKQocjynJD5pAYjsOf5GqDJZ4Hu0ASJ
+         I5RjY9Y+xj9OU948Wtohb9ECwGluU3LGbORhXLFRuJ9PBkmWpwWj3zJgEkB3pTX9IV0r
+         jKJp/vIOw44+sLV6peb4GjoSY4tctDuGa/nmVOp0Yk2qgYC8i6HSBDVyRQvX38tBMkqY
+         AOBNIe1xUwitIeT20a4w0O4xJfEoUPiclH5GYydWvcn27Hz08i7wGVYu85JH0MCAXJEA
+         jwrA==
+Sender: by@yinoce.com
+X-Forwarded-Encrypted: i=2; AJvYcCV0bt9a1teOVcAEQwjWmIBhlQDYxLorCjZrSiay+80uIEROdyfcCuIv3i3z+5CmhKhXPTNHIQK7PBGEPwABkQ==@falsum.org
+X-Gm-Message-State: AOJu0YwZJmdictklyy4CQjR3O3DSB14p2j9zFt85bSSECWGv+0niBdnM
+	F9uv0KonLcREmktA38FwRSMXHNHvxiRtXxNyicsi5NEg/IzNeqv9jjloykqH/+yxK4w=
+X-Received: by 2002:a05:7022:ba6:b0:128:d4be:7428 with SMTP id a92af1059eb24-12a96ed3687mr2282373c88.19.1774455307956;
+        Wed, 25 Mar 2026 09:15:07 -0700 (PDT)
+X-BeenThere: by@yinoce.com; h="AV1CL+FTEoru5xwFnfBqNbBtQubiR7UdGvYC/3wMOKnIIdMk0A=="
+Received: by 2002:a05:7022:3a84:b0:128:da25:eb74 with SMTP id
+ a92af1059eb24-12a68da5b39ls1932080c88.3.-pod-prod-02-us; Wed, 25 Mar 2026
+ 09:11:05 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AJvYcCX32hUXlARgJl9UncXGQTnGrlruQ2ld/xkDQ4G92PwWRZdZQ/LfmTndmzSMjRuQUtGsiA==@yinoce.com
+X-Received: by 2002:a05:7022:e1a:b0:128:d87b:8e7c with SMTP id a92af1059eb24-12a96e489f6mr2488945c88.7.1774455064850;
+        Wed, 25 Mar 2026 09:11:04 -0700 (PDT)
+X-BeenThere: ethtg@yinoce.com; h="AV1CL+EdN4FUL6F2VfNmueWdzZng+zDXlrGzzZh/zf7HEux4xQ=="
+Received: by 2002:a05:7022:124:b0:128:ee51:a0b4 with SMTP id
+ a92af1059eb24-12a68ce955els2898277c88.1.-pod-prod-02-us; Wed, 25 Mar 2026
+ 09:11:03 -0700 (PDT)
+X-Received: by 2002:a05:7022:523:b0:11a:61ef:7949 with SMTP id a92af1059eb24-12a96e48d24mr2060953c88.9.1774455063302;
+        Wed, 25 Mar 2026 09:11:03 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1774455063; cv=none;
+        d=google.com; s=arc-20240605;
+        b=agZtO97hY5sx2s/Fg7iPAS4HAars+/egU2mokAc665l7RycXmThgGdE4eP6U86MjBx
+         u8YqYOidj3irfc/lCgF5cnlISMVufvaBRjtArdMgZjEAA5hcP3OVpd+I8vL8Uo3ZsJTP
+         O/m3UnPmiyPJssXnG6Tr2/ORnnexVPWWo39zNMBzuJnvUGwI5L4RZVYpYRvxfQEZvg5U
+         eDjSrtXIg1q/X2bPQ25dMtPtAVogqAeujYJR5l/WyTud0s0o4QxjyE86k6fYTe065pEP
+         1VNrH9y//ppts2t669cjcDVjXDMJK5ng+rJNVASUVt+ocII05KydpAiIDR4kOejUJuqa
+         Ii3Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=date:message-id:subject:to:from:precedence:mime-version
+         :dkim-signature;
+        bh=fv8eui3F5+UBK5BUCt0T3U+tOSoqbD98SG1N2FvjkUA=;
+        fh=zgi2OH7TQcePX3nB1fsgBSEXSK1grKiaSCg32j47Tdw=;
+        b=Pe0cVy4MSKbaCY9Z3Vr1lmr60UD5CsOoBgZVU6m/d4YHoec3NE0G6AgoWA/aSDdz06
+         z0jvWE7XeaTpFwo9dY8e8ei9JEmzEnbeB+IWyv6/laRukF5Sy60RFdu4qpPO9BNWFGXs
+         N7DFAEiGHdVvZfc0mDyaIvgNMiH+Nm+bwPc3B80HfD7FY44yVjBJRPedAZgZoQ9jo9mW
+         mEy2etotQlfmO2TIsl+KkU655QYGtlc5w3kGZvotFhtAiLAoVRm1rvpwAcJZBjqO2g+R
+         Wuca4giqmlRaQDlKob6DHZHt1IxXQV6FrtbGxIcI9Tj5QTUpLziTYuf3qrqKxJqgLqVW
+         MVQg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@dubichem.com header.s=default header.b=YdFF+UZ0;
+       spf=none (google.com: mail@dubichem.com does not designate permitted sender hosts) smtp.mailfrom=mail@dubichem.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=dubichem.com
+Received: from server.thv.npv.mybluehostin.me (server.thv.npv.mybluehostin.me. [162.240.235.99])
+        by mx.google.com with ESMTPS id 5a478bee46e88-2c16ee60cacsi182939eec.79.2026.03.25.09.11.02
+        for <ethtg@yinoce.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 25 Mar 2026 09:11:02 -0700 (PDT)
+Received-SPF: none (google.com: mail@dubichem.com does not designate permitted sender hosts) client-ip=162.240.235.99;
+Received: from dubichem by server.thv.npv.mybluehostin.me with local (Exim 4.95)
+	(envelope-from <mail@dubichem.com>)
+	id 1w5Qov-0008Dj-TD
+	for ethtg@yinoce.com;
+	Wed, 25 Mar 2026 10:11:01 -0600
+Mime-Version: 1.0
+Content-Type: text/plain
+X-Boxtrapper: HVnu_rsyiqHqBOvPUN6hZ2pMW0_65pPt
+X-Autorespond: HVnu_rsyiqHqBOvPUN6hZ2pMW0_65pPt
+Precedence: list
+X-Precedence: auto_reply
+From: "DUBIchem.com MAIL" <mail@dubichem.com>
+To: ethtg@yinoce.com
+Subject: Re: Request to mailing list "Security" rejected
+Message-Id: <E1w5Qov-0008Dj-TD@server.thv.npv.mybluehostin.me>
+Date: Wed, 25 Mar 2026 10:11:01 -0600
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - server.thv.npv.mybluehostin.me
+X-AntiAbuse: Original Domain - yinoce.com
+X-AntiAbuse: Originator/Caller UID/GID - [1006 981] / [47 12]
+X-AntiAbuse: Sender Address Domain - dubichem.com
+X-Get-Message-Sender-Via: server.thv.npv.mybluehostin.me: authenticated_id: dubichem/from_h
+X-Authenticated-Sender: server.thv.npv.mybluehostin.me: mail@dubichem.com
+X-Source: 
+X-Source-Args: /usr/local/cpanel/bin/boxtrapper mail@dubichem.com /home/dubichem
+X-Source-Dir: /home/dubichem
+X-Original-Sender: mail@dubichem.com
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@dubichem.com header.s=default header.b=YdFF+UZ0;       spf=none
+ (google.com: mail@dubichem.com does not designate permitted sender hosts)
+ smtp.mailfrom=mail@dubichem.com;       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=dubichem.com
+Mailing-list: list by@yinoce.com; contact by+owners@yinoce.com
+List-ID: <by.yinoce.com>
+X-Google-Group-Id: 542533473520
+List-Post: <https://groups.google.com/a/yinoce.com/group/by/post>, <mailto:by@yinoce.com>
+List-Help: <https://support.google.com/a/yinoce.com/bin/topic.py?topic=25838>, <mailto:by+help@yinoce.com>
+List-Archive: <https://groups.google.com/a/yinoce.com/group/by/>
+List-Subscribe: <https://groups.google.com/a/yinoce.com/group/ethtg/subscribe>,
+ <mailto:ethtg+subscribe@yinoce.com>
+List-Unsubscribe: <mailto:googlegroups-manage+542533473520+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/yinoce.com/group/by/subscribe>
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 10.61
+X-Spam-Score: 10.61
+X-Migadu-Queue-Id: 6D48E91BBE
+X-TUID: /pc1T0wvZJar
+
+The user mail@dubichem.com does not accept mail from your address.
+Our upgraded software has received your recent messages and they have been restricted. If you believe this is due to a system error, please contact our IT Department via WhatsApp at 00971 561081115 for assistance and rectification.
+
+Thank you for your understanding.
+
+Sincerely,
+IT Dept.
+DUBI Chem Marine International
+WhatsApp 00971 56108115
+
+The headers of the message sent from your address are shown below:
+
+From hf+bncBCN67NM47YFBBDMRSDHAMGQEQV4RZIY@yinoce.com Wed Mar 25 10:11:01 2026
+Received: from mail-wr1-f69.google.com ([209.85.221.69]:52309)
+	by server.thv.npv.mybluehostin.me with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.95)
+	(envelope-from <hf+bncBCN67NM47YFBBDMRSDHAMGQEQV4RZIY@yinoce.com>)
+	id 1w5Qou-0008D4-97
+	for mail@dubichem.com;
+	Wed, 25 Mar 2026 10:11:01 -0600
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-43b46b2b161sf5726249f8f.0
+        for <mail@dubichem.com>; Wed, 25 Mar 2026 09:10:40 -0700 (PDT)
+ARC-Seal: i=3; a=rsa-sha256; t=1774455018; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=kP2XuTgG4zEd2rXp1Pj0PjAKtIFuHiCTUCFn5NiMYZYjn5cbEwcl3tM7THUZz1wToL
+         DebfGhc+1VTTrNeHvTG4w1YnBKZQ4ujGVZVnVe2eCSgotLrdH9w8xeBXoNASMYfeD4Qx
+         /ND35iHt+uJorfiAPKTCkucFAS8+x+3BRZ2DJJcWPHTlMvo4DJGETSqsOGCA8izgcGc0
+         7pwFoxTPgrBiGSP5oo/qLjUSjsg1VunafgQLr+fFrDxTS7hSn7MQebI9j1fzStiAHMuE
+         +mnWwy+ORE19o0nt4RQe9cng7ZiIB3ea/duqkE0vUH0dzNX4XsqoCWpCDBJqJTMrbMQn
+         v2ow==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-archive:list-post:mailing-list:reply-to:list-unsubscribe
+         :list-subscribe:list-owner:list-help:list-id:precedence:date
+         :message-id:to:from:subject:content-transfer-encoding:mime-version
+         :dkim-signature;
+        bh=Zs4IYvoiaevACVtCGcyjGLKugHHaDgMnqiCjbydYgWg=;
+        fh=uSbm/5LrGI/iA8rPzD4+7mh+MsCUTXCVBNpFNVtmMoc=;
+        b=KtjqSMYvZhcoiDKFgeUE/ca7lAyZpdzUYH4eY+u0Ral38AAHCXMlq4k5f46jP67gb1
+         sUorb39h3LoPCxaDQlrlnUhFDj/6WqZDVb0AWoPgTe5NE+gG2tW+Hcyfl19nMNpUP7a+
+         uw2PTOuPMhKHPP8M7agiw9AGD1VOF6In3A/b1gbqFjPGUX4pZlUs6BTWAy1GQZOfCJiS
+         TC6YHaE0jLgBXyhSp5cESFWVswjiEx5xJ6FZzBZIibsZ17Vu2D5vRhL1GDE2o8/yvKyJ
+         vYaHXXKbOBmlFCTh8Mtk3tZ1ZNv0FIFwLNcbFhxq2N7C2CVNi5QU/DY8ReYoMu1UuL9x
+         RIIg==;
+        darn=dubichem.com
+ARC-Authentication-Results: i=3; mx.google.com;
+       dkim=pass header.i=@coreboot.org header.s=dkim header.b=AfiaEga1;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of security-bounces@coreboot.org designates 78.46.105.101 as permitted sender) smtp.mailfrom=security-bounces@coreboot.org;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=coreboot.org
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=yinoce.com; s=google; t=1774455018; x=1775059818; darn=dubichem.com;
+        h=list-archive:list-post:mailing-list:reply-to
+         :x-original-authentication-results:x-original-sender
+         :list-unsubscribe:list-subscribe:list-owner:list-help:list-id
+         :precedence:date:message-id:to:from:subject
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=Zs4IYvoiaevACVtCGcyjGLKugHHaDgMnqiCjbydYgWg=;
+        b=Pz6GDF4b5pBxsbznjfIrczPYxrfE/5861mpC7Ykr+Y6IgBheCumNQh822GCATIroyQ
+         EX/+FXXIOY8tuW8cjepeXqrFDX/vFKClKQ3jnch0qJUhjS5QgSTfwLX6+ZvGiDZQtRNP
+         /e9/FjroIMODvotAj5LMT+izuKGo2CrX7kTmM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1774455018; x=1775059818;
+        h=list-archive:list-post:x-spam-checked-in-group:mailing-list
+         :reply-to:x-original-authentication-results:x-original-sender
+         :list-unsubscribe:list-subscribe:list-owner:list-help:list-id
+         :precedence:date:message-id:to:from:subject
+         :content-transfer-encoding:mime-version:x-beenthere:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=Zs4IYvoiaevACVtCGcyjGLKugHHaDgMnqiCjbydYgWg=;
+        b=GT8elgFzU2FOURS+txZi+MzMJoPEzfwleqect+yytbnmIqsvTA93gZ/3r/Dijv9vBi
+         5NTnZ10Lvth7SZJ+2JfxsLwOltnnWL63G1LpNRFiPwWMnBLrDl+D/Wvl4e9JhwCoE+gF
+         4q8dAdA0t0iyUn9j78V/AaXfoTu6utwe6PhP8/HyxPrIcamWl/nlib4zq1IQRVpkuTJb
+         MhbJLc7ZvNdjJImCJoS09RcahzXFL4wgUQeppc3/G9x0JQf54HsWIBVqjFIkAb/6UTmM
+         LxAayuhKmmBSnzMMGDsLz5J01fca6wuJTtLELzTKpLarENcu7/TtKrKlER9OOWgLShoZ
+         5gEg==
+X-Forwarded-Encrypted: i=3; AJvYcCXOfKPwvLacjrm/hX6hUm8Uj4EO98VyrHF/h89R5R0CHv8RSsLhCCl7pEcuAFmEQjnBwh3h@dubichem.com
+X-Gm-Message-State: AOJu0YyIYoQAclHLNOdI6e5UIio7j5dY85m+hgHRs9SJRd7g9G21UpWo
+	W5nULNjEhKzL4eJETvR/4TS+cNfBQjqU8bxIso3Z75dh8Rof9tacdWhY5vATV4tpAQI=
+X-Received: by 2002:a5d:64e6:0:b0:43b:4ae5:d7c8 with SMTP id ffacd0b85a97d-43b8899530fmr5825171f8f.2.1774455017022;
+        Wed, 25 Mar 2026 09:10:17 -0700 (PDT)
+X-BeenThere: hf@yinoce.com; h="AYAyTiJ+dNF/lJJX5gxUOskEOZHQftv7O41+PgEWDjKhy6vC2w=="
+Received: by 2002:a05:6000:1a88:b0:43b:857a:bb4 with SMTP id
+ ffacd0b85a97d-43b857a0d0els1499737f8f.0.-pod-prod-05-eu; Wed, 25 Mar 2026
+ 09:08:45 -0700 (PDT)
+X-Forwarded-Encrypted: i=3; AJvYcCWxcx7O1Ypgyx5Bl+iPC0BQVLO8w2kWhDP6l8tRg9pqcxPNuIDcdWr+XWOXP6ZJSRceFQ==@yinoce.com
+X-Received: by 2002:a05:6000:400e:b0:43b:86aa:8ece with SMTP id ffacd0b85a97d-43b88a367bdmr6163818f8f.50.1774454924992;
+        Wed, 25 Mar 2026 09:08:44 -0700 (PDT)
+X-BeenThere: ethtg@yinoce.com; h="AYAyTiKOjBs6VvD86LHWWo1uq8JTD0UWRLoUboAvycGjMbNtyA=="
+Received: by 2002:a05:6000:1a88:b0:43b:857a:bb4 with SMTP id
+ ffacd0b85a97d-43b857a0d0els1499707f8f.0.-pod-prod-05-eu; Wed, 25 Mar 2026
+ 09:08:43 -0700 (PDT)
+X-Received: by 2002:a05:6000:2084:b0:439:c279:32e9 with SMTP id ffacd0b85a97d-43b88a1ace9mr6344758f8f.39.1774454923401;
+        Wed, 25 Mar 2026 09:08:43 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1774454923; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=e1pgD0JEMVtef/r/IqOgXwgJbdKCrU3reFx39EsF42A1Pu5MXWSOJqL+V5bAc5+Tsb
+         8VbdF+v7c4vE8NLmUftJs5KBtTFxnhSPANYcuqllKYsb97+s+I4ihcN9QFAktj7CPKoP
+         6yEd54kOZS5FAsWS0rTfZXpbgs1iuhnvdnDO5KGYZp4Fk7eu2ckDUjG4U9EmKv9Zl7Mj
+         CWnb2k90lR/NnrUa3T+XZMp+OVgBu7usxxLQG5RWWNnm1KMhlaLA0PltRrz9YMU6cTPf
+         valEco+BlXqZEVY3j+gDj7tcwSDlzY71FbDvuLbolWnv3KeBcx/0JXZFJKqZBIJ7LzQJ
+         45/A==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-owner:list-help:list-id
+         :precedence:date:message-id:to:from:subject
+         :content-transfer-encoding:mime-version:dkim-signature;
+        bh=Zs4IYvoiaevACVtCGcyjGLKugHHaDgMnqiCjbydYgWg=;
+        fh=zgi2OH7TQcePX3nB1fsgBSEXSK1grKiaSCg32j47Tdw=;
+        b=LZxnoQBMVObjLl0XErQ2A4oW6a+mcqpqt4HTFbENgx39XfikgOEny14SYBnYpouq3Y
+         vQc19ELE2MS0zqDo0tOD03sA901bX/pSz2OtUKvVEP1atrtzzZN8eyMyVK51XcV3waPw
+         cn1l8RszsCazLd+0El8iUUbxQqHmtHjX7NKsQf0IIm87/MDhZR3Ywh74+ojHdsegI4gK
+         oULFx6lhk2cy6Fzcz4Y/sxF3xtcaYuNmSpfGiiRFEntuNvHao09WN0/l1/kYVx2lD6Xe
+         llglnFa3TJFJplY6XYeHFBNmYC0F4/L8/Qhy5AIOWg5TJXRpdyEMseJM9o2aUVtjXTd4
+         v80A==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@coreboot.org header.s=dkim header.b=AfiaEga1;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of security-bounces@coreboot.org designates 78.46.105.101 as permitted sender) smtp.mailfrom=security-bounces@coreboot.org;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=coreboot.org
+Received: from coreboot.org (mail.coreboot.org. [78.46.105.101])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-43b919f964esi531306f8f.330.2026.03.25.09.08.43
+        for <ethtg@yinoce.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-CHACHA20-POLY1305 bits=256/256);
+        Wed, 25 Mar 2026 09:08:43 -0700 (PDT)
+Received-SPF: pass (google.com: domain of security-bounces@coreboot.org designates 78.46.105.101 as permitted sender) client-ip=78.46.105.101;
+Received: from authenticated-user (PRIMARY_HOSTNAME [PUBLIC_IP])
+	by coreboot.org (Postfix) with ESMTPA id 2A2FC503545
+	for <ethtg@yinoce.com>; Wed, 25 Mar 2026 16:08:43 +0000 (UTC)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Subject: Request to mailing list "Security" rejected
+From: security-bounces via cjyujhc <ethtg@yinoce.com>
+To: ethtg@yinoce.com
+Message-ID: <177445492001.39.9752175042936699615@44258cc7eeba>
+Date: Wed, 25 Mar 2026 16:08:40 +0000
+Precedence: list
+X-Mailman-Version: 3.3.11b1
+List-Id: <hf.yinoce.com>
+List-Help: <https://support.google.com/a/yinoce.com/bin/topic.py?topic=25838>, <mailto:hf+help@yinoce.com>
+List-Owner: <mailto:security-owner@coreboot.org>
+List-Subscribe: <https://groups.google.com/a/yinoce.com/group/ethtg/subscribe>,
+ <mailto:ethtg+subscribe@yinoce.com>
+List-Unsubscribe: <mailto:googlegroups-manage+699734255193+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/yinoce.com/group/hf/subscribe>
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=coreboot.org;
+	s=dkim; t=1774454923; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:list-id:list-owner:list-unsubscribe:list-subscribe;
+	bh=Zs4IYvoiaevACVtCGcyjGLKugHHaDgMnqiCjbydYgWg=;
+	b=fK2jkZslhWWyr7e+8VP+aLeUwS2hp9THf9W2xpbRTTD/UdotiFQOOIQ85Z/DoshRz9zEmr
+	FHEubHF4vEepmdBqV1f/hcmoR4V/RD2YAqG9R0sZPc5MJPSy3ZjTm6eP8uf2cFJrGE7Yif
+	cTVsybpCyfV3/vMYT15Hl6j4AVERVXE=
+ARC-Seal: i=1; s=dkim; d=coreboot.org; t=1774454923; a=rsa-sha256;
+	cv=none;
+	b=XqdYcdvq8GTOdbPWj6/vKHjsAA2Jh+DGUEjqmo93xoUdi2w7Y/z34PEQjZ0/NA0nZVV1i3MXNg2HTLu7TmrFw2cOl7RV3YzRzSSMwsPuDA09pWKTKqBVs2HTGTUL+Kw9iflTvPISbZPMnEoJOC5TyEurosLRmF9sym8tBKQZwl4=
+ARC-Authentication-Results: i=1; coreboot.org;
+	auth=pass smtp.auth=mailman@coreboot.org smtp.mailfrom=security-bounces@coreboot.org
+X-Spamd-Bar: /
+X-Original-Sender: security-bounces@coreboot.org
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@coreboot.org header.s=dkim header.b=AfiaEga1;       arc=pass (i=1);
+       spf=pass (google.com: domain of security-bounces@coreboot.org
+ designates 78.46.105.101 as permitted sender) smtp.mailfrom=security-bounces@coreboot.org;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=coreboot.org
+X-Original-From: security-bounces@coreboot.org
+Reply-To: security-bounces@coreboot.org
+Mailing-list: list hf@yinoce.com; contact hf+owners@yinoce.com
+X-Spam-Checked-In-Group: ethtg@yinoce.com
+X-Google-Group-Id: 699734255193
+List-Post: <https://groups.google.com/a/yinoce.com/group/hf/post>, <mailto:hf@yinoce.com>
+List-Archive: <https://groups.google.com/a/yinoce.com/group/hf/>
+X-Spam-Status: No, score=2.5
+X-Spam-Score: 25
+X-Spam-Bar: ++
+X-Ham-Report: Spam detection software, running on the system "server.thv.npv.mybluehostin.me",
+ has NOT identified this incoming email as spam.  The original
+ message has been attached to this so you can view it or label
+ similar future email.  If you have any questions, see
+ root\@localhost for details.
+ Content preview:  Your request to the security@coreboot.org mailing list Posting
+    of your message titled "Re: Ein smarterer Ansatz zur Gewichtsreduktion mit
+    Mounjaslim" has been rejected by the list moderator. The moderator gave the
+    following reason for rejecting your request: 
+ Content analysis details:   (2.5 points, 4.0 required)
+  pts rule name              description
+ ---- ---------------------- --------------------------------------------------
+  1.9 URIBL_ABUSE_SURBL      Contains an URL listed in the ABUSE SURBL
+                             blocklist
+                             [URIs: yinoce.com]
+  0.0 URIBL_BLOCKED          ADMINISTRATOR NOTICE: The query to URIBL was
+                             blocked.  See
+                             http://wiki.apache.org/spamassassin/DnsBlocklists#dnsbl-block
+                              for more information.
+                             [URIs: yinoce.com]
+  0.8 RCVD_IN_VALIDITY_RPBL_BLOCKED RBL: ADMINISTRATOR NOTICE: The
+                             query to Validity was blocked.  See
+                             https://knowledge.validity.com/hc/en-us/articles/20961730681243
+                              for more information.
+                             [209.85.221.69 listed in bl.score.senderscore.com]
+  0.9 RCVD_IN_VALIDITY_SAFE_BLOCKED RBL: ADMINISTRATOR NOTICE: The
+                             query to Validity was blocked.  See
+                             https://knowledge.validity.com/hc/en-us/articles/20961730681243
+                              for more information.
+                             [209.85.221.69 listed in sa-accredit.habeas.com]
+ -0.0 SPF_PASS               SPF: sender matches SPF record
+ -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
+                             envelope-from domain
+ -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
+  0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily
+                             valid
+ -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from
+                             author's domain
+  0.0 UNPARSEABLE_RELAY      Informational: message has unparseable relay
+                             lines
+ -1.0 MAILING_LIST_MULTI     Multiple indicators imply a widely-seen list
+                             manager
+X-Spam-Flag: NO
+

@@ -1,0 +1,403 @@
+Return-Path: <Zoran.Vukadinovic@hac.hr>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id wHidLqa5wGonIAAAePqFYg
+	(envelope-from <Zoran.Vukadinovic@hac.hr>)
+	for <lorenz@leutgeb.xyz>; Sat, 03 Oct 2026 10:15:34 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mx01.hac.hr (193.105.23.22)
+	by mizu1.migadu.com with ESMTPS id b7de5809df242e44;
+	Sat, 03 Oct 2026 08:15:34 +0000
+X-Mizu-Trace-ID: b7de5809df242e44
+X-Migadu-Country: HR
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=hac.hr header.s=s1 header.b="ftA/hnpJ";
+	spf=pass (mx13.migadu.com: domain of Zoran.Vukadinovic@hac.hr designates 193.105.23.22 as permitted sender) smtp.mailfrom=Zoran.Vukadinovic@hac.hr;
+	dmarc=none
+X-Migadu-Queue-Id: b7de5809df242e44
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 3.79
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=hac.hr header.s=s1 header.b="ftA/hnpJ";
+	spf=pass (mx13.migadu.com: domain of Zoran.Vukadinovic@hac.hr designates 193.105.23.22 as permitted sender) smtp.mailfrom=Zoran.Vukadinovic@hac.hr;
+	dmarc=none
+X-Migadu-Flow: FLOW_IN
+X-Spam-Score: 3.79
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1791015334; a=rsa-sha256; cv=none;
+	b=cPhIywn0RuHoSGvfGebWPwyF1ZyoczoNxjQVXkNzA9LsB2vcO5wQrGyTUuBwmUDjhS40ez
+	J+idY6eWgisEoK8WBeaBBSH7fdvjDisWrDhQqafxMPTbr5TKybSXHHQCNBu8WV8nKrMsyX
+	le2O/Lsamu7PGD5aKW7VtJ//lPXI7wU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1791015334; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=zBb8LC1Hy+AL5wD+9Dg6QR0F5DevHRBphp/0lpWHc9M=;
+	b=sX/i1S3Xb+d+JWvK1zCig+XxxqhUbCXlgssjfDwkJIUvshPVwrqtLt2B5S4N2UxHn9TITM
+	uzNK2bicnfbXMBXoNFUtsERp5Vx7F4RMHsE7p2dkyr5ptYKYyswqqgI+SFu5WW3kuLhETH
+	FpXAETCQf2YzVyyz5fyPjrX3OZLlIL4=
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=hac.hr; i=@hac.hr; q=dns/txt; s=s1; t=1791015333;
+  h=from:to:subject:date:message-id:reply-to:mime-version;
+  z=From:=20=3D?iso-8859-2?Q?Zoran_Vukadinovi=3DE6?=3D=20<Zo
+   ran.Vukadinovic@hac.hr>|To:=20=3D?iso-8859-2?Q?Zoran_Vuka
+   dinovi=3DE6?=3D=20<Zoran.Vukadinovic@hac.hr>|Subject:=20G
+   ift|Date:=20Sat,=203=20Oct=202026=2008:15:32=20+0000
+   |Message-ID:=20<a19f56bb3f374f0bb7accaed884523db@hac.hr>
+   |Reply-To:=20"mfissolo387@gmail.com"=20<mfissolo387@gmail
+   .com>|MIME-Version:=201.0;
+  bh=NaeAG00YES2cF65oAXF77d8vYB6HPr3yE9u9Hn+/Bd4=;
+  b=ftA/hnpJ1n5D9qOMRR+M9Gz/NA0K6uUnIBl/ZwygKQYiUNnydJZCYFSh
+   lxhO02o1kCsVNag3Gk5l/jeXyHMP7ANasFbpePanICno/3CJDOaT3Rkjv
+   GeNSg+//wSH8Rke2ln86qaA83ji14DuyR2GcaHxhwLhvkiMoSgIW2qk25
+   ZdWHA3ZoXYILnosqtzNT7rXITqkA28hWr3b5MCXK2C/KWDm+wQIBPaSCo
+   AecNPM2adrz6UBy7qevDrHThegrlIKRUafhghPQt+GVXUTXRf17b5ftbx
+   SuHWEzfJIR/3xRRCAXMI/1D/KwfrEFJwPKOCnFGm9bgRDf+BSBwFTskCo
+   A==;
+X-CSE-ConnectionGUID: kwKqItl2SuCPt/TAt6DWow==
+X-CSE-MsgGUID: rJ5877WPS1OKM5bD8uh7rA==
+X-ThreatScanner-Verdict: Negative
+X-IronPort-AV: E=Sophos;i="6.27,138,1787004000"; 
+   d="scan'208,217";a="6720689"
+Received: from unknown (HELO wan.hac.lan) ([10.10.240.192])
+  by mx01.hac.hr with ESMTP; 03 Oct 2026 10:15:32 +0200
+Received: from wan.hac.lan (10.10.240.192) by wan.hac.lan (10.10.240.192) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.44; Sat, 3 Oct
+ 2026 10:15:32 +0200
+Received: from wan.hac.lan ([10.10.240.192]) by wan.hac.lan ([10.10.240.192])
+ with mapi id 15.01.2507.044; Sat, 3 Oct 2026 10:15:32 +0200
+From: =?iso-8859-2?Q?Zoran_Vukadinovi=E6?= <Zoran.Vukadinovic@hac.hr>
+To: =?iso-8859-2?Q?Zoran_Vukadinovi=E6?= <Zoran.Vukadinovic@hac.hr>
+Subject: Gift
+Thread-Topic: Gift
+Thread-Index: Ad1TD1vSz2NE46iVQky5M13An96naw==
+Date: Sat, 3 Oct 2026 08:15:32 +0000
+Message-ID: <a19f56bb3f374f0bb7accaed884523db@hac.hr>
+Reply-To: "mfissolo387@gmail.com" <mfissolo387@gmail.com>
+Accept-Language: hr-HR, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-originating-ip: [10.10.240.180]
+Content-Type: multipart/alternative;
+	boundary="_000_a19f56bb3f374f0bb7accaed884523dbhachr_"
+MIME-Version: 1.0
+X-TUID: olC7HmHzKiwg
+
+--_000_a19f56bb3f374f0bb7accaed884523dbhachr_
+Content-Type: text/plain; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
+
+Redeem your gift of 3.5M from Mrs Rafaela
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ova poruka sadr=BEi podatke povjerljive prirode, isklju=E8ivo namijenjene o=
+sobama ozna=E8enima kao primateljima te se pristup od strane bilo koje drug=
+e osobe smatra neovla=B9tenim. Ukoliko niste ozna=E8eni primatelj, svaka di=
+stribucija, kopiranje, umno=BEavanje ili otkrivanje sadr=BEaja tre=E6im oso=
+bama je strogo zabranjeno i smatra se protuzakonitim. Ukoliko ste dobili ov=
+u poruku, a niste ozna=E8eni primatelj, molimo Vas da =B9to prije obavijest=
+ite po=B9iljatelja poruke i uni=B9tite sve postoje=E6e kopije. Ova napomena=
+ tako=F0er potvr=F0uje da je ova elektroni=E8ka poruka testirana na postoja=
+nje ra=E8unalnih virusa.
+
+
+The information in this email is confidential and it is intended solely for=
+ the addressee. Access to this email by anyone else is unauthorized. If you=
+ are not the intended recipient, any distribution, copying, duplication or =
+disclosure is prohibited and may be unlawful. If you have received this ema=
+il in error, please notify the sender immediately and destroy it, and all c=
+opies of it. This footnote also confirms that this email message has been s=
+wept for the presence of computer viruses.
+
+--_000_a19f56bb3f374f0bb7accaed884523dbhachr_
+Content-Type: text/html; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
+2">
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Verdana;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#0563C1;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:#954F72;
+	text-decoration:underline;}
+p.msonormal0, li.msonormal0, div.msonormal0
+	{mso-style-name:msonormal;
+	mso-margin-top-alt:auto;
+	margin-right:0in;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+p.m-3505158912062948685xmsonormal, li.m-3505158912062948685xmsonormal, div.=
+m-3505158912062948685xmsonormal
+	{mso-style-name:m_-3505158912062948685xmsonormal;
+	mso-margin-top-alt:auto;
+	margin-right:0in;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+span.EmailStyle19
+	{mso-style-type:personal-compose;
+	font-family:"Calibri",sans-serif;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	font-family:"Calibri",sans-serif;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"#0563C1" vlink=3D"#954F72">
+<div class=3D"WordSection1">
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"font-size:12.0pt;font-family:&quot;Verdana&quot;,sans-serif;=
+color:#242424;border:none windowtext 1.0pt;padding:0in">Redeem your gift of=
+ 3.5M from Mrs Rafaela<o:p></o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"m-3505158912062948685xmsonormal" style=3D"margin:0in;margin-bot=
+tom:.0001pt;background:white">
+<span style=3D"color:#222222"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+<p style=3D"text-align:justify"><i><span style=3D"font-size:10.0pt; color:b=
+lack"><br>
+Ova poruka sadr=BEi podatke povjerljive prirode, isklju=E8ivo namijenjene o=
+sobama ozna=E8enima kao primateljima te se pristup od strane bilo koje drug=
+e osobe smatra neovla=B9tenim. Ukoliko niste ozna=E8eni primatelj, svaka di=
+stribucija, kopiranje, umno=BEavanje ili otkrivanje
+ sadr=BEaja tre=E6im osobama je strogo zabranjeno i smatra se protuzakoniti=
+m. Ukoliko ste dobili ovu poruku, a niste ozna=E8eni primatelj, molimo Vas =
+da =B9to prije obavijestite po=B9iljatelja poruke i uni=B9tite sve postoje=
+=E6e kopije. Ova napomena tako=F0er potvr=F0uje da
+ je ova elektroni=E8ka poruka testirana na postojanje ra=E8unalnih virusa.<=
+/span></i></p>
+<br>
+<p style=3D"text-align:justify"><i><span style=3D"font-size:10.0pt; color:b=
+lack"><br>
+The information in this email is confidential and it is intended solely for=
+ the addressee. Access to this email by anyone else is unauthorized. If you=
+ are not the intended recipient, any distribution, copying, duplication or =
+disclosure is prohibited and may
+ be unlawful. If you have received this email in error, please notify the s=
+ender immediately and destroy it, and all copies of it. This footnote also =
+confirms that this email message has been swept for the presence of compute=
+r viruses.</span></i></p>
+</body>
+</html>
+
+--_000_a19f56bb3f374f0bb7accaed884523dbhachr_--

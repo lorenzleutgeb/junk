@@ -1,0 +1,226 @@
+Return-Path: <0101018d573c2cfb-5e537a00-0875-4ea7-b271-c30dcb444509-000000@us-west-2.amazonses.com>
+Delivered-To: lorenz
+Received: from max ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id 6PwHLNMfuGXwEiQAMUk40A:P1
+	(envelope-from <0101018d573c2cfb-5e537a00-0875-4ea7-b271-c30dcb444509-000000@us-west-2.amazonses.com>)
+	for <lorenz>; Mon, 29 Jan 2024 22:59:47 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by max with LMTPS
+	id 6PwHLNMfuGXwEiQAMUk40A
+	(envelope-from <0101018d573c2cfb-5e537a00-0875-4ea7-b271-c30dcb444509-000000@us-west-2.amazonses.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Mon, 29 Jan 2024 22:59:47 +0100
+Received: from a27-10.smtp-out.us-west-2.amazonses.com ([54.240.27.10]:53267)
+	by juno.mpi-klsb.mpg.de (envelope-from <0101018d573c2cfb-5e537a00-0875-4ea7-b271-c30dcb444509-000000@us-west-2.amazonses.com>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_128_CBC__SHA1:128)
+	(Exim 4.97) id 1rUZfI-00000000qLS-3bYt
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 29 Jan 2024 22:59:47 +0100
+X-Notes-Item: [BB]   FORGED_SENDER  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  PHISHING  TO_DN_NONE  RWL_MAILSPIKE_EXCELLENT  NEURAL_HAM  MIME_HTML_ONLY  R_SPF_ALLOW  ONCE_RECEIVED  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  SUBJ_EXCESS_QP  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  
+    [H] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_SIGNED DKIM_VALID RCVD_IN_MSPIKE_H5 BAYES_00 RCVD_IN_MSPIKE_WL HEADER_FROM_DIFFERENT_DOMAINS MIME_HTML_ONLY HTML_MESSAGE T_SCC_BODY_TEXT_LINE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=62nznmlquzxeh55jjf5goya3bj2gzih3; d=intcec.org; t=1706565578;
+	h=Reply-To:Message-ID:From:To:Subject:Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=us6XfH1QJ+RX+ZZLoIcMmpaOIKog6Rcm/QwWYQIzNyg=;
+	b=Z3aeNMVjEX6HhMy11YcZ/orTiVaaWQ+1QiEboPSQbPpALmYwc7Z5sgO6pTtXzsWu
+	FEyuAoAlf1D+nwniPLQccPUdjwkwSdyoGtwpjRASBf6jTdW9PglR15wD4dFCxjEhaLT
+	+KOByXsusNc8HFzqxgRLgK9OHeYaRQjTxjIJfO+7WjyJJryekiA+az35HYXw+FPmo6O
+	ks32qfwPwjcRd3noLqyDaHV9JbwU1smNtXtxxCnPQKlXqvq4DGkr/b6VMHcfIf5zFMF
+	PXqLOT5lPofBhKoG1hwiesgSocEUugvdWCeNX3yCL52vkH0ScfwXvgQ/vnm8v85/UDK
+	be0Lt7GbEQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1706565578;
+	h=Reply-To:Message-ID:From:To:Subject:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=us6XfH1QJ+RX+ZZLoIcMmpaOIKog6Rcm/QwWYQIzNyg=;
+	b=VbGlBdxDSJBE/D+zx14gXTDOwPTHiPqRUNyHPjwQuqj+4gbqIULJyZDY+E4IXxjf
+	dbuBuplWlRZRnzXgIy9/dwfMrpno9P+0q/cDE/dWAbhPcXuBs/v7XdWANqcTUWVbaM2
+	mMEzXa0RxUzAegxc0x9stZfVUpMWVd3UKiszIG/Y=
+Reply-To: info@intcec.org
+Message-ID: <0101018d573c2cfb-5e537a00-0875-4ea7-b271-c30dcb444509-000000@us-west-2.amazonses.com>
+From: ICMECE 2024 <info@intcec.org>
+To: lorenz@mpi-inf.mpg.de
+Subject: =?windows-1254?Q?Electrics_and_Computers_Conference_-Chicago,USA_(with_IEEE_tech._sponsorship)?=
+Date: Mon, 29 Jan 2024 21:59:37 +0000
+MIME-Version: 1.0
+Content-Type: text/html;
+	charset="windows-1254"
+Content-Transfer-Encoding: quoted-printable
+Feedback-ID: 1.us-west-2.Y7KQd1F+goZOdcY651gKiPR50PhgPfVKNbASpK6vg0w=:AmazonSES
+X-SES-Outgoing: 2024.01.29-54.240.27.10
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 2.5 (++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: PHISHING(2.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: RWL_MAILSPIKE_EXCELLENT(-0.40)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ONCE_RECEIVED(0.10)
+ Symbol: ASN(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: SUBJ_EXCESS_QP(1.20)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: MPI_APONL_SENDER(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Message-ID: 0101018d573c2cfb-5e537a00-0875-4ea7-b271-c30dcb444509-000000@us-west-2.amazonses.com
+X-RSPAMD-Bar: ++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [54.240.27.10 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.0 RCVD_IN_MSPIKE_H5 RBL: Excellent reputation (+5)
+ *      [54.240.27.10 listed in wl.mailspike.net]
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ *  0.2 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 T_SCC_BODY_TEXT_LINE No description available.
+ -------------------------------------------------------------------------------
+ * -1.7 Total Score
+X-Spam-MPI-Level: [BB]   FORGED_SENDER  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  PHISHING  TO_DN_NONE  RWL_MAILSPIKE_EXCELLENT  NEURAL_HAM  MIME_HTML_ONLY  R_SPF_ALLOW  ONCE_RECEIVED  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  SUBJ_EXCESS_QP  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  
+    [H] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_SIGNED DKIM_VALID RCVD_IN_MSPIKE_H5 BAYES_00 RCVD_IN_MSPIKE_WL HEADER_FROM_DIFFERENT_DOMAINS MIME_HTML_ONLY HTML_MESSAGE T_SCC_BODY_TEXT_LINE 
+X-MPI-Decontamination: 5EA5989B1E9E473A75827961609CC7AE3AD5F82A
+X-TUID: YnL31lCkBdtT
+
+<html>
+
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dwindows-1=
+254">
+<title>INTCEC</title>
+</head>
+
+<body>
+<center>
+<table width=3D"80%">
+ =20
+  <tr>
+    <td>
+      <p align=3Dcenter><font face=3DTahoma><img border=3D0 alt=3D""=20
+      src=3D"https://www.intcec.org/mail/intcec.jpg"></font></p>
+      <p align=3Dcenter><font face=3DTahoma><b><font color=3D#ff0000 size=
+=3D4>The 4.=20
+      Interdisciplinary Conference on Electrics and=20
+      Computers</font></b><br><br><b>11-13 June 2024<br><font=20
+      color=3D#008000>Chicago, USA</font></b><br><br><a=20
+      href=3D"https://rkqm6jh8.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.i=
+ntcec.org/1/0101018d573c2cfb-5e537a00-0875-4ea7-b271-c30dcb444509-000000/TX=
+UjqxlR429ILeH6u5MJ6eGl36I=3D359">www.intcec.org</a></font></p>
+      <p><br><br><font face=3DTahoma>Dear=20
+      authors,</font></p>
+      <p><font face=3DTahoma><strong><font color=3D#ff0000>Due to many requ=
+ests, the=20
+      paper submission deadline has been extended to <u>15 February=20
+      2024</u>.</font></strong> <br><br><font=20
+      color=3D#0000ff><b>The conference will be hybrid mode. The authors ca=
+n=20
+      present their paper <u>physically</u> or=20
+      <u>online</u>.</b></font><br><br><font color=3D#008000><b>All=20
+      accepted and presented papers will be submitted for inclusion into IE=
+EE=20
+      Xplore subject to meeting IEEE Xplore=92s scope and quality requireme=
+nts.=20
+      And also the papers will be submitted to SCOPUS for indexing.</b><br>=
+</font><br>The 4.=20
+      Interdisciplinary Conference on Electrics and Computers (INTCEC 2024)=
+ will=20
+      be held on 11-13 June 2024 as physical and virtual in Chicago, USA. T=
+he=20
+      goal of INTCEC 2024 is to gather scientists, engineers, researchers,=
+=20
+      technicians and industrial representatives to present the cutting-edg=
+e=20
+      studies on Computing Systems and Electrical Systems and form an=20
+      interdisciplinary academic forum to discuss the scientific and engine=
+ering=20
+      issues to arrive at more complete systems for the applications of fut=
+ure=20
+      world.<br><br>The audience on the interdisciplinary issues can be=20
+      M.Sc./Ph.D. students, post graduate Students, research Scholars, post=
+-doc=20
+      scientists and all other academicians related to Electrical Engineeri=
+ng,=20
+      Electronics &amp; Communication Engineering, Computer Science &amp;=
+=20
+      Engineering, Communication Engineering, and Mechatronics. In addition=
+,=20
+      companies focusing on the entrepreneurship and research &amp; develop=
+ment=20
+      can participate, too. The conference will perform traditional researc=
+h=20
+      paper presentations as well as the keynote talks by prominent speaker=
+s=20
+      focusing on the related state-of-the-art technologies in the=20
+      interdisciplinary fields of the conference.<br>&nbsp;</font></p>
+      <p align=3Dcenter><font face=3DTahoma><br><img border=3D0 alt=3D""=20
+      src=3D"https://www.intcec.org/mail/chicago.jpg"></font></p>
+      <p align=3Dcenter><font face=3DTahoma><br><b>Manuscript Submission De=
+adline:=20
+      <font color=3D#ff0000>15&nbsp;February 2024</font><br>Conference Date=
+s: <font=20
+      color=3D#ff0000>11-13 June 2024</font></b><br><br><br>Your contributi=
+on is=20
+      appreciated.<br><br>Assoc. Prof. Dr. Sam Abuomar<br>INTCEC 2024 Gener=
+al=20
+      Chair<br><a href=3D"https://rkqm6jh8.r.us-west-2.awstrack.me/L0/https=
+:%2F%2Fwww.intcec.org/2/0101018d573c2cfb-5e537a00-0875-4ea7-b271-c30dcb4445=
+09-000000/l-_lK6leTzc_BfBflybG2dUDOYQ=3D359">www.intcec.org</a> - <a=20
+      href=3D"mailto:info@intcec.org">info@intcec.org</a> </font></p>
+      <p align=3Dcenter><font face=3DTahoma><br><br>For communication pleas=
+e write=20
+      to <a href=3D"mailto:oabuomar@lewisu.edu">oabuomar@lewisu.edu</a> and=
+ <a=20
+      href=3D"mailto:ekurt52tr@yahoo.com">ekurt52tr@yahoo.com</a> (Prof.=20
+      Kurt)<br><br>P.S.: For special sessions organization, you can write t=
+o=20
+      both e-mails about. <br><br><br><b><i>No longer want to receive mail =
+from=20
+      us, please <a=20
+      href=3D"mailto:unsubscribe@intcec.org?Subject=3DUnsubscribe">unsubscr=
+ibe</a>.<br>(If=20
+      you unsubscribe from our mailing list, we will definitely not send yo=
+u any=20
+      emails from now on.)</i></b></font></p>
+      <p align=3Dcenter>&nbsp;</p></td></tr></table></center>
+
+<img alt=3D"" src=3D"https://rkqm6jh8.r.us-west-2.awstrack.me/I0/0101018d57=
+3c2cfb-5e537a00-0875-4ea7-b271-c30dcb444509-000000/vNP--l52NEfmggxG_1l5O0OB=
+Hx8=3D359" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+
+</td>
+</tr>
+</table>
+
+</center>
+
+
+</html>
+
+

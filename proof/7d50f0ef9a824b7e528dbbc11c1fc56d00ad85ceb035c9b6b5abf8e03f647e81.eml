@@ -1,0 +1,552 @@
+Return-Path: <bounces-455431150-4158033892@ic.d.sender-sib.com>
+Delivered-To: lorenz
+Received: from sam ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id ED8xDAMNCGqMIToADozqwA:P1
+	(envelope-from <bounces-455431150-4158033892@ic.d.sender-sib.com>)
+	for <lorenz>; Sat, 16 May 2026 08:21:55 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam with LMTPS
+	id ED8xDAMNCGqMIToADozqwA
+	(envelope-from <bounces-455431150-4158033892@ic.d.sender-sib.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Sat, 16 May 2026 08:21:55 +0200
+Received: from ic.d.sender-sib.com ([77.32.148.55]:22358)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <bounces-455431150-4158033892@ic.d.sender-sib.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wO8PI-0000000ELn5-0R09
+	for lorenz@mpi-inf.mpg.de;
+	Sat, 16 May 2026 08:21:54 +0200
+X-Notes-Item: [GG]   FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  TO_DN_NONE  HAS_LIST_UNSUB  MIME_GOOD  MV_CASE  NEURAL_HAM  RWL_MAILSPIKE_VERYGOOD  ONCE_RECEIVED  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  BAYES_HAM  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  HAS_REPLYTO  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [support@worlds4.co.uk, bounces-455431150-4158033892@ic.d.sender-sib.com]
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: MV_CASE(0.50); Mime-Version .vs. MIME-Version
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20); From address is listed in Mailspike RWL - very good reputation [77.32.148.55:from]
+ X-Symbol: ONCE_RECEIVED(0.20); One received header in a message
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:77.32.128.0/18]
+ X-Symbol: ASN(0.00) [asn:200484, ipnet:77.32.128.0/18, country:FR]
+ X-Symbol: RCVD_COUNT_ONE(0.00); Message has one Received header [1]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [worlds4.co.uk:+]
+ X-Symbol: RCVD_TLS_ALL(0.00); All hops used encrypted transports
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [worlds4.co.uk, none]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: BAYES_HAM(-2.59); Message probably ham, probability:  [98.21%]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [worlds4.co.uk:s=brevo2]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [support@worlds4.co.uk, bounces-455431150-4158033892@ic.d.sender-sib.com]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [support@worlds4.co.uk]
+ 
+ X-Milter-Del: X-Spam
+    [H] DKIM_VALID DKIM_SIGNED DKIM_VALID_AU BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS RCVD_IN_MSPIKE_H4 HTML_MESSAGE RCVD_IN_MSPIKE_WL ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=worlds4.co.uk;
+ q=dns/txt; s=brevo2; bh=Vq+DqaOEeUUEvDpDbv9Ni9UaevDZ+ZFfQVOX/zIvVrs=;
+ h=from:reply-to:subject:date:to:mime-version:content-type:list-unsubscribe:x-csa-complaints:list-unsubscribe-post:message-id:x-sib-id:feedback-id;
+        b=HAeijtXRKpbLZp0rj0bYTIainYzbbt8sqsBeGdzaVkQr01S0u1U5AonoNHzIZXs3qIpKiFrYEuNj
+        9Cj2IsOx4yIwsPK2y7u0mO5ornB+ejXGKOfIMe/49NBnAE/4N4C0hQ7hgvV4ccJMfQyB3pwO2M2T
+        dtREB6J03ztJl6pA40iN7PR1Sru3YIcs3szuuarHvffAPstNEDm3QN1NODDa4ySDd7iEjUE222VH
+        8O1huyMpWlZyPEm9mgkwJA1dC3ejmZwx2cA7Hwg3UDrilW1FXShf6SFinbSD1LqhmA0AQGJRdJ6W
+        OJKNdjsywmhaHuSYwB1EvoXN24tRtqpUxRC/8w==
+Reply-To: <support@worlds4.co.uk>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-CSA-Complaints: csa-complaints@eco.de
+X-sib-id: ZL1e7GJrJ1t-3LZ4O65Hp3fQxMXos3Ki0AAPWiQgrr5JjF5-gLr5xX0TmKVdKRdrS6VySBKeyYHcdt4w-2dxdm6bYfmJbeFkkFjP_qQUDK3eDHl3qTr-zRAV3cFeu_EUjAtt3cXLRgKdgPzVPnqsI4FVoLFuhsoTv-YOjUB7NwurDeiS
+X-Mailin-EID: NDU1NDMxMTUwfmxvcmVuekBtcGktaW5mLm1wZy5kZX48MjAyNjA1MTYwNjIxLjY0Njg2MDE4NzA3QHNtdHAtcmVsYXkubWFpbGluLmZyPn5pYy5kLnNlbmRlci1zaWIuY29t
+To: <lorenz@mpi-inf.mpg.de>
+Subject: =?utf-8?q?Last_Call_for_Worlds4_2026_=E2=80=93_Springer_Publication_Oppor?= =?utf-8?q?tunity?=
+Origin-messageId: <202605160621.64686018707@smtp-relay.mailin.fr>
+Feedback-ID: 77.32.148.55:10863383_-1:10863383:Sendinblue
+List-Unsubscribe: <https://baigddid.r.bh.d.sendibt3.com/tr/un/li/oJwoiwtvXZlrWSyQe2sNeKVOSpxL8JTfIyqxWoyLDco7GpuvFcHWdIb_TE7mFybM8RATTWox560XkGQviYnaktQrF9kkX22HdwcjOuN8_3zC1oKjyVul70gwQE-U4w258MTf1b0NN-Mth4k9UdVb_jU0ktVKuJGasJKLo-ldyNBXZu2JRKgmKCnbXqxhcdwWvvmEQgrKnxfqlk7q1xAuRJCuPz0hjThlAML69u64C9V4phDuzdiz>
+Date: Sat, 16 May 2026 06:21:51 +0000
+Message-Id: <202605160621.64686018707@smtp-relay.mailin.fr>
+From: "Worlds4 2026" <support@worlds4.co.uk>
+Mime-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_SiB-1aa8df5d181143aa-Part_1"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -2.8 (--)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MV_CASE(0.50)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20)
+ Symbol: ONCE_RECEIVED(0.20)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ASN(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: BAYES_HAM(-2.59)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: HAS_REPLYTO(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [support@worlds4.co.uk, bounces-455431150-4158033892@ic.d.sender-sib.com]
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: MV_CASE(0.50); Mime-Version .vs. MIME-Version
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20); From address is listed in Mailspike RWL - very good reputation [77.32.148.55:from]
+ X-Symbol: ONCE_RECEIVED(0.20); One received header in a message
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:77.32.128.0/18]
+ X-Symbol: ASN(0.00) [asn:200484, ipnet:77.32.128.0/18, country:FR]
+ X-Symbol: RCVD_COUNT_ONE(0.00); Message has one Received header [1]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [worlds4.co.uk:+]
+ X-Symbol: RCVD_TLS_ALL(0.00); All hops used encrypted transports
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [worlds4.co.uk, none]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: BAYES_HAM(-2.59); Message probably ham, probability:  [98.21%]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [worlds4.co.uk:s=brevo2]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [support@worlds4.co.uk, bounces-455431150-4158033892@ic.d.sender-sib.com]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [support@worlds4.co.uk]
+ Message-ID: 202605160621.64686018707@smtp-relay.mailin.fr
+ X-Milter-Del: X-Spam
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ * -0.0 RCVD_IN_MSPIKE_H4 RBL: Very Good reputation (+4)
+ *      [77.32.148.55 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ -------------------------------------------------------------------------------
+ * -1.0 Total Score
+X-Spam-MPI-Level: [GG]   FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  TO_DN_NONE  HAS_LIST_UNSUB  MIME_GOOD  MV_CASE  NEURAL_HAM  RWL_MAILSPIKE_VERYGOOD  ONCE_RECEIVED  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  BAYES_HAM  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  HAS_REPLYTO  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [support@worlds4.co.uk, bounces-455431150-4158033892@ic.d.sender-sib.com]
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: MV_CASE(0.50); Mime-Version .vs. MIME-Version
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20); From address is listed in Mailspike RWL - very good reputation [77.32.148.55:from]
+ X-Symbol: ONCE_RECEIVED(0.20); One received header in a message
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:77.32.128.0/18]
+ X-Symbol: ASN(0.00) [asn:200484, ipnet:77.32.128.0/18, country:FR]
+ X-Symbol: RCVD_COUNT_ONE(0.00); Message has one Received header [1]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [worlds4.co.uk:+]
+ X-Symbol: RCVD_TLS_ALL(0.00); All hops used encrypted transports
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [worlds4.co.uk, none]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: BAYES_HAM(-2.59); Message probably ham, probability:  [98.21%]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [worlds4.co.uk:s=brevo2]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [support@worlds4.co.uk, bounces-455431150-4158033892@ic.d.sender-sib.com]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [support@worlds4.co.uk]
+ 
+ X-Milter-Del: X-Spam
+    [H] DKIM_VALID DKIM_SIGNED DKIM_VALID_AU BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS RCVD_IN_MSPIKE_H4 HTML_MESSAGE RCVD_IN_MSPIKE_WL 
+X-MPI-Decontamination: 874F468EA59FE23E0A66FDC4F78D7A1968E0A0FA
+X-TUID: V5ls9bq8elsT
+
+----_SiB-1aa8df5d181143aa-Part_1
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+
+[Apologies if you receive multiple copies of this CFP]
+
+---------------------------------------------------------------------------=
+------------------------------------------------------------
+10th WorldS4 2026 ( https://www.worlds4.co.uk/index.html?utm_source=3Dbrevo=
+&utm_medium=3Demail&utm_campaign=3DWS4%20-%20PH-4%20-%2007052026 )
+---------------------------------------------------------------------------=
+------------------------------------------------------------
+
+World Conference On
+Information Communication Systems, Software, Security and Sustainability
+Website- https://www.worlds4.co.uk
+
+July 28 - 30, 2026 | London, UK
+
+Submission Deadline: May 19, 2026 (Extended)
+
+Dear *Freind & colleague* ,
+
+We are pleased to invite submissions for the *10th World Conference on Smar=
+t Trends in Systems, Security and Sustainability (WorldS4 2026)*. Original,=
+ unpublished research contributions that are not under review elsewhere are=
+ invited from researchers and professionals. Submissions addressing state-o=
+f-the-art developments in Systems, Security and Sustainability, including a=
+pplications in engineering and management, are welcome. The conference also=
+ emphasizes advancements in *Information and Communication Technology (ICT)=
+* as a key focus area.
+
+*Venue:* 1 America Square, London EC3N 2LB, United Kingdom
+*Digital Mode:* Zoom
+
+*Global Participation*
+Be a part of global research community with participants and presentations =
+from 40+ countries
+
+Publication & Indexing
+----------------------
+
+*Publication:* Accepted papers will be published in the Springer LNNS serie=
+s.
+*Indexing:* SCOPUS, EI Compendex, INSPEC, zbMATH, and SCImago.
+*Previous Publications:* Past conference proceedings (2017=E2=80=932025) ha=
+ve been published and indexed in globally reputed databases: View Publicati=
+ons ( https://www.worlds4.co.uk/publication.html?utm_source=3Dbrevo&utm_med=
+ium=3Demail&utm_campaign=3DWS4%20-%20PH-4%20-%2007052026 )
+
+Conference Tracks & Topics: Explore Tracks & Topics ( https://www.worlds4.c=
+o.uk/call-for-paper.html?utm_source=3Dbrevo&utm_medium=3Demail&utm_campaign=
+=3DWS4%20-%20PH-4%20-%2007052026#section04 )
+---------------------------------------------------------------------------=
+---------------------------------------------------------------------------=
+--------------------------------------
+
+*Organized & Managed By*
+Global Knowledge Research Foundation, G R Scholastic
+
+Submit Your Paper Now ( https://easychair.org/my/conference?conf=3Dworlds42=
+026&utm_source=3Dbrevo&utm_medium=3Demail&utm_campaign=3DWS4%20-%20PH-4%20-=
+%2007052026 )
+
+We look forward to your valuable contribution.
+
+*Regards,*
+*Convener*
+WorldS4 2026
+London, UK
+Website - https://www.worlds4.co.uk
+
+If you prefer not to receive further emails, you may unsubscribe here ( [[W=
+ORKFLOW_EXIT_LINK_EN]]?utm_source=3Dbrevo&utm_medium=3Demail&utm_campaign=
+=3DWS4%20-%20PH-4%20-%2007052026 ).
+
+
+----_SiB-1aa8df5d181143aa-Part_1
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html><html><head>
+<meta charset=3D"UTF-8"/>
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0"/>
+<title>WorldS4 2026 CFP</title>
+</head>
+
+<body style=3D"margin:0; padding:0; background-color:#eef3f8; font-family: =
+Arial, Helvetica, sans-serif;"><img width=3D"1" height=3D"1" src=3D"https:/=
+/baigddid.r.bh.d.sendibt3.com/tr/op/z-rGg-f4g17WebLDjuTRL4kktr4AycroNMcqRmi=
+8GFuj0vmt3Wxf6_Sip9L70SHaxrLqmTqvIL2n6r2pnLuvUh8JXTnbEl9eEqvAKZEjugIym60EKa=
+q3EMiALV93zQKgjeM9mK7y_0hFmUZ2RcWubBbz-6a2QxTPHjKZVvHXf6ZlGxBbVcEu_iPnUhN2f=
+aPG7ba5pPtWEVauGN5j27p0GBbnPp2GaT5WqfQ7vw" style=3D"mso-hide:all"/><table c=
+ellpadding=3D"0" border=3D"0" cellspacing=3D"0" style=3D"mso-hide:all; disp=
+lay:none;">
+<tbody><tr><td>Extended deadline: 15 May 2026 =E2=80=93 Submit your paper t=
+o WORLDS4 2026 today.=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=
+=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =
+=C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0=
+ =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=
+=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=
+=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C=
+ =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=
+=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =
+=C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=
+=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=
+=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =
+=C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0=
+ =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=
+=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=
+=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C=
+ =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=
+=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =
+=C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=
+=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=
+=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =
+=C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0=
+ =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=
+=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=
+=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C=
+ =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=
+=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =
+=C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=
+=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=
+=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =
+=C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0=
+ =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=
+=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=
+=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C=
+ =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=
+=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =
+=C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=
+=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=
+=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =
+=C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0=
+ =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=
+=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=
+=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C=
+ =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=
+=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =
+=C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=
+=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=
+=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =
+=C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0=
+ =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=
+=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=
+=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C=
+ =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=
+=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =
+=C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=
+=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=
+=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =
+=C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0=
+ =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=
+=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=
+=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C=
+ =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=
+=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =C2=AD=E2=80=8C =C2=A0 =
+=C2=AD=E2=80=8C =C2=A0 =C2=AD</td></tr></tbody></table>
+
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" styl=
+e=3D"background-color:#eef3f8;">
+<tbody><tr>
+<td align=3D"center">
+
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=
+=3D"background:#ffffff; margin:20px auto; border-radius:8px; overflow:hidde=
+n;">
+
+<!-- Top Note -->
+<tbody><tr>
+<td align=3D"center" style=3D"padding:15px; font-size:14px; color:#666;">
+[Apologies if you receive multiple copies of this CFP]
+</td>
+</tr>
+
+<!-- Header -->
+<tr>
+<td align=3D"center" style=3D"padding:20px;">
+<img src=3D"https://baigddid.r.bh.d.sendibt3.com/im/10863383/6dc8dcad43f90f=
+882b174b8001c48f8e3701003ff091d496389f738b031e35e5.jpg?e=3Dk3iySLgFSna7fYxA=
+v196aNo5volJA5wY2EpksZyY3XV2z_ezQbG3C2lSCryen71YuAmQxQjkJ-Aks9S1YY1A2m3kSKn=
+4Wnu_Oktw85Vm0PBvX735fzWFH3p4EjfsG-fsPUCfDeeyu_EnQr_T368L66yvrRlfCMsOIDn5y2=
+YyaoCAB6hDBok4Yn-lV4Bqu1u0u3nh40dzwFMF-eiXzNqljyfWWAoXzGtjrNx_0m9MmLeOnO6Yi=
+O2wRkgb5zgtZ58pHI4AwQq3iUee0nghs80" width=3D"180" alt=3D"Springer" style=3D=
+"display:block;"/>
+</td>
+</tr>
+
+<!-- Title -->
+<tr>
+<td style=3D"padding:20px; text-align:center; color:#333;">
+
+<h2 style=3D"margin:0; font-size:22px;">
+<a href=3D"https://baigddid.r.bh.d.sendibt3.com/tr/cl/CqA-vvr2zJbhQlv22ZsbX=
+id14mfTofzV-ML_WpPzAIOzkz3XwoiDMSQPHCDqXXmKTyyn6WzxSIQq-mYX7Pg5LJLDF2uHyZK1=
+B1WMuvMSEib4IO16tt74_jf4roS9AAd3bNqeER8uSMQ4nmVi7RvWB2I4HLuQd2c2G_ikKkqAkFM=
+QO1ijJqedRHAjG3qL1ty64P9ZXXeZFGkk9mJXDnPOAA72VfTJ44hDX0weZGIJzknW5lWZFa-swQ=
+_H0JBF2PD_HegzPu_lhJNuFe4pnNgOKTT5cOnmdUKBtywW2QLWI5CqlWsukhzz-jLN243QkMBxN=
+GFIU8Uc-J2MX6PIMf0l3Ht5EhqcH6ADSA2TocjUhJtoCVJDZoMeqYj65kJpKy2S33dQO9bnifIY=
+jYuFGsOWXhOe4VXkgtMEjr8MQwGgXdir" style=3D"color:#333; text-decoration:none=
+;">
+10th WorldS4 2026
+</a>
+</h2>
+
+<p style=3D"margin:8px 0;">
+World Conference On<br/>
+Information Communication Systems, Software, Security and Sustainability<br=
+/>
+Website- https://www.worlds4.co.uk
+</p>
+
+<p style=3D"margin:0; color:#111111; font-weight:bold; font-size:14px;">
+July 28 - 30, 2026 | London, UK
+</p>
+
+<div style=3D"margin-top:18px; background:#e8f0fe; border:1px solid #0b3d91=
+; border-radius:6px; padding:12px;">
+<span style=3D"color:#0b3d91; font-weight:bold; font-size:18px;">
+Submission Deadline: May 19, 2026 (Extended)
+</span>
+</div>
+
+</td>
+</tr>
+
+<tr>
+<td>
+<hr style=3D"border:none; border-top:1px solid #ddd; margin:0;"/>
+</td>
+</tr>
+
+<!-- Content -->
+<tr>
+<td style=3D"padding:20px; color:#333; font-size:14px; line-height:1.7;">
+
+<p>
+Dear <strong>Freind &amp; colleague</strong>,
+</p>
+
+<p>
+We are pleased to invite submissions for the <strong>10th World Conference =
+on Smart Trends in Systems, Security and Sustainability (WorldS4 2026)</str=
+ong>. Original, unpublished research contributions that are not under revie=
+w elsewhere are invited from researchers and professionals. Submissions add=
+ressing state-of-the-art developments in Systems, Security and Sustainabili=
+ty, including applications in engineering and management, are welcome. The =
+conference also emphasizes advancements in <strong>Information and Communic=
+ation Technology (ICT)</strong> as a key focus area.
+</p>
+
+<!-- Venue -->
+<p style=3D"margin-top:10px;">
+<strong>Venue:</strong> 1 America Square, London EC3N 2LB, United Kingdom<b=
+r/>
+<strong>Digital Mode:</strong> Zoom
+</p>
+
+<!-- Centered Box -->
+<div style=3D"background:#e8f4ff; border:1px solid #b6d4fe; padding:12px; b=
+order-radius:6px; margin:15px 0; text-align:center;">
+<strong style=3D"color:#0b3d91;">Global Participation</strong><br/>
+Be a part of global research community with participants and presentations =
+from 40+ countries
+</div>
+
+<hr style=3D"border:none; border-top:1px solid #ddd;"/>
+
+<!-- Publication -->
+<h3 style=3D"color:#0b3d91; text-align:left; font-size:14px;">Publication &=
+amp; Indexing</h3>
+
+<p style=3D"text-align:left; font-size:14px;">
+<strong>Publication:</strong> Accepted papers will be published in the Spri=
+nger LNNS series.<br/>
+<strong>Indexing:</strong> SCOPUS, EI Compendex, INSPEC, zbMATH, and SCImag=
+o.<br/>
+<strong>Previous Publications:</strong> Past conference proceedings (2017=
+=E2=80=932025) have been published and indexed in globally reputed database=
+s:
+<a href=3D"https://baigddid.r.bh.d.sendibt3.com/tr/cl/M563f6WzEZl0Te0cIEC16=
+BMfLAxcR9cb9fKujq_7SpQfJmjUYpX4F_-FmUsh3KgBTTQtejVI60oCY58D9XDeUw9XoUDBxZS6=
+890KXpy1F2zAoKFNkFDmdTMFrilbcZNhOjIe9pu8ldW3qOrOYWoCNkg5-mirhumi4QcXdVTdxtV=
+EqAMP5CgcNJx-9qkox1aQdWnWRrBDkRQrswOBlN_G3Q3QUqX1QqaWwWFmInTm_yaXJUz1gHc9gs=
+gepYYeXAqKZmVEDbvDc3ogEtGPYcpxAaK_Ty9CdzInUWUkfyI8Fn-QtuTiKvJzNIczPDndLE_jl=
+uWYKucKy1vbFG6bttEo8RTQS1pLqoVzu-evC6f8rUF6M9bZ3VAezAK6FSoh3gxOoiIWubiWS71g=
+7R9wVL-J4XhEFbeAa7Fuum26IfXLwZvzLuQhJinU" style=3D"color:#0b3d91;">View Pub=
+lications</a>
+</p>
+
+<h3 style=3D"color:#0b3d91; text-align:left; font-size:14px;">
+Conference Tracks &amp; Topics:
+<a href=3D"https://baigddid.r.bh.d.sendibt3.com/tr/cl/JcX9Eb7uycAos4oSzHeH3=
+BfUqT2PCP8Ij36B4HNMeIazRj8zL9Q8e3_5n8OXguPLE66m29Q0PpYmg9QqrAjQt5u6oTSSUzNM=
+ijmB_CGGQRY0nWe5xiHaaAKBHFpmOXhZsrvZA-SZ--F3c_yDvnsJBc6R-EMJd2D33C4uDXtkFBF=
+kvE1SUMNh5StHjrJgezJNNMSkLZpmoGqMAwXw0ecxuf68qobmoSqMMjv2XaIWKa1wncXdN9x6lx=
+mEn_33x7NxESM6WaT0TZZoa-nXLwRKd1m9DUlMikfdb9mrFe0Ob4Mh_f8Y3Om8-I2mHQR2k98um=
+VjfPKcChFIaVFD-MAp0JnndPhJCA9v2q2NLx15CQCko7gvspljFXUhA_Jg212xjHlt6kKBgrfiM=
+gCxnBPG-HXtP5nvTSPWf8X-q8radOgzoJLUa0XooaUOH26kPVl1YNmKVkrsR" style=3D"colo=
+r:#0b3d91; font-weight:normal;">Explore Tracks &amp; Topics</a>
+</h3>
+
+<!-- Organizer -->
+<p style=3D"text-align:left; font-size:14px; color:#333; line-height:1.6;">
+<strong style=3D"color:#0b3d91;">Organized &amp; Managed By</strong><br/>
+Global Knowledge Research Foundation, G R Scholastic
+</p>
+
+<!-- CTA -->
+<div style=3D"text-align:center; margin:20px 0;">
+<a href=3D"https://baigddid.r.bh.d.sendibt3.com/tr/cl/U1D1vLjKwPnyeibFjGjw9=
+7UnFjpGl5Wx13kSklpCgapgqMpCvkSeHMKeQZUYul4If-Qgcl-1pXde6KjnQ20SUdAih0gT2DeY=
+Wb_EZglDVQ8TOxBwu2-VuStcNNVXppVmEs0aVXvS0qooOtojsd0AJ50CRS0xpWBiAJUzVFKbpEm=
+k7Y7YvZzVs0nCBxCEOCgxSM0rGh4OPhxvFZVgnmc51r6Pj13jAhLq_lqFiGeqWcZpJdB6IYYwW0=
+1dPkRIf3TvCgJ-4yyE314EScOZ_SF-HRXUeL4oGm-4jQgHUDVCu4Y9B794EVHLWiIKm8gkK6PXP=
+IdQvrKj82pfzY-uFPJPH-y5g8Qvo3V29ZiLV5hSDLEpNpqdu84Mi2PKaQKrV9ftOdbjVBy-VFdl=
+jBtwcOWMQQjBu9hsxb0yFsamtHJthqF3WPmQz-82PhrHcZUMp79hSxSDP5aTng" style=3D"ba=
+ckground:#0b3d91; color:#ffffff; padding:12px 22px; text-decoration:none; b=
+order-radius:5px; display:inline-block; font-size:14px;">
+Submit Your Paper Now
+</a>
+</div>
+
+<hr style=3D"border:none; border-top:1px solid #ddd;"/>
+
+<!-- Closing -->
+<p style=3D"text-align:left; font-size:14px; color:#333;">
+We look forward to your valuable contribution.
+</p>
+
+<p style=3D"text-align:left; font-size:14px; color:#333;">
+<strong>Regards,</strong><br/>
+<strong>Convener</strong><br/>
+WorldS4 2026<br/>
+London, UK<br/>
+Website - https://www.worlds4.co.uk
+</p>
+
+</td>
+</tr>
+
+<!-- Footer -->
+<tr>
+<td style=3D"background:#f4f6f9; padding:20px; text-align:center; font-size=
+:14px; color:#555;">
+
+<p>
+If you prefer not to receive further emails, you may
+<a href=3D"https://baigddid.r.bh.d.sendibt3.com/tr/cl/tYYrIcaVuHHlG-4xXCDMa=
+41NSMbWMITiQTPzg8ujQXN0Q4N0erin3Va0eZmPftg9xVScACecM88hQ5HEDnTBgna529v19zPO=
+QVdipecuPO92BcjOAN9zZSA3VMNlzHKsxsto8meBd6QaoHwCYMYEIqBiDjOGPdrfSSr48TxLJjI=
+1TKoYhGZKzyoKLFsPRa1auG3CTuk4i4sgKxOfb7YUeWUqBwMc4ypDBfBze10WwjRbHSPCP6f64i=
+fFQmgEyTYFZQMWzFhKMkxjpKviWsZipvUIvYqmmjaIfchba5sU2qHjSmzfYGtZB4nWHX2xifoQw=
+JMgnFqSgEWcQtadv_MF4OjVa1qbr98V8jiKe4lVsLrUJCDposvMnz_8wLzPIJ-6btJLT9HKGeay=
+lA0-_w4TzrFPiOVQpA" style=3D"color:#0b3d91;">unsubscribe here</a>.
+</p>
+
+</td>
+</tr>
+
+</tbody></table>
+
+</td>
+</tr>
+</tbody></table>
+
+
+
+</body></html>
+
+----_SiB-1aa8df5d181143aa-Part_1--
+

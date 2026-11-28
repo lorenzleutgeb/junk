@@ -1,0 +1,179 @@
+Return-Path: <navin@seoexpertsheffield.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id mGL9Lww3gmlSDQAAePqFYg
+	(envelope-from <navin@seoexpertsheffield.com>)
+	for <lorenz.leutgeb@falsum.org>; Tue, 03 Feb 2026 18:57:32 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=seoexpertsheffield-com.20230601.gappssmtp.com header.s=20230601 header.b=QW8C0PtU;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of navin@seoexpertsheffield.com has no SPF policy when checking 2607:f8b0:4864:20::642) smtp.mailfrom=navin@seoexpertsheffield.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1770141452;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=WCGdlaFkAnYlrctw6Uon9bclnkDIB8vV/iiu96TDKk8=;
+	b=4SA7GunBPFqrI5ImOWJXpjF8X8G4MWZJe+bj652ipCsb9JndB0f6pUkYh42lpfp54AuESA
+	humXrC/kQ0BgDTj1R2mVyo7Z6tHYKqirDGhD1NDrnFa+WPJ1BnWyeRQ+rQYBiHKD6Yagay
+	wwsrpzbcTP2Wsf6bE4SLfNsBNcz+mnc=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=seoexpertsheffield-com.20230601.gappssmtp.com header.s=20230601 header.b=QW8C0PtU;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of navin@seoexpertsheffield.com has no SPF policy when checking 2607:f8b0:4864:20::642) smtp.mailfrom=navin@seoexpertsheffield.com
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1770141452; a=rsa-sha256; cv=none;
+	b=sSuFDPXBWavvypGy+9SCx+JCUdfx1xXl+UHHs1eh4zezfkD7/Sc2nFAT4cfIdn6MEAYCjo
+	AbiPF8SvbAlApgPvYQxfLOZtq9+QrvKKqNRBEwLb13KvbnTWrk+L1FIaL/6HDSluQWv5Wk
+	uoZK6UJZJxQ+ltHHiICma1SOlRCV+CU=
+Received: from mail-pl1-x642.google.com (mail-pl1-x642.google.com [IPv6:2607:f8b0:4864:20::642])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 19965F19D7
+	for <lorenz.leutgeb@falsum.org>; Tue, 03 Feb 2026 18:57:22 +0100 (CET)
+Received: by mail-pl1-x642.google.com with SMTP id d9443c01a7336-2a79ded11a2so39780935ad.3
+        for <lorenz.leutgeb@falsum.org>; Tue, 03 Feb 2026 09:57:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=seoexpertsheffield-com.20230601.gappssmtp.com; s=20230601; t=1770141434; x=1770746234; darn=falsum.org;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=WCGdlaFkAnYlrctw6Uon9bclnkDIB8vV/iiu96TDKk8=;
+        b=QW8C0PtUlbQMVWrbEetPPALlz5uexHyGODiol3QZUb0puA1eQYNiuFgRAw0wSpCQgx
+         mq9z9wTviEycyFanRCUper8z7o4ZABJui5knc17wNoC5Ku+VIOjut9Z0z23wkG6B5/8B
+         j1MvdFRoJXjVdOA7jldxiE4F1YxUVpssL87xJLW3NphIYI7/eE54eYDHLyK/5ef0VNX/
+         65iYRC5KkfcZtrwHX9bfkzYfLhxtUkckdX2DbF1H+kPRk5k1+FBjc4NKI8iFNY6dzbNG
+         bm1PGezhKLq80e69VPc0Q1ukYK3O+XO7tcIcTH0Dn1SGWaVbyIdP57BF6NKuM2G37zeM
+         gdJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1770141434; x=1770746234;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=WCGdlaFkAnYlrctw6Uon9bclnkDIB8vV/iiu96TDKk8=;
+        b=QVvTw1DtaS7bxQBnGpckIXeiNwRGGLi8TGAQ6uZ2DDFzd1OBZYisRkOcqIlx/RqQV6
+         ejjNZ4NxNXJzrwTtWV2tPA1/hi4NYqc20l/h2fHjx3awzd3N49cDvHDLfPwaFRH/irUf
+         OkgfA5Yuss37XtCEmlm1Mk2ztW5eZN6T/cIxLi+nAkPQ4Bqd/qZXDj6hr8E/msSHFBN1
+         duUp/M3HX3T5TZKmhJ/wJQnX2+21BwPWWEheYFD+E4SKDKuELE/QalssjkfV12a4LYyy
+         e74yyNwPWiiQEHlOg4BLh2F4dl6DN8861eOluErS6pjohqbt/VUcVwp7oE9I7QjSfqOh
+         VLIw==
+X-Gm-Message-State: AOJu0YwRsKihWEp2l4ddMuRayd+Uxo1EbPCA983jEVQJISzFQte9Wlvu
+	NII5I6zBG+Yjsv8dK8usq0aIncmvHm2idI8PbVDljdSDLPRgbdFUGsSrpEr5SWpIjTQOVZWDSoO
+	kinf4
+X-Gm-Gg: AZuq6aJkckCafQMreopq3UznJL09F0HLR++Aud4WhS60XreIyen1UpHX2HxkQkE9JRZ
+	V3MqBLwi2kkol82uFVFVLkFrl9NUCCyy0JoM2BxK2TqRKLHzFkVQJF3LKxqicPeetjkXCdb4uWH
+	RLgnfYLVW3n/jUDEW4n1EXk6cdiJWIYS5GA3cEHIPNAgx2r+9PXQUBwMhpk0uXMBX86R1EP7pig
+	eVNCyUXzWzL6lXulNHdwekJcxCYcrt98NGtUIRPdFIvdzMVlmQ+hJnuAss9/1uLMzCfnInBwodt
+	EoIGLSt9MsnI4itfDYHNcZuFMj775jOucgG9qlnHVxJKnrmMbk/qEg6i1EhFgnJOnDZ8Mn04tlO
+	zQUHATxFKhCG/V85uRyKyM6sn5iN0ugLBdUglDBeEHbup0cQeyJDNIBUXwmCMMhhw5fzbBYTSW1
+	LTMUnCb8p32UHHM8qLZ7soxNjRbIwIs6wqEhrtZNs=
+X-Received: by 2002:a17:903:3c2d:b0:2a2:f0cb:dfa2 with SMTP id d9443c01a7336-2a933ba222bmr1225175ad.13.1770141434325;
+        Tue, 03 Feb 2026 09:57:14 -0800 (PST)
+Received: from Vikas ([2409:40d2:1166:84b4:2c8b:6d2d:712a:eb3b])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2a9338a11f1sm1179665ad.38.2026.02.03.09.57.11
+        for <lorenz.leutgeb@falsum.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 03 Feb 2026 09:57:12 -0800 (PST)
+From: "Navin" <navin@seoexpertsheffield.com>
+To: <lorenz.leutgeb@falsum.org>
+Subject: Designer / Developer
+Date: Tue, 3 Feb 2026 23:12:25 +0530
+Message-ID: <830fe01dc9536$8b92ab50$a2b801f0$@com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_830FF_01DC9564.A54AE750"
+X-Mailer: Microsoft Office Outlook 12.0
+Thread-Index: AdyU2ReEyTrY+xxGQqK4Mpo9ETQsOg==
+Content-Language: en-us
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 3.18
+X-Spam-Score: 3.18
+X-Migadu-Queue-Id: 19965F19D7
+X-TUID: 7GJ5H8FuOYzG
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_830FF_01DC9564.A54AE750
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+I help companies redesign and optimize websites and apps. Stack includes
+React, Laravel, Shopify, WordPress, and UI/UX.
+
+India-based, serving US, EU, and global clients at fair rates.
+
+Let me know if you'd like to see recent work.
+
+Thanks,
+Navin
+
+
+------=_NextPart_000_830FF_01DC9564.A54AE750
+Content-Type: text/html;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><META =
+HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Dus-ascii"><meta name=3DGenerator content=3D"Microsoft Word 12 =
+(filtered medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:10.0pt;
+	margin-left:0in;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoNoSpacing, li.MsoNoSpacing, div.MsoNoSpacing
+	{mso-style-priority:1;
+	margin:0in;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DEN-US><div =
+class=3DWordSection1><p class=3DMsoNoSpacing><span =
+style=3D'font-size:12.0pt'>Hello,<br><br>I help companies redesign and =
+optimize websites and apps. Stack includes React, Laravel, Shopify, =
+WordPress, and UI/UX.<br><br>India-based, serving US, EU, and global =
+clients at fair rates.<br><br>Let me know if you&#8217;d like to see =
+recent =
+work.<br><br>Thanks,<br><b>Navin</b><o:p></o:p></span></p></div></body></=
+html>
+------=_NextPart_000_830FF_01DC9564.A54AE750--
+

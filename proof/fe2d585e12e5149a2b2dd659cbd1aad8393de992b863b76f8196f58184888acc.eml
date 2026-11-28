@@ -1,0 +1,112 @@
+Return-Path: <ahmadnaseri571@gmail.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp0.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id iGXyBhU0hGhw7wAAqHPOHw:P1
+	(envelope-from <ahmadnaseri571@gmail.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Sat, 26 Jul 2025 03:49:09 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id iGXyBhU0hGhw7wAAqHPOHw
+	(envelope-from <ahmadnaseri571@gmail.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Sat, 26 Jul 2025 03:49:09 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=Svpw4dXs;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of ahmadnaseri571@gmail.com designates 2607:f8b0:4864:20::102e as permitted sender) smtp.mailfrom=ahmadnaseri571@gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1753494548;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=NTDebfUdf9iqYbiScQ+suPXObfptcbOCFoXijGLYlKo=;
+	b=p5GlL88o/OwZeunJik8FHB1x7k3wzhPbejr3/D34CEx9IeQYq0cfEbiujcU0An1+fgUw2V
+	YSN9B1gQW9VbVSP/abnrUbouEmW+hWw2krEy5ABdMAXhTL6Zu8XYg1tpmJYX6kTjvOkdRC
+	JLHaqMk/XRh9hQI19Y5hzErWcKxiLAcXqSi06VMLtGBtPiTHXgWdFkft7fvK15BxYbSiWC
+	dqJVKFFXlALgb5kCtiSvpqkTp4EwLGYuqXXNoSZ7mO1bjHid7W14lWvG6oIDF72VoBm/qb
+	Jr9ToFswY5Z19T91yTbJZUAm9kZ4uSgGw5wz6b3pDXa1BLwQunaaCVB0DfxIPA==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=Svpw4dXs;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of ahmadnaseri571@gmail.com designates 2607:f8b0:4864:20::102e as permitted sender) smtp.mailfrom=ahmadnaseri571@gmail.com
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1753494548; a=rsa-sha256;
+	cv=none;
+	b=IJDTt5OLdhA2qP8qPtjCmjInopvPgE4t+ipNjQ5hhJEcK38x8XFzQ0dp7O8np0ehjHvmJ1
+	0z102MF2jwYcanf+A7J3CuI2qlSbttMH4CNc8ugILHEp25RWxbIBpupSF72k9loDGfV9Bu
+	M3Zr4tIaiNtQRCgX0oFOhzw4B7gHUKyCoPezKhP5oooXwjJu2zeW1gSV89f10kEIaShoza
+	Tvoya3UNgY1SkOA1Kc7fFC0iykwz+bf4GZo26RXcg+87JYQIpUPVInkdy+Bv6CsP2LX8Et
+	SPk2ITtfU11hsc34+2FmAtSu6YSQBNSO+u6nGDSCCEHNHmtXhKCOdFek4xqBNQ==
+Received: from mail-pj1-x102e.google.com (mail-pj1-x102e.google.com [IPv6:2607:f8b0:4864:20::102e])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 9FDDD228D7
+	for <kontakt@htlwienwest-alumni.at>; Sat, 26 Jul 2025 03:48:58 +0200 (CEST)
+Received: by mail-pj1-x102e.google.com with SMTP id 98e67ed59e1d1-31393526d0dso2018146a91.0
+        for <kontakt@htlwienwest-alumni.at>; Fri, 25 Jul 2025 18:48:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1753494477; x=1754099277; darn=htlwienwest-alumni.at;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=NTDebfUdf9iqYbiScQ+suPXObfptcbOCFoXijGLYlKo=;
+        b=Svpw4dXsezhGUC61c2fFup6DbLa482pxhKw5kkaLjno15UwcX/s2fnp7tCMtylcdYJ
+         tMtP7O++Gdf/5kvzbVXhBxw8BeFW2UCEmea27F44VCLNgUEA2hcwxkwgziCfSO/v9Q9p
+         ZbJvxcrICPqsbG1Mq/IJuMd8LZH0VsJAKnoHz0LktkjxCo+QAAetpCBRXjdjemSpD36e
+         t73ScszjocyOrYocDllG7rPWAgMrs1uh5JoX3PJeygSszoxGUNjVWsl7nvcwoIeKLKjy
+         NAirWvCYZmGPYGZJdh4jj/shhMZ7JMkaiIzyXnHQA9fP55dQXuXn38N515HxI+dUO+JU
+         GDoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1753494477; x=1754099277;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=NTDebfUdf9iqYbiScQ+suPXObfptcbOCFoXijGLYlKo=;
+        b=oA7qmIdFvvy4fxjjHo1I+Ivbb5v4ChJ1DDgD20xv2kFTp7F/AotH3JzM7pUOPkdAQm
+         hB3nRIkWpSEqOBr39K7iYmu44DM5J/26ItSh4fgR62AfDxHs7FheoxlBwUy5/BdN4ogN
+         J8bbbxITwfTd2p7NKSmUAEdXNReiwaSOERzV+BPh57kJnLE8YkzoHgE4Dslk1vlc3OH/
+         EDQlASNUSyqtgUDicv+XbSjPE4miQKCiHpq/+g53H+HgxTdVk7zJ7unYuyoTCbCbwTn8
+         RUfn/ax7UM/Ugv1xo9SJ5nAm24Fs1iOgAOcerMjfMh4P47wYRkBgQrI5EymMj1c8+D6L
+         dqqg==
+X-Forwarded-Encrypted: i=1; AJvYcCWDRysuikpSRopf1+LZ9Pjf/i9HHAdAeG0lJK3r8Y7viOlm/YGLKQLO7xLvgaB6uVPzSNyjpBPZ@htlwienwest-alumni.at
+X-Gm-Message-State: AOJu0YxnEbY72/41dPoq0MsRQgluezD+b4fA/K7WMlA18b64hNOE0sNj
+	Bew34K+i/gj5drB8CHl7K9o7t9XgQMvJcd6IsoitbipesDVMgPu9EgQEu+7Yls0ovsRpATft6uM
+	05Q06723IUEpB0wHiDV9EjuY8nB21b0Q=
+X-Gm-Gg: ASbGncuUeTfUa+TnXiM7eaVqBmdAwWBDaP/6iPIu/wHdxnzFo85IDVPJ1NV3svo1tEK
+	NnyJF2V5Xwl7d2JfrYjK/pWfOJoSZkK3VFceSDYNajCa7hDk/1USrOSAtPKrGMxzEHTl66MmJFo
+	I9cNRRC1wF5aFNg3PAPPU1bu+2xIvkZ8IdPOkCsGh75eZhGOXjh3fa8pVMFESODpFJlkbCSQkKN
+	nzpeLmjq1H6jR7zSXHa
+X-Google-Smtp-Source: AGHT+IG2HyG6m3JJrk7J77NYLCh7kx6x5FwCS9KPqrwtiXWE8pPBIVy68XZwDPc0ghMFenmbKD0QZpubvpMlZoJSwG0=
+X-Received: by 2002:a17:90b:248f:b0:31e:8423:3764 with SMTP id
+ 98e67ed59e1d1-31e842337f5mr1447048a91.10.1753494477223; Fri, 25 Jul 2025
+ 18:47:57 -0700 (PDT)
+MIME-Version: 1.0
+From: Jennifer Osborne <ahmadnaseri571@gmail.com>
+Date: Sat, 26 Jul 2025 01:47:45 +0000
+X-Gm-Features: Ac12FXxWtALpRPK02MgAfRp5KloApSTIthgG-GE8LIm3eHq7tUAkTyQ5LKt2g2o
+Message-ID: <CACdKtqBafKQX=bJKRm5+UsvOJTw6U3xPFREtSSciJOfbNQ=1iw@mail.gmail.com>
+Subject: I would appreciate it if you could deliver insight on your solutions.
+To: undisclosed-recipients:;
+Content-Type: multipart/alternative; boundary="0000000000006e3ac4063acb3f4f"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Spam-Score: 1.89
+X-Migadu-Queue-Id: 9FDDD228D7
+X-Migadu-Scanner: mx10.migadu.com
+X-Migadu-Spam-Score: 1.89
+X-TUID: 1LzOI5QgMzcZ
+
+--0000000000006e3ac4063acb3f4f
+Content-Type: text/plain; charset="UTF-8"
+
+We're interested in continued business together, we would like your product
+pricing on Whatsapp below: .
+https://wa.me/48794122372?text=hello127
+
+--0000000000006e3ac4063acb3f4f
+Content-Type: text/html; charset="UTF-8"
+
+<div dir="ltr">We&#39;re interested in continued business together, we would like your product pricing on Whatsapp below: .<div><a href="https://wa.me/48794122372?text=hello127">https://wa.me/48794122372?text=hello127</a><br></div></div>
+
+--0000000000006e3ac4063acb3f4f--

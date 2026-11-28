@@ -1,0 +1,624 @@
+Return-Path: <bounce@author.email.elsevier.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id aHjMG6YJoma7rh0APvvapA:P1
+	(envelope-from <bounce@author.email.elsevier.com>)
+	for <lorenz>; Thu, 25 Jul 2024 10:15:34 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id aHjMG6YJoma7rh0APvvapA
+	(envelope-from <bounce@author.email.elsevier.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Thu, 25 Jul 2024 10:15:34 +0200
+Received: from r194.author.email.elsevier.com ([172.82.239.194]:11280)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <bounce@author.email.elsevier.com>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.97) id 1sWtdH-00000002dr5-3QIO
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 25 Jul 2024 10:15:34 +0200
+X-Notes-Item: [/]   FROM_HAS_DN  FROM_NEQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  PRECEDENCE_BULK  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_VERYGOOD  R_SPF_ALLOW  ASN  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  XM_CASE  FORGED_SENDER  ARC_NA  MIME_TRACE  RCPT_COUNT_ONE  HAS_REPLYTO  
+    [HHH] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 JOIN_MILLIONS RCVD_IN_MSPIKE_H4 HTML_MESSAGE RCVD_IN_MSPIKE_WL DKIMWL_WL_HIGH ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=author.email.elsevier.com; s=elsevierli; t=1721895327;
+	bh=BTj/wHsU1b5PPqQQOSc+2XyYx4sCUpBl/6RT2kIMr9I=;
+	h=From:Subject:Date:To:MIME-Version:Message-ID:List-Unsubscribe:
+	 List-Unsubscribe-Post:Content-Type;
+	b=LoNHoHuzRRO8GDcw/cY7Ys1wfMClhUcZGMTaVrZo+Y20ZIy92mMAeJo+UyZqxtacP
+	 p/xkbkDsMG/ej/44guitraBvvdnBR68g7amuLrz8mbY+axoSqoaOwkdB0rh22xl0ly
+	 E3bL6d0J1zUeMpaT7e2hN41tLX30U+dyVR0DJpjaqGEPip1c9fFtCNaHku2wcNyVEv
+	 iTsd2CJzMvIGtsVPz0U0/xNa25Lbwk0CCGjrJjLkGxx0BbbSerOgtO7EdcuCBrp+7M
+	 w8JU9EPfM2LHpfIal1C40nVCgQxnbQpI4XU3u0uvJM9YzToMtb7lc8SAipMJL9hhxc
+	 9xFWoK8WNzxdg==
+X-MSFBL: A0JOBr6cG+KgM4LQAr/ul9TTOtav6oUMI5ZkcxRbI+w=|eyJnIjoicHJvZC5zdG1
+	qXzJlYWM4ZmRjLTliYzItNGE3Mi1iYTI0LWEyYjQ3YjdjOGJmMyIsImIiOiJhd3N
+	fZWxzZXZpZXJsaW1pdGVkX3Byb2QxX3Byb2Quc3Rtal9tb21lbnR1bTExX210YTA
+	wMl8xNzIuODIuMjM5LjE5NCIsInIiOiJsb3JlbnpAbXBpLWluZi5tcGcuZGUiLCJ
+	yY3B0X21ldGEiOnsgImluIjogImVsc2V2aWVfbWlkX3Byb2QxIiwgInIiOiAibG9
+	yZW56QG1waS1pbmYubXBnLmRlIiwgIm0iOiAiMTgyNTg5NTk0NiIsICJkIjogIjQ
+	5MzQ2MTc5IiwgImkiOiAiIiB9fQ==
+Received: from [10.38.143.4] ([10.38.143.4:7626] helo=r193.author.email.elsevier.com)
+	by momentum11.lon7.cpt.adobe.net (envelope-from <bounce@author.email.elsevier.com>)
+	(ecelerity 4.2.38.999 r(:)) with ESMTP
+	id 38/08-24981-F9902A66; Thu, 25 Jul 2024 01:15:27 -0700
+From: "Elsevier" <update@author.email.elsevier.com>
+Subject: Projekt DEAL Agreement
+Date: Thu, 25 Jul 2024 09:15:26 +0100
+To: <lorenz@mpi-inf.mpg.de>
+Reply-To: "stmjournals" <stmjournals@elsevier.com>
+MIME-Version: 1.0
+X-mailer: nlserver, Build 6.7.0
+Message-ID: <NM635EF32C102F0F683elsevie_mid_prod1-Ym91bmNlQGF1dGhvci5lbWFpbC5lbHNldmllci5jb20=@author.email.elsevier.com>
+Precedence: bulk
+List-Unsubscribe: <mailto:bounce@author.email.elsevier.com?subject=unsubscribe%3CNM635EF32C102F0F683elsevie_mid_prod1-Ym91bmNlQGF1dGhvci5lbWFpbC5lbHNldmllci5jb20%3D@author.email.elsevier.com%3E>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Content-Type: multipart/alternative;
+	charset="windows-1252";
+	boundary="----=_NextPart_244_EE7F5E42.EE7F5E42"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -0.4 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: MANY_INVISIBLE_PARTS(0.05)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PRECEDENCE_BULK(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ASN(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: XM_CASE(0.50)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Message-ID: NM635EF32C102F0F683elsevie_mid_prod1-Ym91bmNlQGF1dGhvci5lbWFpbC5lbHNldmllci5jb20=@author.email.elsevier.com
+X-Spam-MPI-Report: Content analysis details:
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.1 JOIN_MILLIONS BODY: Join Millions of Americans
+ * -0.0 RCVD_IN_MSPIKE_H4 RBL: Very Good reputation (+4)
+ *      [172.82.239.194 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.0 DKIMWL_WL_HIGH DKIMwl.org - High trust sender
+ -------------------------------------------------------------------------------
+ * -3.0 Total Score
+X-Spam-MPI-Level: [/]   FROM_HAS_DN  FROM_NEQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  PRECEDENCE_BULK  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_VERYGOOD  R_SPF_ALLOW  ASN  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  DMARC_POLICY_ALLOW  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  XM_CASE  FORGED_SENDER  ARC_NA  MIME_TRACE  RCPT_COUNT_ONE  HAS_REPLYTO  
+    [HHH] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 JOIN_MILLIONS RCVD_IN_MSPIKE_H4 HTML_MESSAGE RCVD_IN_MSPIKE_WL DKIMWL_WL_HIGH 
+X-MPI-Decontamination: 029A2EDC2DDFCA7B643930D2FFF6D1A570F7F007
+X-TUID: uOnFqs5RUlJ4
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_244_EE7F5E42.EE7F5E42
+Content-Type: text/plain;
+	charset="windows-1252"
+Content-Transfer-Encoding: 8bit
+
+Germany Agreement 
+  	
+  	
+
+ https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f919108&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=mtSHZwL9eqyg1q-uDOcH6AN_mdv6ngWujpok4qN7cNU 	----------------------------------------------------------------------------
+To view this message in HTML format, click here:
+ https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f919109&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXyZwMT0lNDBwaHhIaDBrd2JYN1djTWVPVDRkbm50JTJCUyUyQms5NkhGS3ViNTlWbnJ1UW5aVSUzRA&s=lnKFTeTMQZRjNm29SQoWS7tdNwipOTvLudrlhhwGLdk 
+or paste this link in a Web browser
+----------------------------------------------------------------------------	
+	
+  	
+
+Germany Agreement 
+Join thousands of authors – publish your 
+article open access via the agreement between the German DEAL Consortium and Elsevier 	
+	
+
+Dear Lorenz Leutgeb, 
+
+We are excited to share that thousands of articles were published through the  https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f91910a&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=J0ISLuesZpGlwIZGycRekwxH8csY2SKf7s0Lb0GIq4A agreement  between Elsevier and the German DEAL Consortium. Articles were published in a variety of journals, including established journals with high Impact Factors and CiteScores. 
+
+Under the terms of this agreement, the cost of publishing open access is covered centrally. When publishing open access in eligible hybrid, Cell Press, The Lancet, and fully gold open access journals, eligible corresponding authors from participating institutions will not be charged fees by Elsevier.* 
+
+ https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f91910b&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=cew3ywkwKS-nUA3iQPTjyYwiDnjQLhsqCRI32K_pSi4 	 https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f91910c&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=HChiLMh1RhwKIevZRQDOdo-Lorkjv9mmlQIm9RWv3uI Learn More 	
+
+How does publishing under the agreement work? 
+
+	- Verify if your institution is included in the   https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f91910d&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=6ks7LqoQ_hF5Q4riG6oKvkzW7dIB3Ei52WHNQoxn4YI agreement . 
+
+	- Explore the   https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f91910e&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=xFoDBJzcBVDXydYP2A78a3cL9IecoxDymhAsc_YEwxs journals  covered by the agreement in your field of research. 
+
+	-  https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f91910f&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=4moQzTuMYUbtXeSjZVRvqU_gAZ8InlcwIsyEpdUhvVI Submit  your research! Upon acceptance, the article publishing charge (APC) will be covered by your institution.* 
+
+	- Don't just get published; get discovered! Publishing open access with us means that millions of researchers around the world will be able to find and read your work, completely free. 
+
+ https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f919110&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=fE8u_zwhguqRPtWW5LX4WgAR04RqJW0dfJhliti4Vxc 	 https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f919111&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=egnYLY5rLhE23jkTLGFp_PPBi6J0cJnrd5aDSFQ-TP0 Get started 	
+	
+
+Learn more about Elsevier, publishing open access and agreements by visiting our   https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f919112&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=YGDrlnrPdDhHB3khQElmR4gLlSODNPCoKwBLsdv0FNY OA Author Hub . You can find more information about the DEAL agreement at the DEAL Konsortium info page  https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f919113&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=IgzT2K_QP8qEd0btOoWel-_qg4Tvba-kD7Qk7yztC_s For Authors . 
+	
+	
+
+*Some institutions may pass on some or all of the publishing fees to their authors. Check your institutional policy with your local library or OA officer. 	
+How do you ensure you are submitting to a trusted journal?  https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f919114&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=tZatE6DSREkwtRvZaebzDfhjFwcTmVRkaYl4xLN2vKU Visit Think-Check-Submit 	
+	
+
+	
+	
+
+ https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f919115&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=4YvjTcxIyU7QYaTqB7w_5whxgk3lOajV9TNfkw3Wr6E 	
+
+	
+   
+Author Services - Services & Solutions
+ is a communication type sent to you by Elsevier STM Journals 
+
+Change your marketing email preferences -  https://t.author.email.elsevier.com/r/?id=t6cd4f60a,15cad92c,f919119&e=dXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXyZwMT1leUpoYkdjaU9pSklVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKMWMyVnlTV1FpT2lJNE5qRTROamszTWlJc0ltbHpRV1J0YVc0aU9tWmhiSE5sTENKcFlYUWlPakUyTnpjeE1EazRORGdzSW1WNGNDSTZNVGN3T0RZME5UZzBPSDAuQ21xTVdiZDhVRklOSFN1aWJqWE9VeVpIYnY4LTFZdGN6YkJPSGdURWhhbyZwMj1pbmZvcm1hdGlvbi5hdXRob3JTb2x1dGlvbnMmcDM9U1RNSl8yMzk3OTJfU1RNSklOX09BJnA0PU9QNDQ1NzkmcDU9MzY1NjE1NDA0&s=f9PkXI4gIZdL7Qnq6FTZkeHvCSzk16IprASPz80KfLU 
+
+Copyright 2024 Elsevier Limited All rights reserved. | Elsevier Privacy Policy 
+Elsevier Limited, 125 London Wall, London, EC2Y 5AS
+
+   
+
+------=_NextPart_244_EE7F5E42.EE7F5E42
+Content-Type: text/html;
+	charset="windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8" />
+<meta name=3D"viewport" content=3D"width=3Ddevice-width" />
+
+<title>Germany Agreement</title>
+<style type=3D"text/css">
+
+ @media only screen and (max-device-width: 480px)
+{                      }
+
+p {   margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: 0em;
+  margin-right: 0em;  
+   color: #53565A;
+}
+a {text-decoration:none}
+img {
+    -ms-interpolation-mode:bicubic;
+  }
+ol {
+  mso-font-weight: bold;
+  font-weight: bold;
+  color: #e9711c;
+  mso-color: #e9711c;
+}
+
+ol p {
+  font-weight: normal;
+  color: #53565A;
+}
+ul {
+  mso-font-weight: bold;
+  font-weight: bold;
+  font-size:22px;
+  color: #e9711c;
+  mso-color: #e9711c;
+}
+
+ul p {
+  font-weight: normal;
+  font-size:15px;
+  color: #53565A;
+}
+a:link {
+    color: #007398;
+}
+</style>
+</head>
+
+<body style=3D"margin-left: 0px; margin-top: 0px; margin-right: 0px; min-wi=
+dth:100%; background-color:#FFFFFF">
+<div style=3D"display:none;font-size:1px;color:#333333;line-height:1px;max-=
+height:0px;max-width:0px;opacity:0;overflow:hidden;">Germany Agreement</div=
+>
+
+<style type=3D"text/css">
+
+p {   margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: 0em;
+  margin-right: 0em;  
+   color: #53565A;
+}
+a {text-decoration:none}
+img {
+   -ms-interpolation-mode:bicubic;
+  }
+ol {
+  mso-font-weight: bold;  
+  font-weight: bold;
+  color: #e9711c;
+  mso-color: #e9711c;
+}
+
+ol p {
+  font-weight: normal;
+  color: #53565A; 
+}
+ul {
+  mso-font-weight: bold;
+  font-weight: bold;
+  font-size:22px;
+  color: #e9711c;
+  mso-color: #e9711c;
+}
+
+ul p {
+  font-weight: normal;
+  font-size:15px;
+  color: #53565A;
+}
+</style>
+
+<div align=3D"center">
+  <div style=3D"max-width:600px; background-color:#FFFFFF">
+    <!--[if gte mso 9]>
+     <table width=3D"600" border=3D"0" cellspacing=3D"0" cellpadding=3D"0">
+          <tr>
+          <td>
+    <![endif]-->
+    
+    <!--Begin Elsevier tree header, grey line, browser link -->
+    <table width=3D"100%" border=3D"0" align=3D"center" cellpadding=3D"0" c=
+ellspacing=3D"0" bgcolor=3D"#FFFFFF" >
+   <tr>
+     <td  align=3D"left" valign=3D"top" bgcolor=3D"#FFFFFF" style=3D"font-s=
+ize:10px">&nbsp;</td>
+   </tr>
+   <tr>
+     <td  align=3D"left" valign=3D"top" bgcolor=3D"#FFFFFF" style=3D"font-s=
+ize:5px">&nbsp;</td>
+   </tr>
+   <tr>
+     <td width=3D"100%"  align=3D"left" valign=3D"top" bgcolor=3D"#FFFFFF" =
+style=3D"font-size:5px"><table width=3D"100%" border=3D"0" cellspacing=3D"0=
+" cellpadding=3D"8" style=3D"padding-bottom:1.5em">
+       <tr>
+         <td width=3D"15%" align=3D"left" valign=3D"top"><a href=3D"https:/=
+/t.author.email.elsevier.com/r/=3Fid=3Dh6cd4f60a,15cad92c,f918eaa&e=3DdXRtX=
+2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lk=
+PTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV=
+0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=3DYOX4_MbJvCZe2ixID5zHSiQ_PdSrPYU=
+ujhNqWGTxONA" target=3D"_blank"><img src=3D"https://admin1.journals.elsevie=
+r.com/media/rnflemae/elsevier-tree-classic.png" alt=3D"Elsevier" width=3D"6=
+8" height=3D"75" border=3D"0" /></a></td>
+         <td width=3D"85%" align=3D"right" valign=3D"middle" bgcolor=3D"#FF=
+FFFF" style=3D"font-size: 13px; color: #53565A; font-family: Arial, Helveti=
+ca, sans-serif; line-height:18px;"><p align=3Dcenter>
+  <font style=3D"font-family: Verdana, Arial; font-size: 10px">
+  If you are unable to view this message correctly,
+  <a href=3D"https://t.author.email.elsevier.com/r/=3Fid=3Dh6cd4f60a,15cad9=
+2c,f918eab&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVt=
+PWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUp=
+JTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXyZwMT0lNDBwaHhIaD=
+Brd2JYN1djTWVPVDRkbm50JTJCUyUyQms5NkhGS3ViNTlWbnJ1UW5aVSUzRA&s=3DpED8_moF_T=
+kscon7Qs0O5MR0OK-YazfVLGcpOI5mDtg" _label=3D"Mirror Page" _type=3D"mirrorPa=
+ge">click here</a>
+  </font>
+</p></td>
+       </tr>
+     </table>
+     </td></tr>
+     <tr>
+      <td align=3D"left" valign=3D"top" bgcolor=3D"#FFFFFF" style=3D"border=
+-top: 2px solid #f2f2f2">&nbsp;</td>
+    </tr>
+  </table>
+  <!--End Elsevier tree header and grey line -->
+  
+  <!--Main content-->
+  <table width=3D"100%" border=3D"0" align=3D"center" cellpadding=3D"0" cel=
+lspacing=3D"0">
+     <!--Begin CTA - Main header-->
+    <tr>
+      <td align=3D"left" valign=3D"top" bgcolor=3D"#FFFFFF"><table width=3D=
+"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"15">
+        <tr>          
+          <td align=3D"left" valign=3D"top" bgcolor=3D"#FFFFFF" style=3D"fo=
+nt-size: 22px;  background-color: #ffffff; color: #A7A8AA; font-family: Ari=
+al, Helvetica, sans-serif;"><span style=3D"line-height:28px">Germany Agreem=
+ent</span><br />
+          <span style=3D"font-size:30px; color:#53565A; line-height:35px">J=
+oin thousands of authors =96 publish your <br />
+          article open access via the agreement between the German DEAL Con=
+sortium and Elsevier</span></td>
+          </tr>
+        
+      </table></td>
+    </tr>
+    <!--end CTA - Main header-->
+    <tr>
+      <td width=3D"100%" align=3D"left" valign=3D"top" bgcolor=3D"#FFFFFF">=
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"15">
+        <tr><p>Dear Lorenz Leutgeb,
+</p>
+          <td width=3D"100%" align=3D"left" valign=3D"top" bgcolor=3D"#FFFF=
+FF" style=3D"font-family: Arial, Helvetica, sans-serif; font-size:15px; col=
+or:#53565A; line-height:24px"><p>We are excited to share that thousands of =
+articles  were published through the <a href=3D"https://t.author.email.else=
+vier.com/r/=3Fid=3Dh6cd4f60a,15cad92c,f918eac&e=3DdXRtX2NhbXBhaWduPVNUTUpfM=
+jM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNf=
+SUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ=
+1dG1fc291cmNlPUFDXw&s=3DemHNLucznXK1bXBUpkJq7Dbvr8aj9KR8B-ELpqZ9nrY" target=
+=3D"_blank">agreement</a> between Elsevier and the German DEAL  Consortium.=
+ Articles were published in a variety of journals, including  established j=
+ournals with high Impact Factors and CiteScores. </p>
+            <p>              Under the  terms of this agreement, the cost o=
+f publishing open access is covered  centrally. When publishing open  acces=
+s in eligible hybrid, Cell Press, The Lancet, and fully gold open access  j=
+ournals, eligible corresponding authors from  participating institutions wi=
+ll not be charged fees by Elsevier.* </p>
+<table width=3D"320" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"display:block">
+  <tbody>
+                <tr>
+                  <td width=3D"50" align=3D"left" valign=3D"middle" bgcolor=
+=3D"#FFFFFF" style=3D"font-size: 18px; font-family: Arial, Helvetica, sans-=
+serif; color: #007398; text-decoration: none; background-color: #FFFFFF; pa=
+dding-right:10px; width:50px !important"><a href=3D"https://t.author.email.=
+elsevier.com/r/=3Fid=3Dh6cd4f60a,15cad92c,f918ead&e=3DdXRtX2NhbXBhaWduPVNUT=
+UpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZT=
+SVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk=
+3NiZ1dG1fc291cmNlPUFDXw&s=3DvwiGrznh5sKo9r1LXopdM6w0uTEjPjWsxDA0LQtqYn0" ta=
+rget=3D"_blank"><img src=3D"https://admin1.journals.elsevier.com/media/1mkp=
+dwe3/cta-primary-arrow.png" alt=3D"" width=3D"41" height=3D"47" style=3D"ma=
+x-width:100%; display:inline" /></a></td>
+                  <td width=3D"270" align=3D"left" valign=3D"middle" bgcolo=
+r=3D"#FFFFFF" style=3D"font-size: 18px; font-family: Arial, Helvetica, sans=
+-serif; color: #007398; text-decoration: none; background-color: #FFFFFF;wi=
+dth:270px !important"><a href=3D"https://t.author.email.elsevier.com/r/=3Fi=
+d=3Dh6cd4f60a,15cad92c,f918eae&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJ=
+Tl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVN=
+UTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPU=
+FDXw&s=3DTBL9WtzmduEO2OAV45Pxa3bHsLcR-CQAgSo-7TeKT-Y" target=3D"_blank" sty=
+le=3D"color: #007398; text-decoration:none" onmouseover=3D"this.style.color=
+=3D'#e9711c'" onmouseout=3D"this.style.color=3D'#007398'">Learn More</a></t=
+d>
+                </tr>
+              </tbody>
+        </table>
+        
+        <p><strong>How does publishing  under the agreement work=3F</strong=
+></p>
+              <ol start=3D"1" type=3D"1">
+                <li>
+                  <p>Verify       if your institution is included in the&nb=
+sp;<a href=3D"https://t.author.email.elsevier.com/r/=3Fid=3Dh6cd4f60a,15cad=
+92c,f918eaf&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXV=
+tPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTU=
+pJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=3DoSSRFRsd-z=
+AmxkvwiowsCIzb5V3oZQzrAcin9dxgW1U" target=3D"_blank">agreement</a>.</p>
+                </li>
+                <li>
+                  <p>Explore       the&nbsp;<a href=3D"https://t.author.ema=
+il.elsevier.com/r/=3Fid=3Dh6cd4f60a,15cad92c,f918eb0&e=3DdXRtX2NhbXBhaWduPV=
+NUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwN=
+iZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5=
+Mzk3NiZ1dG1fc291cmNlPUFDXw&s=3DdTJozu8yqLkJo6RfmqxNINwDxhtpYgnCCy_TqdTTV6I"=
+ target=3D"_blank">journals</a> covered by the agreement in your field of  =
+     research.</p>
+                </li>
+                <li>
+                  <p><a href=3D"https://t.author.email.elsevier.com/r/=3Fid=
+=3Dh6cd4f60a,15cad92c,f918eb1&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJT=
+l9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNU=
+TUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUF=
+DXw&s=3D7yeZGirJmLymyEZRW6fbe0RmLUqUGuf3rKR2Ktck70o" target=3D"_blank">Subm=
+it</a> your research! Upon       acceptance, the       article publishing c=
+harge (APC) will be covered by your institution.* </p>
+                </li>
+                <li>
+                  <p>Don't       just get published; get discovered! Publis=
+hing open access with us means       that millions of researchers around th=
+e world will be able to find and       read your work, completely free.</p>
+                </li>
+              </ol>
+              <div>
+                <div> </div>
+              </div>
+<table width=3D"320" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"display:block">
+  <tbody>
+                <tr>
+                  <td width=3D"50" align=3D"left" valign=3D"middle" bgcolor=
+=3D"#FFFFFF" style=3D"font-size: 18px; font-family: Arial, Helvetica, sans-=
+serif; color: #007398; text-decoration: none; background-color: #FFFFFF; pa=
+dding-right:10px;width:50px !important"><a href=3D"https://t.author.email.e=
+lsevier.com/r/=3Fid=3Dh6cd4f60a,15cad92c,f9190ce&e=3DdXRtX2NhbXBhaWduPVNUTU=
+pfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTS=
+VNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3=
+NiZ1dG1fc291cmNlPUFDXw&s=3DTzfxgWw_KMsTwWQj7ViFmy0wBZ2enWFofi6_Y5O8ITc" tar=
+get=3D"_blank"><img src=3D"https://admin1.journals.elsevier.com/media/1mkpd=
+we3/cta-primary-arrow.png" alt=3D"" width=3D"41" height=3D"47" style=3D"max=
+-width:100%; display:inline" /></a></td>
+                  <td width=3D"270" align=3D"left" valign=3D"middle" bgcolo=
+r=3D"#FFFFFF" style=3D"font-size: 18px; font-family: Arial, Helvetica, sans=
+-serif; color: #007398; text-decoration: none; background-color: #FFFFFF;wi=
+dth:270px !important"><a href=3D"https://t.author.email.elsevier.com/r/=3Fi=
+d=3Dh6cd4f60a,15cad92c,f9190cf&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJ=
+Tl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVN=
+UTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPU=
+FDXw&s=3DQnFziw6tvJsbNYSZCglihMbpEWG6De8nHsC75_qfd0g" target=3D"_blank" sty=
+le=3D"color: #007398; text-decoration:none" onmouseover=3D"this.style.color=
+=3D'#e9711c'" onmouseout=3D"this.style.color=3D'#007398'">Get started</a></=
+td>
+                </tr>
+                <tr>
+                  <td width=3D"270" colspan=3D"2" align=3D"center" valign=
+=3D"top"></td>
+                  </tr>
+                </tbody>
+         </table>
+        <p>Learn more about Elsevier, publishing  open access and agreement=
+s by visiting our&nbsp;<a href=3D"https://t.author.email.elsevier.com/r/=3F=
+id=3Dh6cd4f60a,15cad92c,f9190d0&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUp=
+JTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPV=
+NUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlP=
+UFDXw&s=3D3UL4Vdh4ynqsX-hsc2bcVFhb8FIRu0daYrSU4yPbcrM" target=3D"_blank">OA=
+ Author Hub</a>. You can find more  information about the DEAL agreement at=
+ the DEAL Konsortium info page <a href=3D"https://t.author.email.elsevier.c=
+om/r/=3Fid=3Dh6cd4f60a,15cad92c,f9190d1&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5Nzk=
+yX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9Jm=
+RnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc=
+291cmNlPUFDXw&s=3DScN9u2WuQhcYKdkDLwrdJB5yppdOYgQ41ZH4-b4RZHo" target=3D"_b=
+lank">For Authors</a>.</p>
+</td>
+        </tr>
+      </table></td>
+    </tr>
+  
+    <tr>
+      <td width=3D"100%" align=3D"left" valign=3D"top"><table width=3D"100%=
+" border=3D"0" cellspacing=3D"0" cellpadding=3D"10">
+       <tr>
+         <td align=3D"left" valign=3D"top" bgcolor=3D"#fafafa" style=3D"fon=
+t-family: Arial, Helvetica, sans-serif; font-size: 13px; -webkit-text-size-=
+adjust: none; color: #53565A">*Some institutions may pass on some or all of=
+ the publishing fees to their authors. Check your institutional policy with=
+ your local library or OA officer. </td>
+       </tr>
+       <tr>
+         <td align=3D"left" valign=3D"top" bgcolor=3D"#fafafa" style=3D"fon=
+t-family: Arial, Helvetica, sans-serif; font-size: 13px; -webkit-text-size-=
+adjust: none; color: #53565A">How do you ensure you are submitting to a tru=
+sted journal=3F <a href=3D"https://t.author.email.elsevier.com/r/=3Fid=3Dh6=
+cd4f60a,15cad92c,f9190d2&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQS=
+Z1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfM=
+jM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=
+=3DDy6DjmXL98ZCuVq078ql4Xz72n1wS9828aklV7xZz7g" target=3D"_blank" style=3D"=
+color:#007398">Visit Think-Check-Submit</a></td>
+       </tr>
+      </table></td>
+    </tr>
+  </table>
+  <!--End main content-->
+  <!--Footer-->
+  <table width=3D"100%" border=3D"0" align=3D"center" cellpadding=3D"0" cel=
+lspacing=3D"0" style=3D"width:100% !important; min-width:100%">
+    <tr>
+      <td width=3D"100%" align=3D"left" valign=3D"top">
+        <table align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"=
+10" cellspacing=3D"0">
+          <tr>
+            <td width=3D"100%" align=3D"left" valign=3D"top" bgcolor=3D"#FF=
+FFFF" style=3D"border-top:2px solid #e9711c"></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td width=3D"100%" align=3D"left" bgcolor=3D"#ebebeb">
+        <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D=
+"10">
+          <tr>
+            <td width=3D"100%" align=3D"left" valign=3D"top" bgcolor=3D"#FF=
+FFFF" style=3D"color:#53565A; font-family: Arial, Helvetica, sans-serif; fo=
+nt-size:12px; -webkit-text-size-adjust: none; ">
+              <table width=3D"110" border=3D"0" align=3D"left" cellpadding=
+=3D"10" cellspacing=3D"0">
+                <tr>
+                  <td width=3D"100%" align=3D"left" valign=3D"top" bgcolor=
+=3D"#FFFFFF" style=3D"padding-right:3em"><a href=3D"https://t.author.email.=
+elsevier.com/r/=3Fid=3Dh6cd4f60a,15cad92c,f9190d3&e=3DdXRtX2NhbXBhaWduPVNUT=
+UpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZT=
+SVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk=
+3NiZ1dG1fc291cmNlPUFDXw&s=3Do-IfGK3gR1OYcrgKNH0PFUKEO2A_bxdQ1tcXAGimuDs" ta=
+rget=3D"_blank"><img src=3D"https://admin1.journals.elsevier.com/media/rnfl=
+emae/elsevier-tree-classic.png" alt=3D"Elsevier" width=3D"68" height=3D"75"=
+ border=3D"0" /></a></td>
+                </tr>
+              </table>
+              <br />
+            </td>
+          </tr>
+          <tr>
+            <td align=3D"left" valign=3D"top" bgcolor=3D"#FFFFFF" style=3D"=
+color:#53565A; font-family: Arial, Helvetica, sans-serif; font-size:12px; -=
+webkit-text-size-adjust: none; ">   
+<P style=3D"FONT-SIZE: 11px; FONT-FAMILY: Arial, Helvetica, sans-serif; COL=
+OR: #999999; TEXT-ALIGN: center">Author Services - Services & Solutions
+ is a communication type sent to you by Elsevier STM Journals. <BR><a style=
+=3D"COLOR: black" href=3D"https://t.author.email.elsevier.com/r/=3Fid=3Dh6c=
+d4f60a,15cad92c,f9190db&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ=
+1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMj=
+M5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXyZwM=
+T1leUpoYkdjaU9pSklVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKMWMyVnlTV1FpT2lJNE5q=
+RTROamszTWlJc0ltbHpRV1J0YVc0aU9tWmhiSE5sTENKcFlYUWlPakUyTnpjeE1EazRORGdzSW1=
+WNGNDSTZNVGN3T0RZME5UZzBPSDAuQ21xTVdiZDhVRklOSFN1aWJqWE9VeVpIYnY4LTFZdGN6Yk=
+JPSGdURWhhbyZwMj1pbmZvcm1hdGlvbi5hdXRob3JTb2x1dGlvbnMmcDM9U1RNSl8yMzk3OTJfU=
+1RNSklOX09BJnA0PU9QNDQ1NzkmcDU9MzY1NjE1NDA0&s=3DL_SryuYQFlw_YB9UlocsLRO4fvx=
+y9bpbVtIH1kAUXxg" target=3D"_blank" _label=3D"Opt Out from Communication ty=
+pe" _type=3D"optout">Unsubscribe from this communication type.</a> <BR><BR>=
+<a style=3D"COLOR: black" href=3D"https://t.author.email.elsevier.com/r/=3F=
+id=3Dh6cd4f60a,15cad92c,f9190dc&e=3DdXRtX2NhbXBhaWduPVNUTUpfMjM5NzkyX1NUTUp=
+JTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1ODk0MDYwNiZTSVNfSUQ9JmRnY2lkPV=
+NUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9pbj1ETTQ5Mzk3NiZ1dG1fc291cmNlP=
+UFDXyZwMT1leUpoYkdjaU9pSklVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKMWMyVnlTV1Fp=
+T2lJNE5qRTROamszTWlJc0ltbHpRV1J0YVc0aU9tWmhiSE5sTENKcFlYUWlPakUyTnpjeE1EazR=
+ORGdzSW1WNGNDSTZNVGN3T0RZME5UZzBPSDAuQ21xTVdiZDhVRklOSFN1aWJqWE9VeVpIYnY4LT=
+FZdGN6YkJPSGdURWhhbyZwMj1pbmZvcm1hdGlvbi5hdXRob3JTb2x1dGlvbnMmcDM9U1RNSl8yM=
+zk3OTJfU1RNSklOX09BJnA0PU9QNDQ1NzkmcDU9MzY1NjE1NDA0&s=3DKfdfrwjbxejW9Ee0-ok=
+mSlexV2CIkV6R6Lcx-U1h_jg" target=3D"_blank" _label=3D"PC Link" _category=3D=
+"preference_center">Change your marketing email preferences</A> on the Else=
+vier Preference Center <BR><BR>Copyright &#169; 2024 Elsevier Limited. All =
+rights are reserved, including those for text and data mining, AI training,=
+ and similar technologies. | <a style=3D"COLOR: black" href=3D"https://t.au=
+thor.email.elsevier.com/r/=3Fid=3Dh6cd4f60a,15cad92c,f9190dd&e=3DdXRtX2NhbX=
+BhaWduPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9hY2lkPTI1O=
+Dk0MDYwNiZTSVNfSUQ9JmRnY2lkPVNUTUpfMjM5NzkyX1NUTUpJTl9PQSZDTVhfSUQ9JnV0bV9p=
+bj1ETTQ5Mzk3NiZ1dG1fc291cmNlPUFDXw&s=3D_irO1Pwiw57b1YABMcCehSF0LeyzaDQ7_SEx=
+CYO7VYY" target=3D"_blank">Elsevier Privacy Policy</A> <BR>Elsevier Limited=
+., 125 London Wall, London, EC2Y 5AS
+</P>   </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  <!--End footer-->
+        
+<!--[if gte mso 9]>
+        </td>
+      </tr>
+    </table>
+    <![endif]-->
+</div>
+</div>
+<img height=3D'0' width=3D'0' alt=3D'' src=3D'http://t.author.email.elsevie=
+r.com/r/=3Fid=3Dh6cd4f60a,15cad92c,1'/></body>
+</html>
+
+------=_NextPart_244_EE7F5E42.EE7F5E42--
+

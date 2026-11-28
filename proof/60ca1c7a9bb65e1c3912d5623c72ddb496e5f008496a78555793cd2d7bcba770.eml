@@ -1,0 +1,310 @@
+Return-Path: <bounce+bounce_6afb40277e1c1930878202@virologyresearchjournal.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy2.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id AH9jJ3lI+2qukAAAePqFYg
+	(envelope-from <bounce+bounce_6afb40277e1c1930878202@virologyresearchjournal.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 16 Nov 2026 19:16:25 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+X-Spam: YES
+Received: from mail1.connectres.com (2a0b:bbc0:3703::8e)
+	by mizu2.migadu.com with ESMTPS id a35ba43f2f57717b;
+	Mon, 16 Nov 2026 18:16:25 +0000
+X-Mizu-Trace-ID: a35ba43f2f57717b
+X-Spam: yes
+X-Migadu-Queue-Id: a35ba43f2f57717b
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1794852984; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-unsubscribe:dkim-signature;
+	bh=vv07bkOeH3HXM2u4vlrh5Z3pARbAYyKgCiCw1xXzitc=;
+	b=DaoSSNYZi6RrShcd5dpM3URtpbQvK8vsD37txZg6fHvoPvAkHg+pKsAHM8PPLJj8l6fMGN
+	ick6cCdR2+LQVuDPr6mdPEZLJ4gYetp4HCHk9bWqTmnl16GnZWbFUsbOgqgnCeo7byHoQl
+	HOCS0izNxJqKVpmcYgKJVCNLdFCN/Qg=
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Flow: FLOW_IN
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1794852984; a=rsa-sha256; cv=none;
+	b=PUsgn5plZtADXMimUEVzc/iomrj9t5zUpO6tvqBHIaMkUL5pzU3erfxSi1epcZn/WjCpVv
+	uAc7laaeCgbSL6q9W4awrm4BHd0B3kYuIWkHGHyjKGdubS0plcEzlKXEHS181SIM0e62sE
+	WHGhQzH1uAQ+J2OSOQBm724FrZgsdeM=
+X-Spam-Score: 17.20
+X-Migadu-Country: DE
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=virologyresearchjournal.com header.s=mail1 header.b=p2EXP9F+;
+	spf=fail (mx13.migadu.com: domain of bounce+bounce_6afb40277e1c1930878202@virologyresearchjournal.com does not designate 2a0b:bbc0:3703::8e as permitted sender) smtp.mailfrom=bounce+bounce_6afb40277e1c1930878202@virologyresearchjournal.com;
+	dmarc=pass (policy=quarantine) header.from=virologyresearchjournal.com
+X-Migadu-Spam-Score: 17.20
+X-Migadu-Spam: Yes
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=virologyresearchjournal.com header.s=mail1 header.b=p2EXP9F+;
+	spf=fail (mx13.migadu.com: domain of bounce+bounce_6afb40277e1c1930878202@virologyresearchjournal.com does not designate 2a0b:bbc0:3703::8e as permitted sender) smtp.mailfrom=bounce+bounce_6afb40277e1c1930878202@virologyresearchjournal.com;
+	dmarc=pass (policy=quarantine) header.from=virologyresearchjournal.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=virologyresearchjournal.com; s=mail1; t=1794852983;
+	bh=zkoHB0gEfP4X+q9BXhcQGeKJva/H8364GGtb9sbgSh0=;
+	h=Date:Subject:From:Reply-To:To:List-Unsubscribe:From;
+	b=p2EXP9F+wzqX3j7fSpn0MhUhfzMq1tFxkVWnrZnB9IBt5nilwG5zs28VL7LP/scSv
+	 GleEF6POM/oFao2bjGq7p3Ia6mcQAb7M+Hlr/6MSddIqgqAqdpw+ff8Hi3OrcDDW5h
+	 K6I0ssmTtMIEXjLAeA31sVVlIjCaZe5Oq3ejbQdOUvI4EjnZrMuTcaCEQDyYfQokwH
+	 5CM+6rWO1vunBKZB3WlMe+6Y2igk1m4lXhryPh+R6v6Bp6jx0pati90fb3CGaiGDiC
+	 TV/JdNPmE80NCBgq2m8HNayxKpuBK/3RFyV6M87awBqTaf5dyIATLvcvJamnc7FrRg
+	 TSN3uqQoL4exw==
+Received: from mwn17.metaresvista.com (mwn17.metaresvista.com [5.255.116.12])
+	by mail1.connectres.com (Postfix) with ESMTPA id 21CCA2C6254
+	for <lorenz@leutgeb.xyz>; Mon, 16 Nov 2026 18:16:23 +0000 (UTC)
+Message-ID: <446b48a167f2507a939833963c612d2d@swift.generated>
+Date: Mon, 16 Nov 2026 23:10:55 +0530
+Subject: Invitation for Article Collaborate
+From: Stacy Melinda <contact@virologyresearchjournal.com>
+Reply-To: contact@virologyresearchjournal.com
+To: Lorenz Leutgeb <lorenz@leutgeb.xyz>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1794850855_1d729e78eb5ae7dd86bbc11266417e68_=_"
+X-EMAIL-ID: 160
+List-Unsubscribe: <mailto:bounce+unsubscribe_6afb40277e1c1930878202@virologyresearchjournal.com>,
+ <http://mwn17.metaresvista.com/email/unsubscribe/6afb40277e1c1930878202>
+X-Migadu-Mailbox-Spam: Yes
+X-TUID: C222F002J+Rh
+
+
+--_=_swift_1794850855_1d729e78eb5ae7dd86bbc11266417e68_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Dear Lorenz Leutgeb=E2=80=8D=C2=A0
+
+Greetings from Virology and Immunol=
+ogy Journal (VIJ) ISSN: 2577-4379
+[http://mwn17.metaresvista.com/r/8e4f22=
+c0d7d2122f489b91052?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcG=
+FpZ24uZXZlbnQiO2k6MTtpOjE2MDt9czo1OiJlbWFpbCI7aToxNjA7czo0OiJzdGF0IjtzOjIyO=
+iI2YWZiNDAyNzdlMWMxOTMwODc4MjAyIjtzOjQ6ImxlYWQiO3M6NzoiMTcxMzU3NCI7czo3OiJj=
+aGFubmVsIjthOjE6e3M6NToiZW1haWwiO2k6MTYwO319&]!
+
+We would be pleased to=
+ invite you to contribute your recent scholarly
+work to our journal. We w=
+elcome research contributions that highlight
+emerging advances and evolvi=
+ng perspectives in virology and
+immunology.
+
+Manuscripts may be submi=
+tted through our online submission
+[http://mwn17.metaresvista.com/r/3ecd5=
+a2e01a37fc5814328631?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2Ftc=
+GFpZ24uZXZlbnQiO2k6MTtpOjE2MDt9czo1OiJlbWFpbCI7aToxNjA7czo0OiJzdGF0IjtzOjIy=
+OiI2YWZiNDAyNzdlMWMxOTMwODc4MjAyIjtzOjQ6ImxlYWQiO3M6NzoiMTcxMzU3NCI7czo3OiJ=
+jaGFubmVsIjthOjE6e3M6NToiZW1haWwiO2k6MTYwO319&] or shared by email
+attach=
+ment at your convenience.
+
+We look forward to receiving your work and c=
+onsidering it for
+publication in VIJ.
+
+Waiting for your submission.=
+
+
+Kind Regards,
+Dr. Stacy Melinda
+
+Unsubscribe to no longer recei=
+ve emails from us. | Having trouble reading this email? Click here.
+
+--_=_swift_1794850855_1d729e78eb5ae7dd86bbc11266417e68_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><!DOCTYPE html><html xmlns=3D"http://www.w3.org/1999/xhtml" =
+xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-=
+com:office:office" class=3D" responsejs " style=3D""><head>
+    <title>
+        Invitation for Article Collaborate
+    </title>
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+" />
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1" />
+    <link href=3D"https://fonts.googleapis.com/css?family=3DOpen+Sans:300,4=
+00,500,700" rel=3D"stylesheet" type=3D"text/css" />
+    <style type=3D"text/css">
+        #outlook a {
+            padding: 0;
+        }
+        .ReadMsgBody {
+            width: 100%;
+        }
+        .ExternalClass {
+            width: 100%;
+        }
+        .ExternalClass * {
+            line-height: 100%;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table,
+        td {
+            border-collapse: collapse;
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+        p {
+            display: block;
+            margin: 13px 0;
+        }
+        @media only screen and (max-width:480px) {
+            @-ms-viewport {
+                width: 320px;
+            }
+            @viewport {
+                width: 320px;
+            }
+        }
+        body {
+            font-family: "Open Sans", Helvetica, Arial, sans-serif !importa=
+nt;
+            font-size:14px;
+            line-height:1.6;
+            text-align:left;
+            color:#414141;
+        }
+        div[data-slot=3D"text"] {
+            font-size:14px !important;
+            line-height:1.6 !important;
+            text-align:left !important;
+            color:#414141 !important;
+            margin-bottom: 10px !important;
+        }
+        div[style=3D"clear:both"] {
+            margin-bottom: 20px !important;
+        }
+        .imagecard {
+            background: #eeeeee !important;
+        }
+        .imagecard-caption {
+            font-size:12px !important;
+            line-height:1.6 !important;
+            text-align:center !important;
+            color:#414141 !important;
+            background: #eeeeee !important;
+            padding: 10px !important;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0 !important;
+            margin-bottom: 10px !important;
+        }
+        .outlook-group-fix { width:100% !important; }
+        @media only screen and (min-width:480px) {
+            .mj-column-per-100 {
+                width: 100% !important;
+            }
+        }
+    </style>
+                                      </head>
+<body style=3D"background-color:#ffffff;" class=3D"ui-sortable">
+    <div data-section-wrapper=3D"1" style=3D"background-color:#ffffff;">
+        <div data-section=3D"1" style=3D"Margin:0px auto;border-radius:4px;=
+max-width:600px;">
+            <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" style=3D"width:100%;border-radius:4px;">
+                <tbody>
+                    <tr>
+                        <td style=3D"direction:ltr;padding:20px 0;text-alig=
+n:center;vertical-align:top;">
+                            <div data-slot-container=3D"1" class=3D"mj-colu=
+mn-per-100 outlook-group-fix ui-sortable" style=3D"font-size:13px;text-alig=
+n:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+                                <table background=3D"#FFFFFF" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%">
+                                    <tbody>
+                                        <tr>
+                                            <td style=3D"background-color:#=
+FFFFFF;vertical-align:top;padding:20px 20px;">
+                                                <table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%">
+                                                    <tbody><tr>
+                                                        <td align=3D"left" =
+style=3D"padding:0;word-break:break-word;">
+                                                            <div data-slot=
+=3D"text" style=3D"font-family:'Open Sans', Helvetica, Arial, sans-serif;fo=
+nt-size:14px;line-height:1.6;text-align:left;color:#414141;" class=3D""><sp=
+an style=3D"font-size: 14px;"><span style=3D"font-family: Georgia,serif;"><=
+strong>Dear <span class=3D"atwho-inserted" data-atwho-at-query=3D"{F" data-=
+fr-verified=3D"true">Lorenz Leutgeb</span>=E2=80=8D=C2=A0</strong><br /><br=
+ />Greetings from <a href=3D"http://mwn17.metaresvista.com/r/8e4f22c0d7d212=
+2f489b91052?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZX=
+ZlbnQiO2k6MTtpOjE2MDt9czo1OiJlbWFpbCI7aToxNjA7czo0OiJzdGF0IjtzOjIyOiI2YWZiN=
+DAyNzdlMWMxOTMwODc4MjAyIjtzOjQ6ImxlYWQiO3M6NzoiMTcxMzU3NCI7czo3OiJjaGFubmVs=
+IjthOjE6e3M6NToiZW1haWwiO2k6MTYwO319&"><strong>Virology and Immunology Jour=
+nal (VIJ) ISSN: 2577-4379</strong></a>!<br /><br />We would be pleased to i=
+nvite you to contribute your recent scholarly work to our journal. We welco=
+me research contributions that highlight emerging advances and evolving per=
+spectives in virology and immunology.<br /><br />Manuscripts may be submitt=
+ed through our <a href=3D"http://mwn17.metaresvista.com/r/3ecd5a2e01a37fc58=
+14328631?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlb=
+nQiO2k6MTtpOjE2MDt9czo1OiJlbWFpbCI7aToxNjA7czo0OiJzdGF0IjtzOjIyOiI2YWZiNDAy=
+NzdlMWMxOTMwODc4MjAyIjtzOjQ6ImxlYWQiO3M6NzoiMTcxMzU3NCI7czo3OiJjaGFubmVsIjt=
+hOjE6e3M6NToiZW1haWwiO2k6MTYwO319&"><strong>online submission</strong></a> =
+or shared by email attachment at your convenience.<br /><br />We look forwa=
+rd to receiving your work and considering it for publication in VIJ.<br /><=
+br />Waiting for your submission.<br /><br />Kind Regards,<br /><strong>Dr.=
+ Stacy Melinda</strong></span></span></div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody></table>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div data-slot-container=3D"1" class=3D"mj-colu=
+mn-per-100 outlook-group-fix ui-sortable" style=3D"font-size:13px;text-alig=
+n:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+                                <table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"vertical-align:top;" width=3D"1=
+00%">
+                                    <tbody><tr>
+                                        <td align=3D"left" style=3D"padding=
+:20px 20px;word-break:break-word;">
+                                            <div data-slot=3D"text" style=
+=3D"font-family:'Open Sans', Helvetica, Arial, sans-serif!important;font-si=
+ze:12px!important;line-height:1.4!important;text-align:left!important;color=
+:#999999!important;">
+                                                <a href=3D"http://mwn17.met=
+aresvista.com/email/unsubscribe/6afb40277e1c1930878202">Unsubscribe</a> to =
+no longer receive emails from us. | <a href=3D"http://mwn17.metaresvista.co=
+m/email/view/6afb40277e1c1930878202">Having trouble reading this email? Cli=
+ck here.</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<img height=3D"1" width=3D"1" src=3D"http://mwn17.metaresvista.com/email/6a=
+fb40277e1c1930878202.gif" alt=3D"" /></body></html>
+
+--_=_swift_1794850855_1d729e78eb5ae7dd86bbc11266417e68_=_--
+

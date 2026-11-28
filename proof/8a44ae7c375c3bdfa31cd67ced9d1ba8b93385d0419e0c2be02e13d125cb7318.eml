@@ -1,0 +1,362 @@
+Return-Path: <bounce+c16c38.6c0797-kontakt=htlwienwest-alumni.at@manage.crazydesigned.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy2.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id IKfDH8fUCGuycwAAvAYmHA
+	(envelope-from <bounce+c16c38.6c0797-kontakt=htlwienwest-alumni.at@manage.crazydesigned.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 27 Nov 2026 01:54:31 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from v53.v51e342bd.use4.send.mailgun.net (69.72.42.3)
+	by mizu1.migadu.com with ESMTPS id 2815fd8af2a3aaf5;
+	Fri, 27 Nov 2026 00:54:31 +0000
+X-Mizu-Trace-ID: 2815fd8af2a3aaf5
+X-Migadu-Queue-Id: 2815fd8af2a3aaf5
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=manage.crazydesigned.com header.s=pic header.b=kVGFiYof;
+	spf=pass (mx13.migadu.com: domain of "bounce+c16c38.6c0797-kontakt=htlwienwest-alumni.at@manage.crazydesigned.com" designates 69.72.42.3 as permitted sender) smtp.mailfrom="bounce+c16c38.6c0797-kontakt=htlwienwest-alumni.at@manage.crazydesigned.com";
+	dmarc=pass (policy=none) header.from=manage.crazydesigned.com
+X-Migadu-Spam-Score: 1.37
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1795740867; a=rsa-sha256;
+	cv=none;
+	b=j9uAhMml4xGHXXU5MfarCZkSx4yt/YIkqsnzfvF5hYd8GNIVFbcjJJMNAVbeltH2jRM5Nz
+	/YHFRQtT1XIU6/4WK/VKqdzfBbml53MPQEFizU+2wLL2t7T9t8kCOoF6XRzDMJjgDKZfG1
+	40COXUjukCFxFDaybefk37efS1fZXlzlEaOxg6nkEs2mD8JXiryJAwW1S3dEo+o47LBZU1
+	f/p7+8iuYABQ5nBc3EtTihxdL3aY45K/kDWlPBOX7FHRvR73RrIHPDaTK/xARvk61CEjog
+	Y3Lfc8HKUjCxBw82YtQnfFE/s4t0eK8QqhD7lmzyZn41voqmnKTHBbapZTx/jA==
+X-Spam-Score: 1.37
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=manage.crazydesigned.com header.s=pic header.b=kVGFiYof;
+	spf=pass (mx13.migadu.com: domain of "bounce+c16c38.6c0797-kontakt=htlwienwest-alumni.at@manage.crazydesigned.com" designates 69.72.42.3 as permitted sender) smtp.mailfrom="bounce+c16c38.6c0797-kontakt=htlwienwest-alumni.at@manage.crazydesigned.com";
+	dmarc=pass (policy=none) header.from=manage.crazydesigned.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1795740867;
+	h=from:from:sender:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-id:
+	 dkim-signature; bh=83R0Z+djtHZixlLylHDIe3HGIIRusV/HXDN7urQ+kss=;
+	b=symeErdcrKOhn0qUj1uII7Bg8UKiMCCuRTBVwdgrPurBvjUXjBOtPW1rXkvq3C75Yx/mb1
+	H3OSeP92DN+p8jK21z88ToTtNCB3MK7/hEr9FHO4zgZg72U2cFIFXOiFC2z8BYrZnCkake
+	+E7EY05aUPXnplCOsRDeymViW+PvxQfdHn2J5z3ZGyHdIcJTjkdhViS2hex5cfrjzTbK7R
+	mCOHTvpMEDkZ++dxfXjeYpOrvV5VB/S25uTizj4vw2qwm/pwVe6y4RR//YX7RvpsMJP1Pz
+	8fb9Ss8D20r+yQt1X02350ldYnpR1RurYSHE7XdyrxuzxLEf4n/7rLa2ezSvAg==
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=manage.crazydesigned.com; q=dns/txt; s=pic; t=1795740866; x=1795748066;
+ h=Content-Transfer-Encoding: Content-Type: Message-Id: From: From: Subject: Subject: Mime-Version: Date: Sender: Sender: List-Id: To: To;
+ bh=83R0Z+djtHZixlLylHDIe3HGIIRusV/HXDN7urQ+kss=;
+ b=kVGFiYofm3jPvbI3DolHNk2XYvziY+4fmliXhS4StAGw+5G0PnxXCI03+2W9glwlvJndeIrIIJWWjXrBFLCH7cSrTxnTMagMG5eATnZhvQbfd8ISlbEvkqDfRCDIgzrO9Ojd+cpBFI7q4OmqyG8zpn1FPBy8dexXfafYXAeCBiM=
+X-Mailgun-Sid: WyJiOTZkNyIsImtvbnRha3RAaHRsd2llbndlc3QtYWx1bW5pLmF0IiwiNmMwNzk3Il0=
+Received: by f8711f3377d0b845a44bd93ff0a68cca4ff480b208195fc44a44dc594281536e with HTTP
+ id 6b08d45c25b8c30641ef5c0a; Fri, 27 Nov 2026 00:50:03 GMT
+X-Mailgun-Sending-Ip: 69.72.42.3
+X-Mailgun-List-Id: 89791407
+X-Mailgun-List-Address: at1@manage.crazydesigned.com
+To: kontakt@htlwienwest-alumni.at
+List-Id: <at1.manage.crazydesigned.com>
+Sender: info@manage.crazydesigned.com
+Date: Fri, 27 Nov 2026 00:50:03 +0000
+Mime-Version: 1.0
+Subject: Aktualisierung unserer Nutzungsbedingungen
+From: HYPO Online-Banking <info@manage.crazydesigned.com>
+X-Mailgun-Template-Name: at1
+Message-Id: <20261127005003.d9fbfc126eb9c693@manage.crazydesigned.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-TUID: T0uP9+tUfD2a
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office" lang=3D"de"=
+>
+<head>
+    <meta charset=3D"UTF-8">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0">
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <meta name=3D"x-apple-disable-message-reformatting">
+    <meta name=3D"color-scheme" content=3D"light dark">
+    <meta name=3D"supported-color-schemes" content=3D"light dark">
+    <title>HYPO Kundeninformation</title>
+    <!--[if mso]>
+    <noscript>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+    </noscript>
+    <![endif]-->
+    <style type=3D"text/css">
+        /* Client-specific Resets */
+        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-=
+adjust: 100%; }
+        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        img { -ms-interpolation-mode: bicubic; border: 0; height: auto; lin=
+e-height: 100%; outline: none; text-decoration: none; }
+       =20
+        /* Reset */
+        body { margin: 0; padding: 0; width: 100% !important; height: 100% =
+!important; }
+        a[x-apple-data-detectors] { color: inherit !important; text-decorat=
+ion: none !important; font-size: inherit !important; font-family: inherit !=
+important; font-weight: inherit !important; line-height: inherit !important=
+; }
+
+        /* Mobile Responsive */
+        @media screen and (max-width: 600px) {
+            .container { width: 100% !important; max-width: 100% !important=
+; }
+            .mobile-padding { padding-left: 20px !important; padding-right:=
+ 20px !important; }
+            .mobile-stack { display: block !important; width: 100% !importa=
+nt; text-align: left !important; padding-bottom: 10px !important;}
+            .btn { width: 100% !important; text-align: center !important; b=
+ox-sizing: border-box !important; }
+            h1 { font-size: 22px !important; line-height: 1.3 !important; }
+        }
+    </style>
+</head>
+<body style=3D"margin: 0; padding: 0; background-color: #f4f5f8; font-famil=
+y: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased;">
+
+    <!-- PREHEADER TEXT: Controls the inbox preview snippet -->
+    <div style=3D"display: none; font-size: 1px; color: #f4f5f8; line-heigh=
+t: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-=
+hide: all;">
+        Wichtige Informationen zu Ihrem HYPO Online-Banking: Aufgrund neuer=
+ gesetzlicher Regelungen (2027) bitten wir um Best=C3=A4tigung bis zum 29. =
+November 2026 =E2=80=94 ganz einfach direkt =C3=BCber diese E-Mail.
+    </div>
+    <!-- END PREHEADER TEXT -->
+
+    <!-- Background Wrapper -->
+    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" =
+style=3D"background-color: #f4f5f8; padding: 30px 0;">
+        <tr>
+            <td align=3D"center">
+               =20
+                <!-- Main Card Container -->
+                <table class=3D"container" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" width=3D"600" style=3D"background-color: #ffffff; border-r=
+adius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); width: 600px; max-wi=
+dth: 600px;">
+                   =20
+                    <!-- Header Section -->
+                    <tr>
+                        <td class=3D"mobile-padding" style=3D"padding: 30px=
+ 40px; background-color: #005A9C; border-top-left-radius: 4px; border-top-r=
+ight-radius: 4px;">
+                            <table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%">
+                                <tr>
+                                    <!-- Logo -->
+                                    <td class=3D"mobile-stack" valign=3D"mi=
+ddle" align=3D"left">
+                                        <div style=3D"font-family: Arial, H=
+elvetica, sans-serif; font-weight: bold; font-size: 28px; color: #ffffff; l=
+etter-spacing: 4px; line-height: 1;">
+                                            HYPO
+                                        </div>
+                                    </td>
+                                    <!-- Nav Links -->
+                                    <td class=3D"mobile-stack" valign=3D"mi=
+ddle" align=3D"right" style=3D"font-family: Arial, Helvetica, sans-serif; f=
+ont-size: 11px; color: #ffffff; text-transform: uppercase; letter-spacing: =
+0.5px; line-height: 1.6;">
+                                        <a href=3D"https://google.com/share=
+=2Egoogle?q=3DmzeFWg01HtPU9gDOp" style=3D=
+"color: #ffffff; text-decoration: no=
+ne; display: inline-block; padding: 5px 0;">ONLINE-BANKING</a><br>
+                                        <a href=3D"https://google.com/share=
+=2Egoogle?q=3DmzeFWg01HtPU9gDOp" style=3D=
+"color: #ffffff; text-decoration: no=
+ne; display: inline-block; padding: 5px 0;">KONTAKT</a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Content Section -->
+                    <tr>
+                        <td class=3D"mobile-padding" style=3D"padding: 40px=
+;">
+                           =20
+                            <!-- Kicker -->
+                            <div style=3D"font-family: Arial, Helvetica, sa=
+ns-serif; color: #005A9C; font-size: 12px; font-weight: bold; text-transfor=
+m: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
+                                Kundeninformation
+                            </div>
+
+                            <!-- Headline -->
+                            <h1 style=3D"font-family: Arial, Helvetica, san=
+s-serif; color: #005A9C; font-size: 26px; font-weight: bold; margin: 0 0 25=
+px 0; line-height: 1.3;">
+                                Aktualisierung unserer Nutzungsbedingungen
+                            </h1>
+
+                            <!-- Divider -->
+                            <table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%" style=3D"margin-bottom: 25px;">
+                                <tr>
+                                    <td height=3D"1" style=3D"background-co=
+lor: #e5e5e5; font-size: 0; line-height: 0;">&nbsp;</td>
+                                </tr>
+                            </table>
+
+                            <!-- Body Text -->
+                            <p style=3D"font-family: Arial, Helvetica, sans=
+-serif; font-size: 15px; line-height: 1.6; margin: 0 0 20px 0; color: #3333=
+33;">
+                                Sehr geehrte Kundin, sehr geehrter Kunde,
+                            </p>
+
+                            <p style=3D"font-family: Arial, Helvetica, sans=
+-serif; font-size: 15px; line-height: 1.6; margin: 0 0 20px 0; color: #3333=
+33;">
+                                wir passen die Nutzungsbedingungen f=C3=BCr=
+ das HYPO Online-Banking an. Betroffen sind die Abschnitte zur technischen =
+Sicherheit, zur Verf=C3=BCgbarkeit der digitalen Kan=C3=A4le sowie zur star=
+ken Kundenauthentifizierung im Rahmen unserer Nutzungsbedingungen.
+                            </p>
+
+                            <p style=3D"font-family: Arial, Helvetica, sans=
+-serif; font-size: 15px; line-height: 1.6; margin: 0 0 20px 0; color: #3333=
+33;">
+                                Dar=C3=BCber hinaus sind wir aufgrund <stro=
+ng>neuer gesetzlicher Regelungen, die im Jahr 2027 in Kraft treten</strong>=
+, verpflichtet, unsere Bedingungen entsprechend anzupassen, um die Complian=
+ce und den Schutz Ihrer Daten auch weiterhin zu gew=C3=A4hrleisten.
+                            </p>
+
+                            <p style=3D"font-family: Arial, Helvetica, sans=
+-serif; font-size: 15px; line-height: 1.6; margin: 0 0 30px 0; color: #3333=
+33;">
+                                Die neuen Bestimmungen gelten ab <strong>29=
+=2E November 2026</strong>. Bis dahin=
+ ben=C3=B6tigen wir Ihre Zustimmung, dam=
+it Ihr Zugang unver=C3=A4ndert weiterl=C3=A4uft.
+                            </p>
+
+                            <!-- Data Table (Boxed for clarity) -->
+                            <table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%" style=3D"margin: 30px 0; border: 1px solid #e5e5e5;=
+ border-radius: 4px; background-color: #fafafa;">
+                                <tr>
+                                    <td width=3D"35%" valign=3D"top" style=
+=3D"padding: 16px 20px; font-family: Arial, Helvetica, sans-serif; font-siz=
+e: 14px; color: #666666; border-bottom: 1px solid #e5e5e5;">
+                                        Produkt
+                                    </td>
+                                    <td width=3D"65%" valign=3D"top" style=
+=3D"padding: 16px 20px; font-family: Arial, Helvetica, sans-serif; font-siz=
+e: 14px; color: #333333; font-weight: bold; border-bottom: 1px solid #e5e5e=
+5;">
+                                        HYPO Online-Banking / HYPO Mobile
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width=3D"35%" valign=3D"top" style=
+=3D"padding: 16px 20px; font-family: Arial, Helvetica, sans-serif; font-siz=
+e: 14px; color: #666666;">
+                                        R=C3=BCckmeldung bis
+                                    </td>
+                                    <td width=3D"65%" valign=3D"top" style=
+=3D"padding: 16px 20px; font-family: Arial, Helvetica, sans-serif; font-siz=
+e: 14px; color: #005A9C; font-weight: bold;">
+                                        29.11.2026
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Important note: confirmation via this emai=
+l only -->
+                            <table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%" style=3D"margin: 0 0 30px 0; border-left: 4px solid=
+ #005A9C; background-color: #f0f5fa;">
+                                <tr>
+                                    <td style=3D"padding: 16px 20px; font-f=
+amily: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6; col=
+or: #333333;">
+                                        <strong style=3D"color: #005A9C;">W=
+ichtig:</strong> Die Best=C3=A4tigung ist ausschlie=C3=9Flich =C3=BCber die=
+se E-Mail m=C3=B6glich. Bitte nutzen Sie dazu den untenstehenden Button.
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p style=3D"font-family: Arial, Helvetica, sans=
+-serif; font-size: 15px; line-height: 1.6; margin: 0 0 30px 0; color: #3333=
+33;">
+                                Bitte best=C3=A4tigen Sie die aktualisierte=
+n Bedingungen direkt =C3=BCber diese E-Mail. Die Best=C3=A4tigung ist einma=
+lig und dauert rund eine Minute.
+                            </p>
+
+                            <!-- Bulletproof Button (VML for Outlook) -->
+                            <table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%">
+                                <tr>
+                                    <td align=3D"center">
+                                        <!--[if mso]>
+                                        <v:roundrect xmlns:v=3D"urn:schemas=
+-microsoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:word" href=
+=3D"https://google.com/share.google?q=3DmzeFWg01HtPU9gDOp" style=3D"height:=
+50px;v-text-anchor:middle;width:320px;" arcsize=3D"60%" stroke=3D"f" fillco=
+lor=3D"#0069b4">
+                                            <w:anchorlock/>
+                                            <center style=3D"color:#ffffff;=
+font-family:Arial,sans-serif;font-size:13px;font-weight:bold;text-transform=
+:uppercase;">NUTZUNGSBEDINGUNGEN BEST=C3=84TIGEN</center>
+                                        </v:roundrect>
+                                        <![endif]-->
+                                        <!--[if !mso]><!-->
+                                        <a href=3D"https://google.com/share=
+=2Egoogle?q=3DmzeFWg01HtPU9gDOp" style=3D=
+"background-color: #0069b4; border-r=
+adius: 30px; color: #ffffff; display: inline-block; font-family: Arial, Hel=
+vetica, sans-serif; font-size: 13px; font-weight: bold; line-height: 50px; =
+text-align: center; text-decoration: none; width: 320px; -webkit-text-size-=
+adjust: none; mso-hide: all; text-transform: uppercase; letter-spacing: 0.5=
+px;">
+                                            NUTZUNGSBEDINGUNGEN BEST=C3=84T=
+IGEN
+                                        </a>
+                                        <!--<![endif]-->
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    <!-- Footer Section -->
+                    <tr>
+                        <td class=3D"mobile-padding" style=3D"padding: 20px=
+ 40px; background-color: #fafafa; border-top: 1px solid #e5e5e5; border-bot=
+tom-left-radius: 4px; border-bottom-right-radius: 4px;">
+                            <p style=3D"font-family: Arial, Helvetica, sans=
+-serif; font-size: 11px; line-height: 1.5; color: #999999; margin: 0; text-=
+align: center;">
+                                Diese E-Mail wurde automatisch generiert. B=
+itte antworten Sie nicht direkt auf diese Nachricht.<br>
+                                &copy; 2026 HYPO Bank. Alle Rechte vorbehal=
+ten.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+                <!-- End Main Card -->
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

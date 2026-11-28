@@ -1,0 +1,101 @@
+Return-Path: <010201a1a6848fe1-bcce1ea9-a419-4c28-9363-d40e23d96548-000000@rsend.storymotion.at>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id eE58Nfwj62p2NQAAvAYmHA
+	(envelope-from <010201a1a6848fe1-bcce1ea9-a419-4c28-9363-d40e23d96548-000000@rsend.storymotion.at>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Wed, 04 Nov 2026 13:24:28 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from a3-27.smtp-out.eu-west-1.amazonses.com (54.240.3.27)
+	by mizu0.migadu.com with ESMTPS id c6f08469ece77731;
+	Wed, 04 Nov 2026 12:24:28 +0000
+X-Mizu-Trace-ID: c6f08469ece77731
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=storymotion.at header.s=resend header.b=wr2320AO;
+	dkim=pass header.d=amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=Yo6LBfCy;
+	spf=pass (mx13.migadu.com: domain of 010201a1a6848fe1-bcce1ea9-a419-4c28-9363-d40e23d96548-000000@rsend.storymotion.at designates 54.240.3.27 as permitted sender) smtp.mailfrom=010201a1a6848fe1-bcce1ea9-a419-4c28-9363-d40e23d96548-000000@rsend.storymotion.at;
+	dmarc=pass (policy=none) header.from=storymotion.at
+X-Migadu-Queue-Id: c6f08469ece77731
+X-Migadu-Spam-Score: -4.26
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1793795068; a=rsa-sha256;
+	cv=none;
+	b=EeGKO5WTaOiS3eeC9lNP8HSJbFuRP9tSUCRwAIS3EDemYPPDqsGU2f6Nd99jXN0N9tHATn
+	1GXXjn6Zu0YUQDBuq8e58YtfsI9uZWVffCNKMLf9gHv/fAgufJifnaMaGkrGCeSJFU/jQr
+	Ui9wVjM1hOpj8ppVAxuimXo02LJIHDEaHVtXRhQzZOzXgJ+M5NqxyyEqVe+L5j09dxLKpR
+	uZbEF8uZPoI11ZslwJF0ahM7njL7nceUqseaEk0Ys7UeCsqJ0179OrmhtYWcUzB745MzL/
+	C1w4YYvSaKT5+/jBEsoKYKzvVksRoo70P8craj6Am0tN+6hwWd7RQpFsOuZ+qg==
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=storymotion.at header.s=resend header.b=wr2320AO;
+	dkim=pass header.d=amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=Yo6LBfCy;
+	spf=pass (mx13.migadu.com: domain of 010201a1a6848fe1-bcce1ea9-a419-4c28-9363-d40e23d96548-000000@rsend.storymotion.at designates 54.240.3.27 as permitted sender) smtp.mailfrom=010201a1a6848fe1-bcce1ea9-a419-4c28-9363-d40e23d96548-000000@rsend.storymotion.at;
+	dmarc=pass (policy=none) header.from=storymotion.at
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1793795068;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=3TGttFvfLVj0UIFw2RshRhJAv1SSFH32aeltqieHhd0=;
+	b=V8bOQUoIKEONIfmOCcQ0xUxbR7FVpj3/QarKGKVOcvNgZvB/pVuwwT+W2bvlDnkKvC+JCb
+	LcHsILvi+steoYsDs/zhdbxbQ/dZjepxndbF2XspNbZt6nyCG66/p/MqPAdg2q4MHhZJDF
+	/B9/JO0Kqfs3XyburOMR1RJm2egmjXigBD+GZLYWrdt0uz7OFSt4RxocertVxy+nGhKBiJ
+	y1tzNs9/So2vD7FgKhGlVtwN/SMxP6b57Tj0IhQahcPYhjc2rSQ/mTKzkoqlK4VdDVsmfA
+	S2WuCanQnp35mhEcmSU0509+W8UwYZ4lSUJrNTgzbz1pFIV7Yjhc3NfToVWJyg==
+X-Spam-Score: -4.26
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=storymotion.at; t=1793795068;
+	h=List-Unsubscribe:List-Unsubscribe-Post:From:To:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=3TGttFvfLVj0UIFw2RshRhJAv1SSFH32aeltqieHhd0=;
+	b=wr2320AOdVnj6Vsoj+/pZKaBq0XiIM0g69Q+aJAk+SDs82nUuAW/xBQk5PsQSdH0
+	usxaPqBzhq189QATgRV/C5CUnQ2V3UHAfsQV4/8oRm/QvVJnTdn2E3kc0jlCt0pjdqr
+	ORPcM2I1x17mD5tn5kKGXLSbb0A3jbp+TNDriqm8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1793795068;
+	h=List-Unsubscribe:List-Unsubscribe-Post:From:To:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=3TGttFvfLVj0UIFw2RshRhJAv1SSFH32aeltqieHhd0=;
+	b=Yo6LBfCyOy3d9x9aijk50VAQiEHd7sBXV4rPnjsgQ88el+3aQdkfxQmgnfE1vyv7
+	8UYF3Qk9i/D9XTIHrzcOgCmoI9aq/uFTNoDr9e9SwEPVrocS0ph46R11o2/KL/4YTqu
+	/S2v9lerwfYLe1tgzUtcLq288njGau1uJRiuS93o=
+List-Unsubscribe:
+ <https://storymotion.at/unsubscribe?email=kontakt%40htlwienwest-alumni.at&signature=5f141f54ce2dcaa219f1368c4fff9b4e7205cb942cc6fe1574cdeebda8e77407>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+From: Stefanie Rehor <stefanie_rehor@storymotion.at>
+To: kontakt@htlwienwest-alumni.at
+Reply-To: stefanie_rehor@storymotion.at
+Subject: Ein Vorschlag
+Message-ID: <010201a1a6848fe1-bcce1ea9-a419-4c28-9363-d40e23d96548-000000@eu-west-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 4 Nov 2026 12:24:27 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.eu-west-1.CqgzKjtVk+5hF4G0MiKjzshxAlaNOiJ5OHfyBRVpT0tMFnteqa/Wf4bMqWQcQJ03Te4Ul6UG8H1cAu80TbNfhkiwz10EFyT7GSdCZibesc/Sd8WpuSSJHZwn5CfbKkVE4n3JlW0p5cyYQ9nqNnVni7GKE6+CbKpBeDoZsNsoNm4=:1.eu-west-1.mn4CV6NdxyxonKM+/Hjvd874GJxbRQyaS3Zo0NapPlc=:AmazonSES
+X-SES-Outgoing: 2026.11.04-54.240.3.27
+X-TUID: wJHycOc5CGbe
+
+Guten Tag,
+
+ich bin Stefanie aus dem Team von storymotion.at. Wir =
+produzieren Werbevideos f=C3=BCr Unternehmen in =C3=96sterreich und anderen=
+ L=C3=A4ndern.
+
+Ich habe mir htl-news.at angesehen und bin =C3=BCberzeugt, =
+dass wir Ihrem Unternehmen mit einem Werbevideo zu mehr Sichtbarkeit =
+verhelfen k=C3=B6nnen.
+
+Wir arbeiten mit Informationen und Materialien zu =
+Ihrem Unternehmen, ohne dass Sie Dreharbeiten organisieren m=C3=BCssen.
+
+F=C3=BCr die Analyse Ihres Unternehmens k=C3=B6nnen Sie den folgenden Link =
+nutzen. Einen Eindruck von der Qualit=C3=A4t unserer Videos erhalten Sie =
+auf unserer Website im Bereich =E2=80=9EVideobeispiele=E2=80=9C:
+https://storymotion.at/get-started=20
+
+Freundliche Gr=C3=BC=C3=9Fe
+Stefanie Rehor
+storymotion.at

@@ -1,0 +1,217 @@
+Return-Path: <ijoctasubmission@accsciencepublisher.com>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas with LMTPS
+	id wC6ZDmAraWelrwwA0JsgaQ:P1
+	(envelope-from <ijoctasubmission@accsciencepublisher.com>)
+	for <lorenz>; Mon, 23 Dec 2024 10:20:32 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id wC6ZDmAraWelrwwA0JsgaQ
+	(envelope-from <ijoctasubmission@accsciencepublisher.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Mon, 23 Dec 2024 10:20:32 +0100
+Received: from mail-wm1-f47.google.com ([209.85.128.47]:47240)
+	by juno.mpi-klsb.mpg.de (envelope-from <ijoctasubmission@accsciencepublisher.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98) id 1tPec0-00000005KiU-2QYU
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 23 Dec 2024 10:20:32 +0100
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4361fe642ddso41300355e9.2
+        for <lorenz@mpi-inf.mpg.de>; Mon, 23 Dec 2024 01:20:28 -0800 (PST)
+X-Notes-Item: [/]   R_SPF_NA  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  PREVIOUSLY_DELIVERED  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_GOOD  NEURAL_HAM  DMARC_NA  BAD_REP_POLICIES  RWL_MAILSPIKE_POSSIBLE  RBL_SENDERSCORE_REPUT_8  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  MPI_PROFESSOR_BODY  ARC_NA  RCVD_IN_DNSWL_NONE  BAYES_SPAM  DKIM_TRACE  
+    [H] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_VALID DKIM_SIGNED FROM_FMBLA_NEWDOM14 BAYES_00 HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=accsciencepublisher-com.20230601.gappssmtp.com; s=20230601; t=1734945627; x=1735550427; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=ETeZUPRTTc9leg06VyP9OABJ3SIGUBsMr+0jVQ/r0MI=;
+        b=a0e8ks/QS2A2f6o84slW5NpdKYyoMG1X3H4THOG+zluuPrmbA+tVVQlv8ecU+4Vvu9
+         k/9bCVB1thyYG7cciMlx9s4tC2GLU4hetwY7Uo2e6fxi04ErpgDNuC/PYF/gCHHPkcv/
+         P3+HhvyONHLAkepKspibt23IP7AyL5MNxDyi/NY++Vsb9JdKNqBQMz2534BLmso/9TI6
+         NKm1h27k/OBegpfxgsTZ8VYytN8F5y2xuikq3FVb2hucA8M1t9MRPsNFCjvnRUseYntr
+         ZKnwh16Dy6iRzDAMQS0Fim8B3QrnXGU+r9h1YP6o8uo2Z6mFyz8EdXUIdgEyyrvtFOAe
+         2slQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1734945627; x=1735550427;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=ETeZUPRTTc9leg06VyP9OABJ3SIGUBsMr+0jVQ/r0MI=;
+        b=ayx1zZGub+wHxAdMjmtqO0SsaQls6KxmA5JeMfj+y6r9+wN1WNRylK+/qh2LiwqO/s
+         3atTY7+FcajWxoD0AcfIt3dlDcPcU4FNpOpDWt+bfhHghSIYqQ+HTRtIz8Mvz7S/dYdG
+         9nuF4M9Xp0IfDGtPzJKNyKIdWl9R/n0jmG1ywB0uqtfixx3inVR1/WXmQsauv7Okiz6P
+         leXSIE64qio+061ejQj1s2SL4gdpIjrtAKvJFfLsBUYk7SaAn0wrm6Vzr3DzYuBxU2Ei
+         NHU7kMeQ8jkk7XU9S3OtFytTXWdRBZbzN6tB/h7cheuIhYNcIyfcJglP2u91RasdKzUM
+         L37Q==
+X-Gm-Message-State: AOJu0Yx6QVUy++zaXHSMERYmTCx7ypXy/goHQJpivfmcg9ZWRxCIYJV0
+	52oXN7l0UTLIzbUFheXKxnsAC1drMXglMcjFH7aDcDvFsjBDdGh7Jb4jO6vD5B7ND1TwTozaqk0
+	mCGqH3LzkDr7l51JVcP/IP6zymBte+mjeUEzNeHtj77tnmZWXB0AbQQ==
+X-Gm-Gg: ASbGncvxkW3zWjjMayu7v3wm3yzDtJYIldOFTjIgt2aBdTvXaJf37UPuWQACdIQ7Mnz
+	Edy4/CujQk7NaqDaVksrnwMWaxT1mpd1AIiAgEQ==
+X-Google-Smtp-Source: AGHT+IGJjGUw2+LE+GsUVvD/FAiYE22IdWlxXgnOaxvM8lDzXYHPcTcLMNc9XZkQ4+aMw7RfIf53CIeEivXyelCgv+A=
+X-Received: by 2002:a05:600c:1d07:b0:434:a684:9b1 with SMTP id
+ 5b1f17b1804b1-43668548986mr97614205e9.4.1734945627581; Mon, 23 Dec 2024
+ 01:20:27 -0800 (PST)
+MIME-Version: 1.0
+From: ijoctasubmission IJOCTA <ijoctasubmission@accsciencepublisher.com>
+Date: Mon, 23 Dec 2024 17:20:15 +0800
+Message-ID: <CAFDVESjXSw_TvCmP7Z3vw1H+h=2UVFnrzNtGSdiJtAuA4hJg9g@mail.gmail.com>
+Subject: [IJOCTA] (Q1, IF: 2.2, Cite Score: 3.3, ISSN 2146-5703, ESCI)
+ Invitation to Contribute to An International Journal of Optimization and
+ Control: Theories & Applications
+To: lorenz@mpi-inf.mpg.de
+Content-Type: multipart/alternative; boundary="000000000000d6473b0629ec81cc"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 0.0 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: R_SPF_NA(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: DMARC_NA(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: RBL_SENDERSCORE_REPUT_8(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: MPI_PROFESSOR_BODY(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: CAFDVESjXSw_TvCmP7Z3vw1H+h=2UVFnrzNtGSdiJtAuA4hJg9g@mail.gmail.com
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.128.47 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.128.47 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ *  1.0 FROM_FMBLA_NEWDOM14 From domain was registered in last 7-14 days
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -1.9 Total Score
+X-Spam-MPI-Level: [/]   R_SPF_NA  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  PREVIOUSLY_DELIVERED  RCVD_TLS_LAST  R_DKIM_ALLOW  MIME_GOOD  NEURAL_HAM  DMARC_NA  BAD_REP_POLICIES  RWL_MAILSPIKE_POSSIBLE  RBL_SENDERSCORE_REPUT_8  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  MPI_PROFESSOR_BODY  ARC_NA  RCVD_IN_DNSWL_NONE  BAYES_SPAM  DKIM_TRACE  
+    [H] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_VALID DKIM_SIGNED FROM_FMBLA_NEWDOM14 BAYES_00 HTML_MESSAGE 
+X-MPI-Decontamination: 33244E086D980EA0A0E807732AA64B03A8AE661A
+X-TUID: 1unj3vjK/fbI
+
+--000000000000d6473b0629ec81cc
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Professor,
+
+I hope this message finds you well.
+
+We are pleased to invite you to contribute a paper to An International
+Journal of Optimization and Control: Theories & Applications (IJOCTA, ISSN
+2146-5703), in recognition of your esteemed expertise and contributions to
+the field.
+
+IJOCTA is a scientific, peer-reviewed, open-access journal that publishes
+original research papers and review articles of high scientific value in
+all areas of applied mathematics, optimization and control and is indexed
+in *ESCI, Scopus*.
+
+It aims to focus on multi/inter-disciplinary research into the development
+and analysis of new methods for the numerical solution of real-world
+applications in engineering and applied sciences.
+
+We believe your research would be a valuable addition to the journal. As an
+invited author, your submission will be given priority to ensure a smooth
+and timely publication process.
+
+Thank you for considering this invitation. Please do not hesitate to
+contact me if you have any question or need further information. I look
+forward to your positive response.
+
+Best regards,
+Kevin Robertson
+ACCSCIENCE PUBLISHING
+
+--000000000000d6473b0629ec81cc
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><p style=3D"margin-right:0cm;margin-left:=
+0cm;font-size:12pt;font-family:=E5=AE=8B=E4=BD=93"><span lang=3D"EN-US" sty=
+le=3D"font-size:9pt;font-family:&quot;Sitka Text&quot;">Dear Professor,</sp=
+an><span lang=3D"EN-US"></span></p>
+
+<p style=3D"text-align:justify;margin-right:0cm;margin-left:0cm;font-size:1=
+2pt;font-family:=E5=AE=8B=E4=BD=93"><span lang=3D"EN-US" style=3D"font-size=
+:9pt;font-family:&quot;Sitka Text&quot;">I
+hope this message finds you well.</span><span lang=3D"EN-US"></span></p>
+
+<p style=3D"text-align:justify;margin-right:0cm;margin-left:0cm;font-size:1=
+2pt;font-family:=E5=AE=8B=E4=BD=93"><span lang=3D"EN-US" style=3D"font-size=
+:9pt;font-family:&quot;Sitka Text&quot;">We
+are pleased to invite you to contribute a paper to An International Journal=
+ of
+Optimization and Control: Theories &amp; Applications (IJOCTA, ISSN 2146-57=
+03),
+in recognition of your esteemed expertise and contributions to the field.</=
+span><span lang=3D"EN-US"></span></p>
+
+<p style=3D"text-align:justify;margin-right:0cm;margin-left:0cm;font-size:1=
+2pt;font-family:=E5=AE=8B=E4=BD=93"><a name=3D"m_1838489499455383340_OLE_LI=
+NK15"></a><a name=3D"m_1838489499455383340_OLE_LINK14"><span lang=3D"EN-US"=
+ style=3D"font-size:9pt;font-family:&quot;Sitka Text&quot;">IJOCTA
+is a scientific, peer-reviewed, open-access journal that publishes original
+research papers and review articles of high scientific value in all areas o=
+f
+applied mathematics, optimization and control and is indexed in <b>ESCI, Sc=
+opus</b>.</span></a><span lang=3D"EN-US" style=3D"font-size:9pt;font-family=
+:&quot;Sitka Text&quot;"> </span><span lang=3D"EN-US"></span></p>
+
+<p style=3D"text-align:justify;margin-right:0cm;margin-left:0cm;font-size:1=
+2pt;font-family:=E5=AE=8B=E4=BD=93"><span lang=3D"EN-US" style=3D"font-size=
+:9pt;font-family:&quot;Sitka Text&quot;">It
+aims to focus on multi/inter-disciplinary research into the development and
+analysis of new methods for the numerical solution of real-world applicatio=
+ns
+in engineering and applied sciences.=C2=A0</span><span lang=3D"EN-US"></spa=
+n></p>
+
+<p style=3D"text-align:justify;margin-right:0cm;margin-left:0cm;font-size:1=
+2pt;font-family:=E5=AE=8B=E4=BD=93"><span lang=3D"EN-US" style=3D"font-size=
+:9pt;font-family:&quot;Sitka Text&quot;">We
+believe your research would be a valuable addition to the journal. As an
+invited author, your submission will be given priority to ensure a smooth a=
+nd
+timely publication process.</span><span lang=3D"EN-US"></span></p>
+
+<p style=3D"text-align:justify;margin-right:0cm;margin-left:0cm;font-size:1=
+2pt;font-family:=E5=AE=8B=E4=BD=93"><span lang=3D"EN-US" style=3D"font-size=
+:9pt;font-family:&quot;Sitka Text&quot;">Thank
+you for considering this invitation. Please do not hesitate to contact me i=
+f
+you have any question or need further information. I look forward to your
+positive response.</span><span lang=3D"EN-US"></span></p>
+
+<p style=3D"margin:0cm 0cm 0.0001pt;font-size:12pt;font-family:=E5=AE=8B=E4=
+=BD=93"><span lang=3D"EN-US" style=3D"font-size:9pt;font-family:&quot;Sitka=
+ Text&quot;">Best regards,<br>
+Kevin Robertson<br>
+ACCSCIENCE PUBLISHING=C2=A0</span><span lang=3D"EN-US"></span></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0cm 0cm 0.0001pt;text-align:justify;=
+font-size:10.5pt;font-family:Calibri,&quot;sans-serif&quot;"><span lang=3D"=
+EN-US">=C2=A0</span></p></div></div>
+
+--000000000000d6473b0629ec81cc--

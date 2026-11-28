@@ -1,0 +1,752 @@
+Return-Path: <bounce+bounce_6a2abac9b9978712442347@auctorespublishers.org>
+Delivered-To: lorenz
+Received: from sam ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id cGpUCPu7KmoU/RQADozqwA:P1
+	(envelope-from <bounce+bounce_6a2abac9b9978712442347@auctorespublishers.org>)
+	for <lorenz>; Thu, 11 Jun 2026 15:45:31 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam with LMTPS
+	id cGpUCPu7KmoU/RQADozqwA
+	(envelope-from <bounce+bounce_6a2abac9b9978712442347@auctorespublishers.org>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Thu, 11 Jun 2026 15:45:31 +0200
+Received: from convm.thecardiologyjournal.org ([164.132.46.215]:45302)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <bounce+bounce_6a2abac9b9978712442347@auctorespublishers.org>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wXfio-000000083Nu-2evE
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 11 Jun 2026 15:45:30 +0200
+X-Notes-Item: [B]   RBL_MAILSPIKE_BAD  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  R_SPF_SOFTFAIL  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  ALIAS_RESOLVED  NEURAL_HAM  FORGED_SENDER  RCVD_VIA_SMTP_AUTH  ASN  MISSING_XM_UA  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  TAGGED_FROM  TO_DN_ALL  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  DMARC_POLICY_SOFTFAIL  R_DKIM_PERMFAIL  RCPT_COUNT_ONE  MIME_TRACE  ARC_NA  HAS_REPLYTO  BAYES_SPAM                               
+    [/] RCVD_IN_MSPIKE_L3 DKIM_SIGNED DKIM_INVALID RCVD_IN_MSPIKE_BL BAYES_00 HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=auctorespublishers.org; s=convm; t=1781185525;
+	bh=TSoRXAnefB2spsyfFBlMbXLK0mXbvA+6hrVBu5bv6FU=;
+	h=Date:Subject:From:Reply-To:To:List-Unsubscribe:From;
+	b=PVmz4mce5ekUU6Q9FtitbW4sSXORcDfGHRBo0pyEdHs4jcTSp/NsU6Bq4T7+zKUpI
+	 wW69I5c/842hsGUin3I/QaHYcWtWT7kzGW2z2haIcYrzhikm3dpMO0mxO+9fTwblyt
+	 51uk+pdtHJFOpVpOuq3o9gBL2qVl84yj0ypWjyQqIoKLeWq75bqhqHQ4P+dswLYW6J
+	 C5gI/3U7r2EUQJsk83XnrDSsI8o3vURHnxCxhyKW83QCXH07mmZ9xzS2I6+HCPBCC+
+	 Bssp5f8FcPO0oqswMstQBlUsFUa9+BzJt/8+tsmUSifJ0o69FVCOr/dwfc/dh2c6cx
+	 88+0Afqe8JaVw==
+Received: from theauct.thecardiologyjournal.org (unknown [5.255.117.35])
+	by convm.thecardiologyjournal.org (Postfix) with ESMTPA id 9228817B1FA
+	for <lorenz@mpi-inf.mpg.de>; Thu, 11 Jun 2026 13:45:25 +0000 (UTC)
+Message-ID: <3138e3a037ebbc5d7f9df4880aaab12f@swift.generated>
+Date: Thu, 11 Jun 2026 13:40:25 +0000
+Subject: CMRR- Clinical Medical Reviews and Reports
+From: Mathew Benson <ijccr@auctorespublishers.org>
+Reply-To: ijccr@auctorespublishers.org
+To: LorenzLeutgeb <lorenz@mpi-inf.mpg.de>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1781185225_60fccbdadcea706e4e2f6cfce7145be9_=_"
+X-EMAIL-ID: 40
+List-Unsubscribe: <mailto:bounce+unsubscribe_6a2abac9b9978712442347@auctorespublishers.org>,
+ <https://theauct.thecardiologyjournal.org/email/unsubscribe/6a2abac9b9978712442347>
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.3 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: RBL_MAILSPIKE_BAD(1.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: R_SPF_SOFTFAIL(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: ALIAS_RESOLVED(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: DMARC_POLICY_SOFTFAIL(0.10)
+ Symbol: R_DKIM_PERMFAIL(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ X-Symbol: RBL_MAILSPIKE_BAD(1.00); From address is listed in Mailspike RBL - bad reputation [164.132.46.215:from]
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [ijccr@auctorespublishers.org, bounce@auctorespublishers.org]
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: R_SPF_SOFTFAIL(0.00); SPF verification soft-failed [~all]
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [ijccr@auctorespublishers.org, bounce@auctorespublishers.org]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ASN(0.00) [asn:16276, ipnet:164.132.0.0/16, country:FR]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [auctorespublishers.org:~]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [bounce_6a2abac9b9978712442347]
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: DMARC_POLICY_SOFTFAIL(0.10); DMARC failed [auctorespublishers.org : No valid SPF, none]
+ X-Symbol: R_DKIM_PERMFAIL(0.00); DKIM verification hard-failed (invalid) [auctorespublishers.org:s=convm]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [ijccr@auctorespublishers.org]
+ X-Symbol: BAYES_SPAM(0.00); Message probably spam, probability:  [10.83%]
+ Message-ID: 3138e3a037ebbc5d7f9df4880aaab12f@swift.generated
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ *  0.9 RCVD_IN_MSPIKE_L3 RBL: Low reputation (-3)
+ *      [164.132.46.215 listed in bl.mailspike.net]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ *  0.1 DKIM_INVALID DKIM or DK signature exists, but is not valid
+ *  0.0 RCVD_IN_MSPIKE_BL Mailspike blocklisted
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -0.8 Total Score
+X-Spam-MPI-Level: [B]   RBL_MAILSPIKE_BAD  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  R_SPF_SOFTFAIL  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  ALIAS_RESOLVED  NEURAL_HAM  FORGED_SENDER  RCVD_VIA_SMTP_AUTH  ASN  MISSING_XM_UA  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  TAGGED_FROM  TO_DN_ALL  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  DMARC_POLICY_SOFTFAIL  R_DKIM_PERMFAIL  RCPT_COUNT_ONE  MIME_TRACE  ARC_NA  HAS_REPLYTO  BAYES_SPAM                               
+    [/] RCVD_IN_MSPIKE_L3 DKIM_SIGNED DKIM_INVALID RCVD_IN_MSPIKE_BL BAYES_00 HTML_MESSAGE 
+X-MPI-Decontamination: B4D2EF8A7C3C6CC18A102D65C9EC4AAB0FF942CA
+X-TUID: XTZ2q2fbR965
+
+
+--_=_swift_1781185225_60fccbdadcea706e4e2f6cfce7145be9_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+=C2=A0
+
+CLINICAL MEDICAL REVIEWS AND REPORTS
+
+=C2=A0
+
+ISSN Onli=
+ne: 2690-8794
+Impact Factor: 3.299
+
+Dear =E2=80=8D=E2=80=8D=E2=80=
+=8D=E2=80=8DDr. LorenzLeutgeb=E2=80=8D,
+Greetings from the=C2=A0Clinical =
+Medical Reviews and Reports=C2=A0
+[https://theauct.thecardiologyjournal.o=
+rg/r/5631e5f5431174f96b3b5a56c?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czo=
+xNDoiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjQwO31zOjU6ImVtYWlsIjtpOjQwO3M6NDoic3RhdC=
+I7czoyMjoiNmEyYWJhYzliOTk3ODcxMjQ0MjM0NyI7czo0OiJsZWFkIjtzOjc6IjEwNzU4NTIiO=
+3M6NzoiY2hhbm5lbCI7YToxOntzOjU6ImVtYWlsIjtpOjQwO319&),
+We recently read y=
+our published work entitled=C2=A0"
+Carbon-chain chemistry in the interste=
+llar medium=E2=80=8D" and found it informative and relevant to
+our journa=
+l=E2=80=99s scope. In view of your contributions to the field, we
+would b=
+e pleased to consider your future unpublished manuscript for
+publication =
+in CMRR.
+We would like to inform you that=C2=A0Volume 08, Issue 06 is sch=
+eduled for
+release by the end of this month. The journal accepts the foll=
+owing
+manuscript types:
+Research Articles
+Case Reports
+Reviews and =
+Mini-Reviews
+Short Commentaries
+Editorials and related scholarly works=
+
+Submission Deadline:=C2=A0June 30th, 2026. Manuscripts may be submitted=
+
+through any of the following options:
+Online Manuscript Submission Sys=
+tem
+[https://theauct.thecardiologyjournal.org/r/aee824da73cdb76d4388c64e1=
+?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6M=
+TtpOjQwO31zOjU6ImVtYWlsIjtpOjQwO3M6NDoic3RhdCI7czoyMjoiNmEyYWJhYzliOTk3ODcx=
+MjQ0MjM0NyI7czo0OiJsZWFkIjtzOjc6IjEwNzU4NTIiO3M6NzoiY2hhbm5lbCI7YToxOntzOjU=
+6ImVtYWlsIjtpOjQwO319&]=C2=A0(or)
+Email submission to info@auctorespublis=
+hing.com
+As an attachment to this email
+When submitting, please mention=
+ the name of the Editorial Coordinator:
+"Mathew Benson."
+We would also =
+like to extend an invitation to join our Editorial or
+Reviewer Board. If =
+you are interested, kindly share your curriculum
+vitae for consideration.=
+
+Please note that all medicine-related manuscripts fall within the
+scop=
+e of IJCCR.
+We look forward to hearing from you and would be happy to pro=
+vide any
+additional information if required.
+Warm Regards,
+Mathew Ben=
+son,
+Editorial Coordinator,
+Clinical Medical Reviews and Reports(CMRR),=
+
+Auctores Publishing LLC, USA,
+Office: +1-(302)-520-2632.
+
+Disclaim=
+er: If you do not wish to receive future emails from us,
+simply reply wit=
+h "Unsubscribe."
+
+=C2=A0
+
+=C2=A0
+
+=C2=A0
+
+=C2=A0
+
+--_=_swift_1781185225_60fccbdadcea706e4e2f6cfce7145be9_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.=
+w3.org/TR/html4/loose.dtd"><!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Tra=
+nsitional//EN" "http://www.w3.org/TR/html4/loose.dtd"><html xmlns=3D"http:/=
+/www.w3.org/1999/xhtml" lang=3D"en" class=3D" js flexbox flexboxlegacy canv=
+as canvastext webgl no-touch geolocation postmessage no-websqldatabase inde=
+xeddb hashchange history draganddrop websockets rgba hsla multiplebgs backg=
+roundsize borderimage borderradius boxshadow textshadow opacity cssanimatio=
+ns csscolumns cssgradients cssreflections csstransforms csstransforms3d css=
+transitions fontface generatedcontent video audio localstorage sessionstora=
+ge webworkers no-applicationcache svg inlinesvg smil svgclippaths responsej=
+s " style=3D""><head>
+        <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Du=
+tf-8" />
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1" />
+        <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+        <meta name=3D"robots" content=3D"noindex, nofollow" />
+        <title>CMRR- Clinical Medical Reviews and Reports</title>
+        <style type=3D"text/css">
+            body, table, td, a{-webkit-text-size-adjust: 100%; -ms-text-siz=
+e-adjust: 100%;}
+            table, td{mso-table-lspace: 0pt; mso-table-rspace: 0pt;}
+            img{border: 0; height: auto; line-height: 100%; outline: none; =
+text-decoration: none; -ms-interpolation-mode: bicubic;}
+            table{border-collapse: collapse !important;}
+            body{font-family: 'Open Sans', Verdana, Arial, sans-serif; heig=
+ht: 100% !important; margin: 0 !important; padding: 0 !important; width: 10=
+0% !important; -webkit-font-smoothing: antialiased !important; font-smoothi=
+ng: antialiased !important;}
+            div[style*=3D"margin: 16px 0;"] { margin:0 !important; }
+            a[x-apple-data-detectors] {
+                color: inherit !important;
+                text-decoration: none !important;
+                font-size: inherit !important;
+                font-family: inherit !important;
+                font-weight: inherit !important;
+                line-height: inherit !important;
+            }
+            @media only screen and (min-width: 660px) {
+                .shrinker {
+                    padding: 0 55px !important;
+                }
+                .c4 {
+                    width: 35% !important;
+                    float: left !important;
+                    display: block !important;
+                }
+                .c8 {
+                    width: 60% !important;
+                    padding-left: 5% !important;
+                    float: left !important;
+                    display: block !important;
+                }
+            }
+            @media only screen and (max-width: 660px) {
+                .shrinker {
+                    width: 100% !important;
+                }
+                .c1,.c2,.c3,.c4,.c5,.c6,.c7,.c8,.c10,.c11,.c12 {
+                    width: 100% !important;
+                    float: left !important;
+                    display: block;
+                    padding: 0 !important;
+                    margin: 10px 0;
+                }
+            }
+        </style>
+        <!--[if !mso]><!---->
+        <style type=3D"text/css">
+            /* Opens sans font */
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://theauct.thecardiologyjournal.org/themes/aur=
+ora/assets/open-sans/OpenSans-Regular.WOFF') format('woff'),
+                   url('https://theauct.thecardiologyjournal.org/themes/aur=
+ora/assets/open-sans/OpenSans-Regular.ttf')  format('truetype');=20
+              font-weight: 300;
+            }
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://theauct.thecardiologyjournal.org/themes/aur=
+ora/assets/open-sans/OpenSans-Italic.WOFF') format('woff'),
+                   url('https://theauct.thecardiologyjournal.org/themes/aur=
+ora/assets/open-sans/OpenSans-Italic.ttf')  format('truetype');=20
+              font-weight: 300;
+              font-style: italic;
+            }
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://theauct.thecardiologyjournal.org/themes/aur=
+ora/assets/open-sans/OpenSans-SemiBold.WOFF') format('woff'),
+                   url('https://theauct.thecardiologyjournal.org/themes/aur=
+ora/assets/open-sans/OpenSans-SemiBold.ttf')  format('truetype');=20
+              font-weight: 700;
+            }
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://theauct.thecardiologyjournal.org/themes/aur=
+ora/assets/open-sans/OpenSans-SemiBoldItalic.WOFF') format('woff'),
+                   url('https://theauct.thecardiologyjournal.org/themes/aur=
+ora/assets/open-sans/OpenSans-SemiBoldItalic.ttf')  format('truetype');=20
+              font-weight: 700;
+              font-style: italic;
+            }
+        </style>
+        <!--<![endif]-->
+                                      </head>
+    <body style=3D"margin:0; padding:0;" class=3D"ui-sortable">
+    <!--[if mso]>
+    <style type=3D"text/css">
+    body, table, td {font-family: 'Open Sans', Verdana, Arial, sans-serif; =
+!important;}
+    </style>
+    <![endif]-->
+    <table width=3D"100%" height=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0" align=3D"center">
+        <tbody><tr>
+            <td width=3D"100%" valign=3D"top" align=3D"center">
+                <center>
+                    <!-- START HERO -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <div data-slot-container=3D"1" class=3D"ui-=
+sortable">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif;" class=3D"shrinker ui-sort=
+able" data-slot-container=3D"1">
+                                            <div data-slot=3D"text"><table =
+align=3D"center" bgcolor=3D"#00bf9a" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"max-width:660px; background: #00bf9a;" width=3D"100%"><=
+tbody><tr><td align=3D"center" bgcolor=3D"#00bf9a" class=3D"shrinker" style=
+=3D"font-family: 'Open Sans', Verdana, Arial, sans-serif; background: #00bf=
+9a; padding: 0 15px;"><table align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" style=3D"max-width:550px; background: #ffffff" width=3D=
+"100%"><tbody><tr><td height=3D"40" style=3D"font-size: 40px; line-height: =
+40px;">=C2=A0</td></tr><tr><td align=3D"center" style=3D"padding: 0 15px" v=
+align=3D"top"><h1 style=3D"text-align: center; font-family: 'Open Sans', Ve=
+rdana, Arial, sans-serif; font-size:36px; line-height:36px; font-weight:700=
+; color:#212121; padding:0; margin:0;"><span style=3D"color: rgb(85, 57, 13=
+0);"><span style=3D"font-size: 24px;"><span style=3D"font-family: Times New=
+ Roman,Times,serif;">Clinical Medical Reviews and Reports</span></span></sp=
+an></h1></td></tr><tr><td height=3D"20" style=3D"font-size: 20px; line-heig=
+ht: 20px;">=C2=A0</td></tr><tr><td align=3D"center" style=3D"padding: 0 15p=
+x" valign=3D"top"><p style=3D"text-align: center; font-family: 'Open Sans',=
+ Verdana, Arial, sans-serif; font-size:16px; line-height:24px; font-weight:=
+400; color:#212121; padding:0; margin:0;"><span style=3D"color: rgb(184, 49=
+, 47);"><strong>ISSN Online: 2690-8794</strong></span><span style=3D"color:=
+ rgb(41, 105, 176);"><strong><br /></strong><strong>Impact Factor: 3.299</s=
+trong></span></p></td></tr></tbody></table></td></tr></tbody></table></div>=
+</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END HERO -->
+                    <!-- START SECTION 1 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                            <div data-slot=3D"text" class=
+=3D""><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%=
+"><tbody><tr><td align=3D"left"><table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0"><tbody><tr><td><table border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%"><tbody><tr><td><table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"><tbody><tr><td align=3D=
+"left"><div style=3D"text-align: justify;"><span style=3D"font-size: 14px;"=
+><span style=3D"font-family: Times New Roman,Times,serif;"><strong>Dear =
+=E2=80=8D=E2=80=8D=E2=80=8D=E2=80=8DDr. <span class=3D"atwho-inserted" data=
+-atwho-at-query=3D"{fir" data-fr-verified=3D"true">LorenzLeutgeb</span>=
+=E2=80=8D,</strong><br />Greetings from the=C2=A0</span><span style=3D"font=
+-size: 14px;"><a href=3D"https://theauct.thecardiologyjournal.org/r/816347d=
+77dd3c9acbfc43293f?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGF=
+pZ24uZXZlbnQiO2k6MTtpOjQwO31zOjU6ImVtYWlsIjtpOjQwO3M6NDoic3RhdCI7czoyMjoiNm=
+EyYWJhYzliOTk3ODcxMjQ0MjM0NyI7czo0OiJsZWFkIjtzOjc6IjEwNzU4NTIiO3M6NzoiY2hhb=
+m5lbCI7YToxOntzOjU6ImVtYWlsIjtpOjQwO319&"><span style=3D"font-family: Times=
+ New Roman,Times,serif;"><strong>Clinical Medical Reviews and Reports=C2=
+=A0</strong></span></a><span style=3D"font-size: 14px;"><span style=3D"font=
+-family: Times New Roman,Times,serif;"><strong>(CMRR),</strong><br />We rec=
+ently read your published work entitled<span style=3D"color: rgb(0, 168, 13=
+3);"><strong>=C2=A0" <span class=3D"atwho-inserted" data-atwho-at-query=3D"=
+{ART" data-fr-verified=3D"true">Carbon-chain chemistry in the interstellar =
+medium</span>=E2=80=8D"</strong></span> and found it informative and releva=
+nt to our journal=E2=80=99s scope. In view of your contributions to the fie=
+ld, we would be pleased to consider your future unpublished manuscript for =
+publication in <strong>CMRR.</strong><br />We would like to inform you that=
+<span style=3D"color: rgb(184, 49, 47);"><strong>=C2=A0Volume 08, Issue 06<=
+/strong></span> is scheduled for release by the end of this month. The jour=
+nal accepts the following manuscript types:<br /><strong>Research Articles<=
+br />Case Reports<br />Reviews and Mini-Reviews<br />Short Commentaries<br =
+/>Editorials and related scholarly works</strong><br /><strong><span style=
+=3D"color: rgb(0, 168, 133);">Submission Deadline:</span>=C2=A0</strong><sp=
+an style=3D"color: rgb(85, 57, 130);"><strong>June 30th, 2026.</strong></sp=
+an> Manuscripts may be submitted through any of the following options:<br /=
+></span></span><a href=3D"https://theauct.thecardiologyjournal.org/r/aee824=
+da73cdb76d4388c64e1?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcG=
+FpZ24uZXZlbnQiO2k6MTtpOjQwO31zOjU6ImVtYWlsIjtpOjQwO3M6NDoic3RhdCI7czoyMjoiN=
+mEyYWJhYzliOTk3ODcxMjQ0MjM0NyI7czo0OiJsZWFkIjtzOjc6IjEwNzU4NTIiO3M6NzoiY2hh=
+bm5lbCI7YToxOntzOjU6ImVtYWlsIjtpOjQwO319&" rel=3D"noopener noreferrer" targ=
+et=3D"_blank"><span style=3D"font-size: 14px;"><span style=3D"font-size: 14=
+px;"><span style=3D"font-family: Times New Roman,Times,serif;"><strong>Onli=
+ne Manuscript Submission System</strong></span></span></span></a><span styl=
+e=3D"font-size: 14px;"><span style=3D"font-size: 14px;"><span style=3D"font=
+-size: 14px;"><span style=3D"font-family: Times New Roman,Times,serif;">=
+=C2=A0<strong>(or)</strong><br />Email submission <strong>to <span style=3D=
+"color: rgb(41, 105, 176);">info@auctorespublishing.com</span></strong><br =
+/>As an attachment to this email<br /><span style=3D"color: rgb(65, 168, 95=
+);"><strong>When submitting, please mention the name of the Editorial Coord=
+inator: "</strong></span><span style=3D"color: rgb(184, 49, 47);"><strong>M=
+athew Benson</strong></span><span style=3D"color: rgb(65, 168, 95);"><stron=
+g>."</strong></span><br />We would also like to extend an invitation to joi=
+n our Editorial or Reviewer Board. If you are interested, kindly share your=
+ curriculum vitae for consideration.<br />Please note that all medicine-rel=
+ated manuscripts fall within the scope of <strong>IJCCR.</strong><br />We l=
+ook forward to hearing from you and would be happy to provide any additiona=
+l information if required.<br /><strong>Warm Regards,<br /><span style=3D"c=
+olor: rgb(184, 49, 47);">Mathew Benson,</span><br />Editorial Coordinator,<=
+br />Clinical Medical Reviews and Reports(CMRR),<br />Auctores Publishing L=
+LC, USA,<br />Office: +1-(302)-520-2632.</strong><br /><br /></span></span>=
+<span style=3D"font-size: 9px;"><span style=3D"font-family: Times New Roman=
+,Times,serif;">Disclaimer: If you do not wish to receive future emails from=
+ us, simply reply with "</span></span></span></span><a href=3D"mailto:info@=
+auctorespublishing.com" rel=3D"noopener noreferrer" target=3D"_blank"><span=
+ style=3D"font-size: 14px;"><span style=3D"font-size: 14px;"><span style=3D=
+"font-size: 14px;"><span style=3D"font-size: 9px;"><span style=3D"font-fami=
+ly: Times New Roman,Times,serif;"><strong>Unsubscribe</strong></span></span=
+></span></span></span></a><span style=3D"font-size: 14px;"><span style=3D"f=
+ont-size: 14px;"><span style=3D"font-size: 14px;"><span style=3D"font-size:=
+ 14px;"><span style=3D"font-size: 9px;"><span style=3D"font-family: Times N=
+ew Roman,Times,serif;">."</span></span><span style=3D"font-size: 14px;"><sp=
+an style=3D"font-family: Times New Roman,Times,serif;"><br /></span></span>=
+</span></span></span></span></span></span></div></td></tr></tbody></table><=
+/td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></tabl=
+e></div>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 1-->
+                    <!-- START SECTION 2 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 2 -->
+                    <!-- START SECTION 3 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 3 -->
+                    <!-- START SECTION 4 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 4 -->
+                   <!-- START COMPANY INFO -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td height=3D"15" style=3D"font-siz=
+e: 15px; line-height: 15px;">=C2=A0</td>
+                                    </tr>
+                                    <tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; color:#212121; text-transf=
+orm: uppercase;" data-slot-container=3D"1" class=3D"ui-sortable">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td height=3D"15" style=3D"font-siz=
+e: 15px; line-height: 15px;">=C2=A0</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END COMPANY INFO -->
+                    <!-- START COPYRIGHT -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; color:#212121; text-transf=
+orm: uppercase;" data-slot-container=3D"1" class=3D"ui-sortable">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td height=3D"20" style=3D"font-siz=
+e: 20px; line-height: 20px;">=C2=A0</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END COPYRIGHT -->
+                    <!-- START SOCIAL -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" height=3D"100%=
+" valign=3D"top" width=3D"100%" data-slot-container=3D"1" class=3D"ui-sorta=
+ble">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td height=3D"40" style=3D"font-siz=
+e: 40px; line-height: 40px;">=C2=A0</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SOCIAL -->
+                    <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                    </tr>
+                    </table>
+                    <![endif]-->
+                </center>
+            </td>
+        </tr>
+    </tbody></table>             =20
+    <div style=3D"display:none; white-space:nowrap; font:15px courier; line=
+-height:0;">
+    </div>
+<img height=3D"1" width=3D"1" src=3D"https://theauct.thecardiologyjournal.o=
+rg/email/6a2abac9b9978712442347.gif" alt=3D"" /></body></html>
+
+--_=_swift_1781185225_60fccbdadcea706e4e2f6cfce7145be9_=_--
+

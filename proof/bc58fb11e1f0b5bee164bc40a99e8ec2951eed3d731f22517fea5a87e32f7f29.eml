@@ -1,0 +1,270 @@
+Return-Path: <seoservic92@outlook.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id MAlBDRVPMWltJQAAvAYmHA
+	(envelope-from <seoservic92@outlook.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Thu, 04 Dec 2025 10:06:29 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=R9NJ0Yam;
+	spf=pass (aspmx1.migadu.com: domain of seoservic92@outlook.com designates 2a01:111:f403:d406::1 as permitted sender) smtp.mailfrom=seoservic92@outlook.com;
+	dmarc=pass (policy=none) header.from=outlook.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1764839189;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:to:
+	 cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=LvL75YVVm06jivngdT/NtST6/ek605MYodzu3dE+QoM=;
+	b=nS3H5lXOQbj9qaElltoWJ62ESZzm6aYX1vVg/fw09smRfRIB4lIS0iNSkcnZsR41fyiS/0
+	fxL2klxvki9OKANonoOgRdAsJQFACF9QlfXmxr802ylj5rWY87QxHtpH84g7X9uDnb2GWp
+	NlyQ8GfAuhWZpq09FdUvuzPVkgc+GJKa4NtvrxM+302htEJrJ0REkSr+eV5saJqF7qCSaM
+	fWdMihsv+l1/PNuEjXLmsEFezNPAAjgKbGnuLsVmFurnoxd1jVDEuLFQKiYPYHghdyu6jp
+	dsOnuiWt95HbbaKnhRph04tzpW4LAOKv9F9YR/p4AFZTeMk/BJhJc58c7uaHAQ==
+ARC-Seal: i=2; s=key1; d=htlwienwest-alumni.at; t=1764839189; a=rsa-sha256;
+	cv=pass;
+	b=p7mDi/h6g9ryxZ+ZJ5T1Kbbvo0L6rbzUvaqMMeILKG5PSbKXAoixmLGdlgTuiRnslNMG8I
+	h2u7y3VtPfqpU34UbMxna67jfbI0RHm6eQF21vFJ7QtOZGCF/ZapwBaQNT9h9Fd14z02uL
+	wM+pbGGteemNOCLK4iERIKGOQVLOoRkSzfVxEpjBdkW/JDCe58dYW8bpPmcn8BNHVnGUrR
+	/BDY7dkrHv8wyxlwpWiHMjSKevU1LC5C2hh8a3nmeR8JYxKGf96NIChEJcHXQvuDkTZIQ1
+	HOev/UII9MrwvjbCkuyei0mRtW7MhyQdPGpGVaLx9IyAd5qoXuYqLwXGDVEj/w==
+ARC-Authentication-Results: i=2;
+	aspmx1.migadu.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=R9NJ0Yam;
+	spf=pass (aspmx1.migadu.com: domain of seoservic92@outlook.com designates 2a01:111:f403:d406::1 as permitted sender) smtp.mailfrom=seoservic92@outlook.com;
+	dmarc=pass (policy=none) header.from=outlook.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazolkn190120001.outbound.protection.outlook.com [IPv6:2a01:111:f403:d406::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp384r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 8022E70449
+	for <kontakt@htlwienwest-alumni.at>; Thu, 04 Dec 2025 09:06:18 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UtpdFW3Y0U2z8PPEKj7A0sx/0GE4uAXDAEpFCWWtKtk2QXZicBB24PfO7SCi/5ektVTqshyDiSA4ob42ANAcpIovXrD84kzLJUaiNRuj+Q2s+BLPpFkOrfmGyRt2Elq2Lq0iislmT2dgWBePO/VD8R5sAfOC+oRYTK/3AMeRAveQOBu+lwrKHsi1on2Vp084TQJUa6l8wueGflcqkNeMFdd+v6qUiPZZf/nwfQsMzMAXGNja0+9HQkN6s3HHNTHt8PQqnv77kAKj5cC9T51HEaayxOLk0q2Z67aWGgjj5BmIdfe63Lyirugq2vogJ1Sx657t3dROGvgg1T5mmrk7LQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LvL75YVVm06jivngdT/NtST6/ek605MYodzu3dE+QoM=;
+ b=fEQFnywFSH3w2IEtTeYcoQBK6d0FUFryjg0GSk8ufa/vpGcWv5HjsqtrEgLLI4u/jO7HuhhMo/btQKy49SEptubBl8VOySN26UzzwmHWzkYg9uf2/m3l6O4Hg/9lkIIgyqfd8lp4qwg+oclj49zLoAAiniE4PBKMc8RFFRhGDyrl7uK++RLnNFdTv7D+DMQoDwjAUQVZcJtAEviEuboK3qpp1TKydV8rcbrlbobxld3MoOGMQ/DGckE6EQ1NeBTg8hsg7xsetK6NgI64Sw6NbQfAcoJgVsCQZsELVTqFp45FKV8jJVXn3/1FIu4N/smZgwPi3BUp2gEQJwSGf/zIkw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LvL75YVVm06jivngdT/NtST6/ek605MYodzu3dE+QoM=;
+ b=R9NJ0Yamoletvf+/nVWEJeipdlgj5WqpwjPjQIiheMoTAqVkkuJcKGv+yRlTDH0SUwmmCgFAimQx9VoKHTynE+SC8SFb10CnVsOLwzy2tfnaBybP168yx8ref2oAmHgoVgTsBjBvUPsdmMku36I3cxQHULYu3N+tZj4dGuJshmEmOe2IiXex0Nmumo1+WntGXOcmF88A7gTZWismPjfVoVCos3t77kn/2bZKPrJFQNqmRZS3m7yCfp8ixvLks1V3FsTczPea2SFPL5bORpw4+o55ZaQlt/8De8W52YvyDpV89+2FUUrovRcN9fFYUpRe5AxdFJbXDhEZUtdp4DBMlA==
+Received: from KL1PR0401MB5439.apcprd04.prod.outlook.com (2603:1096:820:a2::9)
+ by TYUPR04MB6988.apcprd04.prod.outlook.com (2603:1096:400:357::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9343.14; Thu, 4 Dec
+ 2025 09:05:06 +0000
+Received: from KL1PR0401MB5439.apcprd04.prod.outlook.com
+ ([fe80::7089:62f3:9a04:f694]) by KL1PR0401MB5439.apcprd04.prod.outlook.com
+ ([fe80::7089:62f3:9a04:f694%5]) with mapi id 15.20.9388.003; Thu, 4 Dec 2025
+ 09:05:05 +0000
+From: SEO Service <seoservic92@outlook.com>
+Subject: =?Windows-1252?Q?Fw:_errors_=97SEO?=
+Thread-Topic: =?Windows-1252?Q?errors_=97SEO?=
+Thread-Index: AQHcZP0UojijXoeg4EO3xKgvpc/jag==
+Date: Thu, 4 Dec 2025 09:05:05 +0000
+Message-ID:
+ <KL1PR0401MB5439E6C54470BDE23E6E00B6B6A6A@KL1PR0401MB5439.apcprd04.prod.outlook.com>
+References:
+ <KL1PR0401MB5439EA1B5445B7FDC2124E34B6D4A@KL1PR0401MB5439.apcprd04.prod.outlook.com>
+In-Reply-To:
+ <KL1PR0401MB5439EA1B5445B7FDC2124E34B6D4A@KL1PR0401MB5439.apcprd04.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: KL1PR0401MB5439:EE_|TYUPR04MB6988:EE_
+x-ms-office365-filtering-correlation-id: fa318d88-c473-41bf-bfd4-08de33143754
+x-ms-exchange-slblob-mailprops:
+ gMiuAN0LASKlI4fuNpd6trq2IRVqK8474JxOEqNEjBxx9paJ32OUvTbGcjPboyTQbm6aOvVxkEN1l39kqNeO+NOZYv/NtTT1Bu1x4LsdHfNu2y+v+9uo4JkLASA8jSAYeXYuXgVE6sPqP/vVcOE+fhfuxW0Vs1cK6onnwtXc49pPMj+B3EXQytHYZDJxG8dRN7uEHuI3MfJ1Uwu4PNYC30BCJL1JwLNIht90zY5SQ0hYcUzok8D08f79GCuvli19Mb9MM8sqALfuBrVAF6U0OYVDMPBNrk0GJujnTjVt6iugS5pwpJExnGOCwyqlZdsNeonMmLlSfpoGd8mWjTCAMloJ4AC9p93i957F4FmjtkHR6iAlvL82c2vYU8WJSQgX5XpKFaeUQjY+ktd5uQ3JtSmflMzr4hXktgk6WLl5OEmidRUq5CHbFI9gz29Fk97Of/J7Isas4LaTQiqqpAbidtgniGXg8s8Zi5Y5G0HmulCkA20X7ZTcrztUUDDfUnmNPCAzKi5k6li/jfbH2NlATP9f88oJaiPgYCzQ2zElo3M1Gsw9/Sv2RHphFXdqJKPTEKjE/9lZ+KjmEa8IqSFAr5/MeuX7+E4YddO9wgSvAQUkkD71uTChKAhdP29a1lWIhtdRGVqxUW2+2xQxc98e0c0OQ+R4blb/C+Kea8focfrF0BvAP+iQ4aBNyDEeAuVqcoE0qhQPEg3VnqlUtN22Zw==
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|8060799015|7071999006|15030799006|12121999013|9400799040|461199028|39105399006|31061999003|8062599012|15080799012|19110799012|12050799012|10035399007|3412199025|440099028|40105399003|31055399003|102099032|43065399003;
+x-microsoft-antispam-message-info:
+ =?Windows-1252?Q?Do4D5GEauWnKb0seR1ipYxR9fdPI+MSSIE6LARr38U8ExF1xpFT/YP1i?=
+ =?Windows-1252?Q?DQ96OtcYfHOXe4tgwAjeka0iWgst7Os4EV79XadC9QgCngeBe72kZsRm?=
+ =?Windows-1252?Q?XNl8tupza1XnOcvx8vk5ZqaglBo+E1a9qA+TX3T5pmPfpUL7nlRCOX6S?=
+ =?Windows-1252?Q?KdIZLZXCHpBPYJQnyZqHurDdc0AevnuNZLB2ZKGVhcjquSPVAAVd/URY?=
+ =?Windows-1252?Q?sNelunXQUGqeMA9wBxYLoeD9L9bs9l2ryEhylVSs4Rd48EajjDrt5fgw?=
+ =?Windows-1252?Q?IMe5KAnuNANzfpEBsz/wrGMe1YQ2zn7F661F7BrLlWpdC69SwQPaul/t?=
+ =?Windows-1252?Q?15LuF6xyOa4ybqRk/Z9UF6NiWy4ERyOnArteZBnT0+ih1ogL/ZS701Os?=
+ =?Windows-1252?Q?NN9kS5/Cjg6vMUn192Gp6Q35LEhEkIl9JDU+9G+MkJl2WUoSDdea9dhi?=
+ =?Windows-1252?Q?Oi+3EEi7ONGwp334HJaH1xdLeqlohWDuVqFxBGoHQWI/Gnq32RLtvQon?=
+ =?Windows-1252?Q?flkKBIL8lw3tUCVqqjYBu6Jh27I8K/IRk263IlfbqyYHETz/ad70JOCY?=
+ =?Windows-1252?Q?qPR3ZaFm0uw/8skemiWOU0QIa5z8L4C3XMIfw4GdTJ1bJxKAg0V90Whz?=
+ =?Windows-1252?Q?MGd5/3nmFf7NaWYJGt5eVM7IXPsGoqnX9GSQmukAfzgRqcUicb6/yWAk?=
+ =?Windows-1252?Q?BHSusOj0VE2m3CmimvgFIPUkQ25XCDjp06uaK9p23rHVPdkmwADuS64P?=
+ =?Windows-1252?Q?nnh8yV654i7dRpyVz2spZeWOR3sZXKacXeYAQXy69ARNMiljLYlQQyPB?=
+ =?Windows-1252?Q?D+L27z4I4Cav8fXGtIPMim+kJ0YiEvc6G1YqG1lPE7kAKTrDMcfXHDbi?=
+ =?Windows-1252?Q?KXpHlX3TXn57yke0CiQVSkIK5ZTaWXVQj9YznqkazK3Lw1Zdr7WqZnG0?=
+ =?Windows-1252?Q?5UXFDhv1hQby/sPueourpQsEq+t58nGRBiaoHw0Q8SsLcF5QTWznmXuF?=
+ =?Windows-1252?Q?V+KjxJt9lYv9NwDq02il0WRCg2ETHG/I2wWoUfCqlRRHselXR65fbfPn?=
+ =?Windows-1252?Q?n1RcdmF0mQiMpIFSZOX6Uzf5bh3iaFR41hlXDeox9b0wTguRU1nruXUy?=
+ =?Windows-1252?Q?Lpv1zuo8LaGLV+u1LQ6NS5bHM0XZ4+klOKES6ddYGFfZrlN1zxnujGyz?=
+ =?Windows-1252?Q?KgjhcxZFURi+yQz8qX4Rhyy19Cqr5ce07eKMKLDtIh6e77XtWNMt2rGl?=
+ =?Windows-1252?Q?fsAWykr4KnyZvQFwWqR+27L9aLSb4XDX/V/B0w4upljzM+DPDh0U/ug0?=
+ =?Windows-1252?Q?xw9Pl+DLOpZVCwKqO/8oFQWHlFhCKwV2EoWXmVF/+VHG4Ssm5hxj2/gM?=
+ =?Windows-1252?Q?JnvTYSaVY051cZ8o7hGXyk3nQPmf+XeATwG91WZ/KlgLtAiO77roJ0CH?=
+ =?Windows-1252?Q?6F82IFzHEq0vWdPcP0lJAC8RpctOexAg+eJQv6HB4n5+82663Az+YwyE?=
+ =?Windows-1252?Q?eMPOGDlXL76iEO/sE83mFMLtW95ZCA=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?Windows-1252?Q?Lpw+m4nUVxnMLuh5DZx1ICONHhNXyuDrLykcpyTQoL8pU7zy6LXygukv?=
+ =?Windows-1252?Q?a5ilV65Q9sfAy5f5qA1HE+9HaXGatMbC3jCvkcAr7alvogZ4ALpyM0yB?=
+ =?Windows-1252?Q?2UsS5+e9v4eqGPYfkYKuShh6SFUfzMV++JYIL0cqt8puA01AmxxhHeKJ?=
+ =?Windows-1252?Q?EY3RXG5hLzXb7iK9n2wFbC/gETeQUmzGXB5NKmiPYzLa+6GnWImm+E4m?=
+ =?Windows-1252?Q?cMaqiFsu486yk03FkqgOOKEGG6Lx6FAxvCn5R6ERzgRPbXipKYVu+Kkh?=
+ =?Windows-1252?Q?V2QQP0jg7foD0dcXhHgs7F3RPEr3LLBzBUQ6WJcjQaJjStNuA3KAdMls?=
+ =?Windows-1252?Q?trTF+ceXTFUCO2kZoOzqGH67iuEGcjcATZ6SnO/BiVEkgVmGHXlTc72r?=
+ =?Windows-1252?Q?7PUJ2IRjIa2jdBhcwuQDRx5TtvGN0N10Ebjj1QqVVsDX3PnHs0lqWzhl?=
+ =?Windows-1252?Q?Rc9lNCXfh8fHDbC4yUGIceCxMFUSUOWwCG0gBRzzTolf4oypQlPgWWkC?=
+ =?Windows-1252?Q?ycRnHAERfqVsTIzxtZx6VccwscHgTBkvipQcL437icmEmmNPp5DTwVTW?=
+ =?Windows-1252?Q?n3vEWufP4MMobe5VfbJvxRUGID8T3Ex2u+m1wQN7eR6P8oPCnezU8FF8?=
+ =?Windows-1252?Q?8t3e/o2bHB+HxR2OfqX3gYaADk99yeWWRkoZyK0gyaUa0esHw0MiH7Vj?=
+ =?Windows-1252?Q?ZemFQvfRwkGKviCn1ziLdrHwQKZCxHwCNDZMZ0m9RcYKsDtdluRRSQPn?=
+ =?Windows-1252?Q?j5A1/smRy/IP91RQ+2D28rgt19K7SEFfsd/153JlgMr9ykAieMS3C72U?=
+ =?Windows-1252?Q?VDMHLDhDCO5HonOCDU7mxjB2SvaywW31TrB22u75tTtsgvcB0fZeGbxe?=
+ =?Windows-1252?Q?17gCzsYHz6Qg3afHYDLYT1/ciTtDlwL3KjKOn5nkyj2jiDKXM+fHCcoN?=
+ =?Windows-1252?Q?2TDAIBptPI9R59zdebBbNAxtYy0Gi2pzOTY7ymQzrXtmBedFbRtuaiql?=
+ =?Windows-1252?Q?zUTYOK5Jw5Yeg7M3Z1hpuqH7j9cYPgV80G/L+ql2un7LmD6B6k6tVBKI?=
+ =?Windows-1252?Q?4XwV+aK7YNC1vpV/RqtpPGxLUs8GWh8U4iU3nKmz+2+66K1EdkX1badt?=
+ =?Windows-1252?Q?MT6gvSG8YcaiZusDfc6RsBBaZ61uzD3TSXVR7wlYorYPrGmEvQFc5Msc?=
+ =?Windows-1252?Q?xCVq1AXJZtpv/ftexV7XwwXxwu3uTapnHCyXwQlOgWSrvg0HE1AJWJMi?=
+ =?Windows-1252?Q?JeZ7A+g8t0YG2hjMKJR+NvUpzJso9f06rjSIxl/gizN3rdS4V7hRa7Nd?=
+ =?Windows-1252?Q?RUZLV1zOEARZinls+Zc5F+5L/eJbg7JLJguC7BGvGeS4/O0WHyEb2G9C?=
+ =?Windows-1252?Q?sgtSO+DIqDbcC5OxtEnpVWkN7laNn2JNIQ8=3D?=
+Content-Type: multipart/alternative;
+	boundary="_000_KL1PR0401MB5439E6C54470BDE23E6E00B6B6A6AKL1PR0401MB5439_"
+MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR0401MB5439.apcprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: fa318d88-c473-41bf-bfd4-08de33143754
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2025 09:05:05.3402
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYUPR04MB6988
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 6.77
+X-Spam-Score: 6.77
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Queue-Id: 8022E70449
+X-TUID: O7+pziGmLcei
+
+--_000_KL1PR0401MB5439E6C54470BDE23E6E00B6B6A6AKL1PR0401MB5439_
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: SEO Service
+Sent: Thursday, November 20, 2025 3:18 PM
+Subject: errors =97
+
+Hi there,
+I was reviewing your website and found a few important issues that might be=
+ affecting your rankings and traffic.
+These are not obvious problems, but they can impact your results if not fix=
+ed on time.
+I=92ve taken screenshots of the exact errors =97
+Shall I send them to you on WhatsApp?
+It=92ll be easier and quicker for you to check there.
+Here=92s my WhatsApp:  +91 9211383434<https://wa.me/+919211383434>
+Just send =93Website URL=94 and I=92ll share everything with you immediatel=
+y.
+Thanks
+
+
+--_000_KL1PR0401MB5439E6C54470BDE23E6E00B6B6A6AKL1PR0401MB5439_
+Content-Type: text/html; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DWindows-1=
+252">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div id=3D"appendonsend"></div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<hr style=3D"display: inline-block; width: 98%;">
+<div id=3D"divRplyFwdMsg">
+<div style=3D"direction: ltr; font-family: Calibri, sans-serif; font-size: =
+11pt; color: rgb(0, 0, 0);">
+<b>From:</b>&nbsp;SEO Service<br>
+<b>Sent:</b>&nbsp;Thursday, November 20, 2025 3:18 PM<br>
+<b>Subject:</b>&nbsp;errors =97</div>
+<div style=3D"direction: ltr;">&nbsp;</div>
+</div>
+<div style=3D"direction: ltr; line-height: normal; margin: 0in 0in 10pt; fo=
+nt-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helveti=
+ca, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Hi there,</div>
+<div style=3D"direction: ltr; line-height: normal; margin: 0in 0in 10pt; fo=
+nt-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helveti=
+ca, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+I was reviewing your website and found a few important issues that might be=
+ affecting your rankings and traffic.</div>
+<div style=3D"direction: ltr; line-height: normal; margin: 0in 0in 10pt; fo=
+nt-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helveti=
+ca, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+These are not obvious problems, but they can impact your results if not fix=
+ed on time.</div>
+<div style=3D"direction: ltr; line-height: normal; margin: 0in 0in 10pt; fo=
+nt-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helveti=
+ca, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+I=92ve taken screenshots of the exact errors =97</div>
+<div style=3D"direction: ltr; line-height: normal; margin: 0in 0in 10pt; fo=
+nt-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helveti=
+ca, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Shall I send them to you on WhatsApp?</div>
+<div style=3D"direction: ltr; line-height: normal; margin: 0in 0in 10pt; fo=
+nt-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helveti=
+ca, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+It=92ll be easier and quicker for you to check there.</div>
+<div style=3D"direction: ltr; line-height: normal; margin: 0in 0in 10pt; fo=
+nt-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helveti=
+ca, sans-serif; font-size: 12pt;">
+<span style=3D"color: rgb(0, 0, 0);">Here=92s my WhatsApp: &nbsp;</span><sp=
+an style=3D"color: blue;"><u><a style=3D"color: blue;" data-auth=3D"NotAppl=
+icable" title=3D"https://wa.me/+919211383434" class=3D"x_OWAAutoLink" id=3D=
+"OWA7f297d72-3ad7-4c44-9007-d670d46b7170" href=3D"https://wa.me/+9192113834=
+34">+91
+ 9211383434</a></u></span></div>
+<div style=3D"direction: ltr; line-height: normal; margin: 0in 0in 10pt; fo=
+nt-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helveti=
+ca, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Just send =93Website URL=94 and I=92ll share everything with you immediatel=
+y.</div>
+<div style=3D"direction: ltr; line-height: normal; margin: 0in 0in 10pt; fo=
+nt-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helveti=
+ca, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Thanks</div>
+<div style=3D"direction: ltr;"><br>
+</div>
+</body>
+</html>
+
+--_000_KL1PR0401MB5439E6C54470BDE23E6E00B6B6A6AKL1PR0401MB5439_--

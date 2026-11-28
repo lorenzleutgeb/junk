@@ -1,0 +1,199 @@
+Return-Path: <ruby.carroway@tradedataventures.xyz>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp2.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id wKn/BMYoYWiFoQAAe85BDQ:P1
+	(envelope-from <ruby.carroway@tradedataventures.xyz>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Sun, 29 Jun 2025 13:51:34 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id wKn/BMYoYWiFoQAAe85BDQ
+	(envelope-from <ruby.carroway@tradedataventures.xyz>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Sun, 29 Jun 2025 13:51:34 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none;
+	dmarc=pass (policy=reject) header.from=tradedataventures.xyz;
+	spf=pass (aspmx1.migadu.com: domain of ruby.carroway@tradedataventures.xyz designates 2a01:111:f403:c408::1 as permitted sender) smtp.mailfrom=ruby.carroway@tradedataventures.xyz;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1751197893;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type;
+	bh=nr2AhbHA+o4b03l4N8cWpDRUKO7Df0zPhgGzYq6bhHc=;
+	b=SzsySPUBS7V2KWlVyZ2Cow55uGoqe4qh7+14JPclUYZvHeixxNATECe6g2iHSiblkfZJxe
+	O86ea6fxRpOSTNgXlwBHYDALKsny3b64MdxZBhSACsBV+Gve1UdHaJvX6NwMqrpHuyodc2
+	bkeXFiDrxX8m/decwpcU6MCKzVbBKTlFPENAvWa++TWfPTcbdYt+HAQp/ZmrldTGJZ94Xl
+	R1dy1W7uO4gvDyeGOStBZO2gjgnlMvTWTqhTRI3VRfUIk98VfpBouwA6viJxU6qungZF8i
+	mTRgjTTfIImNHyQqcz5vFoTcvcCXUlis4nSr0DoIF3DeN4WOTpZVVytpU5gILA==
+ARC-Seal: i=2; s=key1; d=htlwienwest-alumni.at; t=1751197893; a=rsa-sha256;
+	cv=pass;
+	b=yX1uDl+/W2UPPEPPpMkFV/ViDxrO/Aahqee6edvMujxH2H8cCm+ulVaOaBgVTYh/bXpC1Y
+	x1cakKeDM+D3ZtCUZEQufqIkRq4zS/EFymbG4I/6VxWti1XOlTAaDk+AyhmmaOauExQ1Jx
+	4KkDFUr97RYhAecd2Vau7MKeRFwOJUl2QM2neMwYedO8yIL/pq7JB3QVTE1pwf8EAZ3flF
+	x2LByebbRzEQ13R116ZYiDnPA9kh7XNAHvxmwxayvA53HID+nRtQ/cyLsDq/IQN01UU1IL
+	gvqC4bQPfX0iKABQce2oI6EXRKODdh1AnM6LscnmhpP0qtIQvO6VZs0s47jmAQ==
+ARC-Authentication-Results: i=2;
+	aspmx1.migadu.com;
+	dkim=none;
+	dmarc=pass (policy=reject) header.from=tradedataventures.xyz;
+	spf=pass (aspmx1.migadu.com: domain of ruby.carroway@tradedataventures.xyz designates 2a01:111:f403:c408::1 as permitted sender) smtp.mailfrom=ruby.carroway@tradedataventures.xyz;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+Received: from PNYPR01CU001.outbound.protection.outlook.com (mail-centralindiaazlp170100001.outbound.protection.outlook.com [IPv6:2a01:111:f403:c408::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp384r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 92976B2E83
+	for <kontakt@htlwienwest-alumni.at>; Sun, 29 Jun 2025 13:51:23 +0200 (CEST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=amzMkdzmz/PtDAxCQuBgshSkdd9IWTmzUXhR4CNLVYItJfF8DzYd7LG3HppOxrPn6bhrRPqa5fiunekrxiVaJ0kR4SVvCOUtpexmYW7shVAOVLRht4/CbcY5xW9sW1qOHbSEnnSSLe95ogv4beRmeG6v3LX+PiFV75rnzRU/HREKsq+FW8WFgb05hZjsleju/hfU/6x0/BNQ9jDuh4MzwCCRVsQXGYSFm43b3vj8sPcUT16HAuweq/3D0rpA6W3cVQQC6+1PpETtfQrkiXm53aWFs16lJBIbyU98EW2cboSNlDlGqHY+T+o8x3UcvA+KCn1z09DvATEp0GmZOqjKOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nr2AhbHA+o4b03l4N8cWpDRUKO7Df0zPhgGzYq6bhHc=;
+ b=syp/KKBIi3aRcF44IWBz5zP2o2nvyWX6RxN/oU3Us4ZtvIKBA572+ta3MHnyMqTcLffVnwHzY2n5ckDf2MQdB+F+7W5ZoDdzKvjIFFtbbIaNQ6Gu5PsHeonQ2QJgLdNj2gXM66lPpVxnjJdULEufGZUyVHQ4+LN741GoM1g7p9oJ3F65RgOcEp+iQKGMo8PDrON6zQnCrDVmkUo4xikGeV7YoCkZyVdFCkj8uNYMH5UxLVKPfRaR5msEK/o0GgJVwoKO9buyg37Oi299iW9wSwvzFTKzca7nQauUpW/bG1xnVBTW/VIEN0EkK1NvHrF1iE72+iDx1GqzSeZpcYAnEQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=tradedataventures.xyz; dmarc=pass action=none
+ header.from=tradedataventures.xyz; dkim=pass header.d=tradedataventures.xyz;
+ arc=none
+Received: from MA0PR01MB9516.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:bb::13)
+ by PN0PR01MB8239.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:47::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8880.29; Sun, 29 Jun
+ 2025 11:51:15 +0000
+Received: from MA0PR01MB9516.INDPRD01.PROD.OUTLOOK.COM
+ ([fe80::9020:ffc5:d02b:77ef]) by MA0PR01MB9516.INDPRD01.PROD.OUTLOOK.COM
+ ([fe80::9020:ffc5:d02b:77ef%5]) with mapi id 15.20.8880.027; Sun, 29 Jun 2025
+ 11:51:15 +0000
+Content-Type: multipart/mixed; boundary="===============5867858560708318131=="
+From: Ruby Carroway <ruby.carroway@tradedataventures.xyz>
+To: kontakt@htlwienwest-alumni.at
+Subject: Eurobike 2025
+Date: Sun, 29 Jun 2025 11:51:14 +0000
+X-ClientProxiedBy: FR4P281CA0447.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c6::13) To MA0PR01MB9516.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:bb::13)
+Message-ID:
+ <MA0PR01MB95167519EEE7B3A9A9F7D5BAF147A@MA0PR01MB9516.INDPRD01.PROD.OUTLOOK.COM>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MA0PR01MB9516:EE_|PN0PR01MB8239:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2b1e3bdb-3963-4414-1a17-08ddb7034075
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|586017|376014|52116014|4022899009|10070799003|8096899003;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?M2F0aDk3enk2enNCMHlLOS9FUmc2VkM4SEx1R0xHK3NIVVNVV255SHpzZmM0?=
+ =?utf-8?B?WWdQZjFRSHAvQjZ1am1mS2xiTzIzWHJveGl2YmdUZ0pBUmtCTS82aXJmQ2VL?=
+ =?utf-8?B?ZHFURGExaXVyakhGUWRxUFNDZk9TUjFXNjdkSFhocXAwSUEyaVhJbkFxT3FE?=
+ =?utf-8?B?ckVCU1lUZ0NWaTMyQ1FUNVZ3d2c0VUwwWitGN2I1Y2Fkc2ZSMHRnNGxGTXZy?=
+ =?utf-8?B?TTVYbktxYlIxU2JZbG00M2trNGhMaFJDWXJITjk4NnkydHE2bWUwbmpnbTM1?=
+ =?utf-8?B?dmFOdmpkZEZranVRdDV2WnNVbUppSWlKWDV0ZG1iYk1pZHRBaU11QkR4ZTJH?=
+ =?utf-8?B?UjZBa1gwaTgvOXViMHA3dVRCMFE5NUxyYktUVkp4STA0cXM1a0hNWUNvWFND?=
+ =?utf-8?B?R2RpQmZIYmlJYjN6TURZb293K0hDZ0pmQ3FJUzh0eFUzcVdxYWhHTzdWTWp2?=
+ =?utf-8?B?WHU4R1NienVneXVQWUtTTEtKL2Exd2dkY1NKSnJ3Qk5TYjZudkJpK0ZOUEFh?=
+ =?utf-8?B?cnpPRFB1cENJVzlFa0ErZmxCWndIWEtLV1VDRjlQdHFVTi9BdWU3cG5kYyt0?=
+ =?utf-8?B?U1piNEd2V1NyTkRQYXlFR0plN3dva21DR0kvOEZIcEdFR0dJUWU1Uk5tdlV1?=
+ =?utf-8?B?N2IxVGsvL1Y2QW9jTVlLakxNdU93LzFlZ3BQQThIM3pibmhUVWl0dXhXR3da?=
+ =?utf-8?B?VUJtZVRRVUlFa3NRQzk2OTRNT05sSmxhMlE1SUVIdk9WSXRyYkJ5SWNnZGF0?=
+ =?utf-8?B?M00wZlZuYWNrZzNJM2ZISWQ0dGtUczVSSDRkbXhiaUxHNlNVdk1HdlcrdU8v?=
+ =?utf-8?B?S0xqVnV6MUc5WVVRN2czdUVnRzRVSGp2YWNsNll4Y3ZGUml4QTVLWUtKOERx?=
+ =?utf-8?B?TFEzRUdGNGE5anEzYzlaejUvaEZ6SlFheU8xbmpDRkhGNGZaakpVbnFCRDVL?=
+ =?utf-8?B?L0ZDNjFqaWlUc1UxSm5GK0Y3TmRscTJ4NEx0Y0NnRkRIRlVydUI2YmFRNTFq?=
+ =?utf-8?B?d3RSWkhQazRXVi9KNEFYcFZtaEE0c0lIWVAzRThEZkM5SitnNnJoM3RDczFK?=
+ =?utf-8?B?VjdTUEIzVi96V1ZhaHVkeUZYbDc1ZTVuY0VHMFBrVXJ4VnUwNDVDeDRUaktz?=
+ =?utf-8?B?UXFudHU2SFRvajlaRWJkNFJJR0ZpZ0RpNmFDZy9kTHc5NGgrbWFqUVJHbDRx?=
+ =?utf-8?B?cEkvQW4rNlBmcElqV29GWjZPRmhPR1p2dG5mUGpsSzBNS2kxMWFJOTkyc2Uz?=
+ =?utf-8?B?bkhPYUhiL1Vhc1orS2JYdS9WY3NhSmIrSVNWbnF5UGs1WEtBRDBvNjRLamsz?=
+ =?utf-8?B?NUdPQUVaMGdXZnhIT0lCODJuR215RDRoZnJOWTFDRUZ5SGpDUzF1SnVWb00v?=
+ =?utf-8?B?c3VaR3ZwaGk5M3VkZDJBZmhmQ1JnamlYa1Y0WW5UNjNwSGhKd241bDc5M3BN?=
+ =?utf-8?B?L0FkQm8yU21TOFZzSHJCZWgxY1lNVVR6dzVBMjlrRHhLV0dyR3V3Ykl6Mkdk?=
+ =?utf-8?B?S092aldIREhvc2ZRcW5aVTBIOGNCTjExd1M4QXFzaSt5RXBxaEFxNE1PZ2Jy?=
+ =?utf-8?B?UzdFekI5WXg0Uy9RbmxycHBEaldHalhqV0RLeG96SUY4YWFYay81aHVWeUNH?=
+ =?utf-8?B?TlFtb0VnNGVRRjNzek04NVZYbDRaKzJsL1EyNDd6TEh1SDR4azlDclN6MCs1?=
+ =?utf-8?B?REJtSjlyUkpyZjlja0tYSDNsSlVwcGFucC9MbFZ4VVhsczZxQ3ZYWDFCOHhM?=
+ =?utf-8?B?TWdCWmpGMzNtK2lJWERwOHY3MTVvY3ZNTkpkay95bFB4OEREa0ZvMHN2MFNY?=
+ =?utf-8?B?VmhWQXQxdmZHM05iL1k3dWE0ZGZ5MzFMNmlxYmkrQTQxcXp2VnJlMWVzRTRP?=
+ =?utf-8?B?ZVJ0a24rNTY2dmRqQnlFYXdNZFhmcVVQeVRoc0ZiMElOVm9xdDNWRWJDODR3?=
+ =?utf-8?Q?QQYEwPr1/T4=3D?=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MA0PR01MB9516.INDPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(586017)(376014)(52116014)(4022899009)(10070799003)(8096899003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?c2FuYy81ZW10QzU3dWtFS0k1NHJudGxxeDRiZnhPbDVVK04zUFV2Y2JSWGpu?=
+ =?utf-8?B?SGV6YXJwOVNpTXJKdlpLTTdwbHhPYitsVnlLTFhLZEVPcjNCNkVmd0hUcHJo?=
+ =?utf-8?B?UEVuZjEvcFlUdGhZcnlNS3l2U2hWMGMzUnRmVk5iMlNhMmdKbHBFdTJzM21G?=
+ =?utf-8?B?MFhEdXQrR0gxN2tTREd3L2ZBWGwwSHFySHlrTDVJbVdac1V5ZmNBSFcrQ0NY?=
+ =?utf-8?B?c3cvQUVJcWREZDRGZG9FVGp6QnJieVZvSWQwaXNJbGYxbWJCS2wybTFydE1X?=
+ =?utf-8?B?UnNXVVYvNTM3bjJxaDVVRVR2NW5RTmdONWRKeDJuc1pjMjFSVy9WMzJ3dDRJ?=
+ =?utf-8?B?TmxBYjVtZi9IdE5SY2FRMERIOWFwcW9BaUVSbGl5UnNjZTFFczdlcGxPb2d2?=
+ =?utf-8?B?c2RQNUdCclpMZHJyVXIrUkcxSFNhai94c003Rm1sd2MzNHF1S0tvNVBWRzNB?=
+ =?utf-8?B?bUgvczVLQzNJbG1MMmt5SjJkcTZHRFdnWFlGNlJoWEZaQUhmbXhkM3ppTUhP?=
+ =?utf-8?B?a0RMU3dNV1RIOStJUnNFOHMwczFLNGVKOFVsc3R6bmJBMWU3ODN3ZC9sbWtk?=
+ =?utf-8?B?OHA2SXRjTEZOQU9NbEZRRVBYWk4yY2luZnFPRmZacFN6bm5QNEU1ZWVsVnFl?=
+ =?utf-8?B?UUNtSEtBVGVldjZxQ2YrY1RrWC9JZUpsOUYvalB6djhyemRaM1FuYXFHSmNr?=
+ =?utf-8?B?R2FDVWJ6WmNnc1dQRzVnU0NMd2hXcnVDQjhIWUNNeW8xbkdndHhuVWV4OHpY?=
+ =?utf-8?B?MXpHVmowVUdwdlAwWnVvYTZYbG16SFZiNjd6UGJxTzJPMmU3YTdkSmVZa0pI?=
+ =?utf-8?B?LytJT0RCZ2EzcVRLd00vVUExTnBnOUh6QjlLdTQ5Tm9JMkF2YUlXQVNSWGt5?=
+ =?utf-8?B?ZncwazhWUUNkSzdwRVpBV1JvZVErQ1R1bU9nbVp4S0tTZkoydFAwek56aFFv?=
+ =?utf-8?B?enN1NGMxbmpKOHUwMWd5R2JIYnlWMVkvbCtSTTN2dGFyVmh1RzJjNlQ1R2ow?=
+ =?utf-8?B?UEZYMG12RlZFQURzUE5LVUtPb1pPV2d1cTNBbnZCbFN3THV3WlRaaFNKcEh2?=
+ =?utf-8?B?b0lycXo2ZXc1WXZpV2ZFbUxHSHFzaTJBdVFXYXVQMXRqUE50RlZGTFBOdVB2?=
+ =?utf-8?B?ZEFleFNiVFdoYjdkVGFZajMxVU80MmROUGpFZ2JhZ3VxL2pOc1BXNEVTOUQ5?=
+ =?utf-8?B?NFBrbXlIUjBuaFVXUS9JVmRmK0FCaWhLYTlmN3NubElCM1lkc0daTzl3djB4?=
+ =?utf-8?B?QnhoanNMemJ5WjFwbGEvYmZnR1dZcG1PMytORWVUTU0vRURXbkI5UHhMQzkr?=
+ =?utf-8?B?bzhkT2prZ1cvaWZKT2NxM3JRbkpnL0tNb2FWamZKSzVKSDFuNUJRWWZXVDBN?=
+ =?utf-8?B?aXJjSElsZFdiejZ0cHBBS2RaL2EzbmNpYnhkcXlXMElXaGx1U0xydU5GZjJZ?=
+ =?utf-8?B?bmRKckNlZE9Lc1hKSlZHTWtzM0kzWnM2TVdQa0ZNTFpBbzBQVzhRcmI4TEdL?=
+ =?utf-8?B?dGNEN2VPbklpOFRUSzVuU2NQRXBTdVVGS2hoU1krSENNZC9ydEpEbzgvcEM2?=
+ =?utf-8?B?RDNkUytveGUvaU5PSDIvais4Y3lqem1FVk5JbE9wby9xeVpsWGwzVW1PRzZy?=
+ =?utf-8?B?TGZaYXdXWUNIMDlpdS9RK1laY09DR0ZCRi9pNnI5MTZSRHd4YWQ3Wmc4d1Na?=
+ =?utf-8?B?SWNQNEtWNHVyQmJOLytUMjEwbVZXM3lLL0VBTm1Dd3BoR1lIUGdXbjNBYmNh?=
+ =?utf-8?B?T2o4M0lkRE5lT3B1bDVwc2l6L1FoOEVBZGlkZjBRUUJRTHBpWE4xRWE2Tlo3?=
+ =?utf-8?B?bHk5bGJzeHllWmdxV1U5WWNBWkxOck1RTmhUdGpYblhobDlzVUxtRFJwS2x6?=
+ =?utf-8?B?aVNSc055a05CTGVpTTRlYXpTSW9OdjBHZ01uNjJReXhIY0FDZjNsaVdlSUFW?=
+ =?utf-8?B?b3gvS0lOZVI2S1E2QUVObkdwTXVPUDM1T2FqM2tET2cvNzZMZ1hGbzFpMCtK?=
+ =?utf-8?B?NGI5RldoajhwWGRMTDZlNWN1SWNJclJPM2ZlK2Njb3owZHJ3ZkVZOC9GYmww?=
+ =?utf-8?B?RWdHdEQ2RXBaOENUcGo1b2IwZis1cHJZSnNWbFQ2dXBpdGpVQldQK2x4RFVl?=
+ =?utf-8?B?dkJkMWdqQWVOWDFXUk1WL1ZsUkVXN0ZvUnhvbStBeHQ3NVNGbWJWOHZKaitX?=
+ =?utf-8?Q?AwYqEapwU0FFyLm9LQZtvV9e7v4B8mM2XMyGQYE/A2r4?=
+X-OriginatorOrg: tradedataventures.xyz
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2b1e3bdb-3963-4414-1a17-08ddb7034075
+X-MS-Exchange-CrossTenant-AuthSource: MA0PR01MB9516.INDPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Jun 2025 11:51:15.1387
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 24fcd7c9-9e4a-4dd7-9236-87291e80000c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jb5Q33TYW684Pzb3CECGMaUlidS09q7TiYh624SSHhhRtNoc66jF1D5Epcrs2vfLEKEHfyNCAT1zQAKP4l0B/lsXG1NVf15B2YSDNZptBPF+f99kU4XycfOVlV8kupCJ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN0PR01MB8239
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx10.migadu.com
+X-Migadu-Spam-Score: 7.75
+X-Spam-Score: 7.75
+X-Migadu-Queue-Id: 92976B2E83
+X-TUID: GZnlRka0+15/
+
+--===============5867858560708318131==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1UeXBlIiBjb250ZW50PSJ0ZXh0L2h0bWw7IGNoYXJz
+ZXQ9dXRmLTgiPkhpLDxicj48YnI+SSBob3BlIHlvdSdyZSBkb2luZyB3ZWxsLiA8YnI+PGJyPkni
+gJltIHJlYWNoaW5nIG91dCB0byBzZWUgaWYgeW914oCZZCBiZSBpbnRlcmVzdGVkIGluIHJlY2Vp
+dmluZyBhdHRlbmRlZXMvcGFydGljaXBhbnQgbGlzdCBmcm9tIEV1cm9iaWtlIDIwMjUgYW5kIEni
+gJlkIGJlIGhhcHB5IHRvIHNoYXJlIHRoZSBudW1iZXIgb2YgY29udGFjdHMsIGFzc29jaWF0ZWQg
+Y29zdHMsIGFuZCBhZGRpdGlvbmFsIGRldGFpbHMgd2l0aCB5b3UuPGJyPjxicj5UaGUgYXZhaWxh
+YmxlIGluZm9ybWF0aW9uIHdvdWxkIGluY2x1ZGU6IEJ1c2luZXNzIE5hbWUsIENvbnRhY3QgTmFt
+ZSwgSm9iIFRpdGxlLCBFbWFpbCBBZGRyZXNzLCBQaG9uZSBOdW1iZXIsIFdlYnNpdGUsIE1haWxp
+bmcvUGh5c2ljYWwgQWRkcmVzcywgQ291bnRyeSwgQ2l0eSwgU3RhdGUsIGFuZCBaaXAgQ29kZSBl
+dGMuPGJyPjxicj5UaGFuayB5b3UsIGFuZCBJIGxvb2sgZm9yd2FyZCB0byBoZWFyaW5nIGZyb20g
+eW91Ljxicj48YnI+QmVzdCByZWdhcmRzLDxicj5SdWJ5IENhcnJvd2F5PGJyPk1hcmtldGluZyBN
+YW5hZ2VyPGJyPjxicj5VbnN1YnNjcmliZSB8IFJlY29uZmlybQ==
+
+--===============5867858560708318131==--

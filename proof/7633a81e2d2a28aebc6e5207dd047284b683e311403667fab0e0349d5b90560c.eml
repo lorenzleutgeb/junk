@@ -1,0 +1,264 @@
+Return-Path: <knx+bncBCLOFR6LSMARBJUTQLJQMGQED7A57GY@home-sina.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id QEIlJtyKYGqwvwAAePqFYg
+	(envelope-from <knx+bncBCLOFR6LSMARBJUTQLJQMGQED7A57GY@home-sina.com>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 22 Jul 2026 11:18:20 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Received: from mail-qk1-x74e.google.com (2607:f8b0:4864:20::74e)
+	by mizu2.migadu.com with ESMTPS id af65abe6441461c8;
+	Wed, 22 Jul 2026 09:18:20 +0000
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1784711899;
+	h=from:from:sender:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-help:list-unsubscribe:
+	 list-subscribe:list-post:dkim-signature;
+	bh=opd4l8J1pEEgn2eLnrNR2+jfQglulU3iTNTI3e7Wp0s=;
+	b=ZHUeStSJo5L3ldGijwzBnbIWHtmNE6XVNo3ExKhCtE+KZksqDDv2MM5XZDccz+ySZy6lrA
+	m7xHaPApFV32uFM1ZaNB2/9VXE912T6mt/u+md8MyIUdgGcCuE0iojD1/kPvKhiGafzukL
+	+OFW73YYn4tRh/8MnyI3MfZXf3Vo96Y=
+X-Migadu-Scanner: mx13.migadu.com
+X-Spam-Score: 10.35
+X-Migadu-Spam-Score: 10.35
+X-Migadu-Queue-Id: af65abe6441461c8
+X-Migadu-Flow: FLOW_IN
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1784711899; a=rsa-sha256; cv=pass;
+	b=NuDXb6b+CFv9ikFG9M2ANxM7npxIPX6EgJzjmhaxYfnvXVe/DT+wL5QyWmq8gxbjvsBYTY
+	Hgs1eA6rn6p64hv0BdrDQdgFniTAkSddzMXK0CLamft7NXLTZxqGdvklVn3ik+uaB/xSTj
+	lIAHhGY3Vb0TqbgFBJl0tQ+vZ7agMFY=
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=home-sina.com header.s=google header.b=SLJY8lEp;
+	spf=pass (mx13.migadu.com: domain of knx+bncBCLOFR6LSMARBJUTQLJQMGQED7A57GY@home-sina.com designates 2607:f8b0:4864:20::74e as permitted sender) smtp.mailfrom=knx+bncBCLOFR6LSMARBJUTQLJQMGQED7A57GY@home-sina.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+X-Migadu-Country: US
+ARC-Authentication-Results: i=3;
+	mx13.migadu.com;
+	dkim=pass header.d=home-sina.com header.s=google header.b=SLJY8lEp;
+	spf=pass (mx13.migadu.com: domain of knx+bncBCLOFR6LSMARBJUTQLJQMGQED7A57GY@home-sina.com designates 2607:f8b0:4864:20::74e as permitted sender) smtp.mailfrom=knx+bncBCLOFR6LSMARBJUTQLJQMGQED7A57GY@home-sina.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+Received: by mail-qk1-x74e.google.com with SMTP id af79cd13be357-92e820609d9sf1597060285a.2
+        for <lorenz.leutgeb@falsum.org>; Wed, 22 Jul 2026 02:18:19 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1784711898; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=FiC8dbB3TsdcQpnw9FSirj2mynUpcU50tOfTZ0f498Zg62It8K6gYxnqOw7Es/0FSM
+         jXpgGrI8/14E9xyOymp7xSGG2c3VF0JvpR5fuAgEGnBFscYm5LyH/kVVCLYLtk2dTyZZ
+         MTQAJxq+gK3MCudSlbpFdRfZ69dHi+tYVxKHdcu0MgoSpJmyjQdaJw/d/wMflxC7X8Ui
+         wEEwW/sQoSPXk6b6dmhfjXtfn7T2Xk7qkKnbbc7rad0qTN3ocv8lJzIMLnrK7j0REIyt
+         Xy5mlKmylizAdjeWz5rjzaS1pXxt72Qn7Qgy4RPH1GH7c3kyN71nbHEcHOCVcdWbC6YS
+         vn2w==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:mime-version:feedback-id
+         :auto-submitted:message-id:to:subject:date:from:sender
+         :dkim-signature;
+        bh=opd4l8J1pEEgn2eLnrNR2+jfQglulU3iTNTI3e7Wp0s=;
+        fh=PzvS6NG8hx61MRZ6XuySgVb3SGC5Oz/Z/svr+KghbKU=;
+        b=fnOsU4LnRuWIItOMBsAAUqpssgk0iP/Ba/kT8mTg120N3ka6B2uFZz5bXy8P3/tEhh
+         6kuYi8LpBkjPc/N0BvTXwKn5PwyzRRGoVAyomVIf98T7zoM3VMwjWUyanqdIJtwth3wI
+         PE+zRlV7ySDzSK/Uc7ud2hKKDzF4Kvhiy4bZHRSdrh99U8X/hufwj/gBHoFzFPVW1tue
+         apOpdzDFnBjZeDx/WEPXVFo/QgiaBDoxVkCa64i9PZDaBKrIZNjAKJ2ONbC6D5Y44JsW
+         KLKTBndFbHRxV9arEMWaX9jp/AuA70tB/nz0sWf5ISu1jOYEGbhpzgYraLQ+RuC/NzdH
+         2cxQ==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=i4lN8bs7;
+       dkim=pass header.i=@fordogtrainers.it header.s=20220111092751pm header.b=OImNb5Tl;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.fordogtrainers.it designates 104.245.209.200 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.fordogtrainers.it
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=home-sina.com; s=google; t=1784711898; x=1785316698; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:content-type:mime-version:feedback-id
+         :auto-submitted:message-id:to:subject:date:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=opd4l8J1pEEgn2eLnrNR2+jfQglulU3iTNTI3e7Wp0s=;
+        b=SLJY8lEpLigXm4rtnyEJbMPsgv+gCrToWREPIGHwDqoVcFnjJ1CmT4VfRSkyiiCuLT
+         Ez3NE5Db+pVbvSJrFMbvgdg6tn8xMzlkc31lK+Kh/k0d2281RV0Fqxp9EB1s+I/NrFij
+         0Z/zZMgnS5JoHcAX5NUsvAMfUsAz76RNiVaQE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1784711898; x=1785316698;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender:content-type
+         :mime-version:feedback-id:auto-submitted:message-id:to:subject:date
+         :from:x-beenthere:x-beenthere:x-gm-message-state:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=opd4l8J1pEEgn2eLnrNR2+jfQglulU3iTNTI3e7Wp0s=;
+        b=QlEkSl9bGzBm9UN2/WNxpGf0XyIvIBXpR7UPNgP8S7N59YYf9HgDD+MHexEAc4MkLV
+         yUZPvfyeeMM5dYr8oKzpjRb+qs/RA/6KQrYz56yy4WiTQNfMWaYVhNt/DMCmchgWwmdh
+         0S7lalal9cm/dK78pgjussv6kCPkl2os1Smvdp8nJO34/Ya6TPTw0Dsa4U3u8KJ2n738
+         AZeRoNVN8IUusJL7Kq9ix5VRZi1H13akh+O2CcmK7TOgYitmoi3Qmu7GRRKz++xvbGOr
+         6BHjAfxns4FjXyLxvlprZOzPdWp38en7g7zpaMXdXsV6eNtzDufjEDIf0JsCCLPLKp7u
+         lqeA==
+Sender: knx@home-sina.com
+X-Forwarded-Encrypted: i=2; AHgh+RrPB29zK6lqRD8GEF9S4qv/ckko5J5N0RKaRMSykJ4KBs56Uco008wigkLZmmv1jp2XKfY+Xzv2f307aEUNXQ==@falsum.org
+X-Gm-Message-State: AOJu0YzhiQz7Omu96hLxK4HVSoW63wwuwrMsYvoO/05VD8aYjId6ps1S
+	+r5aWFHV5X3y42YaS1uxnglNvqWjHnD/Q8xDuHFt5jv/MwTop4C8ylT+xT9qLFEq5bV5
+X-Received: by 2002:a05:620a:1b87:b0:930:987d:9cd7 with SMTP id af79cd13be357-930b3e8aa4bmr2032707185a.11.1784711898253;
+        Wed, 22 Jul 2026 02:18:18 -0700 (PDT)
+X-BeenThere: knx@home-sina.com; h="Aa7YSPSeFlB8/iq+joVy6AfF9vgzJMUpPoD5fr5YatxB7Ed1Bw=="
+Received: by 2002:a0c:c3cf:0:b0:907:62a1:3b19 with SMTP id 6a1803df08f44-9076be14c32ls113489496d6.1.-pod-prod-02-us;
+ Wed, 22 Jul 2026 02:13:10 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AHgh+Rq2OjEWkZHb10/gfJUIWxhkM4QwbxxT1rgVdzLjthFufJ1BezHaC8NUHsPYDwMRBZRCuTg=@home-sina.com
+X-Received: by 2002:a05:6214:598a:b0:8f0:9d9c:52c2 with SMTP id 6a1803df08f44-90778345de5mr242409126d6.5.1784711590266;
+        Wed, 22 Jul 2026 02:13:10 -0700 (PDT)
+X-BeenThere: support@home-sina.com; h="Aa7YSPQp7HUlp1SCa1It2S1F0+y/6pFSyK7Ej8Morvz6O1cWoA=="
+Received: by 2002:a0c:c3cf:0:b0:907:62a1:3b19 with SMTP id 6a1803df08f44-9076be14c32ls113489156d6.1.-pod-prod-02-us;
+ Wed, 22 Jul 2026 02:13:09 -0700 (PDT)
+X-Received: by 2002:a05:6214:311c:b0:907:5e97:b1de with SMTP id 6a1803df08f44-907783da222mr238072726d6.41.1784711589190;
+        Wed, 22 Jul 2026 02:13:09 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1784711589; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pdSYEGvXjlPnCLpYWzBmEesPTINUmzBGibAouFUPoJ5xiuN0OV5d2RJQ/M205d2H0a
+         RyG+49JTI0qpyp9KIQoOzLijyuF8xSfDzTDHm7eyeeaUQZVA8SxPh7ktyEQxubJi3Om8
+         QovOZhbXK99gnGJxeWlFgj+qJ9bh+G5Ary8DiOuVFR3gg4fSND/3PUKhecSVrgY/0ZsE
+         +kaoeZd8lKi8vRYUzFGS6bFEhDz1YCp379CgXobd5Zh6dKet//Gq3ioX1CuHsSGUBwct
+         8ya/AtITkbF0DixOnEGK6vAAStJ88JWnsKc9u6uRBbfoGTx9e+4bJnmsvx/FUehAUovj
+         OroA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:feedback-id:auto-submitted:message-id:to:subject:date
+         :from:dkim-signature:dkim-signature;
+        bh=KEznSC3NsjBQ+y82CfSCH7pD6Hqfe4j3U8hKSN+Z3f0=;
+        fh=8ZYaNXLGd3fqLCqcUdn0zXSj/PXtPmpKmJS9p7EqFQQ=;
+        b=KobkSboE2+wET9j4zfnahbprg4v270Vlcef3FYx1cBV2gM1NuVI4kNAghuPerlDMcn
+         zKUzPp/QYSkQwIumDuEhmWwGVJoP413rYAUKpk5141MW2XHuUMau9flPzsykRV4jU5xw
+         Fuocw/djmnsYBgj6Ne+23NiHx44URfUFqSe6PiuCZ7yC3YrY0KLWqe/46mtOujMVUDLh
+         e39P37ZiqXulHBs3ewXIUZYqmdNdrqVSSes3+AMA9YhW56szC9aa6KZCF1LBsGjVLZWR
+         CEgzJiuzT1EyminiWDlCEP2+4BMMJvgUe23jFL1XsjjTzG+pXD1lrQS57yypxC2FeQWV
+         i9xw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=i4lN8bs7;
+       dkim=pass header.i=@fordogtrainers.it header.s=20220111092751pm header.b=OImNb5Tl;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.fordogtrainers.it designates 104.245.209.200 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.fordogtrainers.it
+Received: from mta200a-ord.mtasv.net (mta200a-ord.mtasv.net. [104.245.209.200])
+        by mx.google.com with ESMTPS id 6a1803df08f44-907baae647csi22003726d6.564.2026.07.22.02.13.08
+        for <support@home-sina.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 22 Jul 2026 02:13:08 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pm_bounces@pm-bounces.fordogtrainers.it designates 104.245.209.200 as permitted sender) client-ip=104.245.209.200;
+X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50Ijoic3VwcG9ydEBob21lLXNpbmEuY29tIn0=
+Received: from ip-172-26-23-92.us-east-2.compute.internal (172.26.23.92)
+  by production-pmta-useast2.internal.postmarkapp.com (KumoMTA 10.97.241.228) 
+  with ESMTP id 8df9c27d85ad11f1a01b021feb36948f for <support@home-sina.com>;
+  Wed, 22 Jul 2026 09:13:08 +0000
+From: "fordogtrainers.it" <info@fordogtrainers.it>
+Date: Wed, 22 Jul 2026 09:13:08 +0000
+Subject: "Wegovy" ohne Spritze? Diese Kapsel schmilzt Fett .
+To: support@home-sina.com
+Message-Id: <c975873e-939e-4227-bc69-2d2dbc6f7c07.z5bn7m.a2fd290f@tickets.helpdesk.com>
+X-Helpdesk: YES
+X-Helpdesk-License-ID: 1556616899
+Auto-Submitted: auto-generated
+Feedback-ID: s4697626-YXBpLnRpY2tldHMuY2MubWVzc2FnZQ==:s4697626:a168573:postmark
+X-Complaints-To: abuse@postmarkapp.com
+X-Job: 168573_4697626
+X-PM-Message-Id: daaaf610-a4eb-45b5-9e1e-313462916459
+X-PM-Tag: api.tickets.cc.message
+X-PM-RCPT: |bTB8MTY4NTczfDQ2OTc2MjZ8c3VwcG9ydEBob21lLXNpbmEuY29t|
+X-PM-Message-Options: v1;1.w5a8UE1bugf9X0yKeu882Q.mir9SUTJy6F3UYoWVNK8zGg0drPNj0cVUnHHy9HoHaVJNIoKhumJ9HrHerekF3w2nLidnHtnIrOK5ejkAlVwDI1vf-PpuIJLYmHpWA6LxjQO83b5MMOEYX-_L3mkyfQ--uGkpmaCR0epjO3V2InqRS8IqysZJy5x0IS7FyEzD0eW9DsmiGaiSK9RjeR7Dsa_
+X-PM-Message-Details: v1;1.t2KGzZi7B_Aq013q67vUkw.agos6G2a-YOOaxHp2b0B5n8EmvaWP2meF2uHxQXrPWSiTArBBl3O22L1QzPZekOtajap5PmMFtEgVXyQVGYMupwIBumwvitr-NE6DEeXh8hvebagH2WL95MbC40s_DNo1wUhGBRiabQUku1dgFdWNQ
+MIME-Version: 1.0
+X-virtual-MTA: ord-104-245-209-200
+X-PM-MTA-Pool: transactional-3
+Content-Type: multipart/alternative;
+	boundary=mk3-2ed7f08a1a444269a3386be2e443367c; charset=UTF-8
+X-Original-Sender: info@fordogtrainers.it
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@pm.mtasv.net header.s=pm20250806 header.b=i4lN8bs7;       dkim=pass
+ header.i=@fordogtrainers.it header.s=20220111092751pm header.b=OImNb5Tl;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.fordogtrainers.it
+ designates 104.245.209.200 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.fordogtrainers.it
+Precedence: list
+Mailing-list: list knx@home-sina.com; contact knx+owners@home-sina.com
+List-ID: <knx.home-sina.com>
+X-Spam-Checked-In-Group: support@home-sina.com
+X-Google-Group-Id: 922962209809
+List-Post: <https://groups.google.com/a/home-sina.com/group/knx/post>, <mailto:knx@home-sina.com>
+List-Help: <https://support.google.com/a/home-sina.com/bin/topic.py?topic=25838>,
+ <mailto:knx+help@home-sina.com>
+List-Archive: <https://groups.google.com/a/home-sina.com/group/knx/>
+List-Subscribe: <https://groups.google.com/a/home-sina.com/group/support/subscribe>,
+ <mailto:support+subscribe@home-sina.com>
+List-Unsubscribe: <mailto:googlegroups-manage+922962209809+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/home-sina.com/group/knx/subscribe>
+X-TUID: jAGfqC2cS5E8
+
+--mk3-2ed7f08a1a444269a3386be2e443367c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Author: support@yesim.app
+
+Hi! Thanks for contacting support.=20
+=20
+ Please make sure your message clear description of the problem with any he=
+lpful details. This helps us find your account and resolve the issue faster=
+.=20
+=20
+ If you are not authorized in your account or your question concerns anothe=
+r account, please share actual Yesim ID or the email address linked to your=
+ registration. =E2=80=8BYou can find your User ID here: Yesim app =E2=86=92=
+ Settings =E2=86=92 Account Settings =E2=86=92 User ID.=20
+=20
+ The more information you provide, the faster we can find a solution.
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to knx+unsubscribe@home-sina.com.
+
+This email is delivered by www.HelpDesk.com
+
+
+Ticket ID: hd.1784711587967.z5bn7m.ff45edc4
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to knx+unsubscribe@home-sina.com.
+
+--mk3-2ed7f08a1a444269a3386be2e443367c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns=3D"http://www.w3.=
+org/1999/xhtml"><head>
+		<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+		<title>"Wegovy" ohne Spritze? Diese Kapsel schmilzt Fett .</title>
+	</head>
+	<body>
+		<strong>In the loop:</strong> <a href=3D"mailto:info@home-sina.com">info@=
+home-sina.com</a> <a href=3D"mailto:support@home-sina.com">support@home-sin=
+a.com</a> <br>
+		<br>
+		<div dir=3D"auto"><div><strong>Author:</strong> support@yesim.app</div><b=
+r>Hi! Thanks for contacting support. <br> <br> Please make sure your messag=
+e clear description of the problem with any helpful details. This helps us =
+find your account and resolve the issue faster. <br> <br> If you are not au=
+thorized in your account or your question concerns another account, please =
+share actual Yesim ID or the email address linked to your registration. =E2=
+=80=8BYou can find your User ID here: Yesim app =E2=86=92 Settings =E2=86=
+=92 Account Settings =E2=86=92 User ID. <br> <br> The more information you =
+provide, the faster we can find a solution.<br><br>To unsubscribe from this=
+ group and stop receiving emails from it, send an email to knx+unsubscribe@=
+home-sina.com.</div>
+	<div class=3D"powered-by" style=3D"color: #000000; font-size: 13px; text-a=
+lign: center; padding-top: 72px;">
+			This email is delivered by
+			<a href=3D"https://www.helpdesk.com/powered-by-helpdesk/?utm_source=3Dti=
+cket-footer&amp;utm_medium=3Demail&amp;utm_campaign=3D1556616899" style=3D"=
+color: #000000; font-weight: bold;">HelpDesk</a>
+		</div><div style=3D"color: #ffffff; font-size: 13px; text-align: center;"=
+ aria-hidden=3D"true">Ticket ID: hd.1784711587967.z5bn7m.ff45edc4</div>
+</body></html>
+
+<p></p>
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to <a href=3D"mailto:knx+unsubscribe@home-sina.com">knx+unsubscribe@ho=
+me-sina.com</a>.<br />
+
+--mk3-2ed7f08a1a444269a3386be2e443367c--

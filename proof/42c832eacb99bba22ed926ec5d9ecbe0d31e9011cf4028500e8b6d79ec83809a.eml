@@ -1,0 +1,294 @@
+Return-Path: <software@mdpi.com>
+Delivered-To: lorenz
+Received: from zak ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id gNoBOpjRCmpgtB4AQ6f/oA:P1
+	(envelope-from <software@mdpi.com>)
+	for <lorenz>; Mon, 18 May 2026 10:45:13 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id gNoBOpjRCmpgtB4AQ6f/oA
+	(envelope-from <software@mdpi.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Mon, 18 May 2026 10:45:13 +0200
+Received: from smtp-aws.cells.pub ([44.229.227.138]:40080)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <software@mdpi.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wOtb3-000000067Vc-1K0V
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 18 May 2026 10:45:12 +0200
+X-Notes-Item: [GG]   FROM_HAS_DN  FROM_EQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_VERYGOOD  R_SPF_ALLOW  ASN  MISSING_XM_UA  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  BAYES_HAM  TO_MATCH_ENVRCPT_ALL  RECEIVED_HELO_LOCALHOST  R_DKIM_ALLOW  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  HAS_REPLYTO  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [text/plain]
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20); From address is listed in Mailspike RWL - very good reputation [44.229.227.138:from]
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:44.229.227.138]
+ X-Symbol: ASN(0.00) [asn:16509, ipnet:44.224.0.0/11, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [mdpi.com:+]
+ X-Symbol: RCVD_TLS_ALL(0.00); All hops used encrypted transports
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [mdpi.com, quarantine]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: BAYES_HAM(-0.96); Message probably ham, probability:  [86.76%]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RECEIVED_HELO_LOCALHOST(0.00); Localhost HELO seen in Received header
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [mdpi.com:s=s20230307]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [software@mdpi.com]
+ 
+ X-Milter-Del: X-Spam
+    [HHH] DKIM_VALID DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU BAYES_00 RCVD_IN_MSPIKE_H4 RCVD_IN_MSPIKE_WL DKIMWL_WL_HIGH ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mdpi.com;
+	s=s20230307; t=1779093907;
+	bh=POXYLOwIk6j2m3DQvd1AsO9ZMidC5dcSbWuAs0zX6RM=;
+	h=Subject:List-Unsubscribe:From:To:Reply-To:Date:From;
+	b=th2bzIvzrfm4DUfSnhizftn767ydfNg+YvW1573pq1p3PypStGX3Sy0ocKGO1wUko
+	 HDs3OSpUg0FfC71VtycFYZXyNVta24R88ORPsepon54678wJwMIyFFj+gqI2h+09dn
+	 BgHFKPCDPE8mTE+UwKZ5pwEXm2Vq21Lr5xEQcel21QXVPJ2krve9jh/igpooccXTYZ
+	 HtnVigY13Rh9AYo94bdD9W4iz6M+42rg9hQCivLr6w9NluE+uybAbxflaVy+H6JWLf
+	 8VAzvGqZ3HW3XDLKulGpy1USKzwZc4NEMv+3m2z4DbQLm+EWLNL51xkaZKn5lxwSpq
+	 ZXoNkvMIRnKmg==
+Received: from [127.0.0.1] (unknown [212.243.204.10])
+	by smtp-aws.cells.pub (Postfix) with ESMTPS id 016F53FFC1
+	for <lorenz@mpi-inf.mpg.de>; Mon, 18 May 2026 08:45:06 +0000 (UTC)
+Subject: Reminder: [Software] (ISSN 2674-113X) - Open for Submission
+Message-ID: <1779093906.mmailer6a0ad192bb558@mdpi.com>
+List-Unsubscribe: <https://www.mdpi.com/unsub/managesubscriptions/mail/bG9yZW56QG1waS1pbmYubXBnLmRl/bd4974dbc5fcd74e16e4d4c85d5084a1c6c422f52a68d9c0796b751e20e8988e>
+X-MSRC: 002-001-101
+From: software <software@mdpi.com>
+To: lorenz@mpi-inf.mpg.de
+Reply-To: software@mdpi.com
+MIME-Version: 1.0
+Date: Mon, 18 May 2026 10:45:07 +0200
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -2.2 (--)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: BAYES_HAM(-0.96)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RECEIVED_HELO_LOCALHOST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [text/plain]
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20); From address is listed in Mailspike RWL - very good reputation [44.229.227.138:from]
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:44.229.227.138]
+ X-Symbol: ASN(0.00) [asn:16509, ipnet:44.224.0.0/11, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [mdpi.com:+]
+ X-Symbol: RCVD_TLS_ALL(0.00); All hops used encrypted transports
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [mdpi.com, quarantine]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: BAYES_HAM(-0.96); Message probably ham, probability:  [86.76%]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RECEIVED_HELO_LOCALHOST(0.00); Localhost HELO seen in Received header
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [mdpi.com:s=s20230307]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [software@mdpi.com]
+ Message-ID: 1779093906.mmailer6a0ad192bb558@mdpi.com
+ X-Milter-Del: X-Spam
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ * -0.0 RCVD_IN_MSPIKE_H4 RBL: Very Good reputation (+4)
+ *      [44.229.227.138 listed in wl.mailspike.net]
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.0 DKIMWL_WL_HIGH DKIMwl.org - High trust sender
+ -------------------------------------------------------------------------------
+ * -3.1 Total Score
+X-Spam-MPI-Level: [GG]   FROM_HAS_DN  FROM_EQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_VERYGOOD  R_SPF_ALLOW  ASN  MISSING_XM_UA  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  BAYES_HAM  TO_MATCH_ENVRCPT_ALL  RECEIVED_HELO_LOCALHOST  R_DKIM_ALLOW  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  HAS_REPLYTO  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [text/plain]
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20); From address is listed in Mailspike RWL - very good reputation [44.229.227.138:from]
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:44.229.227.138]
+ X-Symbol: ASN(0.00) [asn:16509, ipnet:44.224.0.0/11, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [mdpi.com:+]
+ X-Symbol: RCVD_TLS_ALL(0.00); All hops used encrypted transports
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [mdpi.com, quarantine]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: BAYES_HAM(-0.96); Message probably ham, probability:  [86.76%]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RECEIVED_HELO_LOCALHOST(0.00); Localhost HELO seen in Received header
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [mdpi.com:s=s20230307]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [software@mdpi.com]
+ 
+ X-Milter-Del: X-Spam
+    [HHH] DKIM_VALID DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU BAYES_00 RCVD_IN_MSPIKE_H4 RCVD_IN_MSPIKE_WL DKIMWL_WL_HIGH 
+X-MPI-Decontamination: 5F15139D0CB98367472D62B4D07416BD7D57B1BD
+X-TUID: 2XJ9yLjio5aa
+
+Dear Dr. Lorenz Leutgeb,
+
+We hope this message finds you well.
+
+Several days ago, on behalf of the /Software/ Editorial Board, we invited
+you to contribute a paper (review or original research article) to this jou=
+rnal.
+As so far we have not received your kind reply, we send this friendly
+reminder just in case you did not receive our previous message. If you
+are interested in our proposal, please let us know.
+
+The submission deadline is *31 July 2026*.
+
+As an open-access journal, the standard Article Processing Charge (APC)
+is 1000 CHF. If your funding or budget cannot cover the full APC, the
+editorial office may provide support upon request.
+
+If you have any questions, please do not hesitate to contact us.
+
+We expect to receive your response.
+
+Kind regards,
+Software Editorial Office
+
+MDPI, Grosspeteranlage 5=
+
+4052 Basel
+Switzerland
+Tel.: +41 61 683 77 34
+Email: software@mdpi=
+.com
+https://www.mdpi.com/journal/software
+
+Notice: If this message h=
+as reached you by mistake, you may ignore it. If you do not wish to receive=
+ further information, invitations, or offers from us, you may unsubscribe a=
+t any time via the link below or by contacting us at data-protection@mdpi.c=
+h. For more information about how we handle your data, please see our Priva=
+cy Policy (https://www.mdpi.com/about/privacy).
+
+Unsubscribe: https://w=
+ww.mdpi.com/unsub/managesubscriptions/mail/bG9yZW56QG1waS1pbmYubXBnLmRl/bd4=
+974dbc5fcd74e16e4d4c85d5084a1c6c422f52a68d9c0796b751e20e8988e
+On 2026/5/8 18:31, Software wrote:
+> Dear Dr. Lorenz Leutgeb,
+>=20
+> In recognition of your well-respected work, on behalf of the /Software/=
+=20
+> Editorial board, we would like to invite you to submit a paper (review=20
+> or original research article) devoted to any topic of your choice belongi=
+ng=20
+> to the scope of /Software/. We sincerely believe that your work will have=
+=20
+> significant importance and will be noticed by scientists, developers, and=
+=20
+> manufacturers across the software field. Please kindly let us know if=20
+> you are interested in this proposal.
+>=20
+> The submission deadline is *31 July 2026*.
+>=20
+> /Software/ (ISSN: 2674-113X) is an international open-access journal=20
+> that publishes papers on all aspects of software engineering.=20
+> /Software/ aims to accept regular research papers, reviews,=20
+> communications, and especially studies and viewpoints that bear strong=20
+> practical relevance.
+>=20
+> The main subject areas include, but are not limited to, the following:
+> =E2=80=A2Software requirements, design, architecture, development, testin=
+g,=20
+> verification, validation, defect prediction, debugging, maintenance, and=
+=20
+> evolution;
+> =E2=80=A2Software security, privacy, quality, and malware analysis;
+> =E2=80=A2Software metrics, analytics, and data repository;
+> =E2=80=A2Continuous software engineering, agile, model-driven, and servic=
+e-=20
+> oriented software development methods and tools;
+> =E2=80=A2DevOps;
+> =E2=80=A2Public sector software systems, software procurement, open-sourc=
+e=20
+> software platforms;
+> =E2=80=A2Requirements engineering;
+> =E2=80=A2Programming languages, code assessment, and tools;
+> =E2=80=A2Artificial Intelligence in software engineering;
+> =E2=80=A2Fog/edge/cloud computing in software engineering;
+> =E2=80=A2Software engineering for education, business, and society;
+> =E2=80=A2Empirical software engineering;
+> =E2=80=A2Software business, ecosystems, software startups, startup softwa=
+re=20
+> engineering;
+> =E2=80=A2Software product management, software engineering economics;
+> =E2=80=A2Software platforms;
+> =E2=80=A2Behavioral software engineering, human factors of software engin=
+eering;
+> =E2=80=A2Ethical aspects of software engineering;
+> =E2=80=A2Emerging trends and research areas.
+>=20
+> *Journal Website*: https://www.mdpi.com/journal/software
+> *Editorial Board*: https://www.mdpi.com/journal/software/editors
+>=20
+> For your convenience, you can refer to the *instructions for manuscript=
+=20
+> preparation* at: https://www.mdpi.com/journal/software/instructions
+>=20
+> We sincerely hope that you will consider this invitation. If you=20
+> have any further questions, please do not hesitate to contact me.
+>=20
+> We look forward to receiving your response.
+>=20
+> With my warmest regards,
+> Mrs. Elaine Gao
+> Managing Editor
+> Email: software@mdpi.com
+> /Software/ (https://www.mdpi.com/journal/software)
+>

@@ -1,0 +1,2081 @@
+Return-Path: <campaign_846506888+a1.1114d90e87cc8a82a_vw6@zcmp.scifinitipublishing.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas with LMTPS
+	id YEg3Jc+BBmezdQ8APvvapA:P1
+	(envelope-from <campaign_846506888+a1.1114d90e87cc8a82a_vw6@zcmp.scifinitipublishing.com>)
+	for <lorenz>; Wed, 09 Oct 2024 15:14:55 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id YEg3Jc+BBmezdQ8APvvapA
+	(envelope-from <campaign_846506888+a1.1114d90e87cc8a82a_vw6@zcmp.scifinitipublishing.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Wed, 09 Oct 2024 15:14:55 +0200
+Received: from sendera43.zcsend.net ([135.84.81.43]:45602)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <campaign_846506888+a1.1114d90e87cc8a82a_vw6@zcmp.scifinitipublishing.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98) id 1syWWh-00000005qKT-3rhv
+	for lorenz@mpi-inf.mpg.de;
+	Wed, 09 Oct 2024 15:14:55 +0200
+Received: from 172.30.235.68 by sendera43.zcsend.net
+	with SMTP id 172847926605151575; Wed, 09 Oct 2024 06:07:46 -0700
+X-Notes-Item: [BBBBB]   RCVD_IN_DNSWL_NONE  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  RSPAMD_URIBL  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  REDIRECTOR_URL  R_SPF_ALLOW  RBL_SENDERSCORE_REPUT_9  ASN  REDIRECTOR_FALSE  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  XM_UA_NO_VERSION  GREYLIST  URI_COUNT_ODD  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  DWL_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [H] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_SIGNED DKIM_VALID BAYES_00 HTML_MESSAGE HTML_IMAGE_RATIO_06 AC_HTML_NONSENSE_TAGS ;
+    name=$DNSBLSite
+DKIM-Signature: a=rsa-sha256; b=s1babna0y+enwKVJiKn5yqwnfR+DdLPqs5jgPGS3GpW0PljTw5ljqdl4l1QGwQ9G7P/eZDaHWQ3onMV+pheBdd0iplIlA3HL1dlqIjuyha6rmK97CkhQ8UU562xxCJATVBdb1h4SHMENq9Myq2dGGWRSJGID38kL4KDX7mb0xZA=; c=simple/simple; s=23942; d=scifinitipublishing.com; v=1; bh=NVETLG7pBzAwdxxgZPvX2k29uJGGZZENdlIHz/8iJOw=; h=date:from:to:message-id:subject:mime-version:content-type:list-unsubscribe:list-unsubscribe-post:x-csa-complaints;
+DKIM-Signature: a=rsa-sha256; b=OeNDGLcK9RKzwmtqNzaYhexAqqC2GOcr5GJiv9oIj85L70WB/CBXsI7+DZIpqe8dsgCpxiGDc2CCnICG2qXtfbgnUy26W/89FCWmATwqzaPLj9Dq5T94gqOJ+A6MMvi6Ta6djMdTZgXreDVJUqN4tFlp9T+bbh4f7PsvDBs4LdY=; c=simple/simple; s=k1; d=mail2.zgpm.zcsend.net; v=1; bh=NVETLG7pBzAwdxxgZPvX2k29uJGGZZENdlIHz/8iJOw=; h=date:from:to:message-id:subject:mime-version:content-type:list-unsubscribe:list-unsubscribe-post:x-csa-complaints;
+Date: Wed, 9 Oct 2024 06:07:46 -0700 (PDT)
+From: "Moussa Ayyash" <info@scifinitipublishing.com>
+To: lorenz@mpi-inf.mpg.de
+Message-ID: <zcb.3z14474af733cb634ed9842de4c98393667661db6d25e842db5a09f42070895356.1114d90e87cc8a82a.1728479266034@zcmp.scifinitipublishing.com>
+Subject: =?UTF-8?B?V2l0aCByZWZlcmVuY2UgdG8geW91ciBwYXBlciBTeW1ib2xpYw==?=
+ =?UTF-8?B?IE1vZGVsIENvbnN0cnVjdGlvbiBmb3LCoFNhdHVyYXRlZCBDb25z?=
+ =?UTF-8?B?dHJhaW5lZCBIb3JuIENsYXVzZXMgLSBFbmpveSBPdXIgQ29tcA==?=
+ =?UTF-8?B?bGltZW50YXJ5IFNlcnZpY2VzIEZvciBZb3VyIE5leHQgUGFwZXI=?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_495704_244308218.1728479266033"
+List-Unsubscribe: <https://unzqa-zgpm.maillist-manage.com/ua/optout?od=3z14474af733cb634ed9842de4c98393667661db6d25e842db5a09f42070895356&rd=1114d90e87cc8a82a&sd=1114d90e87cc55070&n=11699e4c35e78e5>,<mailto:leave_846506888+1114d90e87cc8a82a_1114d90e87cc55070@zcsend.net>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-CSA-Complaints: csa-complaints@eco.de
+Reply-To: info@scifinitipublishing.com
+X-JID: 3z14474af733cb634ed9842de4c98393667661db6d25e842db5a09f42070895356.1114d90e87cc67672
+X-campaignid: zohocampaigns.3z14474af733cb634ed9842de4c98393667661db6d25e842db5a09f42070895356.zcb.1114d90e87cc8a82a.11699e4c35e78e5
+X-Zoho-RID: zohocampaigns.3z14474af733cb634ed9842de4c98393667661db6d25e842db5a09f42070895356.zcb.1114d90e87cc8a82a.11699e4c35e78e5
+X-Mailer: Zoho Campaigns
+X-Report-Abuse: <Please send a copy of this message along with header to abuse+3z14474af733cb634ed9842de4c98393667661db6d25e842db5a09f42070895356_zcb_1114d90e87cc8a82a@zohocampaigns.com>, <https://unzqa-zgpm.maillist-manage.com/campaigns/ReportAbuse.zc?od=3z14474af733cb634ed9842de4c98393667661db6d25e842db5a09f42070895356&rd=1114d90e87cc8a82a&sd=1114d90e87cc55070&n=11699e4c35e78e5>
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 5.8 (+++++)
+X-RSPAMD-Report: Action: no action
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: RSPAMD_URIBL(4.50)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: REDIRECTOR_URL(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RBL_SENDERSCORE_REPUT_9(-1.00)
+ Symbol: ASN(0.00)
+ Symbol: REDIRECTOR_FALSE(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: XM_UA_NO_VERSION(0.01)
+ Symbol: GREYLIST(0.00)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: MPI_APONL_SENDER(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Message-ID: zcb.3z14474af733cb634ed9842de4c98393667661db6d25e842db5a09f42070895356.1114d90e87cc8a82a.1728479266034@zcmp.scifinitipublishing.com
+X-RSPAMD-Bar: +++++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [135.84.81.43 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.0 HTML_IMAGE_RATIO_06 BODY: HTML has a low ratio of text to image area
+ *  1.0 AC_HTML_NONSENSE_TAGS RAW: Many consecutive multi-letter HTML tags,
+ *      likely nonsense/spam
+ -------------------------------------------------------------------------------
+ * -1.0 Total Score
+X-Spam-MPI-Level: [BBBBB]   RCVD_IN_DNSWL_NONE  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  RSPAMD_URIBL  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  REDIRECTOR_URL  R_SPF_ALLOW  RBL_SENDERSCORE_REPUT_9  ASN  REDIRECTOR_FALSE  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  XM_UA_NO_VERSION  GREYLIST  URI_COUNT_ODD  MPI_APONL_SENDER  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  DWL_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [H] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_SIGNED DKIM_VALID BAYES_00 HTML_MESSAGE HTML_IMAGE_RATIO_06 AC_HTML_NONSENSE_TAGS 
+X-MPI-Decontamination: 03E41744C8056FE6290FAD85656D9F8EB1D375FE
+X-TUID: 5v3uRiNhpdcm
+
+------=_Part_495704_244308218.1728479266033
+Content-Type: text/plain;charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+https://scifiniti.com
+
+https://scifiniti.com/journals/computingai-connect
+
+https://scifiniti.jams.pub/login Submit your Article
+
+https://scifiniti.com/journals/computingai-connect Journal Home Page
+
+Benefits of Publishing with us
+
+Dear Dr. L. Leutgeb,
+
+I hope this correspondence finds you well.
+
+I am pleased to introduce https://scifiniti.com/journals/computingai-connec=
+t Computing&AI Connect , a new interdisciplinary journal aimed at facilitat=
+ing the exchange of cutting-edge research at the intersection of computing =
+sciences and artificial intelligence.
+
+Your published article titled ' Symbolic Model Construction for=C2=A0Satura=
+ted Constrained Horn Clauses ' in Lecture Notes in Computer Science (includ=
+ing subseries Lecture Notes in Artificial Intelligence and Lecture Notes in=
+ Bioinformatics) with DOI: 10.1007/978-3-031-43369-6_8 has demonstrated rem=
+arkable potential to influence and inspire the community and drive innovati=
+on in the field . With this in mind, I am pleased to invite you to contribu=
+te a review or research article in the field of Computing & AI.
+
+Computing & AI Connect covers key areas, including but not limited to:
+* Novel algorithms and methodologies in classical, parallel, and distribute=
+d computing
+* Machine learning techniques such as deep learning, reinforcement learning=
+, and transfer learning
+* AI-driven applications across healthcare, finance, robotics, IoT, and mor=
+e
+* Intelligent systems architecture and engineering
+* Human-computer interaction and user experience
+* Ethical considerations in AI, including privacy and bias mitigation
+* Emerging technologies like edge computing, cybersecurity, and blockchain
+
+For more information or to submit your manuscript, please click the "Contac=
+t Us" button below. Our Editorial Office is here to assist you.
+
+I look forward to your interest and potential contribution.
+
+Warm regards,
+
+https://scifiniti.com/journals/computingai-connect/editorial-board
+
+https://scifiniti.com/journals/computingai-connect/editorial-board Moussa A=
+yyash, PhD
+Editor-in-Chief
+Department of Computing, Information, and Mathematical
+Sciences and Technology
+Chicago State University, USA
+
+https://scifiniti.com/contact-us Contact Us
+
+https://www.facebook.com/scifiniti
+https://www.instagram.com/scifinitipublishing
+https://twitter.com/scifiniti
+https://www.linkedin.com/company/scifiniti
+
+https://scifiniti.com/ Scifiniti Publishing
+Want to change how you receive these emails?
+You can https://unzqa-zgpm.maillist-manage.com/ua/optout?od=3D3z14474af733c=
+b634ed9842de4c98393667661db6d25e842db5a09f42070895356&rd=3D1114d90e87cc8a82=
+a&sd=3D1114d90e87cc55070&n=3D11699e4c35e78e5 Unsubscribe or https://unzqa-z=
+gpm.maillist-manage.com/ua/commpref?od=3D3z14474af733cb634ed9842de4c9839366=
+7661db6d25e842db5a09f42070895356&rd=3D1114d90e87cc8a82a&sd=3D1114d90e87cc55=
+070&n=3D11699e4c35e78e5 Update your preferences
+
+
+
+
+------=_Part_495704_244308218.1728479266033
+Content-Type: text/html;charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:o=3D"urn:schemas-microso=
+ft-com:office:office" xmlns:v=3D"urn:schemas-microsoft-com:vml"><head><titl=
+e>With reference to your paper Symbolic Model Construction for=C2=A0Saturat=
+ed Constrained Horn Clauses - Enjoy Our Complimentary Services For Your Nex=
+t Paper</title><!--[if gte mso 9]><xml><o:OfficeDocumentSettings><o:AllowPN=
+G/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><!=
+[endif]-->
+=09<meta content=3D"width=3Ddevice-width" name=3D"viewport">
+=09<style>
+=09/* #### Mobile Phones Portrait #### */
+=09/* #### iPhone 4+ Portrait or Landscape #### */
+=09@media only screen and (max-width: 480px){
+=09=09table[class=3DcontentInner] {width:100% !important;padding:0px;margin=
+:0px;}
+=09=09img[class=3DzpImage]{width:100% !important;max-width: 360px !importan=
+t;text-align:center;margin:0px;padding:0px}=20
+=09=09body, table, td, p, li,div,span, blockquote{-webkit-text-size-adjust:=
+none !important;margin:0px auto;line-height:1.7}
+=09=09table[class=3DzpImageCaption]{text-align:left;}
+=09=09table[class=3Dcols]{width:100% !important;max-width:100% !important;t=
+ext-align:left;}
+=09=09table[class=3Dzpcolumns] {text-align:left;margin:0px;}=20
+=09=09table[class=3Dzpcolumn] {text-align:left;margin:0px;}=20
+=09=09table[class=3DzpAlignPos]{width:100%;text-align:left;margin:0px;}=20
+=09=09td[class=3Dtxtsize]{font-size:18px !important;}
+=09=09td[class=3Dpaddingcomp]{ padding-left: 15px !important; padding-right=
+: 15px !important }
+=09=09td[class=3Dbannerimgpad]{padding:0px !important;}
+=09=09span[class=3Dtxtsize]{font-size:18px !important;}
+=09=09img[size =3D "B"]{width: 100% !important;max-width:100% !important;ma=
+rgin: 0px !important;padding:0px !important;}
+=09=09img[size =3D "F"]{width: 100% !important;max-width:100% !important;ma=
+rgin: 0px !important;padding:0px !important;}
+=09=09img[size =3D "S"]{width:105px !important; height:auto; margin:0px aut=
+o !important;padding:0px !important;}
+=09=09img[size =3D "M"]{width:277.869px !important;height:auto;margin:0px a=
+uto !important;padding:0px !important;}
+=09=09h1{
+=09=09=09font-size:28px !important;
+=09=09=09line-height:100% !important;
+=09=09}
+=09=09h2{
+=09=09=09font-size:24px !important;
+=09=09=09line-height:100% !important;
+=09=09}
+=09=09h3{
+=09=09=09font-size:20px !important;
+=09=09=09line-height:100% !important;
+=09=09}
+=09=09h4{
+=09=09=09font-size:18px !important;
+=09=09=09line-height:100% !important;
+=09=09}
+=09=09}=09=09
+=09=09@media only screen and (max-width: 480px){
+=09=09.zpImage{
+=09=09=09height:auto !important;
+=09=09=09width:100% !important;
+=09=09}}
+=09=09@media only screen and (max-width: 480px){
+=09=09.contentInner,.cols,.zpAlignPos{
+=09=09=09width:100% !important;
+=09=09=09max-width:100% !important;
+=09=09}}
+=09=09@media only screen and (max-width: 480px){
+=09=09.paddingcomp{
+=09=09=09padding-left: 15px !important;
+=09=09=09padding-right: 15px !important;=20
+=09=09}
+=09=09.bannerimgpad{
+=09=09=09padding:0px !important;
+=09=09}
+=09=09.buttonElem a
+=09=09{
+=09=09=09max-width: 320px !important;
+=09=09}
+=09}
+=09=09@media screen and (max-width: 480px)
+        {
+                .tmplheader,.tmplfooter{width:100% !important;max-width:400=
+px !important;margin:0px auto;text-align:center;}
+        }
+=09=09a[x-apple-data-detectors] {
+=09=09    color: inherit !important;
+=09=09    text-decoration: none !important;
+=09=09    font-size: inherit !important;
+=09=09    font-family: inherit !important;
+=09=09    font-weight: inherit !important;
+=09=09    line-height: inherit !important;
+=09=09}
+=09=09
+=09=09</style>
+<meta content=3D"text/html;charset=3DUTF-8" http-equiv=3D"Content-Type"></h=
+ead><body bgcolor=3D"#eeeeee" style=3D"margin:0; padding:0;font-family:Aria=
+l, Helvetica, sans-serif; font-size:12px; color:#000000;"><!--[if !mso 9]><=
+!--><span style=3D'font-size:0px;max-width: 0px;max-height: 0px;mso-hide:al=
+l;display:block;'>  </span><!--<![endif]--><center>=20
+<div class=3D"zppage-container">                                           =
+              =20
+=09=09<table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"contentOuter" id=3D"contentOuter" style=3D"background-color=
+:#f0f0f0;background-color:#eeeeee; mso-table-lspace:0pt; mso-table-rspace:0=
+pt;font-size:12px;text-align:center;border:0px;padding:0px;border-collapse:=
+collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;" width=3D"100%">=20
+=09=09=09<tbody><tr>=20
+=09=09=09=09<td style=3D" mso-table-lspace:0pt; font-size:12px;font-family:=
+Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-size:12px;border:0p=
+x;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rsp=
+ace:0pt;">&nbsp;</td>
+=09=09=09=09<td align=3D"center" style=3D" mso-table-lspace:0pt; font-size:=
+12px;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-si=
+ze:12px;border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0=
+pt; mso-table-rspace:0pt;">
+=09=09=09=09=09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" class=3D"contentInner" id=3D"contentInner" style=3D"border-=
+collapse:collapse; border:0px;font-size:12px;border-collapse:collapse; mso-=
+table-lspace:0pt; mso-table-rspace:0pt;background-color:#ffffff;background-=
+color:#ffffff;width:600px;margin:0px auto;border:0px;" width=3D"600">=20
+=09=09=09=09=09<tbody><tr>=20
+=09=09=09=09=09<td height=3D"570" style=3D"border-collapse:collapse; mso-ta=
+ble-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; ms=
+o-table-rspace:0pt;font-size:12px;border:0px;padding:0px;" valign=3D"top">
+=09=09=09=09=09 =09<a name=3D"Top" style=3D"text-decoration:underline;"></a=
+>
+    <div baseposition=3D"pos_YrobDQg7SAqnBt5RUo4dhQ" class=3D"zpcontent-wra=
+pper" id=3D"page-container">
+    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" id=3D"page-cont=
+ainer" style=3D" mso-table-lspace:0pt;font-size:12px;border:0px;padding:0px=
+;border-collapse:collapse; mso-table-lspace:0pt;mso-table-rspace:0pt;text-d=
+ecoration:none !important;" width=3D"100%">
+<tbody><tr><td class=3D"txtsize" id=3D"elm_1715081786417" style=3D" mso-tab=
+le-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso=
+-table-rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse=
+:collapse;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1715081786=
+417" style=3D";word-wrap:break-word;overflow:hidden;background-color:#eeeee=
+e;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:5px;" width=3D"1=
+00%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:5px;border-top:none =
+none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1715081723401" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+=09    =09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:1=
+2px;border:0px;padding:0px;width:100%;border-collapse:collapse; mso-table-l=
+space:0pt; mso-table-rspace:0pt;word-break:break-word;background-color:#fff=
+fff;">
+=09    <tbody><tr>
+=09=09<td class=3D"txtsize" style=3D"border-collapse:collapse; mso-table-ls=
+pace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-tabl=
+e-rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-top:none none=
+ none ;border-bottom:none none none;">
+            =09<div class=3D"zpelement-wrapper image" coupcmp id=3D"elm_171=
+5081723401" prodcmp style=3D";word-wrap:break-word;overflow:hidden;padding:=
+0px;background-color:#ffffff;">
+=09=09=09<div>
+=09=09        <table align=3D"left" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-table-rs=
+pace:0pt;font-size:12px;text-align:left;padding:0px;border:0px;border-colla=
+pse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-w=
+ord;width:100%;text-align:left;">
+            =09=09<tbody><tr><td class=3D"paddingcomp" style=3D"border-coll=
+apse:collapse; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helv=
+etica, sans-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:7=
+px 15px;text-align:center;padding-top:10px;padding-bottom:10px;padding-righ=
+t:15px;padding-left:15px;">
+=09=09=09<a href=3D"https://unzqa-zgpm.maillist-manage.com/click/1114d90e87=
+cc8a82a/1114d90e87cc676a9" style=3D"text-decoration:underline;border:0px;" =
+target=3D"_blank" zcurl_name=3D"l_1">
+=09=09=09<img align=3D"left" alt=3D"https://stratus.campaign-image.com/imag=
+es/1246812000002019926_zc_v1_1709631312806_why_publish_with_us.png" class=
+=3D"zpImage" height=3D"auto" hspace=3D"0" size=3D"S" src=3D"https://stratus=
+.campaign-image.com/images/1246812000051689078_8_1728471892543_02.png" styl=
+e=3D"width:150px;height:autopx;max-width:150px !important;border:0px;text-a=
+lign:left;" vspace=3D"0" width=3D"150">
+=09=09=09</a>
+=09=09=09</td></tr>
+=09=09=09</tbody></table>
+=09=09</div>
+            </div>
+            </td></tr></tbody></table>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1715081761713" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1715081761=
+713" style=3D";word-wrap:break-word;overflow:hidden;background-color:#eeeee=
+e;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:5px;" width=3D"1=
+00%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:5px;border-top:none =
+none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1715065663423" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+=09    =09<table bgcolor=3D"transparent" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-si=
+ze:12px;border:0px;padding:0px;width:100%;border-collapse:collapse; mso-tab=
+le-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;background-color:=
+transparent;">
+=09    <tbody><tr>
+=09=09<td class=3D"txtsize" style=3D"border-collapse:collapse; mso-table-ls=
+pace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-tabl=
+e-rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-top:none none=
+ none ;border-bottom:none none none;">
+            =09<div class=3D"zpelement-wrapper image" coupcmp id=3D"elm_171=
+5065663423" prodcmp style=3D";word-wrap:break-word;overflow:hidden;padding:=
+0px;background-color:transparent;">
+=09=09=09<div>
+=09=09        <table align=3D"left" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-table-rs=
+pace:0pt;font-size:12px;text-align:left;width:100%;padding:0px;border:0px;b=
+order-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-br=
+eak:break-word;width:100%;text-align:left;">
+            =09=09<tbody><tr><td class=3D"paddingcomp" style=3D"border-coll=
+apse:collapse; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helv=
+etica, sans-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:7=
+px 15px;text-align:center;padding-top:0px;padding-bottom:0px;padding-right:=
+0px;padding-left:0px;">
+=09=09=09<a href=3D"https://unzqa-zgpm.maillist-manage.com/click/1114d90e87=
+cc8a82a/1114d90e87cc676ab" style=3D"text-decoration:underline;border:0px;" =
+target=3D"_blank" zcurl_name=3D"l_2">
+=09=09=09<img align=3D"left" alt=3D"https://stratus.campaign-image.com/imag=
+es/1246812000005298087_zc_v1_1715065782578_call_for_paper.png" class=3D"zpI=
+mage" height=3D"auto" hspace=3D"0" size=3D"F" src=3D"https://stratus.campai=
+gn-image.com/images/1246812000051689078_5_1728471892387_paper.png" style=3D=
+"width:600px;height:autopx;max-width:600px !important;border:0px;text-align=
+:left;" vspace=3D"0" width=3D"600">
+=09=09=09</a>
+=09=09=09</td></tr>
+=09=09=09</tbody></table>
+=09=09</div>
+            </div>
+            </td></tr></tbody></table>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1715077749044" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1715077749=
+044" style=3D";word-wrap:break-word;overflow:hidden;background-color:#eeeee=
+e;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:5px;" width=3D"1=
+00%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:5px;border-top:none =
+none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1716883551696" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1716883551=
+696" style=3D";word-wrap:break-word;overflow:hidden;background-color:#fffff=
+f;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:10px;" width=3D"=
+100%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:10px;border-top:none=
+ none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1715065856775" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+=09<div class=3D"zpelement-wrapper zpcol-layout" id=3D"elm_1715065856775" m=
+bimgalign=3D"no" style=3D"word-wrap:break-word;padding-bottom:0 !important;=
+overflow:hidden;padding:0px;margin:0px;">
+=09<div class=3D"zpcolumns" elm_wid_start=3D"600" style=3D"padding:0px;marg=
+in:0px;">
+=09    =09 <table bgcolor=3D"transparent" cellpadding=3D"0" cellspacing=3D"=
+0" style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;bord=
+er:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-tabl=
+e-rspace:0pt;width:100%;background-color:transparent;" width=3D"100%">
+=09    <tbody><tr>
+=09=09<td class=3D"txtsize" style=3D"border-collapse:collapse; mso-table-ls=
+pace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-tabl=
+e-rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-top:none none=
+ none;border-bottom:none none none;" valign=3D"top">
+            =09<!--[if (gte mso 9)|(IE)]>
+            =09=09=09<table cellpadding=3D"0" cellspacing=3D"0" style=3D" m=
+so-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border:0px;padding=
+:0px;border-collapse:collapse; mso-table-lspace:0pt;width:100%; mso-table-r=
+space:0pt;" width=3D"100%">
+=09=09=09=09    =09<tbody><tr>
+=09            <![endif]-->
+=09=09=09
+=09=09        <!--[if (gte mso 9)|(IE)]>
+=09=09=09=09=09=09<td style=3D"font-size:12px;font-family:Arial, Helvetica,=
+ sans-serif;border:0px;padding:0px 0px;" align=3D"left" width=3D" 27.0%" va=
+lign=3D"top">
+=09            <![endif]-->        =20
+=09=09=09=09  <table align=3D"left" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"cols" style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:=
+12px;max-width:162.0px;width:100%;border:0px;padding:0px;border-collapse:co=
+llapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;fl=
+oat:left;" width=3D"100%">
+=09=09=09=09<tbody><tr>
+=09=09                <td class=3D"txtsize" style=3D"border-collapse:collap=
+se; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans=
+-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:0px;" valign=
+=3D"top">
+                                    <div class=3D"zpwrapper col-space" id=
+=3D"pos_1715065856773" style=3D"padding:0px;">
+
+=09=09=09
+=09=09 =09       =20
+=09=09           =20
+=09=09 =20
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09<table bgcolor=3D"transparent" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border:0px;b=
+order-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;border:=
+none;" width=3D"100%">
+        <tbody><tr><td class=3D"paddingcomp" style=3D"border-collapse:colla=
+pse; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, san=
+s-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:7px 15px;bo=
+rder-top:none none none;border-bottom:none none none;padding-top:1px;paddin=
+g-bottom:1px;padding-right:5px;padding-left:15px;">
+        <div class=3D"zpelement-wrapper buttonElem" id=3D"elm_1715065889942=
+" style=3D"overflow:hidden;word-wrap:break-word;">
+=09    <div class=3D"zpAlignPos" style=3D"text-align:left;">
+                 <table align=3D"left" cellpadding=3D"0" cellspacing=3D"0" =
+style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border:=
+none;padding:0px;border:0px;margin:0px;border-collapse:separate; mso-table-=
+lspace:0pt; mso-table-rspace:0pt;">
+                <tbody><tr>
+                   <td align=3D"left" class=3D"txtsize" style=3D"border-col=
+lapse:collapse; mso-table-lspace:0pt; font-size:12px; mso-table-rspace:0pt;=
+font-size:12px;border:0px;padding:0px;color:#ffffff;font-family:Arial;font-=
+weight:bold;text-align:left;border-radius:0px;text-align:left;cursor:pointe=
+r;">
+                         <!--[if mso]>
+=09=09=09=09=09          <v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:=
+vml" xmlns:w=3D"urn:schemas-microsoft-com:office:office" href=3D"https://un=
+zqa-zgpm.maillist-manage.com/click/1114d90e87cc8a82a/1114d90e87cc676ad" sty=
+le=3D"border-radius:0px;height:30px;v-text-anchor:middle;width:130px;" arcs=
+ize=3D"0%" strokecolor=3D"#ffffff" strokeweight =3D"0px" fillcolor=3D"#e306=
+13">
+=09=09=09=09=09          <v:stroke dashstyle=3D"solid" />
+=09=09=09=09=09            <w:anchorlock/>
+=09=09=09=09=09            <center style=3D"direction:ltr;color:#ffffff;fon=
+t-family:Arial;font-size:8pt;font-weight:bold;">Submit your Article</center=
+>
+=09=09=09=09=09          </v:roundrect>
+        =09=09=09=09<![endif]-->
+                        <a align=3D"center" href=3D"https://unzqa-zgpm.mail=
+list-manage.com/click/1114d90e87cc8a82a/1114d90e87cc676ad" style=3D"padding=
+:0px 0px;background-color:#e30613;width:130px;height:30px;font-size:8pt;dir=
+ection:ltr;font-family:Arial;color:#ffffff;cursor:pointer;text-decoration:n=
+one;border-radius:0px;border:0px solid #ffffff;border-collapse:separate;dis=
+play:table;mso-hide:all;text-align:center;" target=3D"_blank" zcurl_name=3D=
+"l_3">
+=09=09=09=09=09=09=09<font style=3D"color:#ffffff;display:table-cell;vertic=
+al-align:middle;">
+                     =09=09   Submit your Article
+=09=09=09=09=09=09=09</font>
+                        </a>
+                    </td>
+                </tr>
+                </tbody></table>
+            </div>
+=09</div>
+=09</td></tr></tbody></table>
+=09=09                    </div>=20
+=09=09    </td></tr></tbody></table>
+=09=09    <!--[if (gte mso 9)|(IE)]>
+                      </td>
+            <![endif]-->
+=09=09=09
+=09=09        <!--[if (gte mso 9)|(IE)]>
+=09=09=09=09=09=09<td style=3D"font-size:12px;font-family:Arial, Helvetica,=
+ sans-serif;border:0px;padding:0px 0px;" align=3D"left" width=3D" 73.0%" va=
+lign=3D"top">
+=09            <![endif]-->        =20
+=09=09=09=09  <table align=3D"left" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"cols" style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:=
+12px;max-width:438.0px;width:100%;border:0px;padding:0px;border-collapse:co=
+llapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;fl=
+oat:left;" width=3D"100%">
+=09=09=09=09<tbody><tr>
+=09=09                <td class=3D"txtsize" style=3D"border-collapse:collap=
+se; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans=
+-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:0px;" valign=
+=3D"top">
+                                    <div class=3D"zpwrapper col-space" id=
+=3D"pos_1715065856774" style=3D"padding:0px;">
+
+=09=09=09
+=09=09 =09       =20
+=09=09           =20
+=09=09 =20
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09<table bgcolor=3D"transparent" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border:0px;b=
+order-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;border:=
+none;" width=3D"100%">
+        <tbody><tr><td class=3D"paddingcomp" style=3D"border-collapse:colla=
+pse; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, san=
+s-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:7px 15px;bo=
+rder-top:none none none;border-bottom:none none none;padding-top:1px;paddin=
+g-bottom:15px;padding-right:0px;padding-left:5px;">
+        <div class=3D"zpelement-wrapper buttonElem" id=3D"elm_1715065907567=
+" style=3D"overflow:hidden;word-wrap:break-word;">
+=09    <div class=3D"zpAlignPos" style=3D"text-align:left;">
+                 <table align=3D"left" cellpadding=3D"0" cellspacing=3D"0" =
+style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border:=
+none;padding:0px;border:0px;margin:0px;border-collapse:separate; mso-table-=
+lspace:0pt; mso-table-rspace:0pt;">
+                <tbody><tr>
+                   <td align=3D"left" class=3D"txtsize" style=3D"border-col=
+lapse:collapse; mso-table-lspace:0pt; font-size:12px; mso-table-rspace:0pt;=
+font-size:12px;border:0px;padding:0px;color:#ffffff;font-family:Arial;font-=
+weight:bold;text-align:left;border-radius:0px;text-align:left;cursor:pointe=
+r;">
+                         <!--[if mso]>
+=09=09=09=09=09          <v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:=
+vml" xmlns:w=3D"urn:schemas-microsoft-com:office:office" href=3D"https://un=
+zqa-zgpm.maillist-manage.com/click/1114d90e87cc8a82a/1114d90e87cc676ab" sty=
+le=3D"border-radius:0px;height:30px;v-text-anchor:middle;width:130px;" arcs=
+ize=3D"0%" strokecolor=3D"#ffffff" strokeweight =3D"0px" fillcolor=3D"#0026=
+50">
+=09=09=09=09=09          <v:stroke dashstyle=3D"solid" />
+=09=09=09=09=09            <w:anchorlock/>
+=09=09=09=09=09            <center style=3D"direction:ltr;color:#ffffff;fon=
+t-family:Arial;font-size:8pt;font-weight:bold;">Journal Home Page</center>
+=09=09=09=09=09          </v:roundrect>
+        =09=09=09=09<![endif]-->
+                        <a align=3D"center" href=3D"https://unzqa-zgpm.mail=
+list-manage.com/click/1114d90e87cc8a82a/1114d90e87cc676af" style=3D"padding=
+:0px 0px;background-color:#002650;width:130px;height:30px;font-size:8pt;dir=
+ection:ltr;font-family:Arial;color:#ffffff;cursor:pointer;text-decoration:n=
+one;border-radius:0px;border:0px solid #ffffff;border-collapse:separate;dis=
+play:table;mso-hide:all;text-align:center;" target=3D"_blank" zcurl_name=3D=
+"l_4">
+=09=09=09=09=09=09=09<font style=3D"color:#ffffff;display:table-cell;vertic=
+al-align:middle;">
+                     =09=09   Journal Home Page
+=09=09=09=09=09=09=09</font>
+                        </a>
+                    </td>
+                </tr>
+                </tbody></table>
+            </div>
+=09</div>
+=09</td></tr></tbody></table>
+=09=09                    </div>=20
+=09=09    </td></tr></tbody></table>
+=09=09    <!--[if (gte mso 9)|(IE)]>
+                      </td>
+            <![endif]-->
+=09=09 <!--[if (gte mso 9)|(IE)]>
+                </tr></tbody></table>
+            <![endif]-->
+=09=09</td>
+=09    </tr>
+=09    </tbody></table>
+            </div></div>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1716883500627" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1716883500=
+627" style=3D";word-wrap:break-word;overflow:hidden;background-color:#eeeee=
+e;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:5px;" width=3D"1=
+00%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:5px;border-top:none =
+none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1709552832727" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+          <div class=3D"zpelement-wrapper" id=3D"elm_1709552832727" style=
+=3D";word-wrap:break-word;overflow:hidden;padding-right:0px;background-colo=
+r:#ffffff;">
+=09    =09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-table-r=
+space:0pt;font-size:12px;padding:0px;border:0px;border-collapse:collapse; m=
+so-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-si=
+ze-adjust: 100%;-webkit-text-size-adjust: 100%;" width=3D"100%">
+=09  =09
+            <tbody><tr><td class=3D"paddingcomp" style=3D"border-collapse:c=
+ollapse; mso-table-lspace:0pt; mso-table-rspace:0pt;border:0px;padding:7px =
+15px;font-size:12pt;font-family:Arial,Helvetica;line-height:19pt;border-top=
+:0px none ;   border-bottom:0px none ;padding-top:10px;padding-bottom:5px;p=
+adding-right:40px;padding-left:15px;">
+             =09    =09=09<div componentbgcolor=3D"#ffffff" componentlinehe=
+ight=3D"19pt" componentpaddingbottom=3D"5px" componentpaddingleft=3D"15px" =
+componentpaddingright=3D"40px" componentpaddingtop=3D"10px" style=3D"backgr=
+ound-color: rgb(255, 255, 255); line-height: 19pt;"><p style=3D"line-height=
+:1.7;font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;ma=
+rgin: 0;text-align: left; line-height: 19pt;"><font color=3D"#000000" face=
+=3D"Arial, Helvetica" style=3D"color: rgb(0, 0, 0); font-size: 12pt; line-h=
+eight: 19pt;"><span style=3D"line-height: 19pt;"></span></font></p><p style=
+=3D"line-height:1.7;font-family:Arial,verdana;font-size:12px; color:#000000=
+;padding:0px;margin: 0;text-align: left; line-height: 19pt;"><font color=3D=
+"#000000" face=3D"Arial, Helvetica" style=3D"color: rgb(0, 0, 0); font-size=
+: 12pt; line-height: 19pt;"><font color=3D"#000000" face=3D"Arial, Helvetic=
+a" style=3D"font-size: 12pt; color: rgb(0, 0, 0); line-height: 19pt;"><font=
+ style=3D"line-height: 19pt;"></font></font></font></p><span style=3D"line-=
+height: 19pt;"><font color=3D"#e30613" style=3D"line-height: 19pt; font-siz=
+e: 16pt;"><b style>Benefits of Publishing with us</b></font></span><p style=
+=3D"line-height:1.7;font-family:Arial,verdana;font-size:12px; color:#000000=
+;padding:0px;margin: 0;text-align: left; line-height: 19pt;"><font color=3D=
+"#000000" face=3D"Arial, Helvetica" style=3D"color: rgb(0, 0, 0); font-size=
+: 12pt; line-height: 19pt;"><font color=3D"#000000" face=3D"Arial, Helvetic=
+a" style=3D"font-size: 12pt; color: rgb(0, 0, 0); line-height: 19pt;"><font=
+ style=3D"line-height: 19pt;"></font></font></font></p><p style=3D"font-fam=
+ily:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-=
+height: 19pt;"></p></div>
+=09=09=09</td></tr>
+=09=09</tbody></table>
+       =09  </div>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1709631144053" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+=09    =09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:1=
+2px;border:0px;padding:0px;width:100%;border-collapse:collapse; mso-table-l=
+space:0pt; mso-table-rspace:0pt;word-break:break-word;background-color:#fff=
+fff;">
+=09    <tbody><tr>
+=09=09<td class=3D"txtsize" style=3D"border-collapse:collapse; mso-table-ls=
+pace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-tabl=
+e-rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-top:none none=
+ none ;border-bottom:none none none;">
+            =09<div class=3D"zpelement-wrapper image" coupcmp id=3D"elm_170=
+9631144053" prodcmp style=3D";word-wrap:break-word;overflow:hidden;padding:=
+0px;background-color:#ffffff;">
+=09=09=09<div>
+=09=09        <table align=3D"left" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-table-rs=
+pace:0pt;font-size:12px;text-align:left;width:100%;padding:0px;border:0px;b=
+order-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-br=
+eak:break-word;width:100%;text-align:left;">
+            =09=09<tbody><tr><td class=3D"paddingcomp" style=3D"border-coll=
+apse:collapse; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helv=
+etica, sans-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:7=
+px 15px;text-align:center;padding-top:5px;padding-bottom:5px;padding-right:=
+15px;padding-left:15px;">
+=09=09=09<img align=3D"left" alt=3D"https://stratus.campaign-image.com/imag=
+es/1246812000002019926_zc_v1_1709631312806_why_publish_with_us.png" class=
+=3D"zpImage" height=3D"auto" hspace=3D"0" size=3D"F" src=3D"https://stratus=
+.campaign-image.com/images/1246812000051689078_7_1728471892498_us.png" styl=
+e=3D"width:570px;height:autopx;max-width:570px !important;border:0px;text-a=
+lign:left;" vspace=3D"0" width=3D"570">
+=09=09=09</td></tr>
+=09=09=09</tbody></table>
+=09=09</div>
+            </div>
+            </td></tr></tbody></table>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1715076245167" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1715076245=
+167" style=3D";word-wrap:break-word;overflow:hidden;background-color:#eeeee=
+e;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:5px;" width=3D"1=
+00%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:5px;border-top:none =
+none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1589864041813" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+          <div class=3D"zpelement-wrapper" id=3D"elm_1589864041813" style=
+=3D";word-wrap:break-word;overflow:hidden;padding-right:0px;background-colo=
+r:#ffffff;">
+=09    =09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-table-r=
+space:0pt;font-size:12px;padding:0px;border:0px;border-collapse:collapse; m=
+so-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-si=
+ze-adjust: 100%;-webkit-text-size-adjust: 100%;" width=3D"100%">
+=09  =09
+            <tbody><tr><td class=3D"paddingcomp" style=3D"border-collapse:c=
+ollapse; mso-table-lspace:0pt; mso-table-rspace:0pt;border:0px;padding:7px =
+15px;font-size:12pt;font-family:Arial,Helvetica;line-height:19pt;border-top=
+:0px none ;   border-bottom:0px none ;padding-top:10px;padding-bottom:10px;=
+padding-right:40px;padding-left:20px;">
+             =09    =09=09<div componentbgcolor=3D"#ffffff" componentpaddin=
+gbottom=3D"10px" componentpaddingleft=3D"20px" componentpaddingright=3D"40p=
+x" componentpaddingtop=3D"10px" style=3D"background-color: rgb(255, 255, 25=
+5);"><p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;pa=
+dding:0px;margin: 0;line-height: 19pt;"><font face=3D"Arial, Helvetica" sty=
+le=3D"font-size: 12pt;">Dear Dr. L. Leutgeb,</font></p></div>
+=09=09=09</td></tr>
+=09=09</tbody></table>
+       =09  </div>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1589864044292" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+          <div class=3D"zpelement-wrapper" id=3D"elm_1589864044292" style=
+=3D";word-wrap:break-word;overflow:hidden;padding-right:0px;background-colo=
+r:#ffffff;">
+=09    =09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-table-r=
+space:0pt;font-size:12px;padding:0px;border:0px;border-collapse:collapse; m=
+so-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-si=
+ze-adjust: 100%;-webkit-text-size-adjust: 100%;" width=3D"100%">
+=09  =09
+            <tbody><tr><td class=3D"paddingcomp" style=3D"border-collapse:c=
+ollapse; mso-table-lspace:0pt; mso-table-rspace:0pt;border:0px;padding:7px =
+15px;font-size:12pt;font-family:Arial,Helvetica;line-height:17pt;border-top=
+:0px none ;   border-bottom:0px none ;padding-top:10px;padding-bottom:10px;=
+padding-right:20px;padding-left:20px;">
+             =09    =09=09<div componentbgcolor=3D"#ffffff" componentlinehe=
+ight=3D"17pt" componentpaddingbottom=3D"10px" componentpaddingleft=3D"20px"=
+ componentpaddingright=3D"20px" componentpaddingtop=3D"10px" style=3D"backg=
+round-color: rgb(255, 255, 255); line-height: 17pt;"><p style=3D"font-famil=
+y:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-he=
+ight: 17pt;"><span style=3D"line-height: 17pt;"><font face=3D"Arial, Helvet=
+ica" style=3D"font-size: 12pt; line-height: 17pt;"><span style=3D"line-heig=
+ht: 17pt;"></span></font></span></p><span style=3D"line-height: 17pt;"><fon=
+t color=3D"#002650" style=3D"font-size: 12pt; line-height: 17pt;"></font></=
+span><span><p style=3D"font-family:Arial,verdana;font-size:12px; color:#000=
+000;padding:0px;margin: 0;line-height: 17pt; text-align: left;"><font color=
+=3D"#000000" face=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#0000=
+00;"><font>I hope this correspondence finds you well.</font></font></p><p s=
+tyle=3D"font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px=
+;margin: 0;line-height: 17pt; text-align: left;"><font color=3D"#000000" fa=
+ce=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#000000;"><font><br>=
+</font></font></p><p style=3D"font-family:Arial,verdana;font-size:12px; col=
+or:#000000;padding:0px;margin: 0;line-height: 17pt; text-align: left;"><fon=
+t color=3D"#000000" face=3D"Arial, Helvetica" style=3D"font-size: 12pt;colo=
+r:#000000;"><font>I am pleased to introduce&nbsp;<a href=3D"https://unzqa-z=
+gpm.maillist-manage.com/click/1114d90e87cc8a82a/1114d90e87cc676b1" rel=3D"n=
+oopener noreferrer" style=3D"text-decoration:underline;color: rgb(51, 51, 5=
+1);" target=3D"_blank" title=3D"Computing&AI Connect" zcurl_name=3D"l_5"><f=
+ont>Computing&AI Connect</font></a>, a new interdisciplinary journal aimed =
+at facilitating the exchange of cutting-edge research at the intersection o=
+f computing sciences and artificial intelligence.</font></font></p><p style=
+=3D"font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;mar=
+gin: 0;line-height: 17pt; text-align: left;"><font color=3D"#000000" face=
+=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#000000;"><font><br></=
+font></font></p><p style=3D"font-family:Arial,verdana;font-size:12px; color=
+:#000000;padding:0px;margin: 0;line-height: 17pt; text-align: left;"><font =
+color=3D"#000000" face=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:=
+#000000;"><font></font></font></p><span>
+
+<p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;padding=
+:0px;margin: 0;line-height: 17pt; text-align: left;"><font face=3D"Arial, H=
+elvetica" style=3D"font-size: 12pt;">Your published article titled '<span s=
+tyle=3D"color: rgb(0, 0, 0);">Symbolic Model Construction for=C2=A0Saturate=
+d Constrained Horn Clauses</span>' in Lecture Notes in Computer Science (in=
+cluding subseries Lecture Notes in Artificial Intelligence and Lecture Note=
+s in Bioinformatics) with DOI:<font color=3D"#bf0003">10.1007/978-3-031-433=
+69-6_8&nbsp;</font><span style=3D"color: rgb(0, 0, 0);">has <span>
+
+demonstrated=20
+
+</span><span>
+
+remarkable=20
+
+</span>potential to influence and<span>&nbsp;inspire=20
+
+</span> the community and&nbsp;<span>drive innovation in the field</span></=
+span></font><span style=3D"font-size: 12pt; font-family: Arial, Helvetica;"=
+>.&nbsp;</span><font color=3D"#000000" face=3D"Arial, Helvetica" style=3D"f=
+ont-size: 12pt;">With this in mind,&nbsp;</font><span style=3D"font-size: 1=
+2pt; font-family: Arial, Helvetica;">I am pleased to invite you to contribu=
+te a review or research article in the field of Computing & AI.</span></p><=
+p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;padding:=
+0px;margin: 0;line-height: 17pt; text-align: left;"><font color=3D"#000000"=
+ face=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#000000;"><br></f=
+ont></p></span><p style=3D"font-family:Arial,verdana;font-size:12px; color:=
+#000000;padding:0px;margin: 0;line-height: 17pt; text-align: left;"><font c=
+olor=3D"#000000" face=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#=
+000000;"><font></font></font></p><p style=3D"font-family:Arial,verdana;font=
+-size:12px; color:#000000;padding:0px;margin: 0;line-height: 17pt; text-ali=
+gn: left;"><font color=3D"#000000" face=3D"Arial, Helvetica" style=3D"font-=
+size: 12pt;color:#000000;"><font><font><font><font><font><font><font><font>=
+<font></font></font></font></font></font></font></font></font></font></font=
+></p><span>
+
+<p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;padding=
+:0px;margin: 0;line-height: 17pt; text-align: left;"><font color=3D"#000000=
+" face=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#000000;"><em>Co=
+mputing & AI Connect</em> covers key areas, including but not limited to:</=
+font></p><ul style=3D"font-size: 12pt; font-family: Arial, Helvetica; line-=
+height: 17pt;"><li style=3D"font-size: 12pt; font-family: Arial, Helvetica;=
+ line-height: 17pt;"><b>Novel algorithms and methodologies in classical, pa=
+rallel, and distributed computing</b><li style=3D"font-size: 12pt; font-fam=
+ily: Arial, Helvetica; line-height: 17pt;"><b>Machine learning techniques s=
+uch as deep learning, reinforcement learning, and transfer learning</b><li =
+style=3D"font-size: 12pt; font-family: Arial, Helvetica; line-height: 17pt;=
+"><b>AI-driven applications across healthcare, finance, robotics, IoT, and =
+more</b><li style=3D"font-size: 12pt; font-family: Arial, Helvetica; line-h=
+eight: 17pt;"><b>Intelligent systems architecture and engineering</b><li st=
+yle=3D"font-size: 12pt; font-family: Arial, Helvetica; line-height: 17pt;">=
+<b>Human-computer interaction and user experience</b><li style=3D"font-size=
+: 12pt; font-family: Arial, Helvetica; line-height: 17pt;"><b>Ethical consi=
+derations in AI, including privacy and bias mitigation</b><li style=3D"font=
+-size: 12pt; font-family: Arial, Helvetica; line-height: 17pt;"><b>Emerging=
+ technologies like edge computing, cybersecurity, and blockchain</b></ul></=
+span><p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;pa=
+dding:0px;margin: 0;line-height: 17pt; text-align: left;"><font color=3D"#0=
+00000" face=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#000000;"><=
+font><font><font><font><font><font><font><font><font></font></font></font><=
+/font></font></font></font></font></font></font></p><span>
+
+<p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;padding=
+:0px;margin: 0;line-height: 17pt; text-align: left;"><br></p><p style=3D"fo=
+nt-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0=
+;line-height: 17pt; text-align: left;"><font color=3D"#000000" face=3D"Aria=
+l, Helvetica" style=3D"font-size: 12pt;color:#000000;">For more information=
+ or to submit your manuscript, please click the &quot;Contact Us&quot; butt=
+on below. Our Editorial Office is here to assist you.</font></p>
+
+</span><p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;=
+padding:0px;margin: 0;line-height: 17pt; text-align: left;"><font color=3D"=
+#000000" face=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#000000;"=
+><font><font><font><font><font><font><font><font><font><br></font></font></=
+font></font></font></font></font></font></font></font></p><p style=3D"font-=
+family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;li=
+ne-height: 17pt; text-align: left;"><font color=3D"#000000" face=3D"Arial, =
+Helvetica" style=3D"font-size: 12pt;color:#000000;"><font><font><font><font=
+><font><font><font><font><font></font></font></font></font></font></font></=
+font></font></font></font></p><p style=3D"font-family:Arial,verdana;font-si=
+ze:12px; color:#000000;padding:0px;margin: 0;line-height: 17pt; text-align:=
+ left;"><font color=3D"#000000" face=3D"Arial, Helvetica" style=3D"font-siz=
+e: 12pt;color:#000000;"><font><font><font><font><font><font><font><font><fo=
+nt><font>I look forward to your interest and potential contribution.<br></f=
+ont></font></font></font></font></font></font></font></font></font></font><=
+/p><p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;padd=
+ing:0px;margin: 0;line-height: 17pt; text-align: left;"><font color=3D"#000=
+000" face=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#000000;"><fo=
+nt><font><font><font><font><font><font><font><font><font><font><font><font>=
+<font><font><font><br></font></font></font></font></font></font></font></fo=
+nt></font></font></font></font></font></font></font></font></font></p><p st=
+yle=3D"font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;=
+margin: 0;line-height: 17pt; text-align: left;"><font color=3D"#000000" fac=
+e=3D"Arial, Helvetica" style=3D"font-size: 12pt;color:#000000;"><font><font=
+><font><font><font><font><font><font><font><font><font><font><font>Warm reg=
+ards,</font></font></font></font></font></font></font></font></font></font>=
+</font></font></font></font></p></span><div><span style=3D"line-height: 17p=
+t;"><font color=3D"#002650" style=3D"font-size: 12pt; line-height: 17pt;"><=
+/font></span><p style=3D"line-height:1.7;font-family:Arial,verdana;font-siz=
+e:12px; color:#000000;padding:0px;margin: 0;text-align: left; line-height: =
+17pt;"><font face=3D"Arial, Helvetica" style=3D"font-size: 12pt; line-heigh=
+t: 17pt;"><font color=3D"#000000" face=3D"Arial, Helvetica" style=3D"font-s=
+ize: 12pt; color: rgb(0, 0, 0); line-height: 17pt;"><font style=3D"line-hei=
+ght: 17pt;"><font style=3D"line-height: 17pt;"><font style=3D"line-height: =
+17pt;"><font style=3D"line-height: 17pt;"><font style=3D"line-height: 17pt;=
+"><font style=3D"line-height: 17pt;"><font style=3D"line-height: 17pt;"><fo=
+nt style=3D"line-height: 17pt;"><font style=3D"line-height: 17pt;"><font st=
+yle=3D"line-height: 17pt;"><font style=3D"line-height: 17pt;"></font></font=
+></font></font></font></font></font></font></font></font></font></font></fo=
+nt></p><p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;=
+padding:0px;margin: 0;line-height: 17pt;"></p><p style=3D"font-family:Arial=
+,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 1=
+7pt;"></p><p style=3D"font-family:Arial,verdana;font-size:12px; color:#0000=
+00;padding:0px;margin: 0;line-height: 17pt;"></p></div></div>
+=09=09=09</td></tr>
+=09=09</tbody></table>
+       =09  </div>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1708593094536" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+=09<div class=3D"zpelement-wrapper zpcol-layout" id=3D"elm_1708593094536" m=
+bimgalign=3D"no" style=3D"word-wrap:break-word;padding-bottom:0 !important;=
+overflow:hidden;padding:0px;margin:0px;">
+=09<div class=3D"zpcolumns" elm_wid_start=3D"600" style=3D"padding:0px;marg=
+in:0px;">
+=09    =09 <table bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" s=
+tyle=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border:0=
+px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rs=
+pace:0pt;width:100%;background-color:#ffffff;" width=3D"100%">
+=09    <tbody><tr>
+=09=09<td class=3D"txtsize" style=3D"border-collapse:collapse; mso-table-ls=
+pace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-tabl=
+e-rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-top:none none=
+ none;border-bottom:none none none;" valign=3D"top">
+            =09<!--[if (gte mso 9)|(IE)]>
+            =09=09=09<table cellpadding=3D"0" cellspacing=3D"0" style=3D" m=
+so-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border:0px;padding=
+:0px;border-collapse:collapse; mso-table-lspace:0pt;width:100%; mso-table-r=
+space:0pt;" width=3D"100%">
+=09=09=09=09    =09<tbody><tr>
+=09            <![endif]-->
+=09=09=09
+=09=09        <!--[if (gte mso 9)|(IE)]>
+=09=09=09=09=09=09<td style=3D"font-size:12px;font-family:Arial, Helvetica,=
+ sans-serif;border:0px;padding:0px 0px;" align=3D"left" width=3D" 26.0%" va=
+lign=3D"top">
+=09            <![endif]-->        =20
+=09=09=09=09  <table align=3D"left" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"cols" style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:=
+12px;max-width:156.0px;width:100%;border:0px;padding:0px;border-collapse:co=
+llapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;fl=
+oat:left;" width=3D"100%">
+=09=09=09=09<tbody><tr>
+=09=09                <td class=3D"txtsize" style=3D"border-collapse:collap=
+se; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans=
+-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:0px;" valign=
+=3D"top">
+                                    <div class=3D"zpwrapper col-space" id=
+=3D"pos_1708593094532" style=3D"padding:0px;">
+
+=09    =09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:1=
+2px;border:0px;padding:0px;width:100%;border-collapse:collapse; mso-table-l=
+space:0pt; mso-table-rspace:0pt;word-break:break-word;background-color:#fff=
+fff;">
+=09    <tbody><tr>
+=09=09<td class=3D"txtsize" style=3D"border-collapse:collapse; mso-table-ls=
+pace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-tabl=
+e-rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-top:none none=
+ none ;border-bottom:none none none;">
+            =09<div class=3D"zpelement-wrapper image" coupcmp id=3D"elm_170=
+8593094586" prodcmp style=3D";word-wrap:break-word;overflow:hidden;padding:=
+0px;background-color:#ffffff;">
+=09=09=09<div>
+=09=09        <table align=3D"left" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-table-rs=
+pace:0pt;font-size:12px;text-align:left;width:100%;padding:0px;border:0px;b=
+order-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-br=
+eak:break-word;width:100%;text-align:left;">
+            =09=09<tbody><tr><td class=3D"paddingcomp" style=3D"border-coll=
+apse:collapse; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helv=
+etica, sans-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:7=
+px 15px;text-align:center;padding-top:5px;padding-bottom:7px;padding-right:=
+15px;padding-left:15px;">
+=09=09=09<a href=3D"https://unzqa-zgpm.maillist-manage.com/click/1114d90e87=
+cc8a82a/1114d90e87cc676b3" style=3D"text-decoration:underline;border:0px;" =
+target=3D"_blank" zcurl_name=3D"l_6">
+=09=09=09<img align=3D"left" alt=3D"https://stratus.campaign-image.com/imag=
+es/846508347/inkcanva_1246812000000049149.png" class=3D"zpImage" height=3D"=
+auto" hspace=3D"0" size=3D"F" src=3D"https://stratus.campaign-image.com/ima=
+ges/1246812000051689078_6_1728471892436_2.png" style=3D"width:126px;height:=
+autopx;max-width:360px !important;border:0px;text-align:left;" vspace=3D"0"=
+ width=3D"126">
+=09=09=09</a>
+=09=09=09</td></tr>
+=09=09=09</tbody></table>
+=09=09</div>
+            </div>
+            </td></tr></tbody></table>
+=09=09                    </div>=20
+=09=09    </td></tr></tbody></table>
+=09=09    <!--[if (gte mso 9)|(IE)]>
+                      </td>
+            <![endif]-->
+=09=09=09
+=09=09        <!--[if (gte mso 9)|(IE)]>
+=09=09=09=09=09=09<td style=3D"font-size:12px;font-family:Arial, Helvetica,=
+ sans-serif;border:0px;padding:0px 0px;" align=3D"left" width=3D" 74.0%" va=
+lign=3D"top">
+=09            <![endif]-->        =20
+=09=09=09=09  <table align=3D"left" cellpadding=3D"0" cellspacing=3D"0" cla=
+ss=3D"cols" style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:=
+12px;max-width:444.0px;width:100%;border:0px;padding:0px;border-collapse:co=
+llapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;fl=
+oat:left;" width=3D"100%">
+=09=09=09=09<tbody><tr>
+=09=09                <td class=3D"txtsize" style=3D"border-collapse:collap=
+se; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans=
+-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:0px;" valign=
+=3D"top">
+                                    <div class=3D"zpwrapper col-space" id=
+=3D"pos_1708593094534" style=3D"padding:0px;">
+
+          <div class=3D"zpelement-wrapper" id=3D"elm_1708593094535" style=
+=3D";word-wrap:break-word;overflow:hidden;padding-right:0px;background-colo=
+r:#ffffff;">
+=09    =09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-table-r=
+space:0pt;font-size:12px;padding:0px;border:0px;border-collapse:collapse; m=
+so-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-si=
+ze-adjust: 100%;-webkit-text-size-adjust: 100%;" width=3D"100%">
+=09  =09
+            <tbody><tr><td class=3D"paddingcomp" style=3D"border-collapse:c=
+ollapse; mso-table-lspace:0pt; mso-table-rspace:0pt;border:0px;padding:7px =
+15px;font-size:12pt;font-family:Arial,Helvetica;line-height:13pt;border-top=
+:0px none ;   border-bottom:0px none ;padding-top:17px;padding-bottom:9px;p=
+adding-right:15px;padding-left:5px;">
+             =09    =09=09<div componentbgcolor=3D"#ffffff" componentlinehe=
+ight=3D"13pt" componentpaddingbottom=3D"9px" componentpaddingleft=3D"5px" c=
+omponentpaddingright=3D"15px" componentpaddingtop=3D"17px" style=3D"backgro=
+und-color: rgb(255, 255, 255); line-height: 13pt;"><p style=3D"line-height:=
+1.7;font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;mar=
+gin: 0;text-align: left; line-height: 13pt; word-break: normal; overflow-wr=
+ap: normal;"><font color=3D"#000000" face=3D"Arial, Helvetica" style=3D"col=
+or: rgb(0, 0, 0); font-size: 12pt; line-height: 13pt;"><span style=3D"line-=
+height: 13pt;"></span></font></p><p style=3D"line-height:1.7;font-family:Ar=
+ial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;text-align:=
+ left; line-height: 13pt; word-break: normal; overflow-wrap: normal;"><font=
+ face=3D"Arial, Helvetica" style=3D"line-height: 13pt;"><font face=3D"Arial=
+, Helvetica" style=3D"line-height: 13pt;"><font style=3D"line-height: 13pt;=
+"><b style><font color=3D"#002650" style=3D"text-decoration: none; line-hei=
+ght: 13pt; font-size: 12pt;"><font color=3D"#002650" style=3D"color: rgb(0,=
+ 38, 80);"></font></font></b></font></font></font></p><span><p style=3D"lin=
+e-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px;margin: 0=
+;color: rgb(0, 38, 80); line-height: 13pt; text-align: left;"><font face=3D=
+"Arial, Helvetica" style=3D"font-size: 12pt;"><font style><font style><font=
+ style><b style><font color=3D"#002650" style=3D"color: rgb(0, 38, 80);"><a=
+ alt=3D"Mohammad Ghattas, PhD" href=3D"https://unzqa-zgpm.maillist-manage.c=
+om/click/1114d90e87cc8a82a/1114d90e87cc676b5" rel=3D"noopener noreferrer" s=
+tyle=3D"text-decoration:underline;color: rgb(0, 38, 80);" target=3D"_blank"=
+ title=3D"Mohammad Ghattas, PhD" zcurl_name=3D"l_7"><font color=3D"#002650"=
+ style=3D"color:#002650;">Moussa Ayyash, PhD</font></a></font></b></font></=
+font></font></font></p><p style=3D"font-family:Arial,verdana;font-size:12px=
+; color:#000000;padding:0px;margin: 0;line-height: 13pt; text-align: left;"=
+><font face=3D"Arial, Helvetica" style><font style><font style><font color=
+=3D"#002650" style=3D"font-size: 10pt;">Editor-in-Chief</font></font></font=
+></font></p><p style=3D"font-family:Arial,verdana;font-size:12px; color:#00=
+0000;padding:0px;margin: 0;line-height: 13pt; text-align: left;"><font face=
+=3D"Arial, Helvetica" style><font><font><font color=3D"#002650" style=3D"fo=
+nt-size: 10pt;">Department of Computing, Information, and Mathematical<br><=
+/font></font></font></font></p><p style=3D"font-family:Arial,verdana;font-s=
+ize:12px; color:#000000;padding:0px;margin: 0;line-height: 13pt; text-align=
+: left;"><font face=3D"Arial, Helvetica" style><font><font><font color=3D"#=
+002650" style=3D"font-size: 10pt;">Sciences and Technology<br></font></font=
+></font></font></p><p style=3D"font-family:Arial,verdana;font-size:12px; co=
+lor:#000000;padding:0px;margin: 0;line-height: 13pt; text-align: left;"><fo=
+nt face=3D"Arial, Helvetica" style><font style><font style><font color=3D"#=
+002650" style=3D"font-size: 10pt;">Chicago State University, USA</font></fo=
+nt></font></font></p></span><div><span><font color=3D"#002650" style=3D"fon=
+t-size: 8pt;"></font></span><p style=3D"line-height:1.7;font-family:Arial,v=
+erdana;font-size:12px; color:#000000;padding:0px;margin: 0;text-align: left=
+; line-height: 13pt; word-break: normal; overflow-wrap: normal;"><font face=
+=3D"Arial, Helvetica" style=3D"line-height: 13pt;"><font face=3D"Arial, Hel=
+vetica" style=3D"line-height: 13pt;"><font color=3D"#002650" style=3D"line-=
+height: 13pt; font-size: 10pt;"><span style=3D"line-height: 13pt;"><span st=
+yle=3D"line-height: 13pt;"><span style=3D"line-height: 13pt;"><span style=
+=3D"line-height: 13pt;"></span></span></span></span></font></font></font></=
+p><p style=3D"font-family:Arial,verdana;font-size:12px; color:#000000;paddi=
+ng:0px;margin: 0;line-height: 13pt; word-break: normal; overflow-wrap: norm=
+al;"></p></div></div>
+=09=09=09</td></tr>
+=09=09</tbody></table>
+       =09  </div>
+=09=09                    </div>=20
+=09=09    </td></tr></tbody></table>
+=09=09    <!--[if (gte mso 9)|(IE)]>
+                      </td>
+            <![endif]-->
+=09=09 <!--[if (gte mso 9)|(IE)]>
+                </tr></tbody></table>
+            <![endif]-->
+=09=09</td>
+=09    </tr>
+=09    </tbody></table>
+            </div></div>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1716884008699" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1716884008=
+699" style=3D";word-wrap:break-word;overflow:hidden;background-color:#eeeee=
+e;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:5px;" width=3D"1=
+00%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:5px;border-top:none =
+none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1709636104713" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+=09=09=09
+=09=09 =09       =20
+=09=09           =20
+=09=09 =20
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09<table bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" style=3D"=
+ mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border:0px;borde=
+r-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;border:none=
+;" width=3D"100%">
+        <tbody><tr><td class=3D"paddingcomp" style=3D"border-collapse:colla=
+pse; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, san=
+s-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding:7px 15px;bo=
+rder-top:none none none;border-bottom:none none none;padding-top:20px;paddi=
+ng-bottom:20px;padding-right:15px;padding-left:15px;">
+        <div class=3D"zpelement-wrapper buttonElem" id=3D"elm_1709636104713=
+" style=3D"overflow:hidden;word-wrap:break-word;">
+=09    <div class=3D"zpAlignPos" style=3D"text-align:center;">
+                <table align=3D"center" cellpadding=3D"0" cellspacing=3D"0"=
+ style=3D" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border=
+:none;padding:0px;border:0px;margin:0px auto;border-collapse:separate; mso-=
+table-lspace:0pt; mso-table-rspace:0pt;">
+                <tbody><tr>
+                   <td align=3D"center" class=3D"txtsize" style=3D"border-c=
+ollapse:collapse; mso-table-lspace:0pt; font-size:12px; mso-table-rspace:0p=
+t;font-size:12px;border:0px;padding:0px;color:#ffffff;font-family:Arial;fon=
+t-weight:bold;text-align:center;border-radius:0px;text-align:center;cursor:=
+pointer;">
+                         <!--[if mso]>
+=09=09=09=09=09          <v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:=
+vml" xmlns:w=3D"urn:schemas-microsoft-com:office:office" href=3D"https://un=
+zqa-zgpm.maillist-manage.com/click/1114d90e87cc8a82a/1114d90e87cc676b7" sty=
+le=3D"border-radius:0px;height:40px;v-text-anchor:middle;width:220px;" arcs=
+ize=3D"0%" strokecolor=3D"#ffffff" strokeweight =3D"0px" fillcolor=3D"#e306=
+13">
+=09=09=09=09=09          <v:stroke dashstyle=3D"solid" />
+=09=09=09=09=09            <w:anchorlock/>
+=09=09=09=09=09            <center style=3D"direction:ltr;color:#ffffff;fon=
+t-family:Arial;font-size:12pt;font-weight:bold;">Contact Us</center>
+=09=09=09=09=09          </v:roundrect>
+        =09=09=09=09<![endif]-->
+                        <a align=3D"center" href=3D"https://unzqa-zgpm.mail=
+list-manage.com/click/1114d90e87cc8a82a/1114d90e87cc676b7" style=3D"padding=
+:0px 0px;background-color:#e30613;width:220px;height:40px;font-size:12pt;di=
+rection:ltr;font-family:Arial;color:#ffffff;cursor:pointer;text-decoration:=
+none;border-radius:0px;border:0px solid #ffffff;border-collapse:separate;di=
+splay:table;mso-hide:all;text-align:center;" target=3D"_blank" zcurl_name=
+=3D"l_8">
+=09=09=09=09=09=09=09<font style=3D"color:#ffffff;display:table-cell;vertic=
+al-align:middle;">
+                     =09=09   Contact Us
+=09=09=09=09=09=09=09</font>
+                        </a>
+                    </td>
+                </tr>
+                </tbody></table>
+            </div>
+=09</div>
+=09</td></tr></tbody></table>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1709644564737" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1709644564=
+737" style=3D";word-wrap:break-word;overflow:hidden;background-color:#eeeee=
+e;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:5px;" width=3D"1=
+00%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:5px;border-top:none =
+none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1614671534753" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+=09                <div class=3D"zpelement-wrapper wdgts" id=3D"elm_1614671=
+534753" style=3D"overflow:hidden;word-wrap:break-word;">
+=09=09=09=09=09=09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso=
+-table-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-tabl=
+e-lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-=
+text-size-adjust: 100%;-webkit-text-size-adjust: 100%;  background-color:#f=
+fffff;" width=3D"100%">
+=09=09=09=09=09=09=09<tbody><tr><td style=3D"border-collapse:collapse; mso-=
+table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-rspace=
+:0pt;padding:7px 15px;border:0px;font-size:5px;border-top:0px none ;border-=
+bottom:0px none ;padding-top:30px;padding-bottom:7px;padding-right:15px;pad=
+ding-left:15px;">
+=09=09=09=09=09=09=09=09<table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" componentpaddingbottom=3D"7px" componentpaddingleft=
+=3D"15px" componentpaddingright=3D"15px" componentpaddingtop=3D"30px" style=
+=3D"border-collapse:collapse;border-collapse:collapse; mso-table-lspace:0pt=
+; mso-table-rspace:0pt;font-size:12px;min-width: 100%;border: none;" width=
+=3D"100%"><tbody><tr><td align=3D"center" style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-s=
+erif; mso-table-rspace:0pt;font-size:12px;border:0px;padding: 0px; margin: =
+0px; border: 0px solid;" valign=3D"top"> <table align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" componentbgcolor=3D"#ffffff" icontex=
+t=3D"true" index=3D"5" name=3D"zcsclwdgts_alnmnt" style=3D" mso-table-lspac=
+e:0pt; mso-table-rspace:0pt;font-size:12px;border-collapse: collapse;border=
+: none;margin:auto;"><tbody><tr><td align=3D"left" style=3D"border-collapse=
+:collapse; mso-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetic=
+a, sans-serif; mso-table-rspace:0pt;font-size:12px;border:0px;padding: 0px;=
+ margin: 0px; border: 0px solid;" valign=3D"top"> <table align=3D"center" b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" name=3D"zcsclwdgtscontainer=
+" style=3D"border-collapse:collapse;border-collapse:collapse; mso-table-lsp=
+ace:0pt; mso-table-rspace:0pt;font-size:12px;border: none;"><tbody><tr><td =
+align=3D"left" style=3D"border-collapse:collapse; mso-table-lspace:0pt; fon=
+t-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;=
+font-size:12px;border:none;padding:0px;margin:0px;" valign=3D"top"><table a=
+lign=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D" ms=
+o-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border-collapse: co=
+llapse;border: none;"><tbody><tr><td style=3D"border-collapse:collapse; mso=
+-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif;=
+ mso-table-rspace:0pt;font-size:12px;padding-right: 9px;padding-bottom: 9px=
+;border:none;padding: 0px;margin: 0px;" valign=3D"top"> <table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D" mso-table-lspace:0pt; mso-ta=
+ble-rspace:0pt;font-size:12px;border-collapse: separate;border: none;"><tbo=
+dy><tr><td align=3D"left" style=3D"border-collapse:collapse; mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;padding:7px;padding-top: 0px;padding-right: 9px;p=
+adding-bottom: 0px;padding-left: 9px;border:none;" valign=3D"middle"> <tabl=
+e align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"=
+ mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border-collapse:=
+ collapse;border: none;" width><tbody><tr><td align=3D"center" name=3D"sclw=
+dgtimges" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font-siz=
+e:12px;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-=
+size:12px;border: none;padding: 0px;margin: 0px;padding-bottom: 6px;" valig=
+n=3D"middle"> <a href=3D"https://unzqa-zgpm.maillist-manage.com/click/1114d=
+90e87cc8a82a/1114d90e87cc676b9" style=3D"text-decoration:underline;display:=
+ block;font-size: 1px;" target=3D"_blank" zcurl_name=3D"l_9"><img alt heigh=
+t=3D"35" src=3D"https://stratus.campaign-image.com/images/12468120000516890=
+78_1_1728471892225_zcsclwgtfb5.png" style=3D"border: 0px; margin: 0px; outl=
+ine: none; text-decoration: none; width: 25px; height: 25px;" vspace=3D"10"=
+ width=3D"35"></a> </td></tr><tr><td align=3D"center" name=3D"sclwdgtcaptns=
+" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font-size:12px;f=
+ont-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-size:12p=
+x;border:none;padding: 0px;margin: 0px;" valign=3D"middle"> </td></tr></tbo=
+dy></table></td></tr></tbody></table></td></tr></tbody></table></td><td ali=
+gn=3D"left" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font-s=
+ize:12px;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;fon=
+t-size:12px;border:none;padding:0px;margin:0px;" valign=3D"top"><table alig=
+n=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D" mso-t=
+able-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border-collapse: colla=
+pse;border: none;"><tbody><tr><td style=3D"border-collapse:collapse; mso-ta=
+ble-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; ms=
+o-table-rspace:0pt;font-size:12px;padding-right: 9px;padding-bottom: 9px;bo=
+rder:none;padding: 0px;margin: 0px;" valign=3D"top"> <table border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" style=3D" mso-table-lspace:0pt; mso-table=
+-rspace:0pt;font-size:12px;border-collapse: separate;border: none;"><tbody>=
+<tr><td align=3D"left" style=3D"border-collapse:collapse; mso-table-lspace:=
+0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-rsp=
+ace:0pt;font-size:12px;padding:7px;padding-top: 0px;padding-right: 9px;padd=
+ing-bottom: 0px;padding-left: 9px;border:none;" valign=3D"middle"> <table a=
+lign=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D" ms=
+o-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border-collapse: co=
+llapse;border: none;" width><tbody><tr><td align=3D"center" name=3D"sclwdgt=
+imges" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font-size:1=
+2px;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-siz=
+e:12px;border: none;padding: 0px;margin: 0px;padding-bottom: 6px;" valign=
+=3D"middle"> <a href=3D"https://unzqa-zgpm.maillist-manage.com/click/1114d9=
+0e87cc8a82a/1114d90e87cc676bb" style=3D"text-decoration:underline;display: =
+block;font-size: 1px;" target=3D"_blank" zcurl_name=3D"l_10"><img alt heigh=
+t=3D"35" src=3D"https://stratus.campaign-image.com/images/12468120000516890=
+78_2_1728471892267_zcsclwgtinsta5.png" style=3D"border: 0px; margin: 0px; o=
+utline: none; text-decoration: none; width: 25px; height: 25px;" vspace=3D"=
+10" width=3D"35"></a> </td></tr><tr><td align=3D"center" name=3D"sclwdgtcap=
+tns" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font-size:12p=
+x;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-size:=
+12px;border:none;padding: 0px;margin: 0px;" valign=3D"middle"> </td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td><td =
+align=3D"left" style=3D"border-collapse:collapse; mso-table-lspace:0pt; fon=
+t-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;=
+font-size:12px;border:none;padding:0px;margin:0px;" valign=3D"top"><table a=
+lign=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D" ms=
+o-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border-collapse: co=
+llapse;border: none;"><tbody><tr><td style=3D"border-collapse:collapse; mso=
+-table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif;=
+ mso-table-rspace:0pt;font-size:12px;padding-right: 9px;padding-bottom: 9px=
+;border:none;padding: 0px;margin: 0px;" valign=3D"top"> <table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D" mso-table-lspace:0pt; mso-ta=
+ble-rspace:0pt;font-size:12px;border-collapse: separate;border: none;"><tbo=
+dy><tr><td align=3D"left" style=3D"border-collapse:collapse; mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;padding:7px;padding-top: 0px;padding-right: 9px;p=
+adding-bottom: 0px;padding-left: 9px;border:none;" valign=3D"middle"> <tabl=
+e align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"=
+ mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border-collapse:=
+ collapse;border: none;" width><tbody><tr><td align=3D"center" name=3D"sclw=
+dgtimges" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font-siz=
+e:12px;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-=
+size:12px;border: none;padding: 0px;margin: 0px;padding-bottom: 6px;" valig=
+n=3D"middle"> <a href=3D"https://unzqa-zgpm.maillist-manage.com/click/1114d=
+90e87cc8a82a/1114d90e87cc676bd" style=3D"text-decoration:underline;display:=
+ block;font-size: 1px;" target=3D"_blank" zcurl_name=3D"l_11"><img alt heig=
+ht=3D"35" src=3D"https://stratus.campaign-image.com/images/1246812000051689=
+078_3_1728471892308_zcsclwgttwt5.png" style=3D"border: 0px; margin: 0px; ou=
+tline: none; text-decoration: none; width: 25px; height: 25px;" vspace=3D"1=
+0" width=3D"35"></a> </td></tr><tr><td align=3D"center" name=3D"sclwdgtcapt=
+ns" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font-size:12px=
+;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-size:1=
+2px;border:none;padding: 0px;margin: 0px;" valign=3D"middle"> </td></tr></t=
+body></table></td></tr></tbody></table></td></tr></tbody></table></td><td a=
+lign=3D"left" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font=
+-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;f=
+ont-size:12px;border:none;padding:0px;margin:0px;" valign=3D"top"><table al=
+ign=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D" mso=
+-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border-collapse: col=
+lapse;border: none;"><tbody><tr><td style=3D"border-collapse:collapse; mso-=
+table-lspace:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; =
+mso-table-rspace:0pt;font-size:12px;padding-right: 9px;padding-bottom: 9px;=
+border:none;padding: 0px;margin: 0px;" valign=3D"top"> <table border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" style=3D" mso-table-lspace:0pt; mso-tab=
+le-rspace:0pt;font-size:12px;border-collapse: separate;border: none;"><tbod=
+y><tr><td align=3D"left" style=3D"border-collapse:collapse; mso-table-lspac=
+e:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-r=
+space:0pt;font-size:12px;padding:7px;padding-top: 0px;padding-right: 9px;pa=
+dding-bottom: 0px;padding-left: 9px;border:none;" valign=3D"middle"> <table=
+ align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D" =
+mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border-collapse: =
+collapse;border: none;" width><tbody><tr><td align=3D"center" name=3D"sclwd=
+gtimges" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font-size=
+:12px;font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-s=
+ize:12px;border: none;padding: 0px;margin: 0px;padding-bottom: 6px;" valign=
+=3D"middle"> <a href=3D"https://unzqa-zgpm.maillist-manage.com/click/1114d9=
+0e87cc8a82a/1114d90e87cc676bf" style=3D"text-decoration:underline;display: =
+block;font-size: 1px;" target=3D"_blank" zcurl_name=3D"l_12"><img alt heigh=
+t=3D"35" src=3D"https://stratus.campaign-image.com/images/12468120000516890=
+78_4_1728471892345_zcsclwgtlin5.png" style=3D"border: 0px; margin: 0px; out=
+line: none; text-decoration: none; width: 25px; height: 25px;" vspace=3D"10=
+" width=3D"35"></a> </td></tr><tr><td align=3D"center" name=3D"sclwdgtcaptn=
+s" style=3D"border-collapse:collapse; mso-table-lspace:0pt; font-size:12px;=
+font-family:Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-size:12=
+px;border:none;padding: 0px;margin: 0px;" valign=3D"middle"> </td></tr></tb=
+ody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr><=
+/tbody></table></td></tr></tbody></table></td></tr></tbody></table>=09
+=09=09=09=09=09=09=09</td></tr>
+=09=09=09            </tbody></table>=09
+=09=09            </div>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1615274855217" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+          <div class=3D"zpelement-wrapper" id=3D"elm_1615274855217" style=
+=3D";word-wrap:break-word;overflow:hidden;padding-right:0px;background-colo=
+r:#ffffff;">
+=09    =09<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-table-r=
+space:0pt;font-size:12px;padding:0px;border:0px;border-collapse:collapse; m=
+so-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-si=
+ze-adjust: 100%;-webkit-text-size-adjust: 100%;" width=3D"100%">
+=09  =09
+            <tbody><tr><td class=3D"paddingcomp" style=3D"border-collapse:c=
+ollapse; mso-table-lspace:0pt; mso-table-rspace:0pt;border:0px;padding:7px =
+15px;font-size:12pt;font-family:Arial,Helvetica;line-height:21pt;border-top=
+:0px none ;   border-bottom:0px none ;padding-top:7px;padding-bottom:7px;pa=
+dding-right:100px;padding-left:100px;">
+             =09    =09=09<div componentbgcolor=3D"#ffffff" componentlinehe=
+ight=3D"21pt" componentpaddingbottom=3D"7px" componentpaddingleft=3D"100px"=
+ componentpaddingright=3D"100px" componentpaddingtop=3D"7px" style=3D"backg=
+round-color: rgb(255, 255, 255);"><p align=3D"center" style=3D"line-height:=
+1.7;font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;mar=
+gin: 0;text-align: center; line-height: 21pt;"><font color=3D"#4e4e4e" face=
+=3D"Arial, Helvetica" style=3D"font-size: 10pt; line-height: 21pt;"><span><=
+a alt=3D"Scifiniti Publishing" href=3D"https://unzqa-zgpm.maillist-manage.c=
+om/click/1114d90e87cc8a82a/1114d90e87cc676c1" rel=3D"noopener noreferrer" s=
+tyle=3D"text-decoration:underline;color: rgb(78, 78, 78);" target=3D"_blank=
+" title=3D"Scifiniti Publishing" zcurl_name=3D"l_13"><font color=3D"#4e4e4e=
+" style=3D"color:#4e4e4e;">Scifiniti Publishing</font></a></span></font></p=
+><p align=3D"center" style=3D"line-height:1.7;font-family:Arial,verdana;fon=
+t-size:12px; color:#000000;padding:0px;margin: 0;text-align: center; line-h=
+eight: 21pt;"><font color=3D"#4e4e4e" face=3D"Arial, Helvetica" style=3D"fo=
+nt-size: 10pt; line-height: 21pt;"><span style=3D"line-height: 21pt;"><span=
+ style=3D"line-height: 21pt;">&nbsp;Want to change how you receive these em=
+ails?</span><br></span></font></p><p align=3D"center" style=3D"line-height:=
+1.7;font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;mar=
+gin: 0;text-align: center; line-height: 21pt;"><font color=3D"#4e4e4e" face=
+=3D"Arial, Helvetica" style=3D"font-size: 10pt; line-height: 21pt;"><span s=
+tyle=3D"line-height: 21pt;">You can <a alt=3D"Unsubscribe" href=3D"https://=
+unzqa-zgpm.maillist-manage.com/ua/optout?od=3D3z14474af733cb634ed9842de4c98=
+393667661db6d25e842db5a09f42070895356&rd=3D1114d90e87cc8a82a&sd=3D1114d90e8=
+7cc55070&n=3D11699e4c35e78e5" rel=3D"noopener noreferrer" style=3D"text-dec=
+oration:underline;color: rgb(78, 78, 78);" target=3D"_blank" title=3D"Unsub=
+scribe" zcurl_name=3D"l_14"><font color=3D"#4e4e4e" style=3D"color: rgb(78,=
+ 78, 78); line-height: 21pt;">Unsubscribe</font></a> or <a alt=3D"Update yo=
+ur preferences" href=3D"https://unzqa-zgpm.maillist-manage.com/click/1114d9=
+0e87cc8a82a/1114d90e87cc676c3" rel=3D"noopener noreferrer" style=3D"text-de=
+coration:underline;color: rgb(78, 78, 78);" target=3D"_blank" title=3D"Upda=
+te your preferences" zcurl_name=3D"l_15"><font color=3D"#4e4e4e" style=3D"c=
+olor: rgb(78, 78, 78); line-height: 21pt;">Update your preferences</font></=
+a><br></span></font></p><p align=3D"center" style=3D"line-height:1.7;font-f=
+amily:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;tex=
+t-align: center; line-height: 21pt;"><font face=3D"Arial, Helvetica" style=
+=3D"line-height: 21pt;"><font color=3D"#4e4e4e" style=3D"font-size: 10pt; l=
+ine-height: 21pt;"></font><br></font></p></div>
+=09=09=09</td></tr>
+=09=09</tbody></table>
+       =09  </div>
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1589865088120" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1589865088=
+120" style=3D";word-wrap:break-word;overflow:hidden;background-color:#eeeee=
+e;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:10px;" width=3D"=
+100%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:10px;border-top:none=
+ none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+<tr><td class=3D"txtsize" id=3D"elm_1709717226169" style=3D" mso-table-lspa=
+ce:0pt; font-size:12px;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;font-size:12px;border:0px;padding:0px 0px;border-collapse:collap=
+se;" valign=3D"top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=09=20
+
+=09          <div class=3D"zpelement-wrapper spacebar" id=3D"elm_1709717226=
+169" style=3D";word-wrap:break-word;overflow:hidden;background-color:#eeeee=
+e;">
+=09=09=09=09=09
+=09=09=09=09=09 <table bgcolor=3D"#eeeeee" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"zpAlignPos" style=3D" mso-table-lspace:0pt; mso-t=
+able-rspace:0pt;padding:0px;border:0px;border-collapse:collapse; mso-table-=
+lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-te=
+xt-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:5px;" width=3D"1=
+00%">
+
+=09                        <tbody><tr><td style=3D"border-collapse:collapse=
+; mso-table-lspace:0pt;font-family:Arial, Helvetica, sans-serif; mso-table-=
+rspace:0pt;padding:0px;border:0px;font-size:5px;height:5px;border-top:none =
+none none;border-bottom:none none none;">
+
+=09                        &nbsp;&nbsp;&nbsp;
+
+=09                        </td></tr>
+
+=09                </tbody></table>
+
+=09          </div>
+
+</td></tr>
+    </tbody></table>
+</div>
+
+=09=09=09=09=09</td>=20
+=09=09=09=09=09</tr>=20
+=09=09=09=09=09</tbody></table>
+=09=09=09=09</td>=20
+=09=09=09=09<td style=3D" mso-table-lspace:0pt; font-size:12px;font-family:=
+Arial, Helvetica, sans-serif; mso-table-rspace:0pt;font-size:12px;border:0p=
+x;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rsp=
+ace:0pt;">&nbsp;</td>
+=09=09=09</tr>=20
+=09=09</tbody></table>=20
+</div>
+</center>=20
+<img style=3D'visibility:hidden' src=3D"https://unzqa-zgpm.maillist-manage.=
+com/click/1114d90e87cc8a82a/open.gif" alt=3D"" height=3D"1" width=3D"1"/><a=
+ style=3D'visibility:hidden' href=3D"https://unzqa-zgpm.maillist-manage.com=
+/click/1114d90e87cc8a82a/1114d90e87cc67676" alt=3D"" height=3D"1" width=3D"=
+1"/></body></html>
+------=_Part_495704_244308218.1728479266033--

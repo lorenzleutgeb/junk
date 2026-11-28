@@ -1,0 +1,2030 @@
+Return-Path: <ijaems@gmail.com>
+Delivered-To: lorenz
+Received: from zak ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id MD9+KyH7amq8HA8AQ6f/oA:P1
+	(envelope-from <ijaems@gmail.com>)
+	for <lorenz>; Thu, 30 Jul 2026 09:20:01 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id MD9+KyH7amq8HA8AQ6f/oA
+	(envelope-from <ijaems@gmail.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Thu, 30 Jul 2026 09:20:01 +0200
+Received: from mail-pl1-f178.google.com ([209.85.214.178]:55726)
+	by juno.mpi-klsb.mpg.de (envelope-from <ijaems@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1wpL3e-0000000FBW0-04TY
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 30 Jul 2026 09:20:01 +0200
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2cab973140bso24749415ad.3
+        for <lorenz@mpi-inf.mpg.de>; Thu, 30 Jul 2026 00:19:57 -0700 (PDT)
+X-Notes-Item: [GG]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  R_SPF_ALLOW  ARC_ALLOW  ASN  MISSING_XM_UA  MPI_FROM_GMAIL_MAILRU  DKIM_TRACE  DMARC_POLICY_ALLOW  RCVD_TLS_LAST  R_DKIM_ALLOW  RWL_MAILSPIKE_GOOD  FREEMAIL_TO  MIME_TRACE  RCPT_COUNT_TWELVE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  BAYES_SPAM                              
+    [/] RCVD_IN_DNSWL_NONE DKIM_SIGNED ARC_VALID DKIM_VALID DKIM_VALID_EF DKIM_VALID_AU ARC_SIGNED BAYES_00 DEAR_SOMETHING FREEMAIL_FROM RCVD_IN_MSPIKE_H3 HTML_MESSAGE RCVD_IN_MSPIKE_WL URIBL_CSS_A ;
+    name=$DNSBLSite
+ARC-Seal: i=1; a=rsa-sha256; t=1785395996; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ETgwqKjo6ipBPJlx6eemy/4XQBfI8hiYJcylN1DDy1EoiOUNnvcfUCk0akfgz4vHUL
+         VufExqxDsid/QZskAbNZ7Txw6nXQ1HurAbsF7DnMTybx3ZJN3rYWaAR92L7v9MBp9m3o
+         GXw/H0dDdVwmpRpo9A6/dEcImWCiA0bwZ4b1LpFwnAdlAxYCStlHYT07KRYdG1OwW+sf
+         fyTDYhl17z+E3fIZudebG0+yyX5I1TUsnOrYISiSaT7NxUY94dGGqNgWn604FlgOC2gw
+         j7PpCGfdaKVJiUNo8r8KjX7QZxzreMOh7iNHG8YKkoLU+pnOuPzfO2R796WRYyb2zJTP
+         uCMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=gpP+2VTkvdbt95xyZoHdlbX5uF06rTRhjg7xw9u4DKg=;
+        fh=6pb+64dXstFoAEddtgHD4aSRaHC2TpSgr5zaY4FDM4s=;
+        b=jfOYe21sv49V33gXVXU7g4+Y61Ruec6eMMABYkxjgkdZjCRUnuazp77iGzZY9Js42c
+         RtrZFU7UAgn45NJDKDaanoTscwky7Farlm9XJvstLel8ZooCQQvkHGqUPdFZbMCNiOnm
+         1qetxh/xzgKtI0htVNVXZXN0/vDIMNUdhKnkR9x0GezrxlfZzixGR2Bpsqkebk/wi96p
+         h6loLAP7cpNbFT/2j/UtAtGN3c9cxwW6xwCWxGZ1rNgJ9Pi4HQ1rT8iAjX1OOAp0DkwT
+         CeCN1t3jq/kKORg6IMCKbNe6HJbF1TQJ9qjf8L5bks6jQ6KcyBTDl88igLtGduUHZ2Kh
+         IsrA==;
+        darn=mpi-inf.mpg.de
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1785395996; x=1786000796; darn=mpi-inf.mpg.de;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gpP+2VTkvdbt95xyZoHdlbX5uF06rTRhjg7xw9u4DKg=;
+        b=gg9OtqkK7Aa6CXVIYApk7ydi4f7d02DLQ0IA6LAoR1vSRKdQeSxDYHarh+A+M+hxxt
+         YG6TLR3Il/QALFKe1PbAbxOOk4xuRXc16qvkZqmWnlaN7bTLf0sTEiSAQSojW+kkMG3Q
+         YwltGGYG0D/edPazelx86Z8FiMxXAf6/17zCucQQoi7QDMNHsrP/aYDYOr1h5rdDT6GJ
+         PFb1Xd8qZvjGoeN5qzLMO20SqN74GWxJL+dvwgBtLeUrduZC/r6oCuXlMvpN69BqyXyk
+         4XWmR+c/2wUMZL7fUUxtGrZzw7tvXnnWlUw7XYVLLk79pYb1AGSuSbjPOAbcs2bMpR4Y
+         Jn1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1785395996; x=1786000796;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gpP+2VTkvdbt95xyZoHdlbX5uF06rTRhjg7xw9u4DKg=;
+        b=iOHd2K7NbAw+z/VBM9izW0KS1tJX8j083tZ2Vpbdo0I3zgC2pgjG/oL5zJHzTqNSHL
+         q8GSTSH/x1rCSHLUQDeCJmHTeFKbqsIHNKoXiQL3U2ob651hbEslxwwYTVuodm8tYQzy
+         oLBA4mbE9u6B7LhEF3P8yRidBYXHVcta4cpLEwHr3Xwfa5SAkD3EwWjAS7HK/F6fp1Cz
+         EymJ7+bKKr0gk6X/Xpd+pzWhuXxkTPyM07UOTzTOTefYmbdHckFNiwIspEXcJOAdSVgG
+         ctoEUlAUDWZc+IlbtOZ2lFsHnQWABRIz3td8Evq85/jB3JRrVEeLD+xgCoEn9RRK7CVy
+         FKHA==
+X-Forwarded-Encrypted: i=1; AHgh+Rqt88ePKD6CW6JKYtIARvfCxwZi6HIg3jiP5FJc9oMyeyZ8IHG21aqbBJTD/HrHsE6uu8n75Mw=@mpi-inf.mpg.de
+X-Gm-Message-State: AOJu0YxJr8FLX//xc/vDlxKzEbqbj/cEM17xEcmneJgE4XEOub8C8/KL
+	3K3o27uDEgihA5LWah9hdleBn2HgFzJ9IvumqCKq+ICHgC6hCIu7D9ov/ZGmcI+r9uwHrmX771x
+	vpyjlWLZgHbp7Zq6AbZnJD3CdO0SAtQo=
+X-Gm-Gg: AR+sD11z64vlU2F7oONjIJNdss1CBzXfDGx7QVOGgZVuUgb1hTNnJm8p/lNBkAj9riM
+	IF8ylOQ6dPljPe8Ls5ceCbmvQ8BORlCcwxfkNlzT+JlYSRwQzx1/+OfnhZxomdYc2TvpqZ9I2jc
+	IHEXgO8NC0LBFkOuio/RqnpOcsJAikxUhIxg9v2Pnmpotyjgj5Y78oVlYxHR3KjQPrH6LKS1arr
+	82UKe2+bcQDmUyE6ojdv7Yu9wm2+gMDEYQQ8LPM0ax8RTmP1TeGl9SteuxhbveXuCl520nlYLOz
+	T8zJVpaFULySZwBwPNCociTTmnEHLOsgg6Od77d1uPKaQr92jiesUbSVgKKL8z2fj+cVljJMO5n
+	B7O0nteQr+Ho6uWYq4l2Ufq1wHb2ByvgEQjsTIO0GOjSPFqCIG65sIVoXXYT7Syv9Qr+hGWxqKN
+	6CNT7ZErweAnbcv6mJ
+X-Received: by 2002:a17:902:cecc:b0:2c9:e69f:8b0f with SMTP id
+ d9443c01a7336-2d035bcd365mr14627305ad.17.1785395996394; Thu, 30 Jul 2026
+ 00:19:56 -0700 (PDT)
+MIME-Version: 1.0
+References: <CAB13j8AqzTdNYPr1SjnxBDvZ2Y7BcrMT4HkOW0Q3-+Uc=b0K8A@mail.gmail.com>
+ <CAB13j8D9p1pdOJkZpaqdc2vwJ=CmTjYhOr0-p022Wv=VAX1mKw@mail.gmail.com>
+ <CAB13j8AoxD_nU5ECMdG_MVYJ1i4aU7VSBdawrNwHQvOYzpWpAw@mail.gmail.com>
+ <CAB13j8BPAPYuY9-XBCsJDYK=bvPN-nmS7WC0WxPX7mGPrF3G8w@mail.gmail.com>
+ <CAB13j8Cnd9oxBYWdBz5w=9sbSViP5EmLjxcnstzWYjq2s=RaDQ@mail.gmail.com>
+ <CAB13j8AwwufkR-bYB4pyEOcUdnrZM9=kcTtKh3-Lv8qGssCVVQ@mail.gmail.com>
+ <CAB13j8Dyd+aq72NkROyj5RCKWoD9uZdkrJ5KRVHrJtqx0y92pw@mail.gmail.com>
+ <CAB13j8DOwHYEpkUOvU61KZBCBeOo8kiZBzGLeC+cDa+APprdNA@mail.gmail.com>
+ <CAB13j8AqDRaX1Bew7RxV+eTbUyKZpEZXf4UXqzt83Aa7SR13UQ@mail.gmail.com>
+ <CAB13j8DkGHwUP2Aa2+yxBeYk0tddYDY9hO7HzDC31=1sTz1f+w@mail.gmail.com>
+ <CAB13j8DLFWsTmNd45-yJzEXe16aSv-yDZVXWdnpsLgnBLgXj+Q@mail.gmail.com>
+ <CAB13j8ASkYTBRMPL1FDKwWFsE+GW2KzU8CaXNW0WMXXhwk-ocg@mail.gmail.com>
+ <CAB13j8D7vVLyp19Cc0n5w26ASOcmxkUvYja3OHtxR57gU1pmhQ@mail.gmail.com>
+ <CAB13j8AQQFHrJKjMRZdV6AU17dVCytF0sagr-xsy5r8kqRkZbw@mail.gmail.com>
+ <CAB13j8B2DoBXmeLdf06=cSs72NzJqJ-mk3=AxOjhsS99LScRaQ@mail.gmail.com>
+ <CAB13j8Aoh8mZnubMvZ-7ur4j_tqLiS-5TN2EFdhN_-oDCctTxQ@mail.gmail.com>
+ <CAB13j8A+kOzWRGaWQgL3gDfOjaKLbdUHDbT7NRfGWpiaa6E_Hw@mail.gmail.com>
+ <CAB13j8AaqvQr8sAwbviAUWV56JYwhUuc+TDAYNRWq7Su5vbN7g@mail.gmail.com>
+ <CAB13j8AHZWAympHpEpNimmT8vdXo3op3BhkEPE4NoWPNVBWAjw@mail.gmail.com>
+ <CAB13j8Dn9CNnU9+1XDCKudipZx5BAeg1rUzA4fXqSpixvLyT-Q@mail.gmail.com>
+ <CAB13j8CfnenRX5FiN_es42_ArBefG3gbg8FPwC-ox633mwhEYg@mail.gmail.com>
+ <CAB13j8Cf8Oy6rgO8_emGGuc_k7COhMrNDH7sw==ud+36Qib-nw@mail.gmail.com>
+ <CAB13j8AtWXfHOpAqQw_6Ky9ihCQqFuMOiG8v1spjimZDBR33ug@mail.gmail.com>
+ <CAB13j8ARZVv8-yH3EZ_GMVJZKasRxLbXduzQ5hND1YVDsqm2VA@mail.gmail.com>
+ <CAB13j8Bkm4y8rJXzCUO+_+YR=0Wt0=KaKQ1S5xxRbdzuTyp8LQ@mail.gmail.com>
+ <CAB13j8Ajk8t9k0GvOzijbPXk82d0GWQakY5XMhHiD3MdrULzZg@mail.gmail.com>
+ <CAB13j8COoNp5ci2x48CXsCU8L3ZkqGCT-JP6ThT19T3Y0NWLFw@mail.gmail.com>
+ <CAB13j8DCrb7P-UboZmEmsEUbr=5FVKWXx9Hbri_kNA3_+-emMQ@mail.gmail.com>
+ <CAB13j8BWterU8tsf1tYHfeeG3+xiHgQcukZukpz4_MQtwSmKhw@mail.gmail.com>
+ <CAB13j8AEDQxQi9-4xNZqu0Vfe13WXTU=moeJc2TzgGAQ=RH36A@mail.gmail.com>
+ <CAB13j8BhqERSifkERZ3e+X_=nJFhSbPDFMsuMWO5bsri7SJfDA@mail.gmail.com>
+ <CAB13j8DOW0PY+TvXDEZXSxzzJfCJH00e7VH4_DnWS-a6V4zoSw@mail.gmail.com>
+ <CAB13j8D83--10zf5QAB+a3pk-1W6tvk3wainQgmD3OdmjTFtiw@mail.gmail.com>
+ <CAB13j8DMX+=soRnCdkg8ieCoaAS6VO9=U1G+GGGerNucUbp14A@mail.gmail.com>
+ <CAB13j8DXr+6aXb_-7Sjv86bjQYqzfCB4kSp1GY-1hDj1n1C=1Q@mail.gmail.com>
+ <CAB13j8CX4NBNKQOBFS_r5i-CV8eNX15yKKLy8wGzk-b+J47jLw@mail.gmail.com>
+ <CAB13j8C15D7Ap9Fdi-joym+tAJEARYzgUqELBbHWtkh5Hkp+9w@mail.gmail.com>
+ <CAB13j8BqCQJ_SLMn7575WqfWbuw+jRNS=jqwmrWLwGzmOZtnCw@mail.gmail.com>
+ <CAB13j8D61PWzXR2+UFy913cbigvX7o-E9Cjo0mhkV=gSbGiu7w@mail.gmail.com>
+ <CAB13j8D8crND_ODj2UQ-Fte-iXBBE+bz=VsrQza+X_F_XkPi2A@mail.gmail.com>
+ <CAB13j8CLVEOFfq71=jdvpw4mOVeKEkhV37s7DN2gNH3imvqHkg@mail.gmail.com>
+ <CAB13j8DLA2sQrjsE3=EUTABNdLs=dtPVEEy9-=KOKHAtUQwvWg@mail.gmail.com>
+ <CAB13j8AunXgB0gTyKXFTTcDg5ZyJHcYLdCzna5qQfEMx8FKOnQ@mail.gmail.com>
+ <CAB13j8Bj7oTigx7CAkMHGCQwTByd5CgcSkci4TNhAtzxK0gW9g@mail.gmail.com>
+ <CAB13j8BCuqNy3VER_1SouAX87w7HeBi94w_EHU-hf5jsn9S2zQ@mail.gmail.com>
+ <CAB13j8C2=-5JS+Tupt0Qj=Mmwa0x-iy+hMBvh0e8UehLv3B_xg@mail.gmail.com>
+ <CAB13j8AuFJqBuar+hZoEfB_N8c9pZ6xEGpJj05s4T_NqKt4b6g@mail.gmail.com>
+ <CAB13j8CyjwrsDbN=Roiix6tavWih8KY3TynCd8MGB3_UifGV6A@mail.gmail.com>
+ <CAB13j8AjFCJJ-bMOJfm6rncK+qbTP2+2qthFrtJL8B3i5XZZbA@mail.gmail.com>
+ <CAB13j8AhizB8CgnFYRJDfMz4RJCbGk0jBDnXCN-ziRX2Sb7B7w@mail.gmail.com>
+ <CAB13j8CDJS67fauh7EvMjEMg-EiK28G7pLkU2MEzJ-iDjYZbTQ@mail.gmail.com>
+ <CAB13j8Bz47xE4AcEUYaLJSYLmBa5nOowKqx04bQ3ALPmVqxfWg@mail.gmail.com>
+ <CAB13j8DGrt6zfBPhQ_n4AAiW3-5k4U3oNOSzPrAnw2dy+_boTw@mail.gmail.com>
+ <CAB13j8A55fEb30oro=f8qrU5iHk91qn4zeSPNEKh1c80mZ6CzQ@mail.gmail.com>
+ <CAB13j8DmmPwZPN8vMR_Ri08RThRhAX3-9QeOp9K87bVL5czJhg@mail.gmail.com>
+ <CAB13j8CQ7HQNfTR75CrNmmu=Ha==EkOxaTeB8ij_jmJGJd_kpw@mail.gmail.com>
+ <CAB13j8Ahw0jjrNncb__Q6gbrzgUakTC2G=iAtTpbBGyZFJGOjw@mail.gmail.com>
+ <CAB13j8ByHSa5gZ8HhjNnkZMQwKXcfDc5o3rc8UVjvfFHh3LWTw@mail.gmail.com>
+ <CAB13j8D6XiXTtqFV5w2kBQPb5F9mDXyn2SkycPpq+vOwo8BGSA@mail.gmail.com>
+ <CAB13j8B1KFrQDcWEM4WeWBmF86UGdcGTVE740LC1_X06DoODHg@mail.gmail.com>
+ <CAB13j8Arr4NW6L58tSTNBbXD=YqEviC=iSg-LR85dcYW6fVSow@mail.gmail.com>
+ <CAB13j8BBr2YLeAg2WrJfoJRdYvH_60coG2mgEtRZ39+9L2U4_w@mail.gmail.com>
+ <CAB13j8DJFfvubxWvTUYMQnX+43XWYa7pjSw0Lavv6rxzqCkbLw@mail.gmail.com>
+ <CAB13j8D5dWK9vuMJaGxPrRJPV5b3OAyrC0YNEjKV+nuuh_NTOw@mail.gmail.com>
+ <CAB13j8AieiNBvoYh81X7=i030DwweBoLAyrDPxbCKB8E9FxT8w@mail.gmail.com>
+ <CAB13j8DQwZ95X-SR24nf7Ug2whuUgU4S8r6n0=gtVL97_iqwXQ@mail.gmail.com>
+ <CAB13j8AKUWbTme=6ST=G6WJSYPQYeVF-V943h7HWBfw=Z034_Q@mail.gmail.com>
+ <CAB13j8CMVGr2HvirDQRFNOsjBZoL1w3+iaP8CvuScqkUTtLh7w@mail.gmail.com>
+ <CAB13j8DRxNrGY54kxiXgWnTRW0osZZZcAhmHs9f3gqitg8kpGw@mail.gmail.com>
+ <CAB13j8C9Jg+pbr9GB_nyBXdESiSvHxPhKGBAzHmnS2G8ekYMaw@mail.gmail.com>
+ <CAB13j8Bqt9aj=+uUEN37GaVuOVLB92TWBDXVUNkQMCkqANvjQg@mail.gmail.com>
+ <CAB13j8Dz4tcW7cX9bRg-QrOVY9jmsYqD0Dq5pQbCp3kJwN7HLA@mail.gmail.com>
+ <CAB13j8CqtdC-+7T8FsCEGvq0Z6XgGzY29hb1mKntpghMOR9JNw@mail.gmail.com>
+ <CAB13j8CKYnD57cefgpqMUwHZBvYeOfTE5bmvNu183rLqt1eLaQ@mail.gmail.com>
+ <CAB13j8C7-y4MrvKz+0mLYiK1TxcWqnoKVNN8V5eOWV9q9x2=5Q@mail.gmail.com>
+ <CAB13j8DdHvpeVO4nfUdiiAG9Ba_T-Jf+zMs878SrDJqROr6uGA@mail.gmail.com>
+ <CAB13j8DJ-mAw-51KbJ1c-X0smBzchcv_fJ3HHuPqazpD7m9H2g@mail.gmail.com>
+ <CAB13j8DOHC7pxhnEOSq+J6MkCu8oM6Tn06b1wpsV_bXSovX+kQ@mail.gmail.com>
+ <CAB13j8CtbY3OhkVcDj_JT+jUwRqu=D+G0XSP=hHp0yf-8YoKzg@mail.gmail.com>
+ <CAB13j8D3qyHbt+mbUm5QU-eh6g7469RQTTM2rcbzvovJ7-mssg@mail.gmail.com>
+ <CAB13j8Bj+a1j2-ymkpM5zObK2u-n-VeePgZbyTCEM3R51rtDpQ@mail.gmail.com>
+ <CAB13j8BiuvoB_oXEQqG5-Dj0dkk_qLT9+98XDH-yWkn88yMLig@mail.gmail.com>
+ <CAB13j8DqVKTyUs=x0t7X0uy7nzk9n325eBxR7qGvaM-Es_edxQ@mail.gmail.com>
+ <CAB13j8AgB2RKEx5h9K=U6eew=ejRcE5yyF8dMDGZgmPdk0X7jw@mail.gmail.com>
+ <CAB13j8B5t2zz1ndzcVgFqnte9CxLHa69_CRC15EB4b4aCRKwHw@mail.gmail.com>
+ <CAB13j8AePH4Eu58N5xHKaY+_zW1Tp_Vy5XLhVB8b1Jk8_8AfFQ@mail.gmail.com>
+ <CAB13j8DQi+2SwB0ptwthWbYy0s93hZzmqchnTQTuhndfygy40w@mail.gmail.com>
+ <CAB13j8DrFdaAsRg7+P9SqgJoyPbk_AEhQ075CY=Uc72-CXMYdg@mail.gmail.com>
+ <CAB13j8A1VqnztjSgwn0PCOFQ+ADBcyXtihAxcUNQTggxd_Zqeg@mail.gmail.com>
+ <CAB13j8CG+ipT+GAyD2n0qvBeykCxWccg83Urq9RAhkPVraw7-w@mail.gmail.com>
+ <CAB13j8AJm_yWOazwxKSk8oTehwtTa+cb+Cw6CtXJpcSHs+emEg@mail.gmail.com>
+ <CAB13j8CWVttsgPmZ23JDEOF8c0WyefEefXam73Yxyd9CnvcUAg@mail.gmail.com>
+ <CAB13j8DJ0nQ_-dZfLaunOLrmxgrfz144M+Q10B8D-FwyeQvpeQ@mail.gmail.com>
+ <CAB13j8BY9rOmxuKEqQtYcD1fag9RMbQcLZsTKw9ogftJW6ccRQ@mail.gmail.com>
+ <CAB13j8Cf6nxn_4mviDrGrxAsb-4mTX_tG=+LN0DbB=24+h444A@mail.gmail.com>
+ <CAB13j8Dt5C4P9+qNRZfAhub6uHfc6sUM0LRjAb5Te1uO1dxeug@mail.gmail.com>
+ <CAB13j8Bu-bKz874vuQdsdAUw-G3wR01DVxGPr4ubxLHVV0iZ4g@mail.gmail.com>
+ <CAB13j8CmjemCbrWh1idT2=3QJwePLVwOs0obwDj0OpsJftO7gA@mail.gmail.com>
+ <CAB13j8B6qs__5vPXxZUVZHoiiy=BB0f85Wyx-dVV=s_UEdUQOQ@mail.gmail.com>
+ <CAB13j8DbLVwznfWkbAax4vTryqiWp1fOzkGS4Tpjgy=F2rBHvQ@mail.gmail.com>
+ <CAB13j8DPa7fYODjOUxYqvaf1-U=-oV5JecS-eA+4w=68S-j7zw@mail.gmail.com>
+ <CAB13j8BgnNcL3kcGrf3D95819iWAGM7urzoBFTYxgqdavZO-Mw@mail.gmail.com>
+ <CAB13j8DVeLP1z-VAp5ir+VTx8wCCB5WiTyBoh3T1h+eJXD3e0Q@mail.gmail.com>
+ <CAB13j8ATckDv9cm1e1bf288diBzB8vhsS0Umh0mPy9ZVcWcPfw@mail.gmail.com>
+ <CAB13j8Brxi+ND3Lx6gAKiT5B4nSVpqKaPLfquFScmpNHJSYeKA@mail.gmail.com>
+ <CAB13j8AudEQ+VVJH-HR5qs_fgvfy1kVsVmXiuKoNo1OjBF7HYg@mail.gmail.com>
+ <CAB13j8BcwOGPkf8sZrij7U0O4=+093000_HT0=EH1Ap66-KHWA@mail.gmail.com>
+ <CAB13j8CK0EzhD2UOG02dWMfFURBaXJbHa_PC4o4sM814HDKPcw@mail.gmail.com>
+ <CAB13j8Ao108nWAdDrrMQiQEiianCrVC3pqPJhGGQV6iSZbZkrA@mail.gmail.com>
+ <CAB13j8AXu5acN-Wa6GA1w19dFA1+huBAaPq6Y9LTf4XXNVjMug@mail.gmail.com>
+ <CAB13j8B96_9O+hdydmhHgfLL=OsbAt9y-4c6U887PYT7MyCvDQ@mail.gmail.com>
+ <CAB13j8AVskKvSQ+nBkuD4-N=eZC3vEs_F72Af=FhQWdRtek2pQ@mail.gmail.com>
+ <CAB13j8B_ROe7y3wp5ZtfLOfcW-ycht+g_L6Yz8DXgR0obQcJxw@mail.gmail.com>
+ <CAB13j8C34CuD0a_nfREio2mNHC_cC_RO=vY-+WeeOmSw-R4wWA@mail.gmail.com>
+ <CAB13j8AUAPD=ro8Lze7x7jb-FbdEdN_hLMXvw3bVu0AEMCT8-w@mail.gmail.com>
+ <CAB13j8CaY025iZqXj=jUxSpDyni5yg6bN3GgO=AUjODMHeyrHA@mail.gmail.com>
+ <CAB13j8CTO2GFYV6c1Dv6B+CHGrmusyHmrdG=6zMmuiCSXkS15Q@mail.gmail.com>
+ <CAB13j8Bzm47aAZ1=pMy8_SSn-LnVu+7iQPNMMav6yDquzMiCxA@mail.gmail.com>
+ <CAB13j8CxVHoz9OEdKBt_iV4phP0exRyRO=iQp_NKUiAybEaxoA@mail.gmail.com>
+ <CAB13j8BK8mcj8UY_QoAZ6f1_6pvcTN-XSZs1hvGqFJoYb_2a8Q@mail.gmail.com>
+ <CAB13j8Ayewz=MSuAOKjNP-g0B74OsCiD-3s4-ZU5VNPsF+v8_w@mail.gmail.com>
+ <CAB13j8AaTyN3EKiJB8a=RU8K-ZjojsYqfY=XOoCUPZPtO=LUNQ@mail.gmail.com>
+ <CAB13j8CEs8njBpdc3J1w6ZuT2Bk87Xk93MQ9wNDchMnQu55H8g@mail.gmail.com>
+ <CAB13j8AueY+Bd91WfXhRUnKqpfECkFGoCtpoKQrp+kPkNC4aeA@mail.gmail.com>
+ <CAB13j8CWo45oc24k_RpULpMQ4xnOZUR_9nk75=zmbArvZ5cs3Q@mail.gmail.com>
+ <CAB13j8Drz=aa7ZtVcUBng-LTRQuMyqSkhQUDCMcnDgXG+NSZ-Q@mail.gmail.com>
+ <CAB13j8AL3Pg0qLnkcG02HR=S2FozGdBE6A9S9mwtxAe8TQnLuw@mail.gmail.com>
+ <CAB13j8Au1xu6F00rCEiPSdXkU-LBM=yZ1S4r6btjhDe9AjP-LQ@mail.gmail.com>
+ <CAB13j8A7gS7RrP+Y4cK2cpM7+0x3KZWbzYycnXzd5ERH5XEaRQ@mail.gmail.com>
+ <CAB13j8C7rofyZTSpQ+jgYnaNUOs4Kx5nX8ZJN0w1dPVnQq0yGQ@mail.gmail.com>
+ <CAB13j8Ah05zTPawRgQ731+sz+g_OvGU5ooc9wJY023yJU=qrNA@mail.gmail.com>
+ <CAB13j8A313DGfyKZsZ-CB6ghpkNOF0qVmhAeJSG=GOyzF6QL1Q@mail.gmail.com>
+ <CAB13j8Dsz5QhLdWhSu_d9DZ7Czs-k283jc_9GvxCVa25DA4D+g@mail.gmail.com>
+ <CAB13j8BVKOn+rXn9tBkEqTvvzHgunnd4g_RdrrqgEK7nA1jyng@mail.gmail.com>
+ <CAB13j8ChUX-ukdxT5pXbeUVtFLRWieAE3-ZZZXMHsv+qWUfFxQ@mail.gmail.com>
+ <CAB13j8A=fVn2EQrcSLb_DqwySuA_oDqQF9wcpazY0i31iNaMpQ@mail.gmail.com>
+ <CAB13j8AiVonsvsrgMEdx4Yy-zJ8JdNXSjYwBoo+NPiZSHS3jmw@mail.gmail.com>
+ <CAB13j8Aiw1AkRuK0+n87S7GAhvfD3yOpsV2Pqedb8Xoc5Tz6-A@mail.gmail.com>
+ <CAB13j8DE_sr4jnqYbQN9ioeBTPKuOGqebn2qOFe-hW6Au3XZEA@mail.gmail.com>
+ <CAB13j8A9B7Q706Rt2_=PUwf6HjgNrDSSWTyHnyKgUPzN5PGSDA@mail.gmail.com>
+ <CAB13j8AtwGKz_iYE48+z-qrPk+4WXrGeyA+EzHAC4v0aXBiUPg@mail.gmail.com>
+ <CAB13j8C-g6WN83SwqbK55DTAk30ty6brZcB_b=vdaF1VvRteew@mail.gmail.com>
+ <CAB13j8CG1_EUzUyiyf=sXeEZ8qiVbeo+-T9J3D+rk2G6HoKtFg@mail.gmail.com>
+ <CAB13j8ArG6H3z7U5ApmvgZ_TnSduH_Uh6sP+7yv1Q1hJVgjiGQ@mail.gmail.com> <CAB13j8Cn8b48RyHgAVeJX6zqJBbHb2ns3ECh+D-taFQvYxxxkA@mail.gmail.
+In-Reply-To: <CAB13j8AwrbG-OAqTYdNC7TNiJpsdOzC=FbfGe2H87mduKjcQEw@mail.gmail.com>
+From: infogain publication <ijaems@gmail.com>
+Date: Thu, 30 Jul 2026 12:49:42 +0530
+X-Gm-Features: AUfX_mzkTjxUnJNODxUFu_Zfq0_BexEjKWvay-UYlC9fH0fZuhWURt0sTrTbxi8
+Message-ID: <CAB13j8B6GJVyBAkVLBo20sWFQ0SGmLfWNj-JiB5aOGzRUSfg1w@mail.gmail.com>
+Subject: DOI Journals for Publication - Peer Reviewed 30 July 2026
+To: michael.fellmann@uni-rostock.de, birger.lantow@uni-rostock.de, 
+	lars.schuetze@tu-dresden.de, cornelius.kummer@mailbox.tu-dresden.de, 
+	jeronimo.castrillon@tu-dresden.de, jezequel@irisa.fr, sandro.schulze@tu-bs.de, 
+	jacob.krueger@rub.de, yassine.elamraoui@ezako.com, 
+	Mireille.blay@univ-cotedazur.fr, philippe.collet@univ-cotedazur.fr, 
+	frederic.precioso@univ-cotedazur.fr, julien.muller@ezako.com, 
+	jiyang.zhang@utexas.edu, yuki.liu@utexas.edu, gligoric@utexas.edu, 
+	legunsen@cornell.edu, august@utexas.edu, Olivia.Boorom@ku.edu, 
+	Miriam.Lense@vanderbilt.edu, maria.c.alviar-guzman@vumc.org, 
+	elvira@fdi.ucm.es, gilles.dowek@ens-paris-saclay.fr, yoni206@gmail.com, 
+	ying1123@stanford.edu, axi.weininger@tum.de, ashok@in.tum.de, 
+	Krishnendu.Chatterjee@ist.ac.at, jan.kretinsky@in.tum.de, 
+	mbromber@mpi-inf.mpg.de, lorenz@mpi-inf.mpg.de, weidenb@mpi-inf.mpg.de, 
+	patrick.koopmann@tu-dresden.de, sophie.tourret@inria.fr, 
+	weidenbach@mpi-inf.mpg.de, hleiding@mpi-inf.mpg.de, akihisa.yamada@aist.go.jp, 
+	christian.alrabbaa@tu-dresden.de, franz.baader@tu-dresden.de, 
+	jpvijay121@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000260a2b0657cee6e9"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -2.1 (--)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_SOME(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: NEURAL_HAM(-0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ARC_ALLOW(-1.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: RWL_MAILSPIKE_GOOD(-0.10)
+ Symbol: FREEMAIL_TO(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCPT_COUNT_TWELVE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: TO_MATCH_ENVRCPT_SOME(0.00); Some of the recipients match the envelope
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: MID_RHS_MATCH_FROMTLD(0.00); Message-ID RHS matches From domain tld
+ X-Symbol: NEURAL_HAM(-0.00); Neural network HAM [-1.000]
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:209.85.128.0/17:c]
+ X-Symbol: ARC_ALLOW(-1.00); ARC checks success [google.com:s=arc-20260327:i=1]
+ X-Symbol: ASN(0.00) [asn:15169, ipnet:209.85.128.0/17, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: MPI_FROM_GMAIL_MAILRU(0.00); from gmail/mail.ru
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [gmail.com:+]
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [gmail.com, none]
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [gmail.com:s=20251104]
+ X-Symbol: RWL_MAILSPIKE_GOOD(-0.10); From address is listed in Mailspike RWL - good reputation [209.85.214.178:from]
+ X-Symbol: FREEMAIL_TO(0.00); To is a Freemail address [uni-rostock.de, tu-dresden.de, mailbox.tu-dresden.de, irisa.fr, tu-bs.de, rub.de, ezako.com, univ-cotedazur.fr, utexas.edu, cornell.edu, ku.edu, vanderbilt.edu, vumc.org, fdi.ucm.es, ens-paris-saclay.fr, gmail.com, stanford.edu, tum.de, in.tum.de, ist.ac.at, mpi-inf.mpg.de, inria.fr, aist.go.jp]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: RCPT_COUNT_TWELVE(0.00); 12-50 recipients [40]
+ X-Symbol: FREEMAIL_FROM(0.00); From is a Freemail address [gmail.com]
+ X-Symbol: DWL_DNSWL_NONE(0.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, no trust [gmail.com:dkim]
+ X-Symbol: FREEMAIL_ENVFROM(0.00); Envelope From is a Freemail address [gmail.com]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [209.85.214.178:from]
+ X-Symbol: BAYES_SPAM(0.00); Message probably spam, probability:  [14.87%]
+ Message-ID: CAB13j8B6GJVyBAkVLBo20sWFQ0SGmLfWNj-JiB5aOGzRUSfg1w@mail.gmail.com
+ X-Milter-Del: X-Spam
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.214.178 listed in list.dnswl.org]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 ARC_VALID Message has a valid ARC signature
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.0 ARC_SIGNED Message has a ARC signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  2.0 DEAR_SOMETHING BODY: Contains 'Dear (something)'
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [ijaems(at)gmail.com]
+ * -0.0 RCVD_IN_MSPIKE_H3 RBL: Good reputation (+3)
+ *      [209.85.214.178 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ *  0.1 URIBL_CSS_A Contains URL's A record listed in the Spamhaus CSS
+ *      blocklist
+ *      [URI: www.ijeel.org/66.116.238.43]
+ -------------------------------------------------------------------------------
+ * -0.1 Total Score
+X-Spam-MPI-Level: [GG]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  R_SPF_ALLOW  ARC_ALLOW  ASN  MISSING_XM_UA  MPI_FROM_GMAIL_MAILRU  DKIM_TRACE  DMARC_POLICY_ALLOW  RCVD_TLS_LAST  R_DKIM_ALLOW  RWL_MAILSPIKE_GOOD  FREEMAIL_TO  MIME_TRACE  RCPT_COUNT_TWELVE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  BAYES_SPAM                              
+    [/] RCVD_IN_DNSWL_NONE DKIM_SIGNED ARC_VALID DKIM_VALID DKIM_VALID_EF DKIM_VALID_AU ARC_SIGNED BAYES_00 DEAR_SOMETHING FREEMAIL_FROM RCVD_IN_MSPIKE_H3 HTML_MESSAGE RCVD_IN_MSPIKE_WL URIBL_CSS_A 
+X-MPI-Decontamination: 1FD72B417A82EEE88561CF5B7BFAE900709BCB0C
+X-TUID: 0MKXjBhux89P
+
+--000000000000260a2b0657cee6e9
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Sir/Madam,
+We invite you and your colleagues to submit research papers for fast-track
+publication in our reputed journal. All accepted papers are published with
+a DOI and are indexed on Google Scholar, ensuring global visibility and
+academic recognition. Kindly share this information with other researchers
+and your colleagues also.
+
+1. International Journal of English Language, Education and Literature
+Studies (IJEEL) ISSN: 2583-3812, www.ijeel.org, Email;
+chiefeditor.ijeel@gmail.com
+
+2. International Journal of Language, Literature and Culture (IJLLC). ISSN:
+2582-9823, https://aipublications.com/, Email:
+editor.aipublications@gmail.com
+
+3. International Journal of Teaching, Learning and Education Development
+(IJTLE), ISSN: 2583-4371, https://ijtle.com, Email: editor.ijtle@gmail.com
+
+4. International Journal of Advanced Engineering, Management, and Science
+(IJAEMS).  ISSN: 2454-1311, https://ijaems.com/, Email:
+ijaems.editor@gmail.com
+
+5. International Journal of Advanced Engineering Research and Science
+(IJAERS), ISSN:2349-6495(P)| 2456-1908(O), CAPES, https://ijaers.com/,
+Email: editor.ijaers@gmail.com
+
+6. International Journal of Environment, Agriculture, and Biotechnology
+(IJEAB). ISSN: 2456-1878, https://ijeab.com/, editor.ijeab@gmail.com
+
+For the upcoming conference (Online) and Registration for Certificate
+requirement of presentation, Session Chair, Speaker, Editor, Reviewer,
+Award of Excellence (in different field), Please visit:
+https://irdcp.org/conferences, Email: conference.irdcp@gmail.com
+Queries on WhatSapp: +91-7424950531
+
+You can also avail our professional paper writing assistance services and
+translation services.
+
+Thanks and Regards
+
+Chitresh Bhati
+Editor
+
+--000000000000260a2b0657cee6e9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div =
+class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div clas=
+s=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"l=
+tr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">=
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"=
+gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><=
+div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div =
+dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail=
+_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div c=
+lass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div dir=3D"ltr"><div =
+class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_qu=
+ote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div><spa=
+n style=3D"background-color:transparent;font-family:georgia,serif">Dear Sir=
+/Madam,</span></div><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><=
+div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"g=
+mail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><d=
+iv class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div d=
+ir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_=
+quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D=
+"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote=
+"><div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"=
+ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote"=
+><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr"><div class=3D=
+"gmail_quote"><div dir=3D"ltr"><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote"></div><div dir=3D"l=
+tr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote"></div><div dir=3D"l=
+tr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote"></div><div dir=3D"l=
+tr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div class=3D"gmail_quote">
+</div><div dir=3D"ltr"></div><div style=3D"margin:0px;min-width:0px;padding=
+:0px 0px 20px;width:auto;font-size:medium"></div><div></div><div id=3D"m_11=
+06103568998612596m_-4700727677388531042m_-7307340780330703361m_-37416213917=
+43767557m_6147671589267326423m_-8331154753650769699m_-8409592067780772865m_=
+7194796561726985089m_-7494535463953373107m_8218948838605630435m_-5389823992=
+632951381m_8529741401130694115m_526474406439682679m_4651398855001870770m_74=
+6860584160042452m_-6117776196198193105m_-5204253212922660557m_1249074538789=
+277393m_-3093904505948371272m_7333890124874918939m_6107023428412765387m_-10=
+59418172721419096m_4940055877111142892m_-1509873156788336692m_-257189486527=
+5849695m_-5654905785273018154m_-2134901882480202164m_-4485910163281097343m_=
+823158786394930931m_127928982159023128m_-7020893350501552927m_-842397004192=
+9899858m_2311078923613800708m_-8944461284834748307m_-5509754547505171405m_4=
+914395503376938971m_3364497399531395167m_7253788891796008574m_-130549047763=
+9821741m_-6263569216197244185m_-7970287000937759025m_-5050591630654719065m_=
+8062526525913401590m_5089001922413883611m_-1401335089714771473m_85099826122=
+87591336m_4862861896245098873m_-5114041283356563163m_-7123769631212134198m_=
+-516627056742971339m_-3905426214957145387m_-7943590258700957505m_5212770063=
+802944773m_-6441958824839160794m_3631237548347789186m_6114256166481702813m_=
+3897701727727935894m_8766795533540551070m_7356725050824946268m_-63287118702=
+96719411m_3983173921621907216m_1194523337811556068m_-5446415741541301815m_-=
+7991284662011470266m_6044221379928405797m_5752626522288713334m_-77635846719=
+2858262m_-186524819320952745m_-601238895710418508m_1384177341445922871m_-29=
+49661409891362902m_-8890096963350778136m_-8611086499011796038m_446313543498=
+4979666m_-5052741644844245085m_9154281358917991439m_3240311095412124706m_69=
+69802595557988039m_7260339254387753674m_7326448421193211847m_33784654519912=
+05809m_6177752248021276846m_5927577850893628429m_-120887935049031701m_22690=
+43801068066749m_8108737869816414342m_-601529376021224479m_-6072229503538045=
+434m_-4974599316856435769m_-2815415724328357922m_2792965599901956659m_-7934=
+080908292545190m_-4433587657393684050m_970829517449694951m_9697210020472689=
+60m_4539565872490148828m_7075209773214778694m_-5445357150440088105m_7951658=
+786495485149m_-7953393060384549317m_5237977548673693331m_840234678925446918=
+5m_8220670593994264590m_8227363248314126532m_299258110854450460m_1173657853=
+588728621m_308472795577500457m_5843225438564842521m_179749676550435631m_403=
+1669939058263276m_5301283842467385465m_-8799759703599396809m_80057942659928=
+45014m_-2011996923306242765m_2031401893069824423m_-672372069053178551m_5737=
+48591988510478m_2287003855878445857m_-4412643962739055078m_-735067348063920=
+8053m_-1138139740424736932m_-8227351328610617544m_4892578038839555319m_-490=
+9042520766417825m_-7076168204455273602m_-455033463180288255m_-8544679828057=
+043494m_818449911837490842m_4246798170155788068m_80024582037111599m_-671626=
+8243637837177m_4845532370641055414m_6592633441703491652m_-18421479872750816=
+63m_143543100707604504m_-8309390706878417625m_6656517660347405049m_-4771221=
+075084836652m_-2616945315561505767m_-4207542553720841470m_72009518615000173=
+05m_647510557629178784m_-1487245376918106770m_3757654977758993599m_-1953796=
+423764184760m_5036569438707765424m_-134604863235175226m_8820187409544574529=
+m_-2519938917599178692m_5337773772674008630m_-8599539275380801252m_53729790=
+90125693276m_-1741290593947264676m_-1133646277252934027m_-51938543827027200=
+41m_-3982071336191377926m_4963894322793530070m_8418518651094999814m_7855587=
+014360434111m_2669029374164474991m_6165564525324548001m_5141047835527967795=
+m_-6572965478973475544m_-1626719646696788910m_7810719973653505968m_66365179=
+80119898425m_-7219478906011815807m_-6135154165247496219m_-42083404376444070=
+72m_1563962520656182200m_-2970053342313678339m_2876642128780820337m_7075192=
+730763340423m_-1774220794246879468m_-7624115900135949115m_-9989463804449171=
+m_-4706514186226295402m_-1504374955081331250m_-4094491400770887758m_2783629=
+998775539976m_-1951372755552449610m_-1457775510937471645m_20938260957807539=
+02m_-556367621480404980m_4531001507353373946m_-7769545250434678248m_-211766=
+3381312125397m_7059699523082181943m_-2248882994781306902m_-7661170976111171=
+97m_32183454654178184m_5377296670857680089m_8430125932894171141m_4299558868=
+479101630m_5647907152548566966m_-3358001346628101726m_8071972081484321273m_=
+4943932201728976889m_-8819087447646299786m_-3313235534391805006m_-652556624=
+4400920134m_8451584510040188130m_-7423917814812804601m_5651249340068127021m=
+_232500954521637114m_400774765010234148m_3407089749487380064m_8822554148400=
+541393m_-7923175995539060600m_7150756138577675339m_1169483799654398507m_-64=
+63390061062887935m_6472410471625852122m_-5550396893514388160m_8863453666036=
+143339m_-110188649486959292m_-1648963544767367648m_5005219216384525071m_-65=
+32340807221461929m_-8422428908146768819m_-5454888563286121351m_570717516777=
+4302822m_3482357742994604621m_-658350205460636343m_-1327294591396539550m_34=
+7623591249505164m_382382247575385049m_-844192016428375197m_-106998538686033=
+9957m_-5667098485113145592m_4532968189031112164m_-1305673361329948966m_-276=
+9869231217876485m_7241596020612413566m_-1834930294943398486m_31884086973262=
+74851m_-8497015390295801702m_5827467887951016340m_-604035816162216155m_-595=
+5769571987630529m_-6236386048299059416m_-1515462276854884385m_-368829487156=
+7832693m_5173404338683999151m_6767622464448599760m_946780985440633895m_6852=
+1157199592312m_-5805148345340387727m_-1325793979144564953m_-708620947645952=
+1522m_4960313776900492103m_7391586241847297177m_-4560117885981324942m_-5231=
+845272974401750m_-3846573249257672781m_-3028831460323988697m_59727339013846=
+3381m_-2586685548306967222m_-4379455177596130814m_3948859496929215174m_5455=
+743489937522975m_8605603721011619844m_-9170621498858721575m_331110710135882=
+0646m_6681047512037648279m_1199443884192649171m_-8514803688521030427m_-5604=
+279139679560864m_-4842072399775737m_-5348735785886142339m_23830723686388051=
+62m_7947215845786820828m_-7261654410099851125m_7632642118555413236m_-996683=
+211866865516m_-7396811372363119603m_6216716885322548200m_-44931917132385801=
+48m_6998272488647322241m_-4397360168203451205m_645155751538249321m_-2442969=
+491435651732m_-2275361391650687591m_1724141233756570697m_-79721840258996265=
+65m_-7753290460536677228m_-3490518712294243593m_-1886082988690656068m_31926=
+24554963097020m_2698181077495785145m_9218758767467583293m_51973864151024187=
+06m_-3392361546178760090m_-2076526103109708165m_53517253783745421m_20751192=
+52720815910m_-4619970511891086617m_-6909406343021254563m_-48017179472139678=
+1m_1538631433369043969m_-3318699955276086943m_7853070302952280038m_15020255=
+98886059213m_4004420132003560170m_-3744681102097415229m_3772548846967967601=
+m_-6900005045694833882m_4569441575443142784m_4151268109903840589m_297310280=
+6259716986m_4463171535702157107m_2791949236484493709m_-5285694120298807471m=
+_2677972860685466042m_5450134150195317272m_-7145525594249236547m_-344252681=
+8060301718m_-4716757916703240107m_5202717838593860660m_-3620220521357151071=
+m_-1706745593532242926m_-1824603028225813459m_2790180597937267947m_20509552=
+63736634308m_-6070046442133424230m_-4047802663347822900m_-87574184416785808=
+1m_-412812500801015547m_-1579092137593904980m_4856030019000020660m_-1897779=
+426732751959m_-2461370492179263387m_-1077378388300973997m_-5258426942407288=
+121m_507503649891566803m_2307792605842533658m_-7204384880898513043m_5351282=
+306918036764m_-5295751399024118574m_-205644889963004838m_680900747402558645=
+2m_7760534473307960290m_-9082535924844983631m_-8131801589206433309m_2453681=
+274944480074m_-7400923771568296368m_-5596826102828222869m_-1546920307306981=
+689m_-3678158062597879096m_8437998872213510712m_-1918716635857885102m_23587=
+62677451261489m_-9088724580646653691m_-2252600467652622990m_-21604435567881=
+52771m_1367531677802089363m_-8842886629988585396m_-7692583514181061034m_682=
+0344633946316663m_5321694158594720897m_-318374868439961684m_-49486554499111=
+24518m_-6489852418727863062m_-4810111682988768477m_4371449180362529994m_-34=
+76667447041950308m_3076731948889729112m_6752005904277469489m_-4917583465238=
+616274m_1491966649074654794m_-3561935398626475851m_9216922352513158359m_-29=
+67795184348943508m_3014190577635127874m_5549524309640112277m_60362007178286=
+69850m_-647032690260483027m_2099526826120840473m_-6949128613477025135m_-819=
+8065513933924168m_3995596314039908767m_-7776392162917481826m_-1440776296423=
+708611m_-965335690527853109m_-4689088334078934551m_-3404324731917232068m_-1=
+424611673796902700m_-7942765756343577839gmail-:19f" style=3D"direction:ltr;=
+margin:8px 0px 0px;padding:0px;font-size:0.875rem;overflow-x:hidden"></div>=
+<div id=3D"m_1106103568998612596m_-4700727677388531042m_-730734078033070336=
+1m_-3741621391743767557m_6147671589267326423m_-8331154753650769699m_-840959=
+2067780772865m_7194796561726985089m_-7494535463953373107m_82189488386056304=
+35m_-5389823992632951381m_8529741401130694115m_526474406439682679m_46513988=
+55001870770m_746860584160042452m_-6117776196198193105m_-5204253212922660557=
+m_1249074538789277393m_-3093904505948371272m_7333890124874918939m_610702342=
+8412765387m_-1059418172721419096m_4940055877111142892m_-1509873156788336692=
+m_-2571894865275849695m_-5654905785273018154m_-2134901882480202164m_-448591=
+0163281097343m_823158786394930931m_127928982159023128m_-7020893350501552927=
+m_-8423970041929899858m_2311078923613800708m_-8944461284834748307m_-5509754=
+547505171405m_4914395503376938971m_3364497399531395167m_7253788891796008574=
+m_-1305490477639821741m_-6263569216197244185m_-7970287000937759025m_-505059=
+1630654719065m_8062526525913401590m_5089001922413883611m_-14013350897147714=
+73m_8509982612287591336m_4862861896245098873m_-5114041283356563163m_-712376=
+9631212134198m_-516627056742971339m_-3905426214957145387m_-7943590258700957=
+505m_5212770063802944773m_-6441958824839160794m_3631237548347789186m_611425=
+6166481702813m_3897701727727935894m_8766795533540551070m_735672505082494626=
+8m_-6328711870296719411m_3983173921621907216m_1194523337811556068m_-5446415=
+741541301815m_-7991284662011470266m_6044221379928405797m_575262652228871333=
+4m_-776358467192858262m_-186524819320952745m_-601238895710418508m_138417734=
+1445922871m_-2949661409891362902m_-8890096963350778136m_-861108649901179603=
+8m_4463135434984979666m_-5052741644844245085m_9154281358917991439m_32403110=
+95412124706m_6969802595557988039m_7260339254387753674m_7326448421193211847m=
+_3378465451991205809m_6177752248021276846m_5927577850893628429m_-1208879350=
+49031701m_2269043801068066749m_8108737869816414342m_-601529376021224479m_-6=
+072229503538045434m_-4974599316856435769m_-2815415724328357922m_27929655999=
+01956659m_-7934080908292545190m_-4433587657393684050m_970829517449694951m_9=
+69721002047268960m_4539565872490148828m_7075209773214778694m_-5445357150440=
+088105m_7951658786495485149m_-7953393060384549317m_5237977548673693331m_840=
+2346789254469185m_8220670593994264590m_8227363248314126532m_299258110854450=
+460m_1173657853588728621m_308472795577500457m_5843225438564842521m_17974967=
+6550435631m_4031669939058263276m_5301283842467385465m_-8799759703599396809m=
+_8005794265992845014m_-2011996923306242765m_2031401893069824423m_-672372069=
+053178551m_573748591988510478m_2287003855878445857m_-4412643962739055078m_-=
+7350673480639208053m_-1138139740424736932m_-8227351328610617544m_4892578038=
+839555319m_-4909042520766417825m_-7076168204455273602m_-455033463180288255m=
+_-8544679828057043494m_818449911837490842m_4246798170155788068m_80024582037=
+111599m_-6716268243637837177m_4845532370641055414m_6592633441703491652m_-18=
+42147987275081663m_143543100707604504m_-8309390706878417625m_66565176603474=
+05049m_-4771221075084836652m_-2616945315561505767m_-4207542553720841470m_72=
+00951861500017305m_647510557629178784m_-1487245376918106770m_37576549777589=
+93599m_-1953796423764184760m_5036569438707765424m_-134604863235175226m_8820=
+187409544574529m_-2519938917599178692m_5337773772674008630m_-85995392753808=
+01252m_5372979090125693276m_-1741290593947264676m_-1133646277252934027m_-51=
+93854382702720041m_-3982071336191377926m_4963894322793530070m_8418518651094=
+999814m_7855587014360434111m_2669029374164474991m_6165564525324548001m_5141=
+047835527967795m_-6572965478973475544m_-1626719646696788910m_78107199736535=
+05968m_6636517980119898425m_-7219478906011815807m_-6135154165247496219m_-42=
+08340437644407072m_1563962520656182200m_-2970053342313678339m_2876642128780=
+820337m_7075192730763340423m_-1774220794246879468m_-7624115900135949115m_-9=
+989463804449171m_-4706514186226295402m_-1504374955081331250m_-4094491400770=
+887758m_2783629998775539976m_-1951372755552449610m_-1457775510937471645m_20=
+93826095780753902m_-556367621480404980m_4531001507353373946m_-7769545250434=
+678248m_-2117663381312125397m_7059699523082181943m_-2248882994781306902m_-7=
+66117097611117197m_32183454654178184m_5377296670857680089m_8430125932894171=
+141m_4299558868479101630m_5647907152548566966m_-3358001346628101726m_807197=
+2081484321273m_4943932201728976889m_-8819087447646299786m_-3313235534391805=
+006m_-6525566244400920134m_8451584510040188130m_-7423917814812804601m_56512=
+49340068127021m_232500954521637114m_400774765010234148m_3407089749487380064=
+m_8822554148400541393m_-7923175995539060600m_7150756138577675339m_116948379=
+9654398507m_-6463390061062887935m_6472410471625852122m_-5550396893514388160=
+m_8863453666036143339m_-110188649486959292m_-1648963544767367648m_500521921=
+6384525071m_-6532340807221461929m_-8422428908146768819m_-545488856328612135=
+1m_5707175167774302822m_3482357742994604621m_-658350205460636343m_-13272945=
+91396539550m_347623591249505164m_382382247575385049m_-844192016428375197m_-=
+1069985386860339957m_-5667098485113145592m_4532968189031112164m_-1305673361=
+329948966m_-2769869231217876485m_7241596020612413566m_-1834930294943398486m=
+_3188408697326274851m_-8497015390295801702m_5827467887951016340m_-604035816=
+162216155m_-5955769571987630529m_-6236386048299059416m_-1515462276854884385=
+m_-3688294871567832693m_5173404338683999151m_6767622464448599760m_946780985=
+440633895m_68521157199592312m_-5805148345340387727m_-1325793979144564953m_-=
+7086209476459521522m_4960313776900492103m_7391586241847297177m_-45601178859=
+81324942m_-5231845272974401750m_-3846573249257672781m_-3028831460323988697m=
+_597273390138463381m_-2586685548306967222m_-4379455177596130814m_3948859496=
+929215174m_5455743489937522975m_8605603721011619844m_-9170621498858721575m_=
+3311107101358820646m_6681047512037648279m_1199443884192649171m_-85148036885=
+21030427m_-5604279139679560864m_-4842072399775737m_-5348735785886142339m_23=
+83072368638805162m_7947215845786820828m_-7261654410099851125m_7632642118555=
+413236m_-996683211866865516m_-7396811372363119603m_6216716885322548200m_-44=
+93191713238580148m_6998272488647322241m_-4397360168203451205m_6451557515382=
+49321m_-2442969491435651732m_-2275361391650687591m_1724141233756570697m_-79=
+72184025899626565m_-7753290460536677228m_-3490518712294243593m_-18860829886=
+90656068m_3192624554963097020m_2698181077495785145m_9218758767467583293m_51=
+97386415102418706m_-3392361546178760090m_-2076526103109708165m_535172537837=
+45421m_2075119252720815910m_-4619970511891086617m_-6909406343021254563m_-48=
+0171794721396781m_1538631433369043969m_-3318699955276086943m_78530703029522=
+80038m_1502025598886059213m_4004420132003560170m_-3744681102097415229m_3772=
+548846967967601m_-6900005045694833882m_4569441575443142784m_415126810990384=
+0589m_2973102806259716986m_4463171535702157107m_2791949236484493709m_-52856=
+94120298807471m_2677972860685466042m_5450134150195317272m_-7145525594249236=
+547m_-3442526818060301718m_-4716757916703240107m_5202717838593860660m_-3620=
+220521357151071m_-1706745593532242926m_-1824603028225813459m_27901805979372=
+67947m_2050955263736634308m_-6070046442133424230m_-4047802663347822900m_-87=
+5741844167858081m_-412812500801015547m_-1579092137593904980m_48560300190000=
+20660m_-1897779426732751959m_-2461370492179263387m_-1077378388300973997m_-5=
+258426942407288121m_507503649891566803m_2307792605842533658m_-7204384880898=
+513043m_5351282306918036764m_-5295751399024118574m_-205644889963004838m_680=
+9007474025586452m_7760534473307960290m_-9082535924844983631m_-8131801589206=
+433309m_2453681274944480074m_-7400923771568296368m_-5596826102828222869m_-1=
+546920307306981689m_-3678158062597879096m_8437998872213510712m_-19187166358=
+57885102m_2358762677451261489m_-9088724580646653691m_-2252600467652622990m_=
+-2160443556788152771m_1367531677802089363m_-8842886629988585396m_-769258351=
+4181061034m_6820344633946316663m_5321694158594720897m_-318374868439961684m_=
+-4948655449911124518m_-6489852418727863062m_-4810111682988768477m_437144918=
+0362529994m_-3476667447041950308m_3076731948889729112m_6752005904277469489m=
+_-4917583465238616274m_1491966649074654794m_-3561935398626475851m_921692235=
+2513158359m_-2967795184348943508m_3014190577635127874m_5549524309640112277m=
+_6036200717828669850m_-647032690260483027m_2099526826120840473m_-6949128613=
+477025135m_-8198065513933924168m_3995596314039908767m_-7776392162917481826m=
+_-1440776296423708611m_-965335690527853109m_-4689088334078934551m_-34043247=
+31917232068m_-1424611673796902700m_-7942765756343577839gmail-:19g" style=3D=
+"font-family:Arial,Helvetica,sans-serif;direction:ltr;font-variant-numeric:=
+normal;font-variant-east-asian:normal;font-variant-alternates:normal;font-s=
+ize-adjust:none;font-kerning:auto;font-feature-settings:normal;font-stretch=
+:normal;font-size:small;line-height:1.5;overflow:auto hidden"></div><div di=
+r=3D"ltr"></div><span style=3D"background-color:transparent;font-family:geo=
+rgia,serif">We invite you and your colleagues to submit research papers for=
+ fast-track publication in our reputed journal. All accepted papers are pub=
+lished with a DOI and are indexed on Google Scholar, ensuring global visibi=
+lity and academic recognition. Kindly share this information with other res=
+earchers and your colleagues also.</span><div id=3D"m_1106103568998612596m_=
+-4700727677388531042m_-7307340780330703361m_-3741621391743767557m_614767158=
+9267326423m_-8331154753650769699m_-8409592067780772865m_7194796561726985089=
+m_-7494535463953373107m_8218948838605630435m_-5389823992632951381m_85297414=
+01130694115m_526474406439682679m_4651398855001870770m_746860584160042452m_-=
+6117776196198193105m_-5204253212922660557m_1249074538789277393m_-3093904505=
+948371272m_7333890124874918939m_6107023428412765387m_-1059418172721419096m_=
+4940055877111142892m_-1509873156788336692m_-2571894865275849695m_-565490578=
+5273018154m_-2134901882480202164m_-4485910163281097343m_823158786394930931m=
+_127928982159023128m_-7020893350501552927m_-8423970041929899858m_2311078923=
+613800708m_-8944461284834748307m_-5509754547505171405m_4914395503376938971m=
+_3364497399531395167m_7253788891796008574m_-1305490477639821741m_-626356921=
+6197244185m_-7970287000937759025m_-5050591630654719065m_8062526525913401590=
+m_5089001922413883611m_-1401335089714771473m_8509982612287591336m_486286189=
+6245098873m_-5114041283356563163m_-7123769631212134198m_-516627056742971339=
+m_-3905426214957145387m_-7943590258700957505m_5212770063802944773m_-6441958=
+824839160794m_3631237548347789186m_6114256166481702813m_3897701727727935894=
+m_8766795533540551070m_7356725050824946268m_-6328711870296719411m_398317392=
+1621907216m_1194523337811556068m_-5446415741541301815m_-7991284662011470266=
+m_6044221379928405797m_5752626522288713334m_-776358467192858262m_-186524819=
+320952745m_-601238895710418508m_1384177341445922871m_-2949661409891362902m_=
+-8890096963350778136m_-8611086499011796038m_4463135434984979666m_-505274164=
+4844245085m_9154281358917991439m_3240311095412124706m_6969802595557988039m_=
+7260339254387753674m_7326448421193211847m_3378465451991205809m_617775224802=
+1276846m_5927577850893628429m_-120887935049031701m_2269043801068066749m_810=
+8737869816414342m_-601529376021224479m_-6072229503538045434m_-4974599316856=
+435769m_-2815415724328357922m_2792965599901956659m_-7934080908292545190m_-4=
+433587657393684050m_970829517449694951m_969721002047268960m_453956587249014=
+8828m_7075209773214778694m_-5445357150440088105m_7951658786495485149m_-7953=
+393060384549317m_5237977548673693331m_8402346789254469185m_8220670593994264=
+590m_8227363248314126532m_299258110854450460m_1173657853588728621m_30847279=
+5577500457m_5843225438564842521m_179749676550435631m_4031669939058263276m_5=
+301283842467385465m_-8799759703599396809m_8005794265992845014m_-20119969233=
+06242765m_2031401893069824423m_-672372069053178551m_573748591988510478m_228=
+7003855878445857m_-4412643962739055078m_-7350673480639208053m_-113813974042=
+4736932m_-8227351328610617544m_4892578038839555319m_-4909042520766417825m_-=
+7076168204455273602m_-455033463180288255m_-8544679828057043494m_81844991183=
+7490842m_4246798170155788068m_80024582037111599m_-6716268243637837177m_4845=
+532370641055414m_6592633441703491652m_-1842147987275081663m_143543100707604=
+504m_-8309390706878417625m_6656517660347405049m_-4771221075084836652m_-2616=
+945315561505767m_-4207542553720841470m_7200951861500017305m_647510557629178=
+784m_-1487245376918106770m_3757654977758993599m_-1953796423764184760m_50365=
+69438707765424m_-134604863235175226m_8820187409544574529m_-2519938917599178=
+692m_5337773772674008630m_-8599539275380801252m_5372979090125693276m_-17412=
+90593947264676m_-1133646277252934027m_-5193854382702720041m_-39820713361913=
+77926m_4963894322793530070m_8418518651094999814m_7855587014360434111m_26690=
+29374164474991m_6165564525324548001m_5141047835527967795m_-6572965478973475=
+544m_-1626719646696788910m_7810719973653505968m_6636517980119898425m_-72194=
+78906011815807m_-6135154165247496219m_-4208340437644407072m_156396252065618=
+2200m_-2970053342313678339m_2876642128780820337m_7075192730763340423m_-1774=
+220794246879468m_-7624115900135949115m_-9989463804449171m_-4706514186226295=
+402m_-1504374955081331250m_-4094491400770887758m_2783629998775539976m_-1951=
+372755552449610m_-1457775510937471645m_2093826095780753902m_-55636762148040=
+4980m_4531001507353373946m_-7769545250434678248m_-2117663381312125397m_7059=
+699523082181943m_-2248882994781306902m_-766117097611117197m_321834546541781=
+84m_5377296670857680089m_8430125932894171141m_4299558868479101630m_56479071=
+52548566966m_-3358001346628101726m_8071972081484321273m_4943932201728976889=
+m_-8819087447646299786m_-3313235534391805006m_-6525566244400920134m_8451584=
+510040188130m_-7423917814812804601m_5651249340068127021m_232500954521637114=
+m_400774765010234148m_3407089749487380064m_8822554148400541393m_-7923175995=
+539060600m_7150756138577675339m_1169483799654398507m_-6463390061062887935m_=
+6472410471625852122m_-5550396893514388160m_8863453666036143339m_-1101886494=
+86959292m_-1648963544767367648m_5005219216384525071m_-6532340807221461929m_=
+-8422428908146768819m_-5454888563286121351m_5707175167774302822m_3482357742=
+994604621m_-658350205460636343m_-1327294591396539550m_347623591249505164m_3=
+82382247575385049m_-844192016428375197m_-1069985386860339957m_-566709848511=
+3145592m_4532968189031112164m_-1305673361329948966m_-2769869231217876485m_7=
+241596020612413566m_-1834930294943398486m_3188408697326274851m_-84970153902=
+95801702m_5827467887951016340m_-604035816162216155m_-5955769571987630529m_-=
+6236386048299059416m_-1515462276854884385m_-3688294871567832693m_5173404338=
+683999151m_6767622464448599760m_946780985440633895m_68521157199592312m_-580=
+5148345340387727m_-1325793979144564953m_-7086209476459521522m_4960313776900=
+492103m_7391586241847297177m_-4560117885981324942m_-5231845272974401750m_-3=
+846573249257672781m_-3028831460323988697m_597273390138463381m_-258668554830=
+6967222m_-4379455177596130814m_3948859496929215174m_5455743489937522975m_86=
+05603721011619844m_-9170621498858721575m_3311107101358820646m_6681047512037=
+648279m_1199443884192649171m_-8514803688521030427m_-5604279139679560864m_-4=
+842072399775737m_-5348735785886142339m_2383072368638805162m_794721584578682=
+0828m_-7261654410099851125m_7632642118555413236m_-996683211866865516m_-7396=
+811372363119603m_6216716885322548200m_-4493191713238580148m_699827248864732=
+2241m_-4397360168203451205m_645155751538249321m_-2442969491435651732m_-2275=
+361391650687591m_1724141233756570697m_-7972184025899626565m_-77532904605366=
+77228m_-3490518712294243593m_-1886082988690656068m_3192624554963097020m_269=
+8181077495785145m_9218758767467583293m_5197386415102418706m_-33923615461787=
+60090m_-2076526103109708165m_53517253783745421m_2075119252720815910m_-46199=
+70511891086617m_-6909406343021254563m_-480171794721396781m_1538631433369043=
+969m_-3318699955276086943m_7853070302952280038m_1502025598886059213m_400442=
+0132003560170m_-3744681102097415229m_3772548846967967601m_-6900005045694833=
+882m_4569441575443142784m_4151268109903840589m_2973102806259716986m_4463171=
+535702157107m_2791949236484493709m_-5285694120298807471m_267797286068546604=
+2m_5450134150195317272m_-7145525594249236547m_-3442526818060301718m_-471675=
+7916703240107m_5202717838593860660m_-3620220521357151071m_-1706745593532242=
+926m_-1824603028225813459m_2790180597937267947m_2050955263736634308m_-60700=
+46442133424230m_-4047802663347822900m_-875741844167858081m_-412812500801015=
+547m_-1579092137593904980m_4856030019000020660m_-1897779426732751959m_-2461=
+370492179263387m_-1077378388300973997m_-5258426942407288121m_50750364989156=
+6803m_2307792605842533658m_-7204384880898513043m_5351282306918036764m_-5295=
+751399024118574m_-205644889963004838m_6809007474025586452m_7760534473307960=
+290m_-9082535924844983631m_-8131801589206433309m_2453681274944480074m_-7400=
+923771568296368m_-5596826102828222869m_-1546920307306981689m_-3678158062597=
+879096m_8437998872213510712m_-1918716635857885102m_2358762677451261489m_-90=
+88724580646653691m_-2252600467652622990m_-2160443556788152771m_136753167780=
+2089363m_-8842886629988585396m_-7692583514181061034m_6820344633946316663m_5=
+321694158594720897m_-318374868439961684m_-4948655449911124518m_-64898524187=
+27863062m_-4810111682988768477m_4371449180362529994m_-3476667447041950308m_=
+3076731948889729112m_6752005904277469489m_-4917583465238616274m_14919666490=
+74654794m_-3561935398626475851m_9216922352513158359m_-2967795184348943508m_=
+3014190577635127874m_5549524309640112277m_6036200717828669850m_-64703269026=
+0483027m_2099526826120840473m_-6949128613477025135m_-8198065513933924168m_3=
+995596314039908767m_-7776392162917481826m_-1440776296423708611m_-9653356905=
+27853109m_-4689088334078934551m_-3404324731917232068m_-1424611673796902700m=
+_-7942765756343577839gmail-:19g" style=3D"direction:ltr;font-variant-numeri=
+c:normal;font-variant-east-asian:normal;font-variant-alternates:normal;font=
+-size-adjust:none;font-kerning:auto;font-feature-settings:normal;font-stret=
+ch:normal;font-size:small;line-height:1.5;overflow:auto hidden"></div><font=
+ face=3D"georgia, serif"></font><br><span style=3D"font-family:georgia,seri=
+f;background-color:transparent">1. International Journal of English Languag=
+e, Education and Literature Studies (IJEEL) ISSN: 2583-3812,=C2=A0</span><a=
+ href=3D"http://www.ijeel.org/" style=3D"font-family:Arial,Helvetica,sans-s=
+erif" target=3D"_blank">www.ijeel.org</a><span style=3D"font-family:georgia=
+,serif;background-color:transparent">, Email;=C2=A0</span><a href=3D"mailto=
+:chiefeditor.ijeel@gmail.com" style=3D"font-family:Arial,Helvetica,sans-ser=
+if" target=3D"_blank">chiefeditor.ijeel@gmail.com</a><div id=3D"m_110610356=
+8998612596m_-4700727677388531042m_-7307340780330703361m_-374162139174376755=
+7m_6147671589267326423m_-8331154753650769699m_-8409592067780772865m_7194796=
+561726985089m_-7494535463953373107m_8218948838605630435m_-53898239926329513=
+81m_8529741401130694115m_526474406439682679m_4651398855001870770m_746860584=
+160042452m_-6117776196198193105m_-5204253212922660557m_1249074538789277393m=
+_-3093904505948371272m_7333890124874918939m_6107023428412765387m_-105941817=
+2721419096m_4940055877111142892m_-1509873156788336692m_-2571894865275849695=
+m_-5654905785273018154m_-2134901882480202164m_-4485910163281097343m_8231587=
+86394930931m_127928982159023128m_-7020893350501552927m_-8423970041929899858=
+m_2311078923613800708m_-8944461284834748307m_-5509754547505171405m_49143955=
+03376938971m_3364497399531395167m_7253788891796008574m_-1305490477639821741=
+m_-6263569216197244185m_-7970287000937759025m_-5050591630654719065m_8062526=
+525913401590m_5089001922413883611m_-1401335089714771473m_850998261228759133=
+6m_4862861896245098873m_-5114041283356563163m_-7123769631212134198m_-516627=
+056742971339m_-3905426214957145387m_-7943590258700957505m_52127700638029447=
+73m_-6441958824839160794m_3631237548347789186m_6114256166481702813m_3897701=
+727727935894m_8766795533540551070m_7356725050824946268m_-632871187029671941=
+1m_3983173921621907216m_1194523337811556068m_-5446415741541301815m_-7991284=
+662011470266m_6044221379928405797m_5752626522288713334m_-776358467192858262=
+m_-186524819320952745m_-601238895710418508m_1384177341445922871m_-294966140=
+9891362902m_-8890096963350778136m_-8611086499011796038m_4463135434984979666=
+m_-5052741644844245085m_9154281358917991439m_3240311095412124706m_696980259=
+5557988039m_7260339254387753674m_7326448421193211847m_3378465451991205809m_=
+6177752248021276846m_5927577850893628429m_-120887935049031701m_226904380106=
+8066749m_8108737869816414342m_-601529376021224479m_-6072229503538045434m_-4=
+974599316856435769m_-2815415724328357922m_2792965599901956659m_-79340809082=
+92545190m_-4433587657393684050m_970829517449694951m_969721002047268960m_453=
+9565872490148828m_7075209773214778694m_-5445357150440088105m_79516587864954=
+85149m_-7953393060384549317m_5237977548673693331m_8402346789254469185m_8220=
+670593994264590m_8227363248314126532m_299258110854450460m_11736578535887286=
+21m_308472795577500457m_5843225438564842521m_179749676550435631m_4031669939=
+058263276m_5301283842467385465m_-8799759703599396809m_8005794265992845014m_=
+-2011996923306242765m_2031401893069824423m_-672372069053178551m_57374859198=
+8510478m_2287003855878445857m_-4412643962739055078m_-7350673480639208053m_-=
+1138139740424736932m_-8227351328610617544m_4892578038839555319m_-4909042520=
+766417825m_-7076168204455273602m_-455033463180288255m_-8544679828057043494m=
+_818449911837490842m_4246798170155788068m_80024582037111599m_-6716268243637=
+837177m_4845532370641055414m_6592633441703491652m_-1842147987275081663m_143=
+543100707604504m_-8309390706878417625m_6656517660347405049m_-47712210750848=
+36652m_-2616945315561505767m_-4207542553720841470m_7200951861500017305m_647=
+510557629178784m_-1487245376918106770m_3757654977758993599m_-19537964237641=
+84760m_5036569438707765424m_-134604863235175226m_8820187409544574529m_-2519=
+938917599178692m_5337773772674008630m_-8599539275380801252m_537297909012569=
+3276m_-1741290593947264676m_-1133646277252934027m_-5193854382702720041m_-39=
+82071336191377926m_4963894322793530070m_8418518651094999814m_78555870143604=
+34111m_2669029374164474991m_6165564525324548001m_5141047835527967795m_-6572=
+965478973475544m_-1626719646696788910m_7810719973653505968m_663651798011989=
+8425m_-7219478906011815807m_-6135154165247496219m_-4208340437644407072m_156=
+3962520656182200m_-2970053342313678339m_2876642128780820337m_70751927307633=
+40423m_-1774220794246879468m_-7624115900135949115m_-9989463804449171m_-4706=
+514186226295402m_-1504374955081331250m_-4094491400770887758m_27836299987755=
+39976m_-1951372755552449610m_-1457775510937471645m_2093826095780753902m_-55=
+6367621480404980m_4531001507353373946m_-7769545250434678248m_-2117663381312=
+125397m_7059699523082181943m_-2248882994781306902m_-766117097611117197m_321=
+83454654178184m_5377296670857680089m_8430125932894171141m_42995588684791016=
+30m_5647907152548566966m_-3358001346628101726m_8071972081484321273m_4943932=
+201728976889m_-8819087447646299786m_-3313235534391805006m_-6525566244400920=
+134m_8451584510040188130m_-7423917814812804601m_5651249340068127021m_232500=
+954521637114m_400774765010234148m_3407089749487380064m_8822554148400541393m=
+_-7923175995539060600m_7150756138577675339m_1169483799654398507m_-646339006=
+1062887935m_6472410471625852122m_-5550396893514388160m_8863453666036143339m=
+_-110188649486959292m_-1648963544767367648m_5005219216384525071m_-653234080=
+7221461929m_-8422428908146768819m_-5454888563286121351m_5707175167774302822=
+m_3482357742994604621m_-658350205460636343m_-1327294591396539550m_347623591=
+249505164m_382382247575385049m_-844192016428375197m_-1069985386860339957m_-=
+5667098485113145592m_4532968189031112164m_-1305673361329948966m_-2769869231=
+217876485m_7241596020612413566m_-1834930294943398486m_3188408697326274851m_=
+-8497015390295801702m_5827467887951016340m_-604035816162216155m_-5955769571=
+987630529m_-6236386048299059416m_-1515462276854884385m_-3688294871567832693=
+m_5173404338683999151m_6767622464448599760m_946780985440633895m_68521157199=
+592312m_-5805148345340387727m_-1325793979144564953m_-7086209476459521522m_4=
+960313776900492103m_7391586241847297177m_-4560117885981324942m_-52318452729=
+74401750m_-3846573249257672781m_-3028831460323988697m_597273390138463381m_-=
+2586685548306967222m_-4379455177596130814m_3948859496929215174m_54557434899=
+37522975m_8605603721011619844m_-9170621498858721575m_3311107101358820646m_6=
+681047512037648279m_1199443884192649171m_-8514803688521030427m_-56042791396=
+79560864m_-4842072399775737m_-5348735785886142339m_2383072368638805162m_794=
+7215845786820828m_-7261654410099851125m_7632642118555413236m_-9966832118668=
+65516m_-7396811372363119603m_6216716885322548200m_-4493191713238580148m_699=
+8272488647322241m_-4397360168203451205m_645155751538249321m_-24429694914356=
+51732m_-2275361391650687591m_1724141233756570697m_-7972184025899626565m_-77=
+53290460536677228m_-3490518712294243593m_-1886082988690656068m_319262455496=
+3097020m_2698181077495785145m_9218758767467583293m_5197386415102418706m_-33=
+92361546178760090m_-2076526103109708165m_53517253783745421m_207511925272081=
+5910m_-4619970511891086617m_-6909406343021254563m_-480171794721396781m_1538=
+631433369043969m_-3318699955276086943m_7853070302952280038m_150202559888605=
+9213m_4004420132003560170m_-3744681102097415229m_3772548846967967601m_-6900=
+005045694833882m_4569441575443142784m_4151268109903840589m_2973102806259716=
+986m_4463171535702157107m_2791949236484493709m_-5285694120298807471m_267797=
+2860685466042m_5450134150195317272m_-7145525594249236547m_-3442526818060301=
+718m_-4716757916703240107m_5202717838593860660m_-3620220521357151071m_-1706=
+745593532242926m_-1824603028225813459m_2790180597937267947m_205095526373663=
+4308m_-6070046442133424230m_-4047802663347822900m_-875741844167858081m_-412=
+812500801015547m_-1579092137593904980m_4856030019000020660m_-18977794267327=
+51959m_-2461370492179263387m_-1077378388300973997m_-5258426942407288121m_50=
+7503649891566803m_2307792605842533658m_-7204384880898513043m_53512823069180=
+36764m_-5295751399024118574m_-205644889963004838m_6809007474025586452m_7760=
+534473307960290m_-9082535924844983631m_-8131801589206433309m_24536812749444=
+80074m_-7400923771568296368m_-5596826102828222869m_-1546920307306981689m_-3=
+678158062597879096m_8437998872213510712m_-1918716635857885102m_235876267745=
+1261489m_-9088724580646653691m_-2252600467652622990m_-2160443556788152771m_=
+1367531677802089363m_-8842886629988585396m_-7692583514181061034m_6820344633=
+946316663m_5321694158594720897m_-318374868439961684m_-4948655449911124518m_=
+-6489852418727863062m_-4810111682988768477m_4371449180362529994m_-347666744=
+7041950308m_3076731948889729112m_6752005904277469489m_-4917583465238616274m=
+_1491966649074654794m_-3561935398626475851m_9216922352513158359m_-296779518=
+4348943508m_3014190577635127874m_5549524309640112277m_6036200717828669850m_=
+-647032690260483027m_2099526826120840473m_-6949128613477025135m_-8198065513=
+933924168m_3995596314039908767m_-7776392162917481826m_-1440776296423708611m=
+_-965335690527853109m_-4689088334078934551m_-3404324731917232068m_-14246116=
+73796902700m_-7942765756343577839gmail-:19g" style=3D"direction:ltr;font-va=
+riant-numeric:normal;font-variant-east-asian:normal;font-variant-alternates=
+:normal;font-size-adjust:none;font-kerning:auto;font-feature-settings:norma=
+l;font-stretch:normal;font-size:small;line-height:1.5;overflow:auto hidden"=
+></div><br><span style=3D"font-family:georgia,serif;background-color:transp=
+arent">2. International Journal of Language, Literature and Culture (IJLLC)=
+. ISSN: 2582-9823,=C2=A0</span><a href=3D"https://aipublications.com/" styl=
+e=3D"font-family:Arial,Helvetica,sans-serif" target=3D"_blank">https://aipu=
+blications.com/</a><span style=3D"font-family:georgia,serif;background-colo=
+r:transparent">, Email:=C2=A0</span><a href=3D"mailto:editor.aipublications=
+@gmail.com" style=3D"font-family:Arial,Helvetica,sans-serif" target=3D"_bla=
+nk">editor.aipublications@gmail.com</a><div id=3D"m_1106103568998612596m_-4=
+700727677388531042m_-7307340780330703361m_-3741621391743767557m_61476715892=
+67326423m_-8331154753650769699m_-8409592067780772865m_7194796561726985089m_=
+-7494535463953373107m_8218948838605630435m_-5389823992632951381m_8529741401=
+130694115m_526474406439682679m_4651398855001870770m_746860584160042452m_-61=
+17776196198193105m_-5204253212922660557m_1249074538789277393m_-309390450594=
+8371272m_7333890124874918939m_6107023428412765387m_-1059418172721419096m_49=
+40055877111142892m_-1509873156788336692m_-2571894865275849695m_-56549057852=
+73018154m_-2134901882480202164m_-4485910163281097343m_823158786394930931m_1=
+27928982159023128m_-7020893350501552927m_-8423970041929899858m_231107892361=
+3800708m_-8944461284834748307m_-5509754547505171405m_4914395503376938971m_3=
+364497399531395167m_7253788891796008574m_-1305490477639821741m_-62635692161=
+97244185m_-7970287000937759025m_-5050591630654719065m_8062526525913401590m_=
+5089001922413883611m_-1401335089714771473m_8509982612287591336m_48628618962=
+45098873m_-5114041283356563163m_-7123769631212134198m_-516627056742971339m_=
+-3905426214957145387m_-7943590258700957505m_5212770063802944773m_-644195882=
+4839160794m_3631237548347789186m_6114256166481702813m_3897701727727935894m_=
+8766795533540551070m_7356725050824946268m_-6328711870296719411m_39831739216=
+21907216m_1194523337811556068m_-5446415741541301815m_-7991284662011470266m_=
+6044221379928405797m_5752626522288713334m_-776358467192858262m_-18652481932=
+0952745m_-601238895710418508m_1384177341445922871m_-2949661409891362902m_-8=
+890096963350778136m_-8611086499011796038m_4463135434984979666m_-50527416448=
+44245085m_9154281358917991439m_3240311095412124706m_6969802595557988039m_72=
+60339254387753674m_7326448421193211847m_3378465451991205809m_61777522480212=
+76846m_5927577850893628429m_-120887935049031701m_2269043801068066749m_81087=
+37869816414342m_-601529376021224479m_-6072229503538045434m_-497459931685643=
+5769m_-2815415724328357922m_2792965599901956659m_-7934080908292545190m_-443=
+3587657393684050m_970829517449694951m_969721002047268960m_45395658724901488=
+28m_7075209773214778694m_-5445357150440088105m_7951658786495485149m_-795339=
+3060384549317m_5237977548673693331m_8402346789254469185m_822067059399426459=
+0m_8227363248314126532m_299258110854450460m_1173657853588728621m_3084727955=
+77500457m_5843225438564842521m_179749676550435631m_4031669939058263276m_530=
+1283842467385465m_-8799759703599396809m_8005794265992845014m_-2011996923306=
+242765m_2031401893069824423m_-672372069053178551m_573748591988510478m_22870=
+03855878445857m_-4412643962739055078m_-7350673480639208053m_-11381397404247=
+36932m_-8227351328610617544m_4892578038839555319m_-4909042520766417825m_-70=
+76168204455273602m_-455033463180288255m_-8544679828057043494m_8184499118374=
+90842m_4246798170155788068m_80024582037111599m_-6716268243637837177m_484553=
+2370641055414m_6592633441703491652m_-1842147987275081663m_14354310070760450=
+4m_-8309390706878417625m_6656517660347405049m_-4771221075084836652m_-261694=
+5315561505767m_-4207542553720841470m_7200951861500017305m_64751055762917878=
+4m_-1487245376918106770m_3757654977758993599m_-1953796423764184760m_5036569=
+438707765424m_-134604863235175226m_8820187409544574529m_-251993891759917869=
+2m_5337773772674008630m_-8599539275380801252m_5372979090125693276m_-1741290=
+593947264676m_-1133646277252934027m_-5193854382702720041m_-3982071336191377=
+926m_4963894322793530070m_8418518651094999814m_7855587014360434111m_2669029=
+374164474991m_6165564525324548001m_5141047835527967795m_-657296547897347554=
+4m_-1626719646696788910m_7810719973653505968m_6636517980119898425m_-7219478=
+906011815807m_-6135154165247496219m_-4208340437644407072m_15639625206561822=
+00m_-2970053342313678339m_2876642128780820337m_7075192730763340423m_-177422=
+0794246879468m_-7624115900135949115m_-9989463804449171m_-470651418622629540=
+2m_-1504374955081331250m_-4094491400770887758m_2783629998775539976m_-195137=
+2755552449610m_-1457775510937471645m_2093826095780753902m_-5563676214804049=
+80m_4531001507353373946m_-7769545250434678248m_-2117663381312125397m_705969=
+9523082181943m_-2248882994781306902m_-766117097611117197m_32183454654178184=
+m_5377296670857680089m_8430125932894171141m_4299558868479101630m_5647907152=
+548566966m_-3358001346628101726m_8071972081484321273m_4943932201728976889m_=
+-8819087447646299786m_-3313235534391805006m_-6525566244400920134m_845158451=
+0040188130m_-7423917814812804601m_5651249340068127021m_232500954521637114m_=
+400774765010234148m_3407089749487380064m_8822554148400541393m_-792317599553=
+9060600m_7150756138577675339m_1169483799654398507m_-6463390061062887935m_64=
+72410471625852122m_-5550396893514388160m_8863453666036143339m_-110188649486=
+959292m_-1648963544767367648m_5005219216384525071m_-6532340807221461929m_-8=
+422428908146768819m_-5454888563286121351m_5707175167774302822m_348235774299=
+4604621m_-658350205460636343m_-1327294591396539550m_347623591249505164m_382=
+382247575385049m_-844192016428375197m_-1069985386860339957m_-56670984851131=
+45592m_4532968189031112164m_-1305673361329948966m_-2769869231217876485m_724=
+1596020612413566m_-1834930294943398486m_3188408697326274851m_-8497015390295=
+801702m_5827467887951016340m_-604035816162216155m_-5955769571987630529m_-62=
+36386048299059416m_-1515462276854884385m_-3688294871567832693m_517340433868=
+3999151m_6767622464448599760m_946780985440633895m_68521157199592312m_-58051=
+48345340387727m_-1325793979144564953m_-7086209476459521522m_496031377690049=
+2103m_7391586241847297177m_-4560117885981324942m_-5231845272974401750m_-384=
+6573249257672781m_-3028831460323988697m_597273390138463381m_-25866855483069=
+67222m_-4379455177596130814m_3948859496929215174m_5455743489937522975m_8605=
+603721011619844m_-9170621498858721575m_3311107101358820646m_668104751203764=
+8279m_1199443884192649171m_-8514803688521030427m_-5604279139679560864m_-484=
+2072399775737m_-5348735785886142339m_2383072368638805162m_79472158457868208=
+28m_-7261654410099851125m_7632642118555413236m_-996683211866865516m_-739681=
+1372363119603m_6216716885322548200m_-4493191713238580148m_69982724886473222=
+41m_-4397360168203451205m_645155751538249321m_-2442969491435651732m_-227536=
+1391650687591m_1724141233756570697m_-7972184025899626565m_-7753290460536677=
+228m_-3490518712294243593m_-1886082988690656068m_3192624554963097020m_26981=
+81077495785145m_9218758767467583293m_5197386415102418706m_-3392361546178760=
+090m_-2076526103109708165m_53517253783745421m_2075119252720815910m_-4619970=
+511891086617m_-6909406343021254563m_-480171794721396781m_153863143336904396=
+9m_-3318699955276086943m_7853070302952280038m_1502025598886059213m_40044201=
+32003560170m_-3744681102097415229m_3772548846967967601m_-690000504569483388=
+2m_4569441575443142784m_4151268109903840589m_2973102806259716986m_446317153=
+5702157107m_2791949236484493709m_-5285694120298807471m_2677972860685466042m=
+_5450134150195317272m_-7145525594249236547m_-3442526818060301718m_-47167579=
+16703240107m_5202717838593860660m_-3620220521357151071m_-170674559353224292=
+6m_-1824603028225813459m_2790180597937267947m_2050955263736634308m_-6070046=
+442133424230m_-4047802663347822900m_-875741844167858081m_-41281250080101554=
+7m_-1579092137593904980m_4856030019000020660m_-1897779426732751959m_-246137=
+0492179263387m_-1077378388300973997m_-5258426942407288121m_5075036498915668=
+03m_2307792605842533658m_-7204384880898513043m_5351282306918036764m_-529575=
+1399024118574m_-205644889963004838m_6809007474025586452m_776053447330796029=
+0m_-9082535924844983631m_-8131801589206433309m_2453681274944480074m_-740092=
+3771568296368m_-5596826102828222869m_-1546920307306981689m_-367815806259787=
+9096m_8437998872213510712m_-1918716635857885102m_2358762677451261489m_-9088=
+724580646653691m_-2252600467652622990m_-2160443556788152771m_13675316778020=
+89363m_-8842886629988585396m_-7692583514181061034m_6820344633946316663m_532=
+1694158594720897m_-318374868439961684m_-4948655449911124518m_-6489852418727=
+863062m_-4810111682988768477m_4371449180362529994m_-3476667447041950308m_30=
+76731948889729112m_6752005904277469489m_-4917583465238616274m_1491966649074=
+654794m_-3561935398626475851m_9216922352513158359m_-2967795184348943508m_30=
+14190577635127874m_5549524309640112277m_6036200717828669850m_-6470326902604=
+83027m_2099526826120840473m_-6949128613477025135m_-8198065513933924168m_399=
+5596314039908767m_-7776392162917481826m_-1440776296423708611m_-965335690527=
+853109m_-4689088334078934551m_-3404324731917232068m_-1424611673796902700m_-=
+7942765756343577839gmail-:19g" style=3D"direction:ltr;font-variant-numeric:=
+normal;font-variant-east-asian:normal;font-variant-alternates:normal;font-s=
+ize-adjust:none;font-kerning:auto;font-feature-settings:normal;font-stretch=
+:normal;font-size:small;line-height:1.5;overflow:auto hidden"></div><br><sp=
+an style=3D"font-family:georgia,serif;background-color:transparent">3. Inte=
+rnational Journal of Teaching, Learning and Education Development (IJTLE), =
+ISSN: 2583-4371,=C2=A0</span><a href=3D"https://ijtle.com/" style=3D"font-f=
+amily:Arial,Helvetica,sans-serif" target=3D"_blank">https://ijtle.com</a><s=
+pan style=3D"font-family:georgia,serif;background-color:transparent">, Emai=
+l:=C2=A0</span><a href=3D"mailto:editor.ijtle@gmail.com" style=3D"font-fami=
+ly:Arial,Helvetica,sans-serif" target=3D"_blank">editor.ijtle@gmail.com</a>=
+<div id=3D"m_1106103568998612596m_-4700727677388531042m_-730734078033070336=
+1m_-3741621391743767557m_6147671589267326423m_-8331154753650769699m_-840959=
+2067780772865m_7194796561726985089m_-7494535463953373107m_82189488386056304=
+35m_-5389823992632951381m_8529741401130694115m_526474406439682679m_46513988=
+55001870770m_746860584160042452m_-6117776196198193105m_-5204253212922660557=
+m_1249074538789277393m_-3093904505948371272m_7333890124874918939m_610702342=
+8412765387m_-1059418172721419096m_4940055877111142892m_-1509873156788336692=
+m_-2571894865275849695m_-5654905785273018154m_-2134901882480202164m_-448591=
+0163281097343m_823158786394930931m_127928982159023128m_-7020893350501552927=
+m_-8423970041929899858m_2311078923613800708m_-8944461284834748307m_-5509754=
+547505171405m_4914395503376938971m_3364497399531395167m_7253788891796008574=
+m_-1305490477639821741m_-6263569216197244185m_-7970287000937759025m_-505059=
+1630654719065m_8062526525913401590m_5089001922413883611m_-14013350897147714=
+73m_8509982612287591336m_4862861896245098873m_-5114041283356563163m_-712376=
+9631212134198m_-516627056742971339m_-3905426214957145387m_-7943590258700957=
+505m_5212770063802944773m_-6441958824839160794m_3631237548347789186m_611425=
+6166481702813m_3897701727727935894m_8766795533540551070m_735672505082494626=
+8m_-6328711870296719411m_3983173921621907216m_1194523337811556068m_-5446415=
+741541301815m_-7991284662011470266m_6044221379928405797m_575262652228871333=
+4m_-776358467192858262m_-186524819320952745m_-601238895710418508m_138417734=
+1445922871m_-2949661409891362902m_-8890096963350778136m_-861108649901179603=
+8m_4463135434984979666m_-5052741644844245085m_9154281358917991439m_32403110=
+95412124706m_6969802595557988039m_7260339254387753674m_7326448421193211847m=
+_3378465451991205809m_6177752248021276846m_5927577850893628429m_-1208879350=
+49031701m_2269043801068066749m_8108737869816414342m_-601529376021224479m_-6=
+072229503538045434m_-4974599316856435769m_-2815415724328357922m_27929655999=
+01956659m_-7934080908292545190m_-4433587657393684050m_970829517449694951m_9=
+69721002047268960m_4539565872490148828m_7075209773214778694m_-5445357150440=
+088105m_7951658786495485149m_-7953393060384549317m_5237977548673693331m_840=
+2346789254469185m_8220670593994264590m_8227363248314126532m_299258110854450=
+460m_1173657853588728621m_308472795577500457m_5843225438564842521m_17974967=
+6550435631m_4031669939058263276m_5301283842467385465m_-8799759703599396809m=
+_8005794265992845014m_-2011996923306242765m_2031401893069824423m_-672372069=
+053178551m_573748591988510478m_2287003855878445857m_-4412643962739055078m_-=
+7350673480639208053m_-1138139740424736932m_-8227351328610617544m_4892578038=
+839555319m_-4909042520766417825m_-7076168204455273602m_-455033463180288255m=
+_-8544679828057043494m_818449911837490842m_4246798170155788068m_80024582037=
+111599m_-6716268243637837177m_4845532370641055414m_6592633441703491652m_-18=
+42147987275081663m_143543100707604504m_-8309390706878417625m_66565176603474=
+05049m_-4771221075084836652m_-2616945315561505767m_-4207542553720841470m_72=
+00951861500017305m_647510557629178784m_-1487245376918106770m_37576549777589=
+93599m_-1953796423764184760m_5036569438707765424m_-134604863235175226m_8820=
+187409544574529m_-2519938917599178692m_5337773772674008630m_-85995392753808=
+01252m_5372979090125693276m_-1741290593947264676m_-1133646277252934027m_-51=
+93854382702720041m_-3982071336191377926m_4963894322793530070m_8418518651094=
+999814m_7855587014360434111m_2669029374164474991m_6165564525324548001m_5141=
+047835527967795m_-6572965478973475544m_-1626719646696788910m_78107199736535=
+05968m_6636517980119898425m_-7219478906011815807m_-6135154165247496219m_-42=
+08340437644407072m_1563962520656182200m_-2970053342313678339m_2876642128780=
+820337m_7075192730763340423m_-1774220794246879468m_-7624115900135949115m_-9=
+989463804449171m_-4706514186226295402m_-1504374955081331250m_-4094491400770=
+887758m_2783629998775539976m_-1951372755552449610m_-1457775510937471645m_20=
+93826095780753902m_-556367621480404980m_4531001507353373946m_-7769545250434=
+678248m_-2117663381312125397m_7059699523082181943m_-2248882994781306902m_-7=
+66117097611117197m_32183454654178184m_5377296670857680089m_8430125932894171=
+141m_4299558868479101630m_5647907152548566966m_-3358001346628101726m_807197=
+2081484321273m_4943932201728976889m_-8819087447646299786m_-3313235534391805=
+006m_-6525566244400920134m_8451584510040188130m_-7423917814812804601m_56512=
+49340068127021m_232500954521637114m_400774765010234148m_3407089749487380064=
+m_8822554148400541393m_-7923175995539060600m_7150756138577675339m_116948379=
+9654398507m_-6463390061062887935m_6472410471625852122m_-5550396893514388160=
+m_8863453666036143339m_-110188649486959292m_-1648963544767367648m_500521921=
+6384525071m_-6532340807221461929m_-8422428908146768819m_-545488856328612135=
+1m_5707175167774302822m_3482357742994604621m_-658350205460636343m_-13272945=
+91396539550m_347623591249505164m_382382247575385049m_-844192016428375197m_-=
+1069985386860339957m_-5667098485113145592m_4532968189031112164m_-1305673361=
+329948966m_-2769869231217876485m_7241596020612413566m_-1834930294943398486m=
+_3188408697326274851m_-8497015390295801702m_5827467887951016340m_-604035816=
+162216155m_-5955769571987630529m_-6236386048299059416m_-1515462276854884385=
+m_-3688294871567832693m_5173404338683999151m_6767622464448599760m_946780985=
+440633895m_68521157199592312m_-5805148345340387727m_-1325793979144564953m_-=
+7086209476459521522m_4960313776900492103m_7391586241847297177m_-45601178859=
+81324942m_-5231845272974401750m_-3846573249257672781m_-3028831460323988697m=
+_597273390138463381m_-2586685548306967222m_-4379455177596130814m_3948859496=
+929215174m_5455743489937522975m_8605603721011619844m_-9170621498858721575m_=
+3311107101358820646m_6681047512037648279m_1199443884192649171m_-85148036885=
+21030427m_-5604279139679560864m_-4842072399775737m_-5348735785886142339m_23=
+83072368638805162m_7947215845786820828m_-7261654410099851125m_7632642118555=
+413236m_-996683211866865516m_-7396811372363119603m_6216716885322548200m_-44=
+93191713238580148m_6998272488647322241m_-4397360168203451205m_6451557515382=
+49321m_-2442969491435651732m_-2275361391650687591m_1724141233756570697m_-79=
+72184025899626565m_-7753290460536677228m_-3490518712294243593m_-18860829886=
+90656068m_3192624554963097020m_2698181077495785145m_9218758767467583293m_51=
+97386415102418706m_-3392361546178760090m_-2076526103109708165m_535172537837=
+45421m_2075119252720815910m_-4619970511891086617m_-6909406343021254563m_-48=
+0171794721396781m_1538631433369043969m_-3318699955276086943m_78530703029522=
+80038m_1502025598886059213m_4004420132003560170m_-3744681102097415229m_3772=
+548846967967601m_-6900005045694833882m_4569441575443142784m_415126810990384=
+0589m_2973102806259716986m_4463171535702157107m_2791949236484493709m_-52856=
+94120298807471m_2677972860685466042m_5450134150195317272m_-7145525594249236=
+547m_-3442526818060301718m_-4716757916703240107m_5202717838593860660m_-3620=
+220521357151071m_-1706745593532242926m_-1824603028225813459m_27901805979372=
+67947m_2050955263736634308m_-6070046442133424230m_-4047802663347822900m_-87=
+5741844167858081m_-412812500801015547m_-1579092137593904980m_48560300190000=
+20660m_-1897779426732751959m_-2461370492179263387m_-1077378388300973997m_-5=
+258426942407288121m_507503649891566803m_2307792605842533658m_-7204384880898=
+513043m_5351282306918036764m_-5295751399024118574m_-205644889963004838m_680=
+9007474025586452m_7760534473307960290m_-9082535924844983631m_-8131801589206=
+433309m_2453681274944480074m_-7400923771568296368m_-5596826102828222869m_-1=
+546920307306981689m_-3678158062597879096m_8437998872213510712m_-19187166358=
+57885102m_2358762677451261489m_-9088724580646653691m_-2252600467652622990m_=
+-2160443556788152771m_1367531677802089363m_-8842886629988585396m_-769258351=
+4181061034m_6820344633946316663m_5321694158594720897m_-318374868439961684m_=
+-4948655449911124518m_-6489852418727863062m_-4810111682988768477m_437144918=
+0362529994m_-3476667447041950308m_3076731948889729112m_6752005904277469489m=
+_-4917583465238616274m_1491966649074654794m_-3561935398626475851m_921692235=
+2513158359m_-2967795184348943508m_3014190577635127874m_5549524309640112277m=
+_6036200717828669850m_-647032690260483027m_2099526826120840473m_-6949128613=
+477025135m_-8198065513933924168m_3995596314039908767m_-7776392162917481826m=
+_-1440776296423708611m_-965335690527853109m_-4689088334078934551m_-34043247=
+31917232068m_-1424611673796902700m_-7942765756343577839gmail-:19g" style=3D=
+"direction:ltr;font-variant-numeric:normal;font-variant-east-asian:normal;f=
+ont-variant-alternates:normal;font-size-adjust:none;font-kerning:auto;font-=
+feature-settings:normal;font-stretch:normal;font-size:small;line-height:1.5=
+;overflow:auto hidden"></div><br><span style=3D"font-family:georgia,serif;b=
+ackground-color:transparent">4. International Journal of Advanced Engineeri=
+ng, Management, and Science (IJAEMS).=C2=A0 ISSN: 2454-1311,=C2=A0</span><a=
+ href=3D"https://ijaems.com/" style=3D"font-family:Arial,Helvetica,sans-ser=
+if" target=3D"_blank">https://ijaems.com/</a><span style=3D"font-family:geo=
+rgia,serif;background-color:transparent">, Email:=C2=A0</span><a href=3D"ma=
+ilto:ijaems.editor@gmail.com" style=3D"font-family:Arial,Helvetica,sans-ser=
+if" target=3D"_blank">ijaems.editor@gmail.com</a><div id=3D"m_1106103568998=
+612596m_-4700727677388531042m_-7307340780330703361m_-3741621391743767557m_6=
+147671589267326423m_-8331154753650769699m_-8409592067780772865m_71947965617=
+26985089m_-7494535463953373107m_8218948838605630435m_-5389823992632951381m_=
+8529741401130694115m_526474406439682679m_4651398855001870770m_7468605841600=
+42452m_-6117776196198193105m_-5204253212922660557m_1249074538789277393m_-30=
+93904505948371272m_7333890124874918939m_6107023428412765387m_-1059418172721=
+419096m_4940055877111142892m_-1509873156788336692m_-2571894865275849695m_-5=
+654905785273018154m_-2134901882480202164m_-4485910163281097343m_82315878639=
+4930931m_127928982159023128m_-7020893350501552927m_-8423970041929899858m_23=
+11078923613800708m_-8944461284834748307m_-5509754547505171405m_491439550337=
+6938971m_3364497399531395167m_7253788891796008574m_-1305490477639821741m_-6=
+263569216197244185m_-7970287000937759025m_-5050591630654719065m_80625265259=
+13401590m_5089001922413883611m_-1401335089714771473m_8509982612287591336m_4=
+862861896245098873m_-5114041283356563163m_-7123769631212134198m_-5166270567=
+42971339m_-3905426214957145387m_-7943590258700957505m_5212770063802944773m_=
+-6441958824839160794m_3631237548347789186m_6114256166481702813m_38977017277=
+27935894m_8766795533540551070m_7356725050824946268m_-6328711870296719411m_3=
+983173921621907216m_1194523337811556068m_-5446415741541301815m_-79912846620=
+11470266m_6044221379928405797m_5752626522288713334m_-776358467192858262m_-1=
+86524819320952745m_-601238895710418508m_1384177341445922871m_-2949661409891=
+362902m_-8890096963350778136m_-8611086499011796038m_4463135434984979666m_-5=
+052741644844245085m_9154281358917991439m_3240311095412124706m_6969802595557=
+988039m_7260339254387753674m_7326448421193211847m_3378465451991205809m_6177=
+752248021276846m_5927577850893628429m_-120887935049031701m_2269043801068066=
+749m_8108737869816414342m_-601529376021224479m_-6072229503538045434m_-49745=
+99316856435769m_-2815415724328357922m_2792965599901956659m_-793408090829254=
+5190m_-4433587657393684050m_970829517449694951m_969721002047268960m_4539565=
+872490148828m_7075209773214778694m_-5445357150440088105m_795165878649548514=
+9m_-7953393060384549317m_5237977548673693331m_8402346789254469185m_82206705=
+93994264590m_8227363248314126532m_299258110854450460m_1173657853588728621m_=
+308472795577500457m_5843225438564842521m_179749676550435631m_40316699390582=
+63276m_5301283842467385465m_-8799759703599396809m_8005794265992845014m_-201=
+1996923306242765m_2031401893069824423m_-672372069053178551m_573748591988510=
+478m_2287003855878445857m_-4412643962739055078m_-7350673480639208053m_-1138=
+139740424736932m_-8227351328610617544m_4892578038839555319m_-49090425207664=
+17825m_-7076168204455273602m_-455033463180288255m_-8544679828057043494m_818=
+449911837490842m_4246798170155788068m_80024582037111599m_-67162682436378371=
+77m_4845532370641055414m_6592633441703491652m_-1842147987275081663m_1435431=
+00707604504m_-8309390706878417625m_6656517660347405049m_-477122107508483665=
+2m_-2616945315561505767m_-4207542553720841470m_7200951861500017305m_6475105=
+57629178784m_-1487245376918106770m_3757654977758993599m_-195379642376418476=
+0m_5036569438707765424m_-134604863235175226m_8820187409544574529m_-25199389=
+17599178692m_5337773772674008630m_-8599539275380801252m_5372979090125693276=
+m_-1741290593947264676m_-1133646277252934027m_-5193854382702720041m_-398207=
+1336191377926m_4963894322793530070m_8418518651094999814m_785558701436043411=
+1m_2669029374164474991m_6165564525324548001m_5141047835527967795m_-65729654=
+78973475544m_-1626719646696788910m_7810719973653505968m_6636517980119898425=
+m_-7219478906011815807m_-6135154165247496219m_-4208340437644407072m_1563962=
+520656182200m_-2970053342313678339m_2876642128780820337m_707519273076334042=
+3m_-1774220794246879468m_-7624115900135949115m_-9989463804449171m_-47065141=
+86226295402m_-1504374955081331250m_-4094491400770887758m_278362999877553997=
+6m_-1951372755552449610m_-1457775510937471645m_2093826095780753902m_-556367=
+621480404980m_4531001507353373946m_-7769545250434678248m_-21176633813121253=
+97m_7059699523082181943m_-2248882994781306902m_-766117097611117197m_3218345=
+4654178184m_5377296670857680089m_8430125932894171141m_4299558868479101630m_=
+5647907152548566966m_-3358001346628101726m_8071972081484321273m_49439322017=
+28976889m_-8819087447646299786m_-3313235534391805006m_-6525566244400920134m=
+_8451584510040188130m_-7423917814812804601m_5651249340068127021m_2325009545=
+21637114m_400774765010234148m_3407089749487380064m_8822554148400541393m_-79=
+23175995539060600m_7150756138577675339m_1169483799654398507m_-6463390061062=
+887935m_6472410471625852122m_-5550396893514388160m_8863453666036143339m_-11=
+0188649486959292m_-1648963544767367648m_5005219216384525071m_-6532340807221=
+461929m_-8422428908146768819m_-5454888563286121351m_5707175167774302822m_34=
+82357742994604621m_-658350205460636343m_-1327294591396539550m_3476235912495=
+05164m_382382247575385049m_-844192016428375197m_-1069985386860339957m_-5667=
+098485113145592m_4532968189031112164m_-1305673361329948966m_-27698692312178=
+76485m_7241596020612413566m_-1834930294943398486m_3188408697326274851m_-849=
+7015390295801702m_5827467887951016340m_-604035816162216155m_-59557695719876=
+30529m_-6236386048299059416m_-1515462276854884385m_-3688294871567832693m_51=
+73404338683999151m_6767622464448599760m_946780985440633895m_685211571995923=
+12m_-5805148345340387727m_-1325793979144564953m_-7086209476459521522m_49603=
+13776900492103m_7391586241847297177m_-4560117885981324942m_-523184527297440=
+1750m_-3846573249257672781m_-3028831460323988697m_597273390138463381m_-2586=
+685548306967222m_-4379455177596130814m_3948859496929215174m_545574348993752=
+2975m_8605603721011619844m_-9170621498858721575m_3311107101358820646m_66810=
+47512037648279m_1199443884192649171m_-8514803688521030427m_-560427913967956=
+0864m_-4842072399775737m_-5348735785886142339m_2383072368638805162m_7947215=
+845786820828m_-7261654410099851125m_7632642118555413236m_-99668321186686551=
+6m_-7396811372363119603m_6216716885322548200m_-4493191713238580148m_6998272=
+488647322241m_-4397360168203451205m_645155751538249321m_-244296949143565173=
+2m_-2275361391650687591m_1724141233756570697m_-7972184025899626565m_-775329=
+0460536677228m_-3490518712294243593m_-1886082988690656068m_3192624554963097=
+020m_2698181077495785145m_9218758767467583293m_5197386415102418706m_-339236=
+1546178760090m_-2076526103109708165m_53517253783745421m_2075119252720815910=
+m_-4619970511891086617m_-6909406343021254563m_-480171794721396781m_15386314=
+33369043969m_-3318699955276086943m_7853070302952280038m_1502025598886059213=
+m_4004420132003560170m_-3744681102097415229m_3772548846967967601m_-69000050=
+45694833882m_4569441575443142784m_4151268109903840589m_2973102806259716986m=
+_4463171535702157107m_2791949236484493709m_-5285694120298807471m_2677972860=
+685466042m_5450134150195317272m_-7145525594249236547m_-3442526818060301718m=
+_-4716757916703240107m_5202717838593860660m_-3620220521357151071m_-17067455=
+93532242926m_-1824603028225813459m_2790180597937267947m_2050955263736634308=
+m_-6070046442133424230m_-4047802663347822900m_-875741844167858081m_-4128125=
+00801015547m_-1579092137593904980m_4856030019000020660m_-189777942673275195=
+9m_-2461370492179263387m_-1077378388300973997m_-5258426942407288121m_507503=
+649891566803m_2307792605842533658m_-7204384880898513043m_535128230691803676=
+4m_-5295751399024118574m_-205644889963004838m_6809007474025586452m_77605344=
+73307960290m_-9082535924844983631m_-8131801589206433309m_245368127494448007=
+4m_-7400923771568296368m_-5596826102828222869m_-1546920307306981689m_-36781=
+58062597879096m_8437998872213510712m_-1918716635857885102m_2358762677451261=
+489m_-9088724580646653691m_-2252600467652622990m_-2160443556788152771m_1367=
+531677802089363m_-8842886629988585396m_-7692583514181061034m_68203446339463=
+16663m_5321694158594720897m_-318374868439961684m_-4948655449911124518m_-648=
+9852418727863062m_-4810111682988768477m_4371449180362529994m_-3476667447041=
+950308m_3076731948889729112m_6752005904277469489m_-4917583465238616274m_149=
+1966649074654794m_-3561935398626475851m_9216922352513158359m_-2967795184348=
+943508m_3014190577635127874m_5549524309640112277m_6036200717828669850m_-647=
+032690260483027m_2099526826120840473m_-6949128613477025135m_-81980655139339=
+24168m_3995596314039908767m_-7776392162917481826m_-1440776296423708611m_-96=
+5335690527853109m_-4689088334078934551m_-3404324731917232068m_-142461167379=
+6902700m_-7942765756343577839gmail-:19g" style=3D"direction:ltr;font-varian=
+t-numeric:normal;font-variant-east-asian:normal;font-variant-alternates:nor=
+mal;font-size-adjust:none;font-kerning:auto;font-feature-settings:normal;fo=
+nt-stretch:normal;font-size:small;line-height:1.5;overflow:auto hidden"></d=
+iv><br><span style=3D"font-family:georgia,serif;background-color:transparen=
+t">5. International Journal of Advanced Engineering Research and Science (I=
+JAERS), ISSN:2349-6495(P)| 2456-1908(O), CAPES,=C2=A0</span><a href=3D"http=
+s://ijaers.com/" style=3D"font-family:Arial,Helvetica,sans-serif" target=3D=
+"_blank">https://ijaers.com/</a><span style=3D"font-family:georgia,serif;ba=
+ckground-color:transparent">, Email:=C2=A0</span><a href=3D"mailto:editor.i=
+jaers@gmail.com" style=3D"font-family:Arial,Helvetica,sans-serif" target=3D=
+"_blank">editor.ijaers@gmail.com</a><div id=3D"m_1106103568998612596m_-4700=
+727677388531042m_-7307340780330703361m_-3741621391743767557m_61476715892673=
+26423m_-8331154753650769699m_-8409592067780772865m_7194796561726985089m_-74=
+94535463953373107m_8218948838605630435m_-5389823992632951381m_8529741401130=
+694115m_526474406439682679m_4651398855001870770m_746860584160042452m_-61177=
+76196198193105m_-5204253212922660557m_1249074538789277393m_-309390450594837=
+1272m_7333890124874918939m_6107023428412765387m_-1059418172721419096m_49400=
+55877111142892m_-1509873156788336692m_-2571894865275849695m_-56549057852730=
+18154m_-2134901882480202164m_-4485910163281097343m_823158786394930931m_1279=
+28982159023128m_-7020893350501552927m_-8423970041929899858m_231107892361380=
+0708m_-8944461284834748307m_-5509754547505171405m_4914395503376938971m_3364=
+497399531395167m_7253788891796008574m_-1305490477639821741m_-62635692161972=
+44185m_-7970287000937759025m_-5050591630654719065m_8062526525913401590m_508=
+9001922413883611m_-1401335089714771473m_8509982612287591336m_48628618962450=
+98873m_-5114041283356563163m_-7123769631212134198m_-516627056742971339m_-39=
+05426214957145387m_-7943590258700957505m_5212770063802944773m_-644195882483=
+9160794m_3631237548347789186m_6114256166481702813m_3897701727727935894m_876=
+6795533540551070m_7356725050824946268m_-6328711870296719411m_39831739216219=
+07216m_1194523337811556068m_-5446415741541301815m_-7991284662011470266m_604=
+4221379928405797m_5752626522288713334m_-776358467192858262m_-18652481932095=
+2745m_-601238895710418508m_1384177341445922871m_-2949661409891362902m_-8890=
+096963350778136m_-8611086499011796038m_4463135434984979666m_-50527416448442=
+45085m_9154281358917991439m_3240311095412124706m_6969802595557988039m_72603=
+39254387753674m_7326448421193211847m_3378465451991205809m_61777522480212768=
+46m_5927577850893628429m_-120887935049031701m_2269043801068066749m_81087378=
+69816414342m_-601529376021224479m_-6072229503538045434m_-497459931685643576=
+9m_-2815415724328357922m_2792965599901956659m_-7934080908292545190m_-443358=
+7657393684050m_970829517449694951m_969721002047268960m_4539565872490148828m=
+_7075209773214778694m_-5445357150440088105m_7951658786495485149m_-795339306=
+0384549317m_5237977548673693331m_8402346789254469185m_8220670593994264590m_=
+8227363248314126532m_299258110854450460m_1173657853588728621m_3084727955775=
+00457m_5843225438564842521m_179749676550435631m_4031669939058263276m_530128=
+3842467385465m_-8799759703599396809m_8005794265992845014m_-2011996923306242=
+765m_2031401893069824423m_-672372069053178551m_573748591988510478m_22870038=
+55878445857m_-4412643962739055078m_-7350673480639208053m_-11381397404247369=
+32m_-8227351328610617544m_4892578038839555319m_-4909042520766417825m_-70761=
+68204455273602m_-455033463180288255m_-8544679828057043494m_8184499118374908=
+42m_4246798170155788068m_80024582037111599m_-6716268243637837177m_484553237=
+0641055414m_6592633441703491652m_-1842147987275081663m_143543100707604504m_=
+-8309390706878417625m_6656517660347405049m_-4771221075084836652m_-261694531=
+5561505767m_-4207542553720841470m_7200951861500017305m_647510557629178784m_=
+-1487245376918106770m_3757654977758993599m_-1953796423764184760m_5036569438=
+707765424m_-134604863235175226m_8820187409544574529m_-2519938917599178692m_=
+5337773772674008630m_-8599539275380801252m_5372979090125693276m_-1741290593=
+947264676m_-1133646277252934027m_-5193854382702720041m_-3982071336191377926=
+m_4963894322793530070m_8418518651094999814m_7855587014360434111m_2669029374=
+164474991m_6165564525324548001m_5141047835527967795m_-6572965478973475544m_=
+-1626719646696788910m_7810719973653505968m_6636517980119898425m_-7219478906=
+011815807m_-6135154165247496219m_-4208340437644407072m_1563962520656182200m=
+_-2970053342313678339m_2876642128780820337m_7075192730763340423m_-177422079=
+4246879468m_-7624115900135949115m_-9989463804449171m_-4706514186226295402m_=
+-1504374955081331250m_-4094491400770887758m_2783629998775539976m_-195137275=
+5552449610m_-1457775510937471645m_2093826095780753902m_-556367621480404980m=
+_4531001507353373946m_-7769545250434678248m_-2117663381312125397m_705969952=
+3082181943m_-2248882994781306902m_-766117097611117197m_32183454654178184m_5=
+377296670857680089m_8430125932894171141m_4299558868479101630m_5647907152548=
+566966m_-3358001346628101726m_8071972081484321273m_4943932201728976889m_-88=
+19087447646299786m_-3313235534391805006m_-6525566244400920134m_845158451004=
+0188130m_-7423917814812804601m_5651249340068127021m_232500954521637114m_400=
+774765010234148m_3407089749487380064m_8822554148400541393m_-792317599553906=
+0600m_7150756138577675339m_1169483799654398507m_-6463390061062887935m_64724=
+10471625852122m_-5550396893514388160m_8863453666036143339m_-110188649486959=
+292m_-1648963544767367648m_5005219216384525071m_-6532340807221461929m_-8422=
+428908146768819m_-5454888563286121351m_5707175167774302822m_348235774299460=
+4621m_-658350205460636343m_-1327294591396539550m_347623591249505164m_382382=
+247575385049m_-844192016428375197m_-1069985386860339957m_-56670984851131455=
+92m_4532968189031112164m_-1305673361329948966m_-2769869231217876485m_724159=
+6020612413566m_-1834930294943398486m_3188408697326274851m_-8497015390295801=
+702m_5827467887951016340m_-604035816162216155m_-5955769571987630529m_-62363=
+86048299059416m_-1515462276854884385m_-3688294871567832693m_517340433868399=
+9151m_6767622464448599760m_946780985440633895m_68521157199592312m_-58051483=
+45340387727m_-1325793979144564953m_-7086209476459521522m_496031377690049210=
+3m_7391586241847297177m_-4560117885981324942m_-5231845272974401750m_-384657=
+3249257672781m_-3028831460323988697m_597273390138463381m_-25866855483069672=
+22m_-4379455177596130814m_3948859496929215174m_5455743489937522975m_8605603=
+721011619844m_-9170621498858721575m_3311107101358820646m_668104751203764827=
+9m_1199443884192649171m_-8514803688521030427m_-5604279139679560864m_-484207=
+2399775737m_-5348735785886142339m_2383072368638805162m_7947215845786820828m=
+_-7261654410099851125m_7632642118555413236m_-996683211866865516m_-739681137=
+2363119603m_6216716885322548200m_-4493191713238580148m_6998272488647322241m=
+_-4397360168203451205m_645155751538249321m_-2442969491435651732m_-227536139=
+1650687591m_1724141233756570697m_-7972184025899626565m_-7753290460536677228=
+m_-3490518712294243593m_-1886082988690656068m_3192624554963097020m_26981810=
+77495785145m_9218758767467583293m_5197386415102418706m_-3392361546178760090=
+m_-2076526103109708165m_53517253783745421m_2075119252720815910m_-4619970511=
+891086617m_-6909406343021254563m_-480171794721396781m_1538631433369043969m_=
+-3318699955276086943m_7853070302952280038m_1502025598886059213m_40044201320=
+03560170m_-3744681102097415229m_3772548846967967601m_-6900005045694833882m_=
+4569441575443142784m_4151268109903840589m_2973102806259716986m_446317153570=
+2157107m_2791949236484493709m_-5285694120298807471m_2677972860685466042m_54=
+50134150195317272m_-7145525594249236547m_-3442526818060301718m_-47167579167=
+03240107m_5202717838593860660m_-3620220521357151071m_-1706745593532242926m_=
+-1824603028225813459m_2790180597937267947m_2050955263736634308m_-6070046442=
+133424230m_-4047802663347822900m_-875741844167858081m_-412812500801015547m_=
+-1579092137593904980m_4856030019000020660m_-1897779426732751959m_-246137049=
+2179263387m_-1077378388300973997m_-5258426942407288121m_507503649891566803m=
+_2307792605842533658m_-7204384880898513043m_5351282306918036764m_-529575139=
+9024118574m_-205644889963004838m_6809007474025586452m_7760534473307960290m_=
+-9082535924844983631m_-8131801589206433309m_2453681274944480074m_-740092377=
+1568296368m_-5596826102828222869m_-1546920307306981689m_-367815806259787909=
+6m_8437998872213510712m_-1918716635857885102m_2358762677451261489m_-9088724=
+580646653691m_-2252600467652622990m_-2160443556788152771m_13675316778020893=
+63m_-8842886629988585396m_-7692583514181061034m_6820344633946316663m_532169=
+4158594720897m_-318374868439961684m_-4948655449911124518m_-6489852418727863=
+062m_-4810111682988768477m_4371449180362529994m_-3476667447041950308m_30767=
+31948889729112m_6752005904277469489m_-4917583465238616274m_1491966649074654=
+794m_-3561935398626475851m_9216922352513158359m_-2967795184348943508m_30141=
+90577635127874m_5549524309640112277m_6036200717828669850m_-6470326902604830=
+27m_2099526826120840473m_-6949128613477025135m_-8198065513933924168m_399559=
+6314039908767m_-7776392162917481826m_-1440776296423708611m_-965335690527853=
+109m_-4689088334078934551m_-3404324731917232068m_-1424611673796902700m_-794=
+2765756343577839gmail-:19g" style=3D"direction:ltr;font-variant-numeric:nor=
+mal;font-variant-east-asian:normal;font-variant-alternates:normal;font-size=
+-adjust:none;font-kerning:auto;font-feature-settings:normal;font-stretch:no=
+rmal;font-size:small;line-height:1.5;overflow:auto hidden"></div><br><span =
+style=3D"font-family:georgia,serif;background-color:transparent">6. Interna=
+tional Journal of Environment, Agriculture, and Biotechnology (IJEAB). ISSN=
+: 2456-1878,=C2=A0</span><a href=3D"https://ijeab.com/" style=3D"font-famil=
+y:Arial,Helvetica,sans-serif" target=3D"_blank">https://ijeab.com/</a><span=
+ style=3D"font-family:georgia,serif;background-color:transparent">,</span><=
+span style=3D"font-family:georgia,serif;background-color:transparent">=C2=
+=A0</span><a href=3D"mailto:editor.ijeab@gmail.com" style=3D"font-family:Ar=
+ial,Helvetica,sans-serif" target=3D"_blank">editor.ijeab@gmail.com</a><div =
+id=3D"m_1106103568998612596m_-4700727677388531042m_-7307340780330703361m_-3=
+741621391743767557m_6147671589267326423m_-8331154753650769699m_-84095920677=
+80772865m_7194796561726985089m_-7494535463953373107m_8218948838605630435m_-=
+5389823992632951381m_8529741401130694115m_526474406439682679m_4651398855001=
+870770m_746860584160042452m_-6117776196198193105m_-5204253212922660557m_124=
+9074538789277393m_-3093904505948371272m_7333890124874918939m_61070234284127=
+65387m_-1059418172721419096m_4940055877111142892m_-1509873156788336692m_-25=
+71894865275849695m_-5654905785273018154m_-2134901882480202164m_-44859101632=
+81097343m_823158786394930931m_127928982159023128m_-7020893350501552927m_-84=
+23970041929899858m_2311078923613800708m_-8944461284834748307m_-550975454750=
+5171405m_4914395503376938971m_3364497399531395167m_7253788891796008574m_-13=
+05490477639821741m_-6263569216197244185m_-7970287000937759025m_-50505916306=
+54719065m_8062526525913401590m_5089001922413883611m_-1401335089714771473m_8=
+509982612287591336m_4862861896245098873m_-5114041283356563163m_-71237696312=
+12134198m_-516627056742971339m_-3905426214957145387m_-7943590258700957505m_=
+5212770063802944773m_-6441958824839160794m_3631237548347789186m_61142561664=
+81702813m_3897701727727935894m_8766795533540551070m_7356725050824946268m_-6=
+328711870296719411m_3983173921621907216m_1194523337811556068m_-544641574154=
+1301815m_-7991284662011470266m_6044221379928405797m_5752626522288713334m_-7=
+76358467192858262m_-186524819320952745m_-601238895710418508m_13841773414459=
+22871m_-2949661409891362902m_-8890096963350778136m_-8611086499011796038m_44=
+63135434984979666m_-5052741644844245085m_9154281358917991439m_3240311095412=
+124706m_6969802595557988039m_7260339254387753674m_7326448421193211847m_3378=
+465451991205809m_6177752248021276846m_5927577850893628429m_-120887935049031=
+701m_2269043801068066749m_8108737869816414342m_-601529376021224479m_-607222=
+9503538045434m_-4974599316856435769m_-2815415724328357922m_2792965599901956=
+659m_-7934080908292545190m_-4433587657393684050m_970829517449694951m_969721=
+002047268960m_4539565872490148828m_7075209773214778694m_-544535715044008810=
+5m_7951658786495485149m_-7953393060384549317m_5237977548673693331m_84023467=
+89254469185m_8220670593994264590m_8227363248314126532m_299258110854450460m_=
+1173657853588728621m_308472795577500457m_5843225438564842521m_1797496765504=
+35631m_4031669939058263276m_5301283842467385465m_-8799759703599396809m_8005=
+794265992845014m_-2011996923306242765m_2031401893069824423m_-67237206905317=
+8551m_573748591988510478m_2287003855878445857m_-4412643962739055078m_-73506=
+73480639208053m_-1138139740424736932m_-8227351328610617544m_489257803883955=
+5319m_-4909042520766417825m_-7076168204455273602m_-455033463180288255m_-854=
+4679828057043494m_818449911837490842m_4246798170155788068m_8002458203711159=
+9m_-6716268243637837177m_4845532370641055414m_6592633441703491652m_-1842147=
+987275081663m_143543100707604504m_-8309390706878417625m_6656517660347405049=
+m_-4771221075084836652m_-2616945315561505767m_-4207542553720841470m_7200951=
+861500017305m_647510557629178784m_-1487245376918106770m_3757654977758993599=
+m_-1953796423764184760m_5036569438707765424m_-134604863235175226m_882018740=
+9544574529m_-2519938917599178692m_5337773772674008630m_-8599539275380801252=
+m_5372979090125693276m_-1741290593947264676m_-1133646277252934027m_-5193854=
+382702720041m_-3982071336191377926m_4963894322793530070m_841851865109499981=
+4m_7855587014360434111m_2669029374164474991m_6165564525324548001m_514104783=
+5527967795m_-6572965478973475544m_-1626719646696788910m_7810719973653505968=
+m_6636517980119898425m_-7219478906011815807m_-6135154165247496219m_-4208340=
+437644407072m_1563962520656182200m_-2970053342313678339m_287664212878082033=
+7m_7075192730763340423m_-1774220794246879468m_-7624115900135949115m_-998946=
+3804449171m_-4706514186226295402m_-1504374955081331250m_-409449140077088775=
+8m_2783629998775539976m_-1951372755552449610m_-1457775510937471645m_2093826=
+095780753902m_-556367621480404980m_4531001507353373946m_-776954525043467824=
+8m_-2117663381312125397m_7059699523082181943m_-2248882994781306902m_-766117=
+097611117197m_32183454654178184m_5377296670857680089m_8430125932894171141m_=
+4299558868479101630m_5647907152548566966m_-3358001346628101726m_80719720814=
+84321273m_4943932201728976889m_-8819087447646299786m_-3313235534391805006m_=
+-6525566244400920134m_8451584510040188130m_-7423917814812804601m_5651249340=
+068127021m_232500954521637114m_400774765010234148m_3407089749487380064m_882=
+2554148400541393m_-7923175995539060600m_7150756138577675339m_11694837996543=
+98507m_-6463390061062887935m_6472410471625852122m_-5550396893514388160m_886=
+3453666036143339m_-110188649486959292m_-1648963544767367648m_50052192163845=
+25071m_-6532340807221461929m_-8422428908146768819m_-5454888563286121351m_57=
+07175167774302822m_3482357742994604621m_-658350205460636343m_-1327294591396=
+539550m_347623591249505164m_382382247575385049m_-844192016428375197m_-10699=
+85386860339957m_-5667098485113145592m_4532968189031112164m_-130567336132994=
+8966m_-2769869231217876485m_7241596020612413566m_-1834930294943398486m_3188=
+408697326274851m_-8497015390295801702m_5827467887951016340m_-60403581616221=
+6155m_-5955769571987630529m_-6236386048299059416m_-1515462276854884385m_-36=
+88294871567832693m_5173404338683999151m_6767622464448599760m_94678098544063=
+3895m_68521157199592312m_-5805148345340387727m_-1325793979144564953m_-70862=
+09476459521522m_4960313776900492103m_7391586241847297177m_-4560117885981324=
+942m_-5231845272974401750m_-3846573249257672781m_-3028831460323988697m_5972=
+73390138463381m_-2586685548306967222m_-4379455177596130814m_394885949692921=
+5174m_5455743489937522975m_8605603721011619844m_-9170621498858721575m_33111=
+07101358820646m_6681047512037648279m_1199443884192649171m_-8514803688521030=
+427m_-5604279139679560864m_-4842072399775737m_-5348735785886142339m_2383072=
+368638805162m_7947215845786820828m_-7261654410099851125m_763264211855541323=
+6m_-996683211866865516m_-7396811372363119603m_6216716885322548200m_-4493191=
+713238580148m_6998272488647322241m_-4397360168203451205m_645155751538249321=
+m_-2442969491435651732m_-2275361391650687591m_1724141233756570697m_-7972184=
+025899626565m_-7753290460536677228m_-3490518712294243593m_-1886082988690656=
+068m_3192624554963097020m_2698181077495785145m_9218758767467583293m_5197386=
+415102418706m_-3392361546178760090m_-2076526103109708165m_53517253783745421=
+m_2075119252720815910m_-4619970511891086617m_-6909406343021254563m_-4801717=
+94721396781m_1538631433369043969m_-3318699955276086943m_7853070302952280038=
+m_1502025598886059213m_4004420132003560170m_-3744681102097415229m_377254884=
+6967967601m_-6900005045694833882m_4569441575443142784m_4151268109903840589m=
+_2973102806259716986m_4463171535702157107m_2791949236484493709m_-5285694120=
+298807471m_2677972860685466042m_5450134150195317272m_-7145525594249236547m_=
+-3442526818060301718m_-4716757916703240107m_5202717838593860660m_-362022052=
+1357151071m_-1706745593532242926m_-1824603028225813459m_2790180597937267947=
+m_2050955263736634308m_-6070046442133424230m_-4047802663347822900m_-8757418=
+44167858081m_-412812500801015547m_-1579092137593904980m_4856030019000020660=
+m_-1897779426732751959m_-2461370492179263387m_-1077378388300973997m_-525842=
+6942407288121m_507503649891566803m_2307792605842533658m_-720438488089851304=
+3m_5351282306918036764m_-5295751399024118574m_-205644889963004838m_68090074=
+74025586452m_7760534473307960290m_-9082535924844983631m_-813180158920643330=
+9m_2453681274944480074m_-7400923771568296368m_-5596826102828222869m_-154692=
+0307306981689m_-3678158062597879096m_8437998872213510712m_-1918716635857885=
+102m_2358762677451261489m_-9088724580646653691m_-2252600467652622990m_-2160=
+443556788152771m_1367531677802089363m_-8842886629988585396m_-76925835141810=
+61034m_6820344633946316663m_5321694158594720897m_-318374868439961684m_-4948=
+655449911124518m_-6489852418727863062m_-4810111682988768477m_43714491803625=
+29994m_-3476667447041950308m_3076731948889729112m_6752005904277469489m_-491=
+7583465238616274m_1491966649074654794m_-3561935398626475851m_92169223525131=
+58359m_-2967795184348943508m_3014190577635127874m_5549524309640112277m_6036=
+200717828669850m_-647032690260483027m_2099526826120840473m_-694912861347702=
+5135m_-8198065513933924168m_3995596314039908767m_-7776392162917481826m_-144=
+0776296423708611m_-965335690527853109m_-4689088334078934551m_-3404324731917=
+232068m_-1424611673796902700m_-7942765756343577839gmail-:19g" style=3D"dire=
+ction:ltr;font-variant-numeric:normal;font-variant-east-asian:normal;font-v=
+ariant-alternates:normal;font-size-adjust:none;font-kerning:auto;font-featu=
+re-settings:normal;font-stretch:normal;font-size:small;line-height:1.5;over=
+flow:auto hidden"></div><br><span style=3D"font-family:georgia,serif;backgr=
+ound-color:transparent">For the upcoming conference (Online) and Registrati=
+on for Certificate requirement of presentation, Session Chair, Speaker, Edi=
+tor, Reviewer, Award of Excellence (in different field), Please visit:=C2=
+=A0</span><br><a href=3D"https://irdcp.org/conferences" style=3D"font-famil=
+y:Arial,Helvetica,sans-serif" target=3D"_blank">https://irdcp.org/conferenc=
+es</a><span style=3D"font-family:georgia,serif;background-color:transparent=
+">, Email:=C2=A0</span><a href=3D"mailto:conference.irdcp@gmail.com" style=
+=3D"font-family:Arial,Helvetica,sans-serif" target=3D"_blank">conference.ir=
+dcp@gmail.com</a><br style=3D"font-family:georgia,serif"><span style=3D"fon=
+t-family:georgia,serif;background-color:transparent">Queries on WhatSapp: +=
+91-7424950531</span><br><br><span style=3D"font-family:georgia,serif;backgr=
+ound-color:transparent">You can also avail our professional paper writing a=
+ssistance services and translation services.</span><br><br><span style=3D"f=
+ont-family:georgia,serif;background-color:transparent">Thanks and Regards</=
+span><br><br><span style=3D"font-family:georgia,serif;background-color:tran=
+sparent">Chitresh Bhati</span><br><span style=3D"font-family:georgia,serif;=
+background-color:transparent">Editor</span></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+</div></div>
+
+--000000000000260a2b0657cee6e9--

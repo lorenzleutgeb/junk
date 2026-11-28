@@ -1,0 +1,1216 @@
+Return-Path: <spprtjrnl@gmail.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id 8C8dGIDAQ2la0wAAePqFYg
+	(envelope-from <spprtjrnl@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Thu, 18 Dec 2025 09:51:12 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=AChZnBni;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of spprtjrnl@gmail.com designates 2a00:1450:4864:20::531 as permitted sender) smtp.mailfrom=spprtjrnl@gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1766047871;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=LyKEVPW+3VUGJWiKqUMgfbvk9VgMi/aQY8U4kz2C/LM=;
+	b=Vo7ENf5MuOAX9tRJV2riIyy9pYw4QtrF0iuv0OZzWh0OkQ0eb6c40CTQvQbTKCadjd3TDk
+	iyEv68K9Ptlcs5uuEFBrw1onYm5HIImg3uqyqQZSJyRaK/hWgOjZVpUKweU+eAX9o4FSQZ
+	X+cCIj+9+3+pMdfC0Cjdr98IEjE8bks=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=AChZnBni;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of spprtjrnl@gmail.com designates 2a00:1450:4864:20::531 as permitted sender) smtp.mailfrom=spprtjrnl@gmail.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1766047871; a=rsa-sha256; cv=none;
+	b=WFvKT+8G7y9pP3wfBx5GXVM6zRcYOXig+bfX8qg3QUiSH7HUuuSC9/q33+hj5UnwJsELW/
+	UtjHTZJ8XvZtUMAf7ClE1GSDXsL/9O4uAS4NhtnLtFXRWqqsl8919gvuPLVY8AM5rCTE6F
+	/+ivGgwyovDQLCEqclriIKrXVqc0Pc8=
+Received: from mail-ed1-x531.google.com (mail-ed1-x531.google.com [IPv6:2a00:1450:4864:20::531])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 5AFC359C22
+	for <lorenz@leutgeb.xyz>; Thu, 18 Dec 2025 08:51:11 +0000 (UTC)
+Received: by mail-ed1-x531.google.com with SMTP id 4fb4d7f45d1cf-64951939e1eso526124a12.1
+        for <lorenz@leutgeb.xyz>; Thu, 18 Dec 2025 00:51:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1766047858; x=1766652658; darn=leutgeb.xyz;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=LyKEVPW+3VUGJWiKqUMgfbvk9VgMi/aQY8U4kz2C/LM=;
+        b=AChZnBniUS9W3EN6KwMT+SF3bEIeXThJWPxCCgUX8yMAYgjHkMFGn61AtaSxhDX/Um
+         j+Z72Roa2albNJ9ofVEcXwHQgI08OnhJ307nJ44OIPF8s8VRSQja2VSK7mxR/AbmjtNR
+         xDXxbFBxJpFBvYjxwL6X2tSG/1/BOQPmEMBI6L8lCzkDpTTM8TOxN/vfd/br+ePVCtx5
+         Wq7Z6az2ZLxsWD5E+gcnGGdYZSbtzJtr/EHwyZfsslDSergtz82CXauoCHFsFLydWNlJ
+         uMP2F80sDByJdsugNRPG7mjQefp5fDUoBJnIRTQ9qoN4Dxh6sq+Vem6+nhXw/GL1BGso
+         c+zA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1766047858; x=1766652658;
+        h=to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=LyKEVPW+3VUGJWiKqUMgfbvk9VgMi/aQY8U4kz2C/LM=;
+        b=h/0HL0FcjizYjwuwAFAXENfcvLU6vBbnKb2hSKWYa0rOCriMCcF3HcR1bhXKFwcFLI
+         r7+Bg5lTKbH/i9dftdeLOXZt+DIZj3eevC5omfPlGnTuYWDvFbApp92jHVrOUEYlfCjL
+         gfDeCVZYohj5jicsvRJOwFhA1QHxFnmH2W2Deju5S5wb41uU77CXaxOQXRzu8WLM2ALD
+         aAROOmLGSUBmiyPOQ6+cZWeR2wLCHtOE5DGzdV+t+iYZCSnQ+JTBSUS2OsklIm4H4PLG
+         fbi7kqb5uqKIWqYlK3VHElS3AHWSJqcuu/mjmqIFt3uvraOtqr2ixSVfKyU9Pklsi787
+         utdQ==
+X-Forwarded-Encrypted: i=1; AJvYcCUafkblNlZRyA59eTYioiOr038LrWNswlRZdQPhB4cdGCYg0wRkNI1kLlGzKv4woM8Qwh1MQ0I=@leutgeb.xyz
+X-Gm-Message-State: AOJu0YzX00is/qsBe+WMJNeYDTuksfn+NJwgCi7PGAweJk9Nwte+GCBU
+	9J1NE00HmdQCw25cbxtPIprEeCaV0OmUYM60g7EgmkWjJ7qnPnFQP5cVPo8gdjvu6CGPGp8qUC5
+	CR+tlSAoGKu3s2ykYVa0BbV6gYTkI8RQ=
+X-Gm-Gg: AY/fxX5QRUFskeXYpjtfOkofuzChfoxS1DYhonByWqlWe9YrJUA8Dwmabti+3GxaC64
+	Ywbr/BBGY0F6kwrdWf8Rr0WwzY2s8SpmdJ/F95Fag4HRpoF159Jp62Is1ac7ZwuwAZdeFFkq41d
+	fjVY9yCeMMuUIh5ydeNNGsej21ngIm9/ZfZgWfHUdjpFJYf20XfZEhD2HamdaD7zT957vYNRFDO
+	WgyxKj1txctvSRw7Atj+5BxHo8AkaIWcnJ0aECv7b2u+M8eSqwLZTa9tFpNUZsJZ7i92w1RjKGl
+	iANc2uKZvN+6F4pz+WSq7ShBRlVePFrVBwg=
+X-Google-Smtp-Source: AGHT+IEPiZEs9bfo81oyuftl5W8pAwvqu+8Ikx+GK0WeLGndOZX5Bffb7U6RIO0X6LE+BvnB8j8ng92eczNxdW9YtwI=
+X-Received: by 2002:aa7:db56:0:b0:64b:6a7b:5996 with SMTP id
+ 4fb4d7f45d1cf-64b6a7b6ad4mr659120a12.30.1766047857664; Thu, 18 Dec 2025
+ 00:50:57 -0800 (PST)
+MIME-Version: 1.0
+From: Isma <spprtjrnl@gmail.com>
+Date: Thu, 18 Dec 2025 15:49:00 +0700
+X-Gm-Features: AQt7F2rgXIVvQ5aDetyYlitakF6cWEE6UkfxuGLMKnXc5IH3Bi5DkEgZx6nZ3HY
+Message-ID: <CAN5yyhYXKoHUGaJgaLd03A-D5r8kXs9_W-NrO4Pk8KMxDZQuJw@mail.gmail.com>
+Subject: =?UTF-8?Q?Looking_for_a_Place_to_Publish_Your_Research=3F_We=E2=80=99v?=
+	=?UTF-8?Q?e_Got_You_Covered?=
+To: undisclosed-recipients:;
+Content-Type: multipart/alternative; boundary="0000000000003665980646360f40"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 1.08
+X-Spam-Score: 1.08
+X-Migadu-Queue-Id: 5AFC359C22
+X-TUID: CmqvMSIRG0/v
+
+--0000000000003665980646360f40
+Content-Type: text/plain; charset="UTF-8"
+
+Download
+
+
+
+CALL FOR PAPERS
+
+
+Dear Professor, Scientist, and Scholar,
+We invite you to share your ideas in computer science and information
+technologies with our journal.
+
+Computer Science and Information Technologies
+
+Computer Science and Information Technologies is an open access journal
+under the Creative Commons Attribution-ShareAlike 4.0 International License
+(CC BY-SA), published under the Institute of Advanced Engineering and
+Science (IAES). IAES publishes all its journals in full open access,
+meaning unlimited use and reuse of articles, in addition to giving credit
+to the authors.
+
+* Learn more > <https://www.iaesprime.com/index.php/csit> *
+Article Publication: 0.00 (USD)
+
+The major topics include, but are not limited to the following: Algorithms,
+Artificial intelligence, Automata and logic, Big data, Cloud and
+high-performance computing, Coding theory, Cognitive algorithms and models,
+Combinatorial analysis, Computational science, Computer architecture and
+engineering, Computer graphics and visualization, Computer security and
+cryptography, Concurrent, parallel and distributed systems, Cryptography
+and cyber-security, Data manipulation, Data retrieval, Data storage, Data
+structures, Data transmission, Databases (link web).
+Submit Now <https://www.iaesprime.com/index.php/csit/user/register>
+
+*Editor-in-Chief*
+
+Prof. Dr. Tole Sutikno, Universitas Ahmad Dahlan, Indonesia
+Share this open call with researchers, scientists, engineers,
+practitioners, and professionals whose works you believe should be read by
+the word!
+
+--0000000000003665980646360f40
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr">
+  <div dir=3D"ltr">
+    <div dir=3D"ltr">
+      <div dir=3D"ltr">
+        <div dir=3D"ltr">
+          <div dir=3D"ltr">
+            <div dir=3D"ltr">
+              <div dir=3D"ltr">
+                <div dir=3D"ltr">
+                  <div dir=3D"ltr">
+                    <div dir=3D"ltr">
+                      <div dir=3D"ltr">
+                        <div dir=3D"ltr">
+                          <div dir=3D"ltr">
+                            <div dir=3D"ltr">
+                              <div dir=3D"ltr">
+                                <div dir=3D"ltr">
+                                  <div dir=3D"ltr">
+                                    <div dir=3D"ltr">
+                                      <div dir=3D"ltr">
+                                        <div dir=3D"ltr">
+                                          <div dir=3D"ltr">
+                                            <div dir=3D"ltr">
+                                              <div dir=3D"ltr">
+                                                <div dir=3D"ltr">
+                                                  <div dir=3D"ltr">
+                                                    <div dir=3D"ltr">
+                                                      <div id=3D"m_49942789=
+83713336875:sb" role=3D"button" aria-haspopup=3D"true" aria-label=3D"Show d=
+etails">
+                                                        <img src=3D"http://=
+images/cleardot.gif" alt=3D"">=C2=A0
+                                                      </div>
+                                                      <div>
+                                                        <div id=3D"m_499427=
+8983713336875:ql">
+                                                          <div id=3D"m_4994=
+278983713336875:qk">
+                                                            <div dir=3D"ltr=
+">
+                                                              <table style=
+=3D"color:#000000;font-family:&#39;Times New Roman&#39;;font-size:medium" r=
+ole=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"0" cellpadd=
+ing=3D"0" align=3D"center">
+                                                                <tbody styl=
+e=3D"box-sizing:border-box">
+                                                                  <tr style=
+=3D"box-sizing:border-box">
+                                                                    <td sty=
+le=3D"box-sizing:border-box">
+                                                                      <tabl=
+e style=3D"width:680px;margin:0px auto" role=3D"presentation" border=3D"0" =
+width=3D"680" cellspacing=3D"0" cellpadding=3D"0" align=3D"center">
+                                                                        <tb=
+ody style=3D"box-sizing:border-box">
+                                                                          <=
+tr style=3D"box-sizing:border-box">
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding-bottom:5px;padding-top:5px;vert=
+ical-align:top" width=3D"100%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;padding-left:20px;width:680px;p=
+adding-right:0px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"left">
+                                                                           =
+             <div style=3D"box-sizing:border-box;max-width:204px">
+                                                                           =
+               <img style=3D"box-sizing:border-box;display:block;height:aut=
+o;border:0px;width:204px" title=3D"" src=3D"https://ipmuonline.com/cfp/CSIT=
+/iaes.png" alt=3D"" width=3D"204" height=3D"auto">
+                                                                           =
+               <div dir=3D"ltr" style=3D"opacity:0.01">
+                                                                           =
+                 <div>=C2=A0</div>
+                                                                           =
+                 <div id=3D"m_4994278983713336875tt-c131" role=3D"tooltip" =
+aria-hidden=3D"true">Download</div>
+                                                                           =
+               </div>
+                                                                           =
+             </div>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+   <div style=3D"box-sizing:border-box;height:15px;line-height:15px;font-si=
+ze:1px">=C2=A0</div>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                              <table style=
+=3D"color:#000000;font-family:&#39;Times New Roman&#39;;font-size:medium;ba=
+ckground-size:auto" role=3D"presentation" border=3D"0" width=3D"100%" cells=
+pacing=3D"0" cellpadding=3D"0" align=3D"center">
+                                                                <tbody styl=
+e=3D"box-sizing:border-box">
+                                                                  <tr style=
+=3D"box-sizing:border-box">
+                                                                    <td sty=
+le=3D"box-sizing:border-box">
+                                                                      <tabl=
+e style=3D"background-size:auto;background-color:#005794;border-radius:0px;=
+width:680px;margin:0px auto" role=3D"presentation" border=3D"0" width=3D"68=
+0" cellspacing=3D"0" cellpadding=3D"0" align=3D"center">
+                                                                        <tb=
+ody style=3D"box-sizing:border-box">
+                                                                          <=
+tr style=3D"box-sizing:border-box">
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding:20px;vertical-align:middle" wid=
+th=3D"100%">
+                                                                           =
+   <table style=3D"word-break:break-word" role=3D"presentation" border=3D"0=
+" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box">
+                                                                           =
+           <div style=3D"box-sizing:border-box;color:#444a5b;direction:ltr;=
+font-family:Arial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:1=
+4px;letter-spacing:0px;line-height:1.5;text-align:justify">=C2=A0</div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+   <table style=3D"word-break:break-word" role=3D"presentation" border=3D"0=
+" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box">
+                                                                           =
+           <div style=3D"box-sizing:border-box;color:#ffffff;direction:ltr;=
+font-family:Arial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:2=
+0px;letter-spacing:1px;line-height:1.2">
+                                                                           =
+             <p style=3D"box-sizing:border-box;line-height:inherit;margin:0=
+px">CALL FOR PAPERS</p>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+   <div style=3D"box-sizing:border-box;height:20px;line-height:20px;font-si=
+ze:1px">=C2=A0</div>
+                                                                           =
+   <table style=3D"word-break:break-word" role=3D"presentation" border=3D"0=
+" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box">
+                                                                           =
+           <div style=3D"box-sizing:border-box;color:#ffffff;direction:ltr;=
+font-family:Arial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:1=
+4px;letter-spacing:0px;line-height:1.5">
+                                                                           =
+             <p style=3D"box-sizing:border-box;line-height:inherit;margin:0=
+px">Dear Professor, Scientist, and Scholar,=20
+                                                                           =
+               <br style=3D"box-sizing:border-box">We invite you to share y=
+our ideas in computer science and information technologies with our journal=
+.
+                                                                           =
+             </p>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+   <table style=3D"word-break:break-word" role=3D"presentation" border=3D"0=
+" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box">
+                                                                           =
+           <div style=3D"box-sizing:border-box;color:#444a5b;direction:ltr;=
+font-family:Arial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:1=
+4px;letter-spacing:0px;line-height:1.5;text-align:justify">=C2=A0</div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                              <table style=
+=3D"color:#000000;font-family:&#39;Times New Roman&#39;;font-size:medium" r=
+ole=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"0" cellpadd=
+ing=3D"0" align=3D"center">
+                                                                <tbody styl=
+e=3D"box-sizing:border-box">
+                                                                  <tr style=
+=3D"box-sizing:border-box">
+                                                                    <td sty=
+le=3D"box-sizing:border-box">
+                                                                      <tabl=
+e style=3D"background-color:#f7f7f7;border-radius:0px;width:680px;margin:0p=
+x auto" role=3D"presentation" border=3D"0" width=3D"680" cellspacing=3D"0" =
+cellpadding=3D"0" align=3D"center">
+                                                                        <tb=
+ody style=3D"box-sizing:border-box">
+                                                                          <=
+tr style=3D"box-sizing:border-box">
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding:20px;vertical-align:top" width=
+=3D"100%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;padding-bottom:10px;padding-top=
+:20px;text-align:center;width:640px">
+                                                                           =
+           <h2 style=3D"box-sizing:border-box;margin:0px;direction:ltr;font=
+-family:Arial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:24px;=
+line-height:1.5;text-align:left">
+                                                                           =
+             <span style=3D"box-sizing:border-box;word-break:break-word">Co=
+mputer Science and Information Technologies</span>
+                                                                           =
+           </h2>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+   <table style=3D"word-break:break-word" role=3D"presentation" border=3D"0=
+" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box">
+                                                                           =
+           <div style=3D"box-sizing:border-box;direction:ltr;font-family:Ar=
+ial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:14px;letter-spa=
+cing:0px;line-height:1.5">
+                                                                           =
+             <p style=3D"box-sizing:border-box;line-height:inherit;margin:0=
+px">Computer Science and Information Technologies is an open access journal=
+ under the Creative Commons Attribution-ShareAlike 4.0 International Licens=
+e (CC BY-SA), published under the Institute of Advanced Engineering and Sci=
+ence (IAES). IAES publishes all its journals in full open access, meaning u=
+nlimited use and reuse of articles, in addition to giving credit to the aut=
+hors.</p>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+   <table style=3D"word-break:break-word" role=3D"presentation" border=3D"0=
+" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;padding-top:10px">
+                                                                           =
+           <div style=3D"box-sizing:border-box;direction:ltr;font-family:Ar=
+ial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:14px;font-weigh=
+t:bold;letter-spacing:0px;line-height:1.5">
+                                                                           =
+             <p style=3D"box-sizing:border-box;line-height:inherit;margin:0=
+px">
+                                                                           =
+               <u style=3D"box-sizing:border-box">
+                                                                           =
+                 <a href=3D"https://www.iaesprime.com/index.php/csit" rel=
+=3D"noopener" style=3D"box-sizing:border-box;color:#000000" target=3D"_blan=
+k">
+                                                                           =
+                   <u style=3D"box-sizing:border-box">Learn=C2=A0more &gt;<=
+/u>
+                                                                           =
+                 </a>
+                                                                           =
+               </u>
+                                                                           =
+             </p>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                              <table style=
+=3D"color:#000000;font-family:&#39;Times New Roman&#39;;font-size:medium;ba=
+ckground-size:auto" role=3D"presentation" border=3D"0" width=3D"100%" cells=
+pacing=3D"0" cellpadding=3D"0" align=3D"center">
+                                                                <tbody styl=
+e=3D"box-sizing:border-box">
+                                                                  <tr style=
+=3D"box-sizing:border-box">
+                                                                    <td sty=
+le=3D"box-sizing:border-box">
+                                                                      <tabl=
+e style=3D"background-size:auto;background-color:#ffc42d;border-radius:0px;=
+width:680px;margin:0px auto" role=3D"presentation" border=3D"0" width=3D"68=
+0" cellspacing=3D"0" cellpadding=3D"0" align=3D"center">
+                                                                        <tb=
+ody style=3D"box-sizing:border-box">
+                                                                          <=
+tr style=3D"box-sizing:border-box">
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding:20px 10px 20px 20px;vertical-al=
+ign:middle" width=3D"100%">
+                                                                           =
+   <div style=3D"box-sizing:border-box">
+                                                                           =
+     <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=
+=3D"0" cellpadding=3D"0">
+                                                                           =
+       <tbody style=3D"box-sizing:border-box">
+                                                                           =
+         <tr style=3D"box-sizing:border-box">
+                                                                           =
+           <td style=3D"box-sizing:border-box;padding-bottom:10px;padding-t=
+op:10px;text-align:center;width:650px">
+                                                                           =
+             <h2 style=3D"box-sizing:border-box;margin:0px;direction:ltr;fo=
+nt-family:Arial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:22p=
+x;line-height:1.2">Article Publication: 0.00 (USD)=20
+                                                                           =
+               <br style=3D"box-sizing:border-box">
+                                                                           =
+             </h2>
+                                                                           =
+           </td>
+                                                                           =
+         </tr>
+                                                                           =
+       </tbody>
+                                                                           =
+     </table>
+                                                                           =
+   </div>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                              <table style=
+=3D"color:#000000;font-family:&#39;Times New Roman&#39;;font-size:medium" r=
+ole=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"0" cellpadd=
+ing=3D"0" align=3D"center">
+                                                                <tbody styl=
+e=3D"box-sizing:border-box">
+                                                                  <tr style=
+=3D"box-sizing:border-box">
+                                                                    <td sty=
+le=3D"box-sizing:border-box">
+                                                                      <tabl=
+e style=3D"background-color:#f7f7f7;border-radius:0px;width:680px;margin:0p=
+x auto" role=3D"presentation" border=3D"0" width=3D"680" cellspacing=3D"0" =
+cellpadding=3D"0" align=3D"center">
+                                                                        <tb=
+ody style=3D"box-sizing:border-box">
+                                                                          <=
+tr style=3D"box-sizing:border-box">
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding:20px;vertical-align:top" width=
+=3D"100%">
+                                                                           =
+   <table style=3D"word-break:break-word" role=3D"presentation" border=3D"0=
+" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box">
+                                                                           =
+           <div style=3D"box-sizing:border-box;direction:ltr;font-family:Ar=
+ial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:14px;letter-spa=
+cing:0px;line-height:1.5">
+                                                                           =
+             <p style=3D"box-sizing:border-box;line-height:inherit;margin:0=
+px">The major topics include, but are not limited to the following: Algorit=
+hms, Artificial intelligence, Automata and logic, Big data, Cloud and high-=
+performance computing, Coding theory, Cognitive algorithms and models, Comb=
+inatorial analysis, Computational science, Computer architecture and engine=
+ering, Computer graphics and visualization, Computer security and cryptogra=
+phy, Concurrent, parallel and distributed systems, Cryptography and cyber-s=
+ecurity, Data manipulation, Data retrieval, Data storage, Data structures, =
+Data transmission, Databases (link web).</p>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;padding-bottom:10px;padding-top=
+:20px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"left">
+                                                                           =
+             <a href=3D"https://www.iaesprime.com/index.php/csit/user/regis=
+ter" style=3D"box-sizing:border-box;color:#ffffff;text-decoration-line:none=
+" rel=3D"noopener" target=3D"_blank">
+                                                                           =
+               <span style=3D"box-sizing:border-box;background-color:#00579=
+4;border-radius:4px;display:inline-block;font-family:Arial,&#39;Helvetica N=
+eue&#39;,Helvetica,sans-serif;font-size:14px;padding:8px 20px;text-align:ce=
+nter;width:auto;word-break:keep-all;border:0px solid #7747ff">
+                                                                           =
+                 <span style=3D"box-sizing:border-box;word-break:break-word=
+;line-height:28px">Submit Now</span>
+                                                                           =
+               </span>
+                                                                           =
+             </a>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+   <div style=3D"box-sizing:border-box;height:15px;line-height:15px;font-si=
+ze:1px">=C2=A0</div>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                              <table style=
+=3D"color:#000000;font-family:&#39;Times New Roman&#39;;font-size:medium;ba=
+ckground-size:auto" role=3D"presentation" border=3D"0" width=3D"100%" cells=
+pacing=3D"0" cellpadding=3D"0" align=3D"center">
+                                                                <tbody styl=
+e=3D"box-sizing:border-box">
+                                                                  <tr style=
+=3D"box-sizing:border-box">
+                                                                    <td sty=
+le=3D"box-sizing:border-box">
+                                                                      <tabl=
+e style=3D"background-size:auto;background-color:#e3e3e3;border-radius:0px;=
+width:680px;margin:0px auto" role=3D"presentation" border=3D"0" width=3D"68=
+0" cellspacing=3D"0" cellpadding=3D"0" align=3D"center">
+                                                                        <tb=
+ody style=3D"box-sizing:border-box">
+                                                                          <=
+tr style=3D"box-sizing:border-box">
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding:20px 10px 20px 20px;vertical-al=
+ign:middle" width=3D"100%">
+                                                                           =
+   <div style=3D"box-sizing:border-box">
+                                                                           =
+     <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=
+=3D"0" cellpadding=3D"0">
+                                                                           =
+       <tbody style=3D"box-sizing:border-box">
+                                                                           =
+         <tr style=3D"box-sizing:border-box">
+                                                                           =
+           <td style=3D"box-sizing:border-box;padding-bottom:10px;padding-t=
+op:10px;text-align:center;width:650px">
+                                                                           =
+             <h2 style=3D"box-sizing:border-box;margin:0px;direction:ltr;fo=
+nt-family:Arial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:20p=
+x;line-height:1.2">
+                                                                           =
+               <span style=3D"box-sizing:border-box;word-break:break-word">
+                                                                           =
+                 <strong style=3D"box-sizing:border-box">Editor-in-Chief</s=
+trong>
+                                                                           =
+               </span>
+                                                                           =
+             </h2>
+                                                                           =
+           </td>
+                                                                           =
+         </tr>
+                                                                           =
+       </tbody>
+                                                                           =
+     </table>
+                                                                           =
+     <table style=3D"word-break:break-word" role=3D"presentation" border=3D=
+"0" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0">
+                                                                           =
+       <tbody style=3D"box-sizing:border-box">
+                                                                           =
+         <tr style=3D"box-sizing:border-box">
+                                                                           =
+           <td style=3D"box-sizing:border-box">
+                                                                           =
+             <div style=3D"box-sizing:border-box;direction:ltr;font-family:=
+Arial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:14px;letter-s=
+pacing:0px;line-height:1.5;text-align:center">
+                                                                           =
+               <p style=3D"box-sizing:border-box;line-height:inherit;margin=
+:0px">Prof. Dr. Tole Sutikno, Universitas Ahmad Dahlan, Indonesia</p>
+                                                                           =
+             </div>
+                                                                           =
+           </td>
+                                                                           =
+         </tr>
+                                                                           =
+       </tbody>
+                                                                           =
+     </table>
+                                                                           =
+   </div>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                              <table style=
+=3D"color:#000000;font-family:&#39;Times New Roman&#39;;font-size:medium" r=
+ole=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"0" cellpadd=
+ing=3D"0" align=3D"center">
+                                                                <tbody styl=
+e=3D"box-sizing:border-box">
+                                                                  <tr style=
+=3D"box-sizing:border-box">
+                                                                    <td sty=
+le=3D"box-sizing:border-box">
+                                                                      <tabl=
+e style=3D"border-radius:0px;width:680px;margin:0px auto" role=3D"presentat=
+ion" border=3D"0" width=3D"680" cellspacing=3D"0" cellpadding=3D"0" align=
+=3D"center">
+                                                                        <tb=
+ody style=3D"box-sizing:border-box">
+                                                                          <=
+tr style=3D"box-sizing:border-box">
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding-bottom:5px;padding-top:5px;vert=
+ical-align:top" width=3D"100%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;padding-bottom:15px;padding-top=
+:10px;text-align:center;width:680px">
+                                                                           =
+           <h2 style=3D"box-sizing:border-box;margin:0px;direction:ltr;font=
+-family:Arial,&#39;Helvetica Neue&#39;,Helvetica,sans-serif;font-size:20px;=
+font-weight:400;line-height:1.2">
+                                                                           =
+             <span style=3D"box-sizing:border-box;word-break:break-word">Sh=
+are this open call with researchers, scientists, engineers, practitioners, =
+and professionals whose works you believe should be read by the word!</span=
+>
+                                                                           =
+           </h2>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                              <table style=
+=3D"color:#000000;font-family:&#39;Times New Roman&#39;;font-size:medium" r=
+ole=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"0" cellpadd=
+ing=3D"0" align=3D"center">
+                                                                <tbody styl=
+e=3D"box-sizing:border-box">
+                                                                  <tr style=
+=3D"box-sizing:border-box">
+                                                                    <td sty=
+le=3D"box-sizing:border-box">
+                                                                      <tabl=
+e style=3D"width:680px;margin:0px auto" role=3D"presentation" border=3D"0" =
+width=3D"680" cellspacing=3D"0" cellpadding=3D"0" align=3D"center">
+                                                                        <tb=
+ody style=3D"box-sizing:border-box">
+                                                                          <=
+tr style=3D"box-sizing:border-box">
+                                                                           =
+ <td style=3D"box-sizing:border-box;vertical-align:middle" width=3D"25%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;width:170px;padding-right:0px;p=
+adding-left:0px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"center">
+                                                                           =
+             <div style=3D"box-sizing:border-box;max-width:128px">
+                                                                           =
+               <img style=3D"box-sizing:border-box;display:block;height:aut=
+o;border:0px;width:128px" title=3D"" src=3D"https://ipmuonline.com/cfp/CSIT=
+/rg.png" alt=3D"" width=3D"128" height=3D"auto">
+                                                                           =
+             </div>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding-bottom:5px;padding-top:5px;vert=
+ical-align:middle" width=3D"25%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;width:170px;padding-right:0px;p=
+adding-left:0px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"center">
+                                                                           =
+             <div style=3D"box-sizing:border-box;max-width:136px">
+                                                                           =
+               <img style=3D"box-sizing:border-box;display:block;height:aut=
+o;border:0px;width:136px" title=3D"" src=3D"https://ipmuonline.com/cfp/CSIT=
+/ithen.png" alt=3D"" width=3D"136" height=3D"auto">
+                                                                           =
+             </div>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding-bottom:5px;padding-top:5px;vert=
+ical-align:middle" width=3D"25%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;width:170px;padding-right:0px;p=
+adding-left:0px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"center">
+                                                                           =
+             <div style=3D"box-sizing:border-box;max-width:128px">
+                                                                           =
+               <img style=3D"box-sizing:border-box;display:block;height:aut=
+o;border:0px;width:128px" title=3D"" src=3D"https://ipmuonline.com/cfp/CSIT=
+/dimension.png" alt=3D"" width=3D"128" height=3D"auto">
+                                                                           =
+             </div>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding-bottom:5px;padding-top:5px;vert=
+ical-align:middle" width=3D"25%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;width:170px;padding-right:0px;p=
+adding-left:0px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"center">
+                                                                           =
+             <div style=3D"box-sizing:border-box;max-width:136px">
+                                                                           =
+               <img style=3D"box-sizing:border-box;display:block;height:aut=
+o;border:0px;width:136px" title=3D"" src=3D"https://ipmuonline.com/cfp/CSIT=
+/oa.png" alt=3D"" width=3D"136" height=3D"auto">
+                                                                           =
+             </div>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                              <table style=
+=3D"color:#000000;font-family:&#39;Times New Roman&#39;;font-size:medium" r=
+ole=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"0" cellpadd=
+ing=3D"0" align=3D"center">
+                                                                <tbody styl=
+e=3D"box-sizing:border-box">
+                                                                  <tr style=
+=3D"box-sizing:border-box">
+                                                                    <td sty=
+le=3D"box-sizing:border-box">
+                                                                      <tabl=
+e style=3D"width:680px;margin:0px auto" role=3D"presentation" border=3D"0" =
+width=3D"680" cellspacing=3D"0" cellpadding=3D"0" align=3D"center">
+                                                                        <tb=
+ody style=3D"box-sizing:border-box">
+                                                                          <=
+tr style=3D"box-sizing:border-box">
+                                                                           =
+ <td style=3D"box-sizing:border-box;vertical-align:middle" width=3D"25%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;width:170px;padding-right:0px;p=
+adding-left:0px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"center">
+                                                                           =
+             <div style=3D"box-sizing:border-box;max-width:136px">
+                                                                           =
+               <img style=3D"box-sizing:border-box;display:block;height:aut=
+o;border:0px;width:136px" title=3D"" src=3D"https://ipmuonline.com/cfp/CSIT=
+/gs.png" alt=3D"" width=3D"136" height=3D"auto">
+                                                                           =
+             </div>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding-bottom:5px;padding-top:5px;vert=
+ical-align:middle" width=3D"25%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;width:170px;padding-right:0px;p=
+adding-left:0px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"center">
+                                                                           =
+             <div style=3D"box-sizing:border-box;max-width:94px">
+                                                                           =
+               <img style=3D"box-sizing:border-box;display:block;height:aut=
+o;border:0px;width:94px" title=3D"" src=3D"https://ipmuonline.com/cfp/CSIT/=
+ebsco.png" alt=3D"" width=3D"94" height=3D"auto">
+                                                                           =
+             </div>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding-bottom:5px;padding-top:5px;vert=
+ical-align:middle" width=3D"25%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;width:170px;padding-right:0px;p=
+adding-left:0px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"center">
+                                                                           =
+             <div style=3D"box-sizing:border-box;max-width:128px">
+                                                                           =
+               <img style=3D"box-sizing:border-box;display:block;height:aut=
+o;border:0px;width:128px" title=3D"" src=3D"https://ipmuonline.com/cfp/CSIT=
+/scinapse.png" alt=3D"" width=3D"128" height=3D"auto">
+                                                                           =
+             </div>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                           =
+ <td style=3D"box-sizing:border-box;padding-bottom:5px;padding-top:5px;vert=
+ical-align:middle" width=3D"25%">
+                                                                           =
+   <table role=3D"presentation" border=3D"0" width=3D"100%" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                                                           =
+     <tbody style=3D"box-sizing:border-box">
+                                                                           =
+       <tr style=3D"box-sizing:border-box">
+                                                                           =
+         <td style=3D"box-sizing:border-box;width:170px;padding-right:0px;p=
+adding-left:0px">
+                                                                           =
+           <div style=3D"box-sizing:border-box" align=3D"center">
+                                                                           =
+             <div style=3D"box-sizing:border-box;max-width:94px">
+                                                                           =
+               <img style=3D"box-sizing:border-box;display:block;height:aut=
+o;border:0px;width:94px" title=3D"" src=3D"https://ipmuonline.com/cfp/CSIT/=
+publons.png" alt=3D"" width=3D"94" height=3D"auto">
+                                                                           =
+             </div>
+                                                                           =
+           </div>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                            </div>
+                                                            <div>=C2=A0</di=
+v>
+                                                            <div>=C2=A0</di=
+v>
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+--0000000000003665980646360f40--

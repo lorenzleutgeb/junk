@@ -1,0 +1,110 @@
+Return-Path: <academic@academic-computer-electronic.com>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas with LMTPS
+	id qA9xJ3rE6GZTLCIA0JsgaQ:P1
+	(envelope-from <academic@academic-computer-electronic.com>)
+	for <lorenz>; Tue, 17 Sep 2024 01:51:22 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id qA9xJ3rE6GZTLCIA0JsgaQ
+	(envelope-from <academic@academic-computer-electronic.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Tue, 17 Sep 2024 01:51:22 +0200
+Received: from academic-computer-electronic.com ([46.41.148.210]:57915)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <academic@academic-computer-electronic.com>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA512__AES_128_GCM:128)
+	(Exim 4.98) id 1sqLV1-00000009run-44rf
+	for lorenz@mpi-inf.mpg.de;
+	Tue, 17 Sep 2024 01:51:22 +0200
+Received: from academic-computer-electronic.com (confident-clarke.46-41-148-210.plesk.page [46.41.148.210])
+	by confident-clarke.46-41-148-210.plesk.page (Postfix) with ESMTPSA id A5BCE430BF
+	for <lorenz@mpi-inf.mpg.de>; Tue, 17 Sep 2024 01:42:11 +0200 (CEST)
+X-Notes-Item: [BBBBBBB]   RCVD_TLS_ALL  FROM_HAS_DN  FROM_EQ_ENVFROM  DMARC_POLICY_ALLOW  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  PREVIOUSLY_DELIVERED  R_DKIM_ALLOW  MIME_GOOD  URIBL_BLACK  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_VERYGOOD  GREYLIST  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ARC_NA  ASN  MISSING_XM_UA  MIME_TRACE  RCPT_COUNT_ONE  BAD_REP_POLICIES  DKIM_TRACE  
+    [/] URIBL_BLACK RCVD_IN_MSPIKE_H4 DKIM_VALID_EF DKIM_VALID DKIM_SIGNED DKIM_VALID_AU RCVD_IN_MSPIKE_WL BAYES_00 ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=academic-computer-electronic.com; s=default; t=1726530132;
+	bh=ls+JC3+ZIbqYQU70k7wV00UmvLv2N1Q4tPFx1WvmhOs=; h=To:From:Subject;
+	b=gCOMJWN/165nbcqghaCs1YG4aZZ99YJEgtO8JT2I/cNXXd6fBNB8FaCuvDydeR8rM
+	 1Z+H2RBr9pt5dEaD/fXcDUfOP5oA2TKQ2iM1jja7fEghIb+ZH74rPmhOpNqV0Z+C31
+	 ucbuh94ALHxXyHymEx/fBMzSDo158dW8z86py0A0=
+Date: Tue, 17 Sep 2024 01:42:11 +0200
+To: lorenz@mpi-inf.mpg.de
+From: Richard Huber <academic@academic-computer-electronic.com>
+Subject: Recent Academic Job Postings
+Message-ID: 
+ <Dc1vp4bou7iMmHe8AkTIBioeWCG8kh83BoSZ06wYp50@academic-computer-electronic.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-PPP-Message-ID: <172653013265.818.17572466244711946428@server-comp3>
+X-PPP-Vhost: academic-computer-electronic.com
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 7.3 (+++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: URIBL_BLACK(7.50)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20)
+ Symbol: GREYLIST(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: Dc1vp4bou7iMmHe8AkTIBioeWCG8kh83BoSZ06wYp50@academic-computer-electronic.com
+X-RSPAMD-Bar: +++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ *  1.7 URIBL_BLACK Contains an URL listed in the URIBL blacklist
+ *      [URI: academic-computer-electronic.com]
+ * -0.0 RCVD_IN_MSPIKE_H4 RBL: Very Good reputation (+4)
+ *      [46.41.148.210 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ -------------------------------------------------------------------------------
+ * -0.4 Total Score
+X-Spam-MPI-Level: [BBBBBBB]   RCVD_TLS_ALL  FROM_HAS_DN  FROM_EQ_ENVFROM  DMARC_POLICY_ALLOW  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  PREVIOUSLY_DELIVERED  R_DKIM_ALLOW  MIME_GOOD  URIBL_BLACK  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_VERYGOOD  GREYLIST  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ARC_NA  ASN  MISSING_XM_UA  MIME_TRACE  RCPT_COUNT_ONE  BAD_REP_POLICIES  DKIM_TRACE  
+    [/] URIBL_BLACK RCVD_IN_MSPIKE_H4 DKIM_VALID_EF DKIM_VALID DKIM_SIGNED DKIM_VALID_AU RCVD_IN_MSPIKE_WL BAYES_00 
+X-MPI-Decontamination: F77E375F152818D6143B611790D14F10F448CA08
+X-TUID: nj/fN7NmQhk/
+
+Dear Colleagues,
+
+There are new academic vacancies that have recently become available on Computeroxy in the past 15 days.
+
+Take a look at the latest academic positions or share your own opportunities on Computeroxy . com
+
+Best regards,
+
+Richard Huber
+
+Computeroxy Engineeroxy Physicaloxy Psychoneuroxy Educaloxy Socioloxy
+Medicinoxy Bioloxy Interdisciplinoxy Adminoxy Americanoxy Universitoxy
+
+If you do not wish to receive Computeroxy messages or have received them in error at lorenz mpi-inf mpg de, 
+you may stop by responding to that message with the word STOP in the subject line. Thank you very much.
+

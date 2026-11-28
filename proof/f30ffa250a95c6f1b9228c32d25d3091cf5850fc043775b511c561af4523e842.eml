@@ -1,0 +1,189 @@
+Return-Path: <farhan@weba2zsolution.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id UD8DGLEixGnBaQEAePqFYg
+	(envelope-from <farhan@weba2zsolution.com>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 25 Mar 2026 19:00:17 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=weba2zsolution-com.20230601.gappssmtp.com header.s=20230601 header.b=mkZrmpLB;
+	spf=softfail (aspmx1.migadu.com: 2607:f8b0:4864:20::643 is neither permitted nor denied by domain of farhan@weba2zsolution.com) smtp.mailfrom=farhan@weba2zsolution.com;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1774461617; a=rsa-sha256; cv=none;
+	b=KIa7duPwhOGPoLq7dgcEsj0VLNLkPmdvDLTJjdjCmyg9+M69CFhzeOP0ikCKR7gwKztnGs
+	kbeQnCLe24V6rC22v2MGv+U2GwhbpmVcjqnFPzUGxm347lBL93FbC4ZzFO2WYn5XoTxPKD
+	TfBxFWWEs9CSa9pQyu4igkcN6zqH5nk=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=weba2zsolution-com.20230601.gappssmtp.com header.s=20230601 header.b=mkZrmpLB;
+	spf=softfail (aspmx1.migadu.com: 2607:f8b0:4864:20::643 is neither permitted nor denied by domain of farhan@weba2zsolution.com) smtp.mailfrom=farhan@weba2zsolution.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1774461617;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=/DKq+aZLQoiPe4vC4WRHHFpdNmhqjZm+QgSFmYeT0UU=;
+	b=GJf3mWF11I8GV5TNgeznnruOnBBGuBwasZ08VZSdTgLQivYvCV21f9ANwev+xoBovx4zn4
+	07IYU4OlM5+8SfmLSa/SqjJBCpK1c+zI22RhnlC2jS4MCCehzgBsDcOr+yZQOEKDJMLOe0
+	zdsM6qPrcJc1Txj5fdMwdoIVHdtg6Ms=
+Received: from mail-pl1-x643.google.com (mail-pl1-x643.google.com [IPv6:2607:f8b0:4864:20::643])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 3C8C388D99
+	for <lorenz.leutgeb@falsum.org>; Wed, 25 Mar 2026 18:00:15 +0000 (UTC)
+Received: by mail-pl1-x643.google.com with SMTP id d9443c01a7336-2ad9516a653so539955ad.0
+        for <lorenz.leutgeb@falsum.org>; Wed, 25 Mar 2026 11:00:15 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=weba2zsolution-com.20230601.gappssmtp.com; s=20230601; t=1774461572; x=1775066372; darn=falsum.org;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=/DKq+aZLQoiPe4vC4WRHHFpdNmhqjZm+QgSFmYeT0UU=;
+        b=mkZrmpLBD0LrLB9gqLZ6MUMrZ4p3A4HWZ4fYGeimpy0wyVbSZ5eRqnELPo3V6A7UvD
+         OcUvF+FAhe3FFKC0DpCQmCXbVaYAgT6YwMYLMq5pWYMfoBLshshfpVvlCRkyVIr7ukT8
+         BQS+DxgpdH0pjCJ32sdN7kHx7h3JWZVOF+GDiwmimEE5beRQxbuAxW0FqsPtgCDsekrY
+         0iMpRt7ZacWprYfmAXhg6zolpxuyLXA2NxbwDCIeaXaKnijQT94+V99KNH2lFp+btN3U
+         HmGCf9JkoH9jD1vWclyUjcvbtWTM+QPJt/FS4FQqgmEEkcyUUUyP2/H/PbWOTPgW8jip
+         z2NQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1774461572; x=1775066372;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=/DKq+aZLQoiPe4vC4WRHHFpdNmhqjZm+QgSFmYeT0UU=;
+        b=KJn+RATNw4yCc3frcUAU26c2GYgAdV6GDow2JmYTogni3NLRwzCDyM4y35lnjM/DZi
+         312kok8AekYJvEhkwQxn0U4Ku8h0n245ibnYxLJ20+PPXi2XOqseZ13gzvVdgJgLODdV
+         JnsHnl82ebA7wcrDRWu5HnEGZ8g28PKRUsUCtSEKfLqpH6TJ2ahWcBx95oPqgzAB4pLO
+         cksDCkkKq/lyv/7p5mqFKQVdDTL64cGVW12QEIib7xglu9PMdwsrw2i8AGjMFfVj1ixd
+         jz0rt5+FWgQi6rNGZ4VDaqO2M4hiLDXteJtc0oT9tOrJL6zSsBoYmv5/4qMSzENomqgX
+         cTFg==
+X-Gm-Message-State: AOJu0YzHYhCW+2mh7UI9BK6hihQjHht57QK6rlCS0ivhTzuLUoS4blhH
+	St4BheS7M7EuYpzAN1v9G2b28HgtloxnvuQdbYcOPpK1Xt0kH4qcYfM0NURTzbM2fmH6jHKFsNM
+	whxAx6eTdtQ==
+X-Gm-Gg: ATEYQzwyvGkooEhs8CDKK0XHcS3grah/ZcES/Ma7ryceYbiXhukeJEhlyzo7tQ15UeW
+	nHX1JnYd1TY8zWeesTRe95RvuVmF2rrTa89lwwMQXCLcMoQeLa42N6YS3Q5ml2im+Q4Gjv59+dC
+	xFnNe6Ph7OLse7oawYqnZMe8nR+UgYz2ZJn+JTakUoAGdzE5mdIZDYRU+1GkWpzVP3jLXGAObaB
+	A7l9o+GIdPiULlEBzcqxCt+DsQSWz1Orf4QIJ9nZjFQDn6JxJOy3YGm5s8xhSVpvcJy1CWSJqYN
+	tmYULOqaQzVA8LFhBs/mNtd/HMokduLiDzlrH8tzbEAfc3jSleydBVOLzqUdZokmGzybPtl8MOZ
+	nvzuMmUvJ4VI5XjyEXLfDAZ0n+czecLZyP0B3HF/JhSSskUDsLa+9iCAltpkNwbkLxfRrbB4s71
+	lj+VwNNNqJDqLe8BfaRrTyxaO9pHtc2M5h/x0F3fE3ACJPd2jPhnjmW3I=
+X-Received: by 2002:a17:903:1aa5:b0:2ae:8253:1452 with SMTP id d9443c01a7336-2b0b098902dmr50336735ad.11.1774461572270;
+        Wed, 25 Mar 2026 10:59:32 -0700 (PDT)
+Received: from DESKTOP4LLU5D4 ([2401:4900:1c5a:2fea:4d36:20fd:e1a2:3ca5])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2b0bc7a17c5sm5875975ad.26.2026.03.25.10.59.30
+        for <lorenz.leutgeb@falsum.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 25 Mar 2026 10:59:31 -0700 (PDT)
+From: "Farhan" <farhan@weba2zsolution.com>
+To: <lorenz.leutgeb@falsum.org>
+Subject: Digital Marketing- Consultant
+Date: Wed, 25 Mar 2026 23:15:59 +0530
+Message-ID: <6e2d01dcbc81$218e76e0$64ab64a0$@weba2zsolution.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_6E2E_01DCBCAF.3B4923E0"
+X-Mailer: Microsoft Outlook 14.0
+Thread-Index: Ady8XUAN0aDl3UrfQhqZ+/fN0RZtOg==
+Content-Language: en-gb
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 6.33
+X-Spam-Score: 6.33
+X-Migadu-Queue-Id: 3C8C388D99
+X-TUID: iWy0cHOsXYeK
+
+This is a multipart message in MIME format.
+
+------=_NextPart_000_6E2E_01DCBCAF.3B4923E0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi
+
+I checked www.falsum.org=EF=BF=BD and found several opportunities to =
+improve your visibility on Google and AI search platforms like ChatGPT =
+and Gemini.
+
+My team specializes in SEO, AEO, GEO, and LLM optimization to help =
+businesses rank in both traditional search results and AI-generated =
+answers.
+
+If you'd like, I can send you a quick audit report with improvement =
+suggestions.
+
+Thank You.
+
+Farhan,
+
+Digital Marketing- Consultant
+
+
+------=_NextPart_000_6E2E_01DCBCAF.3B4923E0
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<META HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Dutf-8">
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><meta name=3DGenerator =
+content=3D"Microsoft Word 14 (filtered medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DEN-GB><div =
+class=3DWordSection1><p class=3DMsoNormal =
+style=3D'margin-bottom:0cm;margin-bottom:.0001pt;line-height:normal'>Hi<b=
+r><br>I checked www.falsum.org<span =
+style=3D'font-family:"Tahoma","sans-serif"'>=EF=BF=BD</span> and found =
+several opportunities to improve your visibility on Google and AI search =
+platforms like ChatGPT and Gemini.<br><br>My team specializes in SEO, =
+AEO, GEO, and LLM optimization to help businesses rank in both =
+traditional search results and AI-generated answers.<br><br>If you'd =
+like, I can send you a quick audit report with improvement =
+suggestions.<br><br>Thank You.</p><p class=3DMsoNormal =
+style=3D'margin-bottom:0cm;margin-bottom:.0001pt;line-height:normal'>Farh=
+an,</p><p class=3DMsoNormal =
+style=3D'margin-bottom:0cm;margin-bottom:.0001pt;line-height:normal'>Digi=
+tal Marketing- Consultant</p></div></body></html>
+------=_NextPart_000_6E2E_01DCBCAF.3B4923E0--
+

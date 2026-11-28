@@ -1,0 +1,92 @@
+Return-Path: <dipika@journaldirectory.org>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id cGfqOB6KBWsmBwAAePqFYg
+	(envelope-from <dipika@journaldirectory.org>)
+	for <lorenz@leutgeb.xyz>; Tue, 24 Nov 2026 13:59:11 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail.jsunaturalscience.com (178.104.97.134)
+	by mizu0.migadu.com with ESMTPS id 568be61909c27d79;
+	Tue, 24 Nov 2026 12:59:10 +0000
+X-Mizu-Trace-ID: 568be61909c27d79
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=journaldirectory.org header.s=dkim header.b=O1dPZNvh;
+	spf=pass (mx13.migadu.com: domain of dipika@journaldirectory.org designates 178.104.97.134 as permitted sender) smtp.mailfrom=dipika@journaldirectory.org;
+	dmarc=pass (policy=quarantine) header.from=journaldirectory.org
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1795525150; a=rsa-sha256; cv=none;
+	b=jpv0RrXaMI8lF+5EzmKLBAG8b5nWBdaLEOWEHMF+2OLi1CNC4lsN8ZLPB+KNFJedPjJ7qp
+	QOPPA556s3r2cGiORdlh8PF85G9/ckzWAhkUuphAftZP6/hgSkS7731fMg9e14K5UzNoM9
+	Y5jBo3hWaHIbR8fUZRaI5R/H0L+NSDw=
+X-Migadu-Spam-Score: 4.72
+X-Spam-Score: 4.72
+X-Migadu-Country: DE
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1795525150;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:to:
+	 cc:mime-version:mime-version:content-type:content-type:dkim-signature;
+	bh=BeOI1nFCwuxTnUnw+vbY/j6zsjyAwE5qBQpPprhY5sQ=;
+	b=iO1a5oIdtlNqKqQ0ScavZHKd7ki94jLNPmSoEP4AwC/tb1/J9Ci0jrLpYDzX+Nb5cnKbuY
+	wDSFLhL9TIblqP1CAktGI3KRMQRldc7UWgaJgI7o+2vMqlw5xjxlOxnn7Yp3hofptBshUy
+	hwhURfcozUJ1qiLcAOclZ/UCZJSMw1Y=
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Queue-Id: 568be61909c27d79
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=journaldirectory.org header.s=dkim header.b=O1dPZNvh;
+	spf=pass (mx13.migadu.com: domain of dipika@journaldirectory.org designates 178.104.97.134 as permitted sender) smtp.mailfrom=dipika@journaldirectory.org;
+	dmarc=pass (policy=quarantine) header.from=journaldirectory.org
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPA id BB338D21B4;
+	Tue, 24 Nov 2026 16:33:34 +0530 (IST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=journaldirectory.org;
+	s=dkim; t=1795518495; h=from:subject:date:message-id:mime-version:content-type;
+	bh=BeOI1nFCwuxTnUnw+vbY/j6zsjyAwE5qBQpPprhY5sQ=;
+	b=O1dPZNvh9sRHXobeRnTzJXdpc3YkQeSoyvRIXt9dKrWCT6ooxHAC8DcGUQZ8Qa0yqGmMqf
+	uVyNEmq7AsKO2rkSGQpr3C656uk7LTCx29PsjBTSnTv/I57ZpjTCccq2gkopCIF+H9DrKO
+	2tgneiRVBavjkMHjctF5cDweFXMofDggwgRHq47AoCkFZsQrbkroiz0RmR/OQVvbhb8JMN
+	n5kDtiM9gkoS76FvJWW+nIDIUqN4A1xHIkWEPaAYFg2CrSlFuoGjaLLUCZWLm9li8KH12q
+	F1btowPiTNXwWVXEjVojjMsFhBil+3jJniD95lued4UefbWpkuPxca/TmXp+Zg==
+From: "Dipika Gupta" <dipika@journaldirectory.org>
+User-Agent: SOGoMail 5.12.11
+MIME-Version: 1.0
+Date: Tue, 24 Nov 2026 16:33:34 +0530
+Subject: Submit Your =?utf-8?q?Manuscript=3A-?= Scopus Peer-Reviewed Journal
+Message-ID: <58497d40-2268-3202-6805-f275350fdf01@journaldirectory.org>
+Content-Type: multipart/alternative; boundary="----=_=-_OpenGroupware_org_NGMime-65-1795518214.343854-325------"
+X-Last-TLS-Session-Version: None
+X-TUID: sn63t/NnmLus
+
+------=_=-_OpenGroupware_org_NGMime-65-1795518214.343854-325------
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Length: 350
+
+
+Dear Researcher,
+
+Computer Science Journal invites authors to submit original research pa=
+pers in Science, Engineering, Mathematics, Physics, Social Sciences, an=
+d related fields.
+Website: https://computerscience.ac/
+Submit your paper to =C2=A0editor@computerscience.ac
+We look forward to your valuable submission.
+Regards,
+Editorial Team
+=C2=A0
+
+------=_=-_OpenGroupware_org_NGMime-65-1795518214.343854-325------
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Length: 414
+
+<html><p>Dear Researcher,</p><p><br>Computer Science Journal invites au=
+thors to submit original research papers in Science, Engineering, Mathe=
+matics, Physics, Social Sciences, and related fields.</p><p>Website: ht=
+tps://computerscience.ac/<br>Submit your paper to &nbsp;editor@computer=
+science.ac</p><p>We look forward to your valuable submission.</p><p>Reg=
+ards,<br>Editorial Team<br>&nbsp;</p></html>
+
+------=_=-_OpenGroupware_org_NGMime-65-1795518214.343854-325--------
+

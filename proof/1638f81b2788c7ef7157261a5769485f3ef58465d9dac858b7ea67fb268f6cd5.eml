@@ -1,0 +1,114 @@
+Return-Path: <info@srx.dedyn.io>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp0.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id 2GfpOhmKAmnnFgEAqHPOHw:P1
+	(envelope-from <info@srx.dedyn.io>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Wed, 29 Oct 2025 22:41:46 +0100
+Received: from aspmx1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id 2GfpOhmKAmnnFgEAqHPOHw
+	(envelope-from <info@srx.dedyn.io>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Wed, 29 Oct 2025 22:41:46 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=srx.dedyn.io header.s=mail header.b=s5Z+rQeZ;
+	dmarc=pass (policy=reject) header.from=srx.dedyn.io;
+	spf=pass (aspmx1.migadu.com: domain of info@srx.dedyn.io designates 169.255.56.94 as permitted sender) smtp.mailfrom=info@srx.dedyn.io
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1761774050;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=hGA3Iv0FIruKpto7AIyo1JZkHaHGdXQRj3FN/hN5TLU=;
+	b=dJqDJVHqfLh2I2XtHooxo9NrZEe0dzA9qofj+QWBRtywP66MsfTL4OLWw9p7D4mpQNDu72
+	TEmNCRxatH5gO8ZitxBQbF+pVyJfukTyD9C6LctP1dd5Oaqn+Ckw5o4aPVYVqsXXqX6ldT
+	0Od+xGLRgKKgWdzjr4rikcxGMM4aS/G+bl9ynApcs9TzlWonQCd3DwMKRptLRqmz7GPHCF
+	gN+KSFJGZ/S7+i/vYJ3qjU5w77c5lRLRyfi4HRV81gnKN1axE4iIv6yCdbs8Vyq4J3Xqo0
+	jr2clE9qd9LXcoxXCJUKuTX5h6mySp7r8qfTT//gLbvg1f1p+bFp3JcqSK+vjA==
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1761774050; a=rsa-sha256;
+	cv=none;
+	b=ypHGu4Geg1lP4R4EH4MDI+Ai63ljxgYBrv9BXh8bzOGVprlTUD/NAeFKa4+THlNokjAdOF
+	Ms3aukfQMRDFcudoLSqvkSA3EYUtpVpQajH+5uvcnoE+Eycb+4u0T80KGq/jf0Hcqk1UX2
+	S0xoZGVIQUPglHtr5As8Y/XeNXl33mGAt1e5zjkXRaEfhP0j52VD7FNAZY1Vm9nazisU6E
+	vo9a94hZEmkYIoLeXORC2XnHlDPMcpCyNjr9CoJcMgOI5wCTRxGdKbiDKajS4LstYYl/+j
+	4kIc5Vx75nPwSG++4jSjCY/0Q0/0O5fOIsSlJbcu1DduhqoqWaWaIwTKYlRqrA==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=srx.dedyn.io header.s=mail header.b=s5Z+rQeZ;
+	dmarc=pass (policy=reject) header.from=srx.dedyn.io;
+	spf=pass (aspmx1.migadu.com: domain of info@srx.dedyn.io designates 169.255.56.94 as permitted sender) smtp.mailfrom=info@srx.dedyn.io
+Received: from srx.dedyn.io (srx.dedyn.io [169.255.56.94])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id C27D3BDB8C
+	for <kontakt@htlwienwest-alumni.at>; Wed, 29 Oct 2025 22:40:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=srx.dedyn.io; s=mail; h=Content-Transfer-Encoding:Content-Type:
+	List-Unsubscribe:MIME-Version:Message-ID:Date:Subject:To:From:Reply-To:Sender
+	:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=hGA3Iv0FIruKpto7AIyo1JZkHaHGdXQRj3FN/hN5TLU=; b=s5Z+rQeZZQI2NizeoW0K21SzHz
+	upQEP8AGZZlthcpUHhXe9W9rubgEz+ThB/ZW3NZeGuI0t0LuzFzCCzAla1QGm1/965bWm2zVDlEtX
+	JIt7Lg/W9DcSm5lUrbYndNlEiARdmMjG7Q0qI2Rb4La7B2wbRpealNATuuwFSHPJqWlA=;
+Received: from [141.98.10.156]
+	by srx.dedyn.io with esmtpa (Exim 4.96)
+	(envelope-from <info@srx.dedyn.io>)
+	id 1vEDuI-004Mng-0n
+	for kontakt@htlwienwest-alumni.at;
+	Wed, 29 Oct 2025 21:40:38 +0000
+Reply-To: solutions@finchleyemail.com
+From: "Finchley" <info@srx.dedyn.io>
+To: kontakt@htlwienwest-alumni.at
+Subject: Kredit f=?UTF-8?B?w7xyIEJ1c2luZXNzICYgUHJpdmF0IC0gMTAvMjkvMjAyNSAtIDIyOjQwOjM1IHAubS4=?=
+Date: 29 Oct 2025 22:40:36 +0100
+Message-ID: <20251029224035.BD435C25FFA0BFD2@srx.dedyn.io>
+MIME-Version: 1.0
+List-Unsubscribe: <https://srx.dedyn.io/unsubscribe/unsubscribe.php?email=kontakt@htlwienwest-alumni.at>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: ZA
+X-Migadu-Spam-Score: 4.15
+X-Spam-Score: 4.15
+X-Migadu-Queue-Id: C27D3BDB8C
+X-Migadu-Scanner: mx11.migadu.com
+X-TUID: fdLNmUKr07+x
+
+<!DOCTYPE HTML>
+
+<html><head>
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+<title>Can&#8217;t reach this page</title><link href=3D"NewErrorPageTemplat=
+e.css" rel=3D"stylesheet" type=3D"text/css">
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+<script language=3D"javascript" src=3D"errorPageStrings.js" type=3D"text/ja=
+vascript">
+        </script>
+
+<script language=3D"javascript" src=3D"httpErrorPagesScripts.js" type=3D"te=
+xt/javascript">
+        </script>
+
+<meta name=3D"GENERATOR" content=3D"MSHTML 11.00.10570.1001"></head>
+<body onload=3D"javascript:getInfo();">
+<p data-start=3D"132" data-end=3D"179">Guten Tag, sehr geehrte Damen und He=
+rren,<br><br>Wir bieten Darlehen von 20.000 &#8364; bis 50 Mio. &#8364; zu =
+1,5 % Festzins f&uuml;r private und gesch&auml;ftliche Zwecke.<br>Schnelle =
+Bearbeitung und klare Bedingungen.<br><br>Mit freundlichen Gr&uuml;&szlig;e=
+n<br>Peter J. Wild<br>Finchley Solutions Team</p><p data-start=3D"349" data=
+-end=3D"422"><strong><br></strong></p>
+
+
+<a href=3D"https://srx.dedyn.io/unsubscribe/unsubscribe.php?email=3Dkontakt=
+@htlwienwest-alumni.at">Click here to Unsubscribe</a>
+
+</body></html>

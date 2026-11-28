@@ -1,0 +1,215 @@
+Return-Path: <bounces@bounces.fra1.qualtrics-research.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id YOyUCpdx0GpyVwEAePqFYg
+	(envelope-from <bounces@bounces.fra1.qualtrics-research.com>)
+	for <lorenz@leutgeb.xyz>; Thu, 15 Oct 2026 08:24:23 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from smtp-250-33.fra1.qemailserver.com (98.97.250.33)
+	by mizu1.migadu.com with ESMTPS id 0b0fdadec58fb58c;
+	Thu, 15 Oct 2026 06:24:23 +0000
+X-Mizu-Trace-ID: 0b0fdadec58fb58c
+X-Spam-Score: -2.36
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=qualtrics-research.com header.s=qualtrics2k1 header.b=VgVHdaBJ;
+	spf=pass (mx13.migadu.com: domain of bounces@bounces.fra1.qualtrics-research.com designates 98.97.250.33 as permitted sender) smtp.mailfrom=bounces@bounces.fra1.qualtrics-research.com;
+	dmarc=pass (policy=reject) header.from=qualtrics-research.com
+X-Migadu-Queue-Id: 0b0fdadec58fb58c
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=qualtrics-research.com header.s=qualtrics2k1 header.b=VgVHdaBJ;
+	spf=pass (mx13.migadu.com: domain of bounces@bounces.fra1.qualtrics-research.com designates 98.97.250.33 as permitted sender) smtp.mailfrom=bounces@bounces.fra1.qualtrics-research.com;
+	dmarc=pass (policy=reject) header.from=qualtrics-research.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1792045459; a=rsa-sha256; cv=none;
+	b=gkIbcbS21grc2sQ/ZJ2o0Hw+gNJmUtkwySYyvoIQgSdpu3/cOZHSyIyKTfjl/gsJXLafQ/
+	v7OzSE9sC1VdnZUCIXBeAWTA/wlLQbBRjmpV2aiulC3DHBrtUEUMzensCv+LU+JdHsTUM/
+	iVkE4K6ZIwjXYYhk3SXkRbtjefoi2Zk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1792045459;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=zLSHh8jcGqwRK53WofFr6cEA9fD4EeGEJk+mofyy0gs=;
+	b=bQcriVMJnMf3O/qztXfJp5KE0AfyFcpC2xkRhB6uR8BUR9EJ6de9m5oRHSPNECCHnlmn8p
+	48cj3An5qVAJp8wZ/hTmWgsuyEe0OKNlLfAn3jb55auo1tCdvq4WNePjp4VS5nBARISkpT
+	v2lX5vJww1MEkznpJSg9XVU+4L+q32Y=
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: -2.36
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=simple/relaxed; t=1792045458;
+	s=qualtrics2k1; d=qualtrics-research.com;
+	h=List-ID:List-Unsubscribe-Post:List-Unsubscribe:Content-Type:MIME-Version:Subject:Message-ID:Cc:To:Reply-To:Sender:From:Date;
+	bh=zLSHh8jcGqwRK53WofFr6cEA9fD4EeGEJk+mofyy0gs=;
+	b=VgVHdaBJYb0VixyPYCk3ExQ7g0a7EgG7yhfsvv9V2//1KV0yt7qE9XQ8+plamOhF
+	2pd/qyIE4N+0rQXcs/KG8vNWlNt4lvrV/qA1Ydp1ocjOYM1CJMMk4tMaZL1vmn4A3BM
+	+PKyEQxPCIdSMEG3YGQ31YMpG9VFal6T6nSPOW/Xk/555x6JBi8NW2XScWh44egSJRa
+	Ef5ftFFKmG7JgwdPxk85jyJ+a7m111njTdEep21wyPB05jADieADBhoRQitX1FEQOi5
+	Igxs44ili9P00HmEZyeF3TZIMzCO6IvmERnsB3DJlFP00dpQY9HIFkLBSmrKqxs/0W5
+	ONiFnSeqwg==
+Date: Thu, 15 Oct 2026 00:24:18 -0600 (MDT)
+From: "C.A. Emogor" <noreply@qualtrics-research.com>
+Sender: "C.A. Emogor" <noreply@qualtrics-research.com>
+Reply-To: "C.A. Emogor" <researchpivots@zoo.cam.ac.uk>
+To: Lorenz Leutgeb <lorenz@leutgeb.xyz>
+Cc: cae37@cam.ac.uk
+Message-ID: <45789496.5347071.1792045458271@jwm-7bf558fcc6-xgwzx>
+Subject: Invitation to participate in a study on research pivots
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_5347068_1190365077.1792045458270"
+X-QUMID: UR_2mEKv7VNkuTpxIi-EMD_u7khx8dWh4v8eZC-CGC_5SmS96CjPXrckDr-SV_74DjvyZWfVzcKDc
+List-Unsubscribe: <https://fra1.qualtrics.com/subscription/manage/unsubscribe?recipientId=CGC_5SmS96CjPXrckDr&libraryId=UR_2mEKv7VNkuTpxIi&distributionId=EMD_u7khx8dWh4v8eZC&BT=Y2FtYnJpZGdl>,<mailto:BD.GVJW2UZZGZBWUUCYOJRWWRDS.GJWUKS3WG5LE423VKRYHQSLJ@unsubscribe.qemailserver.com?subject=qunsub_CGC_5SmS96CjPXrckDr.UR_2mEKv7VNkuTpxIi.cambridge.EMD_u7khx8dWh4v8eZC.SV_74DjvyZWfVzcKDc.UR_2mEKv7VNkuTpxIi.CG_2tExMvGxY774zQj.https%3A%2F%2Fcambridge.eu.qualtrics.com%2F%2FCP%2FRegister.php>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-ID: <98a037d7f3ee3b49a924ca681a9141acc9cf770b.qualtrics-research.com>
+X-TUID: uE4OJ6aZNWre
+
+------=_Part_5347068_1190365077.1792045458270
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_5347069_2071856759.1792045458271"
+
+------=_Part_5347069_2071856759.1792045458271
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Dear Lorenz
+
+My name is Charles Emogor. I am a Postdoctoral Researcher in the Department=
+s
+of Zoology and Computer Science at the University of Cambridge
+(https://www.zoo.cam.ac.uk/people/charles-emogor). I am emailing on behalf =
+of
+my colleagues to invite you to participate in a study onresearch pivots: sh=
+ifts
+researchers make in their research questions, methods, or disciplinary focu=
+s
+over the course of their careers.
+
+Why you are receiving this email: your contact details are publicly listed =
+on
+ORCID, which we used to identify researchers with published research. We ar=
+e
+contacting researchers across disciplines, including those who have and hav=
+e
+not undertaken a research pivot.
+
+The study was motivated in part by our own experiences of making research
+pivots. These experiences have raised questions about why researchers pivot=
+,
+what enables or constrains these transitions, and how they shape researcher=
+s=E2=80=99
+careers and the development of new areas of research. Specifically, the stu=
+dy
+aims to: (1) characterise common types of research pivots and transition
+pathways; (2) identify motivations, challenges, and support mechanisms duri=
+ng
+pivots; and (3) develop practical recommendations for researchers and funde=
+rs.
+The findings will be analysed and reported in aggregate, with the results
+intended for publication in a peer-reviewed academic journal.
+
+We would particularly value your perspective, even if you have not undertak=
+en
+a research pivot.The full survey takes ~15 minutes to complete, or ~5 minut=
+es
+if you have not undertaken a research pivot.
+
+This study has received ethical approval from the University of Cambridge
+Research Ethics Committee. Participation is entirely voluntary, and you may
+withdraw at any time. Before beginning the survey, you will be asked to con=
+firm
+that you have read the Participant Information Sheet and agree to the conse=
+nt
+terms.
+
+Follow this link to the survey: Take the Survey
+<https://cambridge.eu.qualtrics.com/jfe/form/SV_74DjvyZWfVzcKDc?Q_DL=3Du7kh=
+x8dWh4v8eZC_74DjvyZWfVzcKDc_CGC_5SmS96CjPXrckDr&Q_CHL=3Demail>
+or copy and paste the URL below into your internet browser:
+https://cambridge.eu.qualtrics.com/jfe/form/SV_74DjvyZWfVzcKDc?Q_DL=3Du7khx=
+8dWh4v8eZC_74DjvyZWfVzcKDc_CGC_5SmS96CjPXrckDr&Q_CHL=3Demail
+
+To reassure you that this communication is genuine, I have cc=E2=80=99d my =
+Cambridge
+email address.Cambridge recommends using Qualtrics to distribute surveys, w=
+hich
+is why I am not sending this from my work email.If you have any questions a=
+bout
+the study, please contact researchpivots@zoo.cam.ac.uk, where any member of=
+ the
+research team will be happy to respond.
+
+Thank you very much for your time.
+
+Best wishes
+Charles
+
+Follow the link to opt out of future emails:
+Click here to unsubscribe
+<https://cambridge.eu.qualtrics.com/subscription/manage/confirmation?recipi=
+entId=3DCGC_5SmS96CjPXrckDr&libraryId=3DUR_2mEKv7VNkuTpxIi&distributionId=
+=3DEMD_u7khx8dWh4v8eZC&BT=3DY2FtYnJpZGdl>
+------=_Part_5347069_2071856759.1792045458271
+Content-Type: multipart/related; 
+	boundary="----=_Part_5347070_881162908.1792045458271"
+
+------=_Part_5347070_881162908.1792045458271
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head></head><body>Dear Lorenz<br><br id=3D"isPasted">My name is Char=
+les Emogor. I am a Postdoctoral Researcher in the Departments of Zoology an=
+d Computer Science at the University of Cambridge (https://www.zoo.cam.ac.u=
+k/people/charles-emogor). I am emailing on behalf of my colleagues to invit=
+e you to participate in a study on <strong><u>research pivots</u></strong>:=
+ shifts researchers make in their research questions, methods, or disciplin=
+ary focus over the course of their careers.<br><br><strong><u>Why you are r=
+eceiving this email</u>:&nbsp;</strong>your contact details are publicly li=
+sted on ORCID, which we used to identify researchers with published researc=
+h. We are contacting researchers across disciplines, including those who ha=
+ve and have not undertaken a research pivot.<br><br><strong>The study was m=
+otivated in part by our own experiences of making research pivots.</strong>=
+ These experiences have raised questions about why researchers pivot, what =
+enables or constrains these transitions, and how they shape researchers=E2=
+=80=99 careers and the development of new areas of research. Specifically, =
+the study aims to: (1) characterise common types of research pivots and tra=
+nsition pathways; (2) identify motivations, challenges, and support mechani=
+sms during pivots; and (3) develop practical recommendations for researcher=
+s and funders. The findings will be analysed and reported in aggregate, wit=
+h the results intended for publication in a peer-reviewed academic journal.=
+<br><br>We would particularly value your perspective, even if you have not =
+undertaken a research pivot. <strong>The full survey takes ~15 minutes to c=
+omplete, or ~5 minutes if you have not undertaken a research pivot.</strong=
+><br><br>This study has received ethical approval from the University of Ca=
+mbridge Research Ethics Committee. Participation is entirely voluntary, and=
+ you may withdraw at any time. Before beginning the survey, you will be ask=
+ed to confirm that you have read the Participant Information Sheet and agre=
+e to the consent terms.<br><br><strong>Follow this link to the survey:</str=
+ong>&nbsp;<a href=3D"https://cambridge.eu.qualtrics.com/jfe/form/SV_74DjvyZ=
+WfVzcKDc?Q_DL=3Du7khx8dWh4v8eZC_74DjvyZWfVzcKDc_CGC_5SmS96CjPXrckDr&amp;Q_C=
+HL=3Demail">Take the Survey</a> or copy and paste the URL below into your i=
+nternet browser: https://cambridge.eu.qualtrics.com/jfe/form/SV_74DjvyZWfVz=
+cKDc?Q_DL=3Du7khx8dWh4v8eZC_74DjvyZWfVzcKDc_CGC_5SmS96CjPXrckDr&amp;Q_CHL=
+=3Demail<br><br><strong>To reassure you that this communication is genuine,=
+ I have cc=E2=80=99d my Cambridge email address.&nbsp;</strong>Cambridge re=
+commends using Qualtrics to distribute surveys, which is why I am not sendi=
+ng this from my work email. <strong><span style=3D"color: rgb(226, 80, 65);=
+">If you have any questions about the study, please contact researchpivots@=
+zoo.cam.ac.uk</span></strong>, where any member of the research team will b=
+e happy to respond. <br><br>Thank you very much for your time.<br id=3D"isP=
+asted"><br>Best wishes<br>Charles<br><br><small>Follow the link to opt out =
+of future emails:<br><a href=3D"https://cambridge.eu.qualtrics.com/subscrip=
+tion/manage/confirmation?recipientId=3DCGC_5SmS96CjPXrckDr&amp;libraryId=3D=
+UR_2mEKv7VNkuTpxIi&amp;distributionId=3DEMD_u7khx8dWh4v8eZC&amp;BT=3DY2FtYn=
+JpZGdl">Click here to unsubscribe</a></small><img width=3D"1" height=3D"1" =
+alt=3D"" src=3D"https://cambridge.eu.qualtrics.com//subscription/watermark.=
+gif?UID=3DUR_2mEKv7VNkuTpxIi&amp;EMD=3DEMD_u7khx8dWh4v8eZC&amp;CGC=3DCGC_5S=
+mS96CjPXrckDr&amp;SV=3DSV_74DjvyZWfVzcKDc"></body></html>
+------=_Part_5347070_881162908.1792045458271--
+
+------=_Part_5347069_2071856759.1792045458271--
+
+------=_Part_5347068_1190365077.1792045458270--

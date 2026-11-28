@@ -1,0 +1,366 @@
+Return-Path: <0100019cccd94011-ab6df99f-6cf3-43ea-826f-ecdcddabdc41-000000@send.nurer.org>
+Delivered-To: lorenz
+Received: from sam.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id 8MIxG4pHrWnjoz4A2bMhGA:P1
+	(envelope-from <0100019cccd94011-ab6df99f-6cf3-43ea-826f-ecdcddabdc41-000000@send.nurer.org>)
+	for <lorenz>; Sun, 08 Mar 2026 10:55:22 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam.mpi-klsb.mpg.de with LMTPS
+	id 8MIxG4pHrWnjoz4A2bMhGA
+	(envelope-from <0100019cccd94011-ab6df99f-6cf3-43ea-826f-ecdcddabdc41-000000@send.nurer.org>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Sun, 08 Mar 2026 10:55:22 +0100
+Received: from a48-194.smtp-out.amazonses.com ([54.240.48.194]:42819)
+	by juno.mpi-klsb.mpg.de (envelope-from <0100019cccd94011-ab6df99f-6cf3-43ea-826f-ecdcddabdc41-000000@send.nurer.org>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1vzAr0-00000001Mi2-3ShU
+	for lorenz@mpi-inf.mpg.de;
+	Sun, 08 Mar 2026 10:55:22 +0100
+X-Notes-Item: [BBBBBBBBBBBBB]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  BAYES_SPAM  TO_DN_NONE  MIME_HTML_ONLY  R_SPF_ALLOW  ONCE_RECEIVED  REDIRECTOR_URL  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  SUBJ_EXCESS_QP  REDIRECTOR_FALSE  BAD_REP_POLICIES  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  TO_MATCH_ENVRCPT_ALL  NEURAL_SPAM  R_DKIM_ALLOW  FUZZY_DENIED  GREYLIST  MPI_APONL_SENDER  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  DWL_DNSWL_NONE  
+    [HH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H5 DKIM_VALID_AU DKIM_SIGNED DKIM_VALID RCVD_IN_MSPIKE_WL BAYES_00 HTML_MESSAGE MIME_HTML_ONLY ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=qzgpwkfmowtghuhqc7ga55lsiuslliv2; d=nurer.org; t=1772963315;
+	h=Reply-To:Message-ID:From:To:Subject:Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RZJ91IEyIkXFtaNnljBKv+MDdzdS2/R1NYm79gwyI7s=;
+	b=RyQuX5YN/cT/e6WALY6dcZxtngiLJX0B80LavV4TV23x7Dqpza46035OmKEz5DSP
+	479Bqo9+Fiba3mrfkxlErGIMSbz8L34Q+cwfVhnsL10yfu9GAxmtyDzeMwhjsMgbN0v
+	2v2qOFa7qI1GkihQsVe9gVtrPXX0VkZEhp7d1+5XeBPePExIb/qEu2YVAy3YxSPvDjf
+	LhzJdPgF8jQpeNLLNAauuUtjEWV78uOhlq/ptoYzsQVeNT6MawPi12uwASesTtw1CLa
+	Jeyjb5rbTwwYKwIhSxrV7IEJ6HMqqlPMQaAITorQSkmCei6htb31U+49ES3Zf2M1Bjp
+	Y1EhqMLepw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1772963315;
+	h=Reply-To:Message-ID:From:To:Subject:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=RZJ91IEyIkXFtaNnljBKv+MDdzdS2/R1NYm79gwyI7s=;
+	b=dG07IexIUAwgbiWswpIUh8jjlw5L1B94yFBzQzZsChqBiPKG5D6aLpbep8fzBJK+
+	GU+gZX5gXZj2umIsMuU9blNbwD7U4s5s7sxjEG4dcNlhwx0TzhriFt4dCSV7L14QxuV
+	bYvigrxNu/2/Hit2F4EY04Tqc2XgYyO84WNmxZ0g=
+Reply-To: info@nurer.org
+Message-ID: <0100019cccd94011-ab6df99f-6cf3-43ea-826f-ecdcddabdc41-000000@email.amazonses.com>
+From: NURER 2026 <info@nurer.org>
+To: lorenz@mpi-inf.mpg.de
+Subject: =?windows-1254?Q?Nuclear_and_Renewable_Energy_Conference_with_SCOPUS_publication?=
+Date: Sun, 8 Mar 2026 09:48:35 +0000
+MIME-Version: 1.0
+Content-Type: text/html;
+	charset="windows-1254"
+Content-Transfer-Encoding: quoted-printable
+Feedback-ID: ::1.us-east-1.05y5vyE3xZ3ZIy5tJeIF6SvBl7QE1yr1s5tJqPaq9s0=:AmazonSES
+X-SES-Outgoing: 2026.03.08-54.240.48.194
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 13.1 (+++++++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: RWL_MAILSPIKE_EXCELLENT(-0.40)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: BAYES_SPAM(0.03)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ONCE_RECEIVED(0.20)
+ Symbol: REDIRECTOR_URL(0.00)
+ Symbol: ASN(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: SUBJ_EXCESS_QP(1.20)
+ Symbol: REDIRECTOR_FALSE(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: FUZZY_DENIED(10.51)
+ Symbol: GREYLIST(0.00)
+ Symbol: MPI_APONL_SENDER(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Message-ID: 0100019cccd94011-ab6df99f-6cf3-43ea-826f-ecdcddabdc41-000000@email.amazonses.com
+X-RSPAMD-Bar: +++++++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [54.240.48.194 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H5 RBL: Excellent reputation (+5)
+ *      [54.240.48.194 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ -------------------------------------------------------------------------------
+ * -2.9 Total Score
+X-Spam-MPI-Level: [BBBBBBBBBBBBB]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  BAYES_SPAM  TO_DN_NONE  MIME_HTML_ONLY  R_SPF_ALLOW  ONCE_RECEIVED  REDIRECTOR_URL  ASN  RCVD_COUNT_ONE  MISSING_XM_UA  SUBJ_EXCESS_QP  REDIRECTOR_FALSE  BAD_REP_POLICIES  DKIM_TRACE  RCVD_TLS_ALL  DMARC_POLICY_ALLOW  REPLYTO_DOM_NEQ_TO_DOM  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  TO_MATCH_ENVRCPT_ALL  NEURAL_SPAM  R_DKIM_ALLOW  FUZZY_DENIED  GREYLIST  MPI_APONL_SENDER  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  DWL_DNSWL_NONE  
+    [HH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H5 DKIM_VALID_AU DKIM_SIGNED DKIM_VALID RCVD_IN_MSPIKE_WL BAYES_00 HTML_MESSAGE MIME_HTML_ONLY 
+X-MPI-Decontamination: 30294B3064C587A7A0FBBBB6EF09AB60B11983C1
+X-TUID: r3BjEDnajq7L
+
+<!DOCTYPE html>
+<html lang=3D"tr">
+<head>
+    <meta charset=3D"UTF-8">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0">
+    <title>NURER 2026 - International Conference</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 700px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #004a99;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+        .header p {
+            margin: 10px 0 0;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        .info-box {
+            background-color: #eef6ff;
+            border-left: 5px solid #004a99;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .info-box strong {
+            color: #800000;
+            font-size: 1.1em;
+        }
+        .topics-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .topics-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .important-dates {
+            background-color: #fff3e0;
+            border: 1px dashed #ff9800;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .important-dates h3 {
+            margin-top: 0;
+            color: #e65100;
+            text-decoration: underline;
+        }
+        .footer {
+            background-color: #eee;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        .social-links img {
+            width: 28px;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #008000;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .unsubscribe {
+            color: #999;
+            text-decoration: none;
+            margin-top: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class=3D"container">
+    <div class=3D"header">
+        <h1>NURER 2026</h1>
+        <p>VIII. International Conference on Nuclear and Renewable Energy R=
+esources</p>
+    </div>
+
+    <div class=3D"content">
+        <div class=3D"info-box">
+            <strong>10-12 September 2026</strong><br>
+            Almaty, Kazakhstan<br>
+            <a class=3Dbtn href=3D"https://xcgx51v3.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.nurer.org/1/0100019cccd94011-ab6df99f-6cf3-43ea-826f-ec=
+dcddabdc41-000000/rU7R6NJrUIOhnT54Nznh-Nxh1s0=3D468">www.nurer.org</a>
+        </div>
+
+        <p>Dear Colleagues,</p>
+        <p>We are pleased to invite you to participate in the upcoming <str=
+ong>NURER Conference</strong>. This international event brings together res=
+earchers, academics, and professionals from diverse disciplines to share in=
+novative ideas, present recent findings, and build meaningful scientific co=
+llaborations.</p>
+       =20
+        <p><em><strong>NURER 2026</strong> will be held both <strong>face-t=
+o-face</strong> and <strong>online</strong>. Participants can make their pr=
+esentations online.</em></p>
+
+        <p><strong>Publication Opportunities:</strong> All accepted and pre=
+sented papers will be published in <strong><a href=3D"https://xcgx51v3.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.mdpi.com%2Fjournal%2Fengproc/1/01000=
+19cccd94011-ab6df99f-6cf3-43ea-826f-ecdcddabdc41-000000/Sl0Jbe52m2q8UPtC220=
+4Rpl-ZUs=3D468" target=3D_blank>MDPI Engineering Proceedings</a></strong>, =
+indexed by <strong><a href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.scopus.com%2Fsourceid%2F21101128137/1/0100019cccd94011-ab6df=
+99f-6cf3-43ea-826f-ecdcddabdc41-000000/wAJbkNuIai7gn4rSabO3f9Ughm0=3D468" t=
+arget=3D_blank>Scopus</a></strong>. Extended versions of selected papers wi=
+ll be published in the indexed journals (details on the website).</p>
+
+        <h3>Topics of Interest</h3>
+        <div class=3D"topics-container">
+            <div class=3D"topics-column">
+                <ul>
+                    <li>Fission &amp; Fusion Energy=20
+                    <li>Accelerator Driven Systems=20
+                    <li>GEN-IV Reactors=20
+                    <li>Plasma Confinement=20
+                    <li>Nuclear Fuel Cycle=20
+                    <li>Nuclear Materials=20
+                    <li>Fast Breeders=20
+                    <li>Radiation Protection and Shielding=20
+                    <li>Nuclear Hydrogen Production=20
+                    <li>Advanced Fission Systems</li>
+                </ul>
+            </div>
+            <div class=3D"topics-column">
+                <ul>
+                    <li>Exotic Nuclear Reactor Concepts=20
+                    <li>Transmutation and Fuel Cycle=20
+                    <li>AI in Nuclear Energy=20
+                    <li>Solar Energy=20
+                    <li>Wind Power=20
+                    <li>Hydrogen Energy=20
+                    <li>Biomass and Biogas Energy=20
+                    <li>Geothermal Energy=20
+                    <li>Wave and Tidal Energy=20
+                    <li>AI in Renewable Energy&nbsp;</li>
+                </ul>
+            </div>
+
+        </div>
+
+
+
+
+        <p><strong>About Almaty:</strong> This year=92s conference will be =
+held in Almaty, Kazakhstan =97 a vibrant city at the crossroads of Europe a=
+nd Asia. Nestled at the foothills of the Tien Shan mountains, Almaty is kno=
+wn for its breathtaking natural scenery and rich cultural heritage.</p>
+
+        <div class=3D"important-dates">
+            <h3>Important Dates</h3>
+            <p>
+                <strong>Paper Submission Due:</strong> 27 March 2026<br>
+                <strong>Acceptance Notification:</strong> 3 July 2026<br>
+                <strong>Early Bird Registration:</strong> 10 July 2026<br>
+                <strong>Conference Dates:</strong> 10-12 September 2026
+            </p>
+        </div>
+
+        <p>Warm regards,<br><strong>NURER Conference Organizing Committee</=
+strong></p>
+    </div>
+
+    <div class=3D"footer">
+        <p>Follow us on social media to stay informed:</p>
+        <div class=3D"social-links">
+            <a href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwhatsapp.com%2Fchannel%2F0029Va6gjcKCsU9UiTxBXu1V/1/0100019cccd94011-ab=
+6df99f-6cf3-43ea-826f-ecdcddabdc41-000000/YS14vRZjBIa4xBFMS-Vv_C08HCY=3D468=
+"><img alt=3DWhatsapp src=3D"https://www.icecet.com/assets/img/whatsapp.jpg=
+"></a>
+            <a href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fx.com%2Fecer_org/1/0100019cccd94011-ab6df99f-6cf3-43ea-826f-ecdcddabdc4=
+1-000000/UYUDjjFPV2yQqndrpZYVxLb9uno=3D468"><img alt=3DX src=3D"https://www=
+.icecet.com/assets/img/twitter.png"></a>
+            <a href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.facebook.com%2Fwww.ecer.org/1/0100019cccd94011-ab6df99f-6cf3-43ea-8=
+26f-ecdcddabdc41-000000/w-0mkADP-VgCgV23FK7A1xUKlQU=3D468"><img alt=3DFaceb=
+ook src=3D"https://www.icecet.com/assets/img/facebook.png"></a>
+            <a href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.instagram.com%2Fecer_org/1/0100019cccd94011-ab6df99f-6cf3-43ea-826f=
+-ecdcddabdc41-000000/XXPqOuxrK55DFtWpJQsRQu9DmLo=3D468"><img alt=3DInstagra=
+m src=3D"https://www.icecet.com/assets/img/instagram.png"></a>
+            <a href=3D"https://xcgx51v3.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.linkedin.com%2Fcompany%2Fecer-org/1/0100019cccd94011-ab6df99f-6cf3-=
+43ea-826f-ecdcddabdc41-000000/1xy2JRXqv4WlsXiBN_qlyxZeA1k=3D468"><img alt=
+=3DLinkedIn src=3D"https://www.icecet.com/assets/img/linkedin.png"></a>
+        </div>
+        <p>
+            ECER Events | Phone(Whatsapp): +974 72021173<br>
+            <a class=3Dunsubscribe href=3D"mailto:unsubscribe@nurer.org?sub=
+ject=3DUnsubscribe.">If you no longer wish to receive emails, please click =
+here to unsubscribe.</a>
+        </p>
+    </div>
+</div>
+
+<img alt=3D"" src=3D"https://xcgx51v3.r.us-east-1.awstrack.me/I0/0100019ccc=
+d94011-ab6df99f-6cf3-43ea-826f-ecdcddabdc41-000000/la3dCQdz_INy1xlhCsZY3Nhv=
+8Bc=3D468" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+
+

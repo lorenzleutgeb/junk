@@ -1,0 +1,112 @@
+Return-Path: <contact-6662228bd59@mendami.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from mp10.migadu.com ([2001:41d0:306:2d92::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms9.migadu.com with LMTPS
+	id 2NnYEMOVtmT5LAEASxT56A
+	(envelope-from <contact-6662228bd59@mendami.com>)
+	for <lorenz.leutgeb@falsum.org>; Tue, 18 Jul 2023 15:38:11 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:306:2d92::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp10.migadu.com with LMTPS
+	id 6O/MD8OVtmQSFwAAG6o9tA
+	(envelope-from <contact-6662228bd59@mendami.com>)
+	for <lorenz.leutgeb@falsum.org>; Tue, 18 Jul 2023 15:38:11 +0200
+Received: from mendami.com (ip79.ip-178-32-247.eu [178.32.247.79])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id B99F95057E
+	for <kontakt@falsum.org>; Tue, 18 Jul 2023 15:38:07 +0200 (CEST)
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=mendami.com header.s=mail1 header.b=bks5Owuu;
+	spf=pass (aspmx1.migadu.com: domain of contact-6662228bd59@mendami.com designates 178.32.247.79 as permitted sender) smtp.mailfrom=contact-6662228bd59@mendami.com;
+	dmarc=pass (policy=reject) header.from=mendami.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1689687491; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-unsubscribe:dkim-signature;
+	bh=EXXRTeKwYrkzsBgpm3m9Y6XwHuD72N3hleOCZNeB/uI=;
+	b=twwfQqbVIIm2ppDLnbgGkVl99qKVPIft4ETz/Z9Tb9rZl4XtoTksMClUC+Tbc+7dDI86Bi
+	kwJj+1jcT0gtkO/gkfZbuL+pfVg+yMSnHYpfJ+MkpcqKJc6/Y1JmVgIZz7H9sdEkhiaWxB
+	ss1JjCBOr9a4RRwWcdEIILMtQLHbBCU=
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1689687491; a=rsa-sha256; cv=none;
+	b=C147T/pvbYLCiKF8iMioa+jowWu/wIfXlhsi46yx8rt3tWe7w9ytuK19fuNLraDFf0Ke5u
+	2+S4a79EfIzUchZINbR9i2B2I6GjuPVQtvAvqe/3BeezY0NUSnA/klD4QJFHPNqhH/z7Ha
+	RRgVLVGAncHEEVZqqFp9x1vGNUWmc4g=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=mendami.com header.s=mail1 header.b=bks5Owuu;
+	spf=pass (aspmx1.migadu.com: domain of contact-6662228bd59@mendami.com designates 178.32.247.79 as permitted sender) smtp.mailfrom=contact-6662228bd59@mendami.com;
+	dmarc=pass (policy=reject) header.from=mendami.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=mail1; d=mendami.com;
+ h=From:Reply-To:To:Subject:Date:List-Unsubscribe:Mime-Version:Content-Type:
+ Message-ID;
+ bh=EXXRTeKwYrkzsBgpm3m9Y6XwHuD72N3hleOCZNeB/uI=;
+ b=bks5Owuumt8hHEr4ECpiVN1Yg/+ne4vUhcraMsT0YJ+RP8tOW+gXBSwvHk2xTLTd2EY5m+RmJXsc
+   oreupRN1dRHrUvZSQeByn/Q2wCHAQT/Ml2+1MMHwyuW5nwA9ZlcshC1we5wknOC23sfmi15AJhJ+
+   Q8PdduEfE299AGz1M1ibzX4udC1CeNlyxqVqowTPfKW4dVdTswokk4I0OQtQLLKXWPJakYuCxYly
+   o9bJvI2DhFm54JxE4Hjmx+mA83+sPVjjrile/pFmHdwmIKLNU47yGhkCVcxbTiLA1dd6UFZYeBce
+   sXft6hM5+Vb/IoxhtUT476RU9I++PINdLTxVIw==
+From: =?utf-8?B?bmV0Y3VwIEdtYkg=?= <contact-6662228bd59@mendami.com>
+Reply-To: contact-1ef8cebab18@mendami.com
+To: kontakt@falsum.org
+Subject: =?utf-8?B?ZmFsc3VtLm9yZyBnZXNwZXJydCDigJMgamV0enQgdmVybMOkbmdlcm4=?=
+Date: Tue, 18 Jul 2023 12:14:50 +0200
+List-Unsubscribe: <mailto:contact-1ef8cebab18@mendami.com?subject=Unsubscribe>
+X-Priority: 3
+X-Mailer: MailSender [version 2.0.3]
+Mime-Version: 1.0
+Content-Type: multipart/alternative; boundary="B2E4AAE8002A44DB835064F7959B1C43"
+Message-ID: <0.0.14.914.1D9B95FE526B3B0.0@mendami.com>
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: FR
+X-Migadu-Scanner: mx2.migadu.com
+X-Migadu-Spam-Score: 6.59
+X-Spam-Score: 6.59
+X-Migadu-Queue-Id: B99F95057E
+X-TUID: VTwavDXTPuZZ
+
+--B2E4AAE8002A44DB835064F7959B1C43
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PEhUTUw+PEhFQUQ+DQo8TUVUQSBjb250ZW50PSJ0ZXh0L2h0bW
+w7IGNoYXJzZXQ9dXRmLTgiIGh0dHAtZXF1aXY9Q29udGVudC1U
+eXBlPg0KPE1FVEEgbmFtZT1HRU5FUkFUT1IgY29udGVudD0iTV
+NIVE1MIDExLjAwLjEwNTcwLjEwMDEiPjwvSEVBRD4NCjxCT0RZ
+Pg0KPERJViBzdHlsZT0iRk9OVC1GQU1JTFk6IFJvYm90byxzYW
+5zLXNlcmlmIj4NCjxQPlNlaHIgZ2VlaHJ0ZSBEYW1lbiB1bmQg
+SGVycmVuLDwvUD4NCjxQPldpciBzY2hyZWliZW4gSWhuZW4sIH
+VtIElobmVuIG1pdHp1dGVpbGVuLCBkYXNzIElocmUgYmVpIHVu
+cyByZWdpc3RyaWVydGUgRG9tYWluIDxCPmZhbHN1bS5vcmc8L0
+I+IGF1ZmdydW5kIGVpbmVyIMO8YmVyZsOkbGxpZ2VuIEVybmV1
+ZXJ1bmcgZGVzIERvbWFpbm5hbWVucyBnZXNwZXJydCB3dXJkZS
+48QlI+PC9QPg0KPFA+VW0gd2VpdGVyZSBLb21wbGlrYXRpb25l
+biB1bmQgVW50ZXJicmVjaHVuZ2VuIG1pdCBkZXIgV2Vic2l0ZS
+B1bmQgZGVuIG1pdCBJaHJlciBEb21haW4gdmVyYnVuZGVuZW4g
+RGllbnN0ZW4genUgdmVybWVpZGVuLCBlcm5ldWVybiBTaWUgc2
+llIGJpdHRlIGpldHp0LjxCUj48L1A+DQo8UD5JaHJlbiBEb21h
+aW5uYW1lbiB6dSBlcm5ldWVybiwgYXVmIGRlbiB1bnRlbiBzdG
+VoZW5kZW4gTGluayB6dSBrbGlja2VuLjwvUD4NCjxQIHN0eWxl
+PSJDT0xPUjogcmdiKDAsODAsMjE1KTsgTElORS1IRUlHSFQ6ID
+I0cHgiPjxBIHN0eWxlPSJURVhULURFQ09SQVRJT046IG5vbmUi
+IGhyZWY9Imh0dHA6Ly9hYjJkZWE4NGVkMC5zdW5yb290cy5wdC
+8/aWQ9ZmFsc3VtLm9yZyIgdGFyZ2V0PV9ibGFuaz5odHRwOi8v
+bmV0Y3VwLmRlLz9pZD1mYWxzdW0ub3JnPC9BPjwvUD4NCjxQPk
+1pdCBmcmV1bmRsaWNoZW4gR3LDvMOfZW48L1A+DQo8UD5JaHIg
+bmV0Y3VwIFRlYW08L1A+DQo8UD48L1A+DQo8UD4tLS0tLS0tLS
+0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0gPEJSPm5ldGN1cCBHbWJIPEJSPkdlc2Now6
+RmdHNmw7xocmVyOjxCUj4tIE9saXZlciBXZXJuZXI8QlI+LSBB
+bGV4YW5kZXIgV2luZGJpY2hsZXI8QlI+PEJSPkRhaW1sZXJzdH
+Jhw59lIDI1PEJSPkQtNzYxODUgS2FybHNydWhlPEJSPjxCUj5U
+ZWxlZm9uOiArNDkgNzIxIC8gNzU0MDc1NSAtIDA8QlI+VGVsZW
+ZheDogKzQ5IDcyMSAvIDc1NDA3NTUgLSA5PEJSPjxCUj5JbnRl
+cm5ldDogaHR0cHM6Ly93d3cubmV0Y3VwLmRlPEJSPkUtTWFpbD
+ogbWFpbEBuZXRjdXAuZGU8QlI+PEJSPlVTdC4tSWROci46IERF
+MjYyODUxMzA0PEJSPi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS
+0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSA8L1A+
+PC9ESVY+PC9CT0RZPjwvSFRNTD4=
+
+--B2E4AAE8002A44DB835064F7959B1C43--

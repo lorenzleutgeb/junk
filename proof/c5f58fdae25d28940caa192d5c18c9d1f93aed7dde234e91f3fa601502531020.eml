@@ -1,0 +1,309 @@
+Return-Path: <bounce+bounce_6ab15ded22e84254229972@qualityhealthjournal.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id mCsNKRKHsWr0SAAAePqFYg
+	(envelope-from <bounce+bounce_6ab15ded22e84254229972@qualityhealthjournal.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 21 Sep 2026 21:35:46 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail1.resnexa.info (185.216.214.190)
+	by mizu1.migadu.com with ESMTPS id 7158faadeb2d85b1;
+	Mon, 21 Sep 2026 19:35:46 +0000
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1790019342; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-unsubscribe:dkim-signature;
+	bh=2aUCRv0NIOIYqOW/yTT9dUMS9u0FL3dRxEO+FlO/3Vo=;
+	b=KZflM7Tdr2y0EU3TzMovKNTBGckvcFdCGUBFixkt0ockKgVNPUJanv+NZTkgfWssSj+C2p
+	NyDoFA+Rf+FWLoWrjJumbUyekY+6czZE52MoKyL99fBDRBfS3wAySdjJXNRQs6W6u77MdY
+	/gqmRMvftIgUc7z6DnqyqMiZLWOZBMw=
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=qualityhealthjournal.com header.s=mail1 header.b=w8b6OXCO;
+	spf=pass (mx13.migadu.com: domain of bounce+bounce_6ab15ded22e84254229972@qualityhealthjournal.com designates 185.216.214.190 as permitted sender) smtp.mailfrom=bounce+bounce_6ab15ded22e84254229972@qualityhealthjournal.com;
+	dmarc=pass (policy=quarantine) header.from=qualityhealthjournal.com
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=qualityhealthjournal.com header.s=mail1 header.b=w8b6OXCO;
+	spf=pass (mx13.migadu.com: domain of bounce+bounce_6ab15ded22e84254229972@qualityhealthjournal.com designates 185.216.214.190 as permitted sender) smtp.mailfrom=bounce+bounce_6ab15ded22e84254229972@qualityhealthjournal.com;
+	dmarc=pass (policy=quarantine) header.from=qualityhealthjournal.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1790019342; a=rsa-sha256; cv=none;
+	b=SYXSKWY9NQkTRrCnaQxFks7p/kmcE4vtDnd2kRcvMpAY+QNFcOTx1I2ki9aQ1UzdVar0nb
+	NfQosi1OV+QVMOfzuxHQXUpX4K86xHgk5+1WYr6WMegiJYvS3jxIg945ZSyWIxpy7wQJIW
+	bS15C5Z5qCPxMZaECuXoUnHwHpApiiQ=
+X-Spam-Score: 1.54
+X-Migadu-Country: DE
+X-Migadu-Spam-Score: 1.54
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Queue-Id: 7158faadeb2d85b1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=qualityhealthjournal.com; s=mail1; t=1790019338;
+	bh=Ey6xHeMtszOOvuz8Ud4WP37fZPquWR2XgP4rKhG3XFc=;
+	h=Date:Subject:From:Reply-To:To:List-Unsubscribe:From;
+	b=w8b6OXCOgEq8SNS3BxiqxrkTsNAbkAZct080l1kvWfHKBanKyx90Nkn/7CNWdlT4M
+	 ZldqVLCCgPvqPE4bS+r4LotvXms3rmDyftHIwwThlCXONo+TjUFzj+7NWiev6jdFoO
+	 WQ0KUSfDidVZf20mO7oZxcnRRPZcg8odidYXHm+zc431NpuGv8EJ1jddppep39EziI
+	 53zTnh/82Z+kiMmtrxxzw1Yob4KAJYhDJ3ODGaBBYQ1IXQjbO2A5ZXp5rCkCjdYdIY
+	 iX3ZZZU4n65123fni3faXgbE3h1FifDJo7rBRS1PvcXRiMH/qfxRa13xqlwpX/zYKF
+	 ehFcVncFyiGog==
+Received: from mwn13.sciencedatabridge.com (mwn13.sciencedatabridge.com [5.255.127.45])
+	by mail1.resnexa.info (Postfix) with ESMTPA id 7ACCD27FB6D
+	for <lorenz@leutgeb.xyz>; Mon, 21 Sep 2026 19:35:38 +0000 (UTC)
+Message-ID: <de596155e1fa36f36796cd848197b4ad@swift.generated>
+Date: Mon, 21 Sep 2026 16:40:12 +0000
+Subject: Now Indexed in Embase | Submit Your Research
+From: Cathe Kroeger <contact@qualityhealthjournal.com>
+Reply-To: contact@qualityhealthjournal.com
+To: Lorenz Leutgeb <lorenz@leutgeb.xyz>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1790008812_3ee770bb164044c88a09b35501261d4f_=_"
+X-EMAIL-ID: 38
+List-Unsubscribe: <mailto:bounce+unsubscribe_6ab15ded22e84254229972@qualityhealthjournal.com>,
+ <https://mwn13.sciencedatabridge.com/email/unsubscribe/6ab15ded22e84254229972>
+X-TUID: 72Y2u4PuZXRx
+
+
+--_=_swift_1790008812_3ee770bb164044c88a09b35501261d4f_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Dear Lorenz Leutgeb=E2=80=8D=C2=A0
+
+We are pleased to announce that the=
+ Journal of Quality in Health Care
+& Economics (JQHE) [https://mwn13.scie=
+ncedatabridge.com/r/77ca6d6b92fc1596a35a3ced9?ct=3DYTo1OntzOjY6InNvdXJjZSI7=
+YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjM3O31zOjU6ImVtYWlsIjtpOjM=
+4O3M6NDoic3RhdCI7czoyMjoiNmFiMTVkZWQyMmU4NDI1NDIyOTk3MiI7czo0OiJsZWFkIjtzOj=
+c6IjE1ODU2NzkiO3M6NzoiY2hhbm5lbCI7YToxOntzOjU6ImVtYWlsIjtpOjM4O319&] is
+n=
+ow indexed in Embase, Elsevier=E2=80=99s leading biomedical literature
+da=
+tabase.
+
+We invite you to submit your latest research, review, systemat=
+ic
+review, or healthcare-related study to JQHE.
+
+Your research. Great=
+er discoverability. Submit Your Manuscript
+[https://mwn13.sciencedatabrid=
+ge.com/r/cc8c2ec42fc6b7f492787078d?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA=
+7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjM3O31zOjU6ImVtYWlsIjtpOjM4O3M6NDoic3=
+RhdCI7czoyMjoiNmFiMTVkZWQyMmU4NDI1NDIyOTk3MiI7czo0OiJsZWFkIjtzOjc6IjE1ODU2N=
+zkiO3M6NzoiY2hhbm5lbCI7YToxOntzOjU6ImVtYWlsIjtpOjM4O319&]
+
+We look forw=
+ard to receiving your valuable contribution.
+
+Best regards,
+Dr. Cathe=
+ Kroeger,
+Editorial Office, JQHE
+Tel: +1-248-247-6042 | WhatsApp: +1 (2=
+48) 275-1133
+
+Unsubscribe to no longer receive emails from us. | Having=
+ trouble reading this email? Click here.
+
+--_=_swift_1790008812_3ee770bb164044c88a09b35501261d4f_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><!DOCTYPE html><html xmlns=3D"http://www.w3.org/1999/xhtml" =
+xmlnsv=3D"urn:schemas-microsoft-com:vml" xmlnso=3D"urn:schemas-microsoft-co=
+m:office:office" class=3D" js flexbox flexboxlegacy canvas canvastext webgl=
+ no-touch geolocation postmessage no-websqldatabase indexeddb hashchange hi=
+story draganddrop websockets rgba hsla multiplebgs backgroundsize borderima=
+ge borderradius boxshadow textshadow opacity cssanimations csscolumns cssgr=
+adients cssreflections csstransforms csstransforms3d csstransitions fontfac=
+e generatedcontent video audio localstorage sessionstorage webworkers no-ap=
+plicationcache svg inlinesvg smil svgclippaths responsejs " style=3D""><hea=
+d>
+    <title>
+        Now Indexed in Embase | Submit Your Research
+    </title>
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+" />
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1" />
+    <link href=3D"https://fonts.googleapis.com/css?family=3DOpen+Sans:300,4=
+00,500,700" rel=3D"stylesheet" type=3D"text/css" />
+    <style type=3D"text/css">
+        #outlook a {
+            padding: 0;
+        }
+        .ReadMsgBody {
+            width: 100%;
+        }
+        .ExternalClass {
+            width: 100%;
+        }
+        .ExternalClass * {
+            line-height: 100%;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table,
+        td {
+            border-collapse: collapse;
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+        p {
+            display: block;
+            margin: 13px 0;
+        }
+        @media only screen and (max-width:480px) {
+            @-ms-viewport {
+                width: 320px;
+            }
+            @viewport {
+                width: 320px;
+            }
+        }
+        body {
+            font-family: "Open Sans", Helvetica, Arial, sans-serif !importa=
+nt;
+            font-size:14px;
+            line-height:1.6;
+            text-align:left;
+            color:#414141;
+        }
+        div[data-slot=3D"text"] {
+            font-size:14px !important;
+            line-height:1.6 !important;
+            text-align:left !important;
+            color:#414141 !important;
+            margin-bottom: 10px !important;
+        }
+        div[style=3D"clear:both"] {
+            margin-bottom: 20px !important;
+        }
+        .imagecard {
+            background: #eeeeee !important;
+        }
+        .imagecard-caption {
+            font-size:12px !important;
+            line-height:1.6 !important;
+            text-align:center !important;
+            color:#414141 !important;
+            background: #eeeeee !important;
+            padding: 10px !important;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0 !important;
+            margin-bottom: 10px !important;
+        }
+        .outlook-group-fix { width:100% !important; }
+        @media only screen and (min-width:480px) {
+            .mj-column-per-100 {
+                width: 100% !important;
+            }
+        }
+    </style>
+                                      </head>
+<body style=3D"background-color:#ffffff;" class=3D"ui-sortable">
+    <div data-section-wrapper=3D"1" style=3D"background-color:#ffffff;">
+        <div data-section=3D"1" style=3D"Margin:0px auto;border-radius:4px;=
+max-width:600px;">
+            <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" style=3D"width:100%;border-radius:4px;">
+                <tbody>
+                    <tr>
+                        <td style=3D"direction:ltr;padding:20px 0;text-alig=
+n:center;vertical-align:top;">
+                            <div data-slot-container=3D"1" class=3D"mj-colu=
+mn-per-100 outlook-group-fix ui-sortable" style=3D"font-size:13px;text-alig=
+n:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+                                <table background=3D"#FFFFFF" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%">
+                                    <tbody>
+                                        <tr>
+                                            <td style=3D"background-color:#=
+FFFFFF;vertical-align:top;padding:20px 20px;">
+                                                <table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%">
+                                                    <tbody><tr>
+                                                        <td align=3D"left" =
+style=3D"padding:0;word-break:break-word;">
+                                                            <div data-slot=
+=3D"text" style=3D"font-family:'Open Sans', Helvetica, Arial, sans-serif;fo=
+nt-size:14px;line-height:1.6;text-align:left;color:#414141;"><strong>Dear <=
+span class=3D"atwho-inserted" data-atwho-at-query=3D"{Fir" data-fr-verified=
+=3D"true">Lorenz Leutgeb</span>=E2=80=8D=C2=A0</strong><br /><br />We are p=
+leased to announce that the <a href=3D"https://mwn13.sciencedatabridge.com/=
+r/77ca6d6b92fc1596a35a3ced9?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxND=
+oiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjM3O31zOjU6ImVtYWlsIjtpOjM4O3M6NDoic3RhdCI7c=
+zoyMjoiNmFiMTVkZWQyMmU4NDI1NDIyOTk3MiI7czo0OiJsZWFkIjtzOjc6IjE1ODU2NzkiO3M6=
+NzoiY2hhbm5lbCI7YToxOntzOjU6ImVtYWlsIjtpOjM4O319&"><strong>Journal of Quali=
+ty in Health Care &amp; Economics (JQHE)</strong></a> is now <strong>indexe=
+d in Embase, Elsevier=E2=80=99s leading biomedical literature database.</st=
+rong><br /><br />We invite you to submit your latest research, review, syst=
+ematic review, or healthcare-related study to JQHE.<br /><br />Your researc=
+h. Greater discoverability. <a href=3D"https://mwn13.sciencedatabridge.com/=
+r/cc8c2ec42fc6b7f492787078d?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxND=
+oiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjM3O31zOjU6ImVtYWlsIjtpOjM4O3M6NDoic3RhdCI7c=
+zoyMjoiNmFiMTVkZWQyMmU4NDI1NDIyOTk3MiI7czo0OiJsZWFkIjtzOjc6IjE1ODU2NzkiO3M6=
+NzoiY2hhbm5lbCI7YToxOntzOjU6ImVtYWlsIjtpOjM4O319&"><strong>Submit Your Manu=
+script</strong></a><br /><br />We look forward to receiving your valuable c=
+ontribution.<br /><br />Best regards,<br />Dr. Cathe Kroeger,<br />Editoria=
+l Office, JQHE<br />Tel: +1-248-247-6042 | WhatsApp: +1 (248) 275-1133</div=
+>
+                                                        </td>
+                                                    </tr>
+                                                </tbody></table>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div data-slot-container=3D"1" class=3D"mj-colu=
+mn-per-100 outlook-group-fix ui-sortable" style=3D"font-size:13px;text-alig=
+n:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+                                <table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"vertical-align:top;" width=3D"1=
+00%">
+                                    <tbody><tr>
+                                        <td align=3D"left" style=3D"padding=
+:20px 20px;word-break:break-word;">
+                                            <div data-slot=3D"text" style=
+=3D"font-family:'Open Sans', Helvetica, Arial, sans-serif!important;font-si=
+ze:12px!important;line-height:1.4!important;text-align:left!important;color=
+:#999999!important;">
+                                                <a href=3D"https://mwn13.sc=
+iencedatabridge.com/email/unsubscribe/6ab15ded22e84254229972">Unsubscribe</=
+a> to no longer receive emails from us. | <a href=3D"https://mwn13.scienced=
+atabridge.com/email/view/6ab15ded22e84254229972">Having trouble reading thi=
+s email? Click here.</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<img height=3D"1" width=3D"1" src=3D"https://mwn13.sciencedatabridge.com/em=
+ail/6ab15ded22e84254229972.gif" alt=3D"" /></body></html>
+
+--_=_swift_1790008812_3ee770bb164044c88a09b35501261d4f_=_--
+

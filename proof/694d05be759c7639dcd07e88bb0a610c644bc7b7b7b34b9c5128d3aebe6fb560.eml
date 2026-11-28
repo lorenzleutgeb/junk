@@ -1,0 +1,119 @@
+Return-Path: <quentin@winqlresearch.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp2.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id 6F/FKTraZGiI3wAAe85BDQ:P1
+	(envelope-from <quentin@winqlresearch.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Wed, 02 Jul 2025 09:05:30 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id 6F/FKTraZGiI3wAAe85BDQ
+	(envelope-from <quentin@winqlresearch.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Wed, 02 Jul 2025 09:05:30 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (aspmx1.migadu.com: domain of quentin@winqlresearch.com designates 59.82.0.51 as permitted sender) smtp.mailfrom=quentin@winqlresearch.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1751439929;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type; bh=N1fFxTcuE4zrQL78AWhvwOqXoaAIj7k3Fv37JRqplr0=;
+	b=YrJ0MBihaXSUUrbGDGzkweqcIck6N6KMkn+QdiiTB1fdYuDzDJLCsqR/fWG573mhnzHoRA
+	2+acB6SpVuxTW2tHHxAZEaOrswLxlPoY+2U+NxiOXENn1C6c4o3UIpXruyhKj8BOD2k6RX
+	pXjsSQ/6HjwwHeTn93W29Q6QehhnSR3f7l0g6BXEuQTvbEZyzdX0N0sz76AapK7nFtKv0z
+	u1YTWqXyWHTnhB2MKYpbjnli67iwav9Lvo8uxogMHbcTh1XOn3yeHSQpyg4uHwCYgXXKYB
+	iVDcbtXVx3iPES1Ng2VH9o0t0oNFz1BO75g2T9Akdzkh0Cqm2mVtTsuSfmVDYw==
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1751439929; a=rsa-sha256;
+	cv=none;
+	b=uFG+0HrC+NPfmEm1YKlHFxZXm2bWbT7vMLXR1YTx8jhQ/9r7No5D/IjAek35NifGK2EVXq
+	tm4Xn3LAhAcUBqLV4YVIMdKpfq8l3ZdEFgmIVt8atS6lf9HmyH6OI20ee6bNwkZY9FKK2c
+	YRUrgMYaLmoPZ6YhTm19Vg2fGLAiTx5bJZX21aLH4F5cK0sUbWITABtfFJhUEFsO0ZMfLb
+	eDO2DKfAfeYMOnekm1T4DQG3JQ1abLXrPXAmtySvfkTXWSGbwdsHKs3dgYOigOJDY3HUBu
+	29b48HiCmXKBxE1LxgDBp9PqeTJ4dmmtXid8PjUk4urItxzLW5UC/P6KDUrAgA==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (aspmx1.migadu.com: domain of quentin@winqlresearch.com designates 59.82.0.51 as permitted sender) smtp.mailfrom=quentin@winqlresearch.com
+Received: from out0-51.static.mail.aliyun.com (out0-51.static.mail.aliyun.com [59.82.0.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 1301AADF42
+	for <kontakt@htlwienwest-alumni.at>; Wed, 02 Jul 2025 09:05:16 +0200 (CEST)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2269973|-1;BR=01201311R531S03rulernew999_84748_2000303;CH=yellow;DM=|CONTINUE|false|;DS=CONTINUE|ham_news_journal|0.517378-0.0462462-0.436376;FP=12173777722841735356|2|1|166|0|-1|-1|-1;HT=maildocker-contentspam033037025160;MF=quentin@winqlresearch.com;NM=1;PH=DW;RN=250;RT=1;SR=0;TI=W4_0.2.3_v5ForWebDing_21207A3D_1751439899362_o7001c1358;
+Received: from WS-web (quentin@winqlresearch.com[W4_0.2.3_v5ForWebDing_21207A3D_1751439899362_o7001c1358] cluster:ay29) at Wed, 02 Jul 2025 15:04:59 +0800
+Date: Wed, 02 Jul 2025 15:04:59 +0800
+From: "Quentin" <quentin@winqlresearch.com>
+Cc: "13542868304" <13542868304@163.com>
+Reply-To: "Quentin" <quentin@winqlresearch.com>
+Message-ID: <184b9cb3-f94d-4387-bfe9-51ff3262c0b1.quentin@winqlresearch.com>
+Subject: =?UTF-8?B?TG93IFRlbXBlcmF0dXJlIEVsZWN0cmljIFN1Ym1lcnNpYmxlIFB1bXA=?=
+X-Mailer: [Alimail-Mailagent revision 3][W4_0.2.3][v5ForWebDing][Chrome]
+MIME-Version: 1.0
+x-aliyun-im-through: {"version":"v1.0"}
+x-aliyun-mail-creator: W4_0.2.3_v5ForWebDing_M3LTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEzMy4wLjAuMCBTYWZhcmkvNTM3LjM2vN
+Content-Type: multipart/alternative;
+  boundary="----=ALIBOUNDARY_1794_7f47fa798700_6864da1b_4484e"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: CN
+X-Migadu-Scanner: mx10.migadu.com
+X-Migadu-Spam-Score: 7.61
+X-Spam-Score: 7.61
+X-Migadu-Queue-Id: 1301AADF42
+X-TUID: HEhz4Y0/odIF
+
+------=ALIBOUNDARY_1794_7f47fa798700_6864da1b_4484e
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+RGVhci4KV2UgaGF2ZSByZWxlYXNlZCBhIHJlcG9ydCBvbiB0aGUgbGF0ZXN0IExvdyBUZW1wZXJh
+dHVyZSBFbGVjdHJpYyBTdWJtZXJzaWJsZSBQdW1wIG1hcmtldCByZXNlYXJjaC4KUGxzIGZlZWwg
+ZnJlZSB0byBjb250YWN0IHNldmVuQHZpY21hcmtldHJlc2VhcmNoLmNvbSBpZiB5b3UgYXJlIGlu
+dGVyZXN0ZWQgaW4gaXQuIEEgc2FtcGxlIHJlcG9ydCB3aWxsIGJlIHNlbnQgdG8geW91LiAKVGhl
+IGZvbGxvd2luZyBtYW51ZmFjdHVyZXJzIGFyZSBjb3ZlcmVkIGluIHRoaXMgcmVwb3J0OgpTY2hs
+dW1iZXJnZXIKQm9yZXRzIENvbXBhbnkKR2VuZXJhbCBFbGVjdHJpYyAoR0UpCkFCQgpIYWxsaWJ1
+cnRvbgpDYW5hZGlhbiBBZHZhbmNlZCBFU1AKU3VtbWl0IEVTUApMaXNoZW4gUHVtcApTaGVuZ2xp
+IFB1bXAKQm9yZXRzCuKApuKApgpCZXN0IHJlZ2FyZHMgLyBNaXQgZnJldW5kbGljaGVuIEdyw7zD
+n2VuIC8g5q2k6Ie05pWs5oSPLApzZXZlbgo=
+------=ALIBOUNDARY_1794_7f47fa798700_6864da1b_4484e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+PGRpdiBjbGFzcz0iX19hbGl5dW5fZW1haWxfYm9keV9ibG9jayI+PGRpdiAgc3R5bGU9ImZvbnQt
+ZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1biI+PGRpdiAgc3R5
+bGU9ImNsZWFyOiBib3RoOyBmb250LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxp
+Z2h0LCBTaW1TdW47Ij48c3BhbiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBT
+VEhlaXRpU0MtTGlnaHQsIFNpbVN1bjsiPjxzcGFuID5EZWFyLjxiciA+PC9zcGFuPjwvc3Bhbj48
+ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij48YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJjbGVhcjog
+Ym90aDsiPldlIGhhdmUgcmVsZWFzZWQgYSByZXBvcnQgb24gdGhlIGxhdGVzdCBMb3cgVGVtcGVy
+YXR1cmUgRWxlY3RyaWMgU3VibWVyc2libGUgUHVtcCBtYXJrZXQgcmVzZWFyY2guPGJyID48L2Rp
+dj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5QbHMgZmVlbCBmcmVlIHRvIGNvbnRhY3Qgc2V2
+ZW5AdmljbWFya2V0cmVzZWFyY2guY29tIGlmIHlvdSBhcmUgaW50ZXJlc3RlZCBpbiBpdC4gQSBz
+YW1wbGUgcmVwb3J0IHdpbGwgYmUgc2VudCB0byB5b3UuIDxiciA+PC9kaXY+PGRpdiAgc3R5bGU9
+ImNsZWFyOiBib3RoOyI+PGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5UaGUg
+Zm9sbG93aW5nIG1hbnVmYWN0dXJlcnMgYXJlIGNvdmVyZWQgaW4gdGhpcyByZXBvcnQ6PGJyID48
+L2Rpdj48ZGl2ICBzdHlsZT0iY2xlYXI6IGJvdGg7Ij5TY2hsdW1iZXJnZXI8YnIgPjwvZGl2Pjxk
+aXYgIHN0eWxlPSJjbGVhcjogYm90aDsiPkJvcmV0cyBDb21wYW55PGJyID48L2Rpdj48ZGl2ICBz
+dHlsZT0iY2xlYXI6IGJvdGg7Ij5HZW5lcmFsIEVsZWN0cmljIChHRSk8YnIgPjwvZGl2PjxkaXYg
+IHN0eWxlPSJjbGVhcjogYm90aDsiPkFCQjxiciA+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBi
+b3RoOyI+SGFsbGlidXJ0b248YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJjbGVhcjogYm90aDsiPkNh
+bmFkaWFuIEFkdmFuY2VkIEVTUDxiciA+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3RoOyI+
+U3VtbWl0IEVTUDxiciA+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3RoOyI+TGlzaGVuIFB1
+bXA8YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJjbGVhcjogYm90aDsiPlNoZW5nbGkgUHVtcDxiciA+
+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3RoOyI+Qm9yZXRzPGJyID48L2Rpdj48ZGl2ICBz
+dHlsZT0iY2xlYXI6IGJvdGg7Ij7igKbigKY8YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJjbGVhcjog
+Ym90aDsiPjxiciA+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3RoOyI+QmVzdCByZWdhcmRz
+IC8gTWl0IGZyZXVuZGxpY2hlbiBHcsO8w59lbiAvIOatpOiHtOaVrOaEjyw8YnIgPjwvZGl2Pjxk
+aXYgPjxzcGFuID5zZXZlbjxiciA+PC9zcGFuPjwvZGl2PjxzcGFuICBzdHlsZT0iZm9udC1mYW1p
+bHk6IFRhaG9tYSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3VuOyI+PGJyID48L3NwYW4+
+PC9kaXY+PGRpdiAgc3R5bGU9ImNsZWFyOiBib3RoOyBmb250LWZhbWlseTogVGFob21hLCBBcmlh
+bCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47Ij48c3BhbiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBU
+YWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1bjsiPjxiciA+PC9zcGFuPjwvZGl2
+PjxkaXYgIGNsYXNzPSJhbGltYWlsLXNpZ25hdHVyZSI+PC9kaXY+PC9kaXY+PC9kaXY+
+------=ALIBOUNDARY_1794_7f47fa798700_6864da1b_4484e--
+

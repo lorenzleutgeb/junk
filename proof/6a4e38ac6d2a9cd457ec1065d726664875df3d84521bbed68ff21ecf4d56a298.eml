@@ -1,0 +1,585 @@
+Return-Path: <53f6884c.BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdF@a1039269.bnc3.mailjet.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id ONbhI0e3SGoLqgAAePqFYg
+	(envelope-from <53f6884c.BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdF@a1039269.bnc3.mailjet.com>)
+	for <lorenz@leutgeb.xyz>; Sat, 04 Jul 2026 09:33:27 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from o115.p8.mailjet.com (87.253.233.115)
+	by mizu1.migadu.com with ESMTPS id 48d39c2a309765c2;
+	Sat, 04 Jul 2026 07:33:27 +0000
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=isbm.ict4sd.org header.s=mailjet header.b=Lh7i2Vdf;
+	spf=pass (mx13.migadu.com: domain of 53f6884c.BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdF@a1039269.bnc3.mailjet.com designates 87.253.233.115 as permitted sender) smtp.mailfrom=53f6884c.BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdF@a1039269.bnc3.mailjet.com;
+	dmarc=pass (policy=none) header.from=ict4sd.org
+X-Migadu-Queue-Id: 48d39c2a309765c2
+X-Migadu-Country: FR
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=isbm.ict4sd.org header.s=mailjet header.b=Lh7i2Vdf;
+	spf=pass (mx13.migadu.com: domain of 53f6884c.BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdF@a1039269.bnc3.mailjet.com designates 87.253.233.115 as permitted sender) smtp.mailfrom=53f6884c.BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdF@a1039269.bnc3.mailjet.com;
+	dmarc=pass (policy=none) header.from=ict4sd.org
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Flow: FLOW_IN
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1783150406; a=rsa-sha256; cv=none;
+	b=W621O4RAjVC4ZNUpiylsiP37OYEIyLQnMQdKu+aijuGOVQJ2E9BJhBBXty/0bsnk0O2nrV
+	g0BoNOE/jeUIUC1k1XeX8B6j13TRR0XNI4zJzPiEAKRe9ciWp8PPKKhVmFvNv6VM4/Gpta
+	5HaijKoPTiEGE2j8ORaZPrEuyXTUatc=
+X-Migadu-Spam-Score: -0.50
+X-Spam-Score: -0.50
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1783150406;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 list-unsubscribe:list-unsubscribe-post:dkim-signature;
+	bh=VLauwtj7BYjpeahU0Fj3XCQyHJ47+fNbc3YwbcamTas=;
+	b=oDT0iTFYMsUSN4qSUQ5PIoWW3nP+qPrceZnZrm6LC9SGE0+OAx3NGj/A09K7jn5Fn8DsqS
+	9r1M9bZjmJUis4GvMgiWVGb4bb0rjHHLNPAWIFJwNltvKnmvxO2wg+Faak8hBk5Air+m5T
+	UMpX+OUbMUWWHtJ+86Bbb8/zOOucrQs=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
+  d=isbm.ict4sd.org; i=support@isbm.ict4sd.org; s=mailjet; t=1783150406; x=1783157606;
+  h=Message-Id: MIME-Version: SenderEmail: SenderName: From: To:
+   Subject: Date: List-Unsubscribe: List-Unsubscribe-Post:
+   Feedback-Id: X-CampaignID: X-CSA-Complaints: X-MJ-Mid:
+   X-MJ-WorkflowID: X-REPORT-ABUSE-TO: Content-Type: To:
+   From: Sender: Subject: Date;
+  bh=VLauwtj7BYjpeahU0Fj3XCQyHJ47+fNbc3YwbcamTas=;
+  b=Lh7i2Vdf+p8oQjmf/e2WXO3mZromncNsEh3++MBbfbD9NZexXssW+VDgV
+ L5/vzPAg4pRvY/aZ0W+Sxbn4DsYcrUCsKT+S8MrC2kTTJCq6GTuFm2oEdZlJ
+ TOoVukuMgC+1MEgkaK5USjJZ0dOM5nI8/aiGipHrwzjH54lv1pd6Q9YwyAQM
+ n0zKByZGL2qjkXH7ayzLen9JK+grI9MdY/w74diX9p+phDuc/IDCMk+r1eJv
+ 8vxX3eIGRtcKEoE4Y7g0qEjuH95Vxr5esoB8z0t18rVwTfLGQSrpY1zegf0+
+ qIwPbMYgSVI5mdzYXld/lhFfSFugOFHJ/T7IWOM2Vry2g==
+Return-Path:
+	<53f6884c.BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdF@a1039269.bnc3.mailjet.com>
+Message-Id: <53f6884c.BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdF@mailjet.com>
+MIME-Version: 1.0
+SenderEmail: support@isbm.ict4sd.org
+SenderName: ISBM 2026
+From: ISBM 2026 <support@isbm.ict4sd.org>
+To: lorenz@leutgeb.xyz
+Subject: Join ISBM 2026 | Publication by Springer LNNS
+Date: Sat, 4 Jul 2026 07:33:25 +0000
+List-Unsubscribe:
+	<mailto:unsub-53f6884c.xpzk3.vps6h86l4rn9@bnc3.mailjet.com>,
+	<https://xpzk3.mjt.lu/unsub2?m=BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdFrMh-k2sqRnyq8JB9pRF7IgAPmaE&b=53f6884c&e=2a1f1ed2&x=eoU6qsRnnjh6psa_vckI7FLxphj2LxkxL8J4oeNpzjE>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-Id: 42.1039269.1022369:MJ
+X-CampaignID: wf185360-b10-MyCampaign1
+X-CSA-Complaints: csa-complaints@eco.de
+X-MJ-Mid:
+	BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdFrMh-k2sqRnyq8JB9pRF7IgAPmaE
+X-MJ-WorkflowID: 185360
+X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
+	abuse@mailjet.com with a copy of the message
+Content-Type: multipart/alternative; boundary="=-ggVMJNn+gdetI+G0vwsK"
+X-TUID: FXK3gZP8o058
+
+--=-ggVMJNn+gdetI+G0vwsK
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+
+
+
+
+
+ISBM 2026 | Submit your research paper for Springer LNNS Conference Proceed=
+ings.
+
+
+
+
+
+
+
+
+
+
+
+
+[Apologies if you receive multiple copies of this CFP]
+
+
+
+
+
+
+
+
+ISBM 2026 [https://ict4sd.org/asset/images/ISBM26-Logo-aw-arsh%20_%20BLACK.=
+webp]
+https://isbmconf.com/
+
+
+
+
+
+
+
+
+
+
+
+5th World Conference on Information Systems for Business Management
+
+Website - https://isbmconf.com//
+
+
+
+
+
+
+
+September 17 - 19, 2026 | Bangkok, Thailand
+
+
+
+
+
+Publication by -
+Springer [https://ictcs.in/assets/images/logo/springer_nature.png]
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------
+
+
+
+
+
+
+
+
+
+Dear Friends & Colleagues,
+
+
+
+
+The 5th World Conference on Information Systems for Business Management (IS=
+BM 2026) invites researchers, academicians and industry professionals to sh=
+are their latest research and innovations in Information Systems, Business =
+Management, Governance, Artificial Intelligence, Data Science and Emerging =
+Technologies.
+
+
+
+ISBM 2026 offers an international platform for publication, collaboration a=
+nd knowledge exchange among participants from around the world. Authors are=
+ invited to submit original and unpublished research papers through the off=
+icial conference submission portal.
+
+
+
+
+
+Venue: Marriott Bangkok, Thailand
+
+Conference Mode: Hybrid (Physical & Virtual)
+
+
+
+
+
+
+
+Be a Part of a Global Research Platform
+
+Connect with academicians, researchers, innovators, and industry experts fr=
+om more than 50 countries.
+
+
+
+
+
+
+----------------------------------------
+
+
+
+
+
+Publication & Indexing
+
+
+
+
+
+Publication: All accepted and presented papers will be published in confere=
+nce proceedings by Springer LNNS Series.
+
+Indexing: SCOPUS, EI Compendex, INSPEC, zbMATH, SCImago, DBLP, WTI Frankfur=
+t eG, and more. All Springer proceedings will be submitted for consideratio=
+n in Web of Science.
+
+
+
+
+
+
+Conference Track:
+
+Explore Research Areas & Tracks
+[https://isbmconf.com/call-for-papers#tracks]
+
+
+
+
+
+Organized & Managed By
+
+Global Knowledge Research Foundation, G R Scholastic & IADD.
+
+
+
+
+
+
+
+Important Date : July 08, 2026 [ Paper Submission Deadline ]
+
+
+
+
+
+
+
+
+
+
+
+We look forward to your valuable contribution and participation at ISBM Ban=
+gkok 2026.
+
+
+
+
+
+Submit Paper Now
+[https://isbmconf.com/call-for-papers#guidelines]
+
+
+
+
+
+
+
+----------------------------------------
+
+
+
+
+Regards,
+
+Convener
+
+ISBM 2026
+
+Bangkok, Thailand
+
+Website - https://isbmconf.com/
+
+
+
+
+
+
+
+
+
+
+
+
+For queries, contact us at:
+
+support@isbmconf.com
+[support@isbmconf.com]
+
+
+
+
+
+If you prefer not to receive further emails, you may
+
+http://xpzk3.mjt.lu/wfexit2?m=3DBAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_=
+bpQBqSLdFrMh-k2sqRnyq8JB9pRF7IgAPmaE&b=3D53f6884c&e=3D9d97d42b&x=3DeoU6qsRn=
+njh6psa_vckI7FLxphj2LxkxL8J4oeNpzjE&f=3D185360&hl=3Den
+.
+
+
+
+
+
+
+
+
+
+
+
+=
+
+--=-ggVMJNn+gdetI+G0vwsK
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset=3D"UTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1.0=
+">
+<title>ISBM 2026 CFP</title>
+</head>
+
+<body style=3D"margin:0;padding:0;background-color:#eef3f8;font-family:Aria=
+l,Helvetica,sans-serif;">
+
+<!-- PREHEADER -->
+<div style=3D"display:none;font-size:1px;color:#ffffff;line-height:1px;max-=
+height:0;max-width:0;opacity:0;overflow:hidden;">
+ISBM 2026 | Submit your research paper for Springer LNNS Conference Proceed=
+ings.
+</div>
+
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+<tr>
+<td align=3D"center">
+
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=
+=3D"width:600px;max-width:600px;background:#ffffff;margin:20px auto;border-=
+collapse:collapse;">
+
+<!-- TOP TEXT -->
+<tr>
+<td align=3D"center" style=3D"padding:12px 15px;font-size:14px;color:#66666=
+6;">
+[Apologies if you receive multiple copies of this CFP]
+</td>
+</tr>
+
+<!-- LOGO -->
+<tr>
+<td align=3D"center" style=3D"padding:10px 20px 0px;">
+
+<a href=3D"http://xpzk3.mjt.lu/lnk/BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAA=
+AA_bpQBqSLdFrMh-k2sqRnyq8JB9pRF7IgAPmaE/1/1ZonjV2xwID_jndLKtfbeg/aHR0cHM6Ly=
+9pc2JtY29uZi5jb20v" target=3D"_blank" style=3D"text-decoration:none;">
+<img src=3D"https://ict4sd.org/asset/images/ISBM26-Logo-aw-arsh%20_%20BLACK=
+.webp"
+     width=3D"140"
+     alt=3D"ISBM 2026"
+     style=3D"display:block;border:0;margin:0 auto;">
+</a>
+
+</td>
+</tr>
+
+<!-- HEADER CONTENT -->
+<tr>
+<td style=3D"padding:0px 20px 20px;text-align:center;color:#333333;">
+
+<p style=3D"margin:8px 0 0;font-size:14px;color:#555555;line-height:1.6;tex=
+t-align:center;">
+5<sup>th</sup> World Conference on Information Systems for Business Managem=
+ent<br>
+Website - https://isbmconf.com//
+</p>
+
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" styl=
+e=3D"margin-top:8px;">
+<tr>
+<td align=3D"center" style=3D"font-size:14px;color:#111111;font-weight:bold=
+;padding-bottom:8px;">
+September 17 - 19, 2026 | Bangkok, Thailand
+</td>
+</tr>
+
+<tr>
+<td align=3D"center" style=3D"font-size:14px;color:#111111;">
+Publication by -
+<img src=3D"https://ictcs.in/assets/images/logo/springer_nature.png"
+     width=3D"200"
+     alt=3D"Springer"
+     style=3D"display:inline-block;vertical-align:middle;border:0;margin-le=
+ft:6px;">
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+
+<tr>
+<td>
+<hr style=3D"border:none;border-top:1px solid #dddddd;margin:0;">
+</td>
+</tr>
+
+<!-- BODY -->
+<tr>
+<td style=3D"padding:20px;color:#333333;font-size:14px;line-height:1.7;">
+
+<p>Dear <strong>Friends & Colleagues</strong>,</p>
+
+<p>
+The 5<sup>th</sup> World Conference on Information Systems for Business Man=
+agement (ISBM 2026) invites researchers, academicians and industry professi=
+onals to share their latest research and innovations in Information Systems=
+, Business Management, Governance, Artificial Intelligence, Data Science an=
+d Emerging Technologies.
+<br><br>
+ISBM 2026 offers an international platform for publication, collaboration a=
+nd knowledge exchange among participants from around the world. Authors are=
+ invited to submit original and unpublished research papers through the off=
+icial conference submission portal.
+</p>
+
+<p>
+<strong>Venue:</strong> Marriott Bangkok, Thailand<br>
+<strong>Conference Mode:</strong> Hybrid (Physical & Virtual)
+</p>
+
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" styl=
+e=3D"background:#e8f4ff;border:1px solid #b6d4fe;">
+<tr>
+<td align=3D"center" style=3D"padding:12px;font-size:14px;">
+<strong style=3D"color:#0b3d91;">Be a Part of a Global Research Platform</s=
+trong><br>
+Connect with academicians, researchers, innovators, and industry experts fr=
+om more than 50 countries.
+</td>
+</tr>
+</table>
+
+<hr style=3D"border:none;border-top:1px solid #dddddd;margin:20px 0;">
+
+<h3 style=3D"color:#0b3d91;font-size:14px;margin:0 0 10px;">
+Publication & Indexing
+</h3>
+
+<p>
+<strong>Publication:</strong> All accepted and presented papers will be pub=
+lished in conference proceedings by Springer LNNS Series.<br>
+<strong>Indexing:</strong> SCOPUS, EI Compendex, INSPEC, zbMATH, SCImago, D=
+BLP, WTI Frankfurt eG, and more. All Springer proceedings will be submitted=
+ for consideration in Web of Science.
+</p>
+
+<h3 style=3D"color:#0b3d91;font-size:14px;margin:15px 0 10px;">
+Conference Track:
+<a href=3D"http://xpzk3.mjt.lu/lnk/BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAA=
+AA_bpQBqSLdFrMh-k2sqRnyq8JB9pRF7IgAPmaE/2/U_j0FO9DCww1-rDawTJHyg/aHR0cHM6Ly=
+9pc2JtY29uZi5jb20vY2FsbC1mb3ItcGFwZXJzI3RyYWNrcw#tracks"
+   target=3D"_blank"
+   style=3D"color:#0b3d91;text-decoration:none;">
+Explore Research Areas & Tracks
+</a>
+</h3>
+
+<p>
+<strong style=3D"color:#0b3d91;">Organized & Managed By</strong><br>
+Global Knowledge Research Foundation, G R Scholastic & IADD.
+</p>
+
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" styl=
+e=3D"background:#e8f0fe;border:1px solid #0b3d91;margin-top:18px;">
+<tr>
+<td align=3D"center" style=3D"padding:12px;font-size:14px;font-weight:bold;=
+color:#0b3d91;">
+Important Date : July 08, 2026 [ Paper Submission Deadline ]
+</td>
+</tr>
+</table>
+
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+<tr>
+<td align=3D"center" style=3D"padding:20px 0;">
+
+<p>
+We look forward to your valuable contribution and participation at ISBM Ban=
+gkok 2026.
+</p>
+
+<a href=3D"http://xpzk3.mjt.lu/lnk/BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAA=
+AA_bpQBqSLdFrMh-k2sqRnyq8JB9pRF7IgAPmaE/3/6WqzYODx9gIQr_ORZqiXiw/aHR0cHM6Ly=
+9pc2JtY29uZi5jb20vY2FsbC1mb3ItcGFwZXJzI2d1aWRlbGluZXM#guidelines"
+   target=3D"_blank"
+   style=3D"background:#0b3d91;color:#ffffff;padding:12px 22px;text-decorat=
+ion:none;border-radius:5px;display:inline-block;font-size:14px;">
+Submit Paper Now
+</a>
+
+</td>
+</tr>
+</table>
+
+<hr style=3D"border:none;border-top:1px solid #dddddd;margin:20px 0;">
+
+<p>
+<strong>Regards,</strong><br>
+<strong>Convener</strong><br>
+ISBM 2026<br>
+Bangkok, Thailand<br>
+Website - https://isbmconf.com/
+</p>
+
+</td>
+</tr>
+
+<!-- FOOTER -->
+<tr>
+<td style=3D"background:#f4f6f9;padding:20px;text-align:center;font-size:14=
+px;color:#555555;">
+
+<p>
+For queries, contact us at:
+<a href=3D"mailto:support@isbmconf.com" style=3D"color:#0b3d91;">
+support@isbmconf.com
+</a>
+</p>
+
+<p>
+If you prefer not to receive further emails, you may
+<a href=3D"#" style=3D"color:#0b3d91;">
+http://xpzk3.mjt.lu/wfexit2?m=3DBAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_=
+bpQBqSLdFrMh-k2sqRnyq8JB9pRF7IgAPmaE&amp;b=3D53f6884c&amp;e=3D9d97d42b&amp;=
+x=3DeoU6qsRnnjh6psa_vckI7FLxphj2LxkxL8J4oeNpzjE&amp;f=3D185360&amp;hl=3Den
+</a>.
+</p>
+
+</td>
+</tr>
+
+</table>
+
+</td>
+</tr>
+</table>
+
+<br/><a style=3D"font-family: Arial, sans-serif;" href=3D"http://xpzk3.mjt.=
+lu/lnk/BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSLdFrMh-k2sqRnyq8JB9=
+pRF7IgAPmaE/0/8FK7mLgV56-nIPIx_lhbag/aHR0cHM6Ly9pc2JtY29uZi5jb20v?b=3D1">&#=
+8203;</a><a style=3D"text-decoration: none; display: inline-block;" href=3D=
+"http://xpzk3.mjt.lu/lnk/BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAAAA_bpQBqSL=
+dFrMh-k2sqRnyq8JB9pRF7IgAPmaE/0/8FK7mLgV56-nIPIx_lhbag/aHR0cHM6Ly9pc2JtY29u=
+Zi5jb20v?b=3D3">
+<img src=3D"http://xpzk3.mjt.lu/oo/BAAACOsJ4LMAAc4claAAAgUE9YkAAYKHs8wAAAAA=
+AA_bpQBqSLdFrMh-k2sqRnyq8JB9pRF7IgAPmaE/d1b04b3a/e.gif" height=3D"1" width=
+=3D"1" alt=3D"" border=3D"0" style=3D"height:1px;width:1px;border:0;"/>
+</a></body>
+</html>
+```
+=
+
+--=-ggVMJNn+gdetI+G0vwsK--

@@ -1,0 +1,258 @@
+Return-Path: <bounce+41c48e.d304a4-lorenz=mpi-inf.mpg.de@am.aiipcc.org>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id dddQM5Pup2ov/AcAPvvapA:P1
+	(envelope-from <bounce+41c48e.d304a4-lorenz=mpi-inf.mpg.de@am.aiipcc.org>)
+	for <lorenz>; Mon, 14 Sep 2026 14:54:44 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id dddQM5Pup2ov/AcAPvvapA
+	(envelope-from <bounce+41c48e.d304a4-lorenz=mpi-inf.mpg.de@am.aiipcc.org>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Mon, 14 Sep 2026 14:54:43 +0200
+Received: from v5168.v5d8cfca0.usw1.send.mailgun.net ([161.38.199.168]:50650)
+	by juno.mpi-klsb.mpg.de (envelope-from <bounce+41c48e.d304a4-lorenz=mpi-inf.mpg.de@am.aiipcc.org>) 
+	with utf8esmtps (TLS1.2:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1x66Cm-00000009z74-1KRy
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 14 Sep 2026 14:54:43 +0200
+X-Notes-Item: [BBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  MIME_GOOD  ALIAS_RESOLVED  MV_CASE  MID_RHS_MATCH_FROM  NEURAL_HAM  MIME_HTML_ONLY  R_SPF_ALLOW  ASN  MISSING_XM_UA  DKIM_TRACE  DMARC_POLICY_ALLOW  MPI_FROM_5DIGITS  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  HTTP_TO_HTTPS  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  SUBJECT_ENDS_EXCLAIM  ARC_NA  RCVD_IN_DNSWL_NONE                               
+    [HH] RCVD_IN_DNSWL_NONE DKIM_VALID DKIM_VALID_EF DKIM_VALID_AU DKIM_SIGNED BAYES_00 HTML_MESSAGE HTML_FONT_FACE_BAD ;
+    name=$DNSBLSite
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=am.aiipcc.org; q=dns/txt; s=pic; t=1789390477; x=1789397677;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: Sender: Sender: List-Unsubscribe: List-Unsubscribe-Post;
+ bh=i6yO8Vxkm72TSxZr1K7w9EEDDChdRAbM/8QB2JNI52w=;
+ b=kDTt8mO0LzaBKZv48aj7OF+ufxtPMq2I8z1Y+TNd91oW5hMGCZatMIylSis2/EC+5xonenBK2Kbm2EHRFOZxrsjWGBNKEubaTKspdw9lMHCpbH51cKixQ1xiogcDLbbvZLczCx7netmyXsqidMJtbaKz/iT/swq0niwbj8mezpw=
+X-Mailgun-Sid: WyJkYzA0OCIsImxvcmVuekBtcGktaW5mLm1wZy5kZSIsImQzMDRhNCJd
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <mailto:u+mq6wimzqgrqtijtihu4tmn3dmrrtqmjsgqztamtega2toolbmuztonbxge2tgylcmnstmjtio5pwwzlzhvsumr3fivaukslhormf6mjzn5iemtt2nnhhez2bkrke4vtdhbbwgsdkj5hvm3sqnv3eu3kzl4ycm2j5giydenrqheytimjsgu2dgnzogizwimbymrrwgobygm3deytbhastimdbnuxgc2ljobrwgltpojtsm4r5nrxxezlopistimdnobus22lomyxg24dhfzsgkjtuhusteqjgoy6te@am.aiipcc.org>,
+ <http://email.am.aiipcc.org/u/eJwEwL1uwyAQAOCnMVvRcZwNHhisKunP4GSIonayyEEJTbEtFKWqn75fcEEDeRJX13eGA1uFpAEDtKb3URsyqtX-wrET19_pFv9c3L_E3bB7S_ePSfXLcT9ut7Gm4XQaz2yf-fX7cDjPx_J4L58TiOwQsINekcKWtJGoA9jAbK3u8OJtQ-CL9DmvzHKpSVT3s9Q4bw1BWfNTnr9kWZMMUdxdg4N4OPwPAAD__1TsNts>
+Received: by cce61eb078bd40ef0b481e434d16771445feab93984f06ca8545a7c1e9ecf41c with HTTP
+ id 6aa7ee8d6597603473508207; Mon, 14 Sep 2026 12:54:37 GMT
+X-Mailgun-Sending-Ip: 161.38.199.168
+Sender: info_450912428@am.aiipcc.org
+Date: Mon, 14 Sep 2026 12:54:37 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="057fbbdfac9e9756f878c01da7d0c10823e5b285161db3599b6f0062568e"
+Subject: Submission channels for AI algorithms, information processing, cloud
+ architecture, and more are now open. AIIPCC 2026 builds an international
+ academic platform for you!
+From: AIIPCC 2026 <info_450912428@am.aiipcc.org>
+To: lorenz@mpi-inf.mpg.de
+X-Mailgun-Tag: AIIPCC6_EN
+X-Mailgun-Track-Clicks: true
+X-Mailgun-Track: true
+X-Mailgun-Track-Opens: true
+X-Mailgun-Variables: {"hw_key":"eFGeEAEIgtX_19oPFNzkNrgATTNVc8CcHjOOVnPmvJmY_0"}
+Message-Id: <20260914125437.23d08dcc88362ba8@am.aiipcc.org>
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 3.5 (+++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: ALIAS_RESOLVED(0.00)
+ Symbol: MV_CASE(0.50)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: NEURAL_HAM(-0.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: MPI_FROM_5DIGITS(3.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: HTTP_TO_HTTPS(0.50)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: SUBJECT_ENDS_EXCLAIM(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [info_450912428@am.aiipcc.org, bounce@am.aiipcc.org]
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: MV_CASE(0.50); Mime-Version .vs. MIME-Version
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: NEURAL_HAM(-0.00); Neural network HAM [-1.000]
+ X-Symbol: MIME_HTML_ONLY(0.20); Message has only an HTML part
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:161.38.192.0/20]
+ X-Symbol: ASN(0.00) [asn:396479, ipnet:161.38.199.0/24, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [am.aiipcc.org:+]
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [aiipcc.org, none]
+ X-Symbol: MPI_FROM_5DIGITS(3.00); local parts ends with at least 5 digits
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [41c48e.d304a4-lorenz=mpi-inf.mpg.de]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [am.aiipcc.org:s=pic]
+ X-Symbol: HTTP_TO_HTTPS(0.50); The anchor text contains a distinct scheme compared to the target URL [email.am.aiipcc.org]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [info_450912428@am.aiipcc.org, bounce+41c48e.d304a4-lorenz=mpi-inf.mpg.de@am.aiipcc.org]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:~, 2:~]
+ X-Symbol: SUBJECT_ENDS_EXCLAIM(0.00); Subject ends with an exclamation mark
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [161.38.199.168:from]
+ Message-ID: 20260914125437.23d08dcc88362ba8@am.aiipcc.org
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [161.38.199.168 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.0 HTML_FONT_FACE_BAD BODY: HTML font face is not a word
+ -------------------------------------------------------------------------------
+ * -2.1 Total Score
+X-Spam-MPI-Level: [BBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  HAS_LIST_UNSUB  MIME_GOOD  ALIAS_RESOLVED  MV_CASE  MID_RHS_MATCH_FROM  NEURAL_HAM  MIME_HTML_ONLY  R_SPF_ALLOW  ASN  MISSING_XM_UA  DKIM_TRACE  DMARC_POLICY_ALLOW  MPI_FROM_5DIGITS  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  HTTP_TO_HTTPS  RCPT_COUNT_ONE  FORGED_SENDER  MIME_TRACE  SUBJECT_ENDS_EXCLAIM  ARC_NA  RCVD_IN_DNSWL_NONE                               
+    [HH] RCVD_IN_DNSWL_NONE DKIM_VALID DKIM_VALID_EF DKIM_VALID_AU DKIM_SIGNED BAYES_00 HTML_MESSAGE HTML_FONT_FACE_BAD 
+X-MPI-Decontamination: 86325B9937D731400109E60A01722C5E94FFDA83
+X-TUID: 80/LHGdlPuce
+
+--057fbbdfac9e9756f878c01da7d0c10823e5b285161db3599b6f0062568e
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear ,
+
+We are pleased to announce that the 6th International Conference on Artific=
+ial Intelligence, Information Processing and Cloud Computing (AIIPCC 2026) =
+will be held on December 11=E2=80=9313, 2026 in Sanya, hosted by University=
+ of Macau Advanced Research Institute in Hengqin. The call for contributors=
+ and full papers is now open. We look forward to your submissions and parti=
+cipation!
+
+We have seen that your team has achieved notable results in the areas of ar=
+tificial intelligence, information processing, and cloud computing. We sinc=
+erely look forward to receiving your full paper submission. Exchange insigh=
+ts with peers at the conference.
+
+Notes for Submission and Participation=20
+<p><font face=3D'=E7=AD=89=E7=BA=BF'>How to Participate: Choose to give a t=
+alk, present a poster, or simply attend (submission is optional)<font face=
+=3D'=E7=AD=89=E7=BA=BF'>Online Submission:</font><a href=3D'file:///D:/2909=
+399979/FileRecv/ckeditor/%20http:/papersub.aiipcc.org/' target=3D'_blank'><=
+font color=3D'#0563c1'><font face=3D'=E7=AD=89=E7=BA=BF'> http://email.am.a=
+iipcc.org/c/eJxMyj9PhDAUAPBP026S8l6FMnQgBBQHjuFy0YmU1_LHu0JT8Yz36V3df1ZbFNJ=
+I7nSaqwILIfOcLxoJLCGMY5G7zIKZCOVkgZQDMaYW-fIzXN2vds2Lq8u6nY_3IS32vuke1y7O5f=
+ncXUhV9Pp5Ol223t_f_Mcg-KpBQCaKVKbwLDFPAK1QlkgpzGA0iklhfGLWNRAle5z5TS_HERiWD=
+BoGTTDBxa_v8R9h0PCob3t024NJ4cP6tG5T4sOcWMcPXbZtX1XZUHf8ruEvAAD__9X3SXE</fon=
+t></font></a></font></p>
+
+Introduction to Sanya
+December is one of the most pleasant seasons in Sanya, with an average temp=
+erature of around 20=E2=80=9327=C2=B0C, abundant sunshine, and moderate hum=
+idity. It is well known as a top winter getaway in China. Compared to the h=
+ot summer months, the weather in December is cooler and more comfortable, p=
+roviding favorable conditions for the smooth running of academic conference=
+s. Beyond the conference sessions, attendees can enjoy the coastal scenery,=
+ taste local cuisine, and soak in the vibrant tropical atmosphere.
+
+<p><font face=3D'=E7=AD=89=E7=BA=BF'>For more information or to handle othe=
+r matters, please visit the conference website: </font><a href=3D'http://em=
+ail.am.aiipcc.org/c/eJxMybtugzAUANCvsbdal2uD7cEDotDSgTBEUTshY8yj4SVCQ5uv75r=
+5NKbhIKyg3gRSaa5BSEl7A6F2YR2qGiGSUtXcOo0ORRsIASAU7Y_q6v-Mz958Gqd5t39WgV7KrH=
+hci62Lz-fi4lTi3r9Pp8tcTveP6asCOhgEjEAHIsBQcMmQN6Aa55TiEdZWEQF2YnYYVufYsnV0N=
+P2-rzfCY4IZwew4jicmmL361v6MezIze1t_6WbGZfPzgwiY1uFlmFs2rR1rPN1NnOdlkkRVWtC7=
+wf8AAAD__7EoS9I' target=3D'_blank'><font color=3D'#0563c1'><font face=3D'=
+=E7=AD=89=E7=BA=BF'>http://email.am.aiipcc.org/c/eJxMybtugzAUANCvsbdal2uD7c=
+EDotDSgTBEUTshY8yj4SVCQ5uv75r5NKbhIKyg3gRSaa5BSEl7A6F2YR2qGiGSUtXcOo0ORRsIA=
+SAU7Y_q6v-Mz958Gqd5t39WgV7KrHhci62Lz-fi4lTi3r9Pp8tcTveP6asCOhgEjEAHIsBQcMmQ=
+N6Aa55TiEdZWEQF2YnYYVufYsnV0NP2-rzfCY4IZwew4jicmmL361v6MezIze1t_6WbGZfPzgwi=
+Y1uFlmFs2rR1rPN1NnOdlkkRVWtC7wf8AAAD__7EoS9I</font></font></a><font face=3D=
+'=E7=AD=89=E7=BA=BF'> =C2=A0or contact the conference secretariat.</font></=
+p>
+
+<p><font face=3D'=E7=AD=89=E7=BA=BF'>AIIPCC Organizing Committee<br /><font=
+ face=3D'=E7=AD=89=E7=BA=BF'>Email: </font>conf@aiipcc.org<br /><font face=
+=3D'=E7=AD=89=E7=BA=BF'><font face=3D'=E7=AD=89=E7=BA=BF'>Contact: 17362916=
+541 (also available on WeChat)</font></font></font></p>
+
+If you are not interested, please click here to unsubscribe. Thanks for you=
+r time.
+--057fbbdfac9e9756f878c01da7d0c10823e5b285161db3599b6f0062568e
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"margin:0px auto; width:750px; font-family:Arial; font-size:16=
+px; line-height:24px;">
+<p>Dear ,</p>
+
+<p>We are pleased to announce that the 6th International Conference on Arti=
+ficial Intelligence, Information Processing and Cloud Computing (AIIPCC 202=
+6) will be held on December 11=E2=80=9313, 2026 in Sanya, hosted by Univers=
+ity of Macau Advanced Research Institute in Hengqin. The call for contribut=
+ors and full papers is now open. We look forward to your submissions and pa=
+rticipation!</p>
+
+<p>We have seen that your team has achieved notable results in the areas of=
+ artificial intelligence, information processing, and cloud computing. We s=
+incerely look forward to receiving your full paper submission. Exchange ins=
+ights with peers at the conference.</p>
+
+<p><strong>Notes for Submission and Participation</strong>=C2=A0<br />
+<p><font face=3D'=E7=AD=89=E7=BA=BF'>How to Participate: Choose to give a t=
+alk, present a poster, or simply attend (submission is optional)<font face=
+=3D'=E7=AD=89=E7=BA=BF'>Online Submission:</font><a href=3D'file:///D:/2909=
+399979/FileRecv/ckeditor/%20http:/papersub.aiipcc.org/' target=3D'_blank'><=
+font color=3D'#0563c1'><font face=3D'=E7=AD=89=E7=BA=BF'> http://papersub.a=
+iipcc.org/</font></font></a></font></p></p>
+
+<p><strong>Introduction to Sanya</strong><br />
+December is one of the most pleasant seasons in Sanya, with an average temp=
+erature of around 20=E2=80=9327=C2=B0C, abundant sunshine, and moderate hum=
+idity. It is well known as a top winter getaway in China. Compared to the h=
+ot summer months, the weather in December is cooler and more comfortable, p=
+roviding favorable conditions for the smooth running of academic conference=
+s. Beyond the conference sessions, attendees can enjoy the coastal scenery,=
+ taste local cuisine, and soak in the vibrant tropical atmosphere.</p>
+
+<p><p><font face=3D'=E7=AD=89=E7=BA=BF'>For more information or to handle o=
+ther matters, please visit the conference website: </font><a href=3D'http:/=
+/email.am.aiipcc.org/c/eJxMybtugzAUANCvsbdal2uD7cEDotDSgTBEUTshY8yj4SVCQ5uv=
+75r5NKbhIKyg3gRSaa5BSEl7A6F2YR2qGiGSUtXcOo0ORRsIASAU7Y_q6v-Mz958Gqd5t39WgV7=
+KrHhci62Lz-fi4lTi3r9Pp8tcTveP6asCOhgEjEAHIsBQcMmQN6Aa55TiEdZWEQF2YnYYVufYsn=
+V0NP2-rzfCY4IZwew4jicmmL361v6MezIze1t_6WbGZfPzgwiY1uFlmFs2rR1rPN1NnOdlkkRVW=
+tC7wf8AAAD__7EoS9I' target=3D'_blank'><font color=3D'#0563c1'><font face=3D=
+'=E7=AD=89=E7=BA=BF'>https://www.aiipcc.org/DefaultCn.aspx</font></font></a=
+><font face=3D'=E7=AD=89=E7=BA=BF'> =C2=A0or contact the conference secreta=
+riat.</font></p></p>
+
+<p><p><font face=3D'=E7=AD=89=E7=BA=BF'>AIIPCC Organizing Committee<br /><f=
+ont face=3D'=E7=AD=89=E7=BA=BF'>Email: </font>conf@aiipcc.org<br /><font fa=
+ce=3D'=E7=AD=89=E7=BA=BF'><font face=3D'=E7=AD=89=E7=BA=BF'>Contact: 173629=
+16541 (also available on WeChat)</font></font></font></p></p>
+<p style=3D"margin-top:100px;">If you are not interested, please <a href=3D=
+"http://email.am.aiipcc.org/u/eJwEwE9vgjAUAPBPY29r-udR20MPhODGDsjBmO1E6usDO=
+1cgjXGZn95f9FELCMCunipnK7k3gWwlgODiCKcpgEYjnTOSXf_GG_17OrxTW7fdfP8apVuHQ_-8=
+9WWuT6f-jLbBj5_j8bwM-fGZv0fBkldCGeEkSFWB3nOlo7AR0Vpt1CXYHYiQeUhpQ-RrmVnxv2u=
+h5bkDkbf0lpaJ523mkdjd1103NI0Z2549vHoFAAD__xDwOVo">click here</a> to unsubsc=
+ribe. Thanks for your time.</p></div><img width=3D"1" height=3D"1" alt=3D""=
+ src=3D"http://email.am.aiipcc.org/o/eJwEwL1uqzAUAOCnibdr-Q_7ePCAELmlA2GIon=
+ZC5hyHuKkBoShV8_T9KJAWJhqWgnTgtRfGOXYLyXoPKVYoiLQDS9VEaK84TbaSzgG7_Yz39BvS8=
+X9q67abHx-j9Otw7F_3fp_r87m_IDT49nU6XZahPN_L5yhYDkooK7w0UlVGO640CSBEAG3VFOFg=
+RCw85rwh8nWf2R6-1z0tr4MRZcv_8nLlZZs5JfYIddcNTWPHtmfPoP4CAAD__6xBPMs">
+--057fbbdfac9e9756f878c01da7d0c10823e5b285161db3599b6f0062568e--

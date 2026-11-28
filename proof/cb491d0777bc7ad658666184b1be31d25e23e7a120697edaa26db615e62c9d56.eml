@@ -1,0 +1,68 @@
+Return-Path: <europe@token8341.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id sJBEB/oz0GqSXwEAePqFYg
+	(envelope-from <europe@token8341.com>)
+	for <lorenz@leutgeb.xyz>; Thu, 15 Oct 2026 04:01:30 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from out208-118.dm.aliyun.com (140.205.208.118)
+	by mizu1.migadu.com with ESMTPS id 5fdf5d3c39fa85c4;
+	Thu, 15 Oct 2026 02:01:29 +0000
+X-Mizu-Trace-ID: 5fdf5d3c39fa85c4
+X-Migadu-Spam-Score: 3.20
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=token8341.com header.s=aliyun-cn-hangzhou header.b=FpkNZw7H;
+	spf=pass (mx13.migadu.com: domain of europe@token8341.com designates 140.205.208.118 as permitted sender) smtp.mailfrom=europe@token8341.com;
+	dmarc=pass (policy=none) header.from=token8341.com
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=token8341.com header.s=aliyun-cn-hangzhou header.b=FpkNZw7H;
+	spf=pass (mx13.migadu.com: domain of europe@token8341.com designates 140.205.208.118 as permitted sender) smtp.mailfrom=europe@token8341.com;
+	dmarc=pass (policy=none) header.from=token8341.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1792029689; a=rsa-sha256; cv=none;
+	b=BQJnPwmVwA7vKhMMgEuFyAmMCTSeV3p6BNaYhL1ki79ZJ2rpMjoUy6TZDe1d1b0YXwA3h+
+	jbh5koImenCV/eUQrFYSZpQQxFPg8raIKsJks6NMzwJxqHqV/F1B5R+V5J27N6muHP3ZPp
+	b+VjjxDwDbq17JzBGnFRBjTTaxAZVqs=
+X-Migadu-Flow: FLOW_IN
+X-Spam-Score: 3.20
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Country: CN
+X-Migadu-Queue-Id: 5fdf5d3c39fa85c4
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1792029689; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=uOfNBi+NBLV0ioM9o+3QE0jTl/H9ZhLsGTedIXRiABU=;
+	b=p5tZdmW6ySHEWUlIzTdlwdZeqGlXePWbnD9djBqGjnWeRl3gQBBQ1UR0J5whqm8walfiaZ
+	qLCLbQ6ADk59gXKlA5QA1Uza160VD2QqXw65YdbLrKHJr2Np8PRHAo+37wLxaS/cFTkej7
+	9SauJdC9PvMEIejKQfsveyvHIPZO5Q0=
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:europe@token8341.com:alibabak_SmtpBatch:555662
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=token8341.com; s=aliyun-cn-hangzhou;
+	t=1792029685; h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:List-Unsubscribe:List-Unsubscribe-Post;
+	bh=uOfNBi+NBLV0ioM9o+3QE0jTl/H9ZhLsGTedIXRiABU=;
+	b=FpkNZw7Hm1FZPwAo6T8UhbXYnTPaSB4oZexx0LkUkhqtGC+LYNnD4s0PoYgJkmDOP9ZjDPwVjHNFsNO/fTlC1OlygxvLspAhpktTcvFMqYiJK478ep+O68LCN2pvsEg1CBv4jS/0nkB+1a8CrxCa8OVImm9ZIJ2bH7PjEyUlJCs=
+Received: from 172.25.140.59(mailfrom:europe@token8341.com fp:SMTPD_-VHcGRAftVR cluster:AY35D)
+          by smtpdm.aliyun.com(127.0.0.1);
+          Thu, 15 Oct 2026 10:01:25 +0800
+X-EnvId: 600000365532780668
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Subject: =?utf-8?b?44CQdG9rZW44MzQx44CRVG9rZW5Xb3JrcyDmnI3liqHlm57orr8=?=
+From: TokenWorks <europe@token8341.com>
+To: lorenz@leutgeb.xyz
+Date: Thu, 15 Oct 2026 10:01:24 +0800
+Message-ID: <179202968490.1180589.1860554338444032858@token8341.com>
+List-Unsubscribe: <mailto:unsubscribe@token8341.com?subject=unsubscribe>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Reply-To: wuqiong@token8341.com
+X-TUID: cNUhZYFArpVC
+
+5oKo5aW977yM5oiR5Lus5pivIFRva2VuV29ya3PvvIzmg7Pkuobop6PkuIDkuIvmgqjnmoTkvb/n
+lKjmg4XlhrXjgII=

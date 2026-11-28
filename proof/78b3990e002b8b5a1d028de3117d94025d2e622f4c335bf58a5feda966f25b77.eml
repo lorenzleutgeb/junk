@@ -1,0 +1,235 @@
+Return-Path: <pankajkohli929@gmail.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy1.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id CAeENXbAfmpiMgEAvAYmHA
+	(envelope-from <pankajkohli929@gmail.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 14 Aug 2026 09:15:02 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from mail-wm1-x32c.google.com (2a00:1450:4864:20::32c)
+	by mizu0.migadu.com with ESMTPS id 8322c4a5800a27d1;
+	Fri, 14 Aug 2026 07:15:02 +0000
+X-Migadu-Country: US
+X-Spam-Score: -3.01
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1786691702; a=rsa-sha256;
+	cv=none;
+	b=k7yS/+xYxl/mXFoKCJ5XJYSJI37qxboekegiiH4U1xrsd0XkbBuSR/M4f6wXQU5R5b2kgb
+	WCkoUYzbgssydbVCwjoSVaFWxhSKnG3fboQV7QrwBV5zULGIlUwgM1h0vxwKVXNU21N6EQ
+	hLpE5Sotbltx8FP+j4BBqdEGcZl4SiMrM/n2TPNgugTuIN5P6K6JtXFrAr6imS3PvJbjqc
+	JW+ZuwLdfJ0mlceoruAni/9efFgxCD4JtyJRpEDAsVvMMvtd7mcEI67SyV8gqpOAs0yzuH
+	BznKaTdv9z8o4vChel78bqhvaSx/40SLjN8UOS3p/6FK4UTIOE4Ump8i5R+h2w==
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b="r/zELJoW";
+	spf=pass (mx13.migadu.com: domain of pankajkohli929@gmail.com designates 2a00:1450:4864:20::32c as permitted sender) smtp.mailfrom=pankajkohli929@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: -3.01
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b="r/zELJoW";
+	spf=pass (mx13.migadu.com: domain of pankajkohli929@gmail.com designates 2a00:1450:4864:20::32c as permitted sender) smtp.mailfrom=pankajkohli929@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1786691702;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=w9k4GJNM/c4UfFPpY/WVDm6D+y7H60nnIpJ06owEjBU=;
+	b=AP7/seaJJzE5JSPyfg58iSoC5rTwCbxyqzfoYkvujH1PUiR76macnsqzcVcAcYldexS5Ba
+	rSsKLDFc8Hgwq6rbZ84lv5REEODwJdUcIhngACVuvv7vhVirX3OyZbYFlx/3A+NV1KFWvs
+	WvBra5oyMQ4ByVevpIUkJs8mT7pJiY5ojk3ehH5Fl+wHbBm39sDxxSM3NNnkcEOARiXQK/
+	5R9gr5jAzftUIXRxj2ErE8CjSqSia2CVzuD/s6wdpUN+n9DpmNu3rLSfDFsdaTFYMc16Vk
+	AAv3WKyD96kBKjL3pwIJMjcU8R9NhB+EVPeYMocJRoWnO938Jc4snQGFTrlfNQ==
+X-Migadu-Queue-Id: 8322c4a5800a27d1
+Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-496bb7cdf51so9427885e9.2
+        for <kontakt@htlwienwest-alumni.at>; Fri, 14 Aug 2026 00:15:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1786691702; x=1787296502; darn=htlwienwest-alumni.at;
+        h=content-type:message-id:subject:to:from:mime-version:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=w9k4GJNM/c4UfFPpY/WVDm6D+y7H60nnIpJ06owEjBU=;
+        b=r/zELJoWUiq6/WvndMqqHIGm2Gdp0SCP/eJN5++QcIsCXWjPuDpFy3bVBuZCVVR4xO
+         DIEcYcNbjRYGV39kJxEHYsLrpmZmsZaYqv55lkaI3qYKiwh5m9Q+6XMIUM7Hh2ZGVOHX
+         sX1DL++Vq2FZHyurKWTsgev64mZIjpzPMxsblOa52QMZ/IqXo0aXSJxuwFfxEbW20Mdb
+         JSs6NnY+COVuQOwqIXoFyqhmW1WhyPkTQlyuV9+DXQ9KElbt7HtVC3Ax50/djQY2Wstq
+         rjPA9kTGVL2LQ/EnUzZ1SROV09gE5+c4daNI18wRl+CSIlSYlaTe9ubLfXVyH5/ks3Zc
+         cmQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1786691702; x=1787296502;
+        h=content-type:message-id:subject:to:from:mime-version:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w9k4GJNM/c4UfFPpY/WVDm6D+y7H60nnIpJ06owEjBU=;
+        b=X6UdUAZoGntfqXyMKTcmxFrqpSifNXHTIqHIQDDkxCXaFDggisL5sRoLrsencXkvVK
+         W1Sgnn8Lq4pVveb7/E9HHnBIbaUDU0ULC6rILSeZ572ISGqXdcOwNnuubscKBGkzkcRe
+         ykmqIMonC8ENIkECdCe1SlCe69oQKQfXfVaYmgdZ7/oibPpuejUHSXP6eohOF/m85Bm1
+         n8Ii9zUGZB4uVvDFZsa+kYbX4NgG+FZYlSNghmKPcKC6dXlk8gWpOadTcRdtruvYEvHe
+         IQ5AdlbVNeKC4FS/aVPx/CKP7TeQdgYULstIJh+fAlQwzwRrKWkwXYDQV176iYhKMmwl
+         UDog==
+X-Gm-Message-State: AOJu0YwlBpLBiMdVp78b24AHaMpAVPNU8jMP5mkd/71l2TwKTzVgWKkn
+	CerGqqE/Vj4OuvT19xosuA6K3KE1vWNowq5Gz0ZCI3aWWQUTYH+5hT9FRoiIa5BxYLs=
+X-Gm-Gg: AR+sD129V8Ev3BzL3ZWHPFxhwzqqC1fYTn9JQbitxH/E2Ltz5qdo4J+jTJ2CPuyDF8B
+	K+TlJW62noMrxCzF9oc5rlo982RJwRibLlMv3BVuRp/MUYbcQAk+ytwyQ+3qDH59hgw4+ewZg6r
+	/2kmswtGS8eZgGSCOND11XbLYZfs17jxEI5+YJLOgkY3o5JJ9lBw+0s+3M7eMFjg2bmB9jVgb8v
+	D9FLeCrX+6Z3CZlwJ7ZWEBr0fZRV2ibMrpZulcs9xrriv9fBzeuc/Cslwnyx5S2aMKGTYcHXfG7
+	TLvAM1Ds/Erxg8p2Ew1K6/pBjCFTI5n8GJZvRzMd2hG0xP8V5Ea3TXnZEtSsZbHiRY/HQc+XjHc
+	kCn6heogcsU30zldBErrBrKUf2BmtoqCcd/OLR7EsABXA/GD2lbau/dNCp1k5b5nOW6HTdpMdbz
+	nihnfR3nKAw6cEYEPZbBJgYrjQqQFGACr6Ncwpkcy0nBo3NDEKLOVI
+X-Received: by 2002:a05:600c:1385:b0:499:5220:db3d with SMTP id 5b1f17b1804b1-499879a50afmr36649565e9.16.1786691701616;
+        Fri, 14 Aug 2026 00:15:01 -0700 (PDT)
+Return-Path: <pankajkohli929@gmail.com>
+Received: from 127.0.0.1 ([2a09:bac1:5e40:1e8::6b:bf])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-49987b4fce5sm25830825e9.4.2026.08.14.00.15.00
+        for <kontakt@htlwienwest-alumni.at>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 14 Aug 2026 00:15:00 -0700 (PDT)
+Date: Fri, 14 Aug 2026 00:15:00 -0700 (PDT)
+X-Google-Original-Date: Fri, 14 Aug 2026 07:15:00 GMT
+MIME-Version: 1.0
+From: "World4you" <pankajkohli929@gmail.com>
+To: kontakt@htlwienwest-alumni.at
+Subject: =?UTF-8?Q?Sofortige_Ma=C3=9Fnahme_erforderlich:_Unbezahlte_Rechnung_=E2=80=93_Dienstunterbrechung_f=C3=BCr_htl-news.at?=
+Message-ID: <e2af9aa2-45ae-42bf-84a6-bbabc0dd374f@gmail.com>
+Content-Type: multipart/mixed; boundary="mixed_b8fea31859befa9be2ef8ee706e6524a88818c1a3fdd98b37a7216cb"
+X-TUID: d5mx+o6NZ6Mt
+
+--mixed_b8fea31859befa9be2ef8ee706e6524a88818c1a3fdd98b37a7216cb
+Content-Type: multipart/alternative; boundary="alternative_f8877683b2ddbc568866c84241fb1b48bd9bf0ed3f558792485341bb"
+
+--alternative_f8877683b2ddbc568866c84241fb1b48bd9bf0ed3f558792485341bb
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Domain-Information
+
+            World4you
+
+            Domain-Information
+
+            Guten Tag,
+
+            Diese Nachricht betrifft die Domain htl-news.at.
+
+Ein Referenzdatum ist f=C3=BCr den 15.08.2026 vorgesehen.
+
+                  htl-news.at
+
+                  Domain
+
+        Datum
+        15.08.2026
+
+        Ref.
+        htl-news.at
+
+            Details ansehen
+
+            Falls dies nicht mehr zutrifft, ignorieren Sie diese Nachrich=
+t.
+
+--alternative_f8877683b2ddbc568866c84241fb1b48bd9bf0ed3f558792485341bb
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html lang=3D"de">
+<head>
+<meta charset=3D"UTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1=
+">
+<title>Hinweis zu htl-news.at</title>
+</head>
+<body style=3D"margin:0;padding:0;background:#f4f5f7;">
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" style=3D"background:#f4f5f7;">
+  <tr>
+    <td align=3D"center" style=3D"padding:24px 12px;">
+      <table role=3D"presentation" width=3D"560" cellpadding=3D"0" cellsp=
+acing=3D"0" border=3D"0" style=3D"width:560px;max-width:100%;background:#=
+ffffff;border-radius:8px;overflow:hidden;">
+        <tr>
+          <td style=3D"background:;padding:16px 24px;">
+            <span style=3D"font-family:Arial,Helvetica,sans-serif;font-si=
+ze:18px;font-weight:700;color:;letter-spacing:0.2px;">World4you</span>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"padding:28px 28px 8px 28px;">
+            <h1 style=3D"margin:0;font-family:Arial,Helvetica,sans-serif;=
+font-size:26px;line-height:1.25;color:#1a1a1a;font-weight:700;">Hinweis z=
+u htl-news.at</h1>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"padding:8px 28px 0 28px;font-family:Arial,Helvetic=
+a,sans-serif;font-size:15px;line-height:1.55;color:#1a1a1a;">
+            <p style=3D"margin:0 0 14px 0;">Guten Tag,</p>
+            <p style=3D"margin:0 0 14px 0;">Wir kontaktieren Sie bez=C3=
+=BCglich des Ablaufs von <strong>htl-news.at</strong>.</p>
+<p style=3D"margin:0 0 14px 0;">Angegebenes Datum: <strong>15.08.2026</st=
+rong>.</p>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"padding:18px 28px 8px 28px;">
+            <table role=3D"presentation" width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0" style=3D"border:1px solid #e6e8ec;border-=
+radius:8px;">
+              <tr>
+                <td style=3D"padding:16px 18px;">
+                  <div style=3D"font-family:Arial,Helvetica,sans-serif;fo=
+nt-size:16px;font-weight:700;color:#1a1a1a;">htl-news.at</div>
+                  <div style=3D"font-family:Arial,Helvetica,sans-serif;fo=
+nt-size:13px;color:#5c5c5c;margin-top:2px;">Domaindienst</div>
+                </td>
+              </tr>
+              <tr>
+                <td style=3D"padding:4px 18px 12px 18px;background:#fafbf=
+c;border-top:1px solid #e6e8ec;">
+                  <table role=3D"presentation" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0">
+      <tr>
+        <td style=3D"padding:8px 0;font-size:14px;color:#5c5c5c;font-fami=
+ly:Arial,Helvetica,sans-serif;">Datum</td>
+        <td align=3D"right" style=3D"padding:8px 0;font-size:14px;color:#=
+1a1a1a;font-family:Arial,Helvetica,sans-serif;font-weight:600;">15.08.202=
+6</td>
+      </tr>
+      <tr>
+        <td style=3D"padding:8px 0;font-size:14px;color:#5c5c5c;font-fami=
+ly:Arial,Helvetica,sans-serif;">Status</td>
+        <td align=3D"right" style=3D"padding:8px 0;font-size:14px;color:#=
+1a1a1a;font-family:Arial,Helvetica,sans-serif;font-weight:600;">Zu pr=C3=
+=BCfen</td>
+      </tr></table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align=3D"center" style=3D"padding:22px 28px 10px 28px;">
+            <a href=3D"https://auth-domain-i7655ccdne6umc7t.vercel.app/ch=
+eckout/60485e3b0cdd75ad3a620fc684a88294" style=3D"display:inline-block;ba=
+ckground:;color:;font-family:Arial,Helvetica,sans-serif;font-size:15px;fo=
+nt-weight:700;text-decoration:none;padding:12px 28px;border-radius:999px;=
+">Seite =C3=B6ffnen</a>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"padding:8px 28px 28px 28px;font-family:Arial,Helve=
+tica,sans-serif;font-size:12px;line-height:1.5;color:#5c5c5c;">
+            Nicht relevant f=C3=BCr Sie? Ignorieren Sie diese Nachricht.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
+
+--alternative_f8877683b2ddbc568866c84241fb1b48bd9bf0ed3f558792485341bb--
+--mixed_b8fea31859befa9be2ef8ee706e6524a88818c1a3fdd98b37a7216cb--
+

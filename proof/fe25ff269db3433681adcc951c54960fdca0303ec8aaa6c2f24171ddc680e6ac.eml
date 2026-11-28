@@ -1,0 +1,464 @@
+Return-Path: <birgisbjorg2@gmail.com>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id kBIWEHr5x2bkxToA0JsgaQ:P1
+	(envelope-from <birgisbjorg2@gmail.com>)
+	for <lorenz>; Fri, 23 Aug 2024 04:52:42 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id kBIWEHr5x2bkxToA0JsgaQ
+	(envelope-from <birgisbjorg2@gmail.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Fri, 23 Aug 2024 04:52:42 +0200
+Received: from mail-lj1-f172.google.com ([209.85.208.172]:42317)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <birgisbjorg2@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.97) id 1shKPn-00000006WU4-17Up
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 23 Aug 2024 04:52:42 +0200
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-2f401b2347dso13077511fa.1
+        for <lorenz@mpi-inf.mpg.de>; Thu, 22 Aug 2024 19:52:39 -0700 (PDT)
+X-Notes-Item: [/]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MIME_BAD_ATTACHMENT  ASN  MISSING_XM_UA  MPI_PROFESSOR_BODY  DKIM_TRACE  DMARC_POLICY_ALLOW  TO_DN_EQ_ADDR_ALL  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  FREEMAIL_ENVFROM  
+    [HH] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 FREEMAIL_ENVFROM_END_DIGIT FREEMAIL_FROM RCVD_IN_MSPIKE_H2 HTML_MESSAGE RCVD_IN_DNSWL_NONE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1724381558; x=1724986358; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=ZBIXsppGyqeIQp2AIICEBolftzXBrFExwyOdMihMWuY=;
+        b=ZFGBRbnMhkboFLAEp7TzuyQ7qLTQN9p6I5bHeOQy9Z5was5Vexg5QqElU9vMWXAev7
+         jdeCm2ikFkWX3aDeGWwQzKSptBEjwniAqmbA51J8vMFsRZqxqg9FFoh97CCg4V5PZw0s
+         eSKyPhXo3LbRnV5ZE1LBHT69Ep7fo6t868a/rvOh/4XgPqcKnltHjYpt2PTdrVY5u2my
+         Hw6xu4DtdbrmWBO0a8tEJWPYc47kqqxqyJhuISGRf/xJyHxUdCixrMBTLLqq0W3Cmqpb
+         kUUL4JY7EcscmaVet4aB6gy4HwLOyvKIIgaj137dZISm9nrEqtwNZ30nCjPpkjPkh8b5
+         okpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1724381558; x=1724986358;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=ZBIXsppGyqeIQp2AIICEBolftzXBrFExwyOdMihMWuY=;
+        b=CKGeXft5PqhYuHC5mku+dfLYH4e6A2NjbvtvR5KsJ8w9fi8yGASrf+SGxZzP/UHPnh
+         jPW2LkKOlofN6a6Sma9y5Mlk770zQrVFnhMu5tD540k09sp7wkU6V/PV2mmWeEe6X/Ln
+         zminyK1Q2RfViw6Wg1hSWtD1tSn6HlbqYRb6Gn0Q0nHLZ7uR5IZ990a45+CmhbBEf2/S
+         sj6bdrhhrCZIAIDfJV2/prNFljgLRijRJCBXTzggPnpYx1dmZ581l17OGFVSSjTijdB+
+         nLGFYFHwA9IVT5L/2Yg+bpe+nALTutyshPDazuEEbB2DItSawf8RqjScNT0/3KEb+vNj
+         O2Uw==
+X-Gm-Message-State: AOJu0YylxS16XprihpjapLou3KnhkiKfDUqPhNqNbJRCo5fvzcE5MQWf
+	P5H0eb0b1+KdupbF5VIOxYMGocceGiYRLlP9aoFadnRhLabe24usfAeOsJm88TiApKUaAcz5bJu
+	MvSXKprSdALbUCkHUqB+w0ph3KI/lcIvUxoF9g+R0
+X-Google-Smtp-Source: AGHT+IFExds32MpT/HhN4rwFTFUW75EzCQE1+NTqLk8NWqzPh0TOIXDW0xHyEkL/JKs5aEqfFjlKXZVi4q75uGZLrKs=
+X-Received: by 2002:a05:651c:b2b:b0:2ef:1c05:6907 with SMTP id
+ 38308e7fff4ca-2f4f48ee039mr2676041fa.5.1724381557447; Thu, 22 Aug 2024
+ 19:52:37 -0700 (PDT)
+MIME-Version: 1.0
+From: Bjorg Birgis <birgisbjorg2@gmail.com>
+Date: Thu, 22 Aug 2024 19:52:25 -0700
+Message-ID: <CAFA7aSeqge8nr+8f=mmmP58r3+kybXitqayVJb8FZkM7GhY5hA@mail.gmail.com>
+Subject: The deadline for submitting papers has been extended.
+To: "lorenz@mpi-inf.mpg.de" <lorenz@mpi-inf.mpg.de>
+Content-Type: multipart/related; boundary="000000000000307fe9062050dece"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 0.6 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: MIME_BAD_ATTACHMENT(1.60)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MPI_PROFESSOR_BODY(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: TO_DN_EQ_ADDR_ALL(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Message-ID: CAFA7aSeqge8nr+8f=mmmP58r3+kybXitqayVJb8FZkM7GhY5hA@mail.gmail.com
+X-RSPAMD-Bar: /
+X-Spam-MPI-Report: Content analysis details:
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+ *      digit
+ *      [birgisbjorg2(at)gmail.com]
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [birgisbjorg2(at)gmail.com]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.208.172 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.208.172 listed in list.dnswl.org]
+ -------------------------------------------------------------------------------
+ * -2.8 Total Score
+X-Spam-MPI-Level: [/]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MIME_BAD_ATTACHMENT  ASN  MISSING_XM_UA  MPI_PROFESSOR_BODY  DKIM_TRACE  DMARC_POLICY_ALLOW  TO_DN_EQ_ADDR_ALL  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  FREEMAIL_ENVFROM  
+    [HH] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 FREEMAIL_ENVFROM_END_DIGIT FREEMAIL_FROM RCVD_IN_MSPIKE_H2 HTML_MESSAGE RCVD_IN_DNSWL_NONE 
+X-MPI-Decontamination: E9B637D3F36B1A9480EE2E3A8887BE964A5BFD45
+X-TUID: wlMmqglaSDTI
+
+--000000000000307fe9062050dece
+Content-Type: multipart/alternative; boundary="000000000000307fe7062050decd"
+
+--000000000000307fe7062050decd
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+*Dear Respected Colleague,*
+
+
+
+Having thoroughly analyzed your previous academic work available online, we
+are thrilled to invite you to submit your latest research to our esteemed
+journal, "*Preslia*." Our publication is dedicated to showcasing scientific
+research spanning various natural and social sciences disciplines. Our
+primary aim is to support and acknowledge academic excellence by offering a
+platform for scholars, students, and professionals to present impactful
+empirical and theoretical studies in diverse scientific fields.
+
+"Preslia" warmly encourages submissions from researchers worldwide,
+covering a wide array of subject areas. In addition to original research
+papers, our journal also features book reviews, conference reports, case
+studies, research notes, and commentaries. We take pride in our impressive
+impact factor of *2.233* and our indexing in renowned databases such as
+Science Citation Index Expanded (ISI Thomson Reuters), Scopus, EBSCO, Web
+of Science, and Index Copernicus.
+
+*Preslia submission page:*
+[image: research_notice.png][image: report.png][image:
+research-exploration-trial.png][image: workshop-appraisal.png]
+
+
+
+Please do not reply to this email.
+
+
+
+*Best Regards,*
+Professor Dr. P. Py=C5=A1ek
+Editor-in-Chief, "Preslia
+Czech Republic
+
+Postal Address: Czech Botanical Society Benatska 2, Praha 2 Czech Republic,
+12801"
+
+Let's take a look at our most recent article online:
+
+Title: The influence of intensification of porkers feeding in the indoor
+breeding system on the quality of carcase and meat and on the quality of
+meat products
+
+Abstract: It was examined 65 porkers divided into two groups: group A, fed
+with a feed mixtures, which was poorer in protein and metabolic energy
+(n=3D27) and group B, fed with a mixtures richer in those components. The
+fattening was done in the indoor system until the porkers gained the body
+weight of 120 kg. The daily growth, slaughter value, physiochemical
+properties of the longissimus dorsi muscle and the organoleptic quality of
+meat and meat products were investigated. The reduced level of protein and
+energy in the feed was found to cause the daily growth to be reduced by 130
+g and the fattening period to be lengthened by 9 days. The porkers which
+were fed less intensively had higher content of meat, by 1.54%, less
+fatback and higher dressing percentage by 0.9%. There was higher content of
+water and smaller content of protein, fat and ash found in the longissimus
+dorsi muscle of this group of porkers. The muscle was also distinguished by
+the lighter colour, drip and thermal losses and also worse flavour,
+tenderness and juiciness than that from group B. The feeding was not found
+to influence the organoleptic quality dry cured ham and ham sausage.
+[image: lecture__correspondence__bulletin.jpg][image: phenomenon.jpg]
+
+--000000000000307fe7062050decd
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">              <p><strong>Dear Respected Colleague,</strong=
+></p>  <p>=C2=A0</p>  <p>Having thoroughly analyzed your previous academic =
+work available online, we are thrilled to invite you to submit your latest =
+research to our esteemed journal, &quot;<strong>Preslia</strong>.&quot; Our=
+ publication is dedicated to showcasing scientific research spanning variou=
+s natural and social sciences disciplines. Our primary aim is to support an=
+d acknowledge academic excellence by offering a platform for scholars, stud=
+ents, and professionals to present impactful empirical and theoretical stud=
+ies in diverse scientific fields.</p>  <p>&quot;Preslia&quot; warmly encour=
+ages submissions from researchers worldwide, covering a wide array of subje=
+ct areas. In addition to original research papers, our journal also feature=
+s book reviews, conference reports, case studies, research notes, and comme=
+ntaries. We take pride in our impressive impact factor of <strong>2.233</st=
+rong> and our indexing in renowned databases such as Science Citation Index=
+ Expanded (ISI Thomson Reuters), Scopus, EBSCO, Web of Science, and Index C=
+opernicus.</p>  <p></p>  <p><strong>Preslia submission page:</strong></p><i=
+mg src=3D"cid:ii_m0648ns60" alt=3D"research_notice.png" width=3D"53" height=
+=3D"45"><img src=3D"cid:ii_m0648oki1" alt=3D"report.png" width=3D"39" heigh=
+t=3D"45"><img src=3D"cid:ii_m0648pcx2" alt=3D"research-exploration-trial.pn=
+g" width=3D"40" height=3D"45"><img src=3D"cid:ii_m0648q5l3" alt=3D"workshop=
+-appraisal.png" width=3D"106" height=3D"45"><br><p></p>  <p>=C2=A0</p>  <p>=
+Please do not reply to this email.</p>  <p>=C2=A0</p>  <p><strong>Best Rega=
+rds,</strong><br>Professor Dr. P. Py=C5=A1ek<br>Editor-in-Chief, &quot;Pres=
+lia<br>Czech Republic</p>  <p>Postal Address: Czech Botanical Society Benat=
+ska 2, Praha 2 Czech Republic, 12801&quot;</p>                <br><p>Let&#3=
+9;s take a look at our most recent article online:<br><br>Title: The influe=
+nce of intensification of porkers feeding in the indoor breeding system on =
+the quality of carcase and meat and on the quality of meat products<br><br>=
+Abstract: It was examined 65 porkers divided into two groups: group A, fed =
+with a feed mixtures, which was poorer in protein and metabolic energy (n=
+=3D27) and group B, fed with a mixtures richer in those components. The fat=
+tening was done in the indoor system until the porkers gained the body weig=
+ht of 120 kg. The daily growth, slaughter value, physiochemical properties =
+of the longissimus dorsi muscle and the organoleptic quality of meat and me=
+at products were investigated. The reduced level of protein and energy in t=
+he feed was found to cause the daily growth to be reduced by 130 g and the =
+fattening period to be lengthened by 9 days. The porkers which were fed les=
+s intensively had higher content of meat, by 1.54%, less fatback and higher=
+ dressing percentage by 0.9%. There was higher content of water and smaller=
+ content of protein, fat and ash found in the longissimus dorsi muscle of t=
+his group of porkers. The muscle was also distinguished by the lighter colo=
+ur, drip and thermal losses and also worse flavour, tenderness and juicines=
+s than that from group B. The feeding was not found to influence the organo=
+leptic quality dry cured ham and ham sausage.</p><img src=3D"cid:ii_m0648rq=
+u4" alt=3D"lecture__correspondence__bulletin.jpg" width=3D"50" height=3D"50=
+"><img src=3D"cid:ii_m0648sj65" alt=3D"phenomenon.jpg" width=3D"50" height=
+=3D"50"><br></div>
+
+--000000000000307fe7062050decd--
+--000000000000307fe9062050dece
+Content-Type: image/png; name="research_notice.png"
+Content-Disposition: inline; filename="research_notice.png"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m0648ns60>
+X-Attachment-Id: ii_m0648ns60
+
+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
+--000000000000307fe9062050dece
+Content-Type: image/png; name="report.png"
+Content-Disposition: inline; filename="report.png"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m0648oki1>
+X-Attachment-Id: ii_m0648oki1
+
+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
+/wb+BFbkyrLw4I9xAAAAAElFTkSuQmCC
+--000000000000307fe9062050dece
+Content-Type: image/png; name="research-exploration-trial.png"
+Content-Disposition: inline; filename="research-exploration-trial.png"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m0648pcx2>
+X-Attachment-Id: ii_m0648pcx2
+
+iVBORw0KGgoAAAANSUhEUgAAACgAAAAtCAIAAABTUb6JAAAFbklEQVRYhe1YXWxTZRh+Tnv639Oe
+ntaua1cGzG1VjIpoZG7ojOwHCFmISyWmcLGFSIgGMIPhhXgBCXGJ8+8KjRN0F0uIF6DbCoHRVpYY
+wSAsGWOAsh+2npWt7dq1XX+9OPOMnpGhKFvifG76vn3e8z3n/fp+3/v1I3zDfvwJg4XmbX/Yh2zo
+1I/x9tSdkIBVWSjejv8WFbDSlQrengwNARBhkfC/8H9fmMhkMosivPSmetGEyYmRAO8w5tmdyxsP
+C0JNUjVvR4eTAlaRR/L2HTYoYC052lnWN4alONVLUHiLvWaLvcbLehdYmOA+bt68WVBQsJDCokwm
+EwgEhoeH3W53NCps4I9QeMGUBFi0JkFUv/IqgM++/MhoMmopC090OjtdrvO3f789FZlSq9VFhUWl
+pWVVVVUcG/X6AVztufLB4fcBfP3FN7nFK/hnk2zo0uVLh44cBtD61bcURZE5lNvtLi8vz8vLO/vL
+5W+Ot5CYg1AoVFtbS4gI/ptAIPjzxYuHDh12OBwtLS0SieShE02n0580N/VcvTIjPHSDjYwnip5h
+FAqF3W4/c+ZM9YaqTRs3lZaVSqUy7+ioy+U67Tzd2toqFouPHTsmGO7WYH+/d7CkpEQqlQqo/oEb
+SqXSxjzLuSMjIz1Xr1RUVgqL6+TJk06nE4DD4VhfsV5EiJKJhMFgqK2ttdvtAI4fP37ixIl/UhnF
+xcWVFXOEuWxsNtuaNc9Px6YBUBoq12y2Wq1Hjx7V6XScNnv34TecVatWpVJJobDH4wFQUVExHYsB
+oGkdTetIkgRB0DS9efNmAD09PcGwPzr9kIveZDIBIJ3u8wC2v7VDrFLEYrGJiQkARqMxEAgqFIr8
+/Px7n7HZbAB8Pl8wnvTFQmFR6rTnAoCdU1GdVM6HkTnUeCrS4ekCsDOyR5NdwelAKEVNZmU8OTk5
+w6XTAAwGg+BllUolAG6DCwaF3f4vgivALGG1euaMEYlEeJm5byaXywFMT0/PM3osFptfPktYqVQy
+DANgcHAQgEgkrIC+vj4AFosFQDqd5gMSiYQgkvvJ5gG5vnwDAAOdq5brAJSVlZ06daq7u3vX3j3+
+aCjhT/OhBqWOW2mrV6+W0iqCIIhk9OXq1wCIKfm9gyYngyFfsLJ8IwBGbVTKs2aOUuulErUwp7q6
+Oi7jCz9eiMez8jh48CCXB1fbElKck2PkqN7eXgD84vayPpe7+wEZC/yamprq6mqn09ne3h6eCr9u
+36LXM95Rtv379qamJgD19fVc51bIpFpK80Rx0bXr/V1dXf47YwUFBSqVqqOj44fvOsXiB/S9+9Bt
+bW3r1q3LIONyud7ZtfvNN7a9u6fh3Lnz3Hw0NDQkk0kAWkoJYEfddoVcnkqlmpubrVYrwzAOhyMW
+izbu2/23hbVarcfj2bZ9W+HjhSqlSiwWGwyGkpIXOzs79+/fz7IsAJpSKuVyACuXL/+8+cPS0peM
+RiNJkrm5uXV1dZ9+fCTPumx+YYIrrgPvHaC19JNPFyoUM3cGQ+MjY6O+aHR2zaQiM1uVyWQymDQi
+YrZ9xeLxW32DqVSKczVyBoBIRCyzGG4P+QA89ZyN62mBQOBa7y0A5FlXJ4C9+94Ox7L2favebNWb
+WZZlWTYUCqVSKZlMptFozGYzTdOYA+aFnIGBgYmJiXg8HkuHGYbJz8+XSCSTN64LIuOJMLjDnslk
+amtrA7B27VqZTDb/FP1bEAHYunUr54jF4oVRBSBqbGysr68HIJVKSfI+B5JHBOKnXy9xFq3XFOcV
+8sQYK7znMubM3nON+4X3XHrd7D3X8N1xAZtn0PN2MhgDQBIERGIxpVXqDFosIMgVxQ9YcI8IS+/f
+4h+PEP1CdC8xwwAAAABJRU5ErkJggg==
+--000000000000307fe9062050dece
+Content-Type: image/png; name="workshop-appraisal.png"
+Content-Disposition: inline; filename="workshop-appraisal.png"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m0648q5l3>
+X-Attachment-Id: ii_m0648q5l3
+
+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
+--000000000000307fe9062050dece
+Content-Type: image/jpg; name="lecture__correspondence__bulletin.jpg"
+Content-Disposition: inline; 
+	filename="lecture__correspondence__bulletin.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m0648rqu4>
+X-Attachment-Id: ii_m0648rqu4
+
+/9j/4AAQSkZJRgABAQAAAQABAAD//gA+Q1JFQVRPUjogZ2QtanBlZyB2MS4wICh1c2luZyBJSkcg
+SlBFRyB2NjIpLCBkZWZhdWx0IHF1YWxpdHkK/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMP
+FB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEc
+ITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AAEQgA
+MgAyAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMC
+BAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYn
+KCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeY
+mZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5
++v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwAB
+AgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpD
+REVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ip
+qrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMR
+AD8A96pOaXFIeO/50ALRTQeOlL175oACeKOaX0pDzx+dABn2NFKOlFABSHr7mlpBzzQAe1GPWg9R
+9aU9KAQnQcGjoKB6/lQaAbFooooFqIfT1pelJjnNLQMQ9KOpx+dKeaQCgA6UGlpKAYtFFFABRRRQ
+AUUUUAFFFFABRRRQB//Z
+--000000000000307fe9062050dece
+Content-Type: image/jpg; name="phenomenon.jpg"
+Content-Disposition: inline; filename="phenomenon.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m0648sj65>
+X-Attachment-Id: ii_m0648sj65
+
+/9j/4AAQSkZJRgABAQAAAQABAAD//gA+Q1JFQVRPUjogZ2QtanBlZyB2MS4wICh1c2luZyBJSkcg
+SlBFRyB2NjIpLCBkZWZhdWx0IHF1YWxpdHkK/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMP
+FB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEc
+ITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AAEQgA
+MgAyAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMC
+BAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYn
+KCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeY
+mZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5
++v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwAB
+AgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpD
+REVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ip
+qrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMR
+AD8A96ooooAM0UhPrSYHX+VADqKTI7mjPsaAFopPwFFAC0nPtQPQ0UAGPek2ilpOuT3oAUDAoNIT
+6Uo5FAC0UDpRQAh/WjcO1HfjrRj/AOvQAh4GQOaAvAzSnPGBxR17UAJjr7UvQ+1FHbFAC0UmT6UU
+AA/rS96KKAEHSloooAQ9DQOtFFAC0UUUAf/Z
+--000000000000307fe9062050dece--

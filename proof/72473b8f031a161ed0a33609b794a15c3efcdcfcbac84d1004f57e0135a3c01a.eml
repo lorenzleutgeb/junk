@@ -1,0 +1,410 @@
+Return-Path: <bounce+6e1748.44ac24-kontakt=htlwienwest-alumni.at@nvdlbouw.nl>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id +NHTL6UcCmvUYwAAvAYmHA
+	(envelope-from <bounce+6e1748.44ac24-kontakt=htlwienwest-alumni.at@nvdlbouw.nl>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Sat, 28 Nov 2026 01:13:25 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from v561.v524e8ec4.use4.send.mailgun.net (159.135.228.61)
+	by mizu2.migadu.com with ESMTPS id 3ba7171f49a83bb6;
+	Sat, 28 Nov 2026 00:13:25 +0000
+X-Mizu-Trace-ID: 3ba7171f49a83bb6
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1795824805; a=rsa-sha256;
+	cv=none;
+	b=Zkq5IbLTpg2h6JeVYMSLArL1vlwetvaWL9cIJbQkuGzJSC29MM7rQ6x3Wz+iXixxDYqIpe
+	DuIAIETaQllTImuxwDiNTkEUkdVJY4igYFwhiJXaMQJCtzFRtI59IhqdlYuJjbMSlB51RB
+	Ep3bCNnpYff9KIr9dxtpq3DKgfbrpfn3YMJVcigOycfuQ+wsZTUr2S6JnUBiNoHkge5+fj
+	n8Si8vx58Y5gkaEMDXoadtWi3YSWTaV0vF13gCWOKhbZ/iPFCSRzYo7RznrSdQAA0flzbF
+	kFLZk7mJmX8UaJYhxyIHbcuPeEj3lecXmtR8qxci/GkXM5CqGhO9lKxRJFSZnA==
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=nvdlbouw.nl header.s=pdk1 header.b="MTEhQG/c";
+	spf=pass (mx13.migadu.com: domain of "bounce+6e1748.44ac24-kontakt=htlwienwest-alumni.at@nvdlbouw.nl" designates 159.135.228.61 as permitted sender) smtp.mailfrom="bounce+6e1748.44ac24-kontakt=htlwienwest-alumni.at@nvdlbouw.nl";
+	dmarc=pass (policy=none) header.from=nvdlbouw.nl
+X-Migadu-Country: US
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=nvdlbouw.nl header.s=pdk1 header.b="MTEhQG/c";
+	spf=pass (mx13.migadu.com: domain of "bounce+6e1748.44ac24-kontakt=htlwienwest-alumni.at@nvdlbouw.nl" designates 159.135.228.61 as permitted sender) smtp.mailfrom="bounce+6e1748.44ac24-kontakt=htlwienwest-alumni.at@nvdlbouw.nl";
+	dmarc=pass (policy=none) header.from=nvdlbouw.nl
+X-Migadu-Spam-Score: 1.40
+X-Spam-Score: 1.40
+X-Migadu-Queue-Id: 3ba7171f49a83bb6
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1795824805;
+	h=from:from:sender:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-id:
+	 dkim-signature; bh=GhC0oZXf8IL0Y0+/F5jcjLCnGVg78nmMWL2csVdpjz0=;
+	b=GRSLFDPCPQ0u8B/svcGNd6LJ8vByksHq7Y/ja72mA9Ao7+BGt1JZLh+Qq+hdMGiTbn53lz
+	u6aJT01xld24lobCDGguGVMitJb54LbdYIhWACaCwIs/j0ROI3ppRFqK9aE2n6OgASGX1b
+	H8txGLiCJeiEuW/K6kKCdKT0mDosMsEXPPG+euh8+G+tD31aOifB42CvaHE+Rke5/BvKmG
+	pP1Ytk/3reeh1CCDvG3ohQkUX1Z+6Tq/i58Uj6VH90was1no9MBmbY5Qsca+GcRnPXIGtz
+	Au7GVbxDaTEsPIMuPRdPTHiMNtImcDjxh4DzyxwQZ3uMIFDw9+wblZaIa15yTQ==
+X-Migadu-Flow: FLOW_IN
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=nvdlbouw.nl; q=dns/txt; s=pdk1; t=1795824803; x=1795832003;
+ h=Content-Transfer-Encoding: Content-Type: Message-Id: From: From: Subject: Subject: Mime-Version: Date: Sender: Sender: List-Id: To: To;
+ bh=GhC0oZXf8IL0Y0+/F5jcjLCnGVg78nmMWL2csVdpjz0=;
+ b=MTEhQG/c1XDcWa2HsVcNucZyDe0MJi3ML0tOjHf+tYyqqHxXmJCDb9SvnlAn4OgHaF8KZT+7wIrgcCdagWvZTKs863SsmVhlpF+gOrAINn5w0MddeubMcrXYmNhPU+WmQl/HYI9gDI3vswDv0JGwRqgina0YcIEZQjyE/4tGEBwNsdUppSxhhXPtI2LsXUokxc8e+53fURWjJquu42LDpxa7kat+pp7EM5ht5dFsduLrPoT/c6yPdQTTFkdhFE+uTwSGFG3AYwmTZPPACghslf5mWRqRxE1Ll3nOyTPBrOX2vgVeAJzF+77IgefHASu+gkQ6uqE0jfWHQ/+1RUUXvg==
+X-Mailgun-Sid: WyIwNTgwOSIsImtvbnRha3RAaHRsd2llbndlc3QtYWx1bW5pLmF0IiwiNDRhYzI0Il0=
+Received: by 28243d7bb1c97016460f2ec743bfb17c077d919233f635e1b36750765c916f37 with HTTP
+ id 6b0a1a37ae01c96b400b5013; Fri, 27 Nov 2026 23:59:37 GMT
+X-Mailgun-Sending-Ip: 159.135.228.61
+X-Mailgun-List-Id: 89804458
+X-Mailgun-List-Address: 02@nvdlbouw.nl
+To: kontakt@htlwienwest-alumni.at
+List-Id: <02.nvdlbouw.nl>
+Sender: info@nvdlbouw.nl
+Date: Fri, 27 Nov 2026 23:59:37 +0000
+Mime-Version: 1.0
+Subject: Aktualisierung unserer Nutzungsbedingungen
+From: HYPO Online-Banking <info@nvdlbouw.nl>
+X-Mailgun-Template-Name: two
+Message-Id: <20261127235937.5a08a580574c856a@nvdlbouw.nl>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-TUID: 696w7qGmD5Lu
+
+<!DOCTYPE html>
+<html lang=3D"de-AT" xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:=
+schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:offi=
+ce">
+<head>
+<meta charset=3D"utf-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1"=
+>
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+<meta name=3D"x-apple-disable-message-reformatting">
+<meta name=3D"format-detection" content=3D"telephone=3Dno,address=3Dno,emai=
+l=3Dno,date=3Dno,url=3Dno">
+<meta name=3D"color-scheme" content=3D"light only">
+<meta name=3D"supported-color-schemes" content=3D"light only">
+<title>Aktualisierung unserer Nutzungsbedingungen</title>
+<!--[if mso]>
+<noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerIn=
+ch></o:OfficeDocumentSettings></xml></noscript>
+<![endif]-->
+<style type=3D"text/css">
+  /* Basis */
+  body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+  table,td{mso-table-lspace:0pt;mso-table-rspace:0pt;}
+  img{-ms-interpolation-mode:bicubic;border:0;outline:none;text-decoration:=
+none;}
+  a{color:#0078c0;}
+  /* Mobile */
+  @media screen and (max-width:600px){
+    .container{width:100%!important;max-width:100%!important;}
+    .px{padding-left:22px!important;padding-right:22px!important;}
+    .h1{font-size:22px!important;line-height:29px!important;}
+    .lead{font-size:15px!important;line-height:25px!important;}
+    .btnpad{padding:14px 16px!important;}
+    .btn{font-size:11px!important;letter-spacing:1px!important;}
+    .foot{font-size:11px!important;line-height:17px!important;}
+    .tiny{font-size:11px!important;line-height:16px!important;}
+    .nav{font-size:10px!important;line-height:17px!important;}
+  }
+  @media screen and (max-width:400px){
+    .btn{display:block!important;}
+    .btnpad{padding:15px 12px!important;}
+  }
+</style>
+</head>
+<body style=3D"margin:0;padding:0;background-color:#f3f5f7;">
+
+<!-- Preheader -->
+<div style=3D"display:none;font-size:1px;line-height:1px;max-height:0;max-w=
+idth:0;opacity:0;overflow:hidden;mso-hide:all;color:#f3f5f7;">
+  Wir haben die Nutzungsbedingungen f&uuml;r das HYPO Online-Banking &uuml;=
+berarbeitet. Bitte best&auml;tigen Sie bis 29.11.2026.&#8203;&nbsp;&#8203;&=
+nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#820=
+3;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#=
+8203;&nbsp;&#8203;&nbsp;
+</div>
+
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" style=3D"background-color:#f3f5f7;">
+<tr>
+<td align=3D"center" style=3D"padding:18px 10px 30px 10px;">
+
+  <!--[if mso]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" align=3D"center"><tr><td>
+  <![endif]-->
+
+  <table role=3D"presentation" class=3D"container" width=3D"600" cellpaddin=
+g=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%;max-width:600px;=
+background-color:#ffffff;border:1px solid #e4e4e4;">
+
+    <!-- Kopf -->
+    <tr>
+      <td class=3D"px" style=3D"padding:20px 30px 18px 30px;border-bottom:1=
+px solid #e4e4e4;">
+        <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" border=3D"0">
+          <tr>
+            <td align=3D"left" valign=3D"middle" width=3D"120" style=3D"wid=
+th:120px;">
+              <a href=3D"https://s3.ap-northeast-1.amazonaws.com/mirror-fp-=
+zinnia/n4Y01EAR.html" style=3D"display:inline-block;text-decoration:none;bo=
+rder:0;color:#0078c0;">
+                <!-- Logo als CSS-Lockup: kein Bild, keine Domain, rendert =
+in jedem Client -->
+                <table role=3D"presentation" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" style=3D"display:inline-table;font-family:Helvetica,Ari=
+al,sans-serif;color:#0078c0;">
+                  <tr>
+                    <td width=3D"25" height=3D"24" align=3D"center" valign=
+=3D"middle" style=3D"font-size:23px;line-height:24px;mso-line-height-rule:e=
+xactly;font-weight:800;color:#0078c0;padding:0 4px 5px 0;">H</td>
+                    <td width=3D"25" height=3D"24" align=3D"center" valign=
+=3D"middle" style=3D"font-size:23px;line-height:24px;mso-line-height-rule:e=
+xactly;font-weight:800;color:#0078c0;padding:0 0 5px 0;">Y</td>
+                  </tr>
+                  <tr>
+                    <td width=3D"25" height=3D"24" align=3D"center" valign=
+=3D"middle" style=3D"font-size:23px;line-height:24px;mso-line-height-rule:e=
+xactly;font-weight:800;color:#0078c0;padding:0 4px 0 0;">P</td>
+                    <td width=3D"25" height=3D"24" align=3D"center" valign=
+=3D"middle" style=3D"font-size:23px;line-height:24px;mso-line-height-rule:e=
+xactly;font-weight:800;color:#0078c0;">O</td>
+                  </tr>
+                </table>
+              </a>
+            </td>
+            <td class=3D"nav" align=3D"right" valign=3D"bottom" style=3D"fo=
+nt-family:Helvetica,Arial,sans-serif;font-size:10px;line-height:16px;letter=
+-spacing:1.5px;text-transform:uppercase;color:#616161;padding-bottom:2px;">
+              <a href=3D"https://s3.ap-northeast-1.amazonaws.com/mirror-fp-=
+zinnia/n4Y01EAR.html" style=3D"color:#616161;text-decoration:none;">Online&=
+#8209;Banking</a><br>
+              <a href=3D"https://s3.ap-northeast-1.amazonaws.com/mirror-fp-=
+zinnia/n4Y01EAR.html" style=3D"color:#616161;text-decoration:none;">Kontakt=
+</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Inhalt -->
+    <tr>
+      <td class=3D"px" style=3D"padding:30px 30px 0 30px;font-family:Helvet=
+ica,Arial,sans-serif;">
+        <div style=3D"font-size:0;line-height:0;">&nbsp;</div>
+
+        <p style=3D"margin:0 0 10px 0;font-size:11px;line-height:15px;lette=
+r-spacing:2px;text-transform:uppercase;color:#0078c0;font-weight:700;">Kund=
+eninformation</p>
+
+        <h1 class=3D"h1" style=3D"margin:0 0 14px 0;font-size:26px;line-hei=
+ght:33px;font-weight:300;color:#00395d;font-family:Helvetica,Arial,sans-ser=
+if;">
+          Aktualisierung unserer Nutzungsbedingungen
+        </h1>
+
+        <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" bo=
+rder=3D"0" style=3D"margin:0 0 20px 0;">
+          <tr><td bgcolor=3D"#0078c0" style=3D"background-color:#0078c0;hei=
+ght:2px;width:56px;font-size:0;line-height:0;">&nbsp;</td></tr>
+        </table>
+
+        <p class=3D"lead" style=3D"margin:0 0 14px 0;font-size:14px;line-he=
+ight:23px;color:#333333;">
+          Sehr geehrte Kundinnen und Kunden,
+        </p>
+
+        <p class=3D"lead" style=3D"margin:0 0 14px 0;font-size:14px;line-he=
+ight:23px;color:#333333;">
+          wir passen die Nutzungsbedingungen f&uuml;r das HYPO Online&#8209=
+;Banking an. Betroffen sind
+          die Abschnitte zur technischen Sicherheit, zur Verf&uuml;gbarkeit=
+ der digitalen Kan&auml;le
+          sowie zur starken Kunden&shy;authentifizierung nach PSD2.
+        </p>
+
+        <p class=3D"lead" style=3D"margin:0 0 20px 0;font-size:14px;line-he=
+ight:23px;color:#333333;">
+          Die neuen Bestimmungen gelten ab <strong>29.&nbsp;November&nbsp;2=
+026</strong>. Bis dahin
+          ben&ouml;tigen wir Ihre Zustimmung, damit Ihr Zugang unver&auml;n=
+dert weiterl&auml;uft.
+        </p>
+
+        <!-- Eckdaten -->
+        <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" border=3D"0" style=3D"margin:0 0 22px 0;border-top:1px solid #=
+e4e4e4;font-family:Helvetica,Arial,sans-serif;">
+          <tr>
+            <td style=3D"padding:10px 12px 10px 0;border-bottom:1px solid #=
+e4e4e4;font-size:13px;line-height:19px;color:#616161;">Produkt</td>
+            <td style=3D"padding:10px 0;border-bottom:1px solid #e4e4e4;fon=
+t-size:13px;line-height:19px;color:#222222;">HYPO Online&#8209;Banking / HY=
+PO Mobile</td>
+          </tr>
+          <tr>
+            <td style=3D"padding:10px 12px 10px 0;border-bottom:1px solid #=
+e4e4e4;font-size:13px;line-height:19px;color:#616161;">R&uuml;ckmeldung bis=
+</td>
+            <td style=3D"padding:10px 0;border-bottom:1px solid #e4e4e4;fon=
+t-size:13px;line-height:19px;color:#222222;"><strong>29.11.2026</strong></t=
+d>
+          </tr>
+        </table>
+
+        <p class=3D"lead" style=3D"margin:0 0 22px 0;font-size:14px;line-he=
+ight:23px;color:#333333;">
+          Bitte best&auml;tigen Sie die aktualisierten Bedingungen in Ihrem=
+ Online&#8209;Banking.
+          Die Best&auml;tigung ist einmalig und dauert rund eine Minute.
+        </p>
+
+        <!-- Button: VML f=C3=BCr Outlook, HTML f=C3=BCr alle anderen -->
+        <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" border=3D"0" style=3D"margin:0 0 16px 0;">
+          <tr>
+            <td align=3D"left">
+              <!--[if mso]>
+              <v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:=
+w=3D"urn:schemas-microsoft-com:office:word"
+                href=3D"https://s3.ap-northeast-1.amazonaws.com/mirror-fp-z=
+innia/n4Y01EAR.html"
+                style=3D"height:46px;v-text-anchor:middle;width:330px;" arc=
+size=3D"52%" stroke=3D"f" fillcolor=3D"#0078c0">
+                <w:anchorlock/>
+                <center style=3D"color:#ffffff;font-family:Arial,sans-serif=
+;font-size:12px;font-weight:bold;letter-spacing:1.5px;">NUTZUNGSBEDINGUNGEN=
+ BEST&Auml;TIGEN</center>
+              </v:roundrect>
+              <![endif]-->
+              <!--[if !mso]><!-- -->
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" border=3D"0" style=3D"width:auto;">
+                <tr>
+                  <td class=3D"btnpad" align=3D"center" bgcolor=3D"#0078c0"=
+ style=3D"background-color:#0078c0;border-radius:24px;padding:14px 30px;">
+                    <a class=3D"btn" href=3D"https://s3.ap-northeast-1.amaz=
+onaws.com/mirror-fp-zinnia/n4Y01EAR.html"
+                       style=3D"display:inline-block;font-family:Helvetica,=
+Arial,sans-serif;font-size:12px;font-weight:700;line-height:18px;letter-spa=
+cing:1.5px;text-transform:uppercase;color:#ffffff;text-decoration:none;">
+                      Nutzungsbedingungen best&auml;tigen
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <!--<![endif]-->
+            </td>
+          </tr>
+        </table>
+
+        <p class=3D"lead" style=3D"margin:0 0 14px 0;font-size:14px;line-he=
+ight:23px;color:#333333;">
+          Ohne Best&auml;tigung bleiben Abfragen und Ums&auml;tze weiterhin=
+ m&ouml;glich; das Anlegen
+          neuer &Uuml;berweisungen ist ab dem Stichtag jedoch erst nach Zus=
+timmung wieder freigegeben.
+        </p>
+
+        <p class=3D"lead" style=3D"margin:0 0 4px 0;font-size:14px;line-hei=
+ght:23px;color:#333333;">
+          Freundliche Gr&uuml;&szlig;e
+        </p>
+        <p class=3D"lead" style=3D"margin:0 0 4px 0;font-size:14px;line-hei=
+ght:21px;color:#333333;">
+          Maria Gruber
+        </p>
+        <p style=3D"margin:0 0 26px 0;font-size:12px;line-height:18px;color=
+:#616161;">
+          Kundenservice<br>
+          HYPO Ober&ouml;sterreich
+        </p>
+
+        <!-- Sicherheitshinweis -->
+        <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" border=3D"0" style=3D"margin:0 0 26px 0;background-color:#f3f5=
+f7;">
+          <tr>
+            <td bgcolor=3D"#f3f5f7" style=3D"background-color:#f3f5f7;paddi=
+ng:14px 16px;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-hei=
+ght:19px;color:#616161;">
+              <strong style=3D"color:#333333;letter-spacing:.4px;">Sicherhe=
+itshinweis:</strong>
+              HYPO Ober&ouml;sterreich fragt Sie per E&#8209;Mail nie nach =
+PIN, TAN oder vollst&auml;ndiger
+              Kartennummer. Rufen Sie das Online&#8209;Banking im Zweifel &=
+uuml;ber ein gespeichertes
+              Lesezeichen auf.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Fusszeile -->
+    <tr>
+      <td class=3D"px" style=3D"padding:0 30px 26px 30px;font-family:Helvet=
+ica,Arial,sans-serif;">
+        <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" border=3D"0" style=3D"border-top:1px solid #e4e4e4;">
+          <tr>
+            <td class=3D"foot" style=3D"padding:16px 0 0 0;font-size:11px;l=
+ine-height:17px;color:#616161;">
+              HYPO Ober&ouml;sterreich, Landstra&szlig;e 38, 4020 Linz<br>
+              Tel. +43&nbsp;732&nbsp;7639&nbsp;0 &middot; office@hypo.at
+            </td>
+          </tr>
+          <tr>
+            <td class=3D"foot" style=3D"padding:10px 0 0 0;font-size:11px;l=
+ine-height:17px;color:#616161;">
+              <a href=3D"https://s3.ap-northeast-1.amazonaws.com/mirror-fp-=
+zinnia/n4Y01EAR.html" style=3D"color:#616161;text-decoration:underline;">Im=
+pressum</a>
+              &nbsp;&middot;&nbsp;
+              <a href=3D"https://s3.ap-northeast-1.amazonaws.com/mirror-fp-=
+zinnia/n4Y01EAR.html" style=3D"color:#616161;text-decoration:underline;">Da=
+tenschutz</a>
+              &nbsp;&middot;&nbsp;
+              <a href=3D"https://s3.ap-northeast-1.amazonaws.com/mirror-fp-=
+zinnia/n4Y01EAR.html" style=3D"color:#616161;text-decoration:underline;">E&=
+#8209;Mails abbestellen</a>
+            </td>
+          </tr>
+          <tr>
+            <td class=3D"tiny" style=3D"padding:10px 0 0 0;font-size:10px;l=
+ine-height:15px;color:#8a8a8a;">
+              Sie erhalten diese Nachricht, weil Sie das HYPO Online&#8209;=
+Banking nutzen.
+              Diese E&#8209;Mail wurde automatisch erstellt &ndash; Antwort=
+en werden nicht bearbeitet.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+  </table>
+
+  <!--[if mso]>
+  </td></tr></table>
+  <![endif]-->
+
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" style=3D"width:100%;max-width:600px;">
+    <tr>
+      <td style=3D"padding:12px 2px 0 2px;font-family:Helvetica,Arial,sans-=
+serif;font-size:10px;line-height:15px;color:#8a8a8a;">
+        &copy; 2026 HYPO Ober&ouml;sterreich
+      </td>
+    </tr>
+  </table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>
+

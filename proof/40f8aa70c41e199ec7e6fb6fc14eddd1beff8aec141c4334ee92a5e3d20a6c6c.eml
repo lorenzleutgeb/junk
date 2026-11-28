@@ -1,0 +1,692 @@
+Return-Path: <info@bleuio.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id CFSCDe4qOWpq6QAAePqFYg
+	(envelope-from <info@bleuio.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 22 Jun 2026 14:30:38 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mout0.spacedump.se (2a01:298:0:1:5::25)
+	by mizu2.migadu.com with ESMTPS id adb190adc33c394f;
+	Mon, 22 Jun 2026 12:30:38 +0000
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=bleuio.com header.s=mail-0 header.b=nK+LdS2m;
+	spf=pass (mx13.migadu.com: domain of info@bleuio.com designates 2a01:298:0:1:5::25 as permitted sender) smtp.mailfrom=info@bleuio.com;
+	dmarc=pass (policy=none) header.from=bleuio.com
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: SE
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1782131438; a=rsa-sha256; cv=none;
+	b=gwZtypIVkZG+/ZPwgYD9A5GwCZDOLOAomzkbUdZxz7XlkLQo+IVvEuy7mI1xiYkvjTdEYv
+	xdKoVhHio606df6rzilX2fFBY83Lsv0i58le2zkFjRi61c9nP3j28a8aRp+kvJhXhNnIdN
+	tT9aGf0UphYjs38cSXFKstZcprbzQvA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1782131438;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=up1xYXF/fULlGj5/hHmGJsJl88B9kgyPEUek6rNAtNs=;
+	b=o7UiVZWuwxWfFb1o6lciZTS5yHGaS6+SWf59rRF22q4J5ULVGJMBK9HC+fIc8effC6nUvu
+	egHhziGv/0KPQr8pXuKVTOlHFmNNuNb5Qe1y+Z9eScV2aOg5KYmwPHQKlUKA5/zeqDX/s9
+	wbXOsMp9EIIM3jEG0/uVXOrAxe3lWj8=
+X-Spam-Score: 0.70
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=bleuio.com header.s=mail-0 header.b=nK+LdS2m;
+	spf=pass (mx13.migadu.com: domain of info@bleuio.com designates 2a01:298:0:1:5::25 as permitted sender) smtp.mailfrom=info@bleuio.com;
+	dmarc=pass (policy=none) header.from=bleuio.com
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 0.70
+Received: from mail.spacedump.se (mail2.spacedump.se [IPv6:2a01:298:0:1:4:0:0:25])
+	by mout0.spacedump.se (8.15.2/8.15.2/Debian-22+deb11u3) with ESMTPS id 65MCSqZD013020
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO)
+	for <lorenz@leutgeb.xyz>; Mon, 22 Jun 2026 14:28:52 +0200
+Received: from mail.spacedump.se (localhost [127.0.0.1])
+	by mail.spacedump.se (8.15.2/8.15.2/Debian-22) with ESMTP id 65MCUNse007942
+	for <lorenz@leutgeb.xyz>; Mon, 22 Jun 2026 14:30:23 +0200
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=bleuio.com; s=mail-0;
+	t=1782131423; bh=Eh8xhBeciBonOLK3hBA1PGO0pNx+fw1p9ApRu7HGRt4=;
+	h=Date:Subject:From:To:From;
+	b=nK+LdS2mYc0ga4NehOZMcwJST3iDHb+nLKkBW7cQuRHD6SqgBv57nKjFFIXksuPM1
+	 OIuX2UleywjXrz/kHsrlHrsq1jG5d7u0hTXvq0ZhMQ4KsLO5LfiBW2H06Chz6PXaLQ
+	 X4aNeDDJybA3mGoUxfx1T0ZSvVepPQoNj5MABMQlVccTkR3+BRgc/FofMGDwFdHSwj
+	 9GXieBiARUkQoAOFm8HiTSchP20jfN9W/UKgPKSs5mcrJFExqsrSG1oSECjm4TmB9g
+	 AmeGAeB9aZE1EyFXo1A6LGxi3qFVOp5k18qSdgluU3AwqzKeYEICO0iQ5DkUvFkkD1
+	 5HiqZvwDv1n0Q==
+Message-ID: <207fcc82e4f6640961a18f852c4e53c4@cms.smartsensordevices.com>
+Date: Mon, 22 Jun 2026 12:30:34 +0000
+Subject: Make Your Indoor Air Quality Data Public with BleuIO
+From: BleuIO <info@bleuio.com>
+To: lorenz@leutgeb.xyz
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-TUID: gbRMkOXKLdqn
+
+<style>img{-ms-interpolation-mode:bicubic;}
+table, td{mso-table-lspace:0pt;mso-table-rspace:0pt;}
+.mceStandardButton, .mceStandardButton td, .mceStandardButton td a{mso-hide=
+:all!important;}
+p, a, li, td, blockquote{mso-line-height-rule:exactly;}
+p, a, li, td, body, table, blockquote{-ms-text-size-adjust:100%;-webkit-tex=
+t-size-adjust:100%;}
+.mcnPreviewText{display:none!important;}
+.bodyCell{margin:0 auto;padding:0;width:100%;}
+.ExternalClass, .ExternalClass p, .ExternalClass td, .ExternalClass div, .E=
+xternalClass span, .ExternalClass font{line-height:100%;}
+.ReadMsgBody, .ExternalClass{width:100%;}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!impo=
+rtant;font-size:inherit!important;font-family:inherit!important;font-weight=
+:inherit!important;line-height:inherit!important;}
+body{height:100%;margin:0;padding:0;width:100%;background:#ffffff;}
+p{margin:0;padding:0;}
+table{border-collapse:collapse;}
+td, p, a{word-break:break-word;}
+h1, h2, h3, h4, h5, h6{display:block;margin:0;padding:0;}
+img, a img{border:0;height:auto;outline:none;text-decoration:none;}
+a[href^=3D"tel"], a[href^=3D"sms"]{color:inherit;cursor:default;text-decora=
+tion:none;}
+.mceColumn .mceButtonLink,
+            .mceColumn-1 .mceButtonLink,
+            .mceColumn-2 .mceButtonLink,
+            .mceColumn-3 .mceButtonLink,
+            .mceColumn-4 .mceButtonLink{min-width:30px;}
+div[contenteditable=3D"true"]{outline:0;}
+.mceImageBorder{display:inline-block;}
+.mceImageBorder img{border:0!important;}
+body, #bodyTable{background-color:rgb(250, 250, 250);}
+.mceText, .mcnTextContent, .mceLabel{font-family:Arial, Helvetica Neue, Hel=
+vetica, sans-serif;}
+.mceText, .mcnTextContent, .mceLabel{color:rgb(77, 77, 77);}
+.mceSpacing-20 label, .mceSpacing-20 input{margin-bottom:20px;}
+.mceSpacing-20 .mceInput + .mceErrorMessage{margin-top:-10px;}
+.mceSpacing-10 label, .mceSpacing-10 input{margin-bottom:10px;}
+.mceSpacing-10 .mceInput + .mceErrorMessage{margin-top:-5px;}
+.mceInput{background-color:transparent;border:2px solid rgb(208, 208, 208);=
+width:60%;color:rgb(77, 77, 77);display:block;}
+.mceInput[type=3D"radio"], .mceInput[type=3D"checkbox"]{float:left;margin-r=
+ight:12px;display:inline;width:auto!important;}
+.mceLabel > .mceInput{margin-bottom:0;margin-top:2px;}
+.mceLabel{display:block;}
+.mceText p, .mcnTextContent p{color:rgb(77, 77, 77);font-family:Arial, Helv=
+etica Neue, Helvetica, sans-serif;font-size:16px;font-weight:normal;line-he=
+ight:1.5;mso-line-height-alt:150%;text-align:left;letter-spacing:0;directio=
+n:ltr;margin:10px 0;padding:0;}
+.mceText a, .mcnTextContent a{color:rgb(53, 88, 105);font-style:normal;font=
+-weight:normal;text-decoration:underline;direction:ltr;}
+p.mcePastedContent, h1.mcePastedContent, h2.mcePastedContent, h3.mcePastedC=
+ontent, h4.mcePastedContent, #d22 p, #d22 h1, #d22 h2, #d22 h3, #d22 h4, #d=
+22 ul{text-align:left;}
+.mceSection2 .mceText p, .mceSection2 .mcnTextContent p{color:rgb(101, 101,=
+ 101);font-size:12px;line-height:1.5;mso-line-height-alt:150%;text-align:le=
+ft;}
+.mceSection2 .mceText a, .mceSection2 .mcnTextContent a, .mceSection27 .mce=
+Text a, .mceSection27 .mcnTextContent a{color:rgb(101, 101, 101);font-weigh=
+t:normal;text-decoration:underline;}
+.mceSection8 .mceText p, .mceSection8 .mcnTextContent p{color:rgb(32, 32, 3=
+2);font-size:16px;line-height:1.5;mso-line-height-alt:150%;text-align:left;=
+}
+.mceSection8 .mceText a, .mceSection8 .mcnTextContent a{color:rgb(0, 124, 1=
+37);font-weight:normal;text-decoration:none;}
+.mceSection27 .mceText p, .mceSection27 .mcnTextContent p{color:rgb(101, 10=
+1, 101);font-size:12px;line-height:1.5;mso-line-height-alt:150%;text-align:=
+center;}
+@media only screen and (max-width: 480px) {
+body, table, td, p, a, li, blockquote{-webkit-text-size-adjust:none!importa=
+nt;}
+body{width:100%!important;min-width:100%!important;}
+body.mobile-native{-webkit-user-select:none;user-select:none;transition:tra=
+nsform 0.2s ease-in;transform-origin:top center;}
+colgroup{display:none;}
+.mceLogo img, .mceImage img, .mceSocialFollowIcon img{height:auto!important=
+;}
+.mceWidthContainer{max-width:660px!important;}
+.mceColumn, .mceColumn-2{display:block!important;width:100%!important;}
+.mceColumn-forceSpan{display:table-cell!important;width:auto!important;}
+.mceColumn-forceSpan .mceButton a{min-width:0!important;}
+.mceReverseStack{display:table;width:100%;}
+.mceColumn-1{display:table-footer-group;width:100%!important;}
+.mceColumn-3{display:table-header-group;width:100%!important;}
+.mceColumn-4{display:table-caption;width:100%!important;}
+.mceKeepColumns .mceButtonLink{min-width:0;}
+.mceBlockContainer, .mceSpacing-24{padding-right:16px!important;padding-lef=
+t:16px!important;}
+.mceBlockContainerE2E{padding-right:0;padding-left:0;}
+.mceImage, .mceLogo{width:100%!important;height:auto!important;}
+.mceText img{max-width:100%!important;}
+.mceFooterSection .mceText, .mceFooterSection .mceText p{font-size:16px!imp=
+ortant;line-height:140%!important;}
+.mceText p{margin:0;font-size:16px!important;line-height:1.5!important;mso-=
+line-height-alt:150%;}
+.bodyCell{padding-left:16px!important;padding-right:16px!important;}
+.mceButtonContainer{width:fit-content!important;max-width:fit-content!impor=
+tant;}
+.mceButtonLink{padding:18px!important;font-size:16px!important;}
+.mceDividerContainer{width:100%!important;}
+#b3 .mceTextBlockContainer, #b9 .mceTextBlockContainer, #gutterContainerId-=
+12, #gutterContainerId-14, #gutterContainerId-19, #b31 .mceTextBlockContain=
+er{padding:7px 18px!important;}
+#gutterContainerId-3, #gutterContainerId-9, #b21, #gutterContainerId-22, #g=
+utterContainerId-31{padding:0!important;}
+#b6, #b10{padding:9px 18px!important;}
+#b6 table, #b10 table{margin-left:auto!important;margin-right:auto!importan=
+t;float:none!important;}
+#b11 table, #b20 table{float:none!important;margin:0 auto!important;}
+#b11, #b20{padding:0 18px 20px!important;}
+#b11 .mceButtonContainer, #b20 .mceButtonContainer{width:100%!important;max=
+-width:100%!important;}
+#b11 .mceButtonLink, #b20 .mceButtonLink{padding-top:15.75px!important;padd=
+ing-bottom:15.75px!important;font-size:16px!important;}
+#b12 .mceTextBlockContainer, #b14 .mceTextBlockContainer, #b19 .mceTextBloc=
+kContainer{padding:18px!important;}
+#b18 .mceDividerBlock, #b29 .mceDividerBlock{border-top-width:2px!important=
+;}
+#b18, #b22 .mceTextBlockContainer{padding:18px 0!important;}
+#b21 table{margin-right:auto!important;float:none!important;}
+#b29{padding:10px 0 25px!important;}
+}
+@media only screen and (max-width: 640px) {
+.mceClusterLayout td{padding:4px!important;}
+}</style><center>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" height=3D"100%" wid=
+th=3D"100%" id=3D"bodyTable" role=3D"presentation" style=3D"background-colo=
+r: rgb(250, 250, 250);">
+<tbody><tr>
+<td class=3D"bodyCell" align=3D"center" valign=3D"top">
+<table id=3D"root" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" role=3D"presentation"><tbody data-block-id=3D"5" class=3D"mceWrap=
+per"><tr><td style=3D"background-color:transparent" valign=3D"top" align=3D=
+"center" class=3D"mceSection5"><!--[if (gte mso 9)|(IE)]><table align=3D"ce=
+nter" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"600" style=
+=3D"width:600px;"><tr><td><![endif]--><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" width=3D"100%" style=3D"max-width:600px" role=3D"present=
+ation"><tbody><tr><td style=3D"padding-top:9px;background-color:#FFFFFF;bac=
+kground-position:center;background-repeat:no-repeat;background-size:cover" =
+valign=3D"top" class=3D"mceWrapperInner"><table align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"=
+ data-block-id=3D"7"><tbody><tr class=3D"mceRow"><td style=3D"background-po=
+sition:center;background-repeat:no-repeat;background-size:cover" valign=3D"=
+top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"=
+ role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;padding-bottom=
+:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId--12" data-block-id=
+=3D"-12" colspan=3D"12" width=3D"100%"><table border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td sty=
+le=3D"background-color:transparent;padding-top:9px;padding-bottom:9px;paddi=
+ng-right:18px;padding-left:18px;border:0;border-radius:0" valign=3D"top" cl=
+ass=3D"mceImageBlockContainer" align=3D"center" id=3D"b6"><div><!--[if !mso=
+]><!--></div><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"26.6%" style=3D"border-collapse:separate;margin:0;verti=
+cal-align:top;max-width:26.6%;width:26.6%;height:auto" role=3D"presentation=
+" data-testid=3D"image-6"><tbody><tr><td style=3D"border:0;border-radius:0;=
+margin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/fd4=
+c01930e5ac73f8d89e5a4f/images/333f2c6a-bada-f0fc-95de-6b7a8677547e.png" wid=
+th=3D"150.024" height=3D"auto" style=3D"display:block;max-width:100%;height=
+:auto;border-radius:0" class=3D"imageDropZone mceImage" data-block-id=3D"6"=
+></td></tr></tbody></table><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<span class=3D"mceImageBorder" style=3D"border:0;border-width:2px;vertical-=
+align:top;margin:0"><img role=3D"presentation" class=3D"imageDropZone mceIm=
+age" src=3D"https://mcusercontent.com/fd4c01930e5ac73f8d89e5a4f/images/333f=
+2c6a-bada-f0fc-95de-6b7a8677547e.png" alt=3D"" width=3D"150.024" height=3D"=
+auto" style=3D"display:block;max-width:150.024px;width:150.024px;height:aut=
+o"/></span>
+<![endif]-->
+</div></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody=
+></table></td></tr></tbody></table><!--[if (gte mso 9)|(IE)]></td></tr></ta=
+ble><![endif]--></td></tr></tbody><tbody data-block-id=3D"8" class=3D"mceWr=
+apper"><tr><td style=3D"background-color:transparent;border-bottom:2px soli=
+d #EAEAEA" valign=3D"top" align=3D"center" class=3D"mceSection8"><!--[if (g=
+te mso 9)|(IE)]><table align=3D"center" border=3D"0" cellspacing=3D"0" cell=
+padding=3D"0" width=3D"600" style=3D"width:600px;"><tr><td><![endif]--><tab=
+le border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D=
+"max-width:600px" role=3D"presentation"><tbody><tr><td style=3D"padding-bot=
+tom:9px;background-color:#ffffff;background-position:center;background-repe=
+at:no-repeat;background-size:cover" valign=3D"top" class=3D"mceWrapperInner=
+"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+width=3D"100%" role=3D"presentation" data-block-id=3D"26"><tbody><tr class=
+=3D"mceRow"><td style=3D"background-position:center;background-repeat:no-re=
+peat;background-size:cover" valign=3D"top"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><t=
+d style=3D"padding-top:0;padding-bottom:0" valign=3D"top" class=3D"mceColum=
+n" id=3D"mceColumnId--15" data-block-id=3D"-15" colspan=3D"12" width=3D"100=
+%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" r=
+ole=3D"presentation"><tbody><tr><td style=3D"padding-top:0;padding-bottom:0=
+;padding-right:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer=
+" id=3D"gutterContainerId-9"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" width=3D"100%" style=3D"border-collapse:separate" role=3D"present=
+ation"><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right=
+:0;padding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b9"><table=
+ width=3D"100%" style=3D"border:0;background-color:transparent;border-radiu=
+s:0;border-collapse:separate"><tbody><tr><td style=3D"padding-left:18px;pad=
+ding-right:18px;padding-top:7px;padding-bottom:7px" class=3D"mceTextBlockCo=
+ntainer"><div data-block-id=3D"9" class=3D"mceText" id=3D"d9" style=3D"widt=
+h:100%"><p>Dear BleuIO User,</p><p style=3D"line-height: 0; mso-line-height=
+-alt: 0%;"><br></p><p class=3D"mcePastedContent">We have published a new Bl=
+euIO example project: <strong>Send HibouAir Temperature and Humidity Data t=
+o openSenseMap Using BleuIO</strong>.</p><p class=3D"mcePastedContent">This=
+ tutorial shows how to collect temperature and humidity data from the Hibou=
+Air air quality monitor using BleuIO, then send the sensor readings to open=
+SenseMap for online visualization and monitoring.</p><p class=3D"mcePastedC=
+ontent last-child">It is a practical example for developers who want to pub=
+licly share air quality and environmental sensor data on an open IoT platfo=
+rm, making the readings accessible to others while building a simple cloud-=
+connected monitoring workflow.</p></div></td></tr></tbody></table></td></tr=
+></tbody></table></td></tr><tr><td style=3D"background-color:transparent;pa=
+dding-top:9px;padding-bottom:9px;padding-right:18px;padding-left:18px;borde=
+r:0;border-radius:0" valign=3D"top" class=3D"mceImageBlockContainer" align=
+=3D"center" id=3D"b10"><div><!--[if !mso]><!--></div><a href=3D"https://cms=
+.smartsensordevices.com/t/click/c96ab80b-4bcf-44bb-aec3-4a75a85dde0b/67" st=
+yle=3D"display:block" target=3D"_blank" data-block-id=3D"10"></a><table ali=
+gn=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100=
+%" style=3D"border-collapse:separate;margin:0;vertical-align:top;max-width:=
+100%;width:100%;height:auto" role=3D"presentation" data-testid=3D"image-10"=
+><tbody><tr><td style=3D"border:0;border-radius:0;margin:0" valign=3D"top">=
+<img alt=3D"" src=3D"https://www.bleuio.com/blog/wp-content/uploads/2026/06=
+/opensensemap.webp" width=3D"564" height=3D"auto" style=3D"display:block;ma=
+x-width:100%;height:auto;border-radius:0" class=3D"imageDropZone mceImage">=
+</td></tr></tbody></table><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.bleuio.com/blog/send-hibouair-temperature-and-humidi=
+ty-data-to-opensensemap-using-bleuio/"><span class=3D"mceImageBorder" style=
+=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img role=3D"pre=
+sentation" class=3D"imageDropZone mceImage" src=3D"https://www.bleuio.com/b=
+log/wp-content/uploads/2026/06/opensensemap.webp" alt=3D"" width=3D"564" he=
+ight=3D"auto" style=3D"display:block;max-width:564px;width:564px;height:aut=
+o"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:transparent;padding-top:0=
+;padding-bottom:20px;padding-right:18px;padding-left:18px;border:0;border-r=
+adius:0" valign=3D"top" class=3D"mceButtonBlockContainer" align=3D"center" =
+id=3D"b11"><div><!--[if !mso]><!--></div><table align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:56=
+0px" role=3D"presentation" data-block-id=3D"11" class=3D"mceButtonContainer=
+"><tbody><tr class=3D"mceStandardButton"><td style=3D"background-color:#194=
+b5e;border-radius:0;text-align:center" valign=3D"top" class=3D"mceButton"><=
+a href=3D"https://cms.smartsensordevices.com/t/click/c96ab80b-4bcf-44bb-aec=
+3-4a75a85dde0b/67" target=3D"_blank" class=3D"mceButtonLink" style=3D"backg=
+round-color:#194b5e;border-radius:0;border:1px none transparent;color:#FFFF=
+FF;display:block;font-family:Arial;font-size:16px;font-weight:bold;font-sty=
+le:normal;padding:15.75px 15.75px;text-decoration:none;text-align:center;di=
+rection:ltr;letter-spacing:0px" rel=3D"noreferrer" data-button-link-id=3D"1=
+1">Full tutorial &amp; source code</a></td></tr></tbody></table><div><!--<!=
+[endif]--></div><table align=3D"center" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" width=3D"100%" style=3D"max-width:560px" role=3D"presentation=
+" data-block-id=3D"11" class=3D"mceButtonContainer"><tbody><tr>
+<!--[if mso]>
+<td align=3D"center">
+<v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+xmlns:w=3D"urn:schemas-microsoft-com:office:word"
+href=3D"https://www.bleuio.com/blog/send-hibouair-temperature-and-humidity-=
+data-to-opensensemap-using-bleuio/" data-button-link-id=3D"11"
+style=3D"v-text-anchor:middle; width:560px; height:50px;"
+arcsize=3D"0%"
+strokecolor=3D"#194b5e"
+strokeweight=3D"1px"
+fillcolor=3D"#194b5e">
+<v:stroke dashstyle=3D"solid"/>
+<w:anchorlock />
+<center style=3D"
+color: #FFFFFF;
+display: block;
+font-family: Arial;
+font-size: 16;
+font-style: normal;
+font-weight: bold;
+letter-spacing: 0px;
+text-decoration: none;
+text-align: center;
+direction: ltr;"
+>
+Full tutorial &amp; source code
+</center>
+</v:roundrect>
+</td>
+<![endif]-->
+</tr></tbody></table></td></tr><tr><td valign=3D"top" class=3D"mceGutterCon=
+tainer" id=3D"gutterContainerId-17"><table border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" width=3D"100%" style=3D"border-collapse:separate" role=3D"=
+presentation"><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;paddin=
+g-right:0;padding-left:0;border:0;border-radius:0" valign=3D"top" class=3D"=
+mceLayoutContainer" id=3D"b17"><table align=3D"center" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" data-bloc=
+k-id=3D"17" id=3D"section_46cf9e63d01bcecd5e60c631e59e3012" class=3D"mceLay=
+out"><tbody><tr class=3D"mceRow"><td style=3D"background-position:center;ba=
+ckground-repeat:no-repeat;background-size:cover" valign=3D"top"><table bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"present=
+ation"><tbody><tr><td valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId-=
+-13" data-block-id=3D"-13" colspan=3D"12" width=3D"100%"><table border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation">=
+<tbody><tr><td style=3D"border:0;border-radius:0" valign=3D"top" align=3D"c=
+enter" id=3D"b-5"><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" width=3D"100%" role=3D"presentation" data-block-id=3D"-5"><=
+tbody><tr class=3D"mceRow"><td style=3D"background-position:center;backgrou=
+nd-repeat:no-repeat;background-size:cover" valign=3D"top"><table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"=
+><tbody><tr><td valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId--18" d=
+ata-block-id=3D"-18" colspan=3D"12" width=3D"100%"><table border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody=
+><tr><td style=3D"border:0;border-radius:0" valign=3D"top" id=3D"b16"><tabl=
+e align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" role=3D"presentation" data-block-id=3D"16"><tbody><tr class=3D"mc=
+eRow"><td style=3D"background-position:center;background-repeat:no-repeat;b=
+ackground-size:cover;padding-top:0px;padding-bottom:0px" valign=3D"top"><ta=
+ble border=3D"0" cellpadding=3D"0" cellspacing=3D"20" width=3D"100%" style=
+=3D"table-layout:fixed" role=3D"presentation"><colgroup><col span=3D"1" wid=
+th=3D"8.333333333333332%"><col span=3D"1" width=3D"8.333333333333332%"><col=
+ span=3D"1" width=3D"8.333333333333332%"><col span=3D"1" width=3D"8.3333333=
+33333332%"><col span=3D"1" width=3D"8.333333333333332%"><col span=3D"1" wid=
+th=3D"8.333333333333332%"><col span=3D"1" width=3D"8.333333333333332%"><col=
+ span=3D"1" width=3D"8.333333333333332%"><col span=3D"1" width=3D"8.3333333=
+33333332%"><col span=3D"1" width=3D"8.333333333333332%"><col span=3D"1" wid=
+th=3D"8.333333333333332%"><col span=3D"1" width=3D"8.333333333333332%"></co=
+lgroup><tbody><tr><td style=3D"padding-top:0;padding-bottom:0" valign=3D"to=
+p" class=3D"mceColumn" id=3D"mceColumnId-13" data-block-id=3D"13" colspan=
+=3D"6" width=3D"50%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding-top:=
+7px;padding-bottom:7px;padding-right:18px;padding-left:18px" valign=3D"top"=
+ class=3D"mceGutterContainer" id=3D"gutterContainerId-12"><table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-colla=
+pse:separate" role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;p=
+adding-bottom:0;padding-right:0;padding-left:0;border:0;border-radius:0" va=
+lign=3D"top" id=3D"b12"><table width=3D"100%" style=3D"border-width:1px;bor=
+der-style:solid;border-color:#f0f0f0;background-color:#ffffff;border-radius=
+:0;border-collapse:separate"><tbody><tr><td style=3D"padding-left:18px;padd=
+ing-right:18px;padding-top:18px;padding-bottom:18px" class=3D"mceTextBlockC=
+ontainer"><div data-block-id=3D"12" class=3D"mceText" id=3D"d12" style=3D"w=
+idth:100%"><p><span style=3D"font-size: 13px"><img src=3D"https://www.bleui=
+o.com/images/bleuio_ssd005_black.png" style=3D"font-size: 13px; width: 225p=
+x; height: 225px=09; margin: 0px; max-width: 100%;" width=3D"225" height=3D=
+"159"></span></p><p style=3D"text-align: center; margin: 0px;" class=3D"las=
+t-child"><a href=3D"https://cms.smartsensordevices.com/t/click/c96ab80b-4bc=
+f-44bb-aec3-4a75a85dde0b/68" target=3D"_blank"><strong><span style=3D"color=
+:rgb(0, 0, 0);"><span style=3D"font-size: 14px"><span style=3D"font-weight:=
+normal;">BleuIO</span></span></span></strong></a></p></div></td></tr></tbod=
+y></table></td></tr></tbody></table></td></tr></tbody></table></td><td styl=
+e=3D"padding-top:0;padding-bottom:0" valign=3D"top" class=3D"mceColumn" id=
+=3D"mceColumnId-15" data-block-id=3D"15" colspan=3D"6" width=3D"50%"><table=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"pr=
+esentation"><tbody><tr><td style=3D"padding-top:7px;padding-bottom:7px;padd=
+ing-right:18px;padding-left:18px" valign=3D"top" class=3D"mceGutterContaine=
+r" id=3D"gutterContainerId-14"><table border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%" style=3D"border-collapse:separate" role=3D"prese=
+ntation"><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-rig=
+ht:0;padding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b14"><ta=
+ble width=3D"100%" style=3D"border-width:1px;border-style:solid;border-colo=
+r:#f0f0f0;background-color:#ffffff;border-radius:0;border-collapse:separate=
+"><tbody><tr><td style=3D"padding-left:18px;padding-right:18px;padding-top:=
+18px;padding-bottom:18px" class=3D"mceTextBlockContainer"><div data-block-i=
+d=3D"14" class=3D"mceText" id=3D"d14" style=3D"width:100%"><p><span style=
+=3D"font-size: 13px"><img src=3D"https://mcusercontent.com/fd4c01930e5ac73f=
+8d89e5a4f/images/b6e75d54-31d9-7007-ea44-04817ee05896.jpg" style=3D"border:=
+ 0px; font-size: 13px; width: 225px; height: 225px; margin: 0px; max-width:=
+ 100%;" width=3D"225" height=3D"225"></span></p><p style=3D"text-align: cen=
+ter; margin: 0px;" class=3D"last-child"><a href=3D"https://cms.smartsensord=
+evices.com/t/click/c96ab80b-4bcf-44bb-aec3-4a75a85dde0b/69" target=3D"_blan=
+k"><strong><span style=3D"color:rgb(0, 0, 0);"><span style=3D"font-size: 14=
+px"><span style=3D"font-weight:normal;">BleuIO Pro</span></span></span></st=
+rong></a></p></div></td></tr></tbody></table></td></tr></tbody></table></td=
+></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table><=
+/td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></tabl=
+e></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr><tr><td style=3D"background-color:=
+transparent;padding-top:18px;padding-bottom:18px;padding-right:0;padding-le=
+ft:0;border:0;border-radius:0" valign=3D"top" class=3D"mceDividerBlockConta=
+iner" id=3D"b18"><table align=3D"center" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" width=3D"100%" style=3D"background-color:transparent;width:1=
+00%" role=3D"presentation" class=3D"mceDividerContainer" data-block-id=3D"1=
+8"><tbody><tr><td style=3D"min-width:100%;border-top-width:2px;border-top-s=
+tyle:solid;border-top-color:#EAEAEA;line-height:0;font-size:0" valign=3D"to=
+p" class=3D"mceDividerBlock">&nbsp;</td></tr></tbody></table></td></tr><tr>=
+<td style=3D"padding-top:7px;padding-bottom:7px;padding-right:18px;padding-=
+left:18px" valign=3D"top" class=3D"mceGutterContainer" id=3D"gutterContaine=
+rId-19"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"10=
+0%" style=3D"border-collapse:separate" role=3D"presentation"><tbody><tr><td=
+ style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-left:0;bor=
+der:0;border-radius:0" valign=3D"top" id=3D"b19"><table width=3D"100%" styl=
+e=3D"border:0;background-color:#eeeeee;border-radius:0;border-collapse:sepa=
+rate"><tbody><tr><td style=3D"padding-left:18px;padding-right:18px;padding-=
+top:18px;padding-bottom:18px" class=3D"mceTextBlockContainer"><div data-blo=
+ck-id=3D"19" class=3D"mceText" id=3D"d19" style=3D"width:100%"><p style=3D"=
+text-align: left; margin: 0px;"><strong><span style=3D"color:rgb(0, 0, 0);"=
+><span style=3D"font-size: 18px"><span><span style=3D"font-weight:normal;">=
+What is BleuIO?</span></span></span></span></strong><span style=3D"color:rg=
+b(0, 0, 0);"><span><span style=3D"font-weight:normal;"><br>The BleuIO is Bl=
+uetooth&nbsp;low energy usb dongle that can be used to create BLE applicati=
+ons in the fastest and easiest way.&nbsp;</span></span></span></p><p><img s=
+rc=3D"https://mcusercontent.com/ae4814d229b99ae0588796bf4/images/6f80728b-a=
+2d7-492f-ba66-6199d0829937.png" style=3D"border: 0px; float: right; width: =
+280px; height: 231px; margin: 0px; max-width: 100%;" width=3D"280" height=
+=3D"231"></p><p style=3D"text-align: left; margin: 0px;" class=3D"last-chil=
+d"><span style=3D"color:rgb(0, 0, 0);"><span style=3D"font-size: 14px"><spa=
+n><span style=3D"font-weight:normal;"><br>The BleuIO is a fully integrated =
+solution, providing MCU and Bluetooth&reg; radio in one chip, based on Rene=
+sas Semiconductor latest Bluetooth chip. The FLASH based device permits fie=
+ld or boot upgradable, while application is stored on FLASH memory. Custom =
+settings can also be stored on FLASH memory .<br><br></span></span></span><=
+/span><strong><span style=3D"color:rgb(0, 0, 0);"><span style=3D"font-size:=
+ 14px"><span><span style=3D"font-weight:normal;">It supports Windows 10, Li=
+nux and macOS.</span></span></span></span></strong></p></div></td></tr></tb=
+ody></table></td></tr></tbody></table></td></tr><tr><td style=3D"background=
+-color:transparent;padding-top:0;padding-bottom:20px;padding-right:18px;pad=
+ding-left:18px;border:0;border-radius:0" valign=3D"top" class=3D"mceButtonB=
+lockContainer" align=3D"center" id=3D"b20"><div><!--[if !mso]><!--></div><t=
+able align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"max-width:560px" role=3D"presentation" data-block-id=3D=
+"20" class=3D"mceButtonContainer"><tbody><tr class=3D"mceStandardButton"><t=
+d style=3D"background-color:#0d4c8d;border-radius:0;text-align:center" vali=
+gn=3D"top" class=3D"mceButton"><a href=3D"https://cms.smartsensordevices.co=
+m/t/click/c96ab80b-4bcf-44bb-aec3-4a75a85dde0b/70" target=3D"_blank" class=
+=3D"mceButtonLink" style=3D"background-color:#0d4c8d;border-radius:0;border=
+:1px none transparent;color:#FFFFFF;display:block;font-family:Arial;font-si=
+ze:16px;font-weight:bold;font-style:normal;padding:15.75px 15.75px;text-dec=
+oration:none;text-align:center;direction:ltr;letter-spacing:0px" rel=3D"nor=
+eferrer" data-button-link-id=3D"20">Get it now</a></td></tr></tbody></table=
+><div><!--<![endif]--></div><table align=3D"center" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:560px" role=3D"=
+presentation" data-block-id=3D"20" class=3D"mceButtonContainer"><tbody><tr>
+<!--[if mso]>
+<td align=3D"center">
+<v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+xmlns:w=3D"urn:schemas-microsoft-com:office:word"
+href=3D"https://www.bleuio.com/" data-button-link-id=3D"20"
+style=3D"v-text-anchor:middle; width:560px; height:50px;"
+arcsize=3D"0%"
+strokecolor=3D"#0d4c8d"
+strokeweight=3D"1px"
+fillcolor=3D"#0d4c8d">
+<v:stroke dashstyle=3D"solid"/>
+<w:anchorlock />
+<center style=3D"
+color: #FFFFFF;
+display: block;
+font-family: Arial;
+font-size: 16;
+font-style: normal;
+font-weight: bold;
+letter-spacing: 0px;
+text-decoration: none;
+text-align: center;
+direction: ltr;"
+>
+Get it now
+</center>
+</v:roundrect>
+</td>
+<![endif]-->
+</tr></tbody></table></td></tr><tr><td style=3D"padding-top:9px;padding-bot=
+tom:9px;padding-right:18px;padding-left:18px" valign=3D"top" class=3D"mceGu=
+tterContainer" id=3D"gutterContainerId-25"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-collapse:separate" =
+role=3D"presentation"><tbody><tr><td style=3D"background-color:#404040;padd=
+ing-top:0;padding-bottom:0;padding-right:0;padding-left:0;border:0;border-r=
+adius:0" valign=3D"top" class=3D"mceLayoutContainer" id=3D"b25"><table alig=
+n=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%=
+" role=3D"presentation" data-block-id=3D"25" id=3D"section_72749479f37ccdf8=
+0f5af35c4e131217" class=3D"mceLayout"><tbody><tr class=3D"mceRow"><td style=
+=3D"background-position:center;background-repeat:no-repeat;background-size:=
+cover" valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"100%" role=3D"presentation"><tbody><tr><td valign=3D"top" class=
+=3D"mceColumn" id=3D"mceColumnId--14" data-block-id=3D"-14" colspan=3D"12" =
+width=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"border:0;border-ra=
+dius:0" valign=3D"top" align=3D"center" id=3D"b-7"><table align=3D"center" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"pre=
+sentation" data-block-id=3D"-7"><tbody><tr class=3D"mceRow"><td style=3D"ba=
+ckground-position:center;background-repeat:no-repeat;background-size:cover"=
+ valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wid=
+th=3D"100%" role=3D"presentation"><tbody><tr><td valign=3D"top" class=3D"mc=
+eColumn" id=3D"mceColumnId--19" data-block-id=3D"-19" colspan=3D"12" width=
+=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"=
+100%" role=3D"presentation"><tbody><tr><td style=3D"border:0;border-radius:=
+0" valign=3D"top" id=3D"b24"><table align=3D"center" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" data-block-=
+id=3D"24"><tbody><tr class=3D"mceRow"><td style=3D"background-position:cent=
+er;background-repeat:no-repeat;background-size:cover" valign=3D"top"><table=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"20" width=3D"100%" role=3D"p=
+resentation"><tbody><tr><td style=3D"padding-top:0;padding-bottom:0" valign=
+=3D"top" class=3D"mceColumn" id=3D"mceColumnId-23" data-block-id=3D"23" col=
+span=3D"12" width=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"paddin=
+g-top:0;padding-bottom:0;padding-right:0;padding-left:0;border:0;border-rad=
+ius:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"left" id=3D=
+"b21"><div><!--[if !mso]><!--></div><a href=3D"https://cms.smartsensordevic=
+es.com/t/click/c96ab80b-4bcf-44bb-aec3-4a75a85dde0b/71" style=3D"display:bl=
+ock" target=3D"_blank" data-block-id=3D"21"></a><table align=3D"left" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-=
+collapse:separate;margin:0;vertical-align:top;max-width:100%;width:100%;hei=
+ght:auto" role=3D"presentation" data-testid=3D"image-21"><tbody><tr><td sty=
+le=3D"border:0;border-radius:0;margin:0" valign=3D"top"><img alt=3D"" src=
+=3D"https://mcusercontent.com/fd4c01930e5ac73f8d89e5a4f/video_thumbnails_ne=
+w/14be14eea6368ad6d264799def438051.png" width=3D"660" height=3D"auto" style=
+=3D"display:block;max-width:100%;height:auto;border-radius:0" class=3D"imag=
+eDropZone mceImage"></td></tr></tbody></table><div><!--<![endif]--></div><d=
+iv>
+<!--[if mso]>
+<a href=3D"https://www.youtube.com/watch?v=3DXrnmjJisQno"><span class=3D"mc=
+eImageBorder" style=3D"border:0;vertical-align:top;margin:0"><img role=3D"p=
+resentation" class=3D"imageDropZone mceImage" src=3D"https://mcusercontent.=
+com/fd4c01930e5ac73f8d89e5a4f/video_thumbnails_new/14be14eea6368ad6d264799d=
+ef438051.png" alt=3D"" width=3D"660" height=3D"auto" style=3D"display:block=
+;max-width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-rig=
+ht:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gutt=
+erContainerId-22"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" w=
+idth=3D"100%" style=3D"border-collapse:separate" role=3D"presentation"><tbo=
+dy><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-=
+left:0;border:0;border-radius:0" valign=3D"top" id=3D"b22"><table width=3D"=
+100%" style=3D"border:0;background-color:transparent;border-radius:0;border=
+-collapse:separate"><tbody><tr><td style=3D"padding-left:0;padding-right:0;=
+padding-top:18px;padding-bottom:18px" class=3D"mceTextBlockContainer"><div =
+data-block-id=3D"22" class=3D"mceText" id=3D"d22" style=3D"width:100%"><p c=
+lass=3D"last-child"><br></p></div></td></tr></tbody></table></td></tr></tbo=
+dy></table></td></tr></tbody></table></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr=
+></tbody></table></td></tr></tbody></table></td></tr></tbody></table></td><=
+/tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></t=
+d></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table>=
+<!--[if (gte mso 9)|(IE)]></td></tr></table><![endif]--></td></tr></tbody><=
+tbody data-block-id=3D"27" class=3D"mceWrapper"><tr><td style=3D"background=
+-color:transparent;padding-bottom:10px" valign=3D"top" align=3D"center" cla=
+ss=3D"mceSection27"><!--[if (gte mso 9)|(IE)]><table align=3D"center" borde=
+r=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"600" style=3D"width:60=
+0px;"><tr><td><![endif]--><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"100%" style=3D"max-width:600px" role=3D"presentation"><tbod=
+y><tr><td style=3D"padding-top:9px;padding-bottom:9px;background-color:#FAF=
+AFA;background-position:center;background-repeat:no-repeat;background-size:=
+cover" valign=3D"top" class=3D"mceWrapperInner"><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presen=
+tation" data-block-id=3D"34"><tbody><tr class=3D"mceRow"><td style=3D"backg=
+round-position:center;background-repeat:no-repeat;background-size:cover" va=
+lign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;paddi=
+ng-bottom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId--16" data=
+-block-id=3D"-16" colspan=3D"12" width=3D"100%"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><t=
+r><td style=3D"padding-top:21px;padding-bottom:15px;padding-right:0;padding=
+-left:0;border:0;border-radius:0" valign=3D"top" class=3D"mceLayoutContaine=
+r" id=3D"b28"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%" role=3D"presentation" data-block-id=3D"28"><tbod=
+y><tr class=3D"mceRow"><td style=3D"background-position:center;background-r=
+epeat:no-repeat;background-size:cover" valign=3D"top"><table border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"20" width=3D"100%" role=3D"presentation"><t=
+body><tr><td valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId--10" data=
+-block-id=3D"-10" colspan=3D"12" width=3D"100%"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><t=
+r><td style=3D"border:0;border-radius:0" valign=3D"top" class=3D"mceSocialF=
+ollowBlockContainer" id=3D"b-9"><table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" role=3D"presentation" class=3D"mceSocialFollo=
+wBlock" data-block-id=3D"-9"><tbody><tr><td valign=3D"middle" align=3D"cent=
+er"><!--[if mso]><table align=3D"left" border=3D"0" cellspacing=3D "0" cell=
+padding=3D"0"><tr><![endif]--><!--[if mso]><td align=3D"center" valign=3D"t=
+op"><![endif]--><table align=3D"left" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" style=3D"display:inline;float:left" role=3D"presentation"><tbod=
+y><tr><td style=3D"padding-top:3px;padding-bottom:3px;padding-left:14px;pad=
+ding-right:14px" valign=3D"top" class=3D"mceSocialFollowIcon" align=3D"cent=
+er" width=3D"24"><a href=3D"https://www.linkedin.com/company/bleuio" target=
+=3D"_blank" rel=3D"noreferrer"><img class=3D"mceSocialFollowImage" width=3D=
+"24" height=3D"24" alt=3D"LinkedIn icon" src=3D"https://cdn-images.mailchim=
+p.com/icons/social-block-v2/color-linkedin-48.png"></a></td></tr></tbody></=
+table><!--[if mso]></td><![endif]--><!--[if mso]><td align=3D"center" valig=
+n=3D"top"><![endif]--><table align=3D"left" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" style=3D"display:inline;float:left" role=3D"presentation"=
+><tbody><tr><td style=3D"padding-top:3px;padding-bottom:3px;padding-left:14=
+px;padding-right:14px" valign=3D"top" class=3D"mceSocialFollowIcon" align=
+=3D"center" width=3D"24"><a href=3D"https://www.facebook.com/bleuio" target=
+=3D"_blank" rel=3D"noreferrer"><img class=3D"mceSocialFollowImage" width=3D=
+"24" height=3D"24" alt=3D"Facebook icon" src=3D"https://cdn-images.mailchim=
+p.com/icons/social-block-v2/color-facebook-48.png"></a></td></tr></tbody></=
+table><!--[if mso]></td><![endif]--><!--[if mso]><td align=3D"center" valig=
+n=3D"top"><![endif]--><table align=3D"left" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" style=3D"display:inline;float:left" role=3D"presentation"=
+><tbody><tr><td style=3D"padding-top:3px;padding-bottom:3px;padding-left:14=
+px;padding-right:14px" valign=3D"top" class=3D"mceSocialFollowIcon" align=
+=3D"center" width=3D"24"><a href=3D"https://www.bleuio.com/" target=3D"_bla=
+nk" rel=3D"noreferrer"><img class=3D"mceSocialFollowImage" width=3D"24" hei=
+ght=3D"24" alt=3D"Website icon" src=3D"https://cdn-images.mailchimp.com/ico=
+ns/social-block-v2/color-link-48.png"></a></td></tr></tbody></table><!--[if=
+ mso]></td><![endif]--><!--[if mso]></tr></table><![endif]--></td></tr></tb=
+ody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr><=
+/tbody></table></td></tr><tr><td style=3D"background-color:transparent;padd=
+ing-top:10px;padding-bottom:25px;padding-right:0;padding-left:0;border:0;bo=
+rder-radius:0" valign=3D"top" class=3D"mceDividerBlockContainer" id=3D"b29"=
+><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" w=
+idth=3D"100%" style=3D"background-color:transparent;width:100%" role=3D"pre=
+sentation" class=3D"mceDividerContainer" data-block-id=3D"29"><tbody><tr><t=
+d style=3D"min-width:100%;border-top-width:2px;border-top-style:solid;borde=
+r-top-color:#EEE;line-height:0;font-size:0" valign=3D"top" class=3D"mceDivi=
+derBlock">&nbsp;</td></tr></tbody></table></td></tr></tbody></table></td></=
+tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table><!--=
+[if (gte mso 9)|(IE)]></td></tr></table><![endif]--><table align=3D"center"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"m=
+cnTextContentContainer">
+    <tbody>
+        <tr>
+            <td class=3D"mcnTextContent" style=3D"
+                    padding-top: 0;
+                    padding-left: 18px;
+                    padding-bottom: 9px;
+                    padding-right: 18px;
+                    text-align: center;
+                ">
+                <span style=3D"font-size: 14px"><a href=3D"https://calendly=
+.com/axelhammar" target=3D"_blank"><strong>Book a meeting</strong></a></spa=
+n>
+                <br>
+                <a href=3D"https://cms.smartsensordevices.com/admin/emails/=
+unsubscribe/lorenz@leutgeb.xyz">Unsubscribe</a>
+                |
+                <a href=3D"https://smartsensordevices.com/newsletter/newsle=
+tter.php?id=3D100">View Online</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</td></tr></tbody></table>
+</td>
+</tr>
+</tbody></table>
+</center>
+<img src=3D"https://cms.smartsensordevices.com/t/open/c96ab80b-=
+4bcf-44bb-aec3-4a75a85dde0b" width=3D"1" height=3D"1" style=3D"display:none=
+;" alt=3D"">

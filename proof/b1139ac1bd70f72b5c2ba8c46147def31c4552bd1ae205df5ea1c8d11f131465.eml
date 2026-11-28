@@ -1,0 +1,171 @@
+Return-Path: <mona@offtechlive.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id WARNGhzi52m5KgEAePqFYg
+	(envelope-from <mona@offtechlive.com>)
+	for <lorenz.leutgeb@falsum.org>; Tue, 21 Apr 2026 22:46:20 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=offtechlive-com.20251104.gappssmtp.com header.s=20251104 header.b=YmJtH2SP;
+	spf=pass (aspmx1.migadu.com: domain of mona@offtechlive.com designates 2607:f8b0:4864:20::632 as permitted sender) smtp.mailfrom=mona@offtechlive.com;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1776804380; a=rsa-sha256; cv=none;
+	b=InBP7DGmncclzN4qTTL8EMXSTU7qKKzdNRniFB6xC/E84psfEQ8kzVaPDZSqWGg2kXBAug
+	BE0xdwV76Zm8Ta74UoflkvNe+6c8f3qbsD8CFDVE9n91tdHlO5G0V64vYQQYrk7g2DlDiH
+	t70YUaGd6oWEoh/GaygVtNtiVsYkFgA=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=offtechlive-com.20251104.gappssmtp.com header.s=20251104 header.b=YmJtH2SP;
+	spf=pass (aspmx1.migadu.com: domain of mona@offtechlive.com designates 2607:f8b0:4864:20::632 as permitted sender) smtp.mailfrom=mona@offtechlive.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1776804380;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=//sdCwKZe8/VX+w/Hx15VYlsUD+vlycuIEjqKKNdFqo=;
+	b=AyfPJRiNMKPkkR7kzZ6eDyN+bMER1QqwGlx+wVcvKA/g7qg7U6/SvE7vU0gzLEXyaw7S9W
+	LqSjij0hi7afPzPnGdiPJXlCxUbc5UIFHi4cBv3Srlmhbm7R/+qIwsl8b2V6jcIg6IX60p
+	NBzhVvUVKUFY6+VQGe960vUn/Oizjqc=
+Received: from mail-pl1-x632.google.com (mail-pl1-x632.google.com [IPv6:2607:f8b0:4864:20::632])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id D1DA695C13
+	for <lorenz.leutgeb@falsum.org>; Tue, 21 Apr 2026 20:46:09 +0000 (UTC)
+Received: by mail-pl1-x632.google.com with SMTP id d9443c01a7336-2b24fdac394so45091995ad.3
+        for <lorenz.leutgeb@falsum.org>; Tue, 21 Apr 2026 13:46:09 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=offtechlive-com.20251104.gappssmtp.com; s=20251104; t=1776804351; x=1777409151; darn=falsum.org;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=//sdCwKZe8/VX+w/Hx15VYlsUD+vlycuIEjqKKNdFqo=;
+        b=YmJtH2SPjKAFTnUmUUrqhqD0H7aMfWJluSzVTJsVYKN5oN6Q6Qay2dLsezwPEI4DDT
+         1EQHH+9XiRIagz4sBvMEPZ92qh1NVLsC+zMMxZgZFF2GwBWacmf6qeisqQcS4aXPxZzp
+         DyAZZ7mLkNKshKkhebK9VgcK8ame7Swy3VnML4vyq5/IaoS+/b1fGstujh2Iu73muV9O
+         I4m3azSidi9eYKioT7EzT831+ExgYAoNNpqLmX4gGIjR1wZG7IeG67h3qZ0JTImFm8bU
+         y/vFwREwt9Ggn1KIJ35NgQaETvUy5chygdz8VfTanx8GfzG0EAQeNPNP+Fw0PlLSZDGL
+         DrYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1776804351; x=1777409151;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=//sdCwKZe8/VX+w/Hx15VYlsUD+vlycuIEjqKKNdFqo=;
+        b=LS7s+OHRU631kksPVNy5bvlRtbHtl9BGJsounsI2NQgiSzqxAZpOj3Llj5FoZTn17T
+         zkw6vMr7sJ01N7DZnTMW/VoopZwiZ3MevEe4I0hxwi1iB8K9SopI11SNd1Sgb3+0VkXa
+         /3QQ1D6T9bA3ojo5Op6PbjZ2m0AJnDQpb5HtRb18A2v1irk4fd4s/ehrE2mHJi4g/Rol
+         VUhMjDiEZShXHgez1igMn/RuDuLe3EZj3RkUFcE5aKA8GYul85IJHV2fsH9uAjqGsHBY
+         n6CfZoRLk9dXyudFiNxGHkMECVx+SnAZVuAz5DboYdycT28yJGRCQq2iwf6nmDsA0OIX
+         aknA==
+X-Gm-Message-State: AOJu0YzJcSbNesHDYb0j0p5WRuX/woF0pSdjm0JSpAXc9pko57yRA04f
+	+jincmOF5Bj2keKtg1HJtGQzCzM0uODPDv45jmF4X8BmGWS3UbyXhH/JGAaqDkiOa6Jx2ZdLMlR
+	gyMocjto=
+X-Gm-Gg: AeBDietaiu8s4xCmUo3vASS57bGzBIDyplSW0PsxuRU2WsG2DmkVWHDC180cHWqgZAt
+	rrarEWvOkdM+TNuJcu0qFrCvLg1fWvhOW6iS2NoZUxQM5rcSsfaIxhp9xveJs/zeUbMMWgUPcRI
+	oFSJEPHwcmqMfh5UfrKwsneROYNTLkITT15vi1wjNK9vcdoL4JPAT0zGZaQQwYyeOs/K89Juwcz
+	Bi3dx5jsmak8EvxUSJ58+15sjGH9Shlc1eE3lurRHF5ZaWSNbF1sdTE+Wq6plIwUGoQp3gu+6bH
+	9GBDzvTvjMDVD6yzL84JyNPIrjnyr7Cqdg047d73pJX2wRlemZcK3yEVrOiZyWWl38BGXQOTKCe
+	ubq1HXHpBO+AhsUWF5pl6IVJrWXRzZfWc1W17nNdYovAYj0+25/dbqOk8ngxMEH2/OIA4Funf3s
+	ncSabF6NvautIdznRuYwLmUDfLNXzOSiVGrNoPGjcUIeNuSb6A4LmFOwVNHrs=
+X-Received: by 2002:a17:903:380b:b0:2b7:8787:f492 with SMTP id d9443c01a7336-2b78787f62emr48640665ad.38.1776804350428;
+        Tue, 21 Apr 2026 13:45:50 -0700 (PDT)
+Received: from DESKTOPO7UHN3S ([2409:40e3:4002:eb5f:e9bd:6bd5:8501:c59a])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2b5faa2df0asm143781155ad.26.2026.04.21.13.45.48
+        for <lorenz.leutgeb@falsum.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 21 Apr 2026 13:45:49 -0700 (PDT)
+From: "Mona" <mona@offtechlive.com>
+To: <lorenz.leutgeb@falsum.org>
+Subject: App?
+Date: Wed, 22 Apr 2026 01:59:06 +0530
+Message-ID: <8dd601dcd1cf$d559cd60$800d6820$@offtechlive.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_8DD7_01DCD1FD.EF120960"
+X-Mailer: Microsoft Outlook 14.0
+Thread-Index: AdzRxtLFpK/n6h6aSsyW5MAV2YIFnw==
+Content-Language: en-gb
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 9.61
+X-Spam-Score: 9.61
+X-Migadu-Queue-Id: D1DA695C13
+X-TUID: uTxgO9XwpqR3
+
+This is a multipart message in MIME format.
+
+------=_NextPart_000_8DD7_01DCD1FD.EF120960
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Hi,
+ 
+Sorry for disturbing you,
+ 
+Do you want to develop a mobile app for your business?
+ 
+If you are interested, I can send you our Packages with the best offer.
+ 
+Regards,
+Mona,
+
+
+------=_NextPart_000_8DD7_01DCD1FD.EF120960
+Content-Type: text/html;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><META =
+HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Dus-ascii"><meta name=3DGenerator content=3D"Microsoft Word 14 =
+(filtered medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DEN-GB><div =
+class=3DWordSection1><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Cambria","serif"'>Hi,<br>&nbsp;<br=
+>Sorry for disturbing you,<br>&nbsp;<br>Do you want to develop a mobile =
+app for your business?<br>&nbsp;<br>If you are interested, I can send =
+you our Packages with the best =
+offer.<br>&nbsp;<br>Regards,<br>Mona,</span><span =
+style=3D'font-family:"Cambria","serif"'><o:p></o:p></span></p></div></bod=
+y></html>
+------=_NextPart_000_8DD7_01DCD1FD.EF120960--
+

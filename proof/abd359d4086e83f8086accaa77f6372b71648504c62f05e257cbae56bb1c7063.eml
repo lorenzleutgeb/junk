@@ -1,0 +1,499 @@
+Return-Path: <bounces+2824685-6377-lorenz=leutgeb.xyz@sendgrid.ridemajestic.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id MLMvLipjw2nrkwAAePqFYg
+	(envelope-from <bounces+2824685-6377-lorenz=leutgeb.xyz@sendgrid.ridemajestic.com>)
+	for <lorenz@leutgeb.xyz>; Wed, 25 Mar 2026 05:23:06 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=ridemajestic.com header.s=s1 header.b=dW1mZ0XE;
+	spf=pass (aspmx1.migadu.com: domain of "bounces+2824685-6377-lorenz=leutgeb.xyz@sendgrid.ridemajestic.com" designates 159.183.67.240 as permitted sender) smtp.mailfrom="bounces+2824685-6377-lorenz=leutgeb.xyz@sendgrid.ridemajestic.com";
+	dmarc=pass (policy=none) header.from=ridemajestic.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1774412586; a=rsa-sha256; cv=none;
+	b=MYOZ2oQCBU/B8eq5iAsQAcXsbV/PQJjPeXOoNHavKyJ3FuGg6u0Fhya8/lNmLYGno6IpJ1
+	D+abNqDI6UsrNI8yZfBtZinrt1R8fCnsGmOcTldXv2jis5oH0x2jzS0uOQIGKxAnwkf1s5
+	wtfUO6vr12j1e1WFcgX7zEiWAFM04mw=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=ridemajestic.com header.s=s1 header.b=dW1mZ0XE;
+	spf=pass (aspmx1.migadu.com: domain of "bounces+2824685-6377-lorenz=leutgeb.xyz@sendgrid.ridemajestic.com" designates 159.183.67.240 as permitted sender) smtp.mailfrom="bounces+2824685-6377-lorenz=leutgeb.xyz@sendgrid.ridemajestic.com";
+	dmarc=pass (policy=none) header.from=ridemajestic.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1774412586;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=hehrooMUMbOttqwWKVB/Kd14RCWcddCSXVbtM3QBQE0=;
+	b=JuuXkAQvEfcHG1aVfHMr9UbnIw/YBG5IadGjWJmKYXYd6BYZr6scFUaej7FiNg28mwQCvK
+	8ERq5UaAYXM4dIkrBYgML68WReAHzoMILvfqeGEoKcelvPslUfY91oLJoDSvTZjabFpizU
+	gwebP5wptuQny5TDeEWL21RVLG2bZZo=
+Received: from o1.ptr1626.modryandel.cz (o1.ptr1626.modryandel.cz [159.183.67.240])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id C06AB9D776
+	for <lorenz@leutgeb.xyz>; Wed, 25 Mar 2026 04:23:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ridemajestic.com;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	to:cc:content-type:date:from:subject:to;
+	s=s1; t=1774412583; bh=hehrooMUMbOttqwWKVB/Kd14RCWcddCSXVbtM3QBQE0=;
+	b=dW1mZ0XE2Hx8LfIzKh62tpYnp9SrKioZsINQENTIpnE5VREcnp5oVua6wEnosNU3nWCA
+	wuHWceShqPeu+/uHzyOGACR4eLsKqs64/9fyJHmEaQ8NTi5jziE2PGvy6n0/G84VgtS56J
+	CL/q9lYSTLzc8HXIxdEUECxdMMgMFy+wXZ3Ib+kB06B7KppngK8NmuWZXnIUoLaGLvl3dx
+	8C3rJ+eDN7SE/fCvi+dUaRhRuGGvPhgb3QAHQDWHBjtZV2tCFnDClThDCFPXk9aSJgEwj3
+	2UbxpAY8ZFDLujPevMQkOBLeFU2jd71Md9CGdDOuDEIXnp97wH7pWYAU5CEbQdFA==
+Received: by recvd-69f9d4fdd-5vnpg with SMTP id recvd-69f9d4fdd-5vnpg-1-69C36327-48
+	2026-03-25 04:23:03.84094571 +0000 UTC m=+1328863.374557491
+Received: from MjgyNDY4NQ (unknown)
+	by geopod-ismtpd-canary-0 (SG) with HTTP
+	id _19NyKWBRA2Vl3LmBSCJgg
+	Wed, 25 Mar 2026 04:23:03.785 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Date: Wed, 25 Mar 2026 04:23:03 +0000 (UTC)
+From: Alerts <alerts@ridemajestic.com>
+Mime-Version: 1.0
+Message-ID: <_19NyKWBRA2Vl3LmBSCJgg@geopod-ismtpd-canary-0>
+Subject: [GitHub] Please review this sign-in
+X-SG-EID: 
+ =?us-ascii?Q?u001=2Ed7Qt8jzL+KL9JZ8VMC85X6T88sqRa2o5eKqBQizCG1JzD6ismZg9doJqK?=
+ =?us-ascii?Q?3VhKe1TFktyU3sTSTFbldJAW8cJj4pxRs9VktB9?=
+ =?us-ascii?Q?rL0=2F+oR38dwj7hLtwRiftPGANYNVB63TEcTggeW?=
+ =?us-ascii?Q?opE8LX9Mi3CMY+35vFbs4SHY5BL5ALrMhFrynkU?=
+ =?us-ascii?Q?QEuqYJpU1bZrXruoqxPb6cxNjecJOCDh1jMqI6a?=
+ =?us-ascii?Q?E6rXje7b82sXIFeadKv0Hg=3D?=
+To: lorenz@leutgeb.xyz
+X-Entity-ID: u001.kMDNxh8TDjbh93tomeLaPQ==
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: -0.51
+X-Spam-Score: -0.51
+X-Migadu-Queue-Id: C06AB9D776
+X-TUID: MWg5G9XWUm0z
+
+<table align=3D"center" width=3D"100%" style=3D"box-sizing:border-box;borde=
+r-spacing:0;border-collapse:collapse;max-width:544px;margin-left:auto;margi=
+n-right:auto;width:100%!important;font-family:-apple-system,BlinkMacSystemF=
+ont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!im=
+portant">
+      <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-system,B=
+linkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Seg=
+oe UI Emoji!important">
+        <td align=3D"center" valign=3D"top" style=3D"box-sizing:border-box;=
+font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-=
+serif,Apple Color Emoji,Segoe UI Emoji!important;padding:16px">
+          <center style=3D"box-sizing:border-box;font-family:-apple-system,=
+BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Se=
+goe UI Emoji!important">
+            <table role=3D"presentation" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" align=3D"center" width=3D"100%" style=3D"box-sizing:border-b=
+ox;border-spacing:0;border-collapse:collapse;max-width:768px;margin-left:au=
+to;margin-right:auto;width:100%!important;font-family:-apple-system,BlinkMa=
+cSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI =
+Emoji!important">
+  <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-system,Blink=
+MacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe U=
+I Emoji!important">
+    <td align=3D"center" style=3D"box-sizing:border-box;font-family:-apple-=
+system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color E=
+moji,Segoe UI Emoji!important;padding:0">
+              <table role=3D"presentation" style=3D"box-sizing:border-box;b=
+order-spacing:0;border-collapse:collapse;font-family:-apple-system,BlinkMac=
+SystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI E=
+moji!important">
+  <tbody style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacS=
+ystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Em=
+oji!important">
+    <tr style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSy=
+stemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emo=
+ji!important">
+      <td height=3D"16" style=3D"font-size:16px;line-height:16px;box-sizing=
+:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica=
+,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important;padding:0">&nb=
+sp;</td>
+    </tr>
+  </tbody>
+</table>
+
+              <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=
+=3D"left" width=3D"100%" style=3D"box-sizing:border-box;border-spacing:0;bo=
+rder-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,Segoe U=
+I,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important">
+                <tbody><tr style=3D"box-sizing:border-box;font-family:-appl=
+e-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color=
+ Emoji,Segoe UI Emoji!important">
+                  <td style=3D"box-sizing:border-box;text-align:center!impo=
+rtant;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial=
+,sans-serif,Apple Color Emoji,Segoe UI Emoji!important;padding:0" align=3D"=
+center">
+                    <img src=3D"https://ci3.googleusercontent.com/meips/ADK=
+q_Nar0JIj1sLIhtrv2Pd5KMIcPWjDZmGQbwpTpIhXCr6BYNdFAyHsuPrK96vsBV08Et7bvG6-Qo=
+jnCI5G9Ij2dMoHKSvMNzJaux-8V2GqOCpQ83DLLgIhw0fsvw=3Ds0-d-e1-ft#https://githu=
+b.githubassets.com/assets/octocat-logo-805b5c3e249f.png" alt=3D"GitHub" wid=
+th=3D"32" style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMac=
+SystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI E=
+moji!important;border-style:none" class=3D"CToWUd" data-bit=3D"iit">
+                    <h2 style=3D"box-sizing:border-box;margin-top:8px!impor=
+tant;margin-bottom:0;font-size:24px;font-weight:400!important;line-height:1=
+.25!important;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helveti=
+ca,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important">
+                        New device just logged in your GitHub !
+
+                    </h2>
+                  </td>
+                </tr>
+              </tbody></table>
+              <table role=3D"presentation" style=3D"box-sizing:border-box;b=
+order-spacing:0;border-collapse:collapse;font-family:-apple-system,BlinkMac=
+SystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI E=
+moji!important">
+  <tbody style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacS=
+ystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Em=
+oji!important">
+    <tr style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSy=
+stemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emo=
+ji!important">
+      <td height=3D"16" style=3D"font-size:16px;line-height:16px;box-sizing=
+:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica=
+,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important;padding:0">&nb=
+sp;</td>
+    </tr>
+  </tbody>
+</table>
+
+</td>
+  </tr>
+</tbody></table>
+            <table width=3D"100%" style=3D"box-sizing:border-box;border-spa=
+cing:0;border-collapse:collapse;width:100%!important;font-family:-apple-sys=
+tem,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoj=
+i,Segoe UI Emoji!important">
+              <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-=
+system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color E=
+moji,Segoe UI Emoji!important">
+                <td style=3D"box-sizing:border-box;border-radius:6px!import=
+ant;display:block!important;font-family:-apple-system,BlinkMacSystemFont,Se=
+goe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!importan=
+t;padding:0;border:1px solid #e1e4e8">
+                  <table align=3D"center" style=3D"box-sizing:border-box;bo=
+rder-spacing:0;border-collapse:collapse;width:100%!important;text-align:cen=
+ter!important;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helveti=
+ca,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important">
+                    <tbody><tr style=3D"box-sizing:border-box;font-family:-=
+apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple C=
+olor Emoji,Segoe UI Emoji!important">
+                      <td style=3D"box-sizing:border-box;font-family:-apple=
+-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color =
+Emoji,Segoe UI Emoji!important;padding:16px">
+                        <table role=3D"presentation" border=3D"0" cellspaci=
+ng=3D"0" cellpadding=3D"0" align=3D"center" width=3D"100%" style=3D"box-siz=
+ing:border-box;border-spacing:0;border-collapse:collapse;width:100%!importa=
+nt;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sa=
+ns-serif,Apple Color Emoji,Segoe UI Emoji!important">
+  <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-system,Blink=
+MacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe U=
+I Emoji!important">
+    <td align=3D"center" style=3D"box-sizing:border-box;font-family:-apple-=
+system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color E=
+moji,Segoe UI Emoji!important;padding:0">
+                         =20
+
+<h3 style=3D"box-sizing:border-box;margin-top:0;margin-bottom:0;font-size:2=
+0px;font-weight:600;line-height:1.25!important;font-family:-apple-system,Bl=
+inkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Sego=
+e UI Emoji!important">New device detected</h3>
+<table role=3D"presentation" style=3D"box-sizing:border-box;border-spacing:=
+0;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,Seg=
+oe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important=
+">
+  <tbody style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacS=
+ystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Em=
+oji!important">
+    <tr style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSy=
+stemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emo=
+ji!important">
+      <td height=3D"16" style=3D"font-size:16px;line-height:16px;box-sizing=
+:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica=
+,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important;padding:0">&nb=
+sp;</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+<table role=3D"presentation" style=3D"box-sizing:border-box;border-spacing:=
+0;border-collapse:collapse;width:100%!important;font-family:-apple-system,B=
+linkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Seg=
+oe UI Emoji!important">
+  <tbody style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacS=
+ystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Em=
+oji!important">
+    <tr style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSy=
+stemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emo=
+ji!important">
+     =20
+  <td style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSyst=
+emFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji=
+!important;padding:0">
+  <table role=3D"presentation" style=3D"box-sizing:border-box;border-spacin=
+g:0;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,S=
+egoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!importa=
+nt">
+    <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-system,Bli=
+nkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe=
+ UI Emoji!important">
+      <td style=3D"box-sizing:border-box;text-align:left!important;font-fam=
+ily:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Ap=
+ple Color Emoji,Segoe UI Emoji!important;padding:0" align=3D"left">
+      <p style=3D"box-sizing:border-box;margin-top:0;margin-bottom:10px;fon=
+t-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-ser=
+if,Apple Color Emoji,Segoe UI Emoji!important"><b>IP</b> : 163.87.29.83 on =
+Linux</p>
+<p style=3D"box-sizing:border-box;margin-top:0;margin-bottom:10px;font-fami=
+ly:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,App=
+le Color Emoji,Segoe UI Emoji!important"><b>Location</b> : Kyiv, Ukraine</p=
+>
+<p style=3D"box-sizing:border-box;margin-top:0;margin-bottom:10px;font-fami=
+ly:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,App=
+le Color Emoji,Segoe UI Emoji!important"><b>Date</b> : Mon. 03/23/2026, 4:3=
+3 PM GMT</p>
+
+      <p style=3D"box-sizing:border-box;margin-top:0;margin-bottom:10px;fon=
+t-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-ser=
+if,Apple Color Emoji,Segoe UI Emoji!important">Please verify this connectio=
+n using the link below.</p>
+
+    <table role=3D"presentation" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" align=3D"center" width=3D"100%" style=3D"box-sizing:border-box;borde=
+r-spacing:0;border-collapse:collapse;width:100%!important;font-family:-appl=
+e-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color=
+ Emoji,Segoe UI Emoji!important">
+  <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-system,Blink=
+MacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe U=
+I Emoji!important">
+    <td align=3D"center" style=3D"box-sizing:border-box;font-family:-apple-=
+system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color E=
+moji,Segoe UI Emoji!important;padding:0">
+      <table role=3D"presentation" width=3D"100%" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" style=3D"box-sizing:border-box;border-spacing:0;bo=
+rder-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,Segoe U=
+I,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important">
+  <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-system,Blink=
+MacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe U=
+I Emoji!important">
+    <td style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSy=
+stemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emo=
+ji!important;padding:0">
+      <table role=3D"presentation" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" width=3D"100%" style=3D"box-sizing:border-box;border-spacing:0;bor=
+der-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,Segoe UI=
+,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important">
+        <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-system=
+,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,S=
+egoe UI Emoji!important">
+          <td align=3D"center" style=3D"box-sizing:border-box;font-family:-=
+apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple C=
+olor Emoji,Segoe UI Emoji!important;padding:0">
+              <a href=3D"https://u2824685.ct.sendgrid.net/ls/click?upn=3Du0=
+01.D2eC2DNCSnPsAM0uAq5HssHNm0MP5YrSPBewvTue2Bs1xz6gNR6KmYzALCtjm9a0bi-q_cC9=
+M6V182ABMXlSOMGje083pB6ibV6zF2avaJ06cj9I7X2ln-2FrinuWI-2BxB53-2Fc-2B49EPeE0=
+-2BVg0Rp9RCf0yVkqxrdlo6Sic94-2FQF157Q6HDcgVybDcvtJNW5hJwJ83-2BIoReG94AOrIIK=
+VWBTXsiZnrfQwgq51mFekRBSe3fvPx3-2B8LZgBca1SVVqx57Qyz4-2FOYgr-2F6MPd1IJbQ5wl=
+WkoJKQ-3D-3D" rel=3D"noopener noreferrer" style=3D"background-color:#1f883d=
+!important;box-sizing:border-box;color:#fff;text-decoration:none;white-spac=
+e:nowrap;vertical-align:middle;border-radius:.5em;font-size:inherit;font-we=
+ight:500;line-height:1.5;display:inline-block;font-family:-apple-system,Bli=
+nkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe=
+ UI Emoji!important;padding:.75em 1.5em;border:1px solid #1f883d" target=3D=
+"_blank" data-saferedirecturl=3D"">Verify</a>
+          </td>
+        </tr>
+      </tbody></table>
+    </td>
+  </tr>
+</tbody></table>
+
+</td>
+  </tr>
+</tbody></table>
+
+    <table role=3D"presentation" style=3D"box-sizing:border-box;border-spac=
+ing:0;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont=
+,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!impor=
+tant">
+  <tbody style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacS=
+ystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Em=
+oji!important">
+    <tr style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSy=
+stemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emo=
+ji!important">
+      <td height=3D"16" style=3D"font-size:16px;line-height:16px;box-sizing=
+:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica=
+,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important;padding:0">&nb=
+sp;</td>
+    </tr>
+  </tbody>
+</table>
+
+
+      <p style=3D"box-sizing:border-box;margin-top:0;margin-bottom:10px;fon=
+t-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-ser=
+if,Apple Color Emoji,Segoe UI Emoji!important">
+        If you did not attempt to sign in to your account, your password ma=
+y be compromised, follow this link: <a style=3D"text-decoration:underline;b=
+ackground-color:#0000;box-sizing:border-box;color:#0366d6;font-family:-appl=
+e-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color=
+ Emoji,Segoe UI Emoji!important" href=3D"https://u2824685.ct.sendgrid.net/l=
+s/click?upn=3Du001.D2eC2DNCSnPsAM0uAq5HssHNm0MP5YrSPBewvTue2Bs1xz6gNR6KmYzA=
+LCtjm9a0iRqK_cC9M6V182ABMXlSOMGje083pB6ibV6zF2avaJ06cj9I7X2ln-2FrinuWI-2BxB=
+53-2Fc-2B4lFp0S7-2F8LrINb-2FOIz4DM9ek5PC1E-2FgqyYbWoYOUfpfehJ5r2KvLegpcJi49=
+2wS26sN-2BHZf6JcGeQT0oHC3keEtULmPI7TZK53CXp99P2PPBh-2BHsDdt7A8o8l7TEad8hd8x=
+TqtRQabkSAkYXDo6-2B2cA-3D-3D" target=3D"_blank" data-saferedirecturl=3D"htt=
+ps://www.google.com/url?q=3Dhttps://gjthub.net/LwwiiZHr">It wasn't me</a>.
+      </p>
+
+    <p style=3D"box-sizing:border-box;margin-top:0;margin-bottom:10px;font-=
+family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif=
+,Apple Color Emoji,Segoe UI Emoji!important">
+      Thanks,<br style=3D"box-sizing:border-box;font-family:-apple-system,B=
+linkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Seg=
+oe UI Emoji!important">
+      The GitHub Team
+    </p>
+
+</td>
+      <td style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMac=
+SystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI E=
+moji!important;padding:0"></td>
+    </tr>
+  </tbody></table>
+</td>
+
+    </tr>
+  </tbody>
+</table>
+
+
+</td>
+  </tr>
+</tbody></table>
+                      </td>
+                    </tr>
+                  </tbody></table>
+                </td>
+              </tr>
+            </tbody></table>
+
+
+            <table role=3D"presentation" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" align=3D"center" width=3D"100%" style=3D"box-sizing:border-b=
+ox;border-spacing:0;border-collapse:collapse;width:100%!important;text-alig=
+n:center!important;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,He=
+lvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important">
+  <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-system,Blink=
+MacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe U=
+I Emoji!important">
+    <td align=3D"center" style=3D"box-sizing:border-box;font-family:-apple-=
+system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color E=
+moji,Segoe UI Emoji!important;padding:0">
+              <table role=3D"presentation" style=3D"box-sizing:border-box;b=
+order-spacing:0;border-collapse:collapse;font-family:-apple-system,BlinkMac=
+SystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI E=
+moji!important">
+  <tbody style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacS=
+ystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Em=
+oji!important">
+    <tr style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSy=
+stemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emo=
+ji!important">
+      <td height=3D"16" style=3D"font-size:16px;line-height:16px;box-sizing=
+:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica=
+,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important;padding:0">&nb=
+sp;</td>
+    </tr>
+  </tbody>
+</table>
+
+              <table role=3D"presentation" style=3D"box-sizing:border-box;b=
+order-spacing:0;border-collapse:collapse;font-family:-apple-system,BlinkMac=
+SystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI E=
+moji!important">
+  <tbody style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacS=
+ystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Em=
+oji!important">
+    <tr style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSy=
+stemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emo=
+ji!important">
+      <td height=3D"16" style=3D"font-size:16px;line-height:16px;box-sizing=
+:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica=
+,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important;padding:0">&nb=
+sp;</td>
+    </tr>
+  </tbody>
+</table>
+
+              <p style=3D"box-sizing:border-box;margin-top:0;margin-bottom:=
+10px;color:#6a737d!important;font-size:14px!important;font-family:-apple-sy=
+stem,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emo=
+ji,Segoe UI Emoji!important">  You're receiving this email because a sign i=
+n attempt requires further verification because we did not recognize your d=
+evice.
+</p>
+</td>
+  </tr>
+</tbody></table>
+            <table role=3D"presentation" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" align=3D"center" width=3D"100%" style=3D"box-sizing:border-b=
+ox;border-spacing:0;border-collapse:collapse;width:100%!important;text-alig=
+n:center!important;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,He=
+lvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important">
+  <tbody><tr style=3D"box-sizing:border-box;font-family:-apple-system,Blink=
+MacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe U=
+I Emoji!important">
+    <td align=3D"center" style=3D"box-sizing:border-box;font-family:-apple-=
+system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color E=
+moji,Segoe UI Emoji!important;padding:0">
+  <table role=3D"presentation" style=3D"box-sizing:border-box;border-spacin=
+g:0;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,S=
+egoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!importa=
+nt">
+  <tbody style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacS=
+ystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Em=
+oji!important">
+    <tr style=3D"box-sizing:border-box;font-family:-apple-system,BlinkMacSy=
+stemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emo=
+ji!important">
+      <td height=3D"16" style=3D"font-size:16px;line-height:16px;box-sizing=
+:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica=
+,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji!important;padding:0">&nb=
+sp;</td>
+    </tr>
+  </tbody>
+</table>
+
+  <p style=3D"box-sizing:border-box;margin-top:0;margin-bottom:10px;color:#=
+6a737d!important;font-size:12px!important;font-family:-apple-system,BlinkMa=
+cSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI =
+Emoji!important">GitHub, Inc. =E3=83=BB88 Colin P Kelly Jr Street =E3=83=BB=
+San Francisco, CA 94107</p>
+</td>
+  </tr>
+</tbody></table>
+
+          </center>
+        </td>
+      </tr>
+    </tbody></table>
+<img src=3D"https://u2824685.ct.sendgrid.net/wf/open?upn=3Du001.M68e79LP-2B=
+QBDT7BcrdViaowdWGYSasjcVNX6anFODhSm6WR4HqpLZMXJRjvCB1ynGPStDBVoRwFBUZnffu0Z=
+2td1HtSOyuBJw5eA8gwDOi-2BCjdey4cLlGvr9y1ylOtKxID8Nb6YMlMbtkOt5-2B6-2Fy-2BxG=
+1aW-2BIUK748dY8EoHkum-2FwzSybDnBBKx-2FHc0nPZAlG-2BGi9JijkmNuTXkuUlj50tA-3D-=
+3D" alt=3D"" width=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !imp=
+ortant;width:1px !important;border-width:0 !important;margin-top:0 !importa=
+nt;margin-bottom:0 !important;margin-right:0 !important;margin-left:0 !impo=
+rtant;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 =
+!important;padding-left:0 !important;"/>

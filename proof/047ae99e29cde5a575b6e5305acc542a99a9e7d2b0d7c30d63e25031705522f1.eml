@@ -1,0 +1,270 @@
+Return-Path: <nico.doettling@gmail.com>
+Received: from zak ([139.19.205.192])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u18imap-inf1.mpi-inf.mpg.de with LMTPS
+	id EGonCWFHMWqppQ0AQ6f/oA:P1
+	(envelope-from <nico.doettling@gmail.com>); Tue, 16 Jun 2026 14:53:53 +0200
+Received: from poseidon.mpi-klsb.mpg.de ([139.19.205.192])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id EGonCWFHMWqppQ0AQ6f/oA
+	(envelope-from <nico.doettling@gmail.com>); Tue, 16 Jun 2026 14:53:53 +0200
+Received: from mail-wr1-f51.google.com ([209.85.221.51]:51545)
+	by poseidon.mpi-klsb.mpg.de (envelope-from <nico.doettling@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1wZTIM-00000008qaG-3Uo3
+	for talk-announcement@mpi-sws.org;
+	Tue, 16 Jun 2026 14:53:37 +0200
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-45efb698ef2so2440277f8f.3
+        for <talk-announcement@mpi-sws.org>; Tue, 16 Jun 2026 05:53:34 -0700 (PDT)
+X-Notes-Item: [/]   FROM_HAS_DN  FROM_EQ_ENVFROM  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  SUBJECT_ENDS_SPACES  RECEIVED_SPAMHAUS_PBL  MIME_GOOD  ALIAS_RESOLVED  MV_CASE  MID_RHS_MATCH_FROM  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  MPI_FROM_GMAIL_MAILRU  ASN  RCPT_COUNT_THREE  DKIM_TRACE  DMARC_POLICY_ALLOW  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  ARC_NA  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE                                
+    [HHH] DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 FREEMAIL_FROM RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1781614414; x=1782219214; darn=mpi-sws.org;
+        h=to:date:message-id:subject:mime-version:from:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=KO5nmp91m7lTF1Pi9dgOzTKGEBXDj4vGAjDZRzv76ro=;
+        b=OEazQjdrz66dL1JhfI+BPuxy7nX/ou0YuAS9a8pljRodu/coYFA3nXfk2guk520QkQ
+         w9igukSDuMOh9j9lQIfQw+eCQSyUbdhkhinp1mlfRyoQ9SrZVqvX238cOrDIoUQqeXnf
+         oJFrOc1htxBjY3dhKH5+N0nckyWA41ebpkGX2+e4RR6OhY0iSi9newSgIXM57HQtt8Pp
+         CM4qN7eluJ0yofNx1B8ezz7xRkA7yuj8nDjfVmWboLv3vy9xPaF7u6YhHtWM+uzz7KMS
+         cMstvD8iv8iXhs2aRWp7xXYAkTQ2VTANfcx+eGr7hJV2Hw+1J4oSUAq+MgJfkXcAtno0
+         uR1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1781614414; x=1782219214;
+        h=to:date:message-id:subject:mime-version:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=KO5nmp91m7lTF1Pi9dgOzTKGEBXDj4vGAjDZRzv76ro=;
+        b=TZ8RjullN55HjvtkuCdllV6u/g/JNWLKrzefID6OfNiVVygWeFxmP9RdIKU7WCvgdn
+         D98fzZOHse/2pZFkGRrwE6OIUuX+4t+Zk33s4mqxWSBQAjSOkwmo68NwoNsWlVSjdRPI
+         7iVlhg1+t+htTK8Kqhj8jkiRLEvmkgkQfCJPeKLZTYE78loRcrRKHgaVqxwBfD0IM8U6
+         LQ+dOvOKI0kUM5neVOl4zR/rih4LXWuzZwpIXgbf+xrWVrecUy10RYU7M/MXuiFtftUS
+         +JDAQhTkH9zQEcozQAjOS2sneKd2rgyxMoPBhmDZTOMO0aMrMP+sDA45W8TtlUZ5iWQx
+         2xpA==
+X-Forwarded-Encrypted: i=1; AFNElJ+8AwWtUsL3+8WgMkB19P7m+NczazdsKVQyyIRv+1sibwxmsq5T92CrBSENm445Ey/Z+zHYA43eVAIRpay48FTuZg==@mpi-sws.org
+X-Gm-Message-State: AOJu0YztsmwGSEz/tPdRhz35EyAGnpEBbndnXQIv55D6yEK1ZIzGDWCh
+	/2Gy0Lo5t1Y6K1al/IYXxnRvn3aXfblKkhy0obj0P7eV3cWeMgKNCldW
+X-Gm-Gg: Acq92OFYQi7kO+2SBk/++TWCuqqgheFA81IAdfDoUeMBoc1HmrJWt/Zxj4aV1cvtOnk
+	5vRo5vt56FTDVDUBVcb2h+XG1/+akO25rfxIUexCSamfWh/qAI57p/DwdsUkJSWi8yp8gjItVye
+	h1fagFYsac9v40S7L5y/+joFRJWkpjfGNWmNLY0CvTbtNaCJOsBA08NRC782xzYWvYjiEWXWeEU
+	seCHEhOK2HoAWiiDJhKIGaO90yBwHz5PTCHknpDuXpBmE5LM1LwkPD1fa0yd6s2dUnaZPPhfKg4
+	kT6/ODxSI2oMn58FZbphuD/1Yol9wOj5MWnonHfVlpHInEefkMu+S6sGv6x6TXk+V6Tk93D1jaT
+	kStw1nNhzkLcMVfQm+6In3GwCRbpFVsSCzKWBQ6Ka+YIRkYxfYD/IU/vTansKx415mK2JNZy5Ca
+	NL1pDcX9K9nHh6gyS8fpO4TiZMnYhg9R08D7hR1XNGeUzvU83/L7Y3xC84Acxle8FEHUsxA6vxU
+	lrliw==
+X-Received: by 2002:a05:6000:4615:b0:45e:f266:f4c4 with SMTP id ffacd0b85a97d-46074b84d47mr19985192f8f.29.1781614413788;
+        Tue, 16 Jun 2026 05:53:33 -0700 (PDT)
+Received: from smtpclient.apple (dhcp-129.st.cs.uni-saarland.de. [134.96.235.129])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4606f2c3fcfsm39476990f8f.26.2026.06.16.05.53.33
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 16 Jun 2026 05:53:33 -0700 (PDT)
+From: =?utf-8?Q?Nico_D=C3=B6ttling?= <nico.doettling@gmail.com>
+Content-Type: multipart/alternative;
+	boundary="Apple-Mail=_73BC4C21-3978-4056-BA11-B611FE4AB483"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
+Subject: Talk by Ran Canetti (Boston University) on program obfuscation via
+ local mixing 
+Message-Id: <AC32B96D-41D6-43E0-A8CD-4B2D7BE57290@gmail.com>
+Date: Tue, 16 Jun 2026 14:53:21 +0200
+To: researchers@lists.cispa.saarland,
+ talk-announcement@mpi-sws.org,
+ vortraege25@cs.uni-sb.de,
+ info@lists.math.uni-sb.de
+X-Mailer: Apple Mail (2.3864.600.51.1.1)
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 0.0 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_SOME(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: SUBJECT_ENDS_SPACES(0.50)
+ Symbol: RECEIVED_SPAMHAUS_PBL(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: ALIAS_RESOLVED(0.00)
+ Symbol: MV_CASE(0.50)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: ASN(0.00)
+ Symbol: RCPT_COUNT_THREE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: TO_MATCH_ENVRCPT_SOME(0.00); Some of the recipients match the envelope
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [talk-announcement@mpi-sws.org]
+ X-Symbol: SUBJECT_ENDS_SPACES(0.50); Subject ends with space characters
+ X-Symbol: RECEIVED_SPAMHAUS_PBL(0.00); Received address is listed in Spamhaus PBL [134.96.235.129:received]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: MV_CASE(0.50); Mime-Version .vs. MIME-Version
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: NEURAL_HAM(0.00); Neural network HAM [-1.000]
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [209.85.221.51:from]
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:209.85.128.0/17:c]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: MPI_FROM_GMAIL_MAILRU(0.00); from gmail/mail.ru
+ X-Symbol: ASN(0.00) [asn:15169, ipnet:209.85.128.0/17, country:US]
+ X-Symbol: RCPT_COUNT_THREE(0.00); 3-5 recipients [4]
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [gmail.com:+]
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [gmail.com, none]
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [gmail.com:s=20251104]
+ X-Symbol: RCVD_COUNT_THREE(0.00); Message has 3-5 Received headers [3]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FREEMAIL_FROM(0.00); From is a Freemail address [gmail.com]
+ X-Symbol: DWL_DNSWL_NONE(0.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, no trust [gmail.com:dkim]
+ X-Symbol: FREEMAIL_ENVFROM(0.00); Envelope From is a Freemail address [gmail.com]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [209.85.221.51:from]
+ Message-ID: AC32B96D-41D6-43E0-A8CD-4B2D7BE57290@gmail.com
+ X-Milter-Del: X-Spam
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [nico.doettling(at)gmail.com]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.221.51 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.221.51 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -3.1 Total Score
+X-Spam-MPI-Level: [/]   FROM_HAS_DN  FROM_EQ_ENVFROM  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  SUBJECT_ENDS_SPACES  RECEIVED_SPAMHAUS_PBL  MIME_GOOD  ALIAS_RESOLVED  MV_CASE  MID_RHS_MATCH_FROM  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  MPI_FROM_GMAIL_MAILRU  ASN  RCPT_COUNT_THREE  DKIM_TRACE  DMARC_POLICY_ALLOW  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  ARC_NA  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE                                
+    [HHH] DKIM_VALID_EF DKIM_SIGNED DKIM_VALID_AU DKIM_VALID BAYES_00 FREEMAIL_FROM RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 HTML_MESSAGE 
+X-MPI-Decontamination: F466E1C8AF1FCFDFC125A0F373C0066675A49119
+X-TUID: pSqO/OFU2HDw
+
+
+--Apple-Mail=_73BC4C21-3978-4056-BA11-B611FE4AB483
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=utf-8
+
+Dear all,
+
+You are all cordially invited to the talk by Ran Canetti of Boston =
+University.
+
+Time: Thursday, June 18th, 2025; 14:15
+Where: CISPA C0 Building, Room 0.05
+
+Title: Towards general-purpose program obfuscation via local mixing
+
+Abstract: We explore the possibility of obtaining general-purpose =
+obfuscation for all circuits by way of making only simple, local, =
+functionality preserving random perturbations in the circuit structure. =
+Towards this goal, we use the additional structure provided by =
+reversible circuits, but no additional algebraic structure.=20
+
+We first use the structure of reversible circuits to show that the =
+ability to obfuscate relatively short random circuirts suffices for =
+general-purpose obfuscation  for all circuits. Here security is proven =
+under a new assumption regarding the pseudorandomness of =
+sufficiently-long random reversible circuits. Next,  we present some =
+simple and relatively efficient candidate obfuscators.  Our approach is =
+rooted in statistical mechanics and can be thought of as locally =
+=E2=80=9Cthermalizing=E2=80=9D a circuit while preserving its =
+functionality.
+
+I will present analytical and experimental results towards understanding =
+the security of this approach, and will show hoe it leads to new and =
+relatively efficient public-key encryption schemes with  strong security =
+and functionality properties.=20
+Based on Joint works with Eli Baum, Claudio Chamon, Nicholas Ho,  Ji =
+Luo, Eduardo R. Mucciolo, Andrei E. Ruckenstein, and Yiding Zhang.
+
+
+Bio: Ran Canetti is the Wang professor of Computer Science in Boston =
+University, where he directs the center for Reliable Information System =
+and Cyber Security. He is a Fellow of the Association for Computing =
+Machinery and the International Association for Cryptologic Research, an =
+incumbent of the RSA Award in Mathematics 2018.
+=20
+Canetti=E2=80=99s research interests span multiple aspects of =
+cryptography and information security, with emphasis on the design, =
+analysis and use of cryptographic protocols. His contributions include, =
+among others, the framework of Universally Composable security and the =
+HMAC message authentication protocol.  He also worked on the co-design =
+of Law, policy and algorithms, with focus on accountability and =
+transparency of algorithms. Recently he has been investigating the =
+common foundations of cryptography, quantum mechanics and =
+thermodynamics.=
+
+--Apple-Mail=_73BC4C21-3978-4056-BA11-B611FE4AB483
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=utf-8
+
+<html aria-label=3D"message body"><head><meta http-equiv=3D"content-type" =
+content=3D"text/html; charset=3Dutf-8"></head><body =
+style=3D"overflow-wrap: break-word; -webkit-nbsp-mode: space; =
+line-break: after-white-space;">Dear all,<div><br></div><div>You are all =
+cordially invited to the talk by Ran Canetti of Boston =
+University.</div><div><br></div><div><b>Time:</b>&nbsp;Thursday, June =
+18th, 2025; 14:15</div><div><b>Where:&nbsp;</b>CISPA C0 Building, Room =
+0.05</div><div><br></div><div><b>Title:</b>&nbsp;Towards general-purpose =
+program obfuscation via local =
+mixing</div><div><br></div><div><b>Abstract:</b>&nbsp;We explore the =
+possibility of obtaining general-purpose obfuscation for all circuits by =
+way of making only simple, local, functionality preserving random =
+perturbations in the circuit structure. Towards this goal, we use the =
+additional structure provided by reversible circuits, but no additional =
+algebraic structure.&nbsp;</div><div><br></div><div>We first use the =
+structure of reversible circuits to show that the ability to obfuscate =
+relatively short random circuirts suffices for general-purpose =
+obfuscation &nbsp;for all circuits. Here security is proven under a new =
+assumption regarding the pseudorandomness of sufficiently-long random =
+reversible circuits. Next, &nbsp;we present some simple and relatively =
+efficient candidate obfuscators. &nbsp;Our approach is rooted in =
+statistical mechanics and can be thought of as locally =
+=E2=80=9Cthermalizing=E2=80=9D a circuit while preserving its =
+functionality.</div><div><br></div><div>I will present analytical and =
+experimental results towards understanding the security of this =
+approach, and will show hoe it leads to new and relatively efficient =
+public-key encryption schemes with &nbsp;strong security and =
+functionality properties.&nbsp;</div><div>Based on Joint works with Eli =
+Baum, Claudio Chamon, Nicholas Ho, &nbsp;Ji Luo, Eduardo R. Mucciolo, =
+Andrei E. Ruckenstein, and Yiding =
+Zhang.</div><div><br></div><div><br></div><div><b>Bio:&nbsp;</b>Ran =
+Canetti is the Wang professor of Computer Science in Boston University, =
+where he directs the center for Reliable Information System and Cyber =
+Security. He is a Fellow of the Association for Computing Machinery and =
+the International Association for Cryptologic Research, an incumbent of =
+the RSA Award in Mathematics =
+2018.</div><div>&nbsp;</div><div>Canetti=E2=80=99s research interests =
+span multiple aspects of cryptography and information security, with =
+emphasis on the design, analysis and use of cryptographic protocols. His =
+contributions include, among others, the framework of Universally =
+Composable security and the HMAC message authentication protocol. =
+&nbsp;He also worked on the co-design of Law, policy and algorithms, =
+with focus on accountability and transparency of algorithms. Recently he =
+has been investigating the common foundations of cryptography, quantum =
+mechanics and thermodynamics.</div></body></html>=
+
+--Apple-Mail=_73BC4C21-3978-4056-BA11-B611FE4AB483--

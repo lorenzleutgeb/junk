@@ -1,0 +1,1210 @@
+Return-Path: <knx+bncBCU472OTUYIBBGMTQLJQMGQEOVF2ZKI@home-sina.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id iHNbA9yKYGpkigAAePqFYg
+	(envelope-from <knx+bncBCU472OTUYIBBGMTQLJQMGQEOVF2ZKI@home-sina.com>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 22 Jul 2026 11:18:20 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Received: from mail-pj1-x104d.google.com (2607:f8b0:4864:20::104d)
+	by mizu1.migadu.com with ESMTPS id 2d6160db8e27c886;
+	Wed, 22 Jul 2026 09:18:19 +0000
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=home-sina.com header.s=google header.b=dHAacddR;
+	spf=pass (mx13.migadu.com: domain of knx+bncBCU472OTUYIBBGMTQLJQMGQEOVF2ZKI@home-sina.com designates 2607:f8b0:4864:20::104d as permitted sender) smtp.mailfrom=knx+bncBCU472OTUYIBBGMTQLJQMGQEOVF2ZKI@home-sina.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1784711899; a=rsa-sha256; cv=pass;
+	b=zUeculGoF4Z2JFKCz0YViK7HbB2aC0FdrVeIa8rnp8HvxpvUJtxqINtn4H7sv97izWm4PJ
+	BrnvgnEDaTGNILWPSZghpnfvdPmQgd7JSrobPoRGX74YYrCOA7mlSa1GJQkmElY9dY7qDi
+	S7TN1Mw8GfqLUEJRMJ2pZwe5gJHETYc=
+X-Migadu-Flow: FLOW_IN
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1784711899; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:in-reply-to:in-reply-to:
+	 references:references:list-id:list-help:list-unsubscribe:
+	 list-subscribe:list-post:dkim-signature;
+	bh=MKhk/mhXFbyO48uLyMlXerXfQg5aLBGhanj74nOIGAc=;
+	b=Y00vPneMQ6Anp8seOvYkYkmxpZ2hS3N+FQ+0bRks8Y6RCywmtnFEpvjhzN4blL75latgzt
+	WTc1oFP+aNNDdP9iYVLzYxqsOa4HHFDJ5izwljHaE3EL/k+DvnmdDvg4md+ijhHZQxKpM+
+	I3x7eGHXhc3AqMWjuu9ZGrM0sizgo1M=
+X-Spam-Score: 10.49
+ARC-Authentication-Results: i=3;
+	mx13.migadu.com;
+	dkim=pass header.d=home-sina.com header.s=google header.b=dHAacddR;
+	spf=pass (mx13.migadu.com: domain of knx+bncBCU472OTUYIBBGMTQLJQMGQEOVF2ZKI@home-sina.com designates 2607:f8b0:4864:20::104d as permitted sender) smtp.mailfrom=knx+bncBCU472OTUYIBBGMTQLJQMGQEOVF2ZKI@home-sina.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+X-Migadu-Queue-Id: 2d6160db8e27c886
+X-Migadu-Country: US
+X-Migadu-Spam-Score: 10.49
+Received: by mail-pj1-x104d.google.com with SMTP id 98e67ed59e1d1-38e2f61c09dsf9289378a91.2
+        for <lorenz.leutgeb@falsum.org>; Wed, 22 Jul 2026 02:18:19 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1784711898; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=WeMrUlhyHXL1/W1TIdBYNpsAS2+ru86NT8b6DmgLzb4FHTdEdj9aS9w5aNqjs1qprV
+         0D9QhAuNSkBw1KNPirCn2U1e01STvHDIikqfMF1bptElcj4SxICltfzP4LzGz7+mOHgn
+         T3j5jNzZJjIIZZbcuzZi3LXzlqXQylQiPHdLbBgl9X3Yj/DY/n81DuKsywHppb1Jye7p
+         i75swqMAoqLibTXr56HRWISOjVhyFX6V0k32mQDJEqH45e++qST+mbEqUFHgIqHSQhGA
+         sNVPbBhbcUC1WAxDO5rWm6sJprvnZiJp7+A2JuYMYAaubFlOn9q8q45bpI7y8UROPtvI
+         8nOQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:message-id:in-reply-to:from:subject
+         :references:reply-to:cc:date:mime-version:to:dkim-signature;
+        bh=MKhk/mhXFbyO48uLyMlXerXfQg5aLBGhanj74nOIGAc=;
+        fh=+sSgnJ10gktv6S/4mRCMpwCuCvBWlyHC3oEUc4QJRTE=;
+        b=b2cBoffRpiY0OizcSSy21aje0M6/i29DE6hq2fTahXMim8GhE6LRaHA1eE9C7R/24U
+         1qXg6KneeRo/CrMEFL0UtBM1Orx66m0svi4B2OXNlIz/D6BvGD/BiaDb2h9IpGqs0oeZ
+         qJYh2xebodNWqAMkSsLNI7+qvyf+UdxFkQjZudXNtp6AFpJUuCvPYe9mrlvdyjQaKrnR
+         xLWpK2hCywxQR0uBc8rACRDbk8fyV9uhySxxONEUsge45nIFKMMc4pFZ+Yq1WDxK3sZL
+         kk/fiJ3bD3/lpgXrfEwEUbJ8eObIq9QdmluXMfpXg4MelejGSG5TRGKATaG1K8JhDBL7
+         STZw==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@yesim.app header.s=intercom header.b=kF8tEZpo;
+       spf=pass (google.com: domain of bounces+215475184001042@outbound.intercom.yesim.app designates 192.174.84.114 as permitted sender) smtp.mailfrom=bounces+215475184001042@outbound.intercom.yesim.app;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=yesim.app
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=home-sina.com; s=google; t=1784711898; x=1785316698; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:message-id:in-reply-to:from:subject:references
+         :reply-to:cc:date:mime-version:content-type:to:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MKhk/mhXFbyO48uLyMlXerXfQg5aLBGhanj74nOIGAc=;
+        b=dHAacddRa0Vfn6mAFrI0YXZKKz27W8qBBXd1R89ES8gbEfLSucC/cUhvkbpLa7pPvt
+         4UPvQNMBPe+8piI6A3SmD4ZG29cEqpfB9xnocczuEt+jcH3RCT9tRmBpsyduclhC54HD
+         ee0A7huAWoTAwTlb+Km3RunKBfKhCC1dUbZS8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1784711898; x=1785316698;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender:message-id
+         :in-reply-to:from:subject:references:reply-to:cc:date:mime-version
+         :content-type:to:x-beenthere:x-beenthere:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=MKhk/mhXFbyO48uLyMlXerXfQg5aLBGhanj74nOIGAc=;
+        b=AB+Rn/ddYE5rFjOyIPFXBqB0pfzOyeIrVcNdN5hlESFmFcXmz73Va0KqzDTJegL1B0
+         uaVTVPfuKwk/SSJLk32wNoW5eNkgmBMjhBhO6x4yFlLjxq6I3ivTmFbBG5xMYMmsd38E
+         4Z6/u4PG4A0GKlwsYJv0NDHD7E3QRiEPOnIhpylKtht7WX2WB46/qkpNq4XJ8dR3r/yw
+         L5wDW/sBc+0SbXhpMV2Mz0tFaFVf0/FPHd+/hpfNiq+j4+A64nLO8CoLm2XPPC/+7ZI6
+         oQcoVTPeh0Aj8lXYFq7q9rRh9yO/vc/Uu+qieb8+TPKeDLZkRRkVKN0Z5EBW4gEKHip1
+         JBfw==
+X-Forwarded-Encrypted: i=2; AHgh+RoF1T4ygAc6Mk3qdUztPO5gd/FrHKqtw/E4mf3oJf8Z0E99oN/GdyHB+f/ckAXzcJOXS9QLi3yKCuBMVK44ng==@falsum.org
+X-Gm-Message-State: AOJu0Yw1E5eY8EUx21No4JofqCvI7k73jixO1Ffk7lbYePlSalNV9OOE
+	uEFueKDWZ65CvMbk1LIpdBqvEVm+5VqMexfoM1TY6qFMVLoiJgtmFnIPeviCnNUocqWC
+X-Received: by 2002:a17:90b:58a8:b0:380:9504:9780 with SMTP id 98e67ed59e1d1-38e4b562810mr14421339a91.29.1784711898105;
+        Wed, 22 Jul 2026 02:18:18 -0700 (PDT)
+X-BeenThere: knx@home-sina.com; h="Aa7YSPTJtDIuR+UxVNQsks9pZsP46BrjOzFoL7M4He3oruHZ5w=="
+Received: by 2002:a17:90b:3806:b0:384:be3c:9a57 with SMTP id
+ 98e67ed59e1d1-38e3f55f407ls8441889a91.0.-pod-prod-01-us; Wed, 22 Jul 2026
+ 02:12:57 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AHgh+Rp9WorMnU68wHUr7d2ZeRXsnxIJQaAgZpipbpIr/j7Lf7A7cBO+cPAFL2iCZioUgjx8998=@home-sina.com
+X-Received: by 2002:a17:90b:58ee:b0:387:e0cb:7f3 with SMTP id 98e67ed59e1d1-38e4b58a223mr20867438a91.39.1784711577134;
+        Wed, 22 Jul 2026 02:12:57 -0700 (PDT)
+X-BeenThere: support@home-sina.com; h="Aa7YSPQs6+Ysh1DV154aBL4VqMytcWP1iPdH4X+O1LHRqBczEg=="
+Received: by 2002:a17:90b:3806:b0:384:be3c:9a57 with SMTP id
+ 98e67ed59e1d1-38e3f55f407ls8441869a91.0.-pod-prod-01-us; Wed, 22 Jul 2026
+ 02:12:56 -0700 (PDT)
+X-Received: by 2002:a17:90b:5806:b0:381:f7a:2e0d with SMTP id 98e67ed59e1d1-38e4b585280mr20501665a91.33.1784711575953;
+        Wed, 22 Jul 2026 02:12:55 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1784711575; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L/KXykAhUXkxUuapsuPszIdifAvIDRH6f3rsR9fTWppXV9ItuH5v+HtDiFLWPpFXVt
+         N1XB5R7Bax1do4R/vtBXr0fSNxRAwdfnT2qoD5HEHEITn1HG2nVZglp3FVWRl5yWckKP
+         Vfs5nr0I6Lk1xoWabSuDLIQo9u1c3MW4xgd308rSOtl+chmHZWUsQKa6L/RnmIdsnjPt
+         rX3IomXY9n+bNm0Tg1d7CMQhzLoQmbEZkQCwAe3+TNw2wYvLrykTwoOXlrKjBl0SfrdM
+         5VtNMezrZlsZUDCqYZ8dGiHseFymWGPg/BdXUY3SAeNRyqJQ11VGrbJmr+hMpcZxB4sd
+         EqfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=message-id:in-reply-to:from:subject:references:reply-to:cc:date
+         :mime-version:to:dkim-signature;
+        bh=G/xWk4eDWKJZwJB6OejMWpJkUfsgTqjzs3B2MWdFiww=;
+        fh=GF4ocOA09lZ6SA2sg9OHISyRjtx6INK5UfYrbU8BYKk=;
+        b=gHRRDDRUso3I7ICivF6JDsmEPDjziSHYSwsSWzeTHCKU+55FD1VQUTf80cWSymaqlV
+         5G1+KXntcHESlTGug7bibPNUHZV8ucyrjduby7DhWyGlzWZkDlRgdNXlzlZimlhQ6J5l
+         Mbm5MmcTsnYapT3nFHtYHT8eLuqqNCBoWnlV7BLcctnCGKUQa40GnAwhHp5Ml1b5oirD
+         bsjtGQSWdiwN51zO/8VwDn05oxS6hjeYDuR5UGBZ6YCDOndGurIsm6F2rFLijICiES29
+         C9JmPMtbb4T1eydScY8GgHFbkPDOgFXt1+bKYyo+1DrSEBEV1PpfSEl1vjdUbx4S1dqL
+         fCKA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@yesim.app header.s=intercom header.b=kF8tEZpo;
+       spf=pass (google.com: domain of bounces+215475184001042@outbound.intercom.yesim.app designates 192.174.84.114 as permitted sender) smtp.mailfrom=bounces+215475184001042@outbound.intercom.yesim.app;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=yesim.app
+Received: from mta-174-84-114.intercom.com.sparkpostmail.com (mta-174-84-114.intercom.com.sparkpostmail.com. [192.174.84.114])
+        by mx.google.com with ESMTPS id a92af1059eb24-13d13014e2fsi3584576c88.18.2026.07.22.02.12.55
+        for <support@home-sina.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 22 Jul 2026 02:12:55 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+215475184001042@outbound.intercom.yesim.app designates 192.174.84.114 as permitted sender) client-ip=192.174.84.114;
+X-MSFBL: UUv/kNnfZEgdFaBSWj7IriWUnFnyj1cIkLGah54igHo=|eyJyIjoic3VwcG9ydEB
+	ob21lLXNpbmEuY29tIiwiY3VzdG9tZXJfaWQiOiIxIiwidGVuYW50X2lkIjoiaW5
+	0ZXJjb20iLCJzdWJhY2NvdW50X2lkIjoiNDMwNjc1IiwibWVzc2FnZV9pZCI6IjZ
+	hNWE5Njg5NjA2YWQ0NWY1M2FiIn0=
+Received: from [10.90.35.55] ([10.90.35.55])
+	by i-05d8322110680d4c4.mta2vrest.sd.prd.sparkpost (ecelerity 5.2.0.76311 r(msys-ecelerity:tags/5.2.0.47)) with REST
+	id BA/35-12310-699806A6; Wed, 22 Jul 2026 09:12:54 +0000
+To: info@home-sina.com
+Content-Type: multipart/alternative; boundary="_----s4TBcnf/FIs87f/m7MvfwQ===_8A/35-12310-699806A6"
+MIME-Version: 1.0
+X-Mailgun-Variables: {"app_id":"ggsrf1bl","conversation_id":"215475184001042","intercom_message_id":3832478001,"user_id":"6a6089811322c00059ca998b"}
+Date: Wed, 22 Jul 2026 09:12:54 +0000
+X-Intercom-Notification-Reason: support_email
+Cc: support@home-sina.com
+X-Report-Abuse: Please report spam or abuse to abuse@intercom.io
+X-Auto-Response-Suppress: OOF, AutoReply
+Reply-To: Fin from Yesim <support@yesim.app>
+X-Intercom-Comment-Id: 50094765831
+X-Intercom-App-Id: ggsrf1bl
+X-Intercom-Bin: proven_users
+References: <CAKmPuGHkvQ4gnbpQjTG+0afKEHqPD7Dm2wDryayOijnmnDNQCg@mail.gmail.com>
+Subject: Re: "Wegovy" ohne Spritze? Diese Kapsel schmilzt Fett .
+From: "'Fin from Yesim' via abshh9777ddvvv" <support@home-sina.com>
+X-Intercom-Part-Created-At: 1784711558
+In-Reply-To: <CAKmPuGHkvQ4gnbpQjTG+0afKEHqPD7Dm2wDryayOijnmnDNQCg@mail.gmail.com>
+X-Intercom-Source: workflow
+Message-ID: <7cd756d3-2ac71806-1784711574-215475184001042-2461777@outbound.intercom.yesim.app>
+X-Original-Sender: support@yesim.app
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@yesim.app header.s=intercom header.b=kF8tEZpo;       spf=pass
+ (google.com: domain of bounces+215475184001042@outbound.intercom.yesim.app
+ designates 192.174.84.114 as permitted sender) smtp.mailfrom=bounces+215475184001042@outbound.intercom.yesim.app;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=yesim.app
+X-Original-From: "Fin from Yesim" <support@yesim.app>
+Precedence: list
+Mailing-list: list knx@home-sina.com; contact knx+owners@home-sina.com
+List-ID: <knx.home-sina.com>
+X-Spam-Checked-In-Group: support@home-sina.com
+X-Google-Group-Id: 922962209809
+List-Post: <https://groups.google.com/a/home-sina.com/group/knx/post>, <mailto:knx@home-sina.com>
+List-Help: <https://support.google.com/a/home-sina.com/bin/topic.py?topic=25838>,
+ <mailto:knx+help@home-sina.com>
+List-Archive: <https://groups.google.com/a/home-sina.com/group/knx/>
+List-Subscribe: <https://groups.google.com/a/home-sina.com/group/support/subscribe>,
+ <mailto:support+subscribe@home-sina.com>
+List-Unsubscribe: <mailto:googlegroups-manage+922962209809+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/home-sina.com/group/knx/subscribe>
+X-TUID: h2BlsQlEoKoz
+
+--_----s4TBcnf/FIs87f/m7MvfwQ===_8A/35-12310-699806A6
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi! Thanks for contacting support.=20
+=20
+ Please make sure your message clear description of the problem with any he=
+lpful details. This helps us find your account and resolve the issue faster=
+.=20
+=20
+ If you are not authorized in your account or your question concerns anothe=
+r account, please share actual Yesim ID or the email address linked to your=
+ registration. =E2=80=8BYou can find your User ID here: Yesim app =E2=86=92=
+ Settings =E2=86=92 Account Settings =E2=86=92 User ID.=20
+=20
+ The more information you provide, the faster we can find a solution.
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to knx+unsubscribe@home-sina.com.
+
+--_----s4TBcnf/FIs87f/m7MvfwQ===_8A/35-12310-699806A6
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="UTF-8"
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/htm=
+l4/strict.dtd">
+<html style=3D"background-color: #fff;">
+<head>
+<meta content=3D"text/html; charset=3Dutf-8" http-equiv=3D"Content-Type">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width">
+<meta name=3D"format-detection" content=3D"telephone=3Dno">
+<!-- Resets -->
+
+<style type=3D"text/css" data-premailer=3D"ignore">
+  #outlook a{
+    padding: 0;
+  }
+  body{
+    -webkit-text-size-adjust: none;
+    -ms-text-size-adjust: none;
+    font-weight: 400;
+  }
+  .ReadMsgBody{
+    width: 100%;
+  }
+  .ExternalClass{
+    width: 100%;
+  }
+  img {
+    border: 0;
+    max-width: 100%;
+    height: auto;
+    outline: none;
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    line-height: 100%;
+  }
+  #backgroundTable{
+    height: 100% !important;
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+  }
+</style>
+<!-- Main styles -->
+
+<style type=3D"text/css">
+  /**
+   * Generic
+   */
+
+  html {
+    background-color: #fff;
+  }
+
+  .main {
+    font-family: Helvetica, Arial, sans-serif;
+    letter-spacing: 0;
+    width: 100%;
+  }
+
+  table {
+    border-spacing: 0;
+    border-collapse: separate;
+    table-layout: fixed;
+  }
+
+  td {
+    padding: 0;
+    font-family: Helvetica, Arial, sans-serif;
+  }
+
+  a {
+    border: none;
+    outline: none !important;
+  }
+
+
+  /**
+   * Content
+   */
+
+  .content-td {
+    line-height: 20px;
+    font-size: 14px;
+  }
+
+  .content-td .article-card,
+  .content-td .intercom-interblocks-link-content-container {
+    max-width: 500px;
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    padding: 0;
+    margin-bottom: 15px;
+  }
+
+  .content-td .article-card .intercom-interblocks-link-content-container {
+    border: none;
+  }
+
+  .content-td .messenger-card table {
+    border: none;
+  }
+
+  .events {
+    background-color: #F5F5F5;
+    border-collapse: separate;
+    border-spacing: 10px;
+    table-layout: fixed;
+    border-radius: 5px;
+    border: 1px solid #E5E5E5;
+    padding: 0px 15px 0px 15px;
+  }
+
+  .content-td .ratings td,
+  .content-td .fin-reply-options-old td,
+  .content-td .messenger-card td {
+    border: 0;
+    padding: 0;
+  }
+
+  .content-td .fin-reply-options td {
+    border: none;
+    padding: 0;
+  }
+
+  .content-td .messenger-card td {
+    text-align: center;
+  }
+
+  .content-td .messenger-card td p {
+    font-size: 14px;
+    color: #6e7a89;
+    text-align: center;
+  }
+
+
+  .rating-link {
+    max-width: 27px;
+    min-height: 27px;
+  }
+
+  .content-td > :first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .content-td h1 {
+    font-size: 1.3em;
+    font-weight: bold;
+    line-height: 25px;
+    margin-top: 20px;
+    margin-bottom: 5px;
+  }
+
+  .content-td h1 + h2 {
+    margin-top: 0 !important;
+  }
+
+  .content-td h2 + h1 {
+    margin-top: 0 !important;
+  }
+
+  .content-td h2 {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 20px 0 5px;
+  }
+
+  .content-td h3 ,
+  .content-td h4 ,
+  .content-td h5 {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .content-td p {
+    margin: 0 0 15px 0;
+  }
+
+  .content-td p.no-margin {
+    margin: 0;
+    min-height: 15px;
+  }
+
+  .content-td p img,
+  .content-td h1 img,
+  .content-td h2 img,
+  .content-td li img,
+  .content-td .intercom-h2b-button img {
+    margin: 0;
+    padding: 0;
+    vertical-align: top;
+  }
+
+  .content-td a {
+    color: #1251ba;
+    text-decoration: underline;
+  }
+
+  .content-td .messenger-card .link {
+    margin-bottom: 25px;
+  }
+
+  .content-td strong {
+    color: #606060;
+  }
+
+  .content-td ol,
+  .content-td ul {
+    margin: 0 0 20px 40px;
+    padding: 0;
+    list-style: disc;
+  }
+
+  .content-td ol {
+    list-style: decimal;
+  }
+
+  .content-td ol li,
+  .content-td ul li {
+    margin: 5px 0;
+  }
+
+  .content-td blockquote {
+    padding: 10px 0;
+    margin: 10px 0;
+    font-style: italic;
+  }
+
+  .content-td blockquote a {
+    color: #8C8C8C;
+  }
+
+  .content-td img {
+    max-width: 100%;
+    margin: 15px 0 15px;
+  }
+
+  .content-td .intercom-container {
+    margin-bottom: 16px;
+  }
+
+  .content-td hr {
+    border: none;
+    border-top: 1px solid #DDD;
+    border-bottom: 0;
+    margin: 20px 0;
+  }
+
+  .content-td table th {
+    font-weight: bold;
+    background: #F6F6F6;
+  }
+
+  .content-td table td,
+  .content-td table th {
+    padding: 7px 10px;
+    border: 1px solid #DADADA;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .content-td table {
+    margin-bottom: 20px;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  .content-td table.intercom-container.intercom-align-center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .content-td table.intercom-container td {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .content-td a.reply-in-messenger-button {
+    background-color: #286efa;
+    color: white;
+    padding: 6px 25px;
+    margin: 0px 0 16px 0;
+    border-radius: 20px;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 12px;
+  }
+
+  .content-td p.reply-in-messenger-message {
+    color: #8c8c8c;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  table.ratings,
+  .content-td .messenger-card {
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      border-radius: 5px;
+      border: 1px solid #dadfe3;
+      margin-bottom: 0;
+  }
+
+  table.fin-reply-options {
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      margin: 0;
+  }
+
+  td .fin-reply-button {
+      color: #0A2C93;
+      text-decoration: none;
+      border: 1px solid #FFFFFF !important;
+      border-radius: 40px;
+      background-color: #E7ECFE;
+      padding: 8px 16px;
+      display: block;
+      margin-right: 10px;
+  }
+
+  td .fin-reply-button-layout-updated {
+      color: #0A2C93;
+      text-decoration: none;
+      border-radius: 40px;
+      background-color: #E7ECFE;
+      padding: 8px 16px;
+      display: block;
+  }
+
+  td .fin-reply-button:hover {
+    background-color: #D3DCFF !important;
+  }
+
+  .content-td table.ratings {
+      width: 260px;
+      padding: 16px 0;
+  }
+
+  table.ratings {
+      padding: 16px 0;
+  }
+
+  .content-td .ratings table img {
+      margin: 0;
+  }
+
+  .align_top {
+    vertical-align: top;
+  }
+
+  .align_center {
+      margin: 0 auto;
+  }
+
+  /**
+   * Footer
+   */
+   .smiley {
+     padding: 4px;
+   }
+   .feedback_item:first-child .smiley {
+     padding-left: 0;
+   }
+  .divider {
+    border: none;
+    height: 1px;
+    color: #f0f0f0;
+    background-color: #f0f0f0;
+    margin: 0;
+  }
+  .feedback-text {
+    margin-bottom: 0.3em;
+    margin-top: 0;
+  }
+  .deemphasized_text {
+    color: #8c8c8c;
+  }
+  .sent_to_text {
+    font-weight: bold;
+  }
+  .dark_text {
+    color: #222;
+  }
+  .light_text {
+    color: #999;
+  }
+  .align_middle {
+    vertical-align: middle !important;
+  }
+
+  .history .history_content {
+    font-style: normal;
+    padding-top: 1px;
+    border-left: 1px #ccc solid;
+    margin: 0 0 0 .8ex;
+    padding-left: 1ex;
+  }
+  .history .history_content > *:last-child {
+    margin-bottom: 0;
+  }
+  .powered_by_badge {
+    font-size: 14px;
+  }
+  .powered_by_link {
+    color: #8c8c8c;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  /**
+    * Email signature
+    */
+  .email_signature {
+      font-size: 14px;
+      line-height: 20px;
+  }
+  .email_signature .container {
+      margin-inline-start: 0;
+  }
+  .email_signature th {
+      font-weight: normal;
+  }
+  .email_signature p,
+  .email_signature h1,
+  .email_signature h2 {
+      margin: 0;
+      padding: 0;
+      text-align: start;
+  }
+
+  .history {
+    color: #500050;
+  }
+
+  /**
+   * Ticket with attributes
+   */
+
+  .ticket_card {
+    border: 1px solid #E1E1E1;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 570px;
+    word-wrap: break-word;
+  }
+
+  .ticket_card .app_logo {
+      width: 100%;
+      padding: 18px 40px;
+      border-bottom: 1px solid #E1E1E1;
+  }
+
+  .ticket_card .app_logo img {
+      height: 26px !important;
+      max-height: 26px !important;
+      max-width: 100%;
+  }
+
+  .ticket_card .body {
+      padding: 28px 40px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 16px;
+      width: 100%;
+  }
+
+  .collapsed_ticket_card .title,
+  .ticket_card .title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 24px;
+  }
+
+  .ticket_card .ticket_state_description {
+      font-size: 16px;
+      line-height: 20px;
+      padding-bottom: 24px;
+  }
+
+  .ticket_card .ticket_state_step {
+      border-radius: 8px;
+      height: 4px;
+      margin-bottom: 8px;
+  }
+
+  .ticket_card .ticket_state_submitted {
+      background-color: #334bfa;
+      border-color: #334bfa;
+  }
+
+  .ticket_card .ticket_state_in_progress {
+      background-color: #b24d00;
+      border-color: #b24d00;
+  }
+
+  .ticket_card .ticket_state_waiting_on_customer {
+      background-color: #db0629;
+      border-color: #db0629;
+  }
+
+  .ticket_card .ticket_state_resolved {
+      background-color: #0f7134;
+      border-color: #0f7134;
+  }
+
+  .ticket_card .ticket_custom_state_submitted {
+      background-color: #334bfa;
+      border-color: #334bfa;
+  }
+
+  .ticket_card .ticket_custom_state_in_progress {
+      background-color: #334bfa;
+      border-color: #334bfa;
+  }
+
+  .ticket_card .ticket_custom_state_waiting_on_customer {
+      background-color: #b24d00;
+      border-color: #b24d00;
+  }
+
+  .ticket_card .ticket_custom_state_resolved {
+      background-color: #0f7134;
+      border-color: #0f7134;
+  }
+
+  .ticket_card .ticket_state_inactive {
+      background-color: #DADADA;
+      border-color: #DADADA;
+  }
+
+  .ticket_card .ticket_progress {
+      font-size: 13px;
+      line-height: 16px;
+  }
+
+  .ticket_card .ticket_state_label_inactive {
+      color: #757575;
+  }
+
+  .ticket_card .ticket_state_label_active {
+      font-weight: 700;
+  }
+
+  .ticket_card .ticket_state_label {
+      margin-bottom: 4px;
+  }
+
+  .ticket_custom_state .label {
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 30px;
+  }
+
+  .ticket_custom_state .submitted {
+      color: #334bfa;
+  }
+
+  .ticket_custom_state .in_progress {
+      color: #334bfa;
+  }
+
+  .ticket_custom_state .waiting_on_customer {
+      color: #b24d00;
+  }
+
+  .ticket_custom_state .resolved {
+      color: #0f7134;
+  }
+
+  .ticket_card .attribute_name {
+      font-weight: 600;
+      word-wrap: break-word;
+  }
+
+  [dir=3D"rtl"] .ticket_card .ticket_state_spacing {
+      padding-left: 8px;
+  }
+
+  [dir=3D"ltr"] .ticket_card .ticket_state_spacing {
+      padding-right: 8px;
+  }
+
+  [dir=3D"rtl"] .ticket_card .attribute_name {
+      padding: 8px 0 8px 16px;
+  }
+
+  [dir=3D"ltr"] .ticket_card .attribute_name {
+      padding: 8px 16px 8px 0;
+  }
+
+  .ticket_card .attribute_value {
+      word-wrap: break-word;
+      padding: 8px 0;
+  }
+
+  .ticket_card .ticket_description {
+      padding-bottom: 24px;
+  }
+
+  .reply_in_messenger_card {
+    background: #F5F5F5;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 570px;
+    word-wrap: break-word;
+    padding: 16px;
+  }
+
+  .reply_in_messenger_card .title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    word-wrap: break-word;
+  }
+
+  .reply_in_messenger_card .body {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    word-wrap: break-word;
+    padding-top: 8px;
+  }
+
+  .chat_notification_container {
+    width: 100%;
+    max-width: 570px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    word-wrap: break-word;
+  }
+
+  [dir=3D"rtl"] .chat_notification_container .admin_avatar_wrapper {
+    padding-left: 16px;
+  }
+
+  [dir=3D"rtl"] .chat_notification_container .user_avatar_wrapper {
+      padding-right: 16px;
+  }
+
+  [dir=3D"ltr"] .chat_notification_container .admin_avatar_wrapper {
+      padding-right: 16px;
+  }
+
+  [dir=3D"ltr"] .chat_notification_container .user_avatar_wrapper {
+      padding-left: 16px;
+  }
+
+  [dir=3D"ltr"] .chat_notification_container .message_bubble {
+      margin-left: auto;
+  }
+
+  [dir=3D"rtl"] .chat_notification_container .message_bubble {
+      margin-right: auto;
+  }
+
+  .chat_notification_container .user_avatar_wrapper .initials_avatar {
+      border-radius: 100px;
+      color: white;
+      font-size: 12px;
+      height: 28px;
+      line-height: 28px;
+      width: 28px;
+      text-align: center;
+  }
+
+  .chat_notification_container .comment_wrapper {
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #F5F5F5;
+  }
+
+  .chat_notification_container .comment_wrapper p {
+    margin: 0;
+  }
+
+  .chat_notification_container .brand_logo img {
+      height: 26px !important;
+      max-height: 26px !important;
+      max-width: 100%;
+  }
+
+  .chat_notification_container .comment_wrapper img {
+    max-width: 100% !important;
+  }
+
+  .collapsed_ticket_card {
+    border: 1px solid #E1E1E1;
+    border-radius: 8px;
+    padding: 12px 20px;
+  }
+
+  .align_middle {
+    vertical-align: middle;
+  }
+
+  @media (max-width: 768px) {
+    .ticket_card .app_logo {
+      padding: 18px !important;
+    }
+
+    .ticket_card .body {
+      padding: 18px !important;
+    }
+
+    [dir=3D"rtl"] .ticket_card .ticket_state_spacing {
+      padding-left: 2px !important;
+    }
+
+    [dir=3D"ltr"] .ticket_card .ticket_state_spacing {
+      padding-right: 2px !important;
+    }
+
+    .ticket_card .ticket_state_spacing {
+      padding-right: 2px !important;
+    }
+
+    .ticket_card .ticket_description {
+      padding-bottom: 16px !important;
+    }
+
+    .fin-reply-options table,
+    .fin-reply-options tbody,
+    .fin-reply-options th,
+    .fin-reply-options td,
+    .fin-reply-options tr {
+      display: block;
+    }
+
+    .fin-reply-options,
+    .fin-reply-options td {
+      width: 100%;
+    }
+
+    .fin-reply-button-wrapper {
+      padding: 0 !important;
+    }
+
+    td .fin-reply-button {
+      margin: 4px 0 !important;
+    }
+  }
+
+</style>
+
+<!-- Outlook.com -->
+<style type=3D"text/css" data-premailer=3D"ignore">
+  .content-td blockquote + * {
+    margin-top: 10px !important;
+  }
+
+  .ExternalClass .content-td h1 {
+    padding: 15px 0 5px 0 !important;
+  }
+
+  .ExternalClass .content-td h2 {
+    padding: 0 0 5px 0 !important;
+  }
+
+  .ExternalClass .content-td p {
+    padding: 10px 0 !important;
+  }
+
+  .ExternalClass .content-td hr + * {
+    padding-top: 20px !important;
+  }
+
+  .ExternalClass .content-td .intercom-container {
+    padding: 5px 0 !important;
+  }
+
+  .ExternalClass .content-td ol ,
+  .ExternalClass .content-td ul {
+    padding: 0 0 20px 40px !important;
+    margin: 0 !important;
+  }
+
+  img {
+    max-width: 600px !important;
+  }
+  @media (max-width: 600px) {
+    img {
+      max-width: 100% !important;
+    }
+  }
+</style>
+
+
+<!-- Outlook fix -->
+
+<!--[if gte mso 9]>
+    <style type=3D"text/css">
+      table {
+        border-collapse: collapse !important;
+      }
+      td {
+        border-collapse: collapse !important;
+      }
+    </style>
+<![endif]-->
+
+</head>
+
+<body id=3D"admin_reply" dir=3D"ltr">
+<div style=3D"color:transparent;visibility:hidden;opacity:0;font-size:0px;b=
+order:0;max-height:1px;width:1px;margin:0px;padding:0px;border-width:0px!im=
+portant;display:none!important;line-height:0px!important;"><img border=3D"0=
+" width=3D"1" height=3D"1" src=3D"https://yesim-4d461f9b1add.intercom-mail.=
+com/q/uN6T-ELZnTJOGOoSTZHPVw~~/AAAAARA~/m6vBBO2G9Z7QHza3WJKoUagMd5VbN-zvbRc=
+5xswxvp7mM4vxTfZor4hHXvxgHz-G1yK1dVyLyuLzhLHzCVcoqA~~" alt=3D""/></div>
+
+  <table cellspacing=3D"0" border=3D"0" cellpadding=3D"0" align=3D"center" =
+bgcolor=3D"transparent" class=3D"main" style=3D"font-family: Helvetica, Ari=
+al, sans-serif; letter-spacing: 0; width: 100%; border-spacing: 0; border-c=
+ollapse: separate; table-layout: fixed;">
+    <tbody>
+        <tr>
+  <td style=3D"font-family: Helvetica, Arial, sans-serif; padding: 0;">
+    <table id=3D"reply_email" style=3D"table-layout: auto; border-spacing: =
+0; border-collapse: separate;">
+      <tbody>
+
+      <tr>
+        <td class=3D"content-td" style=3D"font-family: Helvetica, Arial, sa=
+ns-serif; line-height: 20px; font-size: 14px; padding: 0 0 16px;">
+              <div style=3D"margin-top: 0; padding-top: 0;">
+<p class=3D"no-margin" style=3D"min-height: 15px; margin: 0;">Hi! Thanks fo=
+r contacting support.</p>
+<p class=3D"no-margin" style=3D"min-height: 15px; margin: 0;"><br></p>
+<p class=3D"no-margin" style=3D"min-height: 15px; margin: 0;">Please make s=
+ure your message clear description of the problem with any helpful details.=
+ This helps us find your account and resolve the issue faster.</p>
+<p class=3D"no-margin" style=3D"min-height: 15px; margin: 0;"><br></p>
+<p class=3D"no-margin" style=3D"min-height: 15px; margin: 0;">If you are no=
+t authorized in your account or your question concerns another account, ple=
+ase share actual <b>Yesim ID</b> or the <b>email address</b> linked to your=
+ registration.<br>=E2=80=8B<b>You can find your User ID here:</b> Yesim app=
+ =E2=86=92 Settings =E2=86=92 Account Settings =E2=86=92 User ID.</p>
+<p class=3D"no-margin" style=3D"min-height: 15px; margin: 0;"><br></p>
+<p class=3D"no-margin" style=3D"min-height: 15px; margin: 0;">The more info=
+rmation you provide, the faster we can find a solution.</p>
+</div>
+        </td>
+      </tr>
+
+        <tr>
+            <td style=3D"font-family: Helvetica, Arial, sans-serif; padding=
+: 0 0 16px;">
+              <table id=3D"expanded_ticket" class=3D"ticket_card" style=3D"=
+border-spacing: 0; border-collapse: separate; table-layout: fixed; border-r=
+adius: 8px; width: 100%; max-width: 570px; word-wrap: break-word; border: 1=
+px solid #E1E1E1;">
+  <tbody>
+    <tr>
+      <td class=3D"app_logo" style=3D"font-family: Helvetica, Arial, sans-s=
+erif; width: 100%; border-bottom-width: 1px; border-bottom-color: #E1E1E1; =
+border-bottom-style: solid; padding: 18px 40px;">
+        <img height=3D"26" src=3D"https://downloads.intercomcdn.com/i/o/ggs=
+rf1bl/913866/7bab2d2dc4a8b0fd81278a09f61f/1d8c1932ff66a174367f519a43340978.=
+png" style=3D"height: 26px !important; max-height: 26px !important; max-wid=
+th: 100%;">
+      </td>
+    </tr>
+
+  <tr>
+    <td style=3D"font-family: Helvetica, Arial, sans-serif; padding: 0;">
+    <table class=3D"body" style=3D"border-spacing: 0; border-collapse: sepa=
+rate; table-layout: fixed; font-size: 14px; font-weight: 400; line-height: =
+16px; width: 100%; padding: 28px 40px;">
+      <tbody>
+        <tr>
+          <td colspan=3D"3" class=3D"title" style=3D"font-family: Helvetica=
+, Arial, sans-serif; font-size: 18px; font-weight: 700; line-height: 24px; =
+padding: 0 0 12px;">
+            #118395979: "Wegovy" ohne Spritze? Diese Kapsel schmilzt Fett .
+          </td>
+        </tr>
+
+          <tr class=3D"ticket_custom_state">
+            <td colspan=3D"3" class=3D"label ticket_custom_state_label subm=
+itted" style=3D"font-family: Helvetica, Arial, sans-serif; font-size: 16px;=
+ font-style: normal; font-weight: 700; line-height: 30px; color: #334bfa; p=
+adding: 0;">
+              Eingereicht
+            </td>
+          </tr>
+
+        <tr>
+          <td colspan=3D"3" class=3D"ticket_state_description" style=3D"fon=
+t-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 20px;=
+ padding: 0 0 24px;">
+            Wir werden dein Ticket bald bearbeiten
+          </td>
+        </tr>
+
+        <tr class=3D"ticket_progress" style=3D"font-size: 13px; line-height=
+: 16px;">
+            <td colspan=3D"1" class=3D"align_top ticket_state_spacing" styl=
+e=3D"font-family: Helvetica, Arial, sans-serif; vertical-align: top; paddin=
+g: 0 8px 0 0;" valign=3D"top">
+              <div class=3D"ticket_state_step ticket_custom_state_submitted=
+" style=3D"border-radius: 8px; height: 4px; margin-bottom: 8px; background-=
+color: #334bfa; border-color: #334bfa;"></div>
+            </td>
+            <td colspan=3D"1" class=3D"align_top ticket_state_spacing" styl=
+e=3D"font-family: Helvetica, Arial, sans-serif; vertical-align: top; paddin=
+g: 0 8px 0 0;" valign=3D"top">
+              <div class=3D"ticket_state_step ticket_state_inactive" style=
+=3D"border-radius: 8px; height: 4px; margin-bottom: 8px; background-color: =
+#DADADA; border-color: #DADADA;"></div>
+            </td>
+            <td colspan=3D"1" class=3D"align_top ticket_state_spacing" styl=
+e=3D"font-family: Helvetica, Arial, sans-serif; vertical-align: top; paddin=
+g: 0 8px 0 0;" valign=3D"top">
+              <div class=3D"ticket_state_step ticket_state_inactive" style=
+=3D"border-radius: 8px; height: 4px; margin-bottom: 8px; background-color: =
+#DADADA; border-color: #DADADA;"></div>
+            </td>
+        </tr>
+
+        <tr height=3D"16"></tr>
+
+        <tr>
+          <td colspan=3D"3" style=3D"font-family: Helvetica, Arial, sans-se=
+rif; padding: 0;">
+            <table style=3D"border-spacing: 0; border-collapse: separate; t=
+able-layout: fixed;">
+              <tbody>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+            </td>
+        </tr>
+        <tr>
+        </tr>
+
+
+
+
+     =20
+      <tr height=3D"32"></tr>
+      </tbody>
+    </table>
+    <table style=3D"border-spacing: 0; border-collapse: separate; table-lay=
+out: fixed;">
+      <tbody>
+        <tr>
+          <td style=3D"font-family: Helvetica, Arial, sans-serif; padding: =
+0;">
+            <div dir=3D"ltr">
+             =20
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </td>
+</tr>
+
+    </tbody>
+  </table>
+<img src=3D"https://yesim-4d461f9b1add.intercom-mail.com/via/o?h=3Dfd67435e=
+e953ed49f5444363938d5e7a4a4c75a2-ggsrf1bl_215475184001042_50094765831" widt=
+h=3D"1" height=3D"1" style=3D"display: block;" alt=3D"intercom">
+
+<img border=3D"0" width=3D"1" height=3D"1" alt=3D"" src=3D"https://yesim-4d=
+461f9b1add.intercom-mail.com/q/FxQnElu_11VC7UTvRvpsLQ~~/AAAAARA~/oNoAONX68K=
+66b5hqK9sMT00ViW4u4OEB2eLvP9s1weOlLmYCumyjhAQ70YeWeD5U-7B91HwH8I6GbEYI4L-ZH=
+g~~">
+</body>
+</html>
+
+<p></p>
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to <a href=3D"mailto:knx+unsubscribe@home-sina.com">knx+unsubscribe@ho=
+me-sina.com</a>.<br />
+
+--_----s4TBcnf/FIs87f/m7MvfwQ===_8A/35-12310-699806A6--
+

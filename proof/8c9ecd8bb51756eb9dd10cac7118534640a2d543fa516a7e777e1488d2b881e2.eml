@@ -1,0 +1,229 @@
+Return-Path: <0100019c0521ed62-6e076c47-fd43-4450-8617-30dc86f3a6fc-000000@team.helloprof.cv>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id SNCGKYwlemkSfwEAePqFYg
+	(envelope-from <0100019c0521ed62-6e076c47-fd43-4450-8617-30dc86f3a6fc-000000@team.helloprof.cv>)
+	for <lorenz@leutgeb.xyz>; Wed, 28 Jan 2026 16:04:44 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=helloprof.cv header.s=c52dzqelg2cckvzjslbhsphhnxkek4ns header.b="To2+/MxP";
+	dkim=pass header.d=amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=VQ9WZLVr;
+	dmarc=pass (policy=none) header.from=helloprof.cv;
+	spf=pass (aspmx1.migadu.com: domain of 0100019c0521ed62-6e076c47-fd43-4450-8617-30dc86f3a6fc-000000@team.helloprof.cv designates 54.240.48.44 as permitted sender) smtp.mailfrom=0100019c0521ed62-6e076c47-fd43-4450-8617-30dc86f3a6fc-000000@team.helloprof.cv
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1769612683; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=YXKLgVlFozNX2ZeMmLk7+lLB+lXczFVSMUw2KzL7iQ0=;
+	b=WUEVXw4H+ITk+enXOurFubZRWzo+A8+Mkqs/8eVKfJpKsSbeyT5k2Daij3KQkALploc7U7
+	1th9Em5TvBwcsQ/KbNn1HvrDDo3xobC2a2UhKmqbjPptz3zQIh/QhmihP23IqgSBeWKyEf
+	gjmeV1cWM4yANpIBpFwZDMMqv6Yo748=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=helloprof.cv header.s=c52dzqelg2cckvzjslbhsphhnxkek4ns header.b="To2+/MxP";
+	dkim=pass header.d=amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=VQ9WZLVr;
+	dmarc=pass (policy=none) header.from=helloprof.cv;
+	spf=pass (aspmx1.migadu.com: domain of 0100019c0521ed62-6e076c47-fd43-4450-8617-30dc86f3a6fc-000000@team.helloprof.cv designates 54.240.48.44 as permitted sender) smtp.mailfrom=0100019c0521ed62-6e076c47-fd43-4450-8617-30dc86f3a6fc-000000@team.helloprof.cv
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1769612683; a=rsa-sha256; cv=none;
+	b=iNi0D44OLLBMvYCXPQXk6J71hn1anb3dvClUXz7f9O33L6ePbUT6k7NOPM9A9PAUY5dCEs
+	wjMYL2wGeeoZQL+PLzjOieHgrilz51ZUf3DlsBtVW3bvjO4EVd9Agex07YRXD6kvwY25PB
+	G6QmY7yzGByKSzviRxmMjrBh39+kcLY=
+Received: from a48-44.smtp-out.amazonses.com (a48-44.smtp-out.amazonses.com [54.240.48.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 36E1AE4210
+	for <lorenz@leutgeb.xyz>; Wed, 28 Jan 2026 16:04:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=c52dzqelg2cckvzjslbhsphhnxkek4ns; d=helloprof.cv; t=1769612635;
+	h=Date:To:From:Reply-To:Subject:Message-ID:List-Unsubscribe-Post:List-Unsubscribe:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=njMGkgXDH0K8IYT9a4aewqecizK74+/MZZqFzqB5SU4=;
+	b=To2+/MxPwWAaFwWTbE3HKiEfFSJqFTWhSsHxwyPo+zeWDaMpwvLtP245AwbDa60k
+	wduZsdz7ttUtScpNj+Z3/ZPvriieGy4fi7yxFOmRMvJ1vslo/7/vw7h5IHHb4mHWem/
+	v5pfd8YsGzfLP9G2+uuNMfZb8OSrF503wDOxQqvc/ZFcKkb8lQjXpcTxyw8b887JFQT
+	KfgI9eSryoOpnhNFGWFjm5DEtKtR8sOvqjOyYza6FJNHByl4OXXVdSqKZG6xDSZh/8q
+	rd7MGXM0I32YxVTceGAvQYqgjXF49+4/QQXYn5BsWMHyF+4cecSnUuMYrlf1wayOh1g
+	KKr2z2Gppg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1769612635;
+	h=Date:To:From:Reply-To:Subject:Message-ID:List-Unsubscribe-Post:List-Unsubscribe:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=njMGkgXDH0K8IYT9a4aewqecizK74+/MZZqFzqB5SU4=;
+	b=VQ9WZLVrMD7N/npJN4+oJ1wAq4PHsomjtXheOhjzUeXWSI0kFSxCBl30Jfc0am/j
+	w+HTZBVIz2KsvragFwi1hCPMFdQV6Nqx7VSnyZDRr71eC7pPH87qqQqBcizGcmj7xSD
+	2VdF6Nzvnfi/0DaUGf7z3i94VYo/16HIeG4jT2rE=
+Date: Wed, 28 Jan 2026 15:03:55 +0000
+To: Lorenz Leutgeb <lorenz@leutgeb.xyz>
+From: "Hello.cv" <team@helloprof.cv>
+Reply-To: "Hello.cv" <support@hello.cv>
+Subject: Your research is invisible to AI
+Message-ID: <0100019c0521ed62-6e076c47-fd43-4450-8617-30dc86f3a6fc-000000@email.amazonses.com>
+X-Mailer: Sendy (https://sendy.co)
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://newsletters.hello.cv/unsubscribe/JEN2PQXLgWz4aYcEUxdRqnm6Q3FOEoVEImUopmgf8bA/S6iwAOf2Q68J2Ptvdi48gw/QZmv9dKpUuSDbGpZM9r763cQ>
+Precedence: Bulk
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="b1_03e404d0d6ff6463ef5c62ffb02d92e5"
+Content-Transfer-Encoding: 8bit
+Feedback-ID: ::1.us-east-1.aAgCj60fI+MfQhRTYOWVnb5RFuzY8pQZgPMvpXeo0Dk=:AmazonSES
+X-SES-Outgoing: 2026.01.28-54.240.48.44
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: UNKNOWN
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: -0.59
+X-Spam-Score: -0.59
+X-Migadu-Queue-Id: 36E1AE4210
+X-TUID: 3nWIdoRtGZrR
+
+This is a multi-part message in MIME format.
+
+--b1_03e404d0d6ff6463ef5c62ffb02d92e5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hello Lorenz Leutgeb
+
+Imagine if, instead of being buried in PDFs, your work could answer questions directly, 24/7. Not just to students, but to anyone curious, anywhere in the world.
+
+When corporate companies, grant providers, grad students, journalists ask AI about your field, they get up to date info and not outdated summaries.
+
+Today, your Google Scholar profile just sits there. No one can ask it questions. No one can discover the depth of your work through AI search.
+
+AI is becoming the new search engine for expertise. And academics are invisible.
+
+We built something to fix this. Your own .cv domain. LLM optimized. SEO optimized. Analytics. Branded URLs. Digital Chat Twin.
+
+You can get lorenzleutgeb.cv domain and profile free on hello.cv. Join academics from Stanford University, JK Lakshmipat University, Universität der Bundeswehr München and 400 other colleges.
+
+More tomorrow.
+
+Alex Garnepudi
+co-founder, hello.cv
+
+© 2025 HelloCV. All rights reserved.
+
+
+--b1_03e404d0d6ff6463ef5c62ffb02d92e5
+Content-Type: text/html; charset=us-ascii
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>HelloCV</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><meta name="color-scheme" content="light" /><meta name="supported-color-schemes" content="light" />
+	<style type="text/css">@media only screen and (max-width: 600px) {
+    .inner-body {
+        width: 100% !important;
+    }
+
+                .footer {
+        width: 100% !important;
+    }
+            }
+
+            @media only screen and (max-width: 500px) {
+    .button {
+        width: 100% !important;
+    }
+            }
+	</style>
+</head>
+<body aria-readonly="false" segoe="" style="
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, " ui="">
+<table cellpadding="0" cellspacing="0" class="wrapper" role="presentation" segoe="" style="
+                box-sizing: border-box;
+                font-family: -apple-system, BlinkMacSystemFont, " ui="" width="100%">
+	<tbody>
+		<tr>
+			<td align="center" segoe="" style="
+                        box-sizing: border-box;
+                        font-family: -apple-system, BlinkMacSystemFont, " ui="">
+			<table cellpadding="0" cellspacing="0" class="content" role="presentation" segoe="" style="
+                            box-sizing: border-box;
+                            font-family: -apple-system, BlinkMacSystemFont, " ui="" width="100%">
+				<tbody>
+					<tr>
+						<td class="header" segoe="" style="
+                                    box-sizing: border-box;
+                                    font-family: -apple-system, BlinkMacSystemFont, " ui="">
+						<div style="text-align: center"><a href="https://newsletters.hello.cv/l/G9xNw1I763bRevSqbiCWOg9A/kPPPN8l1e34ffegfJWydGw/QZmv9dKpUuSDbGpZM9r763cQ" segoe="" style="
+                                        box-sizing: border-box;
+                                        font-family: -apple-system, BlinkMacSystemFont, " ui=""><img alt="HelloCV" class="logo" segoe="" src="https://newsletters.hello.cv/uploads/1768900288.png" style="box-sizing: border-box; height: 32px; width: 75px;" ui="" /> </a></div>
+						</td>
+					</tr>
+					<!-- Email Body -->
+					<tr>
+						<td cellpadding="0" cellspacing="0" class="body" segoe="" style="
+                                    box-sizing: border-box;
+                                    font-family: -apple-system, BlinkMacSystemFont, " ui="" width="100%">
+						<table align="center" cellpadding="0" cellspacing="0" class="inner-body" role="presentation" segoe="" style="
+                                        box-sizing: border-box;
+                                        font-family: -apple-system, BlinkMacSystemFont, " ui="" width="570"><!-- Body content -->
+							<tbody>
+								<tr>
+									<td class="content-cell" segoe="" style="
+                                                box-sizing: border-box;
+                                                font-family: -apple-system, BlinkMacSystemFont, " ui="">
+									<p>Hello Lorenz Leutgeb</p>
+
+									<p>Imagine if, instead of being buried in PDFs, your work could answer questions directly, 24/7. Not just to students, but to anyone curious, anywhere in the world.</p>
+
+									<p>When corporate companies, grant providers, grad students, journalists ask AI about your field, they get up to date info and not outdated summaries.</p>
+
+									<p>Today, your Google Scholar profile just sits there. No one can ask it questions. No one can discover the depth of your work through AI search.</p>
+
+									<p>AI is becoming the new search engine for expertise. And academics are invisible.</p>
+
+									<p>We built something to fix this. Your own .cv domain. LLM optimized. SEO optimized. Analytics. Branded URLs. Digital Chat Twin.</p>
+
+									<p>You can get <a href="https://newsletters.hello.cv/l/G9xNw1I763bRevSqbiCWOg9A/fKPfZxZmlJsChEDn03wJ2w/QZmv9dKpUuSDbGpZM9r763cQ">lorenzleutgeb.cv</a> domain and profile free on <a href="https://newsletters.hello.cv/l/G9xNw1I763bRevSqbiCWOg9A/kPPPN8l1e34ffegfJWydGw/QZmv9dKpUuSDbGpZM9r763cQ">hello.cv</a>. Join academics from Stanford University, JK Lakshmipat University, Universit&auml;t der Bundeswehr M&uuml;nchen and 400 other colleges.</p>
+
+									<p>More tomorrow.</p>
+
+									<p>Alex Garnepudi<br />
+									co-founder, hello.cv</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+					<tr>
+						<td segoe="" style="
+                                    box-sizing: border-box;
+                                    font-family: -apple-system, BlinkMacSystemFont, " ui="">
+						<table align="center" cellpadding="0" cellspacing="0" class="footer" role="presentation" segoe="" style="
+                                        box-sizing: border-box;
+                                        font-family: -apple-system, BlinkMacSystemFont, " ui="" width="570">
+							<tbody>
+								<tr>
+									<td align="center" class="content-cell" segoe="" style="
+                                                box-sizing: border-box;
+                                                font-family: -apple-system, BlinkMacSystemFont, " ui="">
+									<p segoe="" style="
+                                                    box-sizing: border-box;
+                                                    font-family: -apple-system, BlinkMacSystemFont, " ui="">&copy; 2026&nbsp;hello.cv. All rights reserved.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</body>
+</html>
+<img src="https://newsletters.hello.cv/t/QZmv9dKpUuSDbGpZM9r763cQ/G9xNw1I763bRevSqbiCWOg9A" alt="" style="width:1px;height:1px;"/>
+
+
+
+--b1_03e404d0d6ff6463ef5c62ffb02d92e5--

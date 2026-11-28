@@ -1,0 +1,154 @@
+Return-Path: <tepla1@oa-chocen.cz>
+Received: from sam.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id GH3BOueiDGm2wxYA2bMhGA:P1
+	(envelope-from <tepla1@oa-chocen.cz>); Thu, 06 Nov 2025 14:30:16 +0100
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam.mpi-klsb.mpg.de with LMTPS
+	id GH3BOueiDGm2wxYA2bMhGA
+	(envelope-from <tepla1@oa-chocen.cz>); Thu, 06 Nov 2025 14:30:16 +0100
+Received: from iserver.oa-chocen.cz ([84.16.117.194]:60350)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <tepla1@oa-chocen.cz>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1vH044-00000000LJ3-3J18;
+	Thu, 06 Nov 2025 14:30:15 +0100
+X-Notes-Item: [BBBBBBB]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  R_SPF_SOFTFAIL  TO_DN_ALL  RCVD_TLS_LAST  RECEIVED_HELO_LOCALHOST  MIME_GOOD  FORGED_RECIPIENTS  R_DKIM_ALLOW  MID_RHS_MATCH_FROM  GREYLIST  R_UNDISC_RCPT  BAD_REP_POLICIES  RCPT_COUNT_ONE  ASN  MIME_TRACE  ARC_NA  DMARC_POLICY_ALLOW_WITH_FAILURES  BAYES_SPAM  DKIM_TRACE  
+    [HH] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_00 HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=oa-chocen.cz; s=bubak; h=Content-Type:Message-ID:Subject:To:From:Date:
+	MIME-Version:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=O9iqEUzGrwbXUK6UScQlFRywFNY7Dof1tPCbLxAtYqw=; b=LRysFJ/wQOBhn/3I28ohNtUfcI
+	4FC2EBUf1EKKQsJA/Nr7Gq9DLg+g58thoy/FcreaIFAVf+4d2sGvFPtCMT3/YeSE1wFIWMTE1xexp
+	1QiVBMU4Wd8T83Di9gXZA1W6c1T/rGkW9PDJkYl8A0emf24nu6P4+rbOGhT3kkCYZQwj5dxKeZVa6
+	jzNV1LVK/6swDhPDhhi5Yjw7P2xsOtqdO88N1bgGJug+eCRzDUhZdtOTTaIkotkLgEd1ZZXhI+aNZ
+	DRTrFks/GQCsyhuyuJ0qh64Qv+Fwe/QC+qWWtzVBN0tH+LmR+5ODjkErOD/1hWyEQDYKuiLvCnR+p
+	8eqyKecg==;
+Received: from localhost ([127.0.0.1] helo=www.oa-chocen.cz)
+	by iserver.oa-chocen.cz with esmtp (Exim 4.89)
+	(envelope-from <tepla1@oa-chocen.cz>)
+	id 1vGz5x-0003P1-D6; Thu, 06 Nov 2025 13:28:05 +0100
+MIME-Version: 1.0
+Date: Thu, 06 Nov 2025 04:28:05 -0800
+From: ADMIN <tepla1@oa-chocen.cz>
+To: undisclosed-recipients:;
+Subject: IT-Admin-Desk: Letzte Warnung
+User-Agent: Roundcube Webmail/1.4.11
+Message-ID: <510678484d0f613e5fc12ba0980071b3@oa-chocen.cz>
+X-Sender: tepla1@oa-chocen.cz
+Content-Type: multipart/alternative;
+ boundary="=_8a8b46c086da69a860945ff32eef1c90"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 7.6 (+++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: R_SPF_SOFTFAIL(0.00)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: RECEIVED_HELO_LOCALHOST(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: FORGED_RECIPIENTS(2.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: R_UNDISC_RCPT(3.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: DMARC_POLICY_ALLOW_WITH_FAILURES(0.00)
+ Symbol: BAYES_SPAM(2.62)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: 510678484d0f613e5fc12ba0980071b3@oa-chocen.cz
+X-RSPAMD-Bar: +++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -2.1 Total Score
+X-Spam-MPI-Level: [BBBBBBB]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  R_SPF_SOFTFAIL  TO_DN_ALL  RCVD_TLS_LAST  RECEIVED_HELO_LOCALHOST  MIME_GOOD  FORGED_RECIPIENTS  R_DKIM_ALLOW  MID_RHS_MATCH_FROM  GREYLIST  R_UNDISC_RCPT  BAD_REP_POLICIES  RCPT_COUNT_ONE  ASN  MIME_TRACE  ARC_NA  DMARC_POLICY_ALLOW_WITH_FAILURES  BAYES_SPAM  DKIM_TRACE  
+    [HH] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_00 HTML_MESSAGE 
+X-MPI-Decontamination: A042E40599637DA0C2A4E20D299E27DF0F23438B
+X-TUID: hnoK8DGdQpl/
+
+--=_8a8b46c086da69a860945ff32eef1c90
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+
+Sehr geehrter Webmail-Nutzer,
+
+Ihr Konto hat das vom Administrator festgelegte Kontingent 
+überschritten. Ab dem 1. November können Sie keine neuen E-Mails mehr 
+senden oder empfangen, bis Sie Ihr Webmail-Konto erneut bestätigen.
+
+So bestätigen Sie Ihr Webmail-Konto:
+
+Bitte klicken Sie HIER: Webmail-Konto erneut bestätigen [1]
+
+Wenn Sie die erforderlichen Informationen nicht angeben können, wird Ihr 
+Konto deaktiviert.
+
+Vielen Dank. Ihr IT-Team
+
+
+
+Links:
+------
+[1] https://afoshaclass.com.br/MkowZTlXNmg5aTV1MlU=
+--=_8a8b46c086da69a860945ff32eef1c90
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=UTF-8
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3DUTF-8" /></head><body style=3D'font-size: 10pt; font-family: Verdana,Gen=
+eva,sans-serif'>
+<p><span>Sehr geehrter Webmail-Nutzer,</span><br /><br /><span>Ihr Konto ha=
+t das vom Administrator festgelegte Kontingent &uuml;berschritten. Ab dem 1=
+=2E November k&ouml;nnen Sie keine neuen E-Mails mehr senden oder empfangen=
+, bis Sie Ihr Webmail-Konto erneut best&auml;tigen.</span><br /><br /><span=
+>So best&auml;tigen Sie Ihr Webmail-Konto:</span><br /><br /><strong><a hre=
+f=3D"https://afoshaclass.com.br/MkowZTlXNmg5aTV1MlU=3D">Bitte klicken Sie H=
+IER: Webmail-Konto erneut best&auml;tigen</a></strong><br /><br /><span>Wen=
+n Sie die erforderlichen Informationen nicht angeben k&ouml;nnen, wird Ihr =
+Konto deaktiviert.</span><br /><br /><span>Vielen Dank. Ihr IT-Team</span><=
+/p>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+<div id=3D"signature">&nbsp;</div>
+
+</body></html>
+
+--=_8a8b46c086da69a860945ff32eef1c90--

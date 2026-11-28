@@ -1,0 +1,744 @@
+Return-Path: <newsletter@wspc.com>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id uP9HHimZ92dAqC8A0JsgaQ:P1
+	(envelope-from <newsletter@wspc.com>)
+	for <lorenz>; Thu, 10 Apr 2025 12:10:49 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id uP9HHimZ92dAqC8A0JsgaQ
+	(envelope-from <newsletter@wspc.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Thu, 10 Apr 2025 12:10:49 +0200
+Received: from saturne161.mail.mailpro.net ([62.133.56.161]:51527)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <newsletter@wspc.com>) 
+	with esmtps (TLS1.2:ECDHE_SECP521R1__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.98.2) id 1u2ort-00000005VoM-4BYg
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 10 Apr 2025 12:10:49 +0200
+X-Notes-Item: [BBBBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  REPLYTO_DOM_EQ_FROM_DOM  TO_DN_NONE  PREVIOUSLY_DELIVERED  R_PARTS_DIFFER  HAS_LIST_UNSUB  MIME_GOOD  MPI_BODY_RCPTEMAIL  RWL_MAILSPIKE_POSSIBLE  R_SPF_FAIL  FROM_EXCESS_BASE64  RBL_SENDERSCORE_REPUT_8  ASN  MPI_PROFESSOR_BODY  SUBJ_EXCESS_QP  DMARC_POLICY_ALLOW_WITH_FAILURES  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  DMARC_POLICY_ALLOW  NEURAL_SPAM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  XM_UA_NO_VERSION  R_DKIM_ALLOW  GREYLIST  ZERO_FONT  URI_COUNT_ODD  RCPT_COUNT_ONE  ARC_NA  R_BAD_CTE_7BIT  MIME_TRACE  HAS_REPLYTO  BAYES_SPAM  
+    [/] URIBL_BLACK RCVD_IN_MSPIKE_H2 DKIM_SIGNED DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 MIME_HTML_MOSTLY MPART_ALT_DIFF HTML_MESSAGE FROM_EXCESS_BASE64 THIS_AD ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; s=mailproWS; d=wspc.com;
+ h=To:From:Subject:Reply-To:List-Unsubscribe:MIME-Version:Content-Type:Message-ID:Date; i=newsletter@wspc.com;
+ bh=pYMxl5aYkZtlSLhwNah2RqQntIE=;
+ b=JWWV0qRFqeKOEYi+NiUT+K5b+bZWUQ5boPGSfWEOBkxA0EykShMjDSWWL78/CpKBVGWRGvhzcKfI
+   Tx+46T8LPh8If1SPitpkarFzE87XmgD3PrejoQNP96uIsyu6+Mvisw9eTQxOZGbnh+yK8HpcoURp
+   djtf/zdZO3zl5FqrEA9olb8t1Z83s4/3YYIkzLstCJPqD9V0ahCoFc30pjzmC6203leEPQXUJXY8
+   5XM6Vz9lC4lDmUeN5+GIQWoNNjm7waBG+ankrxLUNxK12UO9OMiXp+Hw1qy/cz63fwkPWaHLjJcj
+   qgyZj5WbaHIfe4AtLlW3U8oGslVPdst6BTNMFA==
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; s=key; d=email.mailpro.net;
+ h=To:From:Subject:Reply-To:List-Unsubscribe:MIME-Version:Content-Type:Message-ID:Date;
+ bh=pYMxl5aYkZtlSLhwNah2RqQntIE=;
+ b=CxNra/WcPnygHK7DlTsJt4o/7kQT/Qm08hohFI+geW6ARr32y1VV8ci4yUr1j0An2rQdohpcWhMc
+   bsrukFi4LF6o1KHpc1zqPSfAd/2TaqeQQC8pt/X6m8kJ/4AhuSsvMxtGD8xYq4HGqI8k3GfXSQc7
+   y635E8NWZl91Z+eR2HQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; q=dns; s=mailproWS; d=wspc.com;
+ b=efrldHn9xoUI2i+CRbmHbTcbeqoZBZ7w5MV3ZjxZtse1fa4/a+ko3j7Yx9x732m0pU3wBw9b2cUM
+   pzTbO22tBtZbh+SmbH85thpt2D15vVEtdQ7dj/Y/9vU8DXd33lZI5dHz+NSAph/dMeu2WyMETj0o
+   S3xtFfd8RbnV57CjY+D0UJC5O/ZJnD4zhOBUp+1vwMbz1la29FmeKObxYJ0l1L2454v/G+WbPWIJ
+   8RSE+/bdVUSN8lLsHkJ5nRq2JPOxFRywpATEz3EUpGWRQMDATbHpuAcNS/+TN63NUmg3/QArMrUG
+   znmS0nfQMzUreIlGqf9uKhY4gaR4l4ev9LAxSw==;
+Received: by saturne114.mail.mailpro.net id huucia24meo3 for <lorenz@mpi-inf.mpg.de>; Thu, 10 Apr 2025 12:00:08 +0200 (envelope-from <newsletter@wspc.com>)
+x-srv:send-g9
+To: <lorenz@mpi-inf.mpg.de>
+From: "=?utf-8?B?V29ybGQgU2NpZW50aWZpYyBQdWJsaXNoaW5nIENvLiBQdGUgTHRk?=" <newsletter@wspc.com>
+Subject: =?utf-8?Q?Free=20Access=20to=20Highly=20Cited=20Articles=20from=20Discrete=20Mathematics,=20Algorithms=20and=20Applications?= 
+Reply-To: amirah@wspc.com 
+X-Sender: <newsletter@wspc.com> 
+X-AW1: 19262346 
+X-AW2: 28354176  
+X-AW3: 2868174 
+X-AW4: 254197 
+X-AW5: 91731 
+X-AW6: 1 
+X-AW7: 1
+X-Mailer: Mailpro Mailer 
+X-Campaign: mailpro2868174 
+X-Report-Abuse: https://www.mailpro.com/support/anti-spam-form.asp?id=28354176 
+List-Unsubscribe: <mailto:lorenz@mpi-inf.mpg.de?subject=Free%20Access%20to%20Highly%20Cited%20Articles%20from%20Discrete%20Mathematics,%20Algorithms%20and%20Applications>,<https://maxony.send62.mp-newsletter.ch/camp/unsub-2868174-1-28354176.html>
+MIME-Version: 1.0
+Content-Type:multipart/alternative; boundary="mpdfa8cbebf3764e9fbb8f0e655c0a2027"
+Message-ID: <0.0.6.F2.1DBA9FF5712FD41.D42BF@saturne114.mail.mailpro.net>
+Date: Thu, 10 Apr 2025 12:10:45 +0200
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 9.4 (+++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: MANY_INVISIBLE_PARTS(0.05)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: REPLYTO_DOM_EQ_FROM_DOM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: R_PARTS_DIFFER(1.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MPI_BODY_RCPTEMAIL(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_FAIL(0.00)
+ Symbol: FROM_EXCESS_BASE64(1.50)
+ Symbol: RBL_SENDERSCORE_REPUT_8(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MPI_PROFESSOR_BODY(0.00)
+ Symbol: SUBJ_EXCESS_QP(1.20)
+ Symbol: DMARC_POLICY_ALLOW_WITH_FAILURES(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: XM_UA_NO_VERSION(0.01)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: ZERO_FONT(0.10)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: R_BAD_CTE_7BIT(1.05)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(3.46)
+ Message-ID: 0.0.6.F2.1DBA9FF5712FD41.D42BF@saturne114.mail.mailpro.net
+X-RSPAMD-Bar: +++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ *  1.7 URIBL_BLACK Contains an URL listed in the URIBL blacklist
+ *      [URI: mp-newsletter.ch]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [62.133.56.161 listed in wl.mailspike.net]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.1 MIME_HTML_MOSTLY BODY: Multipart message mostly text/html MIME
+ *  0.8 MPART_ALT_DIFF BODY: HTML and text parts are different
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.0 FROM_EXCESS_BASE64 From: base64 encoded unnecessarily
+ *  1.0 THIS_AD "This ad" and variants
+ -------------------------------------------------------------------------------
+ * 00.5 Total Score
+X-Spam-MPI-Level: [BBBBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  REPLYTO_DOM_EQ_FROM_DOM  TO_DN_NONE  PREVIOUSLY_DELIVERED  R_PARTS_DIFFER  HAS_LIST_UNSUB  MIME_GOOD  MPI_BODY_RCPTEMAIL  RWL_MAILSPIKE_POSSIBLE  R_SPF_FAIL  FROM_EXCESS_BASE64  RBL_SENDERSCORE_REPUT_8  ASN  MPI_PROFESSOR_BODY  SUBJ_EXCESS_QP  DMARC_POLICY_ALLOW_WITH_FAILURES  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  DMARC_POLICY_ALLOW  NEURAL_SPAM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  XM_UA_NO_VERSION  R_DKIM_ALLOW  GREYLIST  ZERO_FONT  URI_COUNT_ODD  RCPT_COUNT_ONE  ARC_NA  R_BAD_CTE_7BIT  MIME_TRACE  HAS_REPLYTO  BAYES_SPAM  
+    [/] URIBL_BLACK RCVD_IN_MSPIKE_H2 DKIM_SIGNED DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 MIME_HTML_MOSTLY MPART_ALT_DIFF HTML_MESSAGE FROM_EXCESS_BASE64 THIS_AD 
+X-MPI-Decontamination: F07509EF68BDC45466EA71E83C8B0990583480B1
+X-TUID: nHifEXYAIO9Q
+
+ This is a multi-part message in MIME format.
+ 
+--mpdfa8cbebf3764e9fbb8f0e655c0a2027
+Content-Type: text/plain; charset=charset="utf-8" 
+
+
+--mpdfa8cbebf3764e9fbb8f0e655c0a2027
+Content-Type: text/html; charset="utf-8" 
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html dir="ltr" lang="en" style="padding:0;Margin:0" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+	<meta content="width=device-width, initial-scale=1" name="viewport">
+	<meta charset="UTF-8">
+	<meta name="x-apple-disable-message-reformatting">
+	<meta content="IE=edge" http-equiv="X-UA-Compatible">
+	<meta content="telephone=no" name="format-detection">
+	<title>Free Access to Highly Cited Articles from Discrete Mathematics, Algorithms and Applications</title>
+	<!--[if (mso 16)]><style type="text/css">     a {text-decoration: none;}     </style><![endif]--><!--[if gte mso 9]><style>sup { font-size: 100% !important; }</style>
+<![endif]-->
+	<base href="https://www.worldscientific.com/"><!--[if gte mso 9]><noscript> <xml> <o:OfficeDocumentSettings> <o:AllowPNG></o:AllowPNG> <o:PixelsPerInch>96</o:PixelsPerInch> </o:OfficeDocumentSettings> </xml> </noscript><![endif]--><!--[if mso]><xml> <w:WordDocument xmlns:w="urn:schemas-microsoft-com:office:word"> <w:DontUseAdvancedTypographyReadingMail></w:DontUseAdvancedTypographyReadingMail> </w:WordDocument> </xml>
+<![endif]-->
+	<style type="text/css">#outlook a { padding:0; } .ExternalClass { width:100%; } .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div { line-height:100%; } .bo { mso-style-priority:100!important; text-decoration:none!important; } a[x-apple-data-detectors] { color:inherit!important; text-decoration:none!important; font-size:inherit!important; font-family:inherit!important; font-weight:inherit!important; line-height:inherit!important; } .bn { display:none; float:left; overflow:hidden; width:0; max-height:0; line-height:0; mso-hide:all; } .cj:hover a.bo, .cj:hover button.bo { background:#56d66b!important; } .cj:hover { border-color:#42d159 #42d159 #42d159 #42d159!important; background:#56d66b!important; } @media only screen and (max-width:600px) {p, ul li, ol li, a { line-height:150%!important } h1, h2, h3, h1 a, h2 a, h3 a {
+ line-height:120%!important }
+ h1 { font-size:20px!important; text-align:center } h2 { font-size:18px!important; text-align:center } h3 { font-size:16px!important; text-align:center } .cq p, .cq ul li, .cq ol li, .cq a { font-size:16px!important } .cp p, .cp ul li, .cp ol li, .cp a { font-size:14px!important } .co p, .co ul li, .co ol li, .co a { font-size:11px!important } *[class="gmail-fix"] { display:none!important } .cl, .cl h1, .cl h2, .cl h3 { text-align:center!important } .ce table, .cf, .cg, .ch, .ci { width:100%!important } .cb table, .cc table, .cd table, .cb, .cd, .cc { width:100%!important; max-width:600px!important } .adapt-img { width:100%!important; height:auto!important } .by { padding-right:0!important } .bu { padding-bottom:20px!important } .bs, .bt { display:none!important } table.bq, .esd-block-html table { width:auto!important } table.bp { display:inline-block!important } table.bp td {
+ display:inline-block!important }
+ .bh { padding:10px!important } } @media screen and (max-width:384px) {.mail-message-content { width:414px!important } }
+	</style>
+</head>
+<body style="font-family:arial, 'helvetica neue', helvetica, sans-serif;width:100%;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;padding:0;Margin:0">
+<div class="es-wrapper-color" dir="ltr" lang="en" style="background-color:#F6F6F6"><!--[if gte mso 9]><v:background xmlns:v="urn:schemas-microsoft-com:vml" fill="t"> <v:fill type="tile" color="#f6f6f6"></v:fill> </v:background><![endif]-->
+<table cellpadding="0" cellspacing="0" class="es-wrapper" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;padding:0;Margin:0;width:100%;height:100%;background-repeat:repeat;background-position:center top;background-color:#F6F6F6" width="100%">
+	<tbody>
+		<tr style="border-collapse:collapse">
+			<td style="padding:0;Margin:0" valign="top">
+			<table align="center" cellpadding="0" cellspacing="0" class="cc" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width:100%;background-color:transparent;background-repeat:repeat;background-position:center top">
+				<tbody>
+					<tr style="border-collapse:collapse">
+						<td align="center" bgcolor="#efefef" class="ce" style="padding:0;Margin:0;background-color:#efefef">
+						<table align="center" bgcolor="#efefef" cellpadding="0" cellspacing="0" class="cq" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-color:#efefef;width:600px">
+							<tbody>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" style="padding:0;Margin:0;width:560px" valign="top">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="center" style="padding:0;Margin:0;color:#666666">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:16.5px;color:#666666;font-size:11px"><a class="view" href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#666666;font-size:11px" target="_blank">View&nbsp;Email In Browser</a> | <a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729705.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#666666;font-size:11px" target="_blank">Add us to your address
+ book</a></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<table align="center" cellpadding="0" cellspacing="0" class="cb" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width:100%">
+				<tbody>
+					<tr style="border-collapse:collapse">
+						<td align="center" bgcolor="#efefef" style="padding:0;Margin:0;background-color:#efefef">
+						<table align="center" bgcolor="#ffffff" cellpadding="0" cellspacing="0" class="cp" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-color:#FFFFFF;width:600px">
+							<tbody>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" style="padding:0;Margin:0;width:600px" valign="top">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="center" style="padding:0;Margin:0;font-size:0px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729706.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#1511C8;font-size:14px" target="_blank"><img alt="" class="adapt-img" src="https://fcbdjo.stripocdn.email/content/guids/CABINET_3565b8af805de62181f2930a5012618922cb7cbf29035fad3e71d609a89a8ddd/images/wspc_connect_white_0hQ.jpg" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" width="600"></a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="center" style="padding:0;Margin:0;font-size:0px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729707.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#1511C8;font-size:14px" target="_blank"><img alt="" class="adapt-img" src="https://fcbdjo.stripocdn.email/content/guids/CABINET_95d8a30362f5d81d9903a350e0039fa26e18123bb8fc0f9fa3851c67efb76424/images/310325_to_040425_dmaa_highly_cited.jpg" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" width="600"></a></td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:20px;Margin:0">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" style="padding:0;Margin:0;width:560px" valign="top">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px"><strong>Dear Professor L. Leutgeb,</strong></p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">&nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">We&rsquo;re pleased to offer you <b>free access</b> to highly cited articles from <a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729707.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#1511C8;font-size:15px" target="_blank">Discrete Mathematics, Algorithms and Applications</a> (DMAA) <b>until July 31, 2025.</b>&nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">&nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">The journal aims to advance and promote the theory and practical applications of discrete mathematics. DMAA is led by Prof. Ding-Zhu Du (University of Texas at Dallas, USA) and Prof. Jinlong Shu (Shanghai Normal University, China).&nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">&nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">We invite you to explore these papers, which we believe will be of interest to your research. If you find our publication valuable, we would appreciate your recommendation. Simply reply to this email with:&nbsp; &nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">&quot;Yes, I believe Discrete Mathematics, Algorithms and Applications is an essential resource for my university&rsquo;s research and teaching activities and therefore should be available in the library.&rdquo;&nbsp;</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" bgcolor="#cfe2f3" style="Margin:0;padding-top:5px;padding-bottom:5px;padding-left:20px;padding-right:20px;background-color:#cfe2f3">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" style="padding:0;Margin:0;width:560px" valign="top">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="center" style="padding:0;Margin:0;padding-top:10px;padding-bottom:10px">
+															<h4 style="Margin:0;line-height:27px;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:18px;color:#333333"><strong>Free to read until </strong><b>July 31</b><strong>, 2025</strong></h4>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729708.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#002a64;font-size:14px;font-weight:bold" target="_blank">Tensor products and strong products of soft graphs</a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">Bobin George, Jinta Jose, and Rajesh K. Thumbakara</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729709.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#002a64;font-size:14px;font-weight:bold" target="_blank">Progress on fault-tolerant locating-dominating sets</a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">Devin C. Jean and Suk J. Seo</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729710.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#002a64;font-size:14px;font-weight:bold" target="_blank">Total dominator coloring number of middle graphs</a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">Farshad Kazemnejad, Behnaz Pahlavsay, Elisa Palezzato, and Michele Torielli</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729711.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#002a64;font-size:14px;font-weight:bold" target="_blank">Signless Laplacian energies of non-commuting graphs of finite groups and related results</a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">Monalisha Sharma and Rajat Kanti Nath</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729712.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#002a64;font-size:14px;font-weight:bold" target="_blank">Discrete representations of orbit structures of flows for topological data analysis</a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">Takashi Sakajo and Tomoo Yokoyama</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729713.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#002a64;font-size:14px;font-weight:bold" target="_blank">A family of multicolor lights out games</a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">Luciana Ferman and Crista Arangala</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729714.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#002a64;font-size:14px;font-weight:bold" target="_blank">Maker-Breaker metric resolving games on graphs</a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">Cong X. Kang and Eunjeong Yi</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729715.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#002a64;font-size:14px;font-weight:bold" target="_blank">On metric dimension of some planar graphs with 2n odd sided faces</a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">Sunny Kumar Sharma, Vijay Kumar Bhat, and Pradeep Singh</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729716.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#002a64;font-size:14px;font-weight:bold" target="_blank">On local antimagic chromatic number of cycle-related join graphs II</a></td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">Gee-Choon Lau, K. Premalatha, S. Arumugam, and Wai Chee Shiu</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="Margin:0;padding-bottom:20px;padding-left:20px;padding-right:20px;padding-top:30px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="left" style="padding:0;Margin:0;width:560px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="center" style="padding:20px;Margin:0;font-size:0">
+															<table border="0" cellpadding="0" cellspacing="0" height="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+																<tbody>
+																	<tr style="border-collapse:collapse">
+																		<td style="padding:0;Margin:0;border-bottom:1px solid #cccccc;background:unset;height:0px;width:100%;margin:0px">&nbsp;</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:10px;Margin:0">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">Thank you for your support.</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">&nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px">Best regards,&nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px"><strong>The DMAA Editorial Team</strong></p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:15px"><i>Check out World Scientific&rsquo;s </i><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729717.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#1511C8;font-size:15px" target="_blank"><i>latest Mathematics publications</i></a>&nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:30px;color:#333333;font-size:14px"><span style="font-size:15px"><i>Browse Mathematics </i><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729718.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#1511C8;font-size:15px" target="_blank"><i>books</i></a><i> and </i><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729719.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#1511C8;font-size:15px"
+ target="_blank"><i>journals</i></a><i> from World Scientific</i>&nbsp;</span><i style="font-size:15px">&nbsp;</i></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" style="padding:0;Margin:0;width:600px" valign="top">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="center" style="padding:0;Margin:0;font-size:0px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729720.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#1511C8;font-size:14px" target="_blank"><img alt="" class="adapt-img" src="https://fcbdjo.stripocdn.email/content/guids/CABINET_3565b8af805de62181f2930a5012618922cb7cbf29035fad3e71d609a89a8ddd/images/nobel_banner_ideas_that_changed_the_world_Um3.jpg" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" width="600"></a></td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<table align="center" cellpadding="0" cellspacing="0" class="cd" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width:100%;background-color:transparent;background-repeat:repeat;background-position:center top">
+				<tbody>
+					<tr style="border-collapse:collapse">
+						<td align="center" bgcolor="#efefef" style="padding:0;Margin:0;background-color:#efefef">
+						<table align="center" bgcolor="#efefef" cellpadding="0" cellspacing="0" class="co" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-color:#efefef;width:600px">
+							<tbody>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="padding:0;Margin:0;padding-bottom:20px;padding-top:40px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" style="padding:0;Margin:0;width:600px" valign="top">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="center" class="bh" style="padding:0;Margin:0;font-size:0px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729721.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#FFFFFF;font-size:14px" target="_blank"><img alt="World Scientific Publishing Co." class="adapt-img" src="https://gallery.mailchimp.com/5a49d15f21f692f9e1dbd7609/images/e6fecb42-a13a-4fca-9883-47dc961c0f09.png" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" title="World Scientific Publishing Co." width="208"></a></td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" bgcolor="#efefef" style="padding:0;Margin:0;padding-bottom:5px;padding-left:20px;padding-right:20px;background-color:#efefef"><!--[if mso]><table style="width:560px" cellpadding="0" cellspacing="0"><tr>
+<td style="width:230px" valign="top"><![endif]-->
+									<table align="left" cellpadding="0" cellspacing="0" class="ch" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:left">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" class="by bu" style="padding:0;Margin:0;width:210px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" style="padding:0;Margin:0">
+															<p class="cl" style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:helvetica, 'helvetica neue', arial, verdana, sans-serif;line-height:21px;color:#333333;font-size:14px">World Scientific Publishing Co Ltd 5 Toh Tuck Link<br>
+															Singapore 596224</p>
+
+															<p class="cl" style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px">&nbsp;</p>
+
+															<p class="cl" style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px"><a href="mailto:sales@wspc.com.sg?subject=Sales%20Enquiry" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:14px;line-height:21px;font-family:helvetica, 'helvetica neue', arial, verdana, sans-serif" target="_blank">sales@wspc.com.sg</a></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+												<td class="bt" style="padding:0;Margin:0;width:20px">&nbsp;</td>
+											</tr>
+										</tbody>
+									</table>
+									<!--[if mso]></td>
+<td style="width:137px" valign="top"><![endif]-->
+
+									<table align="left" cellpadding="0" cellspacing="0" class="ch" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:left">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" class="by bu" style="padding:0;Margin:0;width:137px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" esdev-links-color="#333333" style="padding:0;Margin:0">
+															<p class="cl" style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729722.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:14px" target="_blank">About Us</a><br>
+															<a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729723.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:14px" target="_blank">For Authors</a></p>
+
+															<p class="cl" style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729724.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:14px" target="_blank">For Booksellers</a></p>
+
+															<p class="cl" style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729725.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:14px" target="_blank">For Librarians</a></p>
+
+															<p class="cl" style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729726.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:14px" target="_blank">Copyright &amp; Permissions</a></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									<!--[if mso]></td><td style="width:20px"></td>
+<td style="width:173px" valign="top"><![endif]-->
+
+									<table align="right" cellpadding="0" cellspacing="0" class="ci" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:right">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" class="by bu" style="padding:0;Margin:0;width:173px">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="left" bgcolor="transparent" style="padding:0;Margin:0">
+															<p class="cl" style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729727.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:14px" target="_blank">Translation Rights</a><br>
+															<a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729728.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:14px" target="_blank">Contact Us</a></p>
+
+															<p class="cl" style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:14px"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729729.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:14px" target="_blank">FAQ</a></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									<!--[if mso]></td></tr></table><![endif]--></td>
+								</tr>
+								<tr style="border-collapse:collapse">
+									<td align="left" style="Margin:0;padding-top:20px;padding-bottom:20px;padding-left:20px;padding-right:20px">
+									<table cellpadding="0" cellspacing="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+										<tbody>
+											<tr style="border-collapse:collapse">
+												<td align="center" style="padding:0;Margin:0;width:560px" valign="top">
+												<table cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px" width="100%">
+													<tbody>
+														<tr style="border-collapse:collapse">
+															<td align="center" style="padding:0;Margin:0;padding-bottom:10px">
+															<table cellpadding="0" cellspacing="0" class="bq bp" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
+																<tbody>
+																	<tr style="border-collapse:collapse">
+																		<td align="center" style="padding:0;Margin:0;padding-right:10px" valign="top"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729730.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#FFFFFF;font-size:14px" target="_blank"><img alt="Х" src="https://fcbdjo.stripocdn.email/content/assets/img/social-icons/circle-colored/x-circle-colored.png" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" title="Х" width="32"></a></td>
+																		<td align="center" style="padding:0;Margin:0;padding-right:10px" valign="top"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729731.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#FFFFFF;font-size:14px" target="_blank"><img alt="Fb" src="https://fcbdjo.stripocdn.email/content/assets/img/social-icons/circle-colored/facebook-circle-colored.png" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" title="Facebook" width="32"></a></td>
+																		<td align="center" style="padding:0;Margin:0;padding-right:10px" valign="top"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729732.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#FFFFFF;font-size:14px" target="_blank"><img alt="Yt" src="https://fcbdjo.stripocdn.email/content/assets/img/social-icons/circle-colored/youtube-circle-colored.png" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" title="Youtube" width="32"></a></td>
+																		<td align="center" style="padding:0;Margin:0;padding-right:10px" valign="top"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729733.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#FFFFFF;font-size:14px" target="_blank"><img alt="Ig" src="https://fcbdjo.stripocdn.email/content/assets/img/social-icons/circle-colored/instagram-circle-colored.png" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" title="Instagram" width="32"></a></td>
+																		<td align="center" style="padding:0;Margin:0;padding-right:10px" valign="top"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729734.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#FFFFFF;font-size:14px" target="_blank"><img alt="In" src="https://fcbdjo.stripocdn.email/content/assets/img/social-icons/circle-colored/linkedin-circle-colored.png" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" title="Linkedin" width="32"></a></td>
+																		<td align="center" style="padding:0;Margin:0" valign="top"><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729735.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#FFFFFF;font-size:14px" target="_blank"><img alt="Website" src="https://fcbdjo.stripocdn.email/content/assets/img/other-icons/circle-colored/link-circle-colored.png" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" title="Website" width="32"></a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="left" esdev-links-color="#333333" style="padding:0;Margin:0;padding-top:5px">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#333333;font-size:13px"><span style="font-size:14px"><strong>Terms &amp; Conditions</strong></span><br>
+															An ordering guide can be found <strong><a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0-11729736.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#002a64;font-size:13px;line-height:19.5px" target="_blank">here</a></strong>. Prices are subject to change without prior notice. This promotion is available only to individuals purchasing directly from World Scientific&#39;s web site. It is not available to libraries and booksellers. Not available in India and SAARC countries. Promotion is valid while stocks last. Delivery may be delayed up to 2 months due to high demand. S$ price is valid for Singapore markets only. If you have any questions or require more information, please email us at <a
+ href="mailto:sales@wspc.com.sg?subject=Sale%20Enquiry" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#002a64;font-size:13px;line-height:19.5px" target="_blank">sales@wspc.com.sg</a></p>
+															</td>
+														</tr>
+														<tr style="border-collapse:collapse">
+															<td align="center" esdev-links-color="#333333" style="padding:0;Margin:0;padding-top:15px">
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:19.5px;color:#808080;font-size:13px">This email was sent to lorenz@mpi-inf.mpg.de.</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:19.5px;color:#808080;font-size:13px">&nbsp;</p>
+
+															<p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:19.5px;color:#333333;font-size:13px"><span style="color:#808080">You are receiving this email because we thought you might be interested.</span><br>
+															<em><span style="color:#808080">Want to change how you receive these emails?<br>
+															You can <a href="https://worldscientificpublishing.send62.mp-newsletter.ch/free-access-to-highly-cited-articles-from-discrete-mathemati/unsub-MW9JUklDOWxzUUdTLzdPa2FMZm5QaUtlYVFqOHFkMmJRNUprV0ttLzN1dz0-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0.html" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#808080;font-size:13px;line-height:19.5px" target="_blank">unsubscribe</a> from this list.<br>
+															<br>
+															Copyright &copy; 2025 World Scientific Publishing Co. Pte Ltd</span></em></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+<img src="https://worldscientificpublishing.send62.mp-newsletter.ch/VUpsTldLNWwyS3A2b24xbmNzTG5MUT09-1-R2JiNndURFArbzBQZjhtM05NWkVhOERIRFhtcnNCRnZYTG9lbHY5c3Q2Zz0.png" height="1" width="1" border="0" /></body>
+</html>
+
+
+--mpdfa8cbebf3764e9fbb8f0e655c0a2027--

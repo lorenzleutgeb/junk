@@ -1,0 +1,279 @@
+Return-Path: <postmaster@526897.puressdvps.com>
+Received: from mp1.migadu.com ([2001:41d0:1008:1e59::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms15.migadu.com with LMTPS
+	id 6GUqGe5RW2bcXAEAlI8STg
+	(envelope-from <postmaster@526897.puressdvps.com>); Sat, 01 Jun 2024 18:53:02 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id MJnzFe5RW2aTagEA62LTzQ
+	(envelope-from <postmaster@526897.puressdvps.com>); Sat, 01 Jun 2024 18:53:02 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=paulo.com header.s=dkim header.b=pseRkcCI;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of postmaster@526897.puressdvps.com has no SPF policy when checking 188.240.52.67) smtp.mailfrom=postmaster@526897.puressdvps.com
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1717260782; a=rsa-sha256;
+	cv=none;
+	b=oAZ0d2KSDsT6bi4cBOk01ONw/vnL2pckv1MBq8ptf8vao0gBTxcPrpPYhhlsuC1Vwp+XOM
+	SadA9fmOSZQvWDPVrTum/zIXjEV5N6BHkgb+Lf1Jt5hz0pRi5qBodl+ynnfBQZ5Eza3CP0
+	xfWQ0QVc4B7Rh+/6a0zVNIp+9H6dmQx217lIGDlpCUnTMX0tdgJfdQ3oY0DHiC49hGXR6R
+	1hOYcmjKcFhfqKcFPlQxaAU7OzVLvc8nzRC6Xz8THLYt0cgXOqBzvVV1A0LaBDZ1xvLdn3
+	b37alsw6ju343Tz4ftol6nsHcJWI6gH5wG8DPerCJSvTmnCfkur+9i1J8s75Qg==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=paulo.com header.s=dkim header.b=pseRkcCI;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of postmaster@526897.puressdvps.com has no SPF policy when checking 188.240.52.67) smtp.mailfrom=postmaster@526897.puressdvps.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1717260782;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=rvUemrP+rYuPleXsBP3dJqIbf1pSMX94dmzaLjjLlhQ=;
+	b=obJWyyu8zgen5uIvVZv3tXLRSDaOoFhW0Cs2HgGjfqHHnqAkDEJEqygtTFWQ9u1C5GCPmU
+	J5H+7S0QBCPgL6gBhRzPMynyH6kxffo1FBTWRUUDOy9JKQpDcuEIoeI34miC1Ztth2O8b+
+	XgLsfsiQmrVdw6T+fabV8dg95+lEdrXEd9Vczbvlm8sYbwa0A7AMuoyxb9leBZ3ujQcfsD
+	Ld57/nLfRPdBEqAroUW9L88J9slil6PARQ6l2Hheo0oyUoDkHR0gcdW0TjIbtSjeWzV3Uj
+	13wRVewlwiJ+jtpNIxVwUydBEzeY8MjZ7Jau9wZl3JeHawo2z9uagUK3WbtdHA==
+Received: from 526897.puressdvps.com (188-240-52-67.colo.transip.net [188.240.52.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 843B768098
+	for <kontakt@htlwienwest-alumni.at>; Sat,  1 Jun 2024 18:52:58 +0200 (CEST)
+Received: from 526897.puressdvps.com (localhost [127.0.0.1])
+	by 526897.puressdvps.com (Postfix) with ESMTP id 4Vs5Sw4h6Mz4Gnk
+	for <kontakt@htlwienwest-alumni.at>; Sat,  1 Jun 2024 16:45:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=paulo.com; h=
+	message-id:date:organization:mime-version:content-type:to
+	:subject:from; s=dkim; t=1717260320; x=1719852321; bh=edADcLqh9H
+	YWaLgfv5eqbeFsWB/RyRB9aAY/lZns3H4=; b=pseRkcCIUXgnHrPNAMH7GN9Uvh
+	ltYLb9jSJ/9HJByIdlywySRGiI8nbLSkmUgGkNX19txD/jYZD3fe9rBh0QyTC9GB
+	C7LCZLsfgrP6QWNuWcOszzNAnkn22ieYTWwdmjXM6BkzUFkCgfS9p9IxKULpdBHz
+	Yr4A/ic9+KWFVGB3q88hj++j1j0qCbRdLFaL9FjvTjs3BV+0urskHZ5izrr4hGUV
+	6nTi86fiIoUQ2cDP33FhTEv99ff2BVUanbFb6/GuKLyeWsbeES6kw+AbJ2Qfl9N2
+	ZQKjOBqV+0tOxf1S4eEguNbqwLdTYeipsX+FY6pJytR8JZpDttE+gNViYR7A==
+X-Virus-Scanned: Debian amavisd-new at 526897.puressdvps.com
+Received: from 526897.puressdvps.com ([127.0.0.1])
+	by 526897.puressdvps.com (526897.puressdvps.com [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id aw1aXWSlWbqa for <kontakt@htlwienwest-alumni.at>;
+	Sat,  1 Jun 2024 16:45:20 +0000 (UTC)
+Received: from DESKTOP-M453187 (localhost [127.0.0.1])
+	by 526897.puressdvps.com (Postfix) with ESMTP id 4Vs5Sw1L4dz4Gnf
+	for <kontakt@htlwienwest-alumni.at>; Sat,  1 Jun 2024 16:45:19 +0000 (UTC)
+From: "WORLD4YOU invoices" <postmaster@526897.puressdvps.com>
+Subject:
+ =?utf-8?B?RGllIGF1dG9tYXRpc2NoZSBWZXJsw6RuZ2VydW5nIGRlciBEb21haW4gd3d3Lmh0bHdpZW53ZXN0LmF0IGlzdCBmZWhsZ2VzY2hsYWdlbg==?=
+To: "kontakt" <kontakt@htlwienwest-alumni.at>
+Content-Type: multipart/alternative; boundary="B3pEx8L6NcUr5f9ouSh6h6vCOY5c=_OK1q"
+MIME-Version: 1.0
+Organization: WORLD4YOU invoices
+Date: Sat, 1 Jun 2024 17:45:19 +0100
+Message-Id: <4Vs5Sw1L4dz4Gnf@526897.puressdvps.com>
+X-Migadu-Country: NL
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Queue-Id: 843B768098
+X-Migadu-Scanner: mx12.migadu.com
+X-Migadu-Spam-Score: 7.23
+X-Spam-Score: 7.23
+X-TUID: B/qt9JihP1FB
+
+This is a multi-part message in MIME format
+
+--B3pEx8L6NcUr5f9ouSh6h6vCOY5c=_OK1q
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+
+
+=20
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sehr geehrte/r
+
+
+
+
+Wir m=C3=B6chten Sie heute freundlich daran erinnern, dass die Domain =
+www.htlwienwest.at  Ihrer Firma, mit der dieses E-Mail-Konto verbunden=
+ ist, am 01.06.2024 abl=C3=A4uft. Als verantwortungsbewusster Anbieter=
+ ist es uns ein Anliegen, Ihnen rechtzeitig =C3=BCber diese bevorstehe=
+nde Verl=C3=A4ngerung zu informieren.
+
+Hier k=C3=B6nnen Sie Ihre Dienste verl=C3=A4ngern : Domain erneuern
+
+Bitte denken Sie daran, dass Sie Gefahr laufen, die Dienste und alle d=
+amit verbundenen Daten, wie z. B. den Inhalt von Postf=C3=A4chern und =
+Datenbanken, zu verlieren, wenn Sie Ihre Dienste nicht bis zum Ablaufd=
+atum verl=C3=A4ngern.
+
+Rechnungsdatum: 31/05/2024 11:21:12
+Rechnungsnr.: GF9696
+Betrag: 5,20  EUR
+Status: Unbezahlt
+
+Dein world4you team
+
+---------------------------------------------------------
+
+WORLD4YOU GmbH
+Josefstrasse 218
+CH-8005 austria
+
+
+Commercial register: HRB 705547, Amtsgericht Mannheim=20
+
+---------------------------------------------------------=20
+
+=20
+
+
+
+
+
+    =20
+    =20
+
+    =20
+
+
+--B3pEx8L6NcUr5f9ouSh6h6vCOY5c=_OK1q
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+<html><head></head><body><div class=3D"message-htmlpart" id=3D"message=
+-htmlpart1"><!-- html ignored --><!-- head ignored --><!-- meta ignore=
+d --><div class=3D"rcmBody"><div class=3D"v1rcmBody">
+<div class=3D"v1v1text v1v1msg-view-text">
+					<div class=3D"v1v1msg-view-text-cnt">
+<div class=3D"v1v1xam_msg_class">
+<div class=3D"v1v1xmprfx_text v1v1xmprfx_msg-view-text">
+<div class=3D"v1v1xmprfx_msg-view-text-cnt">
+<div class=3D"v1v1xam_msg_class">
+<div class=3D"v1v1xmprfx_xmprfx_text v1v1xmprfx_xmprfx_msg-view-text">=
+
+<div class=3D"v1v1xmprfx_xmprfx_msg-view-text-cnt">
+<div class=3D"v1v1xam_msg_class">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_text v1v1xmprfx_xmprfx_xmprfx_m=
+sg-view-text">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_msg-view-text-cnt">
+<div class=3D"v1v1xam_msg_class">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_text v1v1xmprfx_xmprfx_x=
+mprfx_xmprfx_msg-view-text">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_msg-view-text-cnt">
+<div class=3D"v1v1xam_msg_class">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_text v1v1xmprfx_x=
+mprfx_xmprfx_xmprfx_xmprfx_msg-view-text">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_msg-view-text-cnt=
+">
+<div class=3D"v1v1xam_msg_class">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_text v1v1x=
+mprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_msg-view-text">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_msg-view-t=
+ext-cnt">
+<div class=3D"v1v1xam_msg_class">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_tex=
+t v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_msg-view-text">=
+
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_msg=
+-view-text-cnt">
+<div class=3D"v1v1xam_msg_class">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmp=
+rfx_content-message">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmp=
+rfx_text v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_m=
+sg-view-text">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmp=
+rfx_msg-view-text-cnt">
+<div class=3D"v1v1xam_msg_class">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmp=
+rfx_xmprfx_content-message">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmp=
+rfx_xmprfx_text v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_x=
+mprfx_xmprfx_msg-view-text">
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmp=
+rfx_xmprfx_msg-view-text-cnt">
+<div class=3D"v1v1xam_msg_class">
+<p>Sehr geehrte/r</p>
+<p><br></p>
+<p>Wir m=C3=B6chten Sie heute freundlich daran erinnern, dass die Doma=
+in www.htlwienwest.at&nbsp;<strong></strong>&nbsp;Ihrer Firma, mit der=
+ dieses E-Mail-Konto verbunden ist, am <strong>01.06.2024</strong> abl=
+=C3=A4uft. Als verantwortungsbewusster Anbieter ist es uns ein Anliege=
+n, Ihnen rechtzeitig =C3=BCber diese bevorstehende Verl=C3=A4ngerung z=
+u informieren.</p>
+<p>Hier k=C3=B6nnen Sie Ihre Dienste verl=C3=A4ngern : <a href=3D"http=
+s://dogadogmbh.com" target=3D"_blank" rel=3D"noreferrer"><strong>Domai=
+n erneuern</strong></a></p>
+<p>Bitte denken Sie daran, dass Sie Gefahr laufen, die Dienste und all=
+e damit verbundenen Daten, wie z. B. den Inhalt von Postf=C3=A4chern u=
+nd Datenbanken, zu verlieren, wenn Sie Ihre Dienste nicht bis zum Abla=
+ufdatum verl=C3=A4ngern.</p>
+<p>Rechnungsdatum: 31/05/2024 11:21:12<br>Rechnungsnr.: GF9696<br>Betr=
+ag: 5,20&nbsp; EUR<br>Status: Unbezahlt</p>
+<p>Dein&nbsp;<em style=3D"color: rgb(0, 0, 0); background-color: rgb(2=
+55, 255, 102);">world4you </em>team</p>
+<p>---------------------------------------------------------</p>
+<p><em style=3D"color: rgb(0, 0, 0); background-color: rgb(255, 255, 1=
+02);"><font style=3D"background-color: rgb(255, 255, 255);">WORLD4YOU =
+GmbH<br>Josefstrasse 218<br>CH-8005 austria</font></em><br></p>
+<p>Commercial register: HRB 705547, Amtsgericht Mannheim </p>
+<p>--------------------------------------------------------- <br></p><=
+/div></div>&nbsp;</div></div></div></div></div></div></div></div></div=
+></div></div>
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_msg-view-a=
+ttach-preview"></div></div></div></div>
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_msg-view-quoted-m=
+essage-button v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_removed"><br></di=
+v>
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_xmprfx_msg-view-attach-p=
+review"></div></div></div></div>
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_xmprfx_msg-view-attach-preview"=
+></div></div></div></div>&nbsp;&nbsp;&nbsp;&nbsp;=20
+<div class=3D"v1v1xmprfx_xmprfx_xmprfx_msg-view-attach-preview"></div>=
+</div></div></div>&nbsp;&nbsp;&nbsp;&nbsp;=20
+<div class=3D"v1v1xmprfx_xmprfx_msg-view-attach-preview"></div></div><=
+/div></div>
+<div class=3D"v1v1xmprfx_msg-view-attach-preview"></div></div>
+</div>
+</div>
+&nbsp;&nbsp;&nbsp;&nbsp;
+					<div class=3D"v1v1msg-view-attach-preview"></div>
+				</div>
+</div></div></div></body></html>
+
+
+--B3pEx8L6NcUr5f9ouSh6h6vCOY5c=_OK1q--

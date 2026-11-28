@@ -1,0 +1,787 @@
+Return-Path: <bounce-mc.us21_201911518.12709583-b2918297b6@mail87.suw91.mcdlv.net>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id MME0EUCZQGeb2QAA62LTzQ:P1
+	(envelope-from <bounce-mc.us21_201911518.12709583-b2918297b6@mail87.suw91.mcdlv.net>)
+	for <lorenz@leutgeb.xyz>; Fri, 22 Nov 2024 14:46:24 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id MME0EUCZQGeb2QAA62LTzQ
+	(envelope-from <bounce-mc.us21_201911518.12709583-b2918297b6@mail87.suw91.mcdlv.net>)
+	for <lorenz@leutgeb.xyz>; Fri, 22 Nov 2024 15:46:24 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=mailchimpapp.net header.s=k3 header.b=f6C773br;
+	spf=pass (aspmx1.migadu.com: domain of bounce-mc.us21_201911518.12709583-b2918297b6@mail87.suw91.mcdlv.net designates 198.2.184.87 as permitted sender) smtp.mailfrom=bounce-mc.us21_201911518.12709583-b2918297b6@mail87.suw91.mcdlv.net;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1732286783; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=5zFdCuKiWIcRWSyk2KEbwDK7pl3KZm8m8dpX7qGbvTg=;
+	b=V4Ldkz+RwRdEX/6AJ4brGCjTTXgEM+kRezVSeMNDwx5m+ya3Fk30k4I3wjze02RpehJI5y
+	Gja7WgsR3Y3liO8QSus/b3owU8lQMIhUpYYvVCLtDGrXe5DsvIul53Pwsk+UjW8BJQbvAl
+	+o7d0EmINHWfhVeZsStTo5QSpHT6Y5M=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=mailchimpapp.net header.s=k3 header.b=f6C773br;
+	spf=pass (aspmx1.migadu.com: domain of bounce-mc.us21_201911518.12709583-b2918297b6@mail87.suw91.mcdlv.net designates 198.2.184.87 as permitted sender) smtp.mailfrom=bounce-mc.us21_201911518.12709583-b2918297b6@mail87.suw91.mcdlv.net;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1732286783; a=rsa-sha256; cv=none;
+	b=uKvqY5cZue4xSYJ8l8t/xcQ4tvSqwhu0hMN8a2dmvHS1qKmHGwZ/cNrQWBfm4XgK2Zobql
+	fX3xPg/Rp2rpcE3Lr4WHRcUPkAWIQMNFC8CjNinBCY8uK8/etIScpDsGsT6WFC8R7verMu
+	IgXGtS3A0sXmZa+7mXyD+SdUXq5yedY=
+Received: from mail87.suw91.mcdlv.net (mail87.suw91.mcdlv.net [198.2.184.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id E031846E6D
+	for <lorenz@leutgeb.xyz>; Fri, 22 Nov 2024 15:46:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailchimpapp.net;
+	s=k3; t=1732285671; x=1732546171;
+	i=booking=3Dunytedmusic.com@mailchimpapp.net;
+	bh=5zFdCuKiWIcRWSyk2KEbwDK7pl3KZm8m8dpX7qGbvTg=;
+	h=Subject:From:Reply-To:To:Date:Message-ID:X-MC-User:Feedback-ID:
+	 List-ID:List-Unsubscribe:List-Unsubscribe-Post:Content-Type:
+	 MIME-Version:CC:Date:Subject:From;
+	b=f6C773brz1XNJ/z2n+46ZAyRW9zkkWns90STAxCVgqMDxup/eNhJyh70484LtWTL0
+	 FHSZfmmFQw+ztIfzUxwytMKChuoOdIXNi4ZEmdADDWkzOLren8RWs63AbWYerBV9Ip
+	 8JgOCa/6HudmsqoMrU2bYeIU47XCU5m4R7DjaPZClr0YKD8/0eWo23MPvq3xBI7jnR
+	 6Rk3Jtr2J61Y8bfv/gHsvhYHssLyI7wCNJrgxFE81SDfnlTfBfGWXX87vZDpVUTK59
+	 HCAcD7LzWn3CN9bBME32tVjqZxo1c5pnqU456huV0O5fJ8uFgYbU+6UOOk1yU6BBYP
+	 Gtt8SHNcwB2gA==
+Received: from localhost (localhost [127.0.0.1])
+	by mail87.suw91.mcdlv.net (Mailchimp) with ESMTP id 4Xvy9z10qxz6DBgdg
+	for <lorenz@leutgeb.xyz>; Fri, 22 Nov 2024 14:27:51 +0000 (GMT)
+Subject: =?utf-8?Q?RELEASE=20NEWS=3A=20CHRIS=20ASSAAD=20=2D=20*RECEIVE*?=
+From: UNYTED MUSIC <booking@unytedmusic.com>
+Reply-To: =?utf-8?Q?UNYTED=20MUSIC?= <booking@unytedmusic.com>
+To: <lorenz@leutgeb.xyz>
+Date: Fri, 22 Nov 2024 14:27:45 +0000
+Message-ID: <60d71e3f0adb623ddc9bccaef.b2918297b6.20241122142726.dbadddbbe0.6dce6490@mail87.suw91.mcdlv.net>
+X-Mailer: Mailchimp Mailer - **CIDdbadddbbe0b2918297b6**
+X-Campaign: mailchimp60d71e3f0adb623ddc9bccaef.dbadddbbe0
+X-campaignid: mailchimp60d71e3f0adb623ddc9bccaef.dbadddbbe0
+X-Report-Abuse: Please report abuse for this campaign here: https://mailchimp.com/contact/abuse/?u=60d71e3f0adb623ddc9bccaef&id=dbadddbbe0&e=b2918297b6
+X-MC-User: 60d71e3f0adb623ddc9bccaef
+Feedback-ID: 201911518:201911518.12709583:us21:mc
+List-ID: 60d71e3f0adb623ddc9bccaefmc list <60d71e3f0adb623ddc9bccaef.321382.list-id.mcsv.net>
+X-Accounttype: pr
+List-Unsubscribe: <https://yoga-united-festival.us21.list-manage.com/unsubscribe?u=60d71e3f0adb623ddc9bccaef&id=9b45d1f996&t=h&e=b2918297b6&c=dbadddbbe0>, <mailto:unsubscribe-mc.us21_60d71e3f0adb623ddc9bccaef.dbadddbbe0-b2918297b6@unsubscribe.mailchimpapp.net?subject=unsubscribe>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Content-Type: multipart/alternative; boundary="_----------=_MCPart_151517951"
+MIME-Version: 1.0
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx11.migadu.com
+X-Migadu-Spam-Score: 7.24
+X-Spam-Score: 7.24
+X-Migadu-Queue-Id: E031846E6D
+X-TUID: lzpvC7/26oRk
+
+This is a multi-part message in MIME format
+
+--_----------=_MCPart_151517951
+Content-Type: text/plain; charset="utf-8"; format="fixed"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+https://www.instagram.com/unytedmusic/
+https://open.spotify.com/intl-de/track/1xrFFrxeh53sQhtkf6uLVy?si=3D5c77b3e=
+bce054ba5
+
+
+** OUT NOW
+------------------------------------------------------------
+
+
+** CHRIS ASSAAD
+------------------------------------------------------------
+
+
+** *RECEIVE*
+------------------------------------------------------------
+
+Following the success of his last release =E2=80=9CKind of Love=E2=80=9D
+
+Chris Assaad (https://www.instagram.com/chrisassaad/)  is once again inspi=
+ring with his new song "Receive=E2=80=9D (https://open.spotify.com/intl-de=
+/track/1xrFFrxeh53sQhtkf6uLVy?si=3D5c77b3ebce054ba5) . He invites us to su=
+rrender to the flow of life=2C to draw strength and to consciously experie=
+nce the beauty of the moment. With soulful melodies and a deeply moving me=
+ssage=2C Chris Assaad inspires us to let go=2C to allow love in and to per=
+ceive the light in ourselves and our surroundings.
+
+Immerse yourself in this musical embrace and let yourself be enchanted by=
+ Chris Assaad's sounds =E2=80=93 a journey to more mindfulness and your in=
+ner peace awaits you.
+
+You can listen and add =E2=80=9CReceive=E2=80=9D to your collection & play=
+lists on your platform of choice.
+
+LISTEN *RECEIVE* (https://open.spotify.com/intl-de/track/1xrFFrxeh53sQhtkf=
+6uLVy?si=3D5c77b3ebce054ba5)
+https://chrisassaad.com/about
+
+
+** ABOUT CHRIS ASSAAD
+------------------------------------------------------------
+
+Chris is a multi-talented artist=2C singer-songwriter=2C  wordsmith and st=
+oryteller. His songs are pure alchemy that open the heart and speak to the=
+ soul=2C connecting us to our wholeness and joy. His music  soothes and se=
+duces=2C moves and inspires. Seamlessly fusing an eclectic blend of folk=
+=2C soul=2C blues=2C reggae and R&B=2C all woven together by Chris' soulfu=
+l=2C richly textured=2C emotive voice.
+
+Chris is an up-and-coming artist within the conscious music community and=
+ wellness & transformation movement and has shared the stage with artists=
+ such as Trevor Hall=2C Ayla Nereo=2C Michael Franti and Nick Mulvey. He h=
+as also collaborated live and in the studio with Mose and has been a featu=
+red guest on Lee Harris=E2=80=99 Impact The World podcast and Portal Prese=
+nts live series.
+
+He has been growing an international grassroots community=2C sharing his e=
+clectic blend of soulful roots music=2C heart-opening songs and stories wi=
+th audiences in Canada=2C Australia=2C the US & Europe playing concert and=
+ festival dates from Wanderlust Whistler to The Sound Dome in Sydney to th=
+e Great Hall in Toronto.
+https://open.spotify.com/intl-de/artist/7y7qXVVWTFzoGTj3qiwCKv?si=3D6AYNtP=
+lXSLagsn8YpVugUQ
+https://www.instagram.com/chrisassaad
+https://www.youtube.com/channel/UCZq5jdUMZxea49FsDKz-aAg
+https://chrisassaad.com/about
+
+
+** =E2=80=9CMusic is a higher revelation than all wisdom and philosophy=E2=
+=80=9D
+------------------------------------------------------------
+
+~Ludwig van Beethoven~
+https://instagram.com/unytedmusic
+
+Copyright (C) 2024*UNITY VISION GmbH.*. All rights reserved
+
+Would you like to receive these e-mails in a different way?
+
+You can update your preferences (https://yoga-united-festival.us21.list-ma=
+nage.com/profile?u=3D60d71e3f0adb623ddc9bccaef&id=3D9b45d1f996&e=3Db2918297b6&c=3Ddbadddbbe0) or cancel your subscription (https://yoga-united-festiva=
+l.us21.list-manage.com/unsubscribe?u=3D60d71e3f0adb623ddc9bccaef&id=3D9b45=
+d1f996&t=3Db&e=3Db2918297b6&c=3Ddbadddbbe0)
+
+Im Browser anzeigen (https://mailchi.mp/862f20c67cba/unyted-music-event-hi=
+ghlights-12709583?e=3Db2918297b6)
+--_----------=_MCPart_151517951
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn=
+:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:of=
+fice"><head>
+<!--[if gte mso 15]>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG/>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+<![endif]-->
+<meta charset=3D"UTF-8" />
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+<meta name=3D"viewport" content=3D"width=3Ddevice-width=2C initial-scale=
+=3D1" />
+<title>RELEASE NEWS: CHRIS ASSAAD - *RECEIVE*</title>
+<link rel=3D"preconnect" href=3D"https://fonts.googleapis.com" />
+<link rel=3D"preconnect" href=3D"https://fonts.gstatic.com" crossorigin=3D=
+"" />
+<!--[if !mso]><!--><link rel=3D"stylesheet" type=3D"text/css" id=3D"newGo=
+ogleFontsStatic" href=3D"https://fonts.googleapis.com/css?family=3DPlayfai=
+r+Display:400=2C400i=2C700=2C700i=2C900=2C900i" /><!--<![endif]--><style>=
+          img{-ms-interpolation-mode:bicubic;}
+          table=2C td{mso-table-lspace:0pt; mso-table-rspace:0pt;}
+          .mceStandardButton=2C .mceStandardButton td=2C .mceStandardButto=
+n td a{mso-hide:all !important;}
+          p=2C a=2C li=2C td=2C blockquote{mso-line-height-rule:exactly;}
+          p=2C a=2C li=2C td=2C body=2C table=2C blockquote{-ms-text-size-=
+adjust:100%; -webkit-text-size-adjust:100%;}
+          @media only screen and (max-width: 480px){
+            body=2C table=2C td=2C p=2C a=2C li=2C blockquote{-webkit-text=
+-size-adjust:none !important;}
+          }
+          .mcnPreviewText{display: none !important;}
+          .bodyCell{margin:0 auto; padding:0; width:100%;}
+          .ExternalClass=2C .ExternalClass p=2C .ExternalClass td=2C .Exte=
+rnalClass div=2C .ExternalClass span=2C .ExternalClass font{line-height:10=
+0%;}
+          .ReadMsgBody{width:100%;} .ExternalClass{width:100%;}
+          a[x-apple-data-detectors]{color:inherit !important; text-decora=
+tion:none !important; font-size:inherit !important; font-family:inherit !i=
+mportant; font-weight:inherit !important; line-height:inherit !important;}
+            body{height:100%; margin:0; padding:0; width:100%; background:=
+ #ffffff;}
+            p{margin:0; padding:0;}
+            table{border-collapse:collapse;}
+            td=2C p=2C a{word-break:break-word;}
+            h1=2C h2=2C h3=2C h4=2C h5=2C h6{display:block; margin:0; padd=
+ing:0;}
+            img=2C a img{border:0; height:auto; outline:none; text-decorat=
+ion:none;}
+            a[href^=3D"tel"]=2C a[href^=3D"sms"]{color:inherit; cursor:d=
+efault; text-decoration:none;}
+            li p {margin: 0 !important;}
+            .ProseMirror a {
+                pointer-events: none;
+            }
+            @media only screen and (max-width: 640px){
+                .mceClusterLayout td{padding: 4px !important;}
+            }
+            @media only screen and (max-width: 480px){
+                body{width:100% !important; min-width:100% !important; }
+                body.mobile-native {
+                    -webkit-user-select: none; user-select: none; transiti=
+on: transform 0.2s ease-in; transform-origin: top center;
+                }
+                body.mobile-native.selection-allowed a=2C body.mobile-nati=
+ve.selection-allowed .ProseMirror {
+                    user-select: auto;
+                    -webkit-user-select: auto;
+                }
+                colgroup{display: none;}
+                img{height: auto !important;}
+                .mceWidthContainer{max-width: 660px !important;}
+                .mceColumn{display: block !important; width: 100% !importa=
+nt;}
+                .mceColumn-forceSpan{display: table-cell !important; width=
+: auto !important;}
+                .mceColumn-forceSpan .mceButton a{min-width:0 !important;}
+                .mceBlockContainer{padding-right:16px !important; padding-=
+left:16px !important;}
+                .mceTextBlockContainer{padding-right:16px !important; padd=
+ing-left:16px !important;}
+                .mceBlockContainerE2E{padding-right:0px; padding-left:0px;=
+}
+                .mceSpacing-24{padding-right:16px !important; padding-left=
+:16px !important;}
+                .mceImage=2C .mceLogo{width: 100% !important; height: auto=
+ !important;}
+                .mceFooterSection .mceText=2C .mceFooterSection .mceText p=
+{font-size: 16px !important; line-height: 140% !important;}
+            }
+            div[contenteditable=3D"true"] {outline: 0;}
+            .ProseMirror h1.empty-node:only-child::before=2C
+            .ProseMirror h2.empty-node:only-child::before=2C
+            .ProseMirror h3.empty-node:only-child::before=2C
+            .ProseMirror h4.empty-node:only-child::before {
+                content: 'Heading';
+            }
+            .ProseMirror p.empty-node:only-child::before=2C .ProseMirror:e=
+mpty::before {
+                content: 'Start typing...';
+            }
+            .mceImageBorder {display: inline-block;}
+            .mceImageBorder img {border: 0 !important;}
+body=2C #bodyTable { background-color: rgb(218=2C 218=2C 218); }.mceText=
+=2C .mcnTextContent=2C .mceLabel { font-family: Verdana=2C Geneva=2C sans-=
+serif; }.mceText=2C .mcnTextContent=2C .mceLabel { color: rgb(0=2C 0=2C 0)=
+; }.mceText h1 { margin-bottom: 0px; }.mceText p { margin-bottom: 0px; }.m=
+ceText label { margin-bottom: 0px; }.mceText input { margin-bottom: 0px; }=
+=2EmceSpacing-24 .mceInput + .mceErrorMessage { margin-top: -12px; }.mceText=
+ h1 { margin-bottom: 0px; }.mceText p { margin-bottom: 0px; }.mceText labe=
+l { margin-bottom: 0px; }.mceText input { margin-bottom: 0px; }.mceSpacing=
+-12 .mceInput + .mceErrorMessage { margin-top: -6px; }.mceInput { backgrou=
+nd-color: transparent; border: 2px solid rgb(208=2C 208=2C 208); width: 60=
+%; color: rgb(77=2C 77=2C 77); display: block; }.mceInput[type=3D"radio"]=
+=2C .mceInput[type=3D"checkbox"] { float: left; margin-right: 12px; displ=
+ay: inline; width: auto !important; }.mceLabel > .mceInput { margin-bottom=
+: 0px; margin-top: 2px; }.mceLabel { display: block; }.mceText p=2C .mcnTe=
+xtContent p { color: rgb(0=2C 0=2C 0); font-family: Verdana=2C Geneva=2C s=
+ans-serif; font-size: 13px; font-weight: normal; line-height: 150%; text-a=
+lign: left; direction: ltr; }.mceText h1=2C .mcnTextContent h1 { color: rg=
+b(0=2C 0=2C 0); font-family: "Playfair Display"=2C Georgia=2C "Times New R=
+oman"=2C serif; font-size: 40px; font-weight: bold; line-height: 150%; tex=
+t-align: left; direction: ltr; }.mceText a=2C .mcnTextContent a { color: r=
+gb(255=2C 255=2C 255); font-style: normal; font-weight: normal; text-decor=
+ation: underline; direction: ltr; }.mceSectionHeader .mceText h1=2C .mceSe=
+ctionHeader .mcnTextContent h1 { }.mceSectionHeader .mceText p=2C .mceSect=
+ionHeader .mcnTextContent p { }.mceSectionHeader .mceText a=2C .mceSection=
+Header .mcnTextContent a { font-style: normal; }.mceSectionBody .mceText h=
+1=2C .mceSectionBody .mcnTextContent h1 { }.mceSectionBody .mceText p=2C .=
+mceSectionBody .mcnTextContent p { }.mceSectionFooter .mceText p=2C .mceSe=
+ctionFooter .mcnTextContent p { }.mceSectionFooter .mceText a=2C .mceSecti=
+onFooter .mcnTextContent a { font-style: normal; }
+@media only screen and (max-width: 480px) {
+            .mceText p { margin: 0px; font-size: 16px !important; line-hei=
+ght: 125% !important; }
+          }
+@media only screen and (max-width: 480px) {
+            .mceText h1 { font-size: 40px !important; line-height: 125% !i=
+mportant; }
+          }
+@media only screen and (max-width: 480px) {
+            .mceBlockContainer { padding-left: 18px !important; padding-ri=
+ght: 18px !important; }
+          }
+@media only screen and (max-width: 480px) {
+            .mceButtonContainer { width: fit-content !important; max-width=
+: fit-content !important; }
+          }
+@media only screen and (max-width: 480px) {
+            .mceButtonLink { padding: 18px 28px !important; font-size: 16p=
+x !important; }
+          }
+@media only screen and (max-width: 480px) {
+            .mceDividerBlock { border-top-width: 2px !important; }
+          }
+@media only screen and (max-width: 480px) {
+            .mceDividerContainer { width: 100% !important; }
+          }
+#dataBlockId-35 p=2C #dataBlockId-35 h1=2C #dataBlockId-35 h2=2C #dataBloc=
+kId-35 h3=2C #dataBlockId-35 h4=2C #dataBlockId-35 ul { text-align: center=
+; }</style></head>
+<body>
+<!--
+-->
+<center>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" height=3D"100%" wi=
+dth=3D"100%" id=3D"bodyTable" style=3D"background-color: rgb(218=2C 218=2C=
+ 218);">
+<tbody><tr>
+<td class=3D"bodyCell" align=3D"center" valign=3D"top">
+<table id=3D"root" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%"><tbody data-block-id=3D"11" class=3D"mceWrapper"><tr><td style=
+=3D"background-color:#dadada" align=3D"center" valign=3D"top" class=3D"mce=
+SectionHeader"><!--[if (gte mso 9)|(IE)]><table align=3D"center" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"660" style=3D"width:66=
+0px;"><tr><td><![endif]--><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%" style=3D"max-width:660px" role=3D"presentation"><t=
+body><tr><td style=3D"background-color:#8fa396" class=3D"mceWrapperInner"=
+ valign=3D"top"><table align=3D"center" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" width=3D"100%" role=3D"presentation" data-block-id=3D"10"><=
+tbody><tr class=3D"mceRow"><td style=3D"background-position:center;backgro=
+und-repeat:no-repeat;background-size:cover" valign=3D"top"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presenta=
+tion"><tbody><tr><td style=3D"padding-top:0;padding-bottom:0" class=3D"mce=
+Column" data-block-id=3D"-15" valign=3D"top" colspan=3D"12" width=3D"100%"=
+><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" ro=
+le=3D"presentation"><tbody><tr><td class=3D"mceGutterContainer" id=3D"gutt=
+erContainerId-9" valign=3D"top"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" width=3D"100%" style=3D"border-collapse:separate" role=3D"pr=
+esentation"><tbody><tr><td style=3D"background-color:#ffffff;padding-top:1=
+0px;padding-bottom:40px;padding-right:0;padding-left:0" valign=3D"top"><ta=
+ble align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" role=3D"presentation" data-block-id=3D"9" id=3D"section_e5d4b0a=
+657df2f408b56b697b89ec94e" class=3D"mceLayout"><tbody><tr class=3D"mceRow"=
+><td style=3D"background-position:center;background-repeat:no-repeat;backg=
+round-size:cover" valign=3D"top"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td class=
+=3D"mceColumn" data-block-id=3D"-14" valign=3D"top" colspan=3D"12" width=
+=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" role=3D"presentation"><tbody><tr><td align=3D"center" valign=3D"top=
+"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ width=3D"100%" role=3D"presentation" data-block-id=3D"-5"><tbody><tr clas=
+s=3D"mceRow"><td style=3D"background-position:center;background-repeat:no-=
+repeat;background-size:cover" valign=3D"top"><table border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr=
+><td class=3D"mceColumn" data-block-id=3D"-19" valign=3D"top" colspan=3D"1=
+2" width=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ width=3D"100%" role=3D"presentation"><tbody><tr><td valign=3D"top"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" role=3D"presentation" data-block-id=3D"8"><tbody><tr class=3D"mc=
+eRow"><td style=3D"background-position:center;background-repeat:no-repeat;=
+background-size:cover" valign=3D"top"><table border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"24" width=3D"100%" role=3D"presentation"><tbody><tr><td s=
+tyle=3D"padding-top:0;padding-bottom:0" class=3D"mceColumn" data-block-id=
+=3D"7" valign=3D"top" colspan=3D"12" width=3D"100%"><table border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tb=
+ody><tr><td style=3D"padding-top:12px;padding-bottom:12px;padding-right:24=
+px;padding-left:24px" class=3D"mceBlockContainer" align=3D"center" valign=
+=3D"top"><a href=3D"https://yoga-united-festival.us21.list-manage.com/trac=
+k/click?u=3D60d71e3f0adb623ddc9bccaef&id=3Deed4a86cd1&e=3Db2918297b6" sty=
+le=3D"display:block" target=3D"_blank" data-block-id=3D"1"><span class=3D"=
+mceImageBorder" style=3D"border:0;border-radius:0;vertical-align:top;margi=
+n:0"><img width=3D"97.92" height=3D"auto" style=3D"width:97.92px;height:au=
+to;max-width:97.92px !important;border-radius:0;display:block" alt=3D"" sr=
+c=3D"https://mcusercontent.com/60d71e3f0adb623ddc9bccaef/images/55f6e34f-f=
+42d-c2f5-2f07-0cfec87ea9e1.png" role=3D"presentation" class=3D"imageDropZo=
+ne mceLogo" /></span></a></td></tr><tr><td style=3D"background-color:trans=
+parent;padding-top:1px;padding-bottom:20px;padding-right:24px;padding-left=
+:24px" class=3D"mceBlockContainer" valign=3D"top"><table align=3D"center"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"=
+background-color:transparent;width:100%" role=3D"presentation" class=3D"mc=
+eDividerContainer" data-block-id=3D"2"><tbody><tr><td style=3D"min-width:1=
+00%;border-top-width:2px;border-top-style:dotted;border-top-color:#000000"=
+ class=3D"mceDividerBlock" valign=3D"top"></td></tr></tbody></table></td><=
+/tr><tr><td style=3D"padding-top:12px;padding-bottom:12px;padding-right:0;=
+padding-left:30px" class=3D"mceBlockContainer" align=3D"center" valign=3D"=
+top"><a href=3D"https://yoga-united-festival.us21.list-manage.com/track/cl=
+ick?u=3D60d71e3f0adb623ddc9bccaef&id=3D246e0d00bd&e=3Db2918297b6" style=
+=3D"display:block" target=3D"_blank" data-block-id=3D"3"><span class=3D"mc=
+eImageBorder" style=3D"border:0;border-radius:16px;vertical-align:top;marg=
+in:0"><img width=3D"327.59999999999997" height=3D"auto" style=3D"width:327=
+=2E59999999999997px;height:auto;max-width:630px !important;border-radius:16p=
+x;display:block" alt=3D"" src=3D"https://mcusercontent.com/60d71e3f0adb623=
+ddc9bccaef/images/284c41ab-eec9-0242-43a9-a9889d80c33a.png" role=3D"presen=
+tation" class=3D"imageDropZone mceImage" /></span></a></td></tr><tr><td st=
+yle=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-left:0" vali=
+gn=3D"top"><table width=3D"100%" style=3D"border:0;border-radius:0;border-=
+collapse:separate"><tbody><tr><td style=3D"padding-left:24px;padding-right=
+:24px;padding-top:16px;padding-bottom:20px" class=3D"mceTextBlockContainer=
+"><div data-block-id=3D"4" class=3D"mceText" id=3D"dataBlockId-4" style=3D=
+"width:100%"><h1 style=3D"line-height: 125%; text-align: center;">OUT NOW<=
+/h1><h1 style=3D"line-height: 100%; text-align: center;"><span style=3D"fo=
+nt-size: 25px">CHRIS ASSAAD</span></h1><h1 style=3D"line-height: 100%; tex=
+t-align: center;" class=3D"last-child"><span style=3D"font-size: 25px">*RE=
+CEIVE*</span></h1></div></td></tr></tbody></table></td></tr><tr><td style=
+=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-left:0" valign=
+=3D"top"><table width=3D"100%" style=3D"border:0;background-color:transpar=
+ent;border-radius:0;border-collapse:separate"><tbody><tr><td style=3D"padd=
+ing-left:120px;padding-right:120px;padding-top:12px;padding-bottom:12px" c=
+lass=3D"mceTextBlockContainer"><div data-block-id=3D"5" class=3D"mceText"=
+ id=3D"dataBlockId-5" style=3D"width:100%"><p style=3D"text-align: justify=
+;"><span style=3D"font-size: 12px">Following the success of his last relea=
+se =E2=80=9CKind of Love=E2=80=9D </span></p><p style=3D"text-align: justi=
+fy;"><a href=3D"https://yoga-united-festival.us21.list-manage.com/track/cl=
+ick?u=3D60d71e3f0adb623ddc9bccaef&id=3D505298e5bf&e=3Db2918297b6" target=
+=3D"_blank" style=3D"color: #0061fe;"><span style=3D"color:rgb(0=2C 97=2C=
+ 254);"><span style=3D"font-size: 12px">Chris Assaad</span></span></a><spa=
+n style=3D"font-size: 12px">=C2=A0is once again inspiring with his new son=
+g </span><a href=3D"https://yoga-united-festival.us21.list-manage.com/trac=
+k/click?u=3D60d71e3f0adb623ddc9bccaef&id=3D72397aac28&e=3Db2918297b6" tar=
+get=3D"_blank" style=3D"color: #0061fe;"><span style=3D"font-size: 12px">"=
+</span><strong><span style=3D"font-size: 12px">Receive=E2=80=9D</span></st=
+rong></a><span style=3D"font-size: 12px">. He invites us to surrender to t=
+he flow of life=2C to draw strength and to consciously experience the beau=
+ty of the moment. With soulful melodies and a deeply moving message=2C Chr=
+is Assaad inspires us to let go=2C to allow love in and to perceive the li=
+ght in ourselves and our surroundings.</span></p><p style=3D"text-align: j=
+ustify;"><br /></p><p style=3D"text-align: justify;"><span style=3D"font-s=
+ize: 12px">Immerse yourself in this musical embrace and let yourself be en=
+chanted by Chris Assaad's sounds =E2=80=93 a journey to more mindfulness a=
+nd your inner peace awaits you.</span></p><p style=3D"text-align: justify;=
+"><br /></p><p style=3D"text-align: justify;"><em><strong>You can listen a=
+nd add =E2=80=9CReceive=E2=80=9D to your collection &amp; playlists on you=
+r platform of choice. </strong></em></p><p style=3D"text-align: center;" c=
+lass=3D"last-child"><br /></p></div></td></tr></tbody></table></td></tr><t=
+r><td style=3D"padding-top:12px;padding-bottom:12px;padding-right:24px;pad=
+ding-left:24px" class=3D"mceBlockContainer" align=3D"center" valign=3D"top=
+"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ role=3D"presentation" data-block-id=3D"41" class=3D"mceButtonContainer"><=
+tbody><tr><!--[if !mso]><!--></tr><tr class=3D"mceStandardButton"><td sty=
+le=3D"background-color:#8fa396;border-radius:0;text-align:center" class=3D=
+"mceButton" valign=3D"top"><a href=3D"https://yoga-united-festival.us21.li=
+st-manage.com/track/click?u=3D60d71e3f0adb623ddc9bccaef&id=3Da5470e2eca&e=
+=3Db2918297b6" target=3D"_blank" class=3D"mceButtonLink" style=3D"backgro=
+und-color:#8fa396;border-radius:0;border:1px solid #ffffff;color:#000000;d=
+isplay:block;font-family:Verdana=2C Geneva=2C sans-serif;font-size:16px;fo=
+nt-weight:bold;font-style:normal;padding:16px 28px;text-decoration:none;mi=
+n-width:30px;text-align:center;direction:ltr;letter-spacing:0px" rel=3D"no=
+referrer">LISTEN *RECEIVE*</a></td></tr><tr><!--<![endif]--></tr><tr>
+<!--[if mso]>
+<td align=3D"center">
+<v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+xmlns:w=3D"urn:schemas-microsoft-com:office:word"
+href=3D"https://open.spotify.com/intl-de/track/1xrFFrxeh53sQhtkf6uLVy?si=
+=3D5c77b3ebce054ba5"
+style=3D"v-text-anchor:middle; width:230.09px; height:54.34px;"
+arcsize=3D"0%"
+strokecolor=3D"#ffffff"
+strokeweight=3D"1px"
+fillcolor=3D"#8fa396">
+<v:stroke dashstyle=3D"solid"/>
+<w:anchorlock />
+<center style=3D"
+color: #000000;
+display: block;
+font-family: Verdana=2C Geneva=2C sans-serif;
+font-size: 16;
+font-style: normal;
+font-weight: bold;
+letter-spacing: 0px;
+text-decoration: none;
+text-align: center;
+direction: ltr;"
+>
+LISTEN *RECEIVE*
+</center>
+</v:roundrect>
+</td>
+<![endif]-->
+</tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table><=
+/td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></tab=
+le></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody><=
+/table></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbo=
+dy></table></td></tr></tbody></table></td></tr></tbody></table></td></tr><=
+/tbody></table><!--[if (gte mso 9)|(IE)]></td></tr></table><![endif]--><=
+/td></tr></tbody><tbody data-block-id=3D"33" class=3D"mceWrapper"><tr><td=
+ style=3D"background-color:#dadada" align=3D"center" valign=3D"top" class=
+=3D"mceSectionBody"><!--[if (gte mso 9)|(IE)]><table align=3D"center" bor=
+der=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"660" style=3D"width=
+:660px;"><tr><td><![endif]--><table border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%" style=3D"max-width:660px" role=3D"presentation"=
+><tbody><tr><td style=3D"background-color:#8fa396" class=3D"mceWrapperInne=
+r" valign=3D"top"><table align=3D"center" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" width=3D"100%" role=3D"presentation" data-block-id=3D"32"=
+><tbody><tr class=3D"mceRow"><td style=3D"background-position:center;backg=
+round-repeat:no-repeat;background-size:cover" valign=3D"top"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presenta=
+tion"><tbody><tr><td style=3D"padding-top:0;padding-bottom:0" class=3D"mce=
+Column" data-block-id=3D"-17" valign=3D"top" colspan=3D"12" width=3D"100%"=
+><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" ro=
+le=3D"presentation"><tbody><tr><td style=3D"background-color:transparent;p=
+adding-top:20px;padding-bottom:20px;padding-right:24px;padding-left:24px"=
+ class=3D"mceBlockContainer" valign=3D"top"><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"backgro=
+und-color:transparent;width:100%" role=3D"presentation" class=3D"mceDivide=
+rContainer" data-block-id=3D"12"><tbody><tr><td style=3D"min-width:100%;bo=
+rder-top-width:2px;border-top-style:dotted;border-top-color:#ffffff" class=
+=3D"mceDividerBlock" valign=3D"top"></td></tr></tbody></table></td></tr><t=
+r><td style=3D"padding-top:12px;padding-bottom:12px;padding-right:0;paddin=
+g-left:0" class=3D"mceBlockContainer" align=3D"center" valign=3D"top"><a h=
+ref=3D"https://yoga-united-festival.us21.list-manage.com/track/click?u=3D6=
+0d71e3f0adb623ddc9bccaef&id=3D664801819a&e=3Db2918297b6" style=3D"display=
+:block" target=3D"_blank" data-block-id=3D"44"><span class=3D"mceImageBord=
+er" style=3D"border:0;border-radius:0;vertical-align:top;margin:0"><img wi=
+dth=3D"560.9999999999999" height=3D"auto" style=3D"width:560.9999999999999=
+px;height:auto;max-width:660px !important;border-radius:0;display:block" a=
+lt=3D"" src=3D"https://mcusercontent.com/60d71e3f0adb623ddc9bccaef/images/=
+55cd0280-c0ff-d08c-49b7-3845c45aa1d2.jpg" role=3D"presentation" class=3D"i=
+mageDropZone mceImage" /></span></a></td></tr><tr><td style=3D"padding-top=
+:0;padding-bottom:0;padding-right:0;padding-left:0" valign=3D"top"><table=
+ width=3D"100%" style=3D"border:0;border-radius:0;border-collapse:separate=
+"><tbody><tr><td style=3D"padding-left:24px;padding-right:24px;padding-top=
+:16px;padding-bottom:20px" class=3D"mceTextBlockContainer"><div data-block=
+-id=3D"42" class=3D"mceText" id=3D"dataBlockId-42" style=3D"width:100%"><h=
+1 style=3D"line-height: 125%; text-align: center;" class=3D"last-child"><s=
+pan style=3D"font-size: 25px">ABOUT CHRIS ASSAAD</span></h1></div></td></t=
+r></tbody></table></td></tr><tr><td style=3D"padding-top:0;padding-bottom:=
+0;padding-right:0;padding-left:0" valign=3D"top"><table width=3D"100%" sty=
+le=3D"border:0;background-color:transparent;border-radius:0;border-collaps=
+e:separate"><tbody><tr><td style=3D"padding-left:120px;padding-right:120px=
+;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockContainer"><di=
+v data-block-id=3D"43" class=3D"mceText" id=3D"dataBlockId-43" style=3D"wi=
+dth:100%"><p style=3D"text-align: justify;">Chris is a multi-talented arti=
+st=2C singer-songwriter=2C=C2=A0 wordsmith and storyteller. His songs are=
+ pure alchemy that open the heart and speak to the soul=2C connecting us t=
+o our wholeness and joy. His music=C2=A0 soothes and seduces=2C moves and=
+ inspires. Seamlessly fusing an eclectic blend of folk=2C soul=2C blues=2C=
+ reggae and R&amp;B=2C all woven together by Chris' soulful=2C richly text=
+ured=2C emotive voice.=C2=A0</p><p style=3D"text-align: justify;"><br /></=
+p><p style=3D"text-align: justify;">Chris is an up-and-coming artist withi=
+n the conscious music community and wellness &amp; transformation movement=
+ and has shared the stage with artists such as Trevor Hall=2C Ayla Nereo=
+=2C Michael Franti and Nick Mulvey. He has also collaborated live and in t=
+he studio with Mose and has been a featured guest on Lee Harris=E2=80=99 I=
+mpact The World podcast and Portal Presents live series.</p><p style=3D"te=
+xt-align: justify;"><br /></p><p style=3D"text-align: justify;" class=3D"l=
+ast-child">He has been growing an international grassroots community=2C sh=
+aring his eclectic blend of soulful roots music=2C heart-opening songs and=
+ stories with audiences in Canada=2C Australia=2C the US &amp; Europe play=
+ing concert and festival dates from Wanderlust Whistler to The Sound Dome=
+ in Sydney to the Great Hall in Toronto.</p></div></td></tr></tbody></tabl=
+e></td></tr><tr><td style=3D"padding-top:12px;padding-bottom:12px;padding-=
+right:0;padding-left:0" class=3D"mceLayoutContainer" valign=3D"top"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" role=3D"presentation" data-block-id=3D"45"><tbody><tr class=3D"m=
+ceRow"><td style=3D"background-position:center;background-repeat:no-repeat=
+;background-size:cover" valign=3D"top"><table border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"24" width=3D"100%" role=3D"presentation"><tbody><tr><td=
+ class=3D"mceColumn" data-block-id=3D"-13" valign=3D"top" colspan=3D"12" w=
+idth=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" role=3D"presentation"><tbody><tr><td valign=3D"top"><table alig=
+n=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" class=3D"mceSocialFollowBlock" data-block-id=3D"-12"><tbody><tr>=
+<td align=3D"center" valign=3D"middle"><!--[if mso]><table align=3D"left"=
+ border=3D"0" cellspacing=3D "0" cellpadding=3D"0"><tr><![endif]--><!--[=
+if mso]><td align=3D"center" valign=3D"top"><![endif]--><table align=3D"l=
+eft" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"display:inl=
+ine;float:left" role=3D"presentation"><tbody><tr><td style=3D"padding-top:=
+3px;padding-bottom:3px;padding-left:12px;padding-right:12px" class=3D"mceS=
+ocialFollowIcon" align=3D"center" width=3D"40" valign=3D"top"><a href=3D"h=
+ttps://yoga-united-festival.us21.list-manage.com/track/click?u=3D60d71e3f0=
+adb623ddc9bccaef&id=3D93b83c722b&e=3Db2918297b6" target=3D"_blank" rel=3D=
+"noreferrer"><img class=3D"mceSocialFollowImage" width=3D"40" height=3D"40=
+" alt=3D"Spotify icon" src=3D"https://cdn-images.mailchimp.com/icons/socia=
+l-block-v3/block-icons-v3/spotify-filled-dark-40.png" /></a></td></tr></tb=
+ody></table><!--[if mso]></td><![endif]--><!--[if mso]><td align=3D"cen=
+ter" valign=3D"top"><![endif]--><table align=3D"left" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" style=3D"display:inline;float:left" role=3D"=
+presentation"><tbody><tr><td style=3D"padding-top:3px;padding-bottom:3px;p=
+adding-left:12px;padding-right:12px" class=3D"mceSocialFollowIcon" align=
+=3D"center" width=3D"40" valign=3D"top"><a href=3D"https://yoga-united-fes=
+tival.us21.list-manage.com/track/click?u=3D60d71e3f0adb623ddc9bccaef&id=3D=
+6e449fec9f&e=3Db2918297b6" target=3D"_blank" rel=3D"noreferrer"><img clas=
+s=3D"mceSocialFollowImage" width=3D"40" height=3D"40" alt=3D"Instagram-Sym=
+bol" src=3D"https://cdn-images.mailchimp.com/icons/social-block-v3/block-i=
+cons-v3/instagram-filled-dark-40.png" /></a></td></tr></tbody></table><!--=
+[if mso]></td><![endif]--><!--[if mso]><td align=3D"center" valign=3D"t=
+op"><![endif]--><table align=3D"left" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" style=3D"display:inline;float:left" role=3D"presentation"><t=
+body><tr><td style=3D"padding-top:3px;padding-bottom:3px;padding-left:12px=
+;padding-right:12px" class=3D"mceSocialFollowIcon" align=3D"center" width=
+=3D"40" valign=3D"top"><a href=3D"https://yoga-united-festival.us21.list-m=
+anage.com/track/click?u=3D60d71e3f0adb623ddc9bccaef&id=3D1de74f4099&e=3Db2918297b6" target=3D"_blank" rel=3D"noreferrer"><img class=3D"mceSocialFol=
+lowImage" width=3D"40" height=3D"40" alt=3D"YouTube icon" src=3D"https://c=
+dn-images.mailchimp.com/icons/social-block-v3/block-icons-v3/youtube-fille=
+d-dark-40.png" /></a></td></tr></tbody></table><!--[if mso]></td><![endi=
+f]--><!--[if mso]><td align=3D"center" valign=3D"top"><![endif]--><table=
+ align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"=
+display:inline;float:left" role=3D"presentation"><tbody><tr><td style=3D"p=
+adding-top:3px;padding-bottom:3px;padding-left:12px;padding-right:12px" cl=
+ass=3D"mceSocialFollowIcon" align=3D"center" width=3D"40" valign=3D"top"><=
+a href=3D"https://yoga-united-festival.us21.list-manage.com/track/click?u=
+=3D60d71e3f0adb623ddc9bccaef&id=3D7615a0fe5f&e=3Db2918297b6" target=3D"_b=
+lank" rel=3D"noreferrer"><img class=3D"mceSocialFollowImage" width=3D"40"=
+ height=3D"40" alt=3D"Website icon" src=3D"https://cdn-images.mailchimp.co=
+m/icons/social-block-v3/block-icons-v3/website-filled-dark-40.png" /></a><=
+/td></tr></tbody></table><!--[if mso]></td><![endif]--><!--[if mso]></t=
+r></table><![endif]--></td></tr></tbody></table></td></tr></tbody></table=
+></td></tr></tbody></table></td></tr></tbody></table></td></tr><tr><td sty=
+le=3D"background-color:#ffffff" valign=3D"top"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" data-blo=
+ck-id=3D"25"><tbody><tr><td class=3D"mceSpacerBlock" height=3D"20" valign=
+=3D"top"></td></tr></tbody></table></td></tr><tr><td class=3D"mceGutterCon=
+tainer" id=3D"gutterContainerId-30" valign=3D"top"><table border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-collapse:s=
+eparate" role=3D"presentation"><tbody><tr><td style=3D"background-color:#f=
+fffff;padding-top:0;padding-bottom:0;padding-right:0;padding-left:0" class=
+=3D"mceLayoutContainer" valign=3D"top"><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"=
+ data-block-id=3D"30" id=3D"section_0ca744a4d2c5d8878795f3db5e51596a" clas=
+s=3D"mceLayout"><tbody><tr class=3D"mceRow"><td style=3D"background-positi=
+on:center;background-repeat:no-repeat;background-size:cover" valign=3D"top=
+"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" r=
+ole=3D"presentation"><tbody><tr><td class=3D"mceColumn" data-block-id=3D"-=
+16" valign=3D"top" colspan=3D"12" width=3D"100%"><table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody=
+><tr><td align=3D"center" valign=3D"top"><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentatio=
+n" data-block-id=3D"-7"><tbody><tr class=3D"mceRow"><td style=3D"backgroun=
+d-position:center;background-repeat:no-repeat;background-size:cover" valig=
+n=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" role=3D"presentation"><tbody><tr><td class=3D"mceColumn" data-block=
+-id=3D"-20" valign=3D"top" colspan=3D"12" width=3D"100%"><table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation=
+"><tbody><tr><td valign=3D"top"><table align=3D"center" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" data-b=
+lock-id=3D"29"><tbody><tr class=3D"mceRow"><td style=3D"background-positio=
+n:center;background-repeat:no-repeat;background-size:cover" valign=3D"top"=
+><table border=3D"0" cellpadding=3D"0" cellspacing=3D"24" width=3D"100%" r=
+ole=3D"presentation"><tbody><tr><td style=3D"padding-top:0;padding-bottom:=
+0" class=3D"mceColumn" data-block-id=3D"28" valign=3D"top" colspan=3D"12"=
+ width=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;p=
+adding-bottom:0;padding-right:0;padding-left:0" valign=3D"top"><table widt=
+h=3D"100%" style=3D"border:0;border-radius:0;border-collapse:separate"><tb=
+ody><tr><td style=3D"padding-left:60px;padding-right:60px;padding-top:12px=
+;padding-bottom:20px" class=3D"mceTextBlockContainer"><div data-block-id=
+=3D"27" class=3D"mceText" id=3D"dataBlockId-27" style=3D"width:100%"><h1 s=
+tyle=3D"line-height: 125%; text-align: center;"><span style=3D"font-size:=
+ 16px">=E2=80=9CMusic is a higher revelation than all wisdom and philosoph=
+y=E2=80=9D</span></h1><p style=3D"text-align: center; margin-top: 0px; mar=
+gin-bottom: 0px;" class=3D"last-child"><span style=3D"font-size: 16px"><sp=
+an style=3D"font-family: 'Playfair Display'=2C Georgia=2C 'Times New Roman=
+'=2C serif">~Ludwig van Beethoven~</span></span></p></div></td></tr></tbod=
+y></table></td></tr></tbody></table></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></t=
+r></tbody></table></td></tr></tbody></table></td></tr></tbody></table></td=
+></tr></tbody></table></td></tr></tbody></table></td></tr><tr><td style=3D=
+"padding-top:36px;padding-bottom:24px;padding-right:0;padding-left:0" clas=
+s=3D"mceLayoutContainer" valign=3D"top"><table align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation=
+" data-block-id=3D"31"><tbody><tr class=3D"mceRow"><td style=3D"background=
+-position:center;background-repeat:no-repeat;background-size:cover" valign=
+=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"24" width=3D=
+"100%" role=3D"presentation"><tbody><tr><td class=3D"mceColumn" data-block=
+-id=3D"-10" valign=3D"top" colspan=3D"12" width=3D"100%"><table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation=
+"><tbody><tr><td valign=3D"top"><table align=3D"center" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" class=3D"mceSocialFol=
+lowBlock" data-block-id=3D"-9"><tbody><tr><td align=3D"center" valign=3D"m=
+iddle"><!--[if mso]><table align=3D"left" border=3D"0" cellspacing=3D "0"=
+ cellpadding=3D"0"><tr><![endif]--><!--[if mso]><td align=3D"center" val=
+ign=3D"top"><![endif]--><table align=3D"left" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" style=3D"display:inline;float:left" role=3D"presenta=
+tion"><tbody><tr><td style=3D"padding-top:3px;padding-bottom:3px;padding-l=
+eft:12px;padding-right:12px" class=3D"mceSocialFollowIcon" align=3D"center=
+" width=3D"32" valign=3D"top"><a href=3D"https://yoga-united-festival.us21=
+=2Elist-manage.com/track/click?u=3D60d71e3f0adb623ddc9bccaef&id=3D0520ad91f6=
+&e=3Db2918297b6" target=3D"_blank" rel=3D"noreferrer"><img class=3D"mceSo=
+cialFollowImage" width=3D"32" height=3D"32" alt=3D"Instagram icon" src=3D"=
+https://cdn-images.mailchimp.com/icons/social-block-v3/block-icons-v3/inst=
+agram-icon-light-40.png" /></a></td></tr></tbody></table><!--[if mso]></t=
+d><![endif]--><!--[if mso]></tr></table><![endif]--></td></tr></tbody><=
+/table></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbo=
+dy></table></td></tr></tbody></table></td></tr></tbody></table></td></tr><=
+/tbody></table></td></tr></tbody></table><!--[if (gte mso 9)|(IE)]></td><=
+/tr></table><![endif]--></td></tr></tbody><tbody data-block-id=3D"39" cla=
+ss=3D"mceWrapper"><tr><td style=3D"background-color:#dadada" align=3D"cent=
+er" valign=3D"top" class=3D"mceSectionFooter"><!--[if (gte mso 9)|(IE)]><=
+table align=3D"center" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" wi=
+dth=3D"660" style=3D"width:660px;"><tr><td><![endif]--><table border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:66=
+0px" role=3D"presentation"><tbody><tr><td style=3D"background-color:#8fa39=
+6" class=3D"mceWrapperInner" valign=3D"top"><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presenta=
+tion" data-block-id=3D"38"><tbody><tr class=3D"mceRow"><td style=3D"backgr=
+ound-position:center;background-repeat:no-repeat;background-size:cover" va=
+lign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;padd=
+ing-bottom:0" class=3D"mceColumn" data-block-id=3D"-18" valign=3D"top" col=
+span=3D"12" width=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"back=
+ground-color:#74a7ff;padding-top:12px;padding-bottom:12px;padding-right:8p=
+x;padding-left:8px" valign=3D"top"><table align=3D"center" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" dat=
+a-block-id=3D"37" id=3D"section_17af6a9d406c3242f1ab5867771d5971" class=3D=
+"mceFooterSection"><tbody><tr class=3D"mceRow"><td style=3D"background-col=
+or:#74a7ff;background-position:center;background-repeat:no-repeat;backgrou=
+nd-size:cover;padding-top:0px;padding-bottom:0px" valign=3D"top"><table bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"12" width=3D"100%" role=3D"pre=
+sentation"><tbody><tr><td style=3D"padding-top:0;padding-bottom:0" class=
+=3D"mceColumn" data-block-id=3D"-3" valign=3D"top" colspan=3D"12" width=3D=
+"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"10=
+0%" role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;padding-bo=
+ttom:0;padding-right:0;padding-left:0" align=3D"center" valign=3D"top"><ta=
+ble width=3D"100%" style=3D"border:0;border-radius:0;border-collapse:separ=
+ate"><tbody><tr><td style=3D"padding-left:24px;padding-right:24px;padding-=
+top:12px;padding-bottom:12px" class=3D"mceTextBlockContainer"><div data-bl=
+ock-id=3D"35" class=3D"mceText" id=3D"dataBlockId-35" style=3D"display:inl=
+ine-block;width:100%"><p style=3D"line-height: 125%;"><em><span style=3D"f=
+ont-size: 11px">Copyright (C) 2024*UNITY VISION GmbH.*. All rights reserve=
+d </span></em></p><p style=3D"line-height: 125%;"><span style=3D"font-size=
+: 11px"><br />Would you like to receive these e-mails in a different way?<=
+/span></p><p style=3D"line-height: 125%;"><span style=3D"font-size: 11px">=
+You can </span><a href=3D"https://yoga-united-festival.us21.list-manage.co=
+m/profile?u=3D60d71e3f0adb623ddc9bccaef&id=3D9b45d1f996&e=3Db2918297b6&c=3Dd=
+badddbbe0"><span style=3D"font-size: 11px">update your preferences </span>=
+</a><span style=3D"font-size: 11px"> or </span><a href=3D"https://yoga-uni=
+ted-festival.us21.list-manage.com/unsubscribe?u=3D60d71e3f0adb623ddc9bccae=
+f&id=3D9b45d1f996&t=3Db&e=3Db2918297b6&c=3Ddbadddbbe0"><span style=3D"font-s=
+ize: 11px">cancel your subscription</span></a></p><p><br /></p><p style=3D=
+"line-height: 125%;" class=3D"last-child"><a href=3D"https://mailchi.mp/86=
+2f20c67cba/unyted-music-event-highlights-12709583?e=3Db2918297b6"><span styl=
+e=3D"font-size: 11px">Im Browser anzeigen</span></a></p></div></td></tr></=
+tbody></table></td></tr><tr><td class=3D"mceLayoutContainer" align=3D"cent=
+er" valign=3D"top"><table align=3D"center" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" width=3D"100%" role=3D"presentation" data-block-id=3D"-=
+2"><tbody><tr class=3D"mceRow"><td style=3D"background-position:center;bac=
+kground-repeat:no-repeat;background-size:cover;padding-top:0px;padding-bot=
+tom:0px" valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"24" width=3D"100%" role=3D"presentation"><tbody></tbody></table></td><=
+/tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></=
+td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></tabl=
+e></td></tr></tbody></table></td></tr></tbody></table><!--[if (gte mso 9)=
+|(IE)]></td></tr></table><![endif]--></td></tr></tbody></table>
+</td>
+</tr>
+</tbody></table>
+</center>
+<img src=3D"https://yoga-united-festival.us21.list-manage.com/track/open.p=
+hp?u=3D60d71e3f0adb623ddc9bccaef&id=3Ddbadddbbe0&e=3Db2918297b6" height=
+=3D"1" width=3D"1" alt=3D""></body></html>
+--_----------=_MCPart_151517951--

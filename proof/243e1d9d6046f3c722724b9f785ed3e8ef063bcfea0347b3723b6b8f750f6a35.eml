@@ -1,0 +1,187 @@
+Return-Path: <davidr@appwebzone.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id mGYnG9PDP2kb1gAAvAYmHA
+	(envelope-from <davidr@appwebzone.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Mon, 15 Dec 2025 09:16:19 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=appwebzone-com.20230601.gappssmtp.com header.s=20230601 header.b=CKBiWswX;
+	spf=pass (aspmx1.migadu.com: domain of davidr@appwebzone.com designates 2607:f8b0:4864:20::442 as permitted sender) smtp.mailfrom=davidr@appwebzone.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1765786576;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=F6Bn/EHcz3l9dSj77PCmONPxQ+k9IPm+VEpNpYS4GmM=;
+	b=qjuXyxa9XJFa4CuzW+Ti+TnWbAJtHEHs9Uf/fJeuR2bsjyLPd7HRPHlVhUXarFR61aNdKk
+	5dXKQZHKPy0h5+1kS010Pf5J2e7dRQmDu5pAXmfp7LbDHQ4DY5+34OEjj8GB8ZtWmvs2s1
+	9rJg7JneLG2g42z8+n8s+JN9CoCgrsPj1wtr1vE8FW84W5Aj/+2ojA9VGXnuLjy5voMsjp
+	62H1SfJ+K2cN2RigCKXmm0HrrhWXiMkjqSVzhiSy+/RNf1GlBhTOG+A2cU6OM43zTGPB3r
+	CcJVcE3RaKsnLWXSVrQh34xTk9uRVcCQY5fZ8cu0CDl3HdXg1owM/2YMSGeF9A==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=appwebzone-com.20230601.gappssmtp.com header.s=20230601 header.b=CKBiWswX;
+	spf=pass (aspmx1.migadu.com: domain of davidr@appwebzone.com designates 2607:f8b0:4864:20::442 as permitted sender) smtp.mailfrom=davidr@appwebzone.com;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1765786576; a=rsa-sha256;
+	cv=none;
+	b=bVu1X0HHPhkutTDCmSr2Li1B6AIkdkufWKuf9y0Uqd2XXkfZIKCaDVWq3w4wHXf3bQ6sfo
+	TP22iGgXrkAQrUfX4EQ66EvOtkypRpabdyW7YAweqh0KN2rCMaN2oZsEcHKcoj+iRnfQJx
+	3iZEExgWNQSLHcZPEsEd5CxgdncrKJCElyFj+3I7g5ViVAzK55Ue4ZlbNv/wOlJs4U6JiJ
+	tt/6cPCk7izQXXR+QcqHqmdLGMjfccCJGVyjpWjsW/iR4da19wYCcgJ8uGi5Bcjniy6HPd
+	nauXFxG176sfqwr6AZ7xOHy6TWfC6yFsaq6UT0Rc6ESkWnxE0m0C42Z+uqIMVw==
+Received: from mail-pf1-x442.google.com (mail-pf1-x442.google.com [IPv6:2607:f8b0:4864:20::442])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 3179DD6065
+	for <kontakt@htlwienwest-alumni.at>; Mon, 15 Dec 2025 09:16:04 +0100 (CET)
+Received: by mail-pf1-x442.google.com with SMTP id d2e1a72fcca58-7a9c64dfa8aso2404977b3a.3
+        for <kontakt@htlwienwest-alumni.at>; Mon, 15 Dec 2025 00:16:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=appwebzone-com.20230601.gappssmtp.com; s=20230601; t=1765786562; x=1766391362; darn=htlwienwest-alumni.at;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=F6Bn/EHcz3l9dSj77PCmONPxQ+k9IPm+VEpNpYS4GmM=;
+        b=CKBiWswXA2B6FXZpmmtoNgz/6dOpPIDAYFuXTcpNOLpLrmV/RZ6zJYFvabWxXr1+sH
+         RKFskXlSySw4EXKMcwAXbFe+vC+pd/MtZmFcYAHrKcTTQIsDv5BDLx5AsqPkccXFLIfz
+         HkrqArLkZsRybw+K4CbmJmusd3fnxtBMgNaL/ERtmb0a+5jSDHahtpKdp8TuQ55F8KlG
+         ZDlRXDzgvV50nqCxxtJ+wsGYxwAXecpc9LayIwEhYqFM5CJXr0eb6/rh3NtnqtLoLGzV
+         7NsMUhA9SNt1pk+8Y9W0tzrPsmh2iC9yN0tPscYngAyxo5JW6t3TEKFM5vPPW3w7JHGg
+         5oMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1765786562; x=1766391362;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=F6Bn/EHcz3l9dSj77PCmONPxQ+k9IPm+VEpNpYS4GmM=;
+        b=EVWBf6nx8fBv02VZNvsUT3jMKud5w2O9Tke1g3r9UvIvbGIYUzwOcU/4UjC9lcxzix
+         sDcZMWa7fTbvwfxqpYVtZ3Vj8zRHXaQEevaDGE8dlM6ps9mTxPsL/gnUma3KQzHCc8lH
+         e8ki3rqehU3wtZ2vfLJT8FMENVnUMBtPzvDgRcCJxJvmK9PSJ6Q3yAkBCa6Lnd4HlupQ
+         uXX0e501GhQ3OiOWzXru+bpgZVkjPmxS2WzBMyvETXZyAT3lajqnTqgk4+Yx0mv8msEW
+         OpHSjpV8A9F2xgG4JdBAS75Gf+U5YBCrtO7mfQn6fz2eQ800ojC7fVpFTMs6iQ8pzriS
+         e7Bg==
+X-Gm-Message-State: AOJu0YyyEPx1oCC7feIK5MR6Nl+1GuPMJ0/AT7dYuBOWDs0EzuDXFo4b
+	l9FKnhuuEAFIV8C12Twvmu35EluipVEV0odYCgsVSxBvylIEVAsAp7JS5xGPax6OFLbL2foF17Z
+	wna9tQjs=
+X-Gm-Gg: AY/fxX4rJ8DMcEoyJLTOJdQcesTs5LE+Aqq0DnFrwinIgM+x5DgyX3jpd5f/M1e7ki3
+	Be2CNnOz1AqFO++PTQY6ewqSwuRzj5mcVZaJ8rfgadWnVc/XgOMEwmmOYnUoGhx2CxwG/AGVVY4
+	cq44R77w+kzeGyN2R7n8CqgvmtWWyWLdzZ4UvAg+jVQ6KVAEig0LKlsRlhA/Ek/SGqhshNM0qp4
+	RaCAjMQPZjP8uf79lcYiMugStv0qDdNsRQ9IeNwK1qs/YJ+vflQBsO55sqakUrPiaIwkYDVCo0I
+	ct6+i+3kwugQXsDFcpp8NfI5GrgG5lw5K06xXbRsy4fAmn4Y4nLpTHzKwiE5lYOHdo1GPxd3V8E
+	4uZBCOFApT/mgDNQCgqOBxTeWgigrcvKNOLau9Ol5xTH/AIjivsE4ihURAOUGCZaCtgAmDqs4RL
+	Alp7iucX859taggq19XXN/PCsTzw==
+X-Google-Smtp-Source: AGHT+IFW0Y10dOgxDk0ejn3SvoyoYhzw/PTvqVHP+dZ7E0WOrGtENABA6WoWna0kbRCHLmnxUCpu1w==
+X-Received: by 2002:a05:6a00:4304:b0:7e8:43f5:bd56 with SMTP id d2e1a72fcca58-7f669c8d70amr8141558b3a.66.1765786562481;
+        Mon, 15 Dec 2025 00:16:02 -0800 (PST)
+Received: from DESKTOPMNUB0HV ([2401:4900:8fd9:6de2:8163:5646:883f:aeca])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-7f4c27771b3sm11826897b3a.27.2025.12.15.00.16.00
+        for <kontakt@htlwienwest-alumni.at>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 15 Dec 2025 00:16:01 -0800 (PST)
+From: "Davidr" <davidr@appwebzone.com>
+To: <kontakt@htlwienwest-alumni.at>
+Subject: Client ?
+Date: Mon, 15 Dec 2025 13:34:37 +0530
+Message-ID: <20b8401dc6d9b$0ce64bd0$26b2e370$@com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_20B85_01DC6DC9.269E87D0"
+X-Mailer: Microsoft Office Outlook 12.0
+Thread-Index: AdxtheKFZCUVoy5/SCSovGf+BfUiGQ==
+Content-Language: en-in
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: 4.34
+X-Spam-Score: 4.34
+X-Migadu-Queue-Id: 3179DD6065
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: RjfAnKGKGmip
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_20B85_01DC6DC9.269E87D0
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Hi kontakt@htlwienwest-alumni.at,
+
+Are you interested in a mobile app for Android, iOS, or iPad?
+
+If you are interested, then I can send you our past work or app packages.
+
+Thanks
+Davidr,
+
+
+------=_NextPart_000_20B85_01DC6DC9.269E87D0
+Content-Type: text/html;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><META =
+HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Dus-ascii"><meta name=3DGenerator content=3D"Microsoft Word 12 =
+(filtered medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:purple;
+	text-decoration:underline;}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style></head><body lang=3DEN-GB link=3Dblue vlink=3Dpurple><div =
+class=3DWordSection1><p class=3DMsoNormal =
+style=3D'margin-bottom:0cm;margin-bottom:.0001pt;line-height:normal'><spa=
+n =
+style=3D'font-family:"Cambria","serif";color:#222222;background:white'>Hi=
+&nbsp;</span>kontakt@htlwienwest-alumni.at<span =
+style=3D'font-family:"Cambria","serif";color:#222222;background:white'>,<=
+/span><span =
+style=3D'font-family:"Cambria","serif";color:#222222'><br><br><span =
+style=3D'background:white'>Are you interested in a mobile app for =
+Android, iOS, or iPad?</span><br><br><span style=3D'background:white'>If =
+you are interested, then I can send you our past work or app =
+packages.</span><br><br><span =
+style=3D'background:white'>Thanks</span><br><span =
+style=3D'background:white'>Davidr,</span></span></p></div></body></html>
+------=_NextPart_000_20B85_01DC6DC9.269E87D0--
+

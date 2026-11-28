@@ -1,0 +1,281 @@
+Return-Path: <yg+bncBDQZHTMMTUJBBTGZUXGQMGQERYS52XI@nasentc.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id 6GkwCkBuqWmzDwAAePqFYg
+	(envelope-from <yg+bncBDQZHTMMTUJBBTGZUXGQMGQERYS52XI@nasentc.com>)
+	for <lorenz.leutgeb@falsum.org>; Thu, 05 Mar 2026 12:51:28 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=nasentc.com header.s=google header.b="R/nlB6xW";
+	spf=pass (aspmx1.migadu.com: domain of yg+bncBDQZHTMMTUJBBTGZUXGQMGQERYS52XI@nasentc.com designates 2607:f8b0:4864:20::b145 as permitted sender) smtp.mailfrom=yg+bncBDQZHTMMTUJBBTGZUXGQMGQERYS52XI@nasentc.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+ARC-Message-Signature: i=4; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1772711488;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:list-id:
+	 list-help:list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=+qw8HYpWoDfxqO2hVvqdaytP1piVUpaw6jok1mnwoWU=;
+	b=yQZRBlmH2b+mKoK9aFG241W5lpcOXVNgCNC/WLV3FWP8UQFuI6M6xBk8UWtupW2Hzl94mf
+	74QqnOiRIEvlam5wK8vm+4X0Smj08NNAALhVIAvXdlTfcZuBFhwc/ShYSvQYkkkJ0QFEaR
+	obOHdWxRLCjG5FDQBG/Wxye45+jrNMQ=
+ARC-Seal: i=4; s=key1; d=falsum.org; t=1772711488; a=rsa-sha256; cv=pass;
+	b=QAP4Xup/OF62T2sI+EIizBq3EwnRvgyQKfv1T1jHl5GvYkrwSAWw0CD4dNfat22uQZuho3
+	c98K8vL/As7W4GX0JW1Yc5P7+KHprzH7jH9aIuaYx8ohZDdjfo1nLXk3nlb+kK67cUSl0O
+	zR/8TStpefWrgyPGde+kgTvWZwgAPIo=
+ARC-Authentication-Results: i=4;
+	aspmx1.migadu.com;
+	dkim=pass header.d=nasentc.com header.s=google header.b="R/nlB6xW";
+	spf=pass (aspmx1.migadu.com: domain of yg+bncBDQZHTMMTUJBBTGZUXGQMGQERYS52XI@nasentc.com designates 2607:f8b0:4864:20::b145 as permitted sender) smtp.mailfrom=yg+bncBDQZHTMMTUJBBTGZUXGQMGQERYS52XI@nasentc.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+Received: from mail-yx1-xb145.google.com (mail-yx1-xb145.google.com [IPv6:2607:f8b0:4864:20::b145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id E33917E052
+	for <lorenz.leutgeb@falsum.org>; Thu, 05 Mar 2026 11:51:27 +0000 (UTC)
+Received: by mail-yx1-xb145.google.com with SMTP id 956f58d0204a3-64ca9ec3eedsf1277889d50.2
+        for <lorenz.leutgeb@falsum.org>; Thu, 05 Mar 2026 03:51:27 -0800 (PST)
+ARC-Seal: i=3; a=rsa-sha256; t=1772711486; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=Ou+5quNCueesI458rlOeOg8Bvm55OR/q47cBFyJcFqAuF7MOU5pYsQtCPXvDVG4wg1
+         FCY/rP+VA5AwOdrITo/mbUh/ZwJM7oyis3m9wYncZDVpTpK2YgjA9+8tC5oHUfxGE0qt
+         jF8GJ7zaWAshkTbLBnHOWJfjVy/tYoDr6Ijcs9TryL/oIatWomu3fqs3ZCej4HJ7OTln
+         2KWu4bZh2v8I2KOGYarVbsVnokitTc6UyHdJImCjwTx7NDRvEECXAeSbZArZWkcMfOFi
+         l92NYkU/yZLsgSqL7mH1SEwROZZ2++wEVgvxfC+ZRrZ4yNiVF3BczxSlbJ6VLajisFZf
+         40gw==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=+qw8HYpWoDfxqO2hVvqdaytP1piVUpaw6jok1mnwoWU=;
+        fh=Zd5LQxOsomvthIEKpou1XTON7YcVuX7Yb6c/rMdA+YQ=;
+        b=Q6X6WJxmBURN4i+bjHy0YIxnhGkpOKxho/9NYs2W1jB9PoACHVyfzf7E5VQiZ99MJP
+         n6nVbEvaRwnCfV9YgdUP6R3xotbMBfzASz/K2w95aaCiZqaipBYNrUCHvoKBH0vuuRjr
+         0XHhpuM5MjsnPSkQZm4KQXqwwFgyStjzWoAPq3et2FepqNMV36v/ywYry8eeW5h7N7mC
+         +L2ekImX1hBEi29CVnYkVmRklYKXjQ1tkQ4DuK7mDPhSocD9emvD3Qe4Nzm947waRm+z
+         BvemjDLvaTIEB28VV9i0jjltqlYswjTJ8iGiVTQ4lZW2+4/QvtM9bUE+wSxEE4d7ypvU
+         NGeA==;
+        darn=falsum.org
+ARC-Authentication-Results: i=3; mx.google.com;
+       dkim=pass header.i=@nasentc.com header.s=google header.b=FnwGwIRg;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of service@nasentc.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=service@nasentc.com;
+       dara=neutral header.i=@nasentc.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=nasentc.com; s=google; t=1772711486; x=1773316286; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=+qw8HYpWoDfxqO2hVvqdaytP1piVUpaw6jok1mnwoWU=;
+        b=R/nlB6xWpvRfz7mje2mwTL3YbYSs/aVeuXiI1Gr6DxupIfvKOoST4hGXYriAhfll8U
+         BBbphncOs5E7ykvRSTnkp1m4NB0m0V38tt8pwsnLhvCcGmXcVR5yVgf8cMO7BEnudtdj
+         dIiIziTsMngdGAPibI3e1AWEWOlT+x4N8zEgg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1772711486; x=1773316286;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender:to:subject
+         :message-id:date:from:mime-version:x-gm-gg:x-beenthere:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=+qw8HYpWoDfxqO2hVvqdaytP1piVUpaw6jok1mnwoWU=;
+        b=LajeJ6TDVu/d5X+qfdU5z7nXp/kjLI6zdUUCyFyIreJ6ZIadeXkCJ1XP9QuOq8UZUJ
+         29ngktaQ3aWyDmgxYPy5mVEjwkHgrY+ZtWUM3OuJj2JaC3llqqG6x23wEWD5etGKpgLn
+         SDxxODduNvZfhyuA3svTZp1J5HwXmEZDRsDQ/1Z9OtQy5agPr+X97NXnyBYgO9zpL7Ac
+         Nyf4DWC2CNbY8iWXlqXQWOHOcHNP2A0jFkU9oGFVSyuJIET9BiCnR9us64bk6/JLXXNu
+         aZQzSSg4cYIVb6eg3knvg4cUj0tlO7iQXJmxM3MdUtDXELieuvqux7n4d+Mm0w/DIJZ0
+         djuA==
+X-Forwarded-Encrypted: i=3; AJvYcCVNw1AbETWxrGshIjwNbFGZ1nwIXPPF7860jSdlG7jJDb9dKOeBwwjMDItQh1nLLi8C/IN8zx/a6C+kv1KOGA==@falsum.org
+X-Gm-Message-State: AOJu0Yw7SB2JeOb5WWbjwDfMVnCSa7rB2e58OdFGDmhRzdOwzjUCNyTY
+	tG54RikaEv9zsTxqkmZdMQfIZ6OoZ09R7PiAgsBati/ttwp/SjBdL06Mxqu4sVfwetg=
+X-Received: by 2002:a05:690e:1209:b0:64c:a41a:3a64 with SMTP id 956f58d0204a3-64cf9b6f9a2mr4195446d50.34.1772711486156;
+        Thu, 05 Mar 2026 03:51:26 -0800 (PST)
+X-BeenThere: yg@nasentc.com; h="AV1CL+H58JeiUy2DzouXkQdyxcVkYBVbZW/lslK6RR+B9hLGKw=="
+Received: by 2002:a05:690e:ed0:b0:641:f6b5:e319 with SMTP id
+ 956f58d0204a3-64d0520b8b6ls961244d50.3.-pod-prod-01-us; Thu, 05 Mar 2026
+ 03:45:16 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AJvYcCWw7ht6ePU6I23/VuTX5lrquIKx9ywVc2ynsU/vKLQe/F8ID1UbchUAXZelhu7A3mXDhg==@nasentc.com
+X-Received: by 2002:a05:690c:4911:b0:797:4722:f8a7 with SMTP id 00721157ae682-798c6d23ee0mr45828907b3.61.1772711115832;
+        Thu, 05 Mar 2026 03:45:15 -0800 (PST)
+X-BeenThere: info@nasentc.com; h="AV1CL+EQ6/NbGxK+tG0mK/j9tulAMofDUDdOi0m/VjyfJ40W1g=="
+Received: by 2002:a05:690e:ed0:b0:641:f6b5:e319 with SMTP id
+ 956f58d0204a3-64d0520b8b6ls961212d50.3.-pod-prod-01-us; Thu, 05 Mar 2026
+ 03:45:14 -0800 (PST)
+X-Received: by 2002:a05:6102:3e86:b0:5f1:b7b2:8929 with SMTP id ada2fe7eead31-5ffaac72c15mr2118896137.15.1772711114336;
+        Thu, 05 Mar 2026 03:45:14 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1772711114; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=QykQHew5OM/L5J5QWTOebFkZmgGF4LQzkfLk/jh38ztTOnZmlcfAu+ZLF44Hdf/tW5
+         2cCuK+bF916iJQMmSWjZQpyL9spvz9IbteiaccE3vbP6q8rLz0EpMFVLkXJTUV9y/M3d
+         OpJzmheYRFRY0BDVclO59ZI4G4ufa2E0N3r3HOwaOfVUO6V0qTmiWl0itCJOOcEDiWwO
+         YSJwOJn3HkCCD7AUM/JofOZNqtrRbhofOTtWrmvlcVHdMKyzcEKN8hrkUzD7lyotUbOv
+         Q9glHNAG6gn6OZDEaDD50BXEJjHqeo8tHlMgpUlY54PLnMpq6K6Vb6GdDzBtupICNot2
+         ssZQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=+qw8HYpWoDfxqO2hVvqdaytP1piVUpaw6jok1mnwoWU=;
+        fh=DzgTv8iPf00ubMQsN+xPMXM6P1Z5q1D+7ejmavm01fE=;
+        b=CjKsdMCUk4QbzPvncXRUn69ebOZmffFffApAJrPpvof1oamETduuf2pcjXhTZRgG6X
+         ecPo+oMfZcxp6vsgv4VAZqfZLHIqDE7cqshMhnE8EwraL3/7U2nhrZYF8IEtLu6wJzgF
+         dpj7n7Ov6HTWxFPGIDKqBR+/+WYWbV4/KsOyLLHKPB2v8cay3VIcYRdsPtCHECuFfvJM
+         NloxHrrirRSjBD4v+gIQiv9sw+H+7MJfUJkuM7pGl3cL9N3x7z/9cs1A2JeU0F5fStQZ
+         hzk8RJ0M8E1UZqRq58rR41x4Lm2DORr8Yf6x3TopLmLa29nUVgNPFbtvpSWdnVu2FpX0
+         vw7g==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@nasentc.com header.s=google header.b=FnwGwIRg;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of service@nasentc.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=service@nasentc.com;
+       dara=neutral header.i=@nasentc.com
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id a1e0cc1a2514c-94df6445b69sor1491122241.3.2026.03.05.03.45.14
+        for <info@nasentc.com>
+        (Google Transport Security);
+        Thu, 05 Mar 2026 03:45:14 -0800 (PST)
+Received-SPF: pass (google.com: domain of service@nasentc.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+ARC-Seal: i=1; a=rsa-sha256; t=1772711114; cv=none;
+        d=google.com; s=arc-20240605;
+        b=A79CJfc6pYEi+59NJL5i7Q7p8iNP96XT9AAYm2MucxyrtvbbuOQW95M9B/BWkHASu7
+         h5oF2vvc3CwDhFMPG7f0XXQ+a9Rvm7ZH5dAzCKbR+MrTLZhBoz+6/cFxfglhnnw6n5xS
+         L/qzQt7qanTXx25klAaqxMgBbJMqc8lSuAejokJbzWVsd13mBBqesOnIL8IhcDsojOrK
+         AaHbqL6VWh5Fiwv5SxUtSPWjWsfkeWIfv8J/UsQpT9hc+1RUYjG7x5TsQV7lUpGNQo84
+         a45Z5wFJj2KjUigLGvO5sGC65BVAuOvQ+g+ozhcEpO6UVT48VvnaMyCbwFcrPlW8fWVJ
+         7gIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=+qw8HYpWoDfxqO2hVvqdaytP1piVUpaw6jok1mnwoWU=;
+        fh=DzgTv8iPf00ubMQsN+xPMXM6P1Z5q1D+7ejmavm01fE=;
+        b=G3yxWumEGGaG2WfVI9w2yWjGO1BgjX4FdzK2BXyi4MpOEhlcQD9+Rftocwqdl00FDD
+         m3d3DAir3DpE7/Zg+eCeiFVX4K2yBgrnxjtL8lUPEBF9ar4IZYt1PU5ETL09auqEWhUZ
+         lyjkKJxcO0r6/aTYGOLG41c/8jv63nTwdAq7weqSgprDIvqTcxK8FkAF/X+BqRS0xKgd
+         yftn9JmZCo57CCIx0OEFZpiEJDbel2IPaGcG9Z/hAyVYwyzRE+ZKv7H7BOZ1unv3s2r0
+         LnEStZiUgy+rP4SPR/SAG747LJlSGhTPLqDnT5TJUkSy+BZNzvHI5WM4I9BY72VuYF4b
+         ljvQ==;
+        darn=nasentc.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Gm-Gg: ATEYQzyTDX/O/KFD3CXokGN4o5IYxQj9pyn1joznWtiR/CzjvPi/nYiUeO7iLdwOnxC
+	mpbM8DjPKs5QdFI4knqTqz9GXevdfWt7ozz4GOqBb19IVINXMqSDosqWG/5UxZiw+EMmszwRuyi
+	Wxgziwjp4RAA6L59HdXcggJ1Q0PMRFzkqsXkzKfMwpdac7U2ZLsk5JS4BvyjHTbLz2TYLlsPFlb
+	KtvWbcUQLrheUMhyccOiVE4ykz8BQDAlbASEGnb2cXrnPCwyEj0QprNVR7hPuMywAuRfiszjbJc
+	+uKUO5fgQG5gn6rfqCrIk1LSScw46RDKxAnvKZ435gJgXA==
+X-Received: by 2002:a05:6102:a53:b0:5ff:ce5c:f20b with SMTP id
+ ada2fe7eead31-5ffce5d0d91mr425985137.28.1772711113705; Thu, 05 Mar 2026
+ 03:45:13 -0800 (PST)
+MIME-Version: 1.0
+From: "\"Tagsley\" Partner Deutschland." <service@nasentc.com>
+Date: Thu, 5 Mar 2026 11:45:03 +0000
+X-Gm-Features: AaiRm51fV3_itMR6g-lZrAwxH6w1h78unAZheAOycmwmY_nYiOgxbfNQ4a2jraI
+Message-ID: <CAB0k4XALcq9ZtusRbDY7i+igmDifMEiLbNv4M_2y61a1d+2zog@mail.gmail.com>
+Subject: ~"Der Tracker den Apple vergessen hat zu bauen".!
+To: info@nasentc.com
+Content-Type: multipart/alternative; boundary="00000000000038e0fd064c45787d"
+X-Original-Sender: service@nasentc.com
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@nasentc.com header.s=google header.b=FnwGwIRg;       arc=pass
+ (i=1);       spf=pass (google.com: domain of service@nasentc.com designates
+ 209.85.220.41 as permitted sender) smtp.mailfrom=service@nasentc.com;
+       dara=neutral header.i=@nasentc.com
+Precedence: list
+Mailing-list: list yg@nasentc.com; contact yg+owners@nasentc.com
+List-ID: <yg.nasentc.com>
+X-Google-Group-Id: 869364343158
+List-Post: <https://groups.google.com/a/nasentc.com/group/yg/post>, <mailto:yg@nasentc.com>
+List-Help: <https://support.google.com/a/nasentc.com/bin/topic.py?topic=25838>,
+ <mailto:yg+help@nasentc.com>
+List-Archive: <https://groups.google.com/a/nasentc.com/group/yg/>
+List-Subscribe: <https://groups.google.com/a/nasentc.com/group/info/subscribe>,
+ <mailto:info+subscribe@nasentc.com>
+List-Unsubscribe: <mailto:googlegroups-manage+869364343158+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/nasentc.com/group/yg/subscribe>
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: -1.59
+X-Spam-Score: -1.59
+X-Migadu-Queue-Id: E33917E052
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: 1u8bMgnWgyK/
+
+--00000000000038e0fd064c45787d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+*Alles orten=E2=80=94Keine monatlichen Geb=C3=BChren* <https://www.nasentc.=
+com/hm1/*>
+<https://www.nasentc.com/hm2/*>
+
+--00000000000038e0fd064c45787d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" ro=
+le=3D"presentation" width=3D"100%" style=3D"border-collapse:collapse;backgr=
+ound-color:rgb(255,255,255);width:100%"><tbody><tr><td style=3D"border-coll=
+apse:collapse"> <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" rol=
+e=3D"presentation" width=3D"100%" align=3D"left" style=3D"border-collapse:c=
+ollapse;table-layout:fixed;width:100%"><tbody><tr><td valign=3D"top" style=
+=3D"border-collapse:collapse;background-color:rgb(255,255,255)"> <table cel=
+lspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" width=
+=3D"100%" align=3D"center" style=3D"border-collapse:collapse;table-layout:f=
+ixed;width:100%"><tbody><tr><td style=3D"border-collapse:collapse;padding-b=
+ottom:20px;padding-top:20px"> <table width=3D"100%" cellspacing=3D"0" cellp=
+adding=3D"0" border=3D"0" role=3D"presentation" style=3D"border-collapse:co=
+llapse"><tbody><tr><th width=3D"100%" valign=3D"top" style=3D"text-align:le=
+ft;font-weight:normal"> <table cellspacing=3D"0" cellpadding=3D"0" border=
+=3D"0" role=3D"presentation" width=3D"100%" style=3D"border-collapse:collap=
+se;table-layout:fixed;width:100%"><tbody><tr><td valign=3D"top" style=3D"bo=
+rder-collapse:collapse;padding-left:15px;padding-right:15px"> <table width=
+=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presenta=
+tion" style=3D"border-collapse:collapse"><tbody><tr><td align=3D"left" styl=
+e=3D"border-collapse:collapse"> <table cellspacing=3D"0" cellpadding=3D"0" =
+border=3D"0" role=3D"presentation" width=3D"100%" style=3D"border-collapse:=
+collapse;table-layout:fixed;width:100%"><tbody><tr><td align=3D"center" val=
+ign=3D"top" style=3D"border-collapse:collapse;color:rgb(59,63,68);font-fami=
+ly:arial,helvetica,sans-serif;font-size:16px;line-height:1.5;word-break:bre=
+ak-word;padding-bottom:15px;padding-top:15px;text-align:center"> <div><p st=
+yle=3D"margin:0px"><a href=3D"https://www.nasentc.com/hm1/*" type=3D"absolu=
+teLink" target=3D"_blank" rel=3D"noopener noreferrer" style=3D"color:rgb(10=
+5,105,105);text-decoration:underline"><span style=3D"font-size:22px"><stron=
+g><em><span style=3D"color:rgb(63,35,35)">Alles orten=E2=80=94Keine monatli=
+chen Geb=C3=BChren</span></em></strong></span></a></p></div> </td> </tr></t=
+body></table></td> </tr></tbody></table></td> </tr></tbody></table></th> </=
+tr></tbody></table></td> </tr></tbody></table><table cellspacing=3D"0" cell=
+padding=3D"0" border=3D"0" role=3D"presentation" width=3D"100%" align=3D"ce=
+nter" style=3D"border-collapse:collapse;table-layout:fixed;width:100%"><tbo=
+dy><tr><td style=3D"border-collapse:collapse;padding-bottom:20px;padding-to=
+p:20px"> <table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=
+=3D"0" role=3D"presentation" style=3D"border-collapse:collapse"><tbody><tr>=
+<th width=3D"100%" valign=3D"top" style=3D"text-align:left;font-weight:norm=
+al"> <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presen=
+tation" width=3D"100%" style=3D"border-collapse:collapse;table-layout:fixed=
+;width:100%"><tbody><tr><td valign=3D"top" style=3D"border-collapse:collaps=
+e;padding-left:15px;padding-right:15px"> <table width=3D"100%" cellspacing=
+=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" style=3D"border=
+-collapse:collapse"><tbody><tr><td align=3D"center" style=3D"border-collaps=
+e:collapse;font-size:0px;line-height:0px;padding-bottom:15px;padding-top:15=
+px"> <a href=3D"https://www.nasentc.com/hm2/*" target=3D"_blank" style=3D"c=
+olor:rgb(105,105,105);text-decoration:underline"> <img src=3D"https://img.m=
+ailinblue.com/4050037/images/content_library/original/69a96a46b1cd561c025cf=
+842.jpg" width=3D"" border=3D"0" style=3D"outline: none; text-decoration: n=
+one; border: none; display: block; width: 100%;"></a> </td> </tr></tbody></=
+table></td> </tr></tbody></table></th> </tr></tbody></table></td> </tr></tb=
+ody></table><table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D=
+"presentation" width=3D"100%" align=3D"center" style=3D"border-collapse:col=
+lapse;table-layout:fixed;width:100%"><tbody><tr><td style=3D"border-collaps=
+e:collapse;padding-top:20px"> <table width=3D"100%" cellspacing=3D"0" cellp=
+adding=3D"0" border=3D"0" role=3D"presentation" style=3D"border-collapse:co=
+llapse"><tbody><tr><th width=3D"100%" valign=3D"top" style=3D"text-align:le=
+ft;font-weight:normal"> <table cellspacing=3D"0" cellpadding=3D"0" border=
+=3D"0" role=3D"presentation" width=3D"100%" align=3D"left" style=3D"border-=
+collapse:collapse;table-layout:fixed;width:100%"><tbody><tr><td valign=3D"t=
+op" style=3D"border-collapse:collapse"> <table width=3D"100%" cellspacing=
+=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" style=3D"border=
+-collapse:collapse"></table></td> </tr></tbody></table></th> </tr></tbody><=
+/table></td> </tr></tbody></table></td> </tr></tbody></table></td> </tr></t=
+body></table>
+<br></div>
+
+--00000000000038e0fd064c45787d--

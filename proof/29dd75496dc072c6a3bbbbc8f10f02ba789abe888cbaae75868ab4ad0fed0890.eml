@@ -1,0 +1,195 @@
+Return-Path: <jqvmjwfcjljh@hotmail.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id sM44KpKpvWaG+ToAPvvapA:P1
+	(envelope-from <jqvmjwfcjljh@hotmail.com>)
+	for <lorenz>; Thu, 15 Aug 2024 09:09:06 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id sM44KpKpvWaG+ToAPvvapA
+	(envelope-from <jqvmjwfcjljh@hotmail.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Thu, 15 Aug 2024 09:09:06 +0200
+Received: from mail-psaapc01olkn2015.outbound.protection.outlook.com ([40.92.52.15]:44540 helo=APC01-PSA-obe.outbound.protection.outlook.com)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <jqvmjwfcjljh@hotmail.com>) 
+	with esmtps (TLS1.2:ECDHE_SECP384R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.97) id 1seUbX-0000000GAYj-2KLZ
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 15 Aug 2024 09:09:06 +0200
+X-Notes-Item: [B]   FROM_DN_EQ_ADDR  FROM_EQ_ENVFROM  TO_DN_NONE  MIME_GOOD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  ARC_ALLOW  ASN  MISSING_XM_UA  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  INTRODUCTION  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  DMARC_POLICY_ALLOW  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_FROM  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  DWL_DNSWL_NONE  
+    [/] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 ARC_SIGNED DKIM_SIGNED ARC_VALID DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 HK_RANDOM_ENVFROM HK_RANDOM_FROM FROM_LOCAL_NOVOWEL FREEMAIL_FROM ;
+    name=$DNSBLSite
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=A+5Lpvjzh3YCw0ioAndO5RtBzxEPns4LxtaqoERhYIPg6s41A78d8qtDEbXQs2khZa4/Z+ZnbVAbiOD2LOM2FyaSV/kkEqslxXvPdBiX4xHYVc4b/OsR1UCGBOm34/WY3cbKN7fL7TWaLzCIOb/vynsmERU1KmXDCSj8agCk7U6Vlo+oNmdzeMBOJDYfU0rvBa8E587hDJ+1OokEYM798W80vj+rahSVwPl0jwWLJlmd5wD2NPJ2279+F5bKCsd+0FeDRzVM852NV+AuiANXY67kSOAWiIocj57gWkmlS/Vh6KgpSD+nz8nvF4iX+IiPSansAVZHdv0qijYN530P6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8v165o/bjl1AaFbzFe0l7HbMFBwfVolXpt3HXNFSyWQ=;
+ b=HZcnsoINHJFmeaDdl5U8cD/4wJxd1ROTUd082bpi90MGpaJw60kqOX0I2Gdms9iHID4ObiEiremI2LLflPqwrUHfkh8mGzQrHZQzEoB1hPRSUQLxc7EAkWvwbulWJrJE5TZELEUNHhgoRZXRv1sCxbh2z62gXfAjcQvKnnfAaJPvDUnCMfT97AqaAjAFazQDu59me89ISPSBb7fMxPG3cNCOnWG4AGyUh+Vq8KYdI3HRLN3dolN5IslzMtCktnShFQsOxRGwZ4lSXSb5+wMhFSebtSYdimaCzPRV4X1L35Nb6kZu8IX+XGtbDfLnVrK+usnXSDb2i2nGlE6rnGY5pA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8v165o/bjl1AaFbzFe0l7HbMFBwfVolXpt3HXNFSyWQ=;
+ b=ZXV5HboMNLuKf/Szkb6bZNV95S5Rsm6aTOEWevKr7VhI+BCTTz5ZfVvIjWjSKrx2As38Le5G7P+vo1psOCzlDtBosKVWgkLXDJnzHzPjZR1t4Udcx2fCilQMmLeTEe2a4DR/VNiflkoKBsLuAZZC8aCOd/FVoIL/IanxPmmIfvogh+c32NhfecoCtCyWz1tvCYrSjlApSM6+desqOC9h8oI4rDuR7NH3uJu1QV+H3GSApEhuZ1F/ti6M8UPa0ZtyquTW19RF/F4/2UKh6ZCPSFJvg6yXMq+n3AkmzCS3UEZYMZJn90Zyio29XXQ8s0E2ckRho0AdgwzcRnkDV8gOhg==
+Received: from TYZPR04MB6150.apcprd04.prod.outlook.com (2603:1096:400:25c::12)
+ by KL1PR04MB7540.apcprd04.prod.outlook.com (2603:1096:820:126::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7875.18; Thu, 15 Aug
+ 2024 07:08:56 +0000
+Received: from TYZPR04MB6150.apcprd04.prod.outlook.com
+ ([fe80::ba31:43ea:8e86:47ce]) by TYZPR04MB6150.apcprd04.prod.outlook.com
+ ([fe80::ba31:43ea:8e86:47ce%6]) with mapi id 15.20.7875.016; Thu, 15 Aug 2024
+ 07:08:56 +0000
+From: "jqvmjwfcjljh@hotmail.com" <jqvmjwfcjljh@hotmail.com>
+Subject: Chances for collabration with Dr.L. Leutgeb
+To: lorenz@mpi-inf.mpg.de
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Base64
+Reply-To: Editor-Wing1@zycentre.com
+Date: Thu, 15 Aug 2024 15:09:40 +0800
+X-TMN: [Sq5SxWpfVX5eEqjEIbDjZgqNaxt/ipvz7zlUaSDRvxk=]
+X-ClientProxiedBy: SG2PR02CA0136.apcprd02.prod.outlook.com
+ (2603:1096:4:188::16) To TYZPR04MB6150.apcprd04.prod.outlook.com
+ (2603:1096:400:25c::12)
+Message-ID:
+ <TYZPR04MB615030F36A2A9A806F953BCED3802@TYZPR04MB6150.apcprd04.prod.outlook.com>
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TYZPR04MB6150:EE_|KL1PR04MB7540:EE_
+X-MS-Office365-Filtering-Correlation-Id: fe3e94dc-3a1c-42d5-264f-08dcbcf92035
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|461199028|15080799003|19110799003|8060799006|5072599009|3430499032|440099028|3412199025|56899033;
+X-Microsoft-Antispam-Message-Info:
+	qYLS2S9tHxce6bjJ/nKl2rFP6vbOKrnBt/R7MzY+bqw1YhWwBu6iPTirXh24EWsSSwYav0VjQ4AHqDqIkJZVYOW3oDhi5V+v1xHJ9DcrceZmF0jVVhR2sMhpFKDUXS8/CjcxuJsbXDASyGsjYV2rFE5tbnubfB4smCnqVEXyvQMsaDvWTIFEgDpzW7WzttF3XCzrrSg7CfS5CL0K1DZwZee8F408qUli3PJJpAHp4P1QOm8Bhep/Tb0eYGiFfIUt6hz+0xoEH/Zi5oElLFcybgNABfE7nUIriNmXXOnFpmXLXWpaqU2XbHg+cjZ5np/bvqlD8H2FTy2KoPezJ9icJkDDMKOaL6hs2XQBuPi/VY0+puVG6Gncw+e2fZ7sFWM6yib5F+PrAnrbAKIJxSqkuaushGOciY6ugBGT2GN+GPvPEXzSHjW8HWFcKKUQ4TLHSDL58YH+lshugiM8F6s++/INnJiFgRZIuTdvOgKIEsH0BInU+EjjIO0//NIkSFNWiLIkmwGbfLrjubfSHbuNLB6+Q53F9WIRxLKXdB+HKSjC86oJw8pcbAOtDprcwBKqIUlfsYtvhGjq831PDKL/s638KeJR7tmAHU5urGcQ9lK2is0mb09WKKjWgr54f12A1UD5WLBYP9pS8gTT6QJtSH3w+DSi6jGqVfQRfyEsXS/t+Ydp10H5ArptXZdV0ddgQ181xfxYpd7nzdCiQBM2Bw==
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T1NoNWZxWWJOVHZYdzJYaGFGeURDRVkrWC9oc1JlNENlRzlSOTAvL2RkYlho?=
+ =?utf-8?B?NU9NVTNRUnRDTHcxSVpNVVowZ0VzYkN4emRURGpnaW9LMVE5ejQ2R3JFTmlx?=
+ =?utf-8?B?MEJaTjhmSS92Z2Q2bHorU0FYV3ovZUNYa1ovYTFtaUdFSWRBU0xWRnJIUENs?=
+ =?utf-8?B?WFA0ak9MK2FxZ3grNjlFYlJQOC9zRDhLdnR0d1p5a0cvRTU0cEdYWnZRNTA2?=
+ =?utf-8?B?MEszYnlVWURNSXpGajM0TDU1aVdYWW4wYTVpV2ZraFRTYjhsNUNRcE45MWM4?=
+ =?utf-8?B?YnJZWlJTVWhnSVFNbDB2S3pWbUVJZ0RTci8rbEF3NW9zbGVNSzV5YTdIOWk2?=
+ =?utf-8?B?andxRlRmQ1dZaHhlNTN6dDVqbjYvNElzZHU1NmkrM004OThLZnZmZVA0bDNH?=
+ =?utf-8?B?N01ZNHdLSzE4dlRBTXVBaURaNUF1K1JPUU9vTHhnbUl3Tnc4NWRVNEJQay9M?=
+ =?utf-8?B?U3MzekVyWmkrSVA4bDV4WEozb0ZCWXdsRnF1a3FjQzlQMDREczZlMS93aVlE?=
+ =?utf-8?B?dnB2SUoxV1NGS2NjR3AwWjMrU3AyazdQRUc3cHNGNmFCSkZrdFlLRlQxa0do?=
+ =?utf-8?B?NGEvNk9TVFRWbHIvRHJVL01aRmZxb0paMW5Ja2IrSCtSWmk5WVZobDlzRU5j?=
+ =?utf-8?B?QnAvWGNjWDNSL1J4TDlMNEZNNHJ0dGtWZERUWUJjZDVUR0QrdHVSV3dleWZo?=
+ =?utf-8?B?TDZpTmJiWWlWYzc1eWdjb29pT21VdGpxSFNNWEJoWnl3NllZbTJpZiswVEpQ?=
+ =?utf-8?B?TUxqMndZRmRoZ2NPRUxwRXlIRExYMWgvMEtWeW42TlBGeGp3K2QxakhNU1Ft?=
+ =?utf-8?B?bVIrNTR6WjBYUzg0R3dUVnhLQStZcXEycko0N24xYzYyQ3ZmNmFIUUl6ZlJ1?=
+ =?utf-8?B?QXRQRUxFelpMakUyZlZXRVlhMmhGOGNTenFxdDZJTUJ4SU5IblV3K0R3dFN6?=
+ =?utf-8?B?VzkybjV5TnlTeTUyYWE0c0ZwTWZIQ0tIbTMrUk13a3l4VVl2T3hIaytuZHM4?=
+ =?utf-8?B?L1VrUG1OY2xlZnZrbWQ1YkF1YmxZUHJ6WS9GTmZaN1pociswNU5zSTQwM3pP?=
+ =?utf-8?B?ekNUM2JBMmxhWCs1VmpyYjhpVzBQQzlZanZTRTFJZ3U5RXYzK1RDcDBOR3NX?=
+ =?utf-8?B?aU1WY2hqSWxHM0hzVnQ5VFJwMkJTRDIwaVN5aXgxdUszWHRUbGJsenBJUkVJ?=
+ =?utf-8?B?R3U1N29paTE0VTlnQXBHaVlTMDhESWZZNW5GM1VMVHJXYVZKRWFySXFsUkh5?=
+ =?utf-8?B?b20xdFc0eUpuSXQwK2R3a3ZFNU51bHA0ZjM4ajNrenp3OW42VFdlR0hNN1Q2?=
+ =?utf-8?B?b2YrUW9naTExOHRJdFRZNEE2cWF5ZVdhNUI3ZWdDV2hrYVdCc3BvamxoNFhF?=
+ =?utf-8?B?aS8vQ0ZzeGFFaXk4MnYzK1J4Sms2cTdVSmhPM0dLNSs2bXB5N053cVNFRFkx?=
+ =?utf-8?B?YUFDZm5QV2JobTBSeXN6RkVObVlsT1hTcW82M2VmUVpUZ05VWE5iUmh4SHRF?=
+ =?utf-8?B?UXZidlArL2l5Y1NPaFBPRjc2dWw4T2hJSmkzdm91dFpJd1VyK1FYc0VPZ1pX?=
+ =?utf-8?B?TjFSZU83NXJpTmUyTmdBUDZRNDZuVXlPc2RoMmhERTl3TTNUeE5ZZnpMVHdI?=
+ =?utf-8?B?aW4rbk4rWUdPQlcrSE9lUVNOMTFwajllZlZYUVhEM0IrSGlnTHNMZ0hETnJ4?=
+ =?utf-8?Q?3fx/Iy1FfewkG+kblV1q?=
+X-OriginatorOrg: sct-15-20-4755-11-msonline-outlook-6ea25.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe3e94dc-3a1c-42d5-264f-08dcbcf92035
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR04MB6150.apcprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Aug 2024 07:08:56.1708
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KL1PR04MB7540
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.1 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_DN_EQ_ADDR(1.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ARC_ALLOW(-1.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: INTRODUCTION(2.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: MIME_BASE64_TEXT(0.10)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Message-ID: TYZPR04MB615030F36A2A9A806F953BCED3802@TYZPR04MB6150.apcprd04.prod.outlook.com
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [40.92.52.15 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [40.92.52.15 listed in wl.mailspike.net]
+ *  0.0 ARC_SIGNED Message has a ARC signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 ARC_VALID Message has a valid ARC signature
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 HK_RANDOM_ENVFROM Envelope sender username looks random
+ *  1.0 HK_RANDOM_FROM From username looks random
+ *  0.5 FROM_LOCAL_NOVOWEL From: localpart has series of non-vowel letters
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [jqvmjwfcjljh(at)hotmail.com]
+ -------------------------------------------------------------------------------
+ * -0.7 Total Score
+X-Spam-MPI-Level: [B]   FROM_DN_EQ_ADDR  FROM_EQ_ENVFROM  TO_DN_NONE  MIME_GOOD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  ARC_ALLOW  ASN  MISSING_XM_UA  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  INTRODUCTION  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  DMARC_POLICY_ALLOW  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_FROM  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  DWL_DNSWL_NONE  
+    [/] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 ARC_SIGNED DKIM_SIGNED ARC_VALID DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 HK_RANDOM_ENVFROM HK_RANDOM_FROM FROM_LOCAL_NOVOWEL FREEMAIL_FROM 
+X-MPI-Decontamination: B6626B33F8E01AA5421DE7A7A24A6A6287226C8A
+X-TUID: m7/MVUH8HNWC
+
+RGVhciBEci5MLiBMZXV0Z2ViICwNCg0KSGkuIEkgaG9wZSB0aGF0IHlvdSBhcmUgZG9pbmcgd2Vs
+bC4gTXkgbmFtZSBpcyBXaW5nLCBhbmQgSSBhbSB0aGUgUmVjZWl2aW5nIEVkaXRvciBmb3IgSkVF
+UywgYW5kIGl0IGlzIG15IGRlbGlnaHQgdG8gZXh0ZW5kIGEgd2FybSB3ZWxjb21lIGZvciB5b3Ug
+dG8gY29udHJpYnV0ZSB5b3VyIG91dHN0YW5kaW5nIHN0dWR5IHRvIG91ciBqb3VybmFsLg0KDQpH
+aXZlbiB0aGUgZGVwdGggb2YgeW91ciBleHBlcnRpc2UgYW5kIHN0cm9uZyBwdWJsaWNhdGlvbiBl
+eHBlcmllbmNlcyBpbiB0aGlzIHJlc2VhcmNoIGFyZWEsIGxpa2Ug4oCcU3ltYm9saWMgTW9kZWwg
+Q29uc3RydWN0aW9uIGZvcj9TYXR1cmF0ZWQgQ29uc3RyYWluZWQgSG9ybiBDbGF1c2Vz4oCdLiBJ
+IHdhcyBpbXByZXNzZWQgYnkgaXRzIHF1YWxpdHkgYW5kIHJlbGV2YW5jZSB0byBvdXIgam91cm5h
+bCdzIHNjb3BlLiBJIHdvdWxkIGxpa2UgdG8gcmVjb21tZW5kIG91ciBoaWdoLXF1YWxpdHkgam91
+cm5hbCBKRUVTLCBKb3VybmFsIG9mIEVudmlyb25tZW50ICYgRWFydGggU2NpZW5jZSAoSVNTTjog
+wqAyNjYxLTMxOTApLiANCg0KSkVFUyBpcyBpbmNsdWRlZCBpbiB0aGUgaW5kZXggb2YgcmVsaWFi
+bGUgZGF0YWJhc2VzIHN1Y2ggYXPCoFNjb3B1cyzCoEVuZ2luZWVyaW5nwqBWaWxsYWdlLUdFT0JB
+U0UswqBDTktJwqBTY2hvbGFyLCBDaGVtaWNhbCBBYnN0cmFjdHMgU2VydmljZXMgKENBUykswqBT
+Y2lsaXQswqBDaXRlZmFjdG9yLMKgUmVzZWFyY2hCaWIswqBJbmRleMKgQ29wZXJuaWN1cyzCoFdv
+cmxkQ2F0LCBDUVZJUCwgR29vZ2xlIFNjaG9sYXIsIENRVklQLEJhaWR1IFNjaG9sYXIsIE15U2Np
+ZW5jZVdvcmvCoGFuZMKgQ3Jvc3NyZWYuIFRvIGVuc3VyZSBoaWdoLXF1YWxpdHkgcHVibGljYXRp
+b24sIGFsbCBzdWJtaXR0ZWQgYXJ0aWNsZXMgdW5kZXJnbyBhIHJpZ29yb3VzIGVkaXRpbmcgYW5k
+IHBlZXItcmV2aWV3IHByb2Nlc3MuIFRoZSBhcnRpY2xlIHByb2Nlc3NpbmcgY29zdCB3aWxsIGJl
+IGRldGVybWluZWQgcG9zdCB0aGUgaW5pdGlhbCBzY3JlZW5pbmcuIA0KDQpTaG91bGQgeW91IGJl
+IGludGVyZXN0ZWQgb3IgaGF2ZSBhbnkgcXVlc3Rpb25zLCBwbGVhc2UgcmVwbHkgdGhpcyBlbWFp
+bC4gQWx0ZXJuYXRpdmVseSwgeW91IGNhbiBzdWJtaXQgeW91ciBwYXBlciBhbmQgcHJvdmlkZSBt
+ZSB0aGUgSUQgbnVtYmVyIG9yIGluY2x1ZGUgImludml0ZWQgYnkgV2luZyIgaW4gdGhlIHN1Ym1p
+c3Npb24gaW5zdHJ1Y3Rpb25zLg0KDQpMb29raW5nIGZvcndhcmQgdG8geW91ciByZXBseSENCg0K
+QmVzdCByZWdhcmRzLA0KV2luZyANClJlY2VpdmluZyBFZGl0b3IgIA0K

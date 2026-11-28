@@ -1,0 +1,99 @@
+Return-Path: <day@amysoftsolution.info>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id OPxrBRuxumqcgQEAePqFYg
+	(envelope-from <day@amysoftsolution.info>)
+	for <lorenz.leutgeb@falsum.org>; Mon, 28 Sep 2026 20:25:31 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Received: from mail-dy2-x0d.google.com (2607:f8b0:4864:36::d)
+	by mizu2.migadu.com with ESMTPS id 73d2317f8a38f5c6;
+	Mon, 28 Sep 2026 18:25:30 +0000
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=amysoftsolution.info header.s=google header.b=TAWD6G9s;
+	spf=none (mx13.migadu.com: domain of day@amysoftsolution.info has no SPF policy when checking 2607:f8b0:4864:36::d) smtp.mailfrom=day@amysoftsolution.info;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1790619930;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=abBp8fyihS9V+9LL+T3CAEZzhGXjkH7n7pzQHcVuKBs=;
+	b=tIe4/4IgtA6YBRGGR2WKN4iCNqzdb8k3cLpzvLjBQL2Uyb3TZywIbAVfAdDw0CbdRhZLBQ
+	MkF/wCbVN0hTvevwkItloQzfusa3up4U3R1xB9ZeAW5Wct+aMxphcGPUM/mLk8Hyrd8oIY
+	loaUO6Bb0p1qXL1bWxkh/66MTkQGVLI=
+X-Spam-Score: 7.75
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1790619930; a=rsa-sha256; cv=none;
+	b=mxEu7ufQiMrALiql7MvK03yxx/S5SZuntLltShGWxmeybup1Vne7+yCQzS1eCvvhuBX1LM
+	LOskxzfK1x8FJ0z3bAjBxuuWGfJztA3CIzbBQGdWyLe9nDfw47dAfx6/zaYwzxUA1EcHoj
+	98/JmDZsAT7vhfZ56QhqdOSVDW+rW4g=
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=amysoftsolution.info header.s=google header.b=TAWD6G9s;
+	spf=none (mx13.migadu.com: domain of day@amysoftsolution.info has no SPF policy when checking 2607:f8b0:4864:36::d) smtp.mailfrom=day@amysoftsolution.info;
+	dmarc=none
+X-Migadu-Country: US
+X-Migadu-Queue-Id: 73d2317f8a38f5c6
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 7.75
+X-Migadu-Flow: FLOW_IN
+Received: by mail-dy2-x0d.google.com with SMTP id 5a478bee46e88-3468ec3097dso1577516eec.2
+        for <lorenz.leutgeb@falsum.org>; Mon, 28 Sep 2026 11:25:30 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amysoftsolution.info; s=google; t=1790619928; x=1791224728; darn=falsum.org;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=abBp8fyihS9V+9LL+T3CAEZzhGXjkH7n7pzQHcVuKBs=;
+        b=TAWD6G9s4WDTVj0qXk7KNfW1dKrVyVqX2fXSbnRzLHwMoPC2ZM/7NSufU5yARnsJGa
+         1wDbdnNaqWnKsGFvlRg0UIEzTNM9skSjWR81y4n6kBZlJB95I4z0jfT5sRG3zZe/5djF
+         qtdgWSOvhmILCLM3ixvexwvBJ/PQa2FS4vX0g=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1790619929; x=1791224729;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=abBp8fyihS9V+9LL+T3CAEZzhGXjkH7n7pzQHcVuKBs=;
+        b=LD0wVTSHjAsBDBsJzQOntE5wM77uY++bG9N6ZM2/HKvGAO/6/RTQ0M5GYX86i+t6/I
+         zlxjinjCwVDQX0IZFO8mxhJqFXTjQFPkwBrQTDnxfDPhdLiARIX3yHimiooW6nxQVv0w
+         mKM6QKr32frrpTbsXday4UpUln4TchFP7rcinROp+lhg/AciAxtiZXqEHuT3JYe9HAHa
+         9fpDqiuzWuGdk7FW0pucxzAIY1kwrLGZqUzNMJWZYq7awCrOGwbvMOUlA/DMuOZyR5ua
+         2lYWgcYtHYaXWxygzXo3GiX9gz6GKsIMyVW7doV7GWbNjkXtj6N8KluPxTdQnRUtm8/F
+         RwMg==
+X-Gm-Message-State: AFq9FYIPBIHcoWT2Cutz/Hwchg5qZswVWuKLlx8aWZ9yRwB23CBR6A8y
+	gmAgkdzN1aognzMHUOtFVHMbaB9PR+kRSUJmGpcEaJH19d85n2fAVUlgm3HjVdmux8WEvUPLG4q
+	y5JPg
+X-Gm-Gg: AYBFou16J+yMEappyFdO426+M7mFvOh2GisIVqbMKs7qoc28PP5myzesAVqlbAU/mkc
+	reRDht78v8yagblLPhIbE8HUIfRZXeI+iv7wHgrCHPYuyPWGkSpAGBlz1BEz97oxoXyoDo7K1UK
+	326Yr3ycDyq72VuIttNdjC2H6MKLiDdAzjA+IzLZOqE3rWMFGTUlrz05RYgRXae7y6YSXmODT7k
+	rPcLCEwAdXRES/Ms1j6Rx95jq1b9UO/wFYNcUyEnPnmnsIkLjGjXoiPK5bixAT/m6gbejOtuYs0
+	2u5+d2dodsip+6DhnxqAjEICSVNDWh76+WPi9kfvH8GoLiKj/Rl1rHATCvUkSVwRo6LGC43mddC
+	9jybSNzAyEA32CLxsr9dAmgMS21qHXZ2FJC822yvFrXWUKFDc9wpLUYakY3dTY/q7zoPg9plBSG
+	baoFweKXpY0jJZOjx1K81T+1W0q4jpfHkYjFA3UThICOw4oHdCCH4I51ST1NX8AUvI5sLB6J6Yv
+	0+CdRT0qEZA53I=
+X-Received: by 2002:a05:693c:2801:b0:328:643d:4f80 with SMTP id 5a478bee46e88-3427236f83emr10275990eec.20.1790619928371;
+        Mon, 28 Sep 2026 11:25:28 -0700 (PDT)
+Return-Path: <day@amysoftsolution.info>
+Received: from [127.0.0.1] ([122.161.48.117])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3421dbb2971sm26203843eec.10.2026.09.28.11.25.26
+        for <lorenz.leutgeb@falsum.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Sep 2026 11:25:27 -0700 (PDT)
+From: Day <day@amysoftsolution.info>
+To: lorenz.leutgeb@falsum.org
+Subject: Hi Lorenz Leutgeb
+Message-ID: <95495c07-a44a-7f9c-c988-b636b6c239be@amysoftsolution.info>
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 28 Sep 2026 18:25:25 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+X-TUID: Vn0QPimpPPvE
+
+<p>Hi Lorenz Leutgeb,<br /><br />My name is Day, Marketing Manager at an =
+international <strong>mobile app development company in India</strong>.<br =
+/><br />We develop <strong>radio, podcast, retail, delivery, booking, =
+fashion, fitness, healthcare, wedding, taxi, restaurant apps</strong>, and =
+more.<br /><br />If you=E2=80=99re interested, I can share our =
+<strong>portfolio, app samples, and company details</strong>.<br /><br =
+/>Thanks,<br />Day</p>

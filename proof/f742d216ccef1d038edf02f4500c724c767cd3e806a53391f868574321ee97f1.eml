@@ -1,0 +1,175 @@
+Return-Path: <sharonsabin6@gmail.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id wC7IG54rI2rYLAAAePqFYg
+	(envelope-from <sharonsabin6@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Fri, 05 Jun 2026 22:03:42 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b=COsx0D+2;
+	arc=pass ("google.com:s=arc-20240605:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of sharonsabin6@gmail.com designates 2607:f8b0:4864:20::731 as permitted sender) smtp.mailfrom=sharonsabin6@gmail.com
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1780689820;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=1vLAuufby2YeVmUcabQ1Z7eisekXb/LafMHbgX4YzCc=;
+	b=dHCYDSEhoGwuxPlfB6GoW8h+WCruewDJpVcLdVB2I74Sz+AT1VGnJjHfjp1ngj7rEJ5YWX
+	PZgywmMxtII+tPrl4F2Tfc59TfXWbS25VsjmqeMZFOgliHMTWgsAP0ditMdSud6tElkBZ7
+	v8AGFZrNA+W/nyEIozNuulNAG2Fso54=
+ARC-Authentication-Results: i=2;
+	aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b=COsx0D+2;
+	arc=pass ("google.com:s=arc-20240605:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of sharonsabin6@gmail.com designates 2607:f8b0:4864:20::731 as permitted sender) smtp.mailfrom=sharonsabin6@gmail.com
+ARC-Seal: i=2; s=key1; d=leutgeb.xyz; t=1780689820; a=rsa-sha256; cv=pass;
+	b=VHbQ5oCQCjGNNztJtgWDLr5J49msBE//jueIsTDZE2NPmRA5QOcM6ZWv0ugfzvhW2dowdw
+	QmRVpWfrzTtTM5i9IEg5+pEcfHE5b0FaalyjxS8OHmNL/Cu/RFb71k5321io/BUxSx+zgY
+	a/YzdxGZ6I7SWK0Kpkjbvj187HpIxdo=
+Received: from mail-qk1-x731.google.com (mail-qk1-x731.google.com [IPv6:2607:f8b0:4864:20::731])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id A9E8810E237
+	for <lorenz@leutgeb.xyz>; Fri, 05 Jun 2026 22:03:26 +0200 (CEST)
+Received: by mail-qk1-x731.google.com with SMTP id af79cd13be357-9159da9bba5so173424685a.1
+        for <lorenz@leutgeb.xyz>; Fri, 05 Jun 2026 13:03:26 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1780689794; cv=none;
+        d=google.com; s=arc-20240605;
+        b=LPFsG+cL0SEpPqXa00giLYDaPKB2q8EQJfF/xvfxeeD33hpU8Ov81+8QarZWzivFH+
+         kFdPxBDRuBcRjLQJXtu/maS9bZCJtATOu5Xdv23mmkl+K+uFkZB/akx346fpR5RCFBwI
+         wYAOJpYHR6yksPzwQZ2dz3pBhhLHCRvCWC47eRnc0fmTZgveZdNcSVLAyir1Ws3W5hwo
+         UwFuOCN95fa3y1cigwjLy3NXmLpscItUb9mZVd5sESXGWxciA0cFtFjyTIKCyiXPiWrN
+         KbDQQdy9VnXoTKqAavDd8uajfIhnwzz3nZzgprTfgoSAdiK+OKdPzLtIALFAUB/lNb8p
+         6Jjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=1vLAuufby2YeVmUcabQ1Z7eisekXb/LafMHbgX4YzCc=;
+        fh=Hwhzlf2eqXbjTCoMtc5M8E5IdG6RFgBBX8I7sLqw8vU=;
+        b=dFhip6poQNy8Ysb7fuSX/Z+kz8liEsVJ4oHYm0ANiO+n10IZwc0Lf9gwH0iVp4DBmn
+         rMbvgsrcUMsMQk1RGu2ok3rMtdB23qIikKk0l51YQEtVRG6SX6ci+QSB+OB4o+veiAab
+         S84/68gQ56eGFY1TfnwdqjlrPWbI/2GSngDMSmz5viq9fNCrb4UdurKkGsXd+REELiFj
+         keYIfkLyy4IeHbFg/6Zrb1QDMHNklC1fQ4RadFh+N2iNdN936RmjGVLJFQ4Dlh+vjdbQ
+         5267cvyVKejz1p07W2Ov8raawg94K3s2JO7mzSH9rXW47MPJ/fYYHQiPq12WDix+XYwN
+         JyxA==;
+        darn=leutgeb.xyz
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1780689794; x=1781294594; darn=leutgeb.xyz;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=1vLAuufby2YeVmUcabQ1Z7eisekXb/LafMHbgX4YzCc=;
+        b=COsx0D+2kpWMRXJbgB4bUn6NZ+QmbUxZQw9UmQF+Yiw7+SDcDLbJDp33Qo0L5OajMa
+         ilC1dL5tTLYvuX0zu6cMaOsaY74OZ+kEpS3ubHGKDYzuddHpHJ4YHKat/3XV5keXpzwq
+         Vr13cImRozRlaE+9IMx4NgJUudBHiNirEz7J7yxCfNP7waE15YWfpvlsgcnuXbnqWDTA
+         KBtGBZZuQbHmK/LqU+AOcRWHZMto5DsVeOlR+Q3Ie2uFt2jxHzZz8EvcEE/Lv7VJcI2P
+         oOrVTE6fZjXtNH+56fY5d1JulWfCMOEK6/idp2A9x5AtG3iP8bZySW/MhErByDzX9wIZ
+         LX8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1780689794; x=1781294594;
+        h=to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=1vLAuufby2YeVmUcabQ1Z7eisekXb/LafMHbgX4YzCc=;
+        b=Wbb2puoj/NqucZ40850mRqZtHvQTwtIepM7/Qcfzcl3/udYhOVZljNl0xe1/3g1mI6
+         aXAOhytkKVIVQfLGbAyV2eaa28b/FMNCBubLW96YBJwxNgOPd5trworDoqWk4G5r6ra6
+         8O3IkQDP/1EgLcZZFeZieg0CB3TUC5H3Q0PDFiIVWhZs3O+6RDVOb14ZWHc/uVF5GIMf
+         t/AHUeHL0PlS6PxhXXGquOg1tcX1sBIpOJO8QeZeWf7x1ND0sYWaHFpEzh3X5TZxEAVU
+         ngC6EUfFmQf1uP46Ar7FXZMpTFvOI3zWmUrJfc/hu15kdUZ2zsHg8GHFoAu8wX4HxiPn
+         EDNQ==
+X-Gm-Message-State: AOJu0YxQ3nV+oL/KcerOLrfEqnE55xJM2rQPNhJVmoDgGPWqomtcV3sn
+	ynhblfb1BfgCFnd2Q6lT7gz7A6YtX1Njdh9A8II9AGVnwKvY5gfvAmIcjgmDBL+UkfcAODGClKd
+	QmTDZwcEsr2MNmeu6zCQ5v+5GkCtUATi2pXeP
+X-Gm-Gg: Acq92OGKtsXNxW0uLxtqzfHAraqiOFLk+W1lmyQ6ee/DAUxQp1iGE0i0kIdRZ8RTo9i
+	7J7hfnqKZulzIKA1U5+P7smmbTW24h/GupmaexPla2tm++WrzfoNszXfsJpKSxXu/niRyQaqPnc
+	5BL2+r7ga/wE2UPuLiiBp7Emz/Hd1lIzbn0Jr8DzZhnHlTaFvSqQ2akNf7IJH1cR7yp3cTntBbe
+	T1AG/+03/hoHabSeJkPbP6jS0kxiKirp8RfuIHi8aYRxU6ploxPNQTzkD7A6PFCSR89oLfrmpRX
+	aZMUtuy70Qx+gT3eXsFmoJNmfu6qsbI9e2WVOzbrDTxLLJye2yVRjPtVsjOJbRwgur+6r3u6mve
+	8G1FVEpWK
+X-Received: by 2002:a05:620a:448e:b0:912:bd42:b46d with SMTP id
+ af79cd13be357-915a9cbf87amr929334885a.25.1780689793802; Fri, 05 Jun 2026
+ 13:03:13 -0700 (PDT)
+MIME-Version: 1.0
+From: Sharon Sabin <sharonsabin6@gmail.com>
+Date: Fri, 5 Jun 2026 22:03:04 +0200
+X-Gm-Features: AVHnY4LfIo8gJlwIWhnRaYbSH_yAzmRV-HKRJD9n73oq3MWiwogCHqc1kpzVIuc
+Message-ID: <CAKTe_WVhHBtVgpg+RgVdqSKS9zEOjWvCaeDG28wjXnTCuXhNLA@mail.gmail.com>
+Subject: Your Project Looks Interesting
+To: lorenz@leutgeb.xyz
+Content-Type: multipart/alternative; boundary="0000000000009d68670653872673"
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: -1.30
+X-Spam-Score: -1.30
+X-Migadu-Queue-Id: A9E8810E237
+X-TUID: fow9je0MQ1iG
+
+--0000000000009d68670653872673
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi,
+
+After reviewing your project, I=E2=80=99m interested in potentially becomin=
+g an
+active investor. I focus on token and equity investments in solid
+blockchain projects with strong growth potential.
+
+If you're open to discussing this, could you share your availability for a
+meeting?
+
+Looking forward to hearing from you.
+
+Best regards,
+
+Sharon Sabin
+
+Telegram: @sharonsabin
+
+--0000000000009d68670653872673
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><p dir=3D"ltr" style=3D"line-height:1.2;margin-top:12pt;ma=
+rgin-bottom:12pt"><span style=3D"font-size:10pt;font-family:Arial,sans-seri=
+f;color:#222222;background-color:transparent;font-weight:400;font-style:nor=
+mal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-=
+space:pre-wrap;white-space:pre-wrap">Hi,</span></p><p dir=3D"ltr" style=3D"=
+line-height:1.2;margin-top:12pt;margin-bottom:12pt"><span style=3D"font-siz=
+e:10pt;font-family:Arial,sans-serif;color:#222222;background-color:transpar=
+ent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:n=
+one;vertical-align:baseline;white-space:pre-wrap;white-space:pre-wrap">Afte=
+r reviewing your project, I=E2=80=99m interested in potentially becoming an=
+ active investor. I focus on token and equity investments in solid blockcha=
+in projects with strong growth potential.</span></p><p dir=3D"ltr" style=3D=
+"line-height:1.2;margin-top:12pt;margin-bottom:12pt"><span style=3D"font-si=
+ze:10pt;font-family:Arial,sans-serif;color:#222222;background-color:transpa=
+rent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:=
+none;vertical-align:baseline;white-space:pre-wrap;white-space:pre-wrap">If =
+you&#39;re open to discussing this, could you share your availability for a=
+ meeting?</span></p><p dir=3D"ltr" style=3D"line-height:1.2;margin-top:12pt=
+;margin-bottom:12pt"><span style=3D"font-size:10pt;font-family:Arial,sans-s=
+erif;color:#222222;background-color:transparent;font-weight:400;font-style:=
+normal;font-variant:normal;text-decoration:none;vertical-align:baseline;whi=
+te-space:pre-wrap;white-space:pre-wrap">Looking forward to hearing from you=
+.</span></p><p dir=3D"ltr" style=3D"line-height:1.2;margin-top:0pt;margin-b=
+ottom:0pt"><span style=3D"font-size:10pt;font-family:Arial,sans-serif;color=
+:#222222;background-color:transparent;font-weight:400;font-style:normal;fon=
+t-variant:normal;text-decoration:none;vertical-align:baseline;white-space:p=
+re-wrap;white-space:pre-wrap">Best regards,</span></p><p dir=3D"ltr" style=
+=3D"line-height:1.2;margin-top:0pt;margin-bottom:0pt"><span style=3D"font-s=
+ize:10pt;font-family:Arial,sans-serif;color:#222222;background-color:transp=
+arent;font-weight:400;font-style:normal;font-variant:normal;text-decoration=
+:none;vertical-align:baseline;white-space:pre-wrap;white-space:pre-wrap">Sh=
+aron Sabin</span></p><p dir=3D"ltr" style=3D"line-height:1.2;margin-top:12p=
+t;margin-bottom:12pt"><span style=3D"font-size:10pt;font-family:Arial,sans-=
+serif;color:#222222;background-color:transparent;font-weight:400;font-style=
+:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;wh=
+ite-space:pre-wrap;white-space:pre-wrap">Telegram: @sharonsabin</span></p><=
+/div>
+
+--0000000000009d68670653872673--

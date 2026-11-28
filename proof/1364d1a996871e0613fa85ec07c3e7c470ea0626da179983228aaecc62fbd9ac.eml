@@ -1,0 +1,545 @@
+Return-Path: <c8433c4b.AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcT@a1039269.bnc3.mailjet.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id EPzfCZY5b2kraAAAePqFYg
+	(envelope-from <c8433c4b.AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcT@a1039269.bnc3.mailjet.com>)
+	for <lorenz@leutgeb.xyz>; Tue, 20 Jan 2026 09:15:18 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=bnc3.mailjet.com header.s=mailjet2 header.b=bWNQqhIe;
+	dmarc=temperror reason="server fail" header.from=ictis.in (policy=temperror);
+	spf=pass (aspmx1.migadu.com: domain of c8433c4b.AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcT@a1039269.bnc3.mailjet.com designates 185.189.236.20 as permitted sender) smtp.mailfrom=c8433c4b.AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcT@a1039269.bnc3.mailjet.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1768896917; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=AabcpcORg0DWNT0GMxaErEkrdVv1YLAHBDMLEuWadiY=;
+	b=UV1+sBlB5LrfA5mNqu7QomDFtO0Gkp0C/hpwHIiFPeCQ7o0Y0JrQkrUfMKV/XWz8WKsIkm
+	a3H6Bq1dM+/VYnFujpWvBQITVNBXs6H5p7WBgvwvnd9x0p+cR/VPEp5wJDpw8stpUncu+Z
+	1tkoazarPIdpOiGtoPhzs3tIXohWGYA=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=bnc3.mailjet.com header.s=mailjet2 header.b=bWNQqhIe;
+	dmarc=temperror reason="server fail" header.from=ictis.in (policy=temperror);
+	spf=pass (aspmx1.migadu.com: domain of c8433c4b.AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcT@a1039269.bnc3.mailjet.com designates 185.189.236.20 as permitted sender) smtp.mailfrom=c8433c4b.AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcT@a1039269.bnc3.mailjet.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1768896917; a=rsa-sha256; cv=none;
+	b=BzaOw2yVvRK3ZKI+vgkpcrGc+opThTR/WuWGproWjI1vPzyHk3x7tqRfwhVuFjxuPNPUEb
+	AvqY+r3AII8FtZsh7paFbcA49b8O3IaYDEHURXps8bNZGe9vS8pAuS+HD9YYGAwQUYF1ii
+	QNHfW/mUfZOJC9bDsmDFSuSBpOwo0pQ=
+Received: from o20.p25.mailjet.com (o20.p25.mailjet.com [185.189.236.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 84605CA30B
+	for <lorenz@leutgeb.xyz>; Tue, 20 Jan 2026 09:15:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; q=dns/txt;
+  d=bnc3.mailjet.com; i=info=3Dictis.in@a1039269.bnc3.mailjet.com; s=mailjet2; x=1768903475;
+  h=message-id:mime-version:from:from:reply-to:to:to:subject:subject:date:date:list-id:list-unsubscribe:
+  list-unsubscribe-post:feedback-id:precedence:x-campaignid:x-csa-complaints:
+  x-mj-mid:x-mj-smtpguid:x-report-abuse-to:content-type;
+  bh=J5HGh/e4aO5JxgpOnbGFJZ4WiiRf1eYjUmkQq3LT+4g=;
+  b=bWNQqhIeDdaW+XRUGlCl32yQGMgb4x4xxvghLIN9aGfBqtUHZGyt+YggD
+ IzWZpSkb22q3ZzjqH/Mj/D37rACF6SomlQhlS+P0SnqU+vXo6RLTQuQwL5CC
+ H8ei/EB4ZZ/ExqnZujRdSQ85dfcwq4oKzKynROV9vVyEIrViTibwQM=
+Message-Id: <c8433c4b.AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcT@mailjet.com>
+MIME-Version: 1.0
+From: ICTIS 2026 & Worlds4 2026 <info@ictis.in>
+Reply-To: support@ictisusa.com
+To: lorenz@leutgeb.xyz
+Subject: Springer Proceedings : 12th ICTIS 2026 New York, USA || 10th
+ Worlds4 2026 London, UK
+Date: Tue, 20 Jan 2026 08:04:35 +0000 (UTC)
+List-Id: <info.ictis.in.xpzk3-x32z.mj>
+List-Unsubscribe:
+	<mailto:unsub-c8433c4b.xpzk3.lvr1347v1hir@bnc3.mailjet.com>,
+	<https://xpzk3.mjt.lu/unsub2?m=AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPmaE&b=c8433c4b&e=5caa046a&x=eoU6qsRnnjh6psa_vckI7FLxphj2LxkxL8J4oeNpzjE>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-Id: 42.1039269.1022369:MJ
+Precedence: bulk
+X-CampaignID: 7752924940
+X-CSA-Complaints: csa-complaints@eco.de
+X-MJ-Mid:
+	AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPmaE
+X-MJ-SMTPGUID: 345cd537-bd65-4781-9900-f02921c4070d
+X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
+	abuse@mailjet.com with a copy of the message
+Content-Type: multipart/alternative; boundary="=-P3R2ovQyat7qCgM7METe"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: FR
+X-Migadu-Spam-Score: 11.59
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam: Yes
+X-Spam-Score: 11.59
+X-Migadu-Queue-Id: 84605CA30B
+X-Spam: Yes
+X-Migadu-Mailbox-Spam: Yes
+X-TUID: cjfp7EyTfP32
+
+--=-P3R2ovQyat7qCgM7METe
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+[ Apologies if you receive multiple copies of this CFP ]
+=C2=A0
+
+
+[https://ict4sd.org/asset/images/logos/springer-small.jpg]
+
+
+
+
+
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+
+
+12th ICTIS 2026 ( Proceedings by Springer ) | 22 - 23 May 2026 | New York, =
+USA.
+
+
+Twelfth International Conference on Information and Communication Technolog=
+y for Intelligent Systems :=C2=A0www.ictisusa.com [https://ictisusa.com/]
+
+
+The 12th Edition of the conference will be in Hybrid Mode [ 22 - May 2026 -=
+ Physical Mode || 22 - 23 May 2025 - Digital Mode ]
+
+
+Physical : NYC-ILR Conference Center 570 Lexington Ave, 12th Floor Cornell =
+University New York, USA & Digital Platform : Zoom
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+
+
+10th Worlds4 2026 ( Proceedings by Springer )=C2=A0| 26 - 28 May 2026 | Lon=
+don, UK.
+
+
+Tenth World Conference On Information Communication Systems, Software, Secu=
+rity and Sustainability=C2=A0www.worlds4.co.uk [https://worlds4.co.uk/]
+
+
+The 10th Edition of the conference will be in Hybrid Mode [ 26 - May 2026 -=
+ Physical Mode || 27 - 28 May 2026 - Digital Mode ]
+
+
+Physical : 1 America Square, 17 Crosswall, City of London, London, UK=C2=A0=
+&=C2=A0Digital Platform : Zoom
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+
+
+=C2=A0Important Dates : 5th February, 2026 [ Paper Submission Deadline=C2=
+=A0=C2=A0]=C2=A0
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+
+
+Details for 12th Edition ICTIS 2026 - New York, USA =C2=A0
+
+
+Publication=C2=A0: All 12th ICTIS 2026 presented papers will be published i=
+n conference proceedings by Springer SIST/LNNS**.
+
+
+Indexing : Indexed by SCOPUS, EI Compendex, INSPEC, WTI Frankfurt eG, zbMAT=
+H, SCImago. All books published in the series are submitted for considerati=
+on in the Web of Science.
+
+
+Previous Publication :=C2=A0All previous ICTIS conferences in 2025, 2024, 2=
+023, 2022, 2021, 2020, 2018, 2017, 2015 were published by Springer SIST & L=
+NNS, For previous publication details visit :=C2=A0ictisusa.com/publication=
+.html [https://ictisusa.com/publication.html]
+
+
+12th ICTIS 2026=C2=A0Paper Submission :=C2=A0Submissions of high quality pa=
+pers in all areas of ICT and its applications. The submissions are handled =
+only through the Conference website at: ictisusa.com/call-for-papers.html#s=
+ubmission-guidelines [https://ictisusa.com/call-for-papers.html#submission-=
+guidelines]
+
+
+The Topics of interest include but are not limited to the following link :=
+=C2=A0ictisusa.com/call-for-papers.html#conference-tracks [https://ictisusa=
+.com/call-for-papers.html#conference-tracks]
+
+
+For any query, write mail on=C2=A0support@ictisusa.com [support@ictisusa.co=
+m]=C2=A0or a drop message on https://ictisusa.com/contact.html [https://ict=
+isusa.com/contact.html]
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+
+
+Details for=C2=A010th Edition Worlds4 2026=C2=A0London, UK
+
+
+Publication :=C2=A0All=C2=A010th=C2=A0Worlds4 2026 presented papers will be=
+ published in conference proceedings by Springer LNNS**.
+
+
+Indexing : Indexed by SCOPUS, EI Compendex, INSPEC, WTI Frankfurt eG, zbMAT=
+H, SCImago. All books published in the series are submitted for considerati=
+on in the Web of Science.
+
+
+Previous Publication : All previous WorldS4=C2=A0conferences in 2024, 2023,=
+ 2022, 2021, 2020,=C2=A02019,=C2=A02018, 2017 were published by Springer LN=
+NS, For previous publication details visit : https://worlds4.co.uk/publicat=
+ion.html [https://worlds4.co.uk/publication.html]
+
+
+10th WorldS4 2025=C2=A0Paper Submission :=C2=A0Authors are kindly invited t=
+o submit their formatted full papers including results, tables, figures and=
+ references. All submissions are handled through the Worlds4 Conference Por=
+tal at :=C2=A0https://worlds4.co.uk/call-for-paper.html#section03 [https://=
+worlds4.co.uk/call-for-paper.html#section03]
+
+
+The Topics of interest include but are not limited to the following link : =
+https://worlds4.co.uk/call-for-paper.html#section04 [https://worlds4.co.uk/=
+call-for-paper.html#section04]
+
+
+For any query, write mail on support@worlds4.co.uk [support@worlds4.co.uk] =
+or a drop message on https://worlds4.co.uk/contact-us.html [https://worlds4=
+.co.uk/contact-us.html]
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+
+
+Authors are kindly invited to submit their formatted full papers including =
+results, tables, figures, and references. All submissions are handled throu=
+gh the Conference Website=C2=A0
+
+
+ictisusa.com/call-for-papers.html#submission-guidelines [https://ictisusa.c=
+om/call-for-papers.html#submission-guidelines]=C2=A0&=C2=A0https://worlds4.=
+co.uk/call-for-paper.html#section03 [https://worlds4.co.uk/call-for-paper.h=
+tml#section03]
+
+
+Sincerely Yours - Convener ICTIS 2026, New York, USA || Worlds4 2026, Londo=
+n, UK=C2=A0
+
+
+
+
+
+=C2=A0CLICK HERE TO UNSUBSCRIBE http://xpzk3.mjt.lu/unsub2?m=3DAV4AAIoNvN0A=
+Ac4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPmaE&b=3Dc84=
+33c4b&e=3D5caa046a&x=3DeoU6qsRnnjh6psa_vckI7FLxphj2LxkxL8J4oeNpzjE&hl=3Den=
+
+--=-P3R2ovQyat7qCgM7METe
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"-webkit-text-stroke-width:0px;background-color:rgb(255, 255, =
+255);color:rgb(34, 34, 34);font-family:Arial, Helvetica, sans-serif;font-si=
+ze:small;font-style:normal;font-variant-caps:normal;font-variant-ligatures:=
+normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;tex=
+t-decoration-color:initial;text-decoration-style:initial;text-decoration-th=
+ickness:initial;text-indent:0px;text-transform:none;white-space:normal;wido=
+ws:2;word-spacing:0px;"><span style=3D"color: rgb(7, 55, 99); font-family: =
+Arial, Helvetica, sans-serif; font-size: 14px;">[ Apologies if you receive =
+multiple copies of this CFP ]</span><span style=3D"font-family: Arial, Helv=
+etica, sans-serif; font-size: 14px;"><br>&nbsp;</span></div>
+<p style=3D"text-align: center;"><span style=3D"color: rgb(0, 0, 0); font-f=
+amily: Arial, Helvetica, sans-serif; font-size: 14px;"><img src=3D"https://=
+ict4sd.org/asset/images/logos/springer-small.jpg" alt=3D"" width=3D"200" he=
+ight=3D"55"></span></p>
+<div class=3D"gmail_quote" style=3D"-webkit-text-stroke-width:0px;backgroun=
+d-color:rgb(255, 255, 255);color:rgb(34, 34, 34);font-family:Arial, Helveti=
+ca, sans-serif;font-size:small;font-style:normal;font-variant-caps:normal;f=
+ont-variant-ligatures:normal;font-weight:400;letter-spacing:normal;orphans:=
+2;text-align:start;text-decoration-color:initial;text-decoration-style:init=
+ial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;w=
+hite-space:normal;widows:2;word-spacing:0px;">
+    <div dir=3D"ltr">
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<wbr>=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</span></=
+p>
+        <p><span style=3D"color: rgb(0, 0, 255); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;"><strong>12th ICTIS 2026 ( Proceedings by=
+ Springer ) | 22 - 23 May 2026 | New York, USA.</strong></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;">Twelfth International Conference on Info=
+rmation and Communication Technology for Intelligent Systems :</span><span =
+style=3D"color: rgb(84, 172, 210); font-family: Arial, Helvetica, sans-seri=
+f; font-size: 14px;">&nbsp;</span><span style=3D"font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px; color: rgb(84, 172, 210);"><a style=3D"co=
+lor:rgb;cursor:pointer" target=3D"_blank" rel=3D"noopener noreferrer" href=
+=3D"http://xpzk3.mjt.lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQB=
+pbzcTNFzVN71lR4GZAPApIcQHDQAPmaE/1/z4NXOoh7ETaNF1Rv8QVZig/aHR0cHM6Ly9pY3Rpc=
+3VzYS5jb20v" data-saferedirecturl=3D"https://www.google.com/url?q=3Dhttps:/=
+/ictisthailand.com/&source=3Dgmail&ust=3D1737448084820000&usg=3DAOvVaw208bm=
+FiUUcK3U_oHWy_mw8">www.ictisusa.com</a></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;">The 12th Edition of the conference will =
+be in Hybrid Mode [ 22 - May 2026 - Physical Mode || 22 - 23 May 2025 - Dig=
+ital Mode ]</span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif;"><span style=3D"font-size: 14px;">Physical : NYC-ILR Confe=
+rence Center 570 Lexington Ave, 12th Floor Cornell University New York, USA=
+</span><span class=3D"gmail_default" style=3D"font-size: 14px;"> &amp; Digi=
+tal Platform : Zoom</span></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<wbr>=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</span></=
+p>
+        <p><span style=3D"color: rgb(255, 0, 255); font-family: Arial, Helv=
+etica, sans-serif;"><span class=3D"gmail_default" style=3D"font-size: 14px;=
+"><strong>10</strong></span><span style=3D"font-size: 14px;"><strong>th Wor=
+lds4 2026 ( Proceedings by Springer )&nbsp;| 26 - 28 May 2026 | London, UK.=
+</strong></span></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif;"><span class=3D"gmail_default" style=3D"font-size: 14px;">=
+Tenth </span><span style=3D"font-size: 14px;">World Conference On Informati=
+on Communication Systems, Software, Security and Sustainability&nbsp;</span=
+></span><span style=3D"font-family: Arial, Helvetica, sans-serif; font-size=
+: 14px;"><a style=3D"cursor:pointer;outline:none" target=3D"_blank" rel=3D"=
+noopener noreferrer" href=3D"http://xpzk3.mjt.lu/lnk/AV4AAIoNvN0AAc4cPwwAAg=
+UE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPmaE/2/PSn4JmKvio7-DlH=
+QPjTW4g/aHR0cHM6Ly93b3JsZHM0LmNvLnVrLw" data-saferedirecturl=3D"https://www=
+.google.com/url?q=3Dhttps://www.ictisusa.com/&source=3Dgmail&ust=3D17374480=
+84820000&usg=3DAOvVaw1sXf5T_TQgyI2QzUqLHYTy"><span style=3D"">www.worlds4.c=
+o.uk</span></a></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif;"><span class=3D"gmail_default" style=3D"font-size: 14px;">=
+The 10th Edition of the conference will be in Hybrid Mode [ 26 - May 2026 -=
+ Physical Mode || 27 - 28 May 2026 - Digital Mode ]</span></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif;"><span style=3D"font-size: 14px;">Physical : 1 America Squ=
+are, 17 Crosswall, City of London, London, UK</span><span class=3D"gmail_de=
+fault" style=3D"font-size: 14px;">&nbsp;&amp;&nbsp;</span><span style=3D"fo=
+nt-size: 14px;">Digital Platform : Zoom</span></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<wbr>=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</span></=
+p>
+        <p><span style=3D"color: rgb(147, 101, 184); font-family: Arial, He=
+lvetica, sans-serif;"><span style=3D"font-size: 14px;"><strong>&nbsp;</stro=
+ng></span></span><span style=3D"color: rgb(243, 121, 52); font-family: Aria=
+l, Helvetica, sans-serif;"><span style=3D"font-size: 14px;"><strong>Importa=
+nt Dates : 5th F</strong></span><span class=3D"gmail_default" style=3D"font=
+-size: 14px;"><strong>ebruary</strong></span><span style=3D"font-size: 14px=
+;"><strong>, 2026 [ Paper Submission Deadline</strong></span><span class=3D=
+"gmail_default" style=3D"font-size: 14px;"><strong>&nbsp;</strong></span><s=
+pan style=3D"font-size: 14px;"><strong>&nbsp;]&nbsp;</strong></span></span>=
+</p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<wbr>=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</span></=
+p>
+        <p><span style=3D"color:#0000ff;"><span class=3D"gmail_default" sty=
+le=3D"font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><strong>=
+Details for 12th Edition ICTIS 2026 - New York, USA &nbsp;</strong></span><=
+/span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif;"><span style=3D"font-size: 14px;"><strong>Publication&nbsp=
+;</strong>: All </span><span class=3D"gmail_default" style=3D"font-size: 14=
+px;">12th </span><span style=3D"font-size: 14px;">ICTIS 2026 presented pape=
+rs will be published in conference proceedings by Springer SIST/LNNS**</spa=
+n><span class=3D"gmail_default" style=3D"font-size: 14px;">.</span></span><=
+/p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;"><b style=3D"font-family:arial, sans-seri=
+f;">Indexing :</b> Indexed by SCOPUS, EI Compendex, INSPEC, WTI Frankfurt e=
+G, zbMATH, SCImago. All books published in the series are submitted for con=
+sideration in the Web of Science.</span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;"><strong>Previous Publication :&nbsp;</st=
+rong>All previous ICTIS conferences in 2025, 2024, 2023, 2022, 2021, 2020, =
+2018, 2017, 2015 were published by Springer SIST &amp; LNNS, For previous p=
+ublication details visit :&nbsp;</span><span style=3D"font-family: Arial, H=
+elvetica, sans-serif; font-size: 14px;"><a style=3D"cursor:pointer" target=
+=3D"_blank" rel=3D"noopener noreferrer" href=3D"http://xpzk3.mjt.lu/lnk/AV4=
+AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPma=
+E/3/VOAQlnMq2dlWKF3u_0jaLQ/aHR0cHM6Ly9pY3Rpc3VzYS5jb20vcHVibGljYXRpb24uaHRt=
+bA" data-saferedirecturl=3D"https://www.google.com/url?q=3Dhttps://ictistha=
+iland.com/publication.html&source=3Dgmail&ust=3D1737448084820000&usg=3DAOvV=
+aw0sYXHnYF9Ucwz50NfiFQ_G"><span style=3D"">ictisusa.com/publication.html</s=
+pan></a></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif;"><span class=3D"gmail_default" style=3D"font-size: 14px;">=
+<strong>12th ICTIS 2026&nbsp;</strong></span><span style=3D"font-size: 14px=
+;"><strong>Paper Submission :&nbsp;</strong>Submissions of high quality pap=
+ers in all areas of ICT and its applications. The submissions are handled o=
+nly through the Conference website at: </span></span><span style=3D"font-fa=
+mily: Arial, Helvetica, sans-serif; font-size: 14px;"><a style=3D"cursor:po=
+inter" target=3D"_blank" rel=3D"noopener noreferrer" href=3D"http://xpzk3.m=
+jt.lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZA=
+PApIcQHDQAPmaE/4/L4pWze3SqB8GzLdMEqpbEQ/aHR0cHM6Ly9pY3Rpc3VzYS5jb20vY2FsbC1=
+mb3ItcGFwZXJzLmh0bWwjc3VibWlzc2lvbi1ndWlkZWxpbmVz#submission-guidelines" da=
+ta-saferedirecturl=3D"https://www.google.com/url?q=3Dhttps://ictisusa.com/c=
+all-for-papers.html#submission-guidelines-guidelines&source=3Dgmail&ust=3D1=
+737448084820000&usg=3DAOvVaw1e1B2yAtI0UqwRv3HTbLXK"><span>ictisusa.com/call=
+-for-papers.html#submission-guidelines</span></a></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;">The Topics of interest include but are n=
+ot limited to the following link :&nbsp;</span><span style=3D"font-family: =
+Arial, Helvetica, sans-serif; font-size: 14px;"><a style=3D"cursor:pointer;=
+font-family:arial, sans-serif" target=3D"_blank" rel=3D"noopener noreferrer=
+" href=3D"http://xpzk3.mjt.lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8A=
+A_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPmaE/5/-xVerVyUP7DBLLyIoe4viw/aHR0cHM6Ly9=
+pY3Rpc3VzYS5jb20vY2FsbC1mb3ItcGFwZXJzLmh0bWwjY29uZmVyZW5jZS10cmFja3M#confer=
+ence-tracks" data-saferedirecturl=3D"https://www.google.com/url?q=3Dhttps:/=
+/ictisusa.com/call-for-papers.html#conference-tracks&source=3Dgmail&ust=3D1=
+737448084820000&usg=3DAOvVaw2tW9x4vv3U4J5CnG8zJcSb"><span >ictisusa.com/cal=
+l-for-papers.html#conference-tracks</span></a></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;">For any query, write mail on&nbsp;</span=
+><span style=3D"font-family: Arial, Helvetica, sans-serif; font-size: 14px;=
+"><a style=3D"cursor:pointer;font-family:arial, sans-serif" href=3D"mailto:=
+support@ictisusa.com" target=3D"_blank">support@ictisusa.com</a></span><spa=
+n style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvetica, sans-serif=
+; font-size: 14px;">&nbsp;o<wbr>r a drop message on </span><span style=3D"f=
+ont-family: Arial, Helvetica, sans-serif; font-size: 14px;"><a style=3D"cur=
+sor:pointer;font-family:arial, sans-serif" target=3D"_blank" rel=3D"noopene=
+r noreferrer" href=3D"http://xpzk3.mjt.lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAA=
+AAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPmaE/6/zy-2FDdMG366uYhTIL6Q4Q=
+/aHR0cHM6Ly9pY3Rpc3VzYS5jb20vY29udGFjdC5odG1s" data-saferedirecturl=3D"http=
+s://www.google.com/url?q=3Dhttps://ictisusa.com/contact.html&source=3Dgmail=
+&ust=3D1737448084820000&usg=3DAOvVaw09CtER3tWprEXiXQlKghGq">https://ictisus=
+a.com/contact.html</a></span></p>
+        <p><span style=3D"color: rgb(7, 55, 99); font-family: Arial, Helvet=
+ica, sans-serif; font-size: 14px;">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<wbr>=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</span></=
+p>
+        <p><span style=3D"color:#ff00ff;"><span style=3D"font-family: Arial=
+, Helvetica, sans-serif; font-size: 14px;"><strong>Details for&nbsp;</stron=
+g></span><span class=3D"gmail_default" style=3D"font-family: Arial, Helveti=
+ca, sans-serif; font-size: 14px;"><strong>10</strong></span><span style=3D"=
+font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><strong>th Edi=
+tion Worlds4 2026&nbsp;</strong><span class=3D"gmail_default"><strong>Londo=
+n, UK</strong></span></span></span></p><span style=3D"font-family: Arial, H=
+elvetica, sans-serif; font-size: 14px;">
+            <p><span style=3D"color: rgb(7, 55, 99);"><strong>Publication :=
+&nbsp;</strong>All&nbsp;<span class=3D"gmail_default">10th&nbsp;</span>Worl=
+ds4 2026 presented papers will be published in conference proceedings by Sp=
+ringer LNNS**<span class=3D"gmail_default">.</span></span></p>
+            <p><span style=3D"color: rgb(7, 55, 99);"><b style=3D"font-fami=
+ly:arial, sans-serif;">Indexing :</b> Indexed by SCOPUS, EI Compendex, INSP=
+EC, WTI Frankfurt eG, zbMATH, SCImago. All books published in the series ar=
+e submitted for consideration in the Web of Science.</span></p>
+            <p><span style=3D"color: rgb(7, 55, 99);"><strong>Previous Publ=
+ication :</strong> All previous W<span class=3D"gmail_default">orldS4&nbsp;=
+</span>conferences in 2024, 2023, 2022, 2021, 2020,&nbsp;<span class=3D"gma=
+il_default">2019,&nbsp;</span>2018, 2017 were published by Springer LNNS, F=
+or previous publication details visit : <a href=3D"http://xpzk3.mjt.lu/lnk/=
+AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQA=
+PmaE/7/F5DUYCUl7ho9MB0wkFS_Ng/aHR0cHM6Ly93b3JsZHM0LmNvLnVrL3B1YmxpY2F0aW9uL=
+mh0bWw" target=3D"_blank" data-saferedirecturl=3D"https://www.google.com/ur=
+l?q=3Dhttps://worlds4.co.uk/publication.html&source=3Dgmail&ust=3D174478865=
+5212000&usg=3DAOvVaw02nYontpjb4G_89E7ehR9Q">https://worlds4.co.uk/<wbr>publ=
+ication.html</a></span></p>
+            <p><span style=3D"color: rgb(7, 55, 99);"><span class=3D"gmail_=
+default"><strong>10th WorldS4 2025&nbsp;</strong></span><strong>Paper Submi=
+ssion :&nbsp;</strong>Authors are kindly invited to submit their formatted =
+full papers including results, tables, figures and references. All submissi=
+ons are handled through the Worlds4 Conference Portal at :&nbsp;<span class=
+=3D"gmail_default"><a href=3D"http://xpzk3.mjt.lu/lnk/AV4AAIoNvN0AAc4cPwwAA=
+gUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPmaE/8/je_2rW4pxlzu9v=
+KLuSL6hQ/aHR0cHM6Ly93b3JsZHM0LmNvLnVrL2NhbGwtZm9yLXBhcGVyLmh0bWwjc2VjdGlvbj=
+Az#section03" target=3D"_blank" data-saferedirecturl=3D"https://www.google.=
+com/url?q=3Dhttps://worlds4.co.uk/call-for-paper.html%23section03&source=3D=
+gmail&ust=3D1744788655212000&usg=3DAOvVaw3udIN37GfT5m_FhjJ6R_I3">https://wo=
+rlds4.co.uk/call-<wbr>for-paper.html#section03</a></span></span></p>
+            <p><span style=3D"color: rgb(7, 55, 99);">The Topics of interes=
+t include but are not limited to the following link : <a href=3D"http://xpz=
+k3.mjt.lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR=
+4GZAPApIcQHDQAPmaE/9/UGeFy2KoVC4uCAW_5-nQ3g/aHR0cHM6Ly93b3JsZHM0LmNvLnVrL2N=
+hbGwtZm9yLXBhcGVyLmh0bWwjc2VjdGlvbjA0#section04" target=3D"_blank" data-saf=
+eredirecturl=3D"https://www.google.com/url?q=3Dhttps://worlds4.co.uk/call-f=
+or-paper.html%23section04&source=3Dgmail&ust=3D1744788655212000&usg=3DAOvVa=
+w0JeCfOyQeVbQIMV6OFwJDT">https://worlds4.co.uk/call-<wbr>for-paper.html#sec=
+tion04</a></span></p>
+            <p><span style=3D"color: rgb(7, 55, 99);">For any query, write =
+mail on <a href=3D"mailto:support@worlds4.co.uk" target=3D"_blank" rel=3D"n=
+oreferrer">support@worlds4.co.uk</a> or a drop message on <a href=3D"http:/=
+/xpzk3.mjt.lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN=
+71lR4GZAPApIcQHDQAPmaE/10/heM4UEig1ZqxzREvDy9iQA/aHR0cHM6Ly93b3JsZHM0LmNvLn=
+VrL2NvbnRhY3QtdXMuaHRtbA" target=3D"_blank" data-saferedirecturl=3D"https:/=
+/www.google.com/url?q=3Dhttps://worlds4.co.uk/contact-us.html&source=3Dgmai=
+l&ust=3D1744788655212000&usg=3DAOvVaw2-X8-_z7v3kv1IIzWmnsJe">https://worlds=
+4.co.uk/<wbr>contact-us.html</a></span></p>
+            <p><span style=3D"color: rgb(7, 55, 99);">=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<wbr>=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D</span></p>
+            <p><span style=3D"color: rgb(7, 55, 99);">Authors are kindly in=
+vited to submit their formatted full papers including results, tables, figu=
+res, and references. All submissions are handled through the Conference Web=
+site&nbsp;</span></p>
+            <p><a style=3D"cursor:pointer" target=3D"_blank" rel=3D"noopene=
+r noreferrer" href=3D"http://xpzk3.mjt.lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAA=
+AAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPmaE/11/ogrixdHJwCR0Qe5wAbzlc=
+Q/aHR0cHM6Ly9pY3Rpc3VzYS5jb20vY2FsbC1mb3ItcGFwZXJzLmh0bWwjc3VibWlzc2lvbi1nd=
+WlkZWxpbmVz#submission-guidelines" data-saferedirecturl=3D"https://www.goog=
+le.com/url?q=3Dhttps://ictisusa.com/call-for-papers.html#submission-guideli=
+nes-guidelines&source=3Dgmail&ust=3D1737448084820000&usg=3DAOvVaw1e1B2yAtI0=
+UqwRv3HTbLXK"><span style=3D"">ictisusa.com/call-for-papers.html#submission=
+-guidelines</span></a><span style=3D"color: rgb(7, 55, 99);"><span class=3D=
+"gmail_default">&nbsp;&amp;&nbsp;</span></span><a href=3D"http://xpzk3.mjt.=
+lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAPAp=
+IcQHDQAPmaE/12/Te5lRdy4YKTpg-SgLOCbVA/aHR0cHM6Ly93b3JsZHM0LmNvLnVrL2NhbGwtZ=
+m9yLXBhcGVyLmh0bWwjc2VjdGlvbjAz#section03" target=3D"_blank" data-saferedir=
+ecturl=3D"https://www.google.com/url?q=3Dhttps://worlds4.co.uk/call-for-pap=
+er.html%23section03&source=3Dgmail&ust=3D1744788655212000&usg=3DAOvVaw3udIN=
+37GfT5m_FhjJ6R_I3">https://worlds4.co.uk/call-<wbr>for-paper.html#section03=
+</a></p>
+            <p><span style=3D"color: rgb(7, 55, 99);">Sincerely Yours - Con=
+vener ICTIS 2026, New York, USA || Worlds4 2026, London, UK&nbsp;</span></p=
+>
+        </span>
+    </div>
+</div>
+<p><span style=3D"font-family: Arial, Helvetica, sans-serif; font-size: 14p=
+x;">&nbsp;</span><span style=3D"font-size: 14px;"><a href=3D"http://xpzk3.m=
+jt.lu/unsub2?m=3DAV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN7=
+1lR4GZAPApIcQHDQAPmaE&amp;b=3Dc8433c4b&amp;e=3D5caa046a&amp;x=3DeoU6qsRnnjh=
+6psa_vckI7FLxphj2LxkxL8J4oeNpzjE&amp;hl=3Den"><span style=3D"font-family: A=
+rial, Helvetica, sans-serif;">CLICK HERE TO UNSUBSCRIBE</span></a></span></=
+p><br/><a style=3D"font-family: Arial, sans-serif;" href=3D"http://xpzk3.mj=
+t.lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQBpbzcTNFzVN71lR4GZAP=
+ApIcQHDQAPmaE/0/-7A637GUBsJsQlQLM1ATvw/aHR0cHM6Ly9pY3Rpc3VzYS5jb20v?b=3D1">=
+&#8203;</a><a style=3D"text-decoration: none; display: inline-block;" href=
+=3D"http://xpzk3.mjt.lu/lnk/AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8AA_bpQB=
+pbzcTNFzVN71lR4GZAPApIcQHDQAPmaE/0/-7A637GUBsJsQlQLM1ATvw/aHR0cHM6Ly9pY3Rpc=
+3VzYS5jb20v?b=3D3">
+<img src=3D"http://xpzk3.mjt.lu/oo/AV4AAIoNvN0AAc4cPwwAAgUE9YkAAAAAQA4AAIn8=
+AA_bpQBpbzcTNFzVN71lR4GZAPApIcQHDQAPmaE/fcd10d40/e.gif" height=3D"1" width=
+=3D"1" alt=3D"" border=3D"0" style=3D"height:1px;width:1px;border:0;"/>
+</a>
+=
+
+--=-P3R2ovQyat7qCgM7METe--
+

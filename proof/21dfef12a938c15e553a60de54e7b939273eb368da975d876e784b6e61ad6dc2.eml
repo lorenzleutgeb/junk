@@ -1,0 +1,521 @@
+Return-Path: <dr.aaron.edwards.1970@gmail.com>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id yAlQGuvC2Gf9oD4APvvapA:P1
+	(envelope-from <dr.aaron.edwards.1970@gmail.com>)
+	for <lorenz>; Tue, 18 Mar 2025 01:48:43 +0100
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id yAlQGuvC2Gf9oD4APvvapA
+	(envelope-from <dr.aaron.edwards.1970@gmail.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Tue, 18 Mar 2025 01:48:43 +0100
+Received: from mail-qk1-f193.google.com ([209.85.222.193]:61942)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <dr.aaron.edwards.1970@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98) id 1tuL8K-0000000E4QW-2BOe
+	for lorenz@mpi-inf.mpg.de;
+	Tue, 18 Mar 2025 01:48:43 +0100
+Received: by mail-qk1-f193.google.com with SMTP id af79cd13be357-7c592764e54so152738285a.3
+        for <lorenz@mpi-inf.mpg.de>; Mon, 17 Mar 2025 17:48:40 -0700 (PDT)
+X-Notes-Item: [BBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  SUBJECT_ENDS_QUESTION  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  MIME_BAD_ATTACHMENT  ASN  MPI_PROFESSOR_BODY  MISSING_XM_UA  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  RBL_SENDERSCORE_REPUT_5  TO_DN_EQ_ADDR_ALL  TAGGED_FROM  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  GREYLIST  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  BAYES_SPAM  FREEMAIL_ENVFROM  
+    [HH] DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU DKIM_VALID BAYES_00 FREEMAIL_FROM FREEMAIL_ENVFROM_END_DIGIT RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1742258919; x=1742863719; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=VHXzZw1q1AvAzOkwtoCrfSbTe+zcqqvQ/Dn7lN/04oQ=;
+        b=Xpwvvd4cspEOMM/EaRr7+M4TH0BgXJnlsi1GlFaC0va2+kJnJDFsNmb/7sRsrC851/
+         h97ro4PoWFBnzf5Cx6UmwRwj089ia81xP6HNPiazZ4UmSoS0z4j5RXpwz9Sd1riMlzD4
+         dMMCCUmn27GmZyLgKIEkdH6/BD0QfU6LU+cG6a1I5oqaXHTLO6o5zRL6oIxfrSl8MerU
+         mFu+gfcF7mt4eZCflNuRcQqFkLJdoNZzWb5nPa3PQTM6XLc5YYG6m6g8wSlE+advXiLh
+         NWR1QqbviLwFsQPXCUGjoE071BOG1WLwzIAGp26O4siHgO7OywtNYh0prJu3c0VfLhXT
+         /RMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1742258919; x=1742863719;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=VHXzZw1q1AvAzOkwtoCrfSbTe+zcqqvQ/Dn7lN/04oQ=;
+        b=nVcD+UngK1YJNoJ2IvJOFSwaN6ZQqOIgsslgUYYuRf/iSyP0qNou6UqTHabzjwDjBf
+         XomiJhpQWKCSbUQ0DDFChbilvokrB/4avh8ZRta0eUGlscO3BBtbbven8RVzjEYhxJy2
+         y0UE5FQv9/jQctJcq2aBYIgi572n8N2wiFP7/scfuLQY9baLQuxpj1KlC1KK9F+jN5fq
+         x+q930hl+T34PSaOsGYAbzFIGbrdQBRHpZZELpEngFAhKYp/w7ki2R55QHB10/R/VS3z
+         n//kAcLT0EsG38tjPYVfXH8m9KCwRHqRh33weLNorvMNkoAsHs6IgTbkGXi9yHx4gsOT
+         p2gg==
+X-Gm-Message-State: AOJu0Yy7mNGalgHkv+ZJ8NrLLypIIL91AXzp997CMxj07nkx+kES+l1k
+	WTNvG6zf+yMTilKwKvcbEb5t38dvUaaB3U31W1gU00Dz5hx3AfMKAkdKAElVlP2IagiCcseiemV
+	IL1St1eNMm7/EJATPWT6bz801FY/4ww8SWnPGav3q418E0g==
+X-Gm-Gg: ASbGncsM+quC8NkulDgnHhSHVaVQX4dGtkoBMv7jorrgdBGdeVsUrbb/o0CZhhKCKK2
+	6oLDrxk3E+LuQ/mQRQuN+9b0R5JvM8Q1xigjcTPblSxPkr+LtNOnmlO4gKHR6ur1AX0qOiPIkZS
+	3Se15byhbEbRDXIh8eqx8Z3hZYTts=
+X-Google-Smtp-Source: AGHT+IEvML6OYM4oKFLj6DuKiod4ICi4tgk8/MI4eFcGVHpAxbPAvSkIPoACPefB1LYKhx8EIk/dyPYF+tPxwE8ejZU=
+X-Received: by 2002:a05:6122:6148:b0:519:fcf2:ef51 with SMTP id
+ 71dfb90a1353d-524499176bcmr9684927e0c.5.1742258595348; Mon, 17 Mar 2025
+ 17:43:15 -0700 (PDT)
+MIME-Version: 1.0
+From: Aaron Edwards <dr.aaron.edwards.1970@gmail.com>
+Date: Mon, 17 Mar 2025 17:43:02 -0700
+X-Gm-Features: AQ5f1Jp-2jPm4gpFAa2nb_TCdYWb-qNqDWcHxGMlndaBkr_-1-7cjSgUkgOajhQ
+Message-ID: <CAFWYsjSiFaMzGnj3OkNNBx5vodP73M6bmyzJhoH-6UjHR+OqoQ@mail.gmail.com>
+Subject: Are you interested in submitting your research to a well-respected
+ scholarly publication?
+To: "lorenz@mpi-inf.mpg.de" <lorenz@mpi-inf.mpg.de>
+Content-Type: multipart/related; boundary="000000000000aee59806309330d5"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 4.1 (++++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: SUBJECT_ENDS_QUESTION(1.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: MIME_BAD_ATTACHMENT(1.60)
+ Symbol: ASN(0.00)
+ Symbol: MPI_PROFESSOR_BODY(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: RBL_SENDERSCORE_REPUT_5(1.50)
+ Symbol: TO_DN_EQ_ADDR_ALL(0.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Message-ID: CAFWYsjSiFaMzGnj3OkNNBx5vodP73M6bmyzJhoH-6UjHR+OqoQ@mail.gmail.com
+X-RSPAMD-Bar: ++++
+X-Spam-MPI-Report: Content analysis details:
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [dr.aaron.edwards.1970(at)gmail.com]
+ *  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+ *      digit
+ *      [dr.aaron.edwards.1970(at)gmail.com]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.222.193 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.222.193 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -2.8 Total Score
+X-Spam-MPI-Level: [BBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  PREVIOUSLY_DELIVERED  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  SUBJECT_ENDS_QUESTION  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  MIME_BAD_ATTACHMENT  ASN  MPI_PROFESSOR_BODY  MISSING_XM_UA  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  RBL_SENDERSCORE_REPUT_5  TO_DN_EQ_ADDR_ALL  TAGGED_FROM  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  GREYLIST  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  BAYES_SPAM  FREEMAIL_ENVFROM  
+    [HH] DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU DKIM_VALID BAYES_00 FREEMAIL_FROM FREEMAIL_ENVFROM_END_DIGIT RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 HTML_MESSAGE 
+X-MPI-Decontamination: 9836E9E4313F67C97C07E2D8A471109CEE82B896
+X-TUID: A4jcwbwlN8L4
+
+--000000000000aee59806309330d5
+Content-Type: multipart/alternative; boundary="000000000000aee59806309330d4"
+
+--000000000000aee59806309330d4
+Content-Type: text/plain; charset="UTF-8"
+
+For the graphics in this email to display correctly, ensure your email
+settings are properly configured.
+
+*Esteemed Colleague,*
+
+
+
+Having thoroughly examined your previous research publications available
+online, we are truly impressed by the exceptional quality of your work. It
+is with great delight that we extend an invitation for you to submit any
+new research contributions you may have to our esteemed journal, '*SYLWAN*'.
+Established in Poland in 1820, SYLWAN is a highly respected peer-reviewed
+periodical renowned for its excellence and longstanding reputation in the
+academic community.
+
+As a reputable scientific journal, SYLWAN holds a prestigious position in
+the Science Citation Index by ISI Thomson Reuters, boasting an impressive
+impact factor of *0.654*. We are immensely grateful to all authors who have
+entrusted SYLWAN with their remarkable research, as their valuable
+contributions significantly elevate the level of scientific discourse
+within our publication.
+
+Our commitment is to uphold this trust by providing a rigorous and esteemed
+platform for the dissemination of innovative research findings. For further
+information about the journal, please refer to the following details:
+
+
+- ISSN: 0039-7660
+- Impact Factor: *0.654*
+- Coverage: Science Citation Index Expanded (ISI Thomson Reuters),
+Elsevier, and more
+
+*Sylwan submission page:*
+[image: verification_study.png][image: synthesis__experiment.png][image:
+finding--presentation.png][image: insight__manuscript__synthesis.png]
+
+
+We kindly request that you refrain from responding to this email.
+
+
+
+*Warm Regards,*
+Editor-in-Chief, SYLWAN
+Professor Dr. B. N. BUSZEWSKI
+
+
+Office: UL BITWY WARSZAWSKIEJ 1920 R NR 3, WARSZAWA, POLAND, PL-0236"
+
+Let's take a look at our most recent article online:
+
+Title: Formal Analysis of the Integrity of Concrete Role Based Access
+Control Policies within Relational Databases
+
+Abstract: The access control is an important mechanism for securing the
+data and preserving the privacy in large scale information systems. The
+great success and the large deployment of the standard role based access
+control (NIST RBAC) model have initiated popular research topics such as
+model administration, trust and risk awareness, inner threats detection,
+safety decision, etc. We focus in this paper on the analysis of the
+integrity of concrete instances of RBAC-based policies in the context of
+relational databases. We intend to define a rigorous and complete solution
+to help the security architects verifying the correspondence between the
+security planning and its real implementation. For thus, we define a
+framework that incorporates formal verification, validation and analysis
+techniques for detecting and correcting non-compliance anomalies in
+concrete instances of role based access control policies. In this paper, we
+start with a summary and a synthesis of the problematic of the integrity of
+access control policies. Then, we introduce our proposal for addressing
+this issue. We especially focus on the technical definition of our formal
+verification, validation and analysis framework. Finally, we illustrate the
+relevance of our contribution via an example.
+[image: report_document_article.jpg][image: map.png][image: article.jpg]
+
+--000000000000aee59806309330d4
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><p style=3D"background-color:rgb(181,144,226);padding:10px=
+;text-align:center;font-family:Arial,sans-serif;font-size:14px">         Fo=
+r the graphics in this email to display correctly, ensure your email settin=
+gs are properly configured.         </p>          <p><strong>Esteemed Colle=
+ague,</strong></p>  <p>=C2=A0</p>  <p>Having thoroughly examined your previ=
+ous research publications available online, we are truly impressed by the e=
+xceptional quality of your work. It is with great delight that we extend an=
+ invitation for you to submit any new research contributions you may have t=
+o our esteemed journal, &#39;<strong>SYLWAN</strong>&#39;. Established in P=
+oland in 1820, SYLWAN is a highly respected peer-reviewed periodical renown=
+ed for its excellence and longstanding reputation in the academic community=
+.</p>  <p>As a reputable scientific journal, SYLWAN holds a prestigious pos=
+ition in the Science Citation Index by ISI Thomson Reuters, boasting an imp=
+ressive impact factor of <strong>0.654</strong>. We are immensely grateful =
+to all authors who have entrusted SYLWAN with their remarkable research, as=
+ their valuable contributions significantly elevate the level of scientific=
+ discourse within our publication.</p>  <p>Our commitment is to uphold this=
+ trust by providing a rigorous and esteemed platform for the dissemination =
+of innovative research findings. For further information about the journal,=
+ please refer to the following details:</p>  <p><br>- ISSN: 0039-7660<br>- =
+Impact Factor: <strong>0.654</strong><br>- Coverage: Science Citation Index=
+ Expanded (ISI Thomson Reuters), Elsevier, and more<br><br><strong>Sylwan s=
+ubmission page:</strong></p><img src=3D"cid:ii_m8drrg4b0" alt=3D"verificati=
+on_study.png" width=3D"36" height=3D"45"><img src=3D"cid:ii_m8drrgwr1" alt=
+=3D"synthesis__experiment.png" width=3D"69" height=3D"45"><img src=3D"cid:i=
+i_m8drrhqz2" alt=3D"finding--presentation.png" width=3D"66" height=3D"45"><=
+img src=3D"cid:ii_m8drrimk3" alt=3D"insight__manuscript__synthesis.png" wid=
+th=3D"43" height=3D"45"><br><p></p>  <p><br>We kindly request that you refr=
+ain from responding to this email. </p>  <p>=C2=A0</p>  <p><strong>Warm Reg=
+ards,</strong><br>Editor-in-Chief, SYLWAN<br>Professor Dr. B. N. BUSZEWSKI<=
+/p>  <p><br>Office: UL BITWY WARSZAWSKIEJ 1920 R NR 3, WARSZAWA, POLAND, PL=
+-0236&quot;</p>            <br><p>Let&#39;s take a look at our most recent =
+article online:<br><br>Title: Formal Analysis of the Integrity of Concrete =
+Role Based Access Control Policies within Relational Databases<br><br>Abstr=
+act: The access control is an important mechanism for securing the data and=
+ preserving the privacy in large scale information systems. The great succe=
+ss and the large deployment of the standard role based access control (NIST=
+ RBAC) model have initiated popular research topics such as model administr=
+ation, trust and risk awareness, inner threats detection, safety decision, =
+etc. We focus in this paper on the analysis of the integrity of concrete in=
+stances of RBAC-based policies in the context of relational databases. We i=
+ntend to define a rigorous and complete solution to help the security archi=
+tects verifying the correspondence between the security planning and its re=
+al implementation. For thus, we define a framework that incorporates formal=
+ verification, validation and analysis techniques for detecting and correct=
+ing non-compliance anomalies in concrete instances of role based access con=
+trol policies. In this paper, we start with a summary and a synthesis of th=
+e problematic of the integrity of access control policies. Then, we introdu=
+ce our proposal for addressing this issue. We especially focus on the techn=
+ical definition of our formal verification, validation and analysis framewo=
+rk. Finally, we illustrate the relevance of our contribution via an example=
+.</p><img src=3D"cid:ii_m8drrk8q4" alt=3D"report_document_article.jpg" widt=
+h=3D"50" height=3D"50"><img src=3D"cid:ii_m8drrl185" alt=3D"map.png" width=
+=3D"50" height=3D"50"><img src=3D"cid:ii_m8drrltn6" alt=3D"article.jpg" wid=
+th=3D"50" height=3D"50"><br></div>
+
+--000000000000aee59806309330d4--
+--000000000000aee59806309330d5
+Content-Type: image/png; name="verification_study.png"
+Content-Disposition: inline; filename="verification_study.png"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m8drrg4b0>
+X-Attachment-Id: ii_m8drrg4b0
+
+iVBORw0KGgoAAAANSUhEUgAAACQAAAAtCAIAAABJbV4HAAAFS0lEQVRYhe2YbUxTVxjH/729feVe
+oL0US+lAJuAGgUFFqS+LziEzzIyFJYZBghtDPuiHLS4zZjMzLjNZDJFkboRk05h9MDExwSzotEEo
+czAo2YRCZWERRRmUVi6ll77ALb37UHNh9UNr4kw0Pp+ePP/nnF/Oc885ec6V8PNu/NfIxBTRnw3e
+i1IZZYboe9yTUWqyzij6MxOLUSqBp2gvYM8eTCIIwlODPb9lfKow0v1gPiqkS0kS/dAEGz0gUyv6
+bJCLUrVKekVlQ1Hq81vGF7AnYi9ukGcPRs74XFGhNQmpou8WHnYonde7u7tujN8e72qzJCcnFxUV
+7d27t2pnrYSQRBKu/9p5+ofvum9cGRkZyc/PBzDrWrlBhm7+eeKrL+Na2TdfN51ubrEPDi9wvqWl
+JZfLZbFYGhoaPj9xdHHxYVezddMWhVwO4Pz584/O0Pf7b4injB2Wrv6+AUJKfNhQ1/xt08DAQFtb
+2/79+yUSyejY6MX2i5H9rFQqSzeUAjh79mx3d7fP5xNnCAthW39fXLD+PhuAN3Zu31BcsugP+Xw+
+jUZTW1tbWVkJoKe/9777fjgcBrBj6w4ATqfT4XC4XCtfxzE8zHm9JEmSMWFLSzwA55RzgfMDWLdu
+nU6nk8lkZrN58m/W7X3g54NzPg9Da4sLivR6vdPp7OjoMJlMiS+/tLqGRSZT7JW9mv8KAIdjtKWl
+xT48JAiCQqEgCEKhUDC0VqNOAuANcAAkhKSmpgZAV1dXIBAIBvyRGQb6+wBsKjVDiGUejycvL281
+Pi8v7/Dhwzab7dHkwcHBSE5TU9PY2JggCFarFQBFUXa7PTZMEISFhYWDBw8yDBO1aLPZHJlxtRUW
+FgLYvXt3T09POBw+cOAAgJqamp6enrhggiDwPG+z2VpbW+vr6wsKCqRSaYSXkZERDAZXZ548eRKA
+Wq3u6OhgWdZgMAC4cOGC1WqNFyYIQigUGh8f7+3ttVqtly5d2rVrV4R36tQpv98vpk1NTREEEank
+uXPnAGi12lu3blmtVtLnin7FJKTqRH9q5t6+9z8QBOHI0SMbzRu1qUlZWVkcx7Ese+zYsWWSB0Am
+EH/dGTVk5UoISaoiIS0trayszGKxBObdt93/VJS9Xv7mW8LigpaSxdiNCRSVk5sN4Nov18QgTdOZ
+mZnisWEYJhTiA/6V5qeurg7AyMjIkH0IwKaNpcvLPEFIY2/9yvfeBXDzj5vHvzjusDt8Pp/b7W5r
+a6uurgaQlp6ek5MDYJlfuQmrqqooiuI4b4jnk5M1BqMBAK1OjH2ozVvMb79TcfnnK/Yhu33Ift1q
+FaUNW0wfH/oMfBCATC4X4yqVqqqq6sHUHQCFBYXcghdAEpUUGwagvvGj3PXrr16+Ojk5KZPJ1Gp1
+dnb2nj17qhv2BbxzIYCUyZUJ1OohFRUVP/34PYDXigoFhEmpTK1UxwUDsG37ttzc9fOs55NDn4pB
+jnUBkErJ1PTMqPzOzk4AaWmG9PR0AHRCIh63B5mdnZ2enuY4jud5giBUKlVKSorRaBSPXcQCgYDB
+YPB4PM3NzcXFxQBMJhNN0/GuLGIMwzx6j4g2MzNDUZTX621sbPR4PGvXri0vL3e73Wq1mqZpPNm2
+oLW1laIog8HQ3t5OkuSZM2dYlgVgND78hfAkYSUlJUajUaVSlZaWtre363S65eVlhUKh1+sjCRLX
+dPQ7RafXiP78XPQ7JUmz8k5xctFj9bT27t27ExMTAJTaZABrslJVlDKiPt43i8dompbL5aFQSK5S
+aNYkiaT/BcYwzObNmwHMYC5Ken6b1H8Bn2rTh4oYf08AAAAASUVORK5CYII=
+--000000000000aee59806309330d5
+Content-Type: image/png; name="synthesis__experiment.png"
+Content-Disposition: inline; filename="synthesis__experiment.png"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m8drrgwr1>
+X-Attachment-Id: ii_m8drrgwr1
+
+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
+--000000000000aee59806309330d5
+Content-Type: image/png; name="finding--presentation.png"
+Content-Disposition: inline; filename="finding--presentation.png"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m8drrhqz2>
+X-Attachment-Id: ii_m8drrhqz2
+
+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
+AABJRU5ErkJggg==
+--000000000000aee59806309330d5
+Content-Type: image/png; name="insight__manuscript__synthesis.png"
+Content-Disposition: inline; filename="insight__manuscript__synthesis.png"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m8drrimk3>
+X-Attachment-Id: ii_m8drrimk3
+
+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
+oLoFLhq2x2QAAAAASUVORK5CYII=
+--000000000000aee59806309330d5
+Content-Type: image/jpg; name="report_document_article.jpg"
+Content-Disposition: inline; filename="report_document_article.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m8drrk8q4>
+X-Attachment-Id: ii_m8drrk8q4
+
+/9j/4AAQSkZJRgABAQAAAQABAAD//gA+Q1JFQVRPUjogZ2QtanBlZyB2MS4wICh1c2luZyBJSkcg
+SlBFRyB2NjIpLCBkZWZhdWx0IHF1YWxpdHkK/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMP
+FB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEc
+ITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AAEQgA
+MgAyAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMC
+BAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYn
+KCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeY
+mZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5
++v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwAB
+AgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpD
+REVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ip
+qrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMR
+AD8A96oHSikHQUALSev1paQdPxoAWkJwKTvjtmnetACY9z+dFLxRQAUg6Up6Gk2+5pgByOlC4x+N
+H1JxSAcAj+dAgIAH406kIznHUUtIYUUUUAIelLSHoaWgApB0B9qG6H6UvtQAmOKUUUnegBaKKKAA
+9DRRRQAjfdP0paKKACkPUUUUALRRRQB//9k=
+--000000000000aee59806309330d5
+Content-Type: image/png; name="map.png"
+Content-Disposition: inline; filename="map.png"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m8drrl185>
+X-Attachment-Id: ii_m8drrl185
+
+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
+WQAAAABJRU5ErkJggg==
+--000000000000aee59806309330d5
+Content-Type: image/jpg; name="article.jpg"
+Content-Disposition: inline; filename="article.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <ii_m8drrltn6>
+X-Attachment-Id: ii_m8drrltn6
+
+/9j/4AAQSkZJRgABAQAAAQABAAD//gA+Q1JFQVRPUjogZ2QtanBlZyB2MS4wICh1c2luZyBJSkcg
+SlBFRyB2NjIpLCBkZWZhdWx0IHF1YWxpdHkK/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMP
+FB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEc
+ITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AAEQgA
+MgAyAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMC
+BAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYn
+KCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeY
+mZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5
++v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwAB
+AgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpD
+REVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ip
+qrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMR
+AD8A96oo70UAFIKD05pCw9aAHZzSd6UYxxSL3OO9AC0UUUAB6UlB6igY6UAKetJ1OaMk5x3o56Cg
+AIHXAzQFHpRj15oHSgBaKKKADrQOvFFJnt1oAMCjgd6OT1/SgcdqAEye9KORS0mKAFooooAa/Cmn
+dKKKACiiigAooooAKKKKAP/Z
+--000000000000aee59806309330d5--

@@ -1,0 +1,96 @@
+Return-Path: <gerbrand@valensian.org>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy2.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id QCv4ACLx+mpUXQAAePqFYg
+	(envelope-from <gerbrand@valensian.org>)
+	for <lorenz@leutgeb.xyz>; Mon, 16 Nov 2026 13:03:46 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail.jsunaturalscience.com (178.104.97.134)
+	by mizu1.migadu.com with ESMTPS id 1b1bc3f5e2586924;
+	Mon, 16 Nov 2026 12:03:45 +0000
+X-Mizu-Trace-ID: 1b1bc3f5e2586924
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1794830625;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:to:
+	 cc:mime-version:mime-version:content-type:content-type:dkim-signature;
+	bh=wTq5eLZQe2gz0o7axjwZ2Ntq0l7UpGbWxvvqqyJ57nc=;
+	b=M8Z28+bx5BJkMr7O7XSCv8b6qwVYG/QcIEnsCKNMV81B/DHmuIMrKyr+8ilMVac0E0qQry
+	SzYQRzL0rmjlWZ65kYuMK9nLzndw7ZPTExR1+mBDOSKKHFcFMwn/+s5a0uW9MFLQ8IrpZk
+	D8C85E2kRCD8h33uNVBjSjEcbo7Tsbk=
+X-Migadu-Spam-Score: 2.78
+X-Migadu-Country: DE
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1794830625; a=rsa-sha256; cv=none;
+	b=cSSYSglN3eBhHl5TDwEU70coCKw1dGALkzsiJA0W6BUN3icK2YJb49zXdQa1qPd905nek3
+	xCey9oI34w7eLorPdXKHg9N0w/+q3i1F4YoUCOcsy+hTUVouG5JiwFsUVz2GFcYLw7Cgnz
+	u0O/3ZfPerz8zPgreO+WlFRTz5xIyjo=
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=valensian.org header.s=dkim header.b=Lx39kzFm;
+	spf=pass (mx13.migadu.com: domain of gerbrand@valensian.org designates 178.104.97.134 as permitted sender) smtp.mailfrom=gerbrand@valensian.org;
+	dmarc=pass (policy=quarantine) header.from=valensian.org
+X-Migadu-Scanner: mx13.migadu.com
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=valensian.org header.s=dkim header.b=Lx39kzFm;
+	spf=pass (mx13.migadu.com: domain of gerbrand@valensian.org designates 178.104.97.134 as permitted sender) smtp.mailfrom=gerbrand@valensian.org;
+	dmarc=pass (policy=quarantine) header.from=valensian.org
+X-Spam-Score: 2.78
+X-Migadu-Queue-Id: 1b1bc3f5e2586924
+X-Migadu-Flow: FLOW_IN
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPA id 30414CD1EE;
+	Mon, 16 Nov 2026 15:39:09 +0530 (IST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valensian.org;
+	s=dkim; t=1794824040; h=from:subject:date:message-id:mime-version:content-type;
+	bh=wTq5eLZQe2gz0o7axjwZ2Ntq0l7UpGbWxvvqqyJ57nc=;
+	b=Lx39kzFm6QkvnAcBSQWAniagpl/4QHVlzA/hvYBPpSlbyngJwdib5W4VLa+zhXFvxwOnGL
+	TISYYjR1tEXjRObykuDZQt/NcEQd8jDsH26keZyMdn8ajep1fwfq8i5MyWonu92mEr9TlM
+	lOIudLpv4H8Ih7tkjztBY0UshVsL6oY2J3+FCtzrcQ6WFYYz5aUsVNH9tFlh5oqpp2cuRU
+	/eM7H7U4AdF2cCpexNFHbRfZR6ZtCWISFvy5v6l/SenLcZByrCQ0wOdi6k8fSOwkBUjXwJ
+	kJNHhCTkJN4assaxDJWcAw2V2FIbqV/hEQMqCuxUvCqB39CMcimZoMU1KwsqnQ==
+From: "Gerbrand Koren" <gerbrand@valensian.org>
+User-Agent: SOGoMail 5.12.11
+MIME-Version: 1.0
+Date: Mon, 16 Nov 2026 15:39:09 +0530
+Subject: Call for Research Contributions =?utf-8?q?=E2=80=93?= AusArt Journal
+Message-ID: <4f4c3cd6-e5ce-e606-5163-311c5939d096@valensian.org>
+Content-Type: multipart/alternative; boundary="----=_=-_OpenGroupware_org_NGMime-88-1794823749.726692-58------"
+X-Last-TLS-Session-Version: None
+X-TUID: Us2LcF3btf9M
+
+------=_=-_OpenGroupware_org_NGMime-88-1794823749.726692-58------
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Length: 572
+
+
+Dear Researchers, Academicians, and Scholars,
+AusArt Journal invites original research papers and scholarly contribut=
+ions for editorial review and publication consideration.
+=F0=9F=93=9A Journal Indexing: Scopus | Web of Science | DOAJ | SciELO =
+SA | Norwegian Register | DHET
+=F0=9F=93=A9 Manuscript Submission: submit@ausart.eu
+=F0=9F=8C=90 Journal Website: https://ausart.eu/
+We welcome researchers to share their academic work and contribute to t=
+he global scholarly community.
+#AusArtJournal #Scopus #WebOfScience #ResearchPublication #CallForPaper=
+s
+=C2=A0
+
+------=_=-_OpenGroupware_org_NGMime-88-1794823749.726692-58------
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Length: 642
+
+<html><p>Dear Researchers, Academicians, and Scholars,</p><p>AusArt Jou=
+rnal invites original research papers and scholarly contributions for e=
+ditorial review and publication consideration.</p><p>=F0=9F=93=9A Journ=
+al Indexing: Scopus | Web of Science | DOAJ | SciELO SA | Norwegian Reg=
+ister | DHET</p><p>=F0=9F=93=A9 Manuscript Submission: submit@ausart.eu=
+</p><p>=F0=9F=8C=90 Journal Website: https://ausart.eu/</p><p>We welcom=
+e researchers to share their academic work and contribute to the global=
+ scholarly community.</p><p>#AusArtJournal #Scopus #WebOfScience #Resea=
+rchPublication #CallForPapers<br>&nbsp;</p></html>
+
+------=_=-_OpenGroupware_org_NGMime-88-1794823749.726692-58--------
+

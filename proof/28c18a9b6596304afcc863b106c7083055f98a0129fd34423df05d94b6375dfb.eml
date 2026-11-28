@@ -1,0 +1,189 @@
+Return-Path: <chimneme985@gmail.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id IKpyIjbcS2o5NAAAePqFYg
+	(envelope-from <chimneme985@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 06 Jul 2026 18:47:50 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail-lf1-x134.google.com (2a00:1450:4864:20::134)
+	by mizu1.migadu.com with ESMTPS id 201b5bcfb28bd258;
+	Mon, 06 Jul 2026 16:47:50 +0000
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b=mYx0mMzu;
+	spf=pass (mx13.migadu.com: domain of chimneme985@gmail.com designates 2a00:1450:4864:20::134 as permitted sender) smtp.mailfrom=chimneme985@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1783356470;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=XSMSz4B9qVRr6Yc41hUQwNec/VfHjpvezl6CQq3WA+s=;
+	b=f3hjaIKsnYHBxnq6DxBp161cc4Q1EmJNiijHL6aVJv9+bx/bOlwyEi67ahL5BUCdRM6jZP
+	JrhBDAaJs/yV0GMKKteTEaX+LaHeuAZSmFTY96ytTgAoi7Shc/jFf+0IT7agRMtUfovPke
+	2jwajAEJOehlkG28eiWVlVUI+0yyWlk=
+X-Spam-Score: 10.06
+ARC-Seal: i=2; s=key1; d=leutgeb.xyz; t=1783356470; a=rsa-sha256; cv=pass;
+	b=nQplIFw2rClCqyLhaVMFTRVP0ckI5wS1Qsy5g9mwuXTPInfHsdgoRBhVJJZ5JOXZcSt9Wd
+	VxJ9hzcgNMzvy+eanGIBbyMwWEP14b28iVN9ijOZcmOZ853dA9OJ4a8jYk41OY5SvDZTk7
+	ACb++S6lnS1cY6Qbo3Zg6IJHjNpo0D4=
+X-Migadu-Queue-Id: 201b5bcfb28bd258
+ARC-Authentication-Results: i=2;
+	mx13.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b=mYx0mMzu;
+	spf=pass (mx13.migadu.com: domain of chimneme985@gmail.com designates 2a00:1450:4864:20::134 as permitted sender) smtp.mailfrom=chimneme985@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: 10.06
+X-Migadu-Scanner: mx13.migadu.com
+Received: by mail-lf1-x134.google.com with SMTP id 2adb3069b0e04-5aeb59d54b1so2660265e87.1
+        for <lorenz@leutgeb.xyz>; Mon, 06 Jul 2026 09:47:50 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783356469; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IWT+Oh6YEe8TBKAhTghWVNFmif4EcX5WlB55omNe18Qupx7L0Ps8YbikE7MTTvDcpG
+         QpFALN2oyfrCYZlF/06Uz6PDVKFuQMfsx784zTAjIOMYjTL4xZVnxbOnY1QU+HajM5yB
+         mTRLSXYAV6+s8vszzb8t/7HbmsNHWhJcGFDbuMtUhlIdMQLJFqq5Fve4qUD3T9eLXNdO
+         xlcdJJko9bUOEWd69Gb0qFxfqF9OrLG0QEaQrV+luVDtnAOcLB602SRPCwk18d8vMmHK
+         FKk3pYpVoHgKyYm5UdluPxkZV7U7kWQEg+aV4uG9Sgp2TtEPhBSFJ1O1prmDowb4i+EI
+         AL3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=XSMSz4B9qVRr6Yc41hUQwNec/VfHjpvezl6CQq3WA+s=;
+        fh=jqQY1U4MTZ0B9AalgzQqzl634TnAX5PKnlWIRfcH2cI=;
+        b=FldlmXKYAd2dQe1qRvN5NQuCQNN/9RxR9wINtT1yNM1CX1hun+BI/0/45bJslyih1S
+         E+qy3TrEfSED4gC+vVRyIrpUKqintGRfodFbun5pfajXoU/pPHxsewX7i1scE+LJPEaa
+         +664jC176t8s1YonCH2bgUK3eZZwwCgcRkWd6E2uTwWBsD5FrHMgyGQEjndEZa+IQcg1
+         Td25EMBIx6KPZViDY2uwkC1BVq0dxK+l4BLdwnBLFhsiPYlSpgOk5P9Ro4wVxgKHS8p0
+         TXXkABVFxE1Pv2mCxUmQo5lID69gCtL+2EHFa1RUUvhMBNiRHrroqe3TeFAhIQn/n/DH
+         MczA==;
+        darn=leutgeb.xyz
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1783356469; x=1783961269; darn=leutgeb.xyz;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=XSMSz4B9qVRr6Yc41hUQwNec/VfHjpvezl6CQq3WA+s=;
+        b=mYx0mMzuvhpesfGvtVngFRM/fCJjgvdMD//g7WCVk34DcCqFHr4B2gughVlShTSDnc
+         7oXY6bj4NBh77favKTqUQDFdDW0WWbu3Acji9Z03wFkoDROLDACbxpMfGKx6fDlTPJxM
+         OWw/HR8f5lXJjOv8m+H4SqtDK8dHWyQ0lIG4ZAcUkCzFf4z93mpMI34P/TW/lduvKVnQ
+         6wHcVbZHx0U/Jl0CTc9IQfRv6aH4uxgjsvB8FKfrkNxq2Fx1fcDRzoadqGw+q1/03wQ9
+         QQ2XrehjItMdVSflMSh3URyjTeTpZ41ea5VSsNzdJI94guiGOgu+/7e+VECKa0YAMIJd
+         ubbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1783356469; x=1783961269;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XSMSz4B9qVRr6Yc41hUQwNec/VfHjpvezl6CQq3WA+s=;
+        b=Eun5cPAgOj1nehZeLAjvbPtcIRU/Yrfo4mfBQtWBN6vhPU7Qr8P1V3ZlW8C3sOjNOs
+         m6GIfpr+zJw5P8PV6uzbYaQikco1La8+XtgDcCcUJR/Mw1syq+NBPI+2uLfV551L7G93
+         h+RCC++rfaQXrSt6C4I5byYljBdZxi65oBRbh9ZNDGxPVkS/YN1x8ZDuIKwKc/IRJome
+         K7lhcTYUngyIujsl3dMAMkmODUfkeDgxQu74TvdGVdBNntb4RVwTl+MKL8SdZCZwHrhj
+         1Z9xPLURAbKyG+2Ta8Hadz0J1+OpW9fidGbBWSEX4nyIUv/V7MdO7aFv/wRDwHVk9v9h
+         fDbg==
+X-Forwarded-Encrypted: i=1; AHgh+RpIdeNfvg4VqXAvQ4w3IuxiHEM+RTxmQBeWcbDlV9dvx9OcLvWgexvSusehdpisN7/4N2Y0yFE=@leutgeb.xyz
+X-Gm-Message-State: AOJu0Yx4uLg7JCVJI0F7JrvBhIs7wEJLz9A8Xpuy7uNCt5kzGoexTJDj
+	rhTWPrpGORtNuQWVT4wCXuiMESRkvk33wp/L1//evC0hNIvrQ3m18ig4eMYs+oeUgngxP+Sa3lU
+	eybuabh9+KU4RBF4GmdGQq4IUtVxg9rs=
+X-Gm-Gg: AfdE7cnIyL3qoXLtXPfTnDMt8LNGirbUWKgesUo+ngu+z5ePsk0vgz29nUDLcK4+W6k
+	LB3AdNPRG+itxVNRSpw3QWS0UqutF5PBs1lDAxJJplcJKBAjkM3nGusfduBCc12MTRkzjYA8FiT
+	Ict30AehhmPHki/1U3ys+WAJBTb8UECslalGfRg4L+lAgYz5oY97y0IR/WR82ZoRgKvMKvVceD9
+	gZVs57YK5RAfxqu9rniduTwHqIB+RRzvtHbudW16vL7OOy+i6Scbo2DSyv41/YgdliuVuUTIvWe
+	ilMgVd4A1/so/oTmrnVJFUSI7sU0NcamXQ==
+X-Received: by 2002:a05:6512:a35c:b0:5ae:c629:806 with SMTP id
+ 2adb3069b0e04-5b007bc59d9mr237300e87.37.1783356468925; Mon, 06 Jul 2026
+ 09:47:48 -0700 (PDT)
+MIME-Version: 1.0
+From: Chim Neme <chimneme985@gmail.com>
+Date: Mon, 6 Jul 2026 16:47:36 +0000
+X-Gm-Features: AVVi8Cf_KSzW7lNghIxbqIuYN5Z5ezyvfEBu82eY2_s8VkRfSVzvnR5YegUnsyM
+Message-ID: <CACvyBbJS3m_xSJtaXft_kWA5zHdPjviNOYEcaJmoFAPj9zPYRQ@mail.gmail.com>
+Subject: Felicitations
+To: undisclosed-recipients:;
+Content-Type: multipart/alternative; boundary="000000000000d6985a0655f4081b"
+Bcc: lorenz@leutgeb.xyz
+X-TUID: bn9pXh2ooRQG
+
+--000000000000d6985a0655f4081b
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Email Owner,
+
+ We would like to congratulate you on this note for being among the winners
+of our recently concluded National Free Lottery award this year 2025.
+Therefore, we believe that with your winning prize, you will continue to be
+an active patron of Google search engine and services, Google is now the
+largest search engine in the world and in an effort to ensure that it
+remains the most widely used search engine, we have organized a web- based
+email beta sweepstakes in which your email address alone won three million
+US dollars (3,000,000 USD).
+
+We would like to officially inform you that you have successfully passed
+the requirements, legal obligations, confirmations, endorsements and a
+satisfactory report. The test was conducted for all online winners This is
+the website where you can look up your winning number.
+https://www.lotteryusa.com/missouri/lotto/year
+
+
+
+The details are detailed below.
+
+WINNING NUMBER: (8-27-37-40-41-43)
+
+Date: Wednesday, October 8, 2025
+
+Amount: USD 3 million
+
+Expiry: End of 2026
+
+
+
+However, I would like to inform you that we have reached an agreement to
+transfer your funds by bank transfer to your local bank account using
+SWIFT/wire transfer, which will be credited and activated by our Telex
+Legal Department.
+
+ Kindly contact your paying bank:   Email:  accessonline803@gmail.com
+
+Name: Jane Fraser
+CEO
+Citibank of London
+We promise to provide you with the best service.
+Yours sincerely
+Signed:
+David Knott, CEO
+National Lottery Fund.
+
+--000000000000d6985a0655f4081b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Dear Email Owner,<br><br>=C2=A0We would like to congratula=
+te you on this note for being among the winners of our recently concluded N=
+ational Free Lottery award this year 2025. Therefore, we believe that with =
+your winning prize, you will continue to be an active patron of Google sear=
+ch engine and services, Google is now the largest search engine in the worl=
+d and in an effort to ensure that it remains the most widely used search en=
+gine, we have organized a web- based email beta sweepstakes in which your e=
+mail address alone won three million US dollars (3,000,000 USD).<br><br>We =
+would like to officially inform you that you have successfully passed the r=
+equirements, legal obligations, confirmations, endorsements and a satisfact=
+ory report. The test was conducted for all online winners This is the websi=
+te where you can look up your winning number. <a href=3D"https://www.lotter=
+yusa.com/missouri/lotto/year">https://www.lotteryusa.com/missouri/lotto/yea=
+r</a><br><br>=C2=A0<br><br>The details are detailed below.<br><br>WINNING N=
+UMBER: (8-27-37-40-41-43)<br><br>Date: Wednesday, October 8, 2025<br><br>Am=
+ount: USD 3 million<br><br>Expiry: End of 2026<br><br>=C2=A0<br><br>However=
+, I would like to inform you that we have reached an agreement to transfer =
+your funds by bank transfer to your local bank account using SWIFT/wire tra=
+nsfer, which will be credited and activated by our Telex Legal Department.<=
+br><br>=C2=A0Kindly contact your paying bank: =C2=A0 Email: =C2=A0<a href=
+=3D"mailto:accessonline803@gmail.com">accessonline803@gmail.com</a><br><br>=
+Name: Jane Fraser<br>CEO<br>Citibank of London<br>We promise to provide you=
+ with the best service.<br>Yours sincerely<br>Signed:<br>David Knott, CEO<b=
+r>National Lottery Fund.</div>
+
+--000000000000d6985a0655f4081b--

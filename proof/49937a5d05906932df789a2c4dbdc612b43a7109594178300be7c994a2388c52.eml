@@ -1,0 +1,311 @@
+Return-Path: <acad_service@ijoaas.net>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id WH1IFAI0MWiTWQEAqHPOHw:P1
+	(envelope-from <acad_service@ijoaas.net>)
+	for <lorenz@leutgeb.xyz>; Sat, 24 May 2025 02:50:42 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id WH1IFAI0MWiTWQEAqHPOHw
+	(envelope-from <acad_service@ijoaas.net>)
+	for <lorenz@leutgeb.xyz>; Sat, 24 May 2025 04:50:42 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=ijoaas.net header.s=aliyun-us-east-1 header.b=CgG4XLQz;
+	spf=pass (aspmx1.migadu.com: domain of acad_service@ijoaas.net designates 8.221.27.157 as permitted sender) smtp.mailfrom=acad_service@ijoaas.net;
+	dmarc=pass (policy=none) header.from=ijoaas.net
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1748055042; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=tX79N3+rj1Mf0DHzFIn3bIPs7vkXRIhkujdbQHG2g1c=;
+	b=HPkHQ5z3A6+TfDNs6LVyy6gyq+G9VXMRMKlqi6Gc09OfB0J2NC+IBPqKBAmhsevYRSoWjV
+	+/Z1loW+iR5/Mwj3r2zSYstDmfVwAHrk5zztVwbX9Y98pMBh2rsJIjp0pYyI/1jPmEf9WZ
+	/DnT0741qIxjXd3cFdVHAHFOaXt6ZEo=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=ijoaas.net header.s=aliyun-us-east-1 header.b=CgG4XLQz;
+	spf=pass (aspmx1.migadu.com: domain of acad_service@ijoaas.net designates 8.221.27.157 as permitted sender) smtp.mailfrom=acad_service@ijoaas.net;
+	dmarc=pass (policy=none) header.from=ijoaas.net
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1748055042; a=rsa-sha256; cv=none;
+	b=gMs+97iMZDbc9rKjX9i0cWb2n+hBTjpuMh73FYbiwpqAbdjpKlaic4totqlhG0MAqwDLZA
+	3SSu7dnf24syN6yssP660Yl1j4CNFyfTU43ukNpiUKDlhihfqPmiWpW8kefYnQgqZcyGNb
+	oyudn19LRM1kvSwTA7GAR/yPp2iyc3A=
+Received: from static27-157.uszonea.dm.aliyun.com (static27-157.uszonea.dm.aliyun.com [8.221.27.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id BF5048EE61
+	for <lorenz@leutgeb.xyz>; Sat, 24 May 2025 04:50:31 +0200 (CEST)
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:acad_service@ijoaas.net:alibabak_SmtpBatch:184322
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=ijoaas.net; s=aliyun-us-east-1;
+	t=1748055024; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=tX79N3+rj1Mf0DHzFIn3bIPs7vkXRIhkujdbQHG2g1c=;
+	b=CgG4XLQzQO/lFe7086mxdts77+gNk39yxqdXr2XsI9Kxp5IPFVw1InGCGc652KzVqnE3NyHeeCx+BU+GtBfsST7/Y+9Qpf3bCz3jzTrN9GAcjx9O4hmIEPP64NQdeke0Fe7QIS2FALjGAWfmzU/gA2Tkg8X0oExA5qiFlhi8QbI=
+Received: from iZmfui09d3qolaZ(mailfrom:Acad_Service@ijoaas.net fp:SMTPD_.Xusbamex18 cluster:dm-ay35u-a)
+          by smtp.aliyun-inc.com(127.0.0.1);
+          Sat, 24 May 2025 10:50:24 +0800
+X-EnvId: 1800000013404459211
+Date: Sat, 24 May 2025 10:50:24 +0800 (CST)
+From: Bennett Lily <Acad_Service@ijoaas.net>
+Reply-To: Acad_Service@ijola.net
+To: lorenz@leutgeb.xyz
+Message-ID: <c44016b7-4d77-413f-a5d9-5fcb5822f520@ijoaas.net>
+Subject: Dear Leutgeb, L.: An Invitation for Manuscript/Abstract Submission
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: CN
+X-Migadu-Spam-Score: 8.83
+X-Spam-Score: 8.83
+X-Migadu-Queue-Id: BF5048EE61
+X-Migadu-Scanner: mx12.migadu.com
+X-TUID: RvTc8cET9rKR
+
+<br/><br/><meta charset=3D'utf-8' /><table cellspacing=3D"0" cellpadding=3D=
+"0" width=3D"100%">     <tr><td style=3D"padding: 28px 20px;background: #ee=
+eeee;">         <table cellspacing=3D"0" cellpadding=3D"0" width=3D"740px">=
+             <tr><td style=3D"width: 740px;font-size: 14px;text-align:right=
+;padding-bottom:20px;font-family:Tahoma, Arial, Helvetica, sans-serif;color=
+: #131313;line-height: 24px;">If you wish to un=D1=95u=D0=AC<span style=3D"=
+letter-spacing:0.5px;">=D1=95cr</span>i=D0=ACe from our emails, you can <a =
+href=3D"http://www.amjcst.net/us/VFBkm" border=3D"0" target=3D"_blank" styl=
+e=3D"text-decoration:none;color:#0000ff;white-space:nowrap;font-size: 14px;=
+line-height:15px;">=D1=81li<span style=3D"padding-right:0.1px;">=D1=81=CE=
+=BA</span> here</a>.</td></tr>             <tr><td style=3D"width: 740px;ba=
+ckground: #fdfdfe;padding: 10px;border: 1px solid #c5c5c5;">               =
+  <table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%">               =
+      <tr><td style=3D"background: #fcffff;border: 1px solid #c5c5c5;">    =
+                     <table cellspacing=3D"0" cellpadding=3D"0" width=3D"10=
+0%">                             <tr><td style=3D"padding: 30px 10px;font-f=
+amily: Tahoma, Arial, Helvetica, sans-serif;text-align: center;background: =
+#3b5758;color: #fcffff;"><span style=3D"font-size:22px;"><font face=3D"Time=
+s New Roman">American Jou<span style=3D"letter-spacing:0.8px;">rna</span>l =
+of Computer Science and Technology (AJCST)</font></span></td></tr>         =
+                    <tr><td style=3D"padding: 0 10px;background: #ce8a6b;">=
+                                 <table cellspacing=3D"0" cellpadding=3D"0"=
+ width=3D"100%">                                     <tr><td style=3D"verti=
+cal-align: top;width: 246px;text-align: center;border-right: 1px solid #fcf=
+fff;color: #fcffff;font-size: 14px;font-family:Tahoma, Arial, Helvetica, sa=
+ns-serif;line-height: 24px;">e-I=D0=85<span style=3D"letter-spacing:0.4px;"=
+>=D0=85=CE=9D</span>: 2640-012X</td>                                     <t=
+d style=3D"vertical-align: top;width: 246px;text-align: center;border-right=
+: 1px solid #fcffff;color: #fcffff;font-size: 14px;font-family:Tahoma, Aria=
+l, Helvetica, sans-serif;line-height: 24px;">=CE=9F=CE=91<span style=3D"pad=
+ding-left:0.5px;"></span> Policy</td>                                     <=
+td style=3D"vertical-align: top;width: 246px;text-align: center;color: #fcf=
+fff;font-size: 14px;font-family:Tahoma, Arial, Helvetica, sans-serif;line-h=
+eight: 24px;">=CE=A1ap<span style=3D"letter-spacing:-0.9px;">=D0=B5r</span>=
+ Pu=D0=ACl<span style=3D"padding-right:0.2px;">=D1=96cat</span>=D1=96on (30=
+-55 Days)</td></tr>                                 </table>               =
+              </td></tr> =09=09=09=09=09=09=09<tr><td style=3D"padding: 20p=
+x 15px 0px;"> =09=09=09=09=09=09=09=09=09=09<table cellspacing=3D"0" cellpa=
+dding=3D"0" width=3D"100%"> =09=09=09=09=09=09=09=09=09=09=09<tr><td style=
+=3D"padding-bottom: 10px;font-size: 14px;line-height:24px;font-family:Tahom=
+a, Arial, Helvetica, sans-serif;text-align:left;color: #131313;">Dear Leutg=
+eb, L.,</td></tr> =09=09=09=09=09=09=09=09=09=09=09<tr><td style=3D"padding=
+-bottom:10px;font-size: 14px;line-height:24px;font-family:Tahoma, Arial, He=
+lvetica, sans-serif;text-align:left;color: #131313;">Through its <span styl=
+e=3D"font-weight: bold;">300+ open-=D0=B0cc<span style=3D"letter-spacing:-0=
+.5px;">e=D1=95=D1=95</span> j=CE=BF=D5=BD<span style=3D"letter-spacing:0.1p=
+x;">rna</span>ls</span>, the platform provides a conduit for researchers to=
+ share their work worldwide in diverse disciplines. Over a span of <span st=
+yle=3D"font-weight: bold;">ten years</span>, more than 115 =CF=B3o=D5=BD<sp=
+an style=3D"letter-spacing:0.2px;">rna</span>ls have maintained a steady st=
+ream of p=D5=BD=D0=ACl<span style=3D"letter-spacing:0.4px;">icat</span>ions=
+.</td></tr><tr><td style=3D"padding:0px;font-size: 14px;line-height:24px;fo=
+nt-family:Tahoma, Arial, Helvetica, sans-serif;text-align:left;color: #1313=
+13;">The international jo=D5=BD<span style=3D"padding-right:0.8px;">rn=D0=
+=B0</span>l, <span style=3D"font-style:italic;font-weight:bold;">AJCST</spa=
+n>, provides a platform for the vibrant exchange of powerful ideas among pr=
+ofessionals and =D0=B0c=D0=B0<span style=3D"letter-spacing:0.5px;">d=D0=B5m=
+</span>ics.</td></tr> =09=09=09=09=09=09=09=09=09=09</table> =09=09=09=09=
+=09=09=09=09=09</td></tr>                             <tr><td style=3D"padd=
+ing: 20px 15px 10px;">                                 <table cellspacing=
+=3D"0" cellpadding=3D"0" width=3D"100%">                                   =
+  <tr>                                     <td style=3D"padding: 6px 15px;f=
+ont-size: 17px;font-weight: bold;background:#3b5758;color:#fcffff;text-alig=
+n: center;font-family:Tahoma, Arial, Helvetica, sans-serif;line-height: 24p=
+x;">Contribute Your Research Works:Art<span style=3D"padding-left:1px;">=D1=
+=96cl</span>=D0=B5/A=D0=ACs<span style=3D"letter-spacing:0.8px;">tra</span>=
+=D1=81t</td>                                     </tr>                     =
+            </table>                             </td></tr>                =
+             <tr><td style=3D"padding: 0px 15px 15px;">                    =
+             <table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%"> =09=
+=09=09=09=09=09=09=09<tr><td style=3D"padding:0px;font-size: 14px;font-fami=
+ly:Tahoma, Arial, Helvetica, sans-serif;color: #131313;line-height: 24px;te=
+xt-align: left;padding-bottom:10px;">Owing to the expertise shown in your p=
+reviously =D1=80=D5=BDb<span style=3D"padding-right:0.4px;">lis</span>hed a=
+rt<span style=3D"letter-spacing:0.8px;">=D1=96=CF=B2l</span>e <span style=
+=3D"font-style:italic;">"ATLAS: Automated Amortised Complexity Analysis of =
+Self-adjusting Data Structures"</span>,  you are invited to =D1=95=D5=BDb<s=
+pan style=3D"letter-spacing:-0.4px;">mit</span> any unpub<span style=3D"let=
+ter-spacing:0.2px;">li=D1=95</span>=D5=B0ed original research on hot topics=
+ in your specialized or interested field.</td></tr>                        =
+             <tr><td style=3D"padding:0px;font-size: 14px;font-family:Tahom=
+a, Arial, Helvetica, sans-serif;color: #131313;line-height: 24px;text-align=
+: left;">=CE=91rt<span style=3D"letter-spacing:-0.4px;">icl</span>=D0=B5/=
+=D0=90b=D1=95<span style=3D"padding-left:0.9px;">tra</span>ct =D1=95ub<span=
+ style=3D"padding-right:1px;">m=D1=96=D1=95</span>=D1=95=D1=96on:<br/><a hr=
+ef=3D"http://www.amjcst.net/se/VFBkm" target=3D"_blank" style=3D"text-decor=
+ation: none;color: #0000ff; font-weight: bold; white-space: nowrap;">http:/=
+/www.amjcst.net/se/VFBkm</a></td></tr>                                     =
+                                 </table>                             </td>=
+</tr>                             <tr><td style=3D"padding: 10px 15px;">   =
+                              <table cellspacing=3D"0" cellpadding=3D"0" wi=
+dth=3D"100%">                                     <tr>                     =
+                <td style=3D"padding: 6px 15px;font-size: 17px;font-weight:=
+ bold;background:#3b5758;color:#fcffff;text-align: center;font-family:Tahom=
+a, Arial, Helvetica, sans-serif;line-height: 24px;">Call for E=D4=81i<span =
+style=3D"padding-left:0.9px;">t=CE=BFr</span>ial C=D0=BEm<span style=3D"let=
+ter-spacing:0.7px;">mit</span>t=D0=B5=D0=B5 M=D0=B5m<span style=3D"padding-=
+right:1px;">=D0=AC=D0=B5r</span>s/R=D0=B5v<span style=3D"padding-right:0.5p=
+x;">i=D0=B5=D4=9D</span>ers</td>                                     </tr> =
+                                </table>                             </td><=
+/tr>                             <tr><td style=3D"padding: 0px 15px 20px;">=
+                                 <table cellspacing=3D"0" cellpadding=3D"0"=
+ width=3D"100%">                                     <tr><td style=3D"paddi=
+ng: 0px;font-size: 14px;font-family:Tahoma, Arial, Helvetica, sans-serif;co=
+lor: #131313;line-height: 24px;text-align:left;"><i>AJCST</i> is in search =
+of active, qualified and high-profile scientists and researchers to =D1=98=
+=CE=BF<span style=3D"letter-spacing:1px;">in</span> as E=D4=81i<span style=
+=3D"padding-left:0.8px;">t=CE=BFr</span>ial B=D0=BEa<span style=3D"padding-=
+left:0.8px;">r=D4=81</span> M=D0=B5m<span style=3D"letter-spacing:-0.8px;">=
+=D0=AC=D0=B5r</span>s and Re=E1=B4=A0<span style=3D"padding-left:0.4px;">ie=
+=D4=9D</span>ers. Sch<span style=3D"letter-spacing:-0.7px;">=D0=BEl=D0=B0</=
+span>rs who show interest and meet the necessary criteria are eligible to =
+=CF=B3=D0=BE<span style=3D"padding-left:0.5px;">in</span> our =D0=B5=D4=81i=
+<span style=3D"padding-right:0.7px;">tor</span>ial =D0=AC=D0=BEa<span style=
+=3D"padding-left:0.8px;">rd</span> or r=D0=B5v<span style=3D"letter-spacing=
+:0.7px;">=D1=96=D0=B5w</span>er team.</td></tr><tr><td style=3D"font-family=
+: Tahoma, Arial, Helvetica, sans-serif; font-size: 14px; line-height: 24px;=
+ text-align:left;padding-top:10px;">On<span style=3D"letter-spacing:-0.8px;=
+">l=D1=96</span>n=D0=B5 =D0=B0ppl<span style=3D"padding-right:0.3px;">i=E1=
+=B4=84=D0=B0t</span>ion procedures can be found in the l=D1=96<span style=
+=3D"letter-spacing:-1px;">n=CE=BA</span> below:<br><a href=3D"http://www.am=
+jcst.net/jy/VFBkm" target=3D"_blank" style=3D"text-decoration: none;color: =
+#0000ff; font-weight: bold; white-space: nowrap;">http://www.amjcst.net/jy/=
+VFBkm</a></td></tr>                                 </table>               =
+              </td></tr>                             <tr><td style=3D"paddi=
+ng: 0 15px 20px;border-top: 1px dashed #3b5758;">                          =
+       <table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%">          =
+                           <tr><td style=3D"padding: 10px 0px;font-size: 14=
+px;font-family:Tahoma, Arial, Helvetica, sans-serif;color: #131313;line-hei=
+ght: 24px;text-align: left;">We believe that the =CE=95di<span style=3D"pad=
+ding-left:0.8px;">t=CE=BFr</span>ial B=CE=BFa<span style=3D"padding-right:0=
+.5px;">r=D4=81</span>/R=D0=B5v<span style=3D"letter-spacing:-0.3px;">i=D0=
+=B5=E1=B4=A1</span>er Team plays a significant role in taking the j=D0=BEu<=
+span style=3D"letter-spacing:-0.4px;">rn=D0=B0</span>l forward. Listed here=
+ are several of the Re=CE=BD<span style=3D"padding-left:0.8px;">=D1=96ew</s=
+pan>ers and =D0=95=D4=81i<span style=3D"letter-spacing:-0.7px;">tor</span>i=
+al =CE=9C=D0=B5m<span style=3D"letter-spacing:0.9px;">b=D0=B5r</span>s of <=
+i>AJCST</i>.</td></tr>                                     <tr><td style=3D=
+"background: #fcffff;border: 1px solid #eeeeee;">                          =
+               <table cellspacing=3D"0" cellpadding=3D"0" width=3D"100%">  =
+                                           <tr><td style=3D"display: inline=
+-block;font-size: 14px;font-weight: bold;border-bottom: 1px solid #eeeeee;p=
+adding: 5px 15px;background: #3b5758;color: #fcffff;font-family:Tahoma, Ari=
+al, Helvetica, sans-serif;line-height: 24px;text-align: left;font-size: 14p=
+x;">E=D4=81i<span style=3D"letter-spacing:-0.9px;">t=D0=BEr</span>ial Bo=D0=
+=B0<span style=3D"padding-left:0.7px;">r=D4=81</span> M=D0=B5m<span style=
+=3D"padding-right:0.9px;">=D0=AC=D0=B5r</span>s of <i>AJCST</i></td></tr>  =
+                                           <tr><td style=3D"padding: 10px 1=
+5px;font-size: 14px;font-family:Tahoma, Arial, Helvetica, sans-serif;color:=
+ #131313;line-height: 24px;text-align: left;"><span style=3D"padding-right:=
+ 12px;color: #ce8a6b;color:#131313">Jiyong Yu</span>Department of Computer =
+Science, University of Illinois at Urbana-Champaign, Champaign, United Stat=
+es</td></tr>                                             <tr><td style=3D"p=
+adding: 0 15px 10px;font-size: 14px;font-family:Tahoma, Arial, Helvetica, s=
+ans-serif;color: #131313;line-height: 24px;text-align: left;"><span style=
+=3D"padding-right: 12px;color: #ce8a6b;color:#131313">Assoc. Prof. Rajamoha=
+n Parthasarathy</span>Faculty of Engineering, Built Environment and Informa=
+tion Technology, SEGi University, Kota Damansara, Malaysia</td></tr>       =
+                                      <tr><td style=3D"padding: 0 15px 10px=
+;font-size: 14px;font-family:Tahoma, Arial, Helvetica, sans-serif;color: #1=
+31313;line-height: 24px;text-align: left;"><span style=3D"padding-right: 12=
+px;color: #ce8a6b;color:#131313">Prof. Mahmoud Quweider</span>Department of=
+ Informatics and Engineering Systems, University of Texas Rio Grande Valley=
+, Brownsville, United States</td></tr>                                     =
+        <tr><td style=3D"padding: 0 15px 10px;font-size: 14px;font-family:T=
+ahoma, Arial, Helvetica, sans-serif;color: #131313;line-height: 24px;text-a=
+lign: left;"><span style=3D"padding-right: 12px;color: #ce8a6b;color:#13131=
+3">Assoc. Prof. Mehtap K=C3=B6se Uluk=C3=B6k</span>Department of Software E=
+ngineering, Cyprus Science University, Ozank=C3=B6y, Turkey</td></tr>      =
+                                   </table>                                =
+     </td></tr>                                     <tr><td style=3D"backgr=
+ound: #fcffff;border: 1px solid #eeeeee;border-top: 0;">                   =
+                      <table cellspacing=3D"0" cellpadding=3D"0" width=3D"1=
+00%">                                             <tr><td style=3D"display:=
+ inline-block;font-size: 14px;font-weight: bold;border-bottom: 1px solid #e=
+eeeee;padding: 5px 15px;background: #3b5758;color: #fcffff;font-family:Taho=
+ma, Arial, Helvetica, sans-serif;line-height: 24px;text-align: left;font-si=
+ze: 14px;">R=D0=B5v<span style=3D"letter-spacing:0.9px;">=D1=96=D0=B5w</spa=
+n>ers of <i>AJCST</i></td></tr>                                            =
+ <tr><td style=3D"padding: 10px 15px;font-size: 14px;font-family:Tahoma, Ar=
+ial, Helvetica, sans-serif;color: #131313;line-height: 24px;text-align: lef=
+t;"><span style=3D"padding-right: 12px;color: #ce8a6b;color:#131313">Karen =
+Olufokunbi</span>Department of Computer Science and Engineering, Obafemi Aw=
+olowo University, Ile-Ife, Nigeria</td></tr>                               =
+              <tr><td style=3D"padding: 0 15px 10px;font-size: 14px;font-fa=
+mily:Tahoma, Arial, Helvetica, sans-serif;color: #131313;line-height: 24px;=
+text-align: left;"><span style=3D"padding-right: 12px;color: #ce8a6b;color:=
+#131313">Sayantan Nath</span>Department of Computer Science & Engineering, =
+Brainware University Kolkata, Rishra, India</td></tr>                      =
+                       <tr><td style=3D"padding: 0 15px 10px;font-size: 14p=
+x;font-family:Tahoma, Arial, Helvetica, sans-serif;color: #131313;line-heig=
+ht: 24px;text-align: left;"><span style=3D"padding-right: 12px;color: #ce8a=
+6b;color:#131313">Dr. Safrizal Abdurrrahman</span>Department of Technic, Un=
+iverisitas Satya Negara Indonesia, Jakarta, Indonesia</td></tr>            =
+                                 <tr><td style=3D"padding: 0 15px 10px;font=
+-size: 14px;font-family:Tahoma, Arial, Helvetica, sans-serif;color: #131313=
+;line-height: 24px;text-align: left;"><span style=3D"padding-right: 12px;co=
+lor: #ce8a6b;color:#131313">Assoc. Prof. Maddula Prasad</span>Department of=
+ Computer Science and Engineering, Shri Vishnu Engineering College for Wome=
+n (Autonomous), Bhimavaram, India</td></tr>                                =
+         </table>                                     </td></tr>           =
+                      </table>                             </td></tr>      =
+                       <tr><td style=3D"padding: 0px 15px 20px;font-size: 1=
+4px;font-family:Tahoma, Arial, Helvetica, sans-serif;color: #131313;line-he=
+ight: 24px;text-align: left;"><table cellspacing=3D"0" cellpadding=3D"0" wi=
+dth=3D"100%"><tr><td style=3D"font-family: Tahoma, Arial, Helvetica, sans-s=
+erif; font-size: 14px; line-height: 24px; text-align: justify;color:#202020=
+;">=CE=A4it<span style=3D"letter-spacing:0.2px;">l=D0=B5</span> of your art=
+<span style=3D"padding-right:0.9px;">=D1=96=CF=B2l</span>e is <span style=
+=3D"font-style:italic;">ATLAS: Automated Amortised Complexity Analysis of S=
+elf-adjusting Data Structures</span> and the information of the =D0=B0=D0=
+=ACs<span style=3D"padding-left:0.2px;">tr=D0=B0</span>ct: Being able to ar=
+gue about the performance of self-adjusting data structures such as splay t=
+rees has been a main objective, when Sleator and Tarjan introduced the noti=
+on of amortised complexity. Analysing these data structures requires sophis=
+ticated potential functions, which typically contain logarithmic expression=
+s. Possibly for these reasons, and despite the recent progress in automated=
+ resource analysis, they have so far eluded automation. In this p=D0=B0p<sp=
+an style=3D"padding-left:0.6px;">=D0=B5r</span>, we r=D0=B5=D1=80<span styl=
+e=3D"letter-spacing:0.1px;">ort</span> on the first f<span style=3D"letter-=
+spacing:0.4px;">=D5=BDl</span>ly-automated amortised complexity analysis of=
+ self-adjusting data structures. Following earlier work, our analysis is ba=
+sed on potential function templates with unknown coefficients. We make the =
+following contributions: 1) We encode the search for concrete potential fun=
+ction coefficients as an optimisation problem over a suitable constraint sy=
+stem. Our target function steers the search towards coefficients that minim=
+ise the inferred amortised complexity. 2) Automation is achieved by using a=
+ linear constraint system in conjunction with suitable lemmata schemes that=
+ encapsulate the required non-linear facts about the logarithm. We discuss =
+our choices that achieve a scalable analysis. 3) We present our tool ATLAS =
+and re=D1=80<span style=3D"letter-spacing:0.5px;">=D0=BErt</span> on experi=
+mental results for splay trees, splay heaps and pairing heaps. We completel=
+y automatically infer complexity estimates that match previous results (obt=
+ained by sophisticated pen-and-=D1=80a=D1=80<span style=3D"letter-spacing:-=
+0.4px;">=D0=B5r</span> proofs), and in some cases even infer better complex=
+ity estimates than previously pu=D0=AC<span style=3D"padding-left:0.7px;">l=
+is</span>=D5=B0ed. ? 2021, The =D0=90ut<span style=3D"padding-left:0.4px;">=
+h=CE=BFr</span>(s).</td></tr></table></td></tr>                         </t=
+able>                                  </td></tr>                 </table> =
+            </td></tr>         </table>     </td></tr> </table>=20

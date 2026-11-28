@@ -1,0 +1,542 @@
+Return-Path: <ab.dahmane@gmail.com>
+Delivered-To: lorenz
+Received: from max.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id oPXkICkWPGpVwxoAp5wMLw:P1
+	(envelope-from <ab.dahmane@gmail.com>)
+	for <lorenz>; Wed, 24 Jun 2026 19:38:49 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by max.mpi-klsb.mpg.de with LMTPS
+	id oPXkICkWPGpVwxoAp5wMLw
+	(envelope-from <ab.dahmane@gmail.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Wed, 24 Jun 2026 19:38:49 +0200
+Received: from mail-qk1-f172.google.com ([209.85.222.172]:54660)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <ab.dahmane@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1wcRYj-00000003Eur-3xnq
+	for lorenz@mpi-inf.mpg.de;
+	Wed, 24 Jun 2026 19:38:49 +0200
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-91591f19c30so181992085a.1
+        for <lorenz@mpi-inf.mpg.de>; Wed, 24 Jun 2026 10:38:45 -0700 (PDT)
+X-Notes-Item: [BBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  MIME_GOOD  ALIAS_RESOLVED  MID_RHS_MATCH_FROMTLD  PHISHING  RWL_MAILSPIKE_POSSIBLE  R_UNDISC_RCPT  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  ARC_ALLOW  NEURAL_SPAM  DKIM_TRACE  DMARC_POLICY_ALLOW  RCVD_TLS_LAST  R_DKIM_ALLOW  RCPT_COUNT_TWO  GREYLIST  URI_COUNT_ODD  FUZZY_RATELIMITED  MIME_TRACE  TO_DN_SOME  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE                                  
+    [H] RCVD_IN_DNSWL_NONE DKIM_VALID_EF DKIM_VALID_AU DKIM_SIGNED ARC_SIGNED ARC_VALID DKIM_VALID BAYES_00 FREEMAIL_FROM RCVD_IN_MSPIKE_H2 HTTPS_HTTP_MISMATCH HTML_MESSAGE RAZOR2_CF_RANGE_51_100 ;
+    name=$DNSBLSite
+ARC-Seal: i=1; a=rsa-sha256; t=1782322724; cv=none;
+        d=google.com; s=arc-20240605;
+        b=QE+mhOCGEoSnUl1LvMIIMh4Mwh1pjykevH0msRMQv2TrRhBVbIewPRbqsynHw9jXeA
+         IAQQ/6yrdBKDjHO8zPwXcZoLnrYg3FMzujcjOfnZFAVl650fJxQG0KtYRTWXN9d6xW9U
+         5jdqIJ1nCgnVP/F1DmVx+hdn4zQmfFYn+2cK+zsQ9hQv8vW/YWg4PouewCtcZrUL6T4+
+         rqGpXO5v+61r42FmacVhx2urnoEnBS6ftK/3T0aKf7MBMNHvFZxNp7CuY5l7ftPCOaci
+         W411j5UIoDHVp3a80RlnN38xWgDr4/u5joN/DYdeO3VgCIk06bxsx0A5MwkuSnJT5iwq
+         pAow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ot+uPWVUOxMALVmxmkO06T9XaYkmnL6PzBt7IYinEU8=;
+        fh=2/eadnXQDTFafiIwL0Bh2zNJJzaamXzqhMEQWij96uI=;
+        b=LQYnPA5f2Cz19645V2moPNYYZLlqmeMSRU8vSW4QtPUkAFoKmJjyp3anAo/zjSGfgm
+         QWSkLvN2YVMCsrMao3F+0s6X3OYoQBYbLrm7/gbJw8lj3USLylyvVcVcE3ABjn2/XOJC
+         5LMgXKCwAK6g6zVnBvflL7FW7BK2e7JQhVsQSFWyZRMMNkFDWWLtn1yVS6mOZ0TqanIR
+         0QxBuC8glFOWfau/6IKFRIYzAJwAMb+wz1wIYFQBXtEtdJFeMlhrZVcEzNz7dEZ4/LiT
+         /UF0JPTz9tNQ4JfJDxYjZwy6HPOpRznO/R7UG5lA/0MAWELZw2u5a7m/tr6+ErvuEpNN
+         0XOA==;
+        darn=mpi-inf.mpg.de
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1782322724; x=1782927524; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=ot+uPWVUOxMALVmxmkO06T9XaYkmnL6PzBt7IYinEU8=;
+        b=phI97/TL9zs/FyNLrVMmNrbM+ScMgzdVSIYUrHlRE0eJ537MRUXjOjMsv9UVX9duKF
+         l0PvOrf+1vuC5qGg/EbG213Xp6CRin72fEpggf+VV1CMnAfjkjAVR0gm1VyPA6ZJ4ODX
+         p1RNFfilUrOZ8QN/IBSCcGLQracTC/IagTXZfxPemzGt2De9EgxB8cbCUlE9btpWOyhh
+         e6uiIvm+6U1UOUE/kdwOZ6iCxn9DBq2ECkYIE1clU6+J4uCteR3BY+2T2WVlgdMkVuqw
+         jaEYYqjFeI6sWDctuSzV0AQ9G2Ore2/i7fzWd8DaKdhT/4VkrmY0Wm5FrWZndN+j4sy2
+         49RA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1782322724; x=1782927524;
+        h=to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=ot+uPWVUOxMALVmxmkO06T9XaYkmnL6PzBt7IYinEU8=;
+        b=ejh9Nk9cmLwt+sS8CfPRyapumk+4nXf/raE1hl+Aw0kRUrhN7sLoWYpSdcgN21znh9
+         EdzkQxI/b71m0y1KcvnMN6NbWh9vhsOw+FqjSeaLB8IBJcCmbOBLvD8CbnEMmNwif2yd
+         EoOvcTPPtAF8npxPFopMFZnNQc1rFHS2TOSGpiGXBhXtnC29hBXwxQge6sgA4fM2SsFQ
+         JzIjAyzMogbxqDuKpmJMPZcDmpFzs+zn2k9BU9yQ3KX73IHD6Cp3PefRqIOZLLRF6mKt
+         rUah/xpCWpTYyrrQjclW6zP1M4b0Bd27Jyu3mkpL88QgE5uUKzzaXq6W5wVfpvYaclNn
+         R+3w==
+X-Forwarded-Encrypted: i=1; AFNElJ/2WEydeIY6f+L5Nt53dTN1dAKJiA7sCmmZSUtUmU74kRixHFeZ+N7W1cT4xDfHSzZiQrWkgFw=@mpi-inf.mpg.de
+X-Gm-Message-State: AOJu0YyMLWbv/aiolmnf/OtDpvKwxxAieFX92dEm7t1Ppuq7xgrEzE9I
+	l27AuQT5uD+UvjRQu/dSVZWB3hXhjFo/IlhOAjJ41Gu6n1wrSpGN7hdYrmaScfJX6pn0tm9M+Zr
+	pm1M4kXJ+hG75GmO5e80THaKIgfywtywmz8mKIOdXvg==
+X-Gm-Gg: AfdE7ckwkUSy2Hn3aTQhn6JsSEeO2sbAKj/cA1c/ia/Z7ZI5AaEdNGRRY+7R0exNFR1
+	3K6/PYsbh/XRYx9H3SARD86We89z0EnYSADrducGGvsoF1aaPqLSnsS8LmzFGAk1ppyqwQRJZ+A
+	yDZi8UyGDnZmQcXcfeS96UwQnJfnBOvt8KGy5O/Ek+YP1afJuRL29RgUV39VylRaaM9/qvz0wp2
+	aYmn5i7+H561bhuxYZsg+X2H5/NJIwfIH21yEZyWAFjRP7JJpUUGFB+2oA6PuDAJXmuVivSUoB7
+	vNk=
+X-Received: by 2002:a05:6102:374f:b0:6ef:db57:ed3d with SMTP id
+ ada2fe7eead31-7311593ff8bmr2647127137.23.1782322331789; Wed, 24 Jun 2026
+ 10:32:11 -0700 (PDT)
+MIME-Version: 1.0
+From: Ahmed Bendahmane <ab.dahmane@gmail.com>
+Date: Wed, 24 Jun 2026 18:31:59 +0100
+X-Gm-Features: AVVi8Cfc7oyPld9T1jSjXmohVquGjscBkLJHqeW5p4lKQfDEsw_DN1jXo2zNdjo
+Message-ID: <CAKZ70odMfFweo2QBYGTHvXxfXPDJh8DdGAn0jkNKkgwF5DwQ8g@mail.gmail.com>
+Subject: ASCIC'2026 :: Call for Papers - Scopus indexed publication -
+ Submission deadline -- 10 July 2026
+To: undisclosed-recipients:;
+Content-Type: multipart/alternative; boundary="0000000000007637f706550341ca"
+Bcc: lorenz@mpi-inf.mpg.de
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 4.0 (++++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_MATCH_ENVRCPT_SOME(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: ALIAS_RESOLVED(0.00)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: PHISHING(2.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_UNDISC_RCPT(3.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: ARC_ALLOW(-1.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: RCPT_COUNT_TWO(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: FUZZY_RATELIMITED(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: TO_DN_SOME(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_MATCH_ENVRCPT_SOME(0.00); Some of the recipients match the envelope
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: MID_RHS_MATCH_FROMTLD(0.00); Message-ID RHS matches From domain tld
+ X-Symbol: PHISHING(2.00); Phished URL [ascic.org->med-sc.org]
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [209.85.222.172:from]
+ X-Symbol: R_UNDISC_RCPT(3.00); Recipients are absent or undisclosed
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:209.85.128.0/17]
+ X-Symbol: MPI_FROM_GMAIL_MAILRU(0.00); from gmail/mail.ru
+ X-Symbol: ASN(0.00) [asn:15169, ipnet:209.85.128.0/17, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: ARC_ALLOW(-1.00); ARC checks success [google.com:s=arc-20240605:i=1]
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [0.903]
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [gmail.com:+]
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [gmail.com, none]
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(-0.20); DKIM verification succeed [gmail.com:s=20251104]
+ X-Symbol: RCPT_COUNT_TWO(0.00); Two recipients [2]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: URI_COUNT_ODD(1.00); Odd number of URIs in multipart/alternative message [23]
+ X-Symbol: FUZZY_RATELIMITED(0.00); Fuzzy rate limit is reached [rspamd.com]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: TO_DN_SOME(0.00); Some of the recipients have display names
+ X-Symbol: FREEMAIL_FROM(0.00); From is a Freemail address [gmail.com]
+ X-Symbol: DWL_DNSWL_NONE(0.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, no trust [gmail.com:dkim]
+ X-Symbol: FREEMAIL_ENVFROM(0.00); Envelope From is a Freemail address [gmail.com]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [209.85.222.172:from]
+ Message-ID: CAKZ70odMfFweo2QBYGTHvXxfXPDJh8DdGAn0jkNKkgwF5DwQ8g@mail.gmail.com
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: ++++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.222.172 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ *  0.0 ARC_SIGNED Message has a ARC signature
+ * -0.1 ARC_VALID Message has a valid ARC signature
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [ab.dahmane(at)gmail.com]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.222.172 listed in wl.mailspike.net]
+ *  0.1 HTTPS_HTTP_MISMATCH BODY: No description available.
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.9 RAZOR2_CF_RANGE_51_100 Razor2 gives confidence level above 50%
+ *      [cf: 100]
+ -------------------------------------------------------------------------------
+ * -1.2 Total Score
+X-Spam-MPI-Level: [BBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_MATCH_ENVRCPT_SOME  PREVIOUSLY_DELIVERED  MIME_GOOD  ALIAS_RESOLVED  MID_RHS_MATCH_FROMTLD  PHISHING  RWL_MAILSPIKE_POSSIBLE  R_UNDISC_RCPT  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  ARC_ALLOW  NEURAL_SPAM  DKIM_TRACE  DMARC_POLICY_ALLOW  RCVD_TLS_LAST  R_DKIM_ALLOW  RCPT_COUNT_TWO  GREYLIST  URI_COUNT_ODD  FUZZY_RATELIMITED  MIME_TRACE  TO_DN_SOME  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE                                  
+    [H] RCVD_IN_DNSWL_NONE DKIM_VALID_EF DKIM_VALID_AU DKIM_SIGNED ARC_SIGNED ARC_VALID DKIM_VALID BAYES_00 FREEMAIL_FROM RCVD_IN_MSPIKE_H2 HTTPS_HTTP_MISMATCH HTML_MESSAGE RAZOR2_CF_RANGE_51_100 
+X-MPI-Decontamination: 89E4573B07FE4C6969D7066E61C33A9EC0DABBA9
+X-TUID: QcF2bEGmGF6o
+
+--0000000000007637f706550341ca
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Apologies if you receive multiple copies of this CFP
+Please, send to your colleagues
+[image: Logo]
+
+*The AFRICAN SMART CITIES & INNOVATION CONGRESS (ASCIC'2026)*
+*October 27 - 29, 2026*
+*LAAYOUNE, Morocco*
+*https://www.ascic.org/* <https://med-sc.org/mscc2025>
+*Call for Papers - Scopus indexed publication: Submission deadline: 20 July
+2025*
+*The conference will be held as a hybrid conference allowing registrants to
+participate virtually "online" or in-person "live".*
+Dear Author,
+We are honored to invite you to submit the *full paper* or your *abstract*
+ to *the African Smart Cities & Innovation Congress (ASCIC=E2=80=992026)*
+<https://ascic.org/> which will take place in the city of *La=C3=A2youne*, =
+a
+vibrant symbol of the Moroccan Kingdom=E2=80=99s development strategy in it=
+s
+Southern Provinces, during *October 27=E2=80=9329, 2026*. The city represen=
+ts a
+dynamic environment where forward-looking urban development meets advanced
+digital technologies. This major international event will serve as a
+strategic platform to showcase pioneering initiatives in smart cities,
+digital governance, and urban innovation.
+From *IoT, AI, big data, and 5G technologies to interdisciplinary
+perspectives* across all scientific fields, the Congress will bring
+together policymakers, technology experts, industry leaders, researchers,
+startups, civil society actors, innovators, and PhD students. Together,
+they will explore forward-thinking initiatives designed to shape the cities
+of tomorrow. With the growing need for sustainable and inclusive urban
+development, this congress provides a unique opportunity to exchange
+knowledge, address emerging challenges, and build new international
+collaborations.
+*Publication/Indexing options:*
+- ASCIC'2026 accepted and presented papers will be published in the
+Scopus-indexed Proceedings Book, and the best papers will be selected for
+publication in relevant journals with Q1 and Q2 rankings.
+*Topics include but are not limited to:*
+*- Smart Governance and Digital Transformation*
+*- Artificial Intelligence for Smart Cities*
+*- Internet of Things (IoT) and Urban Connectivity*
+*- Big Data, Urban Analytics and Decision Support*
+*- Data Spaces in the Smart City Ecosystem*
+*- Smart Food & Agriculture*
+*- Smart Mobility and Intelligent Transportation Systems*
+*- Smart Energy and Sustainable Infrastructure*
+*- Smart Water, Smart Environment and Climate Resilience*
+*- Cybersecurity and Data Protection*
+*- Digital Economy, Innovation and Smart Entrepreneurship*
+*- Smart Society, Education and Digital Inclusion*
+*- Smart Healthcare and Digital Public Services*
+*- Governance, Policy and International Cooperation for Smart Cities*
+*- Smart Urban Infrastructure*
+*- AI-Driven Structural Analysis and Finite Element Simulation for Smart
+and Resilient Cities*
+*- BIM and Digital Twins for Smart City Design, Monitoring, and Lifecycle
+Management*
+*- General Tracks*
+*Important Dates:*
+- Abstract or Full Papers Submissions Deadline: *July 10th, 2026*
+- Paper Acceptance: *August 10th, 2026*
+- Camera-ready: *September 10th, 2026*
+- Registration: *September 20th, 2026*
+*Best Paper Award:*
+- Outstanding papers will be selected in each of the conference tracks.
+- Awards winners receive a 50% registration discount for the next ASCIC.
+*Submission:*
+- Submit your work and help explore forward-thinking initiatives designed
+to shape the cities of tomorrow: (Word
+<https://cmt3.research.microsoft.com/ASCIC2026/Track/1/Submission/Create>,
+LaTeX
+<https://cmt3.research.microsoft.com/ASCIC2026/Track/1/Submission/Create>)
+*Important links:*
+- Full Paper Template: (Word
+<https://www.ascic.org/.../2026/04/Template_ASCIC2026.zip>, LaTeX
+<https://www.ascic.org/.../2026/04/Template_ASCIC2026.zip>)
+- Abstract Template: (Word
+<https://www.ascic.org/.../05/ASCIC26_Abstract_Template.docx>, LaTeX
+<https://www.ascic.org/.../05/ASCIC26_Abstract_Template.docx>)
+*- Registration:* https://www.ascic.org/registration/
+*- Join African Smart Cities & Innovation Congress today:*
+https://www.ascic.org/
+CONTACT US:
+Conference Chair: AHMED BENDAHMANE
+Website: https://www.ascic.org
+Email: abendahman@uae.ac.ma
+Tel: +212669447481
+
+--0000000000007637f706550341ca
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div style=3D"color:rgb(0,0,0);font-family:&quot;Times New=
+ Roman&quot;;font-size:medium;margin:0px auto;max-width:600px"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" style=3D"border-collapse:collapse;width:600px"><tbody><tr><td style=
+=3D"border-collapse:collapse;direction:ltr;font-size:0px;padding:20px 0px;t=
+ext-align:center"><div style=3D"width:600px;max-width:100%;text-align:left;=
+direction:ltr;display:inline-block;vertical-align:top"><table border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" st=
+yle=3D"border-collapse:collapse;vertical-align:top"><tbody><tr><td align=3D=
+"center" style=3D"border-collapse:collapse;padding:10px 25px;word-break:bre=
+ak-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verda=
+na,sans-serif;font-size:16px;line-height:1.5">Apologies if you receive mult=
+iple copies of this CFP<br>Please, send to your colleagues</div></td></tr><=
+tr><td align=3D"center" style=3D"border-collapse:collapse;padding:10px 25px=
+;word-break:break-word"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;border-spaci=
+ng:0px"><tbody><tr><td style=3D"border-collapse:collapse;width:150px"><img =
+alt=3D"Logo" height=3D"auto" src=3D"https://med-sc.org/ASCIC2026/logosm.png=
+" width=3D"150" class=3D"gmail-CToWUd gmail-a6T" tabindex=3D"0" style=3D"cu=
+rsor: pointer; outline: none; border: 0px; height: auto; line-height: 13px;=
+ display: block; width: 150px; font-size: 13px;"></td></tr></tbody></table>=
+</td></tr><tr><td align=3D"center" style=3D"border-collapse:collapse;paddin=
+g:10px 25px;word-break:break-word"><div style=3D"font-family:&quot;Segoe UI=
+&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:20px;line-height:1.5;colo=
+r:rgb(6,73,249)"><strong>The AFRICAN SMART CITIES &amp; INNOVATION CONGRESS=
+ (ASCIC&#39;2026)</strong></div></td></tr><tr><td align=3D"center" style=3D=
+"border-collapse:collapse;padding:10px 25px;word-break:break-word"><div sty=
+le=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;fon=
+t-size:14px;line-height:1.5;color:rgb(44,54,58)"><strong>October 27 - 29, 2=
+026</strong></div></td></tr><tr><td align=3D"center" style=3D"border-collap=
+se:collapse;padding:10px 25px;word-break:break-word"><div style=3D"font-fam=
+ily:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:14px;li=
+ne-height:1.5;color:rgb(0,128,0)"><strong>LAAYOUNE, Morocco</strong></div><=
+/td></tr><tr><td align=3D"center" style=3D"border-collapse:collapse;padding=
+:10px 25px;word-break:break-word"><div style=3D"font-family:&quot;Segoe UI&=
+quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:14px;line-height:1.5;color=
+:rgb(0,172,255)"><a href=3D"https://med-sc.org/mscc2025" target=3D"_blank">=
+<strong>https://www.ascic.org/</strong></a></div></td></tr><tr><td align=3D=
+"center" style=3D"border-collapse:collapse;padding:10px 25px;word-break:bre=
+ak-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verda=
+na,sans-serif;font-size:16px;line-height:1.5;color:rgb(255,0,0)"><strong><s=
+pan style=3D"color:rgb(6,73,249)">Call for Papers - Scopus indexed publicat=
+ion:</span>=C2=A0Submission deadline: 20 July 2025</strong></div></td></tr>=
+</tbody></table></div></td></tr></tbody></table></div><div style=3D"color:r=
+gb(0,0,0);font-family:&quot;Times New Roman&quot;;font-size:medium;margin:0=
+px auto;max-width:600px"><table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"border-collapse:col=
+lapse;width:600px"><tbody><tr><td style=3D"border-collapse:collapse;directi=
+on:ltr;font-size:0px;padding:20px 0px;text-align:center"><div style=3D"widt=
+h:600px;max-width:100%;text-align:left;direction:ltr;display:inline-block;v=
+ertical-align:top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" width=3D"100%" style=3D"border-collapse:collapse;vert=
+ical-align:top"><tbody><tr><td align=3D"center" style=3D"border-collapse:co=
+llapse;padding:10px 25px;word-break:break-word"><div style=3D"font-family:&=
+quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px;line-he=
+ight:1.5;color:rgb(255,0,0)"><strong>The conference will be held as a=C2=A0=
+<span style=3D"color:rgb(132,63,161)"><u>hybrid</u></span>=C2=A0conference =
+allowing registrants to participate virtually &quot;online&quot; or in-pers=
+on &quot;live&quot;.</strong></div></td></tr><tr><td align=3D"left" style=
+=3D"border-collapse:collapse;padding:10px 25px;word-break:break-word"><div =
+style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;=
+font-size:16px;line-height:1.5">Dear Author,</div></td></tr><tr><td align=
+=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;word-break:br=
+eak-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verd=
+ana,sans-serif;font-size:16px;line-height:1.5">We are honored to invite you=
+ to submit the=C2=A0<strong>full paper</strong>=C2=A0or your=C2=A0<strong>a=
+bstract</strong>=C2=A0to=C2=A0<a href=3D"https://ascic.org/" target=3D"_bla=
+nk"><strong>the African Smart Cities &amp; Innovation Congress (ASCIC=E2=80=
+=992026)</strong></a>=C2=A0which will take place in the city of=C2=A0<stron=
+g>La=C3=A2youne</strong>, a vibrant symbol of the Moroccan Kingdom=E2=80=99=
+s development strategy in its Southern Provinces, during=C2=A0<strong>Octob=
+er 27=E2=80=9329, 2026</strong>. The city represents a dynamic environment =
+where forward-looking urban development meets advanced digital technologies=
+. This major international event will serve as a strategic platform to show=
+case pioneering initiatives in smart cities, digital governance, and urban =
+innovation.</div></td></tr><tr><td align=3D"left" style=3D"border-collapse:=
+collapse;padding:10px 25px;word-break:break-word"><div style=3D"font-family=
+:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px;line-=
+height:1.5">From=C2=A0<strong>IoT, AI, big data, and 5G technologies to int=
+erdisciplinary perspectives</strong>=C2=A0across all scientific fields, the=
+ Congress will bring together policymakers, technology experts, industry le=
+aders, researchers, startups, civil society actors, innovators, and PhD stu=
+dents. Together, they will explore forward-thinking initiatives designed to=
+ shape the cities of tomorrow. With the growing need for sustainable and in=
+clusive urban development, this congress provides a unique opportunity to e=
+xchange knowledge, address emerging challenges, and build new international=
+ collaborations.</div></td></tr><tr><td align=3D"left" style=3D"border-coll=
+apse:collapse;padding:10px 25px;word-break:break-word"><div style=3D"font-f=
+amily:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:18px;=
+line-height:1.5"><strong>Publication/Indexing options:</strong></div></td><=
+/tr><tr><td align=3D"left" style=3D"border-collapse:collapse;padding:10px 2=
+5px;word-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,T=
+ahoma,Geneva,Verdana,sans-serif;font-size:16px;line-height:1.5">- ASCIC&#39=
+;2026 accepted and presented papers will be published in the Scopus-indexed=
+ Proceedings Book, and the best papers will be selected for publication in =
+relevant journals with Q1 and Q2 rankings.</div></td></tr><tr><td align=3D"=
+left" style=3D"border-collapse:collapse;padding:10px 25px;word-break:break-=
+word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,=
+sans-serif;font-size:18px;line-height:1.5"><strong>Topics include but are n=
+ot limited to:</strong></div></td></tr><tr><td align=3D"left" style=3D"bord=
+er-collapse:collapse;padding:10px 25px;word-break:break-word"><div style=3D=
+"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-siz=
+e:16px;line-height:1.5"><strong><span style=3D"color:rgb(6,73,249)">- Smart=
+ Governance and Digital Transformation</span></strong></div></td></tr><tr><=
+td align=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;word-=
+break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Gen=
+eva,Verdana,sans-serif;font-size:16px;line-height:1.5"><strong><span style=
+=3D"color:rgb(6,73,249)">- Artificial Intelligence for Smart Cities</span><=
+/strong></div></td></tr><tr><td align=3D"left" style=3D"border-collapse:col=
+lapse;padding:10px 25px;word-break:break-word"><div style=3D"font-family:&q=
+uot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px;line-hei=
+ght:1.5"><strong><span style=3D"color:rgb(6,73,249)">- Internet of Things (=
+IoT) and Urban Connectivity</span></strong></div></td></tr><tr><td align=3D=
+"left" style=3D"border-collapse:collapse;padding:10px 25px;word-break:break=
+-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana=
+,sans-serif;font-size:16px;line-height:1.5"><strong><span style=3D"color:rg=
+b(6,73,249)">- Big Data, Urban Analytics and Decision Support</span></stron=
+g></div></td></tr><tr><td align=3D"left" style=3D"border-collapse:collapse;=
+padding:10px 25px;word-break:break-word"><div style=3D"font-family:&quot;Se=
+goe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px;line-height:1.=
+5"><strong><span style=3D"color:rgb(6,73,249)">- Data Spaces in the Smart C=
+ity Ecosystem</span></strong></div></td></tr><tr><td align=3D"left" style=
+=3D"border-collapse:collapse;padding:10px 25px;word-break:break-word"><div =
+style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;=
+font-size:16px;line-height:1.5"><strong><span style=3D"color:rgb(6,73,249)"=
+>- Smart Food &amp; Agriculture</span></strong></div></td></tr><tr><td alig=
+n=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;word-break:b=
+reak-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Ver=
+dana,sans-serif;font-size:16px;line-height:1.5"><strong><span style=3D"colo=
+r:rgb(6,73,249)">- Smart Mobility and Intelligent Transportation Systems</s=
+pan></strong></div></td></tr><tr><td align=3D"left" style=3D"border-collaps=
+e:collapse;padding:10px 25px;word-break:break-word"><div style=3D"font-fami=
+ly:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px;lin=
+e-height:1.5"><strong><span style=3D"color:rgb(6,73,249)">- Smart Energy an=
+d Sustainable Infrastructure</span></strong></div></td></tr><tr><td align=
+=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;word-break:br=
+eak-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verd=
+ana,sans-serif;font-size:16px;line-height:1.5"><strong><span style=3D"color=
+:rgb(6,73,249)">- Smart Water, Smart Environment and Climate Resilience</sp=
+an></strong></div></td></tr><tr><td align=3D"left" style=3D"border-collapse=
+:collapse;padding:10px 25px;word-break:break-word"><div style=3D"font-famil=
+y:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px;line=
+-height:1.5"><strong><span style=3D"color:rgb(6,73,249)">- Cybersecurity an=
+d Data Protection</span></strong></div></td></tr><tr><td align=3D"left" sty=
+le=3D"border-collapse:collapse;padding:10px 25px;word-break:break-word"><di=
+v style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-seri=
+f;font-size:16px;line-height:1.5"><strong><span style=3D"color:rgb(6,73,249=
+)">- Digital Economy, Innovation and Smart Entrepreneurship</span></strong>=
+</div></td></tr><tr><td align=3D"left" style=3D"border-collapse:collapse;pa=
+dding:10px 25px;word-break:break-word"><div style=3D"font-family:&quot;Sego=
+e UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px;line-height:1.5"=
+><strong><span style=3D"color:rgb(6,73,249)">- Smart Society, Education and=
+ Digital Inclusion</span></strong></div></td></tr><tr><td align=3D"left" st=
+yle=3D"border-collapse:collapse;padding:10px 25px;word-break:break-word"><d=
+iv style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-ser=
+if;font-size:16px;line-height:1.5"><strong><span style=3D"color:rgb(6,73,24=
+9)">- Smart Healthcare and Digital Public Services</span></strong></div></t=
+d></tr><tr><td align=3D"left" style=3D"border-collapse:collapse;padding:10p=
+x 25px;word-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot=
+;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px;line-height:1.5"><strong>=
+<span style=3D"color:rgb(6,73,249)">- Governance, Policy and International =
+Cooperation for Smart Cities</span></strong></div></td></tr><tr><td align=
+=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;word-break:br=
+eak-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verd=
+ana,sans-serif;font-size:16px;line-height:1.5"><strong><span style=3D"color=
+:rgb(6,73,249)">- Smart Urban Infrastructure</span></strong></div></td></tr=
+><tr><td align=3D"left" style=3D"border-collapse:collapse;padding:10px 25px=
+;word-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Taho=
+ma,Geneva,Verdana,sans-serif;font-size:16px;line-height:1.5"><strong><span =
+style=3D"color:rgb(6,73,249)">- AI-Driven Structural Analysis and Finite El=
+ement Simulation for Smart and Resilient Cities</span></strong></div></td><=
+/tr><tr><td align=3D"left" style=3D"border-collapse:collapse;padding:10px 2=
+5px;word-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,T=
+ahoma,Geneva,Verdana,sans-serif;font-size:16px;line-height:1.5"><strong><sp=
+an style=3D"color:rgb(6,73,249)">- BIM and Digital Twins for Smart City Des=
+ign, Monitoring, and Lifecycle Management</span></strong></div></td></tr><t=
+r><td align=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;wo=
+rd-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,=
+Geneva,Verdana,sans-serif;font-size:16px;line-height:1.5"><strong><span sty=
+le=3D"color:rgb(6,73,249)">- General Tracks</span></strong></div></td></tr>=
+<tr><td align=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;=
+word-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahom=
+a,Geneva,Verdana,sans-serif;font-size:18px;line-height:1.5"><strong>Importa=
+nt Dates:</strong></div></td></tr><tr><td align=3D"left" style=3D"border-co=
+llapse:collapse;padding:10px 25px;word-break:break-word"><div style=3D"font=
+-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:16p=
+x;line-height:1.5;color:rgb(255,0,0)">- Abstract or Full Papers Submissions=
+ Deadline:=C2=A0<strong>July 10th, 2026</strong></div></td></tr><tr><td ali=
+gn=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;word-break:=
+break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Ve=
+rdana,sans-serif;font-size:16px;line-height:1.5">- Paper Acceptance:=C2=A0<=
+strong>August 10th, 2026</strong></div></td></tr><tr><td align=3D"left" sty=
+le=3D"border-collapse:collapse;padding:10px 25px;word-break:break-word"><di=
+v style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-seri=
+f;font-size:16px;line-height:1.5">- Camera-ready:=C2=A0<strong>September 10=
+th, 2026</strong></div></td></tr><tr><td align=3D"left" style=3D"border-col=
+lapse:collapse;padding:10px 25px;word-break:break-word"><div style=3D"font-=
+family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px=
+;line-height:1.5">- Registration:=C2=A0<strong>September 20th, 2026</strong=
+></div></td></tr><tr><td align=3D"left" style=3D"border-collapse:collapse;p=
+adding:10px 25px;word-break:break-word"><div style=3D"font-family:&quot;Seg=
+oe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-size:18px;line-height:1.5=
+"><strong>Best Paper Award:</strong></div></td></tr><tr><td align=3D"left" =
+style=3D"border-collapse:collapse;padding:10px 25px;word-break:break-word">=
+<div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-s=
+erif;font-size:16px;line-height:1.5">- Outstanding papers will be selected =
+in each of the conference tracks.</div></td></tr><tr><td align=3D"left" sty=
+le=3D"border-collapse:collapse;padding:10px 25px;word-break:break-word"><di=
+v style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-seri=
+f;font-size:16px;line-height:1.5">- Awards winners receive a 50% registrati=
+on discount for the next ASCIC.</div></td></tr><tr><td align=3D"left" style=
+=3D"border-collapse:collapse;padding:10px 25px;word-break:break-word"><div =
+style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;=
+font-size:18px;line-height:1.5"><strong>Submission:</strong></div></td></tr=
+><tr><td align=3D"left" style=3D"border-collapse:collapse;padding:10px 25px=
+;word-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Taho=
+ma,Geneva,Verdana,sans-serif;font-size:16px;line-height:1.5">- Submit your =
+work and help explore forward-thinking initiatives designed to shape the ci=
+ties of tomorrow: (<a href=3D"https://cmt3.research.microsoft.com/ASCIC2026=
+/Track/1/Submission/Create" target=3D"_blank">Word</a>,=C2=A0<a href=3D"htt=
+ps://cmt3.research.microsoft.com/ASCIC2026/Track/1/Submission/Create" targe=
+t=3D"_blank">LaTeX</a>)</div></td></tr><tr><td align=3D"left" style=3D"bord=
+er-collapse:collapse;padding:10px 25px;word-break:break-word"><div style=3D=
+"font-family:&quot;Segoe UI&quot;,Tahoma,Geneva,Verdana,sans-serif;font-siz=
+e:18px;line-height:1.5"><strong>Important links:</strong></div></td></tr><t=
+r><td align=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;wo=
+rd-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,=
+Geneva,Verdana,sans-serif;font-size:16px;line-height:1.5">- Full Paper Temp=
+late: (<a href=3D"https://www.ascic.org/.../2026/04/Template_ASCIC2026.zip"=
+ target=3D"_blank">Word</a>,=C2=A0<a href=3D"https://www.ascic.org/.../2026=
+/04/Template_ASCIC2026.zip" target=3D"_blank">LaTeX</a>)</div></td></tr><tr=
+><td align=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;wor=
+d-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,G=
+eneva,Verdana,sans-serif;font-size:16px;line-height:1.5">- Abstract Templat=
+e: (<a href=3D"https://www.ascic.org/.../05/ASCIC26_Abstract_Template.docx"=
+ target=3D"_blank">Word</a>,=C2=A0<a href=3D"https://www.ascic.org/.../05/A=
+SCIC26_Abstract_Template.docx" target=3D"_blank">LaTeX</a>)</div></td></tr>=
+<tr><td align=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;=
+word-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahom=
+a,Geneva,Verdana,sans-serif;font-size:16px;line-height:1.5"><strong>- Regis=
+tration:</strong>=C2=A0<a href=3D"https://www.ascic.org/registration/" targ=
+et=3D"_blank">https://www.ascic.org/registration/</a></div></td></tr><tr><t=
+d align=3D"left" style=3D"border-collapse:collapse;padding:10px 25px;word-b=
+reak:break-word"><div style=3D"font-family:&quot;Segoe UI&quot;,Tahoma,Gene=
+va,Verdana,sans-serif;font-size:16px;line-height:1.5"><strong>- Join Africa=
+n Smart Cities &amp; Innovation Congress today:</strong>=C2=A0<a href=3D"ht=
+tps://www.ascic.org/" target=3D"_blank">https://www.ascic.org/</a></div></t=
+d></tr><tr><td align=3D"left" style=3D"border-collapse:collapse;padding:10p=
+x 25px;word-break:break-word"><div style=3D"font-family:&quot;Segoe UI&quot=
+;,Tahoma,Geneva,Verdana,sans-serif;font-size:16px;font-weight:bold;line-hei=
+ght:1.5">CONTACT US:<br>Conference Chair: AHMED BENDAHMANE<br>Website:=C2=
+=A0<a href=3D"https://www.ascic.org/" target=3D"_blank">https://www.ascic.o=
+rg</a><br>Email:=C2=A0<a href=3D"mailto:abendahman@uae.ac.ma" target=3D"_bl=
+ank">abendahman@uae.ac.ma</a><br>Tel:=C2=A0<a href=3D"tel:+212669447481" ta=
+rget=3D"_blank">+212669447481</a></div></td></tr></tbody></table></div></td=
+></tr></tbody></table></div></div>
+
+--0000000000007637f706550341ca--

@@ -1,0 +1,248 @@
+Return-Path: <010f01a13de81711-f0da71be-7ed1-42fd-bd65-a10d65ad976f-000000@hello.xcytalentglobal.asia>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id 16y+I3Vd0GpgxQAA0JsgaQ:P1
+	(envelope-from <010f01a13de81711-f0da71be-7ed1-42fd-bd65-a10d65ad976f-000000@hello.xcytalentglobal.asia>)
+	for <lorenz>; Thu, 15 Oct 2026 06:58:29 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id 16y+I3Vd0GpgxQAA0JsgaQ
+	(envelope-from <010f01a13de81711-f0da71be-7ed1-42fd-bd65-a10d65ad976f-000000@hello.xcytalentglobal.asia>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Thu, 15 Oct 2026 06:58:29 +0200
+Received: from e226-5.smtp-out.us-east-2.amazonses.com ([23.251.226.5]:49621)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <010f01a13de81711-f0da71be-7ed1-42fd-bd65-a10d65ad976f-000000@hello.xcytalentglobal.asia>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1xHDXt-00000001hAr-212O
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 15 Oct 2026 06:58:29 +0200
+X-Notes-Item: [BBBBBBBB]   RCPT_COUNT_ONE  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_DOM_EQ_FROM_DOM  TO_DN_NONE  RWL_MAILSPIKE_VERYGOOD  MIME_HTML_ONLY  R_SPF_ALLOW  ONCE_RECEIVED  REDIRECTOR_URL  ASN  MPI_PROFESSOR_BODY  RCVD_COUNT_ONE  MISSING_XM_UA  NEURAL_SPAM  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  RCVD_TLS_ALL  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  INTRODUCTION  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  DMARC_POLICY_ALLOW  GREYLIST  FORGED_SENDER  ARC_NA  MPI_REPLY_REPLY  MIME_TRACE  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM                                    
+    [X] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H4 DKIM_VALID_AU DKIM_VALID DKIM_SIGNED FROM_FMBLA_NEWDOM28 RCVD_IN_MSPIKE_WL BAYES_00 NUMERIC_HTTP_ADDR MIME_HTML_ONLY HTML_MESSAGE URI_DQ_UNSUB ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=mxy6ct3qcmohlwqjcmseueeez6gtlbt3; d=xcytalentglobal.asia;
+	t=1792039983;
+	h=From:Reply-To:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=bYq+HL7n2pGO7Xomv8oV+vmXwylPEU5ehfvoVoR1gHc=;
+	b=HQaKndqZIAR9ZrztaP7dvQ+t/sGAOn8SL43KKwKZUYBluzjTOu1mszMm5ZPszhTv
+	rK064G4Wr0xyUhheLJJEMNRHSBlcOM2/YO9AEQJ0CNae9YmqG3HN0thUjYogv2ynB9k
+	7tlEY1VJqx9GakDfUmhe93CWkqSyOmLq3IvxBWV8pNIQ5MyoB7p7V7rka9Oh4P4ORQ7
+	TRwO+E+2obPDygfkUkPOsIwyl1H8ZoiqW/0u+SggnYnzh1BxYqzpJNhVyA3yKEgYZhK
+	k51QlceZtUEuOVoe9BnRAoYAII0c0kKIuAjNFxCO+k4Rk7+n6Ahwcohu23grP6enKzC
+	sOfhG9qJzQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1792039983;
+	h=From:Reply-To:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=bYq+HL7n2pGO7Xomv8oV+vmXwylPEU5ehfvoVoR1gHc=;
+	b=RchmBpng3+zz5iowc+3suCaILQB/ROWh4peuuEmJaOdBDXbVVLEs9G657USknZ5o
+	3wFMf3Ncs9Pu3YrQnzGf9TZAxWzhvLMjHi8FxzHRzc3PiBMoBe8I0wvYGrKgb92X3cU
+	Ok/ArJy1iyS29vo+lM0kTMTuK/BDejVqY1bdiJUI=
+From: xcytalentglobal <hello@xcytalentglobal.asia>
+Reply-To: reply@xcytalentglobal.asia
+To: lorenz@mpi-inf.mpg.de
+Subject: An open door to funded Computer Science, Artificial Intelligence;
+ Computer Science, Software Engineering; Computer Science, Theory & Methods
+ research
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010f01a13de81711-f0da71be-7ed1-42fd-bd65-a10d65ad976f-000000@us-east-2.amazonses.com>
+Date: Thu, 15 Oct 2026 04:53:02 +0000
+Feedback-ID: ::1.us-east-2.BcL4yvjO0Z84+wA0eTfIZ1uLDZslqf34lPGvGhUx7gY=:AmazonSES
+X-SES-Outgoing: 2026.10.15-23.251.226.5
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 8.2 (++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_DOM_EQ_FROM_DOM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ONCE_RECEIVED(0.20)
+ Symbol: REDIRECTOR_URL(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MPI_PROFESSOR_BODY(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00)
+ Symbol: INTRODUCTION(2.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: ARC_NA(0.00)
+ Symbol: MPI_REPLY_REPLY(3.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(1.58)
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [hello@xcytalentglobal.asia, 010f01a13de81711-f0da71be-7ed1-42fd-bd65-a10d65ad976f-000000@hello.xcytalentglobal.asia]
+ X-Symbol: REPLYTO_DOM_EQ_FROM_DOM(0.00); Reply-To domain matches the From domain
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20); From address is listed in Mailspike RWL - very good reputation [23.251.226.5:from]
+ X-Symbol: MIME_HTML_ONLY(0.20); Message has only an HTML part
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:23.251.224.0/19:c]
+ X-Symbol: ONCE_RECEIVED(0.20); One received header in a message
+ X-Symbol: REDIRECTOR_URL(0.00); The presence of a redirector in the mail [awstrack.me]
+ X-Symbol: ASN(0.00) [asn:16509, ipnet:23.251.226.0/24, country:US]
+ X-Symbol: MPI_PROFESSOR_BODY(0.00); body contains "Professor"
+ X-Symbol: RCVD_COUNT_ONE(0.00); Message has one Received header [1]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [1.000]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [xcytalentglobal.asia:+, amazonses.com:+]
+ X-Symbol: RCVD_TLS_ALL(0.00); All hops used encrypted transports
+ X-Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00); Message contains redirector, anonymous or IPFS gateway URL and is marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: INTRODUCTION(2.00); Sender introduces themselves
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [xcytalentglobal.asia:s=mxy6ct3qcmohlwqjcmseueeez6gtlbt3, amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz]
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [xcytalentglobal.asia, none]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [hello@xcytalentglobal.asia, 010f01a13de81711-f0da71be-7ed1-42fd-bd65-a10d65ad976f-000000@hello.xcytalentglobal.asia]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MPI_REPLY_REPLY(3.00); Reply-To local part is reply
+ X-Symbol: MIME_TRACE(0.00) [0:~]
+ X-Symbol: DWL_DNSWL_NONE(0.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, no trust [amazonses.com:dkim]
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [23.251.226.5:from]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [reply@xcytalentglobal.asia]
+ X-Symbol: BAYES_SPAM(1.58); Message probably spam, probability:  [86.40%]
+ Message-ID: 010f01a13de81711-f0da71be-7ed1-42fd-bd65-a10d65ad976f-000000@us-east-2.amazonses.com
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: ++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [23.251.226.5 listed in list.dnswl.org]
+ * -0.0 RCVD_IN_MSPIKE_H4 RBL: Very Good reputation (+4)
+ *      [23.251.226.5 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ *  1.0 FROM_FMBLA_NEWDOM28 From domain was registered in last 14-28 days
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.2 NUMERIC_HTTP_ADDR URI: Uses a numeric IP address in URL
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.0 URI_DQ_UNSUB IP-address unsubscribe URI
+ -------------------------------------------------------------------------------
+ * 01.3 Total Score
+X-Spam-MPI-Level: [BBBBBBBB]   RCPT_COUNT_ONE  FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_DOM_EQ_FROM_DOM  TO_DN_NONE  RWL_MAILSPIKE_VERYGOOD  MIME_HTML_ONLY  R_SPF_ALLOW  ONCE_RECEIVED  REDIRECTOR_URL  ASN  MPI_PROFESSOR_BODY  RCVD_COUNT_ONE  MISSING_XM_UA  NEURAL_SPAM  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  RCVD_TLS_ALL  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  INTRODUCTION  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  DMARC_POLICY_ALLOW  GREYLIST  FORGED_SENDER  ARC_NA  MPI_REPLY_REPLY  MIME_TRACE  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM                                    
+    [X] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H4 DKIM_VALID_AU DKIM_VALID DKIM_SIGNED FROM_FMBLA_NEWDOM28 RCVD_IN_MSPIKE_WL BAYES_00 NUMERIC_HTTP_ADDR MIME_HTML_ONLY HTML_MESSAGE URI_DQ_UNSUB 
+X-MPI-Decontamination: 7107E2389F927957206E4BFDAADCCF91C62A53D5
+X-TUID: aQA2l7AcHwF5
+
+<!DOCTYPE html>
+<html lang=3D"en">
+<head>
+<meta charset=3D"UTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0">
+<title>An open door to funded Computer Science, Artificial Intelligence; Co=
+mputer Science, Software Engineering; Computer Science, Theory &amp; Method=
+s research</title>
+<style>
+  p { margin: 0 0 14px 0; }
+  ul { margin: 0 0 14px 0; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body style=3D"margin:0; padding:0; background-color:#f4f5f7;">
+<!-- SUBJECT: An open door to funded Computer Science, Artificial Intellige=
+nce; Computer Science, Software Engineering; Computer Science, Theory &amp;=
+ Methods research -->
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"background-color:#f4f5f7; padding:24px 12px;">
+  <tr>
+    <td align=3D"center">
+      <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"width:100%; max-width:600px; background:#ffffff; border:=
+1px solid #e5e7eb; border-radius:8px; overflow:hidden; font-family:Arial, H=
+elvetica, sans-serif;">
+        <tr>
+          <td style=3D"background:#1f3a5f; padding:18px 28px;">
+            <div style=3D"color:#ffffff; font-size:18px; font-weight:bold;"=
+>XCY-Talent</div>
+            <div style=3D"color:#c9d6e8; font-size:12px; margin-top:2px;">I=
+nternational Research Cooperation<div data-unsubscribe=3D"1" style=3D"margi=
+n-top:28px;padding-top:14px;border-top:1px dashed #ddd5c6;font-size:11px;li=
+ne-height:1.7;color:#8a8177;font-family:Georgia,serif">=E5=A6=82=E6=9E=9C=
+=E6=82=A8=E4=B8=8D=E6=83=B3=E5=86=8D=E6=94=B6=E5=88=B0=E6=AD=A4=E7=B1=BB=E9=
+=82=AE=E4=BB=B6=EF=BC=8C=E5=8F=AF<a href=3D"http://ff00g2gi.r.us-east-2.aws=
+track.me/L0/http:%2F%2F10.223.85.197:80%2Ffunctions%2Fv1%2Funsubscribe%3Fo=
+=3Da4df6271-9da2-43c2-a096-2e7a43e0ca68%26e=3Dlorenz%2540mpi-inf.mpg.de%26t=
+=3D2d8be90adaa694fcd917c6d40de48fe4/1/010f01a13de81711-f0da71be-7ed1-42fd-b=
+d65-a10d65ad976f-000000/bEaMf3XpKiUWRCLpxZy8aRM-cDU=3D258" data-unsubscribe=
+=3D"1" style=3D"color:#8a8177;text-decoration:underline">=E7=82=B9=E6=AD=A4=
+=E9=80=80=E8=AE=A2</a>=E3=80=82<div style=3D"margin-top:6px">=E6=88=96=E5=
+=8F=91=E9=82=AE=E4=BB=B6=E5=88=B0 <a href=3D"mailto:unsubscribe@xcytalentgl=
+obal.com" style=3D"color:#8a8177;text-decoration:underline">unsubscribe@xcy=
+talentglobal.com</a> =E7=94=B3=E8=AF=B7=E9=80=80=E8=AE=A2=EF=BC=88=E5=9B=9E=
+=E4=BF=A1=E5=8D=B3=E7=94=9F=E6=95=88=EF=BC=8C=E6=97=A0=E9=9C=80=E6=89=93=E5=
+=BC=80=E9=93=BE=E6=8E=A5=EF=BC=89=E3=80=82</div></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"padding:28px; color:#1f2937; font-size:15px; line-he=
+ight:1.7;"><p>Dear Professor Leutgeb, Lorenz,</p>
+<p>I hope this note finds you well.</p>
+<p>My name is Charles from XCY-Talent, where we help international research=
+ers connect with funded collaboration opportunities in China.</p>
+<p>I have been following your work in Computer Science, Artificial Intellig=
+ence; Computer Science, Software Engineering; Computer Science, Theory &amp=
+; Methods, and it matches the priorities of Chinese research teams and indu=
+strial partners seeking international collaboration.</p>
+<p>I would like to open a door for you to China's National Talent Program, =
+a national initiative that offers leading scholars significant funding and =
+institutional support.</p>
+<p>Highlights include:</p>
+<ul><li>Attractive compensation and benefits</li>
+<li>Substantial research funding and resources for your projects and team</=
+li>
+<li>Three-year appointments with flexible and remote collaboration options<=
+/li>
+</ul>
+<p>If you would like to learn more, I can send a concise overview and sched=
+ule a quick online chat at a time that works for you - including our Beijin=
+g hours of 9:30-17:00.</p>
+<p>I hope you will take a look, and I am happy to answer any questions.</p>
+<p>If you are interested, you are also welcome to contact me directly at ch=
+arles@njxcy.com.cn.</p>
+
+<p>With best regards,<br>Charles<br>XCY-Talent</p>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"padding:16px 28px; border-top:1px solid #eef0f3; col=
+or:#9aa3af; font-size:12px;">
+            XCY-Talent &middot; International Research Cooperation
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<img alt=3D"" src=3D"https://ff00g2gi.r.us-east-2.awstrack.me/I0/010f01a13d=
+e81711-f0da71be-7ed1-42fd-bd65-a10d65ad976f-000000/ggnmJ4HybVhiYUoOAe4yn7xB=
+S4s=3D258" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>

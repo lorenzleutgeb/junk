@@ -1,0 +1,523 @@
+Return-Path: <0100019720497e10-a6ef02e5-d10d-494b-9170-1dcf3ad0470b-000000@amazonses.com>
+Delivered-To: lorenz
+Received: from zak ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id wAdfOOVqOWgvDT0AQ6f/oA:P1
+	(envelope-from <0100019720497e10-a6ef02e5-d10d-494b-9170-1dcf3ad0470b-000000@amazonses.com>)
+	for <lorenz>; Fri, 30 May 2025 10:23:02 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id wAdfOOVqOWgvDT0AQ6f/oA
+	(envelope-from <0100019720497e10-a6ef02e5-d10d-494b-9170-1dcf3ad0470b-000000@amazonses.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Fri, 30 May 2025 10:23:01 +0200
+Received: from a43-96.smtp-out.amazonses.com ([54.240.43.96]:51967)
+	by juno.mpi-klsb.mpg.de (envelope-from <0100019720497e10-a6ef02e5-d10d-494b-9170-1dcf3ad0470b-000000@amazonses.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1uKv10-0000000ASeo-3TB0
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 30 May 2025 10:23:01 +0200
+X-Notes-Item: [/]   FROM_HAS_DN  FROM_NEQ_ENVFROM  MANY_INVISIBLE_PARTS  BAYES_SPAM  TO_DN_NONE  HAS_LIST_UNSUB  PRECEDENCE_BULK  DWL_DNSWL_NONE  NEURAL_HAM  MIME_HTML_ONLY  ONCE_RECEIVED  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  DKIM_TRACE  RCVD_TLS_ALL  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  DMARC_NA  ZERO_FONT  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  REPLYTO_EQ_FROM  
+    [X] RCVD_IN_DNSWL_NONE DKIM_VALID_EF DKIM_SIGNED DKIM_VALID BAYES_20 HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE MIME_HTML_ONLY ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1748593376;
+	h=Date:To:From:Reply-To:Subject:Message-ID:List-Unsubscribe-Post:List-Unsubscribe:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=0ClYk6ywJ6Vj25knb4ouer+ujsSIFjJM4jDqsx6PoJc=;
+	b=fAbyZW2K+K6K5sEOdAV+WfKs/jD34GIy3pEE3mX2AYbwwOSGpokdIjaS5QHWDyGP
+	W6ZwI2O24iM+kjvgJFVT4xmyos5V12CtGDZMSI/Flo0HYXtLG8e7BmNQDWv49Gw/LuH
+	yIRK6qUGPyh+v8z2TaL+2RkVD3C0naMkDgoGcZrA=
+Date: Fri, 30 May 2025 08:22:56 +0000
+To: lorenz@mpi-inf.mpg.de
+From: UPV Prime Time <upv@gruponexora.com>
+Reply-To: UPV Prime Time <upv@gruponexora.com>
+Subject: Research on Research Survey
+Message-ID: <0100019720497e10-a6ef02e5-d10d-494b-9170-1dcf3ad0470b-000000@email.amazonses.com>
+X-Mailer: Sendy (https://sendy.co)
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://devsender.nexora.es/unsubscribe/892nDz8hyoQdrJhwIRndAPyjKfLN7892892OPpb3PZ892WiLhIA/UAWRLkeV1CY7MJmNYi892QfA/yVx0tCvZ8920IEjUjmsJHCkA>
+Precedence: Bulk
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Feedback-ID: ::1.us-east-1.TyiuRaWFkvW8IP4z3JgODpVCpUGj9erxxka/MKyRSMI=:AmazonSES
+X-SES-Outgoing: 2025.05.30-54.240.43.96
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 0.5 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: MANY_INVISIBLE_PARTS(0.10)
+ Symbol: BAYES_SPAM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PRECEDENCE_BULK(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: ONCE_RECEIVED(0.20)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: ASN(0.00)
+ Symbol: RCVD_COUNT_ONE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: DMARC_NA(0.00)
+ Symbol: ZERO_FONT(0.10)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: REPLYTO_EQ_FROM(0.00)
+ Message-ID: 0100019720497e10-a6ef02e5-d10d-494b-9170-1dcf3ad0470b-000000@email.amazonses.com
+X-RSPAMD-Bar: /
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [54.240.43.96 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.0 BAYES_20 BODY: Bayes spam probability is 5 to 20%
+ *      [score: 0.0580]
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ -------------------------------------------------------------------------------
+ * 01.0 Total Score
+X-Spam-MPI-Level: [/]   FROM_HAS_DN  FROM_NEQ_ENVFROM  MANY_INVISIBLE_PARTS  BAYES_SPAM  TO_DN_NONE  HAS_LIST_UNSUB  PRECEDENCE_BULK  DWL_DNSWL_NONE  NEURAL_HAM  MIME_HTML_ONLY  ONCE_RECEIVED  R_SPF_ALLOW  ASN  RCVD_COUNT_ONE  DKIM_TRACE  RCVD_TLS_ALL  TO_MATCH_ENVRCPT_ALL  R_DKIM_ALLOW  DMARC_NA  ZERO_FONT  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  REPLYTO_EQ_FROM  
+    [X] RCVD_IN_DNSWL_NONE DKIM_VALID_EF DKIM_SIGNED DKIM_VALID BAYES_20 HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE MIME_HTML_ONLY 
+X-MPI-Decontamination: 29141FF2C1C6F20FD2F11F671AAF4EFC407B68CA
+X-TUID: Z2lsmIDUZyp2
+
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:v="urn:schemas-microsoft-com:vml">
+<head><meta charset="utf-8"><!-- utf-8 works for most cases --><meta name="viewport" content="width=device-width"><!-- Forcing initial-scale shouldn't be necessary --><meta http-equiv="X-UA-Compatible" content="IE=edge"><!-- Use the latest (edge) version of IE rendering engine --><meta name="x-apple-disable-message-reformatting"><!-- Disable auto-scale in iOS 10 Mail entirely -->
+	<title>Research on Research Survey</title>
+	<!-- The title tag shows in email notifications, like Android 4.4. --><!-- Web Font / @font-face : BEGIN --><!-- NOTE: If web fonts are not required, lines 10 - 27 can be safely removed. --><!-- Desktop Outlook chokes on web font references and defaults to Times New Roman, so we force a safe fallback font. --><!--[if mso]>
+
+        <style>
+
+            * {
+
+                font-family: sans-serif !important;
+
+            }
+
+        </style>
+
+    <![endif]--><!-- All other clients get the webfont reference; some will render the font and others will silently fail to the fallbacks. More on that here: http://stylecampaign.com/blog/2015/02/webfont-support-in-email/ --><!--[if !mso]><!-- insert web font reference, eg: <link href='https://fonts.googleapis.com/css?family=Roboto:400,700' rel='stylesheet' type='text/css'> --><!--<![endif]--><!-- Web Font / @font-face : END --><!-- CSS Reset : BEGIN -->
+	<style type="text/css">/* What it does: Remove spaces around the email design added by some email clients. */
+
+        /* Beware: It can remove the padding / margin and add a background color to the compose a reply window. */
+
+        html,
+
+        body {
+
+            margin: 0 auto !important;
+
+            padding: 0 !important;
+
+            height: 100% !important;
+
+            width: 100% !important;
+
+        }
+
+
+
+        /* What it does: Stops email clients resizing small text. */
+
+        * {
+
+            -ms-text-size-adjust: 100%;
+
+            -webkit-text-size-adjust: 100%;
+
+        }
+
+
+
+        /* What it does: Centers email on Android 4.4 */
+
+        div[style*="margin: 16px 0"] {
+
+            margin: 0 !important;
+
+        }
+
+
+
+        /* What it does: Stops Outlook from adding extra spacing to tables. */
+
+        table,
+
+        td {
+
+            mso-table-lspace: 0pt !important;
+
+            mso-table-rspace: 0pt !important;
+
+        }
+
+
+
+        /* What it does: Fixes webkit padding issue. Fix for Yahoo mail table alignment bug. Applies table-layout to the first 2 tables then removes for anything nested deeper. */
+
+        table {
+
+            border-spacing: 0 !important;
+
+            border-collapse: collapse !important;
+
+            table-layout: fixed !important;
+
+            margin: 0 auto !important;
+
+        }
+
+        table table table {
+
+            table-layout: auto;
+
+        }
+
+
+
+        /* What it does: Uses a better rendering method when resizing images in IE. */
+
+        img {
+
+            -ms-interpolation-mode:bicubic;
+
+        }
+
+
+
+        /* What it does: A work-around for email clients meddling in triggered links. */
+
+        *[x-apple-data-detectors],  /* iOS */
+
+        .x-gmail-data-detectors,    /* Gmail */
+
+        .x-gmail-data-detectors *,
+
+        .aBn {
+
+            border-bottom: 0 !important;
+
+            cursor: default !important;
+
+            color: inherit !important;
+
+            text-decoration: none !important;
+
+            font-size: inherit !important;
+
+            font-family: inherit !important;
+
+            font-weight: inherit !important;
+
+            line-height: inherit !important;
+
+        }
+
+
+
+        /* What it does: Prevents Gmail from displaying an download button on large, non-linked images. */
+
+        .a6S {
+
+            display: none !important;
+
+            opacity: 0.01 !important;
+
+        }
+
+        /* If the above doesn't work, add a .g-img class to any image in question. */
+
+        img.g-img + div {
+
+            display: none !important;
+
+        }
+
+
+
+        /* What it does: Prevents underlining the button text in Windows 10 */
+
+        .button-link {
+
+            text-decoration: none !important;
+
+        }
+
+
+
+        /* What it does: Removes right gutter in Gmail iOS app: https://github.com/TedGoas/Cerberus/issues/89  */
+
+        /* Create one of these media queries for each additional viewport size you'd like to fix */
+
+        /* Thanks to Eric Lepetit @ericlepetitsf) for help troubleshooting */
+
+        @media only screen and (min-device-width: 375px) and (max-device-width: 413px) { /* iPhone 6 and 6+ */
+
+            .email-container {
+
+                min-width: 375px !important;
+
+            }
+
+        }
+	</style>
+	<!-- CSS Reset : END --><!-- Progressive Enhancements : BEGIN -->
+	<style type="text/css">/* What it does: Hover styles for buttons */
+
+    .button-td,
+
+    .button-a {
+
+        transition: all 100ms ease-in;
+
+    }
+
+    .button-td:hover,
+
+    .button-a:hover {
+        text-decoration:none;        
+    }
+
+
+
+    /* Media Queries */
+
+    @media screen and (max-width: 480px) {
+
+
+
+        /* What it does: Forces elements to resize to the full width of their container. Useful for resizing images beyond their max-width. */
+
+        .fluid {
+
+            width: 100% !important;
+
+            max-width: 100% !important;
+
+            height: auto !important;
+
+            margin-left: auto !important;
+
+            margin-right: auto !important;
+
+        }
+
+
+
+        /* What it does: Forces table cells into full-width rows. */
+
+        .stack-column,
+
+        .stack-column-center {
+
+            display: block !important;
+
+            width: 100% !important;
+
+            max-width: 100% !important;
+
+            direction: ltr !important;
+
+        }
+
+        /* And center justify these ones. */
+
+        .stack-column-center {
+
+            text-align: center !important;
+
+        }
+
+
+
+        /* What it does: Generic utility class for centering. Useful for images, buttons, and nested tables. */
+
+        .center-on-narrow {
+
+            text-align: center !important;
+
+            display: block !important;
+
+            margin-left: auto !important;
+
+            margin-right: auto !important;
+
+            float: none !important;
+
+        }
+
+        table.center-on-narrow {
+
+            display: inline-block !important;
+
+        }
+
+
+
+        /* What it does: Adjust typography on small screens to improve readability */
+
+        .email-container p {
+
+            /* font-size: 16px !important; */
+
+        }
+
+    }
+	</style>
+	<!-- Progressive Enhancements : END --><!-- What it does: Makes background images in 72ppi Outlook render at correct size. --><!--[if gte mso 9]>
+
+    <xml>
+
+        <o:OfficeDocumentSettings>
+
+            <o:AllowPNG/>
+
+            <o:PixelsPerInch>96</o:PixelsPerInch>
+
+        </o:OfficeDocumentSettings>
+
+    </xml>
+
+    <![endif]-->
+</head>
+<body bgcolor="#FFFFFF" style="margin: 0; padding-top: 40px !important; mso-line-height-rule: exactly;" width="100%">
+<center style="width: 100%; background: #FFF; text-align: left;"><!-- Visually Hidden Preheader Text : BEGIN -->
+<div style="display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: sans-serif;">&nbsp;</div>
+<!-- Visually Hidden Preheader Text : END --><!--
+
+            Set the email width. Defined in two places:
+
+            1. max-width for all clients except Desktop Windows Outlook, allowing the email to squish on narrow but never go wider than 680px.
+
+            2. MSO tags for Desktop Windows Outlook enforce a 680px width.
+
+            Note: The Fluid and Responsive templates have a different width (600px). The hybrid grid is more "fragile", and I've found that 680px is a good width. Change with caution.
+
+        -->
+
+<div class="email-container" style="max-width: 680px; margin: auto;"><!--[if mso]>
+
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="680" align="center">
+
+            <tr>
+
+            <td>
+
+            <![endif]--><!-- Email Header : BEGIN -->
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="max-width: 680px;" width="100%">
+	<tbody>
+		<tr>
+			<td bgcolor="#ffffff">
+			<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+				<tbody>
+					<tr>
+						<td style="padding: 10px 20px 0px; text-align: left; font-family: sans-serif; font-size: 15px; line-height: 140%; color: #555555;"><img alt="“logo_UPV”;" src="https://turespuestavale.com/wp-content/uploads/2025/04/marca_UPV_principal_color150.png" style="width:auto;height:80px" /></td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<!-- Email Header : END --><!-- Email Body : BEGIN -->
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="email-container" role="presentation" style="max-width: 680px;" width="100%"><!-- 1 Column Text : BEGIN -->
+	<tbody>
+		<tr>
+			<td bgcolor="#ffffff">
+			<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+				<tbody>
+					<tr>
+						<td style="padding: 20px 40px; font-family: sans-serif; font-size: 15px; line-height: 140%; color: #5B6770;">
+						<p style="text-align: justify;">Hello!</p>
+
+						<p style="text-align: justify;">We are the research team behind the <a href="https://devsender.nexora.es/l/2K763jES7mkJucYjsTisqKZA/763cFYRFrXKf763SEd95XGSKTQ/yVx0tCvZ8920IEjUjmsJHCkA" target="_blank"><strong>Prime Time</strong></a> project, coordinated by the <strong>Polytechnic University of Valencia</strong>, and funded by the Spanish Ministry of Science, Innovation, and Universities.</p>
+
+						<p style="text-align: justify;">You have received this email because, according to the ORCID database, you have published an academic publication in the last 5 years.</p>
+
+						<p style="text-align: justify;">Your experience as a researcher would be very helpful&nbsp;in addressing the project&#39;s objectives. Through a survey, we would like to learn about researchers&#39; <strong>search habits</strong> when <strong>collecting scientific information</strong>.</p>
+
+						<p style="text-align: justify;">If you wish,<strong> we&nbsp;will send you the results</strong> once we complete the study. At the end of the survey, we will tell you how to do it.</p>
+
+						<p style="text-align: justify;">Completing the survey will take approximately 12&nbsp;minutes. We thank you in advance for your valuable contribution.</p>
+
+						<p style="text-align: justify;">Would you like to help us?</p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+		<tr>
+			<td bgcolor="#ffffff">
+			<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+				<tbody>
+					<tr>
+						<td style="padding: 20px 20px 20px 20px; font-family: sans-serif; font-size: 15px; line-height: 140%; color: #5B6770;"><!-- Button : BEGIN -->
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin: auto;">
+							<tbody>
+								<tr>
+									<td class="button-td stack-column" style="text-align: center;"><a class="button-a" href="https://devsender.nexora.es/l/2K763jES7mkJucYjsTisqKZA/w6F2FwVqsjo9dK9CaATl8g/yVx0tCvZ8920IEjUjmsJHCkA" style="min-width: 150px; background: #59CBE8; border: 15px solid #59CBE8; font-family: sans-serif; font-size: 13px; line-height: 110%; text-align: center; text-decoration: none; display: block; border-radius: 3px; font-weight: bold;"><span class="button-link" style="color:#ffffff;">Go to the survey</span> </a></td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+		<tr>
+			<td bgcolor="#ffffff">
+			<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+				<tbody>
+					<tr>
+						<td style="padding: 20px 40px; font-family: sans-serif; font-size: 15px; line-height: 140%; color: #5B6770;">
+						<p style="margin: 15px 0px; display: block; text-align: center;"><!--EndFragment -->If you no longer wish to receive communications, <a href="https://devsender.nexora.es/unsubscribe/892nDz8hyoQdrJhwIRndAPyjKfLN7892892OPpb3PZ892WiLhIA/UAWRLkeV1CY7MJmNYi892QfA/yVx0tCvZ8920IEjUjmsJHCkA" >click here</a> to unsubscribe.</p>
+
+						<p style="margin: 15px 0px; display: block; text-align: justify;">&nbsp;</p>
+
+						<p style="text-align: center;"><a href="https://devsender.nexora.es/l/2K763jES7mkJucYjsTisqKZA/6kIyrQAQtaNVGloJAJ9ROA/yVx0tCvZ8920IEjUjmsJHCkA" target="_blank">Web version</a></p>
+
+						<p style="margin: 15px 0 15px 0; text-align:justify; display: block;"><!--EndFragment --></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+		<tr>
+			<td aria-hidden="true" height="40" style="font-size: 0; line-height: 0;">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+<!-- Email Footer : END --><!--[if mso]>
+
+            </td>
+
+            </tr>
+
+            </table>
+
+            <![endif]--></div>
+</center>
+</body>
+</html>
+<img src="https://devsender.nexora.es/t/yVx0tCvZ8920IEjUjmsJHCkA/2K763jES7mkJucYjsTisqKZA" alt="" style="width:1px;height:1px;"/>

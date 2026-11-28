@@ -1,0 +1,164 @@
+Return-Path: <emily.ross@alphaprodution.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id 6Ln5CUqxc2qDUgEAvAYmHA
+	(envelope-from <emily.ross@alphaprodution.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Wed, 05 Aug 2026 23:55:22 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from PNYPR01CU001.outbound.protection.outlook.com (2a01:111:f403:c408::1)
+	by mizu1.migadu.com with ESMTPS id be3db163429f4229;
+	Wed, 05 Aug 2026 21:55:22 +0000
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1785966921;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=W7H0sm+42j1dhp9VCm3s17tu1BJoX/TkgBgEL7EoJ50=;
+	b=C5yA/wE2CLR8ZoiCugynexNBpocXL/66V92sjfvY2wB2Qy6BzZs73B1gEefMLhNaMfXOp7
+	o6X955XtyxTlOI4+bG6XTAv3rOux2zMMfSSMPEPAm72e/69z1I2aUnKEgdnGVEaEfxVkI/
+	aq9RX/FmAyrbjScTHCFsekWPcc9+MlLZuG6WRZO9XGZnZqR2Rgi7wxWMUDGntkD+/2oXJS
+	J5OvDlx0D50hZ/w2c4ipaeIzHRZ0EIPifo0RwM+RhViWo1v2kg1psKZVOhqFd3IzooyH5n
+	m9X6hGM9NwBNegtHhUazwuRkOcd9EublRJ24obUWIskX7NZK7uXkc8iwtfSWXw==
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=alphaprodution.com header.s=selector1 header.b=TLuxNJkE;
+	spf=pass (mx13.migadu.com: domain of emily.ross@alphaprodution.com designates 2a01:111:f403:c408::1 as permitted sender) smtp.mailfrom=emily.ross@alphaprodution.com;
+	dmarc=pass (policy=none) header.from=alphaprodution.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; s=key1; d=htlwienwest-alumni.at; t=1785966921; a=rsa-sha256;
+	cv=pass;
+	b=v4mnq4AH67WyIwixqNYJ5OjibLN0Q93lpdDvxUz/RECqa5ebjlWBnEvu9GX2799ud7H23c
+	DD1PeK5xi32t3IQhBV84uUMwcCWzlQOZlCDGBiuXw8qU3+J+DIFMN092Pft4f6dY1K+NHr
+	9VSvyhwUHZj1cWLLmCRxESpmY4skwMNhJJZiSBa4C+4Om5NyogrZbUKRNVQVSJl2wkqJW8
+	CS1GpEweXkbORqGABq3FgGxlFpqn32hJmwh9l79D2L2eqV8P83QF8LtJmotW3v2Xj23/+j
+	AHyE0mIKZxxUKk6TxYApshEITE1/DNLdNFsPjlgChhiws+RwBcsQ5PRjqS4lXw==
+X-Migadu-Queue-Id: be3db163429f4229
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+ARC-Authentication-Results: i=2;
+	mx13.migadu.com;
+	dkim=pass header.d=alphaprodution.com header.s=selector1 header.b=TLuxNJkE;
+	spf=pass (mx13.migadu.com: domain of emily.ross@alphaprodution.com designates 2a01:111:f403:c408::1 as permitted sender) smtp.mailfrom=emily.ross@alphaprodution.com;
+	dmarc=pass (policy=none) header.from=alphaprodution.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+X-Spam-Score: 1.10
+X-Migadu-Spam-Score: 1.10
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kjKwHJjsWqB9yM8obecWxv11vxPAY8miyzzf5AQs4j2zo3qWy9xKYmROAIgTMvi0xp0qsOBEPuBvndyYzjgvS4LtQnHmkwS4W+xyHEwh4uPqJy+4FYM6p33ojOxcPsssm0Q+5rEpIGrQHdaWThx3jZ2I/Q24ga6vm0PA6zwCRmRKt/7gdIFB6WI6CMx7NUULKB9J1KdrqFXMe3sOrjgNTUHXwTBELi1DgNNWDEHijhzmSdREewMi9Q2lyBv4qhjHNOoZiht/qtm11CDc7i7+I8uo4PLg10e92JG61V4A+kwSMoS9oPE5l7J5JpIGk4phcVIHIxGiWYH6y+iqNk7deA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=W7H0sm+42j1dhp9VCm3s17tu1BJoX/TkgBgEL7EoJ50=;
+ b=mw5sd/HaA7L7Bk6q408NobKMox//Sa1ZvIc4e6H49M8IjTtlPf1GnliB9MCYIW71xFx90kZ1x+Tvg4uUvbEGbLdi+SHSH+30T5qiTHJYvXPkRmCmq54zaTHJwcihEnTOoTX3kQtfnsbTeGkHqItj7QDUR5IRvjgGarjO/JrUv28JDGUmyTI5eZo896UP93MbvS0HlhI6lakNCECBX5TGxYk4pgpJ+tpwf8PZe820LEdFtBO2HJIGQAdXIo9Hs+zt2sZv2HXV14dJ63UrKVdKMIb91Uq1hvJlpABbITCe7vMa+o/+HMnW4Z5pPXgl4O/fXPfUkYUExLvnPm5KxaC8Ew==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=alphaprodution.com; dmarc=pass action=none
+ header.from=alphaprodution.com; dkim=pass header.d=alphaprodution.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alphaprodution.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=W7H0sm+42j1dhp9VCm3s17tu1BJoX/TkgBgEL7EoJ50=;
+ b=TLuxNJkEJSCp1eAGmhYLb9mIRYAHMbqFGsG9ytaU8edjNmaQ5NBXi5o26TY2pjX+XbCJkd6FLEsaHMEoW+u5oWcp8sgrYRhbPmmlN5J0758hjPPMU1HJv6aQZb5Z5H+KUd2wBglhzFnw3LD6Bn1+Qrd8xz+GbzMo2FMncjmhyLnACFwRyrjRgHMJHpvJmNg+9YVMrd2s6brxVo9qjmJcpkDdF/iPZNWWPSLUqD7obSkUS7OExRN4njHkZVySkHq/RsVWAwk3kxmrBbsNxaBbrUb+jLLhUYLjKJsxXcX63aOdEpeF9bkrASdMRl6f920OiCj6P17xcKWrZuXlHvaH/Q==
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=alphaprodution.com;
+Received: from PN3PPFB72D8382F.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c04:1::4a)
+ by PNXPR01MB7170.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:c5::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.292.19; Wed, 5 Aug
+ 2026 21:55:16 +0000
+Received: from PN3PPFB72D8382F.INDPRD01.PROD.OUTLOOK.COM
+ ([fe80::947a:7b7f:459d:7b52]) by PN3PPFB72D8382F.INDPRD01.PROD.OUTLOOK.COM
+ ([fe80::947a:7b7f:459d:7b52%6]) with mapi id 15.21.0292.018; Wed, 5 Aug 2026
+ 21:55:16 +0000
+Message-ID: <019fd3ec-60d1-7a37-9d7e-123f4f7d7b22@alphaprodution.com>
+From: Emily Ross <emily.ross@alphaprodution.com>
+To: kontakt@htlwienwest-alumni.at
+Subject: Your options are ready,
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 05 Aug 2026 21:55:11 +0000
+Content-Type: text/plain; charset=utf-8
+X-ClientProxiedBy: MN0P223CA0017.NAMP223.PROD.OUTLOOK.COM
+ (2603:10b6:208:52b::8) To PN3PPFB72D8382F.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c04:1::4a)
+Return-Path: emily.ross@alphaprodution.com
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PN3PPFB72D8382F:EE_|PNXPR01MB7170:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1225dfa4-55c9-4a9e-3476-08def33c3bfe
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|18002099003|56012099006|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	c+fDjK91B9Teuf+YgX24j0jpD4seGvRFsiTTdpF6IeqUAX4SHBqjaq5h/v+IbpbK65RSZV+0ROIH0j6oy5GZ36FxrHUGIEupKdtPzPuByubgC543lRRWOVJ3bRiGeK/d5M5BA1nez/YyU8f/mjQgh4kIlEjIJ+O1gV7RXo9USSv4t8FBRknwwFk+9voC5vSCRTlflWr+G0mmuXugKtpM+dwNnQXojxr4xwWZzjFAFD8vg88s2c85ba4cMmUpqOSDeWbFoZHJ6TAUjnJjupwToEqqK7evIKmZ36FCp6JB58ts0wowfUdle3xfKfB2SAhBdQdJOVR4l+6Qzurn2ZEfI6kOdT1GyNZt6pUkyWj+w+w4ZI81fDfTyyStIW1oHIhd3gHEp+GNZvsejvYwbVwrxFLoBoJqHfoLgBDM0EAeRZM1lmqPYXucbW2CStUBszRMFsoe6DpOFthCFA61ag9KE7/dAeWqJUG4c5W05BV2011be6rV5+7g4GRPckXsJ4qLNPa55aNEbk6BN56dtMvkCXMGjUIb//CHkg/d7LtECcGufcG0wZoTMGjhQgA6xlcGeoV4H/bNQXSFrB8TZNyDkQqfHdfaGEUk2Tf8noAW7s0eqcdvmapo2Lzrw93nH2l0jleT6L1UMf/QU360kN+erkiWrTexUr7MGIPGEVvQdik=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PN3PPFB72D8382F.INDPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(56012099006)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SFowQmlDM2VKbHFITEJhblI1eTY3Wnk4N0gxaDlCOFZmZDFDWjZabEZlbGo4?=
+ =?utf-8?B?OC9LZVlvdjFhRHhZM0VSM21kT05lUERqSXBuMHdQR0RLb0VTTDJnOEFZQURD?=
+ =?utf-8?B?aUJZbnJ2YlFxalhnTU9OS0xBNVU4TU9kTkxBTlRvRm1uQzF3ZXBZSnl6d1Nu?=
+ =?utf-8?B?UEVzb2RxOFhHL2tsZzRLUVBka1R1bWd1cE5ER21leUx3bllneFYyMGxod0I2?=
+ =?utf-8?B?VWZudnUrTG9KRE01d0VpekR3MFByQm9IVHhyMmJKTWNkZmpSRk02YVNpZ1ZN?=
+ =?utf-8?B?YklHc2NlNkZ3T0xwWHNTZlk2dk82TUtTSlNSbGNvcXhEbHFBZjVja01GTExS?=
+ =?utf-8?B?NnFNYTd5Wm45eElMSTVLOTBnNjdJeW9CdVBadStDWHV1UyswSmRKMWh6OGhK?=
+ =?utf-8?B?L2xZaEVydFZBbXJFdkRNOHRFNGI1aklPMzZwSk92WmRlYlRCT29ONUlydGNE?=
+ =?utf-8?B?QktXUis2QkZBWW12QW1HUmxFbWlGWW9FaUV3V2ROTERWL251OThqN2RiMU9t?=
+ =?utf-8?B?SUgxRkh4bTBuSHhBbFJ6WkdxRWxPMWdpNGJwQlM4WVA3ekVFdlFZMlJIclp2?=
+ =?utf-8?B?bzY4OW9mTllrNVNTQzgzZ1cwcFdhNXNXclVFeWE1SVVIeDdWbFJxMWJsWUsw?=
+ =?utf-8?B?RU0ySmRCdEJYQVJrMkl2QUd4dWdaSmQwNTJSdnQvVEloVE9YRkUrajRibFJO?=
+ =?utf-8?B?a3FzaDJwV1VCUzJRVHdKSUVwQms0Zm5od2cwOUt3WkRYN2ZTQmhNbzJXREd1?=
+ =?utf-8?B?UStYWUxFOURqYVUzNEhJam5tNkhETGlzT205blBBTTNBNU9ZMFBaUWNPS1Rl?=
+ =?utf-8?B?T0dQQ3E1eXJGQTRuT3dyQVVyWFFSTVpPNHR3RGJkbDB4VXlTaE9ITHN4ODBz?=
+ =?utf-8?B?NHFuUlliNC9xUk05M1ZmNnBUdFdDdUJtQnR1N05kazBSOVJLV2lPMnEzVE9V?=
+ =?utf-8?B?dTRoYWF2RGdvVWZWc3FWTXIyUkdhUjhEZTJLcUZRTVpmM2pERGJYYitQT3F3?=
+ =?utf-8?B?aFZnQ1p5RTlNOXBTNlo5OUp4b2dEb05yTTVvMThFcVVLUEZwa2NyUUhwQjZp?=
+ =?utf-8?B?RzA5N05mOGM1OVlmVnU2dStPeVZCeWFzYjdwc1E4ajlDaFVOSW1PTHlsN3dT?=
+ =?utf-8?B?SkoyaWZEUkhnTGxmU2xPbXE1VjR3SkFUSzdSRy93US9OYmJQTzJ4MVJVU1JK?=
+ =?utf-8?B?YzFIL1QvbHRianRPUjd6THRFbFFYT253dHZNNmY1a3lQL0hHVnd5SThKcVRW?=
+ =?utf-8?B?aWg5M0psQldlNlFjamNGY2pad3dJaGY1M3lUbDdTRDdDL2tsQUdCMkFCaXFN?=
+ =?utf-8?B?N1dONTY4RUo0WTZGVFJYOW9NYWhGRE50MGVBaTJrK0ovWGxpNG9MMmVZVkVn?=
+ =?utf-8?B?c2VMWjJDdzVaSWR6TVplWFI5OVhSc2RlZ2hMR0ZxTFRDR29uV1hyd0xzSUtk?=
+ =?utf-8?B?bG5ldnRmSkdiZ2IydFl4cWFQaVVhanN6Y2pFc1lya2xYTVlsREhKc0Y5TGlj?=
+ =?utf-8?B?VkR5ZGQ4UlBXMWxhRWVxSWJqYXdjZ29SYkszNFYyQjExdHNZcEp6NFVPWGh1?=
+ =?utf-8?B?TE12T0hINDZCVTQ3YUYyYUhmUjAxcC9ML3prbFp6NkZSRHRnY3JjUUpheEFF?=
+ =?utf-8?B?RkZBTHRZTHB3bkpYV2xCeTdjWkU0UmVMb0VwMnZXY1JGWVNQck9od2F0cTUw?=
+ =?utf-8?B?d3d0OFVndk0wWldmdElwL29SYWhvZVAzdEFlV2dkVmZpTE8xdE1CbWNnQ0o1?=
+ =?utf-8?B?QXVpN005ZW9ycVdrS0t0UTR4NzhNc011V2tDVEs3NnVuSitwZ3Y0QlNJMHE3?=
+ =?utf-8?B?eC9IbW9MdTkxTXVqaVNEYTZQcWVGb21PNUt0RDZVd200bEVWeXQ0d2tGTjZk?=
+ =?utf-8?B?MU9ZMCtKdm5lY0IzbFpYMEIvVTZEdnFVRDFlRnVJZEYySlVHV2hRSHk5RVZO?=
+ =?utf-8?B?K0JrTU1PVXhFUkhmekZkVEJBSmhIV3VhVmNKSExBSTkxeEhSZnpYRHpOTlE1?=
+ =?utf-8?B?bndlTzRRSkZ0bDFPVlJFZGg4a0Y4TDJCcUREdFhLSFJ0c1p5QXBsT1prMzdM?=
+ =?utf-8?B?bFBRWFVQdVRaVEt3SEIzQiswMHM2Ui9jWGc5MEVOYlJFbUJaaXJWMmV2cXBr?=
+ =?utf-8?B?L1BjTFdUQ05URDg3Z1F1dkdBN1hBQ3IvRElEaUJqajNpR2tTM2ZMQ092bU8x?=
+ =?utf-8?B?OHdWQXhGWmJpMUpITlBWZHVvTndqR24zRkNHbUhwMHRuU1RhUFVvOSs0UWpK?=
+ =?utf-8?B?VEtUNGNmOVNNdWhBMEp5R1ZYOHVENGlhbFc0dXNlMDJaT1B2MEkxYXptUFhm?=
+ =?utf-8?B?eDU3N05CT3pxMHVKOXZRUUxkNDBXTWR1Y3dmVm1EMjRuWW9QMUlCbXFSMG1v?=
+ =?utf-8?Q?wsC2y/Gj5ciNNprU=3D?=
+X-OriginatorOrg: alphaprodution.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1225dfa4-55c9-4a9e-3476-08def33c3bfe
+X-MS-Exchange-CrossTenant-AuthSource: PN3PPFB72D8382F.INDPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Aug 2026 21:55:16.6875
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 6bfc87fa-06c4-4139-978d-6372378d5489
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FQmcTmYA6g791WqZdVg2oSDysMYiB9IZ8G5cKJj01vMNEqSbpFjS7QbfxVsadNI+5ahb25S5Z2UmpHabdwOBre8dAH1zydDIU0MWkeLTaGY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PNXPR01MB7170
+X-TUID: n+3x3Y2fCieI
+
+Hi ,
+
+When the timing is right.
+
+A fixed rate SBA facility up to 5M is available for Absolventenverband Der =
+Htl Wien West at a monthly payment lower than most expect. Soft pull only t=
+o confirm. 48 hours to the number.
+
+The option exists. Reply when it makes sense.
+
+Thanks,
+Emily

@@ -1,0 +1,417 @@
+Return-Path: <types-announce-bounces@LISTS.SEAS.UPENN.EDU>
+Delivered-To: lorenz
+Received: from max.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id oB6zAWxTLmkB2TcAp5wMLw:P1
+	(envelope-from <types-announce-bounces@LISTS.SEAS.UPENN.EDU>)
+	for <lorenz>; Tue, 02 Dec 2025 03:48:12 +0100
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by max.mpi-klsb.mpg.de with LMTPS
+	id oB6zAWxTLmkB2TcAp5wMLw
+	(envelope-from <types-announce-bounces@LISTS.SEAS.UPENN.EDU>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Tue, 02 Dec 2025 03:48:12 +0100
+Received: from mx0b-00390e01.pphosted.com ([148.163.137.158]:27714)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <types-announce-bounces@LISTS.SEAS.UPENN.EDU>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.98.2) id 1vQGQy-00000000zLL-3zoj;
+	Tue, 02 Dec 2025 03:48:11 +0100
+Received: from pps.filterd (m0172793.ppops.net [127.0.0.1])
+	by mx0b-00390e01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5B20khxg002704;
+	Mon, 1 Dec 2025 21:35:56 -0500
+Received: from puma.seas.upenn.edu (puma.seas.upenn.edu [158.130.96.47])
+	by mx0b-00390e01.pphosted.com (PPS) with ESMTPS id 4aqw84uhue-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 01 Dec 2025 21:35:55 -0500 (EST)
+Received: from rhizome.seas.upenn.edu (rhizome.seas.upenn.edu [158.130.69.24])
+	by puma.seas.upenn.edu (Postfix) with ESMTPS id 341EB60611;
+	Mon,  1 Dec 2025 21:35:54 -0500 (EST)
+Received: from rhizome.seas.upenn.edu (localhost.upenn.edu [127.0.0.1])
+	by rhizome.seas.upenn.edu (Postfix) with ESMTP id C139CE1057;
+	Mon,  1 Dec 2025 21:35:53 -0500 (EST)
+X-Notes-Item: [BBBBBBBBB]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  BAYES_SPAM  TO_DN_NONE  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  MAILLIST  MID_RHS_MATCH_FROMTLD  REDIRECTOR_URL  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  REDIRECTOR_FALSE  RCVD_IN_DNSWL_LOW  FORGED_RECIPIENTS_MAILLIST  DKIM_TRACE  R_DKIM_REJECT  TAGGED_FROM  RCVD_TLS_LAST  MPI_PHISHING_VERCEL_APP  RCVD_IN_DNSWL_MED  DMARC_POLICY_SOFTFAIL  GREYLIST  ARC_NA  MIME_TRACE  FREEMAIL_FROM  FORGED_SENDER_MAILLIST  RCVD_IN_DNSWL_NONE  RCPT_COUNT_FIVE  RCVD_COUNT_SEVEN  
+    [HH] RCVD_IN_DNSWL_LOW RCVD_IN_MSPIKE_H5 DKIM_ADSP_CUSTOM_MED CUSTOM_MED DKIM_SIGNED DKIM_INVALID RCVD_IN_MSPIKE_WL BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS FREEMAIL_FROM HTML_MESSAGE FREEMAIL_FORGED_FROMDOMAIN MAILING_LIST_MULTI ;
+    name=$DNSBLSite
+X-Original-To: types-announce@lists.seas.upenn.edu
+Delivered-To: types-announce@lists.seas.upenn.edu
+Received: from mx0a-00390e01.pphosted.com (mx0a-00390e01.pphosted.com
+ [148.163.133.158])
+ by rhizome.seas.upenn.edu (Postfix) with ESMTPS id 77D7CE00EA
+ for <types-announce@lists.seas.upenn.edu>;
+ Mon,  1 Dec 2025 05:50:42 -0500 (EST)
+Received: from pps.filterd (m0492394.ppops.net [127.0.0.1])
+ by mx0a-00390e01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5B18nOwf018722
+ for <types-announce@lists.seas.upenn.edu>; Mon, 1 Dec 2025 05:50:41 -0500
+Received: from mail-io1-f41.google.com (mail-io1-f41.google.com
+ [209.85.166.41])
+ by mx0a-00390e01.pphosted.com (PPS) with ESMTPS id 4arpf5cfws-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+ for <types-announce@lists.seas.upenn.edu>;
+ Mon, 01 Dec 2025 05:50:41 -0500 (EST)
+Received: by mail-io1-f41.google.com with SMTP id
+ ca18e2360f4ac-9490a482b7bso167459939f.1
+ for <types-announce@lists.seas.upenn.edu>;
+ Mon, 01 Dec 2025 02:50:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1764586240; x=1765191040; darn=lists.seas.upenn.edu;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=wZ8J4jc/rUYTcgfori7lLEDvvsW1F5IGXpOGRDa0FyA=;
+ b=BsCjNM6scIsVZfD0tRnWf4ULyBENel/AGVmfXCvW8S4CsTEEwQ7XjCK2tqLGaDCzGt
+ mI+LR9zUHvu1SQVZ8GaDt/m78I/3taxuZJkTr2x7DV/AiJELNhIduKcF5HafIFqBHeNC
+ tCrjl888cS3Cjwd3kHfEArDeS5LN5tQqo4S7qFZI0SHyu0QJ4j1C/qivy2uuRgxZqCqv
+ LjLhmrhxVIKxl+0I410xgzy6jIOBcJ4KFOe3rtvWlzh3Kv8+qkq/MJH137HQAqp9QrdJ
+ t02bcJF7m5fOoF33z2peKXIYcJt90xwuNqeBHf1ATyk2nIKVuofOfMTS8gVtuTH1f1+l
+ sM1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1764586240; x=1765191040;
+ h=to:subject:message-id:date:from:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=wZ8J4jc/rUYTcgfori7lLEDvvsW1F5IGXpOGRDa0FyA=;
+ b=X9w3Iwf1h6r0+fUSLA3oTfab+3ZxJpzEYhWvNW5mieXlL95UjbCAhX+xJijsU8wNeJ
+ Yd6r+Wb9UMoeTQxf+N5vCxlgrBhA1K0/AjYO22sTK7AWgEjFCPBF4ks86wrMSJhAlQok
+ n8tTJu503OrQwDzUDbl1mJ83nNON9Nbrt5UvXO/PHuHUrhIJt7eYX2pcTHEpASF7Xptw
+ NWLnlflYqkS62EaZN7G4WZqr2dBRm2ipzCZ/efYv6urgSFK4t6+N5aBRZAcm7VtPtg/b
+ 5pDCpEnCdv3CGABpkXUBHhT9IRZyOSK5SEl4/fKlrZJqMJ8BKbxnz/u1GziassWlxvE7
+ 3Leg==
+X-Forwarded-Encrypted: i=1;
+ AJvYcCVnENTdoID3dX/Xy6kvOCHZCHGJio+W9E+R+bDyu5NURmrGVVjJ4+WOTpj6SfRKxSxLZm5AN6RJWpvBVeDNng==@lists.seas.upenn.edu
+X-Gm-Message-State: AOJu0YwGJ7KnhCtLgDhPvZrlYensPAQDzS/V3uPrt/rV8wU/4rggmLsq
+ hWmgsFcHhlZ8cPB7cJ8gkny1BrOERjCKZpsYheaz1MnbA8j4AL8vJRjUmd5hzkJ4mR/Iqtfjir5
+ dCcR9V4ruuohU3rdHefU1wHVpwPv2aHPiNYjf
+X-Gm-Gg: ASbGncv+h+lBQGcDWPGDc3z/dybDddVxpUVH5KVRFl0Z2HJqdCJULL2iOBNs4QEwQTT
+ 93bT/kqPlu3eeTXKI6uyTRsRmjwbPxUUzRcYBjlbMmteGBh0SyRUypeNpdUgbRz13IgXEGGpiyb
+ y9bf1pO1v98Ca+1rZ1VvCoIbrYCHtiAgupTpFe87MwwA6At/4HrCSGyTQ7MurP/HK6YI7yzGgbZ
+ emUhGsDUT+Y7JQm1BnQoZEnjly8HRFiAWjZvKAkz5n3wRT8IWCkwaE/iaVuT+ivUqP9ECeGY4Vw
+ vK+kaQ==
+X-Google-Smtp-Source: AGHT+IGNxL00kdp888iGb79oo70t3tBPeRGScFfKsEySLtxucAJyHPMZccp4VPevLItlCkCD7cdRKfHFochA6OZeo20=
+X-Received: by 2002:a02:ccca:0:b0:5b7:d710:661c with SMTP id
+ 8926c6da1cb9f-5b9997aaddbmr16587044173.23.1764586239994; Mon, 01 Dec 2025
+ 02:50:39 -0800 (PST)
+From: Shibashis Guha <shibashis.guha@gmail.com>
+Date: Mon, 1 Dec 2025 16:20:28 +0530
+X-Gm-Features: AWmQ_blWWpwq-ly1grT1wj--EcZH60NBubyfA2Jd0hR06iOO4hw2pU9hKqTEppw
+Message-ID: <CAKJ22NgybAUxwiSBUaF14q5jXkdoANW8USxN_ALLp0dPNDTZ4A@mail.gmail.com>
+To: highlights_community@diff.u-bordeaux.fr,
+        types-announce@lists.seas.upenn.edu, concurrency@listserver.tue.nl,
+        math.logic@mailman.rrz.uni-hamburg.de, fmindia@cmi.ac.in,
+        dmanet@zpr.uni-koeln.de
+MIME-Version: 1.0
+X-Language-Detected: English
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1121,Hydra:6.1.9,FMLib:17.12.100.49
+ definitions=2025-11-28_08,2025-11-27_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 lowpriorityscore=0 clxscore=98 bulkscore=0 impostorscore=0
+ malwarescore=0 suspectscore=0 phishscore=0 spamscore=0 priorityscore=335
+ unknownsenderscore=20 classifier=typeunknown authscore=0 authtc= authcc=
+ route=inbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2510240000
+ definitions=main-2511300111 domainage_hfrom=11068
+X-Mailman-Approved-At: Mon, 01 Dec 2025 21:35:51 -0500
+Subject: [TYPES/announce] Call for Participation: FSTTCS 2025 (Dec 17-19, Goa,
+ India) and co-located workshops
+X-BeenThere: types-announce@LISTS.SEAS.UPENN.EDU
+X-Mailman-Version: 2.1.30
+Precedence: list
+List-Id: Announcements of interest to the TYPES community
+ <types-announce.LISTS.SEAS.UPENN.EDU>
+List-Unsubscribe: <https://LISTS.SEAS.UPENN.EDU/mailman/options/types-announce>, 
+ <mailto:types-announce-request@LISTS.SEAS.UPENN.EDU?subject=unsubscribe>
+List-Archive: <http://LISTS.SEAS.UPENN.EDU/pipermail/types-announce/>
+List-Post: <mailto:types-announce@LISTS.SEAS.UPENN.EDU>
+List-Help: <mailto:types-announce-request@LISTS.SEAS.UPENN.EDU?subject=help>
+List-Subscribe: <https://LISTS.SEAS.UPENN.EDU/mailman/listinfo/types-announce>, 
+ <mailto:types-announce-request@LISTS.SEAS.UPENN.EDU?subject=subscribe>
+Content-Type: multipart/mixed; boundary="===============3495686601794848514=="
+Errors-To: types-announce-bounces@LISTS.SEAS.UPENN.EDU
+Sender: "Types-announce" <types-announce-bounces@LISTS.SEAS.UPENN.EDU>
+X-Authority-Analysis: v=2.4 cv=UPLQ3Sfy c=1 sm=1 tr=0 ts=692e508c cx=c_pps
+ a=rTseFMzUX2Kw1Xz6sm3Y5Q==:117 a=rTseFMzUX2Kw1Xz6sm3Y5Q==:17
+ a=wP3pNCr1ah4A:10 a=x7bEGLp0ZPQA:10 a=4AkBqbcxKFUA:10 a=95EFz5htlIgA:10
+ a=jJxKW8Ag-pUA:10 a=3kCDOWzZvNEA:10 a=G0U3uluD9FMA:10 a=ZKS8Kw3IVw4A:10
+ a=SKaEv8EmnvEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=CVkhZaI7AAAA:8
+ a=6q64LRbW2rPTIBqCl48A:9 a=CjuIK1q_8ugA:10 a=srIkdheTAAAA:8 a=b_KG-Ew1AAAA:8
+ a=YP7OqYk2AAAA:8 a=E5rdB_QwAAAA:8 a=68v4zXvlAAAA:8 a=Ft-Y-umAAAAA:8
+ a=1n0OQw9PAAAA:8 a=PVq15v7cAAAA:8 a=IezYHhonAAAA:8 a=N4e_GHNpAAAA:20
+ a=FeNzo0jSAAAA:8 a=l-1gq6uXJd9ebXu3y_oA:9 a=QEXdDO2ut3YA:10 a=qRUNzseBv5sA:10
+ a=wiYYFYrEHo0A:10 a=QSFO4tDwKvMA:10 a=qyXDx8IP2tE3v8o5mPkA:9
+ a=j_gVzanm8P1LSdhT:21 a=1OPRq0IiWaIVg2avC-0J:22 a=wn0B9tHeFSp-EGyjOE_v:22
+ a=e5RsRGvT8UAUJrFzpkAH:22 a=X47VkapATrnGON4OHbLw:22 a=xUTq8O3LR7-H2fw3qSv0:22
+ a=zB3jieRapxpunU1HygSH:22 a=-2uiVFDBklm9UOJiZClS:22 a=othO9IxjGJbB1DELZbzR:22
+ a=hgLiMJsRfpY0Nslvzqkm:22 a=PLXssu_A8-Rza0Gb5G1n:22 a=HfTJRIzw90sPIFX6HELk:22
+ a=8V3mPGDZR0TKWwvvS-xR:22 cc=dsc
+X-Proofpoint-GUID: w-E-kZjezQ1ySsjESqHTncZWf7LJWe3f
+X-Proofpoint-ORIG-GUID: w-E-kZjezQ1ySsjESqHTncZWf7LJWe3f
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUxMTI5MDA2NCBTYWx0ZWRfX6NwgueDMJvXv
+ HY8QbUJZbbwpaXk5jKMyRDDxCkhqVNk9YY2HxPGqZ41zFAwC0e6YGfntA1EE3uxTQvy3p+nwdAO
+ 23i8XHhuCk/PWatQrblVgcm/P8sA1u+tkQaV9EyX8JT1hmhiDdQcqJEAjz7qCfZ3yObKpLGTYv4
+ 1ObRxzNySXjUYzLGFAbK45SE5+s3HQ5aoCNjPwryzF4cC0Svk6ku/ELNb6sot9xYUDRTXH6wEF0
+ 5sERBEGHHXA0zykeDYoMFoibcRGiEiGdqdEW9FQA3+Xh9NKBEfhYvYyBhVPwmG5/SkLUq+oOuVi
+ duxRTm0DQRScURC2qOodKVWGTQtYQlE96oJDs0TxUDaKVryeA9EwNYkml12x7+jUzkuH/zbZ7xs
+ g61X6bAByzaggGXYtK6D1ZbHkU9OVYWmj7qYvh/ybgqbyCoV8zY=
+X-Language-Detected: English
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1121,Hydra:6.1.9,FMLib:17.12.100.49
+ definitions=2025-11-28_08,2025-11-27_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0 clxscore=1034
+ priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc=discussion route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.19.0-2510240000
+ definitions=main-2511290064
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 9.8 (+++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: RWL_MAILSPIKE_EXCELLENT(-0.40)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MAILLIST(-0.20)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: REDIRECTOR_URL(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: REDIRECTOR_FALSE(0.00)
+ Symbol: RCVD_IN_DNSWL_LOW(-0.20)
+ Symbol: FORGED_RECIPIENTS_MAILLIST(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: R_DKIM_REJECT(1.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: MPI_PHISHING_VERCEL_APP(10.00)
+ Symbol: RCVD_IN_DNSWL_MED(-0.20)
+ Symbol: DMARC_POLICY_SOFTFAIL(0.10)
+ Symbol: GREYLIST(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: FORGED_SENDER_MAILLIST(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: RCPT_COUNT_FIVE(0.00)
+ Symbol: RCVD_COUNT_SEVEN(0.00)
+ Message-ID: CAKJ22NgybAUxwiSBUaF14q5jXkdoANW8USxN_ALLp0dPNDTZ4A@mail.gmail.com
+X-RSPAMD-Bar: +++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.7 RCVD_IN_DNSWL_LOW RBL: Sender listed at https://www.dnswl.org/, low
+ *      trust
+ *      [148.163.137.158 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H5 RBL: Excellent reputation (+5)
+ *      [148.163.137.158 listed in wl.mailspike.net]
+ *  0.0 DKIM_ADSP_CUSTOM_MED No valid author signature, adsp_override is
+ *      CUSTOM_MED
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ *  0.1 DKIM_INVALID DKIM or DK signature exists, but is not valid
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [shibashis.guha(at)gmail.com]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.0 FREEMAIL_FORGED_FROMDOMAIN 2nd level domains in From and
+ *      EnvelopeFrom freemail headers are different
+ * -1.0 MAILING_LIST_MULTI Multiple indicators imply a widely-seen list
+ *      manager
+ -------------------------------------------------------------------------------
+ * -2.4 Total Score
+X-Spam-MPI-Level: [BBBBBBBBB]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  BAYES_SPAM  TO_DN_NONE  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  MAILLIST  MID_RHS_MATCH_FROMTLD  REDIRECTOR_URL  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  REDIRECTOR_FALSE  RCVD_IN_DNSWL_LOW  FORGED_RECIPIENTS_MAILLIST  DKIM_TRACE  R_DKIM_REJECT  TAGGED_FROM  RCVD_TLS_LAST  MPI_PHISHING_VERCEL_APP  RCVD_IN_DNSWL_MED  DMARC_POLICY_SOFTFAIL  GREYLIST  ARC_NA  MIME_TRACE  FREEMAIL_FROM  FORGED_SENDER_MAILLIST  RCVD_IN_DNSWL_NONE  RCPT_COUNT_FIVE  RCVD_COUNT_SEVEN  
+    [HH] RCVD_IN_DNSWL_LOW RCVD_IN_MSPIKE_H5 DKIM_ADSP_CUSTOM_MED CUSTOM_MED DKIM_SIGNED DKIM_INVALID RCVD_IN_MSPIKE_WL BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS FREEMAIL_FROM HTML_MESSAGE FREEMAIL_FORGED_FROMDOMAIN MAILING_LIST_MULTI 
+X-MPI-Decontamination: 98AA78F6A57C02479F03762B711158B075C9D112
+X-TUID: ikCLYQWqhxv6
+
+--===============3495686601794848514==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+[ The Types Forum (announcements only),
+     http://lists.seas.upenn.edu/mailman/listinfo/types-announce ]
+
+
+--===============3495686601794848514==
+Content-Type: multipart/alternative; boundary="00000000000002aed20644e1c08b"
+
+--00000000000002aed20644e1c08b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+*Apologies for cross-posting*
+
+Call for Participation: FSTTCS 2025 and co-located workshops
+
+FSTTCS 2025 is the 45th conference on Foundations of Software Technology
+and Theoretical Computer Science. It is organised by IARCS, the Indian
+Association for Research in Computing Science, in association with ACM
+India. It is a forum for presenting original results in foundational
+aspects of Computer Science and Software Technology. Within Track B, there
+is a focus on soliciting submissions in the areas of Programming Languages
+and Practical Verification, in addition to theoretical results.
+
+FSTTCS 2025 will be held in BITS Pilani, K K Birla Goa Campus during
+December 17=E2=80=9319, 2025. The conference is being organized as an in-pe=
+rson
+event.
+
+We also have several exciting workshops lined up! You can register for the
+conference and any subset of the workshops, or just for one or more of the
+workshops.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+QUICK LINKS:
+
+Website: https://urldefense.com/v3/__https://www.fsttcs.org.in/2025/__;!!IB=
+zWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8e=
+II4eHnSm1a7DeT7pSi44QTnzpw1zu7nCSY$=20
+
+Registration: https://urldefense.com/v3/__https://fsttcs.info/registration/=
+__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0G=
+QUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw11OfpdCE$=20
+Early registration deadline: 5th December, AoE
+
+Local information: https://urldefense.com/v3/__https://guptasid.bitbucket.i=
+o/fsttcs2025/__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0=
+TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw11rZx4ww$=20
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+WORKSHOPS:
+
+10th Indian SAT + SMT School
+Dates: December 14 =E2=80=93 15, 2025
+https://urldefense.com/v3/__http://sat-smt.in/__;!!IBzWLUs!TPOin_LABw6ONGma=
+Yvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QT=
+nzpw1qUWIbsA$=20
+
+Workshop on Quantum Algorithms and Cryptography
+Dates: December 14 =E2=80=93 15, 2025
+https://urldefense.com/v3/__https://k-rajendra.github.io/Workshop/QCWorksho=
+p25.html__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7=
+hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw1kvgRRKU$=20
+
+Verification and Learning for Quantitative Systems
+Dates: December 15 =E2=80=93 16, 2025
+https://urldefense.com/v3/__https://quantformal-2025.vercel.app/__;!!IBzWLU=
+s!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4e=
+HnSm1a7DeT7pSi44QTnzpw1JRpELQs$=20
+
+FSTTCS Mentoring Workshop
+Date: December 16, 2025
+https://urldefense.com/v3/__https://aalok-thakkar.github.io/fsttcs-mentorin=
+g-workshop-2025.html__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-=
+9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw1HXF_2Yo$=20
+
+Information in Games and Mechanisms
+Date: December 16, 2025
+https://urldefense.com/v3/__https://www.tcs.tifr.res.in/*igm-25/__;fg!!IBzW=
+LUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII=
+4eHnSm1a7DeT7pSi44QTnzpw18Uaop-g$=20
+
+RHPL: Research Highlights in Programming Languages
+Dates: December 17 =E2=80=93 19, 2025
+https://urldefense.com/v3/__https://fmindia.cmi.ac.in/rhpl2025/__;!!IBzWLUs=
+!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eH=
+nSm1a7DeT7pSi44QTnzpw16T9W19M$=20
+
+WAGS: Workshop on Automata and Games for Synthesis
+Dates: December 20, 2025
+https://urldefense.com/v3/__https://sites.google.com/view/wagsfsttcs2025/ho=
+me__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ=
+0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw1R-v6A3s$=20
+
+CSS: Workshop on Compilers-oriented Software Security
+Dates: December 20, 2025
+https://urldefense.com/v3/__https://awpandeyiitr.github.io/Homepage/CSS.htm=
+l__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0=
+GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw1SEu-Slw$=20
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+--00000000000002aed20644e1c08b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>*Apologies for cross-posting*<br><br>Call for Partici=
+pation: FSTTCS 2025 and co-located workshops<br><br>FSTTCS 2025 is the 45th=
+ conference on Foundations of Software Technology and Theoretical Computer =
+Science. It is organised by IARCS, the Indian Association for Research in C=
+omputing Science, in association with ACM India. It is a forum for presenti=
+ng original results in foundational aspects of Computer Science and Softwar=
+e Technology. Within Track B, there is a focus on soliciting submissions in=
+ the areas of Programming Languages and Practical Verification, in addition=
+ to theoretical results.<br><br>FSTTCS 2025 will be held in BITS Pilani, K =
+K Birla Goa Campus during December 17=E2=80=9319, 2025. The conference is b=
+eing organized as an in-person event.<br><br>We also have several exciting =
+workshops lined up! You can register for the conference and any subset of t=
+he workshops, or just for one or more of the workshops. <br><br>=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<br><br>QUICK LINKS:<br><br>Websi=
+te: <a href=3D"https://urldefense.com/v3/__https://www.fsttcs.org.in/2025/_=
+_;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQ=
+UiRm8eII4eHnSm1a7DeT7pSi44QTnzpw1zu7nCSY$">https://www.fsttcs.org.in/2025/<=
+/a><br><br>Registration: <a href=3D"https://urldefense.com/v3/__https://fst=
+tcs.info/registration/__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wT=
+r-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw11OfpdCE$">https://f=
+sttcs.info/registration/</a><br>Early registration deadline: 5th December, =
+AoE<br><br>Local information: <a href=3D"https://urldefense.com/v3/__https:=
+//guptasid.bitbucket.io/fsttcs2025/__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL=
+_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw11rZx4w=
+w$">https://guptasid.bitbucket.io/fsttcs2025/</a><br><br>=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<br><br>WORKSHOPS:<br><br>10th Indian SAT =
++ SMT School<br>Dates: December 14 =E2=80=93 15, 2025<br><a href=3D"https:/=
+/urldefense.com/v3/__http://sat-smt.in/__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9u=
+KwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw1qU=
+WIbsA$">http://sat-smt.in/</a><br><br>Workshop on Quantum Algorithms and Cr=
+yptography<br>Dates: December 14 =E2=80=93 15, 2025<br><a href=3D"https://u=
+rldefense.com/v3/__https://k-rajendra.github.io/Workshop/QCWorkshop25.html_=
+_;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQ=
+UiRm8eII4eHnSm1a7DeT7pSi44QTnzpw1kvgRRKU$">https://k-rajendra.github.io/Wor=
+kshop/QCWorkshop25.html</a><br><br>Verification and Learning for Quantitati=
+ve Systems<br>Dates: December 15 =E2=80=93 16, 2025<br><a href=3D"https://u=
+rldefense.com/v3/__https://quantformal-2025.vercel.app/__;!!IBzWLUs!TPOin_L=
+ABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7De=
+T7pSi44QTnzpw1JRpELQs$">https://quantformal-2025.vercel.app/</a><br><br>FST=
+TCS Mentoring Workshop<br>Date: December 16, 2025<br><a href=3D"https://url=
+defense.com/v3/__https://aalok-thakkar.github.io/fsttcs-mentoring-workshop-=
+2025.html__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG=
+7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw1HXF_2Yo$">https://aalok-thakkar.=
+github.io/fsttcs-mentoring-workshop-2025.html</a><br><br>Information in Gam=
+es and Mechanisms<br>Date: December 16, 2025<br><a href=3D"https://urldefen=
+se.com/v3/__https://www.tcs.tifr.res.in/*igm-25/__;fg!!IBzWLUs!TPOin_LABw6O=
+NGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi=
+44QTnzpw18Uaop-g$">https://www.tcs.tifr.res.in/~igm-25/</a><br><br>RHPL: Re=
+search Highlights in Programming Languages<br>Dates: December 17 =E2=80=93 =
+19, 2025<br><a href=3D"https://urldefense.com/v3/__https://fmindia.cmi.ac.i=
+n/rhpl2025/__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TI=
+OG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw16T9W19M$">https://fmindia.cmi.=
+ac.in/rhpl2025/</a><br><br>WAGS: Workshop on Automata and Games for Synthes=
+is<br>Dates: December 20, 2025<br><a href=3D"https://urldefense.com/v3/__ht=
+tps://sites.google.com/view/wagsfsttcs2025/home__;!!IBzWLUs!TPOin_LABw6ONGm=
+aYvczl9uKwmL_PqFZONdb34wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44Q=
+Tnzpw1R-v6A3s$">https://sites.google.com/view/wagsfsttcs2025/home</a><br><b=
+r>CSS: Workshop on Compilers-oriented Software Security<br>Dates: December =
+20, 2025<br><a href=3D"https://urldefense.com/v3/__https://awpandeyiitr.git=
+hub.io/Homepage/CSS.html__;!!IBzWLUs!TPOin_LABw6ONGmaYvczl9uKwmL_PqFZONdb34=
+wTr-9QLV3b0TIOG7hk4gvQ0GQUiRm8eII4eHnSm1a7DeT7pSi44QTnzpw1SEu-Slw$">https:/=
+/awpandeyiitr.github.io/Homepage/CSS.html</a><br><br>=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</div></div>
+
+--00000000000002aed20644e1c08b--
+
+--===============3495686601794848514==--

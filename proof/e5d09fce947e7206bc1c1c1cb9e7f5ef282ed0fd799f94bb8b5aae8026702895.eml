@@ -1,0 +1,124 @@
+Return-Path: <christina.adams=leadslake.com__2nilggz0aum0gv4n@4e306akap6l3nini.zf9i11jvn1mc01xt.ffasq.fj-wo2uiual.usa332.bnc.salesforce.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy1.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id SH7dAU6DQ2rTfwAAvAYmHA
+	(envelope-from <christina.adams=leadslake.com__2nilggz0aum0gv4n@4e306akap6l3nini.zf9i11jvn1mc01xt.ffasq.fj-wo2uiual.usa332.bnc.salesforce.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Tue, 30 Jun 2026 10:50:22 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from smtp-0e846264ca9e07764.core1.sfdc-yfeipo.mta.salesforce.com (23.23.72.98)
+	by mizu2.migadu.com with ESMTPS id be814710cadcb92e;
+	Tue, 30 Jun 2026 08:50:21 +0000
+X-Spam-Score: 1.04
+Authentication-Results: mx13.migadu.com;
+	dkim=none;
+	spf=pass (mx13.migadu.com: domain of "christina.adams=leadslake.com__2nilggz0aum0gv4n@4e306akap6l3nini.zf9i11jvn1mc01xt.ffasq.fj-wo2uiual.usa332.bnc.salesforce.com" designates 23.23.72.98 as permitted sender) smtp.mailfrom="christina.adams=leadslake.com__2nilggz0aum0gv4n@4e306akap6l3nini.zf9i11jvn1mc01xt.ffasq.fj-wo2uiual.usa332.bnc.salesforce.com";
+	dmarc=none
+X-Migadu-Spam-Score: 1.04
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1782809421;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type;
+	bh=6mS6UQApECjK8h0iatP0INv/6LGuFF5AAGb/wm4jQrU=;
+	b=Z2rW/RLMDbEPROodao4qwy/UscIvOGqzj5Zwdka752MG/I8xu8g08vHN6M/zjndzt9w6RK
+	SLafEtJveH3AzvfGbj6AGqVTC5KWLBNWGHj4sEcuAnVLmphI6RfBb21F2oMyK273DGZatM
+	Zk/n0NjRFPUYxqcnhVATmg/NdDmWNUDZXMk2FHeUMep2BHZ8NaI9cYa+EIbPbERYyweoAH
+	HmCTIn887wSEr6Jl38GSHpMGHThWQHPms6SFQy2QDOvgYCDZX46lPQjTPDk80yEke4yYTR
+	KlEN7mTVroahb5ODUMyxSZRARzs9Nuh66lyJ5jxTl8Xgc+MlYEPyj6bcM6rSXA==
+X-Migadu-Queue-Id: be814710cadcb92e
+X-Migadu-Flow: FLOW_IN
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1782809421; a=rsa-sha256;
+	cv=none;
+	b=G7GkTSzdFvaWNuYOYmifA5iCAWgQXYaQL2sl+vDIjusstvT80UhF1Vbwn/4uzGtJ1AJ+as
+	OL9CctPSMVHqj7H7CLXT179L7Us65o7TnH+Unjc2Z7OYPlZYjaP3MeAa/Et3QJ3bVzCHKy
+	LiR2nSYeH2XusxzUXgLEoXGMXa4n5+27mwcULKoyMqR5NHwIk/pY9ij1OzqGP9RAaTzuQH
+	/gcqJgvezNTpIDybMLJGZjvjoNg+eK2MJLDqX0eFnraqrfSKSi65e+Ol91Sm9QUf114a8X
+	oof5PbOuz0T19KwC2oUfzCW/COHcdz62IsCl+Fy4mvXY4fPI93Q9kpcFvfBW4g==
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=none;
+	spf=pass (mx13.migadu.com: domain of "christina.adams=leadslake.com__2nilggz0aum0gv4n@4e306akap6l3nini.zf9i11jvn1mc01xt.ffasq.fj-wo2uiual.usa332.bnc.salesforce.com" designates 23.23.72.98 as permitted sender) smtp.mailfrom="christina.adams=leadslake.com__2nilggz0aum0gv4n@4e306akap6l3nini.zf9i11jvn1mc01xt.ffasq.fj-wo2uiual.usa332.bnc.salesforce.com";
+	dmarc=none
+X-Migadu-Country: US
+Return-Path: <christina.adams=leadslake.com__2nilggz0aum0gv4n@4e306akap6l3nini.zf9i11jvn1mc01xt.ffasq.fj-wo2uiual.usa332.bnc.salesforce.com>
+Received: from [127.0.0.1] ([127.0.0.1:41572] helo=eaas-0.eaas.emailinfra.svc.cluster.local)
+	by mx1.core1.sfdc-yfeipo.mta.salesforce.com (envelope-from <christina.adams=leadslake.com__2nilggz0aum0gv4n@4e306akap6l3nini.zf9i11jvn1mc01xt.ffasq.fj-wo2uiual.usa332.bnc.salesforce.com>)
+	(ecelerity 4.7.0.20112 r(msys-ecelerity:salesforce/4.7/sb1)) with ESMTP
+	id A2/E3-00797-B43834A6; Tue, 30 Jun 2026 08:50:19 +0000
+Received: from 127.0.0.1 (localhost. [127.0.0.1]) by eaas-0 (EaaS) id
+  <m5men000000000000000000000000000000000000000000000THFSJP00jmN39L-TSWG9qtLcn58bCQ@sfdc.net>
+  for <"kontakt@htlwienwest-alumni.at" <kontakt@htlwienwest-alumni.at>> Tue,
+  30 Jun 2026 08:50:19 GMT (GMT)
+Date: Tue, 30 Jun 2026 08:50:19 +0000 (GMT)
+From: Christina Adams <christina.adams@leadslake.com>
+To: "kontakt@htlwienwest-alumni.at" <kontakt@htlwienwest-alumni.at>
+Message-ID: <m5men000000000000000000000000000000000000000000000THFSJP00jmN39L-TSWG9qtLcn58bCQ@sfdc.net>
+Subject: =?UTF-8?Q?EUROBIKE_2026_Besucherliste_jetzt_verf=C3=BCgbar?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_1048_1424762621.1782809419556"
+X-Priority: 3
+X-SFDC-Domain-Auth-Status: Inactive
+X-SFDC-LK: 00DfJ00000WO2Ui
+X-SFDC-User: 005fJ000004wEQ5
+X-Sender: postmaster@salesforce.com
+X-mail_abuse_inquiries: https://www.salesforce.com/company/legal/abuse
+X-SFDC-ORGTYPE: ACTIVE
+X-SFDC-TLS-NoRelay: 1
+X-SFDC-CORRELATION-ID: 0002rvkcjiw32anx
+X-SFDC-Binding: iCBT705cy8bBFz3B
+X-SFDC-App: coreapp
+X-SFDC-Pod-Cell: usa332
+X-SFDC-EmailCategory: apiMassMail
+X-SFDC-EntityId: 00QPe00000w8cPK
+X-SFDC-Interface: internal
+X-TUID: PGM0ICzWEEjs
+
+------=_Part_1048_1424762621.1782809419556
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hallo,
+
+die EUROBIKE 2026-Teilnehmerliste ist jetzt verf=C3=BCgbar und umfasst 24,7=
+46 Datens=C3=A4tze mit verifizierten und einwilligungsbasierten Kontakten r=
+egistrierter Teilnehmer.
+
+Unabh=C3=A4ngigkeitstags-Angebot: Antworten Sie noch heute und sichern Sie =
+sich 25 % Rabatt.
+
+Bei Interesse antworten Sie mit =E2=80=9CSenden Sie mir die Preise=E2=80=9C=
+ und teilen Sie uns Ihr Zielland sowie Ihr Zielgruppensegment mit.
+
+Mit freundlichen Gr=C3=BC=C3=9Fen,
+Christina Adams
+Marketing Executive
+
+P.S. Zum Abmelden einfach mit Abbestellen antworten.
+------=_Part_1048_1424762621.1782809419556
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<html>
+<head>
+	<title></title>
+	<meta content="no-referrer" name="referrer" />
+</head>
+<body><span style="font-size:12pt"><span style="line-height:normal"><span style="font-family:Aptos,sans-serif"><span lang="DE" style="font-size:11.0pt"><span style="font-family:&quot;Calibri&quot;,sans-serif"><span style="color:#002060">Hallo,</span></span></span><br />
+<br />
+<span lang="DE" style="font-size:11.0pt"><span style="font-family:&quot;Calibri&quot;,sans-serif"><span style="color:#002060">die <strong><span style="font-family:&quot;Calibri&quot;,sans-serif">EUROBIKE 2026-Teilnehmerliste</span></strong> ist jetzt verf&uuml;gbar und umfasst <strong><span style="font-family:&quot;Calibri&quot;,sans-serif">24,746 Datens&auml;tze</span></strong> mit verifizierten und einwilligungsbasierten Kontakten registrierter Teilnehmer.</span></span></span><br />
+<br />
+<strong><span lang="DE" style="font-size:11.0pt"><span style="font-family:&quot;Calibri&quot;,sans-serif"><span style="color:#002060">Unabh&auml;ngigkeitstags-Angebot:</span></span></span></strong><span lang="DE" style="font-size:11.0pt"><span style="font-family:&quot;Calibri&quot;,sans-serif"><span style="color:#002060"> Antworten Sie noch heute und sichern Sie sich <strong><span style="font-family:&quot;Calibri&quot;,sans-serif">25 % Rabatt</span></strong>.</span></span></span><br />
+<br />
+<span lang="DE" style="font-size:11.0pt"><span style="font-family:&quot;Calibri&quot;,sans-serif"><span style="color:#002060">Bei Interesse antworten Sie mit <b>&ldquo;Senden Sie mir die Preise&ldquo;</b> und teilen Sie uns Ihr Zielland sowie Ihr Zielgruppensegment mit.<br />
+<br />
+Mit freundlichen Gr&uuml;&szlig;en,<br />
+Christina Adams<br />
+Marketing Executive</span></span></span><br />
+<br />
+<span lang="DE" style="font-size:8.0pt"><span style="font-family:&quot;Calibri&quot;,sans-serif"><span style="color:#7f7f7f">P.S. Zum Abmelden einfach mit Abbestellen antworten.</span></span></span></span></span></span><br />
+&nbsp;<img alt="" src="https://enterprise-java-5315.my.salesforce.com/servlet/servlet.ImageServer?oid=00DfJ00000WO2Ui&esid=018Pe000011SsQF&from=ext"></body>
+</html>
+------=_Part_1048_1424762621.1782809419556--

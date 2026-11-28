@@ -1,0 +1,426 @@
+Return-Path: <bt+bncBCNK5UHP2QNBBJGA5LGQMGQEADNQDXI@capturesoul.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id CPd6MImhumnhgwEAePqFYg
+	(envelope-from <bt+bncBCNK5UHP2QNBBJGA5LGQMGQEADNQDXI@capturesoul.com>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 18 Mar 2026 13:58:49 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=capturesoul.com header.s=google header.b=jLeDpXW3;
+	spf=pass (aspmx1.migadu.com: domain of bt+bncBCNK5UHP2QNBBJGA5LGQMGQEADNQDXI@capturesoul.com designates 2a00:1450:4864:20::246 as permitted sender) smtp.mailfrom=bt+bncBCNK5UHP2QNBBJGA5LGQMGQEADNQDXI@capturesoul.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1773838729; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
+	 list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post:
+	 dkim-signature; bh=nkP2VLS8+CJP7P9LkQt1suJl9CcGlMT+IxV0keCUMJ8=;
+	b=yIBVo6HE/61c/25N4o7C5NZIImD9MGJUe+2yjHq24LwYk6NNwKWLADj6ztiiDlnEhWCCYA
+	ZtUy2dFhLsgOdeDIvJMF6WBTPFwE9qe8Ztql93OlNY2nOTOu0rVdNJxCesVB0oc97h0fuN
+	/ivxzFl+MM6tLyOtQnsRZ3NpxZTmipQ=
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1773838729; a=rsa-sha256; cv=pass;
+	b=fqC3Zq4NPXFGpgR08VR7SMcThsctCXg48oxd9Q3TrS7IcZYN+wHeAHMuGs4dY2x2hLkiwv
+	8+7OyiU5Psrj0HqBJKbQEzPb4B6XrOiaIt/WmHdhnJ+0hqrOTQ0grsazlAfWth+KMhIsUe
+	fV3G8Moyrau6cs9MXCkQJ5XIDyiyc5U=
+ARC-Authentication-Results: i=3;
+	aspmx1.migadu.com;
+	dkim=pass header.d=capturesoul.com header.s=google header.b=jLeDpXW3;
+	spf=pass (aspmx1.migadu.com: domain of bt+bncBCNK5UHP2QNBBJGA5LGQMGQEADNQDXI@capturesoul.com designates 2a00:1450:4864:20::246 as permitted sender) smtp.mailfrom=bt+bncBCNK5UHP2QNBBJGA5LGQMGQEADNQDXI@capturesoul.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+Received: from mail-lj1-x246.google.com (mail-lj1-x246.google.com [IPv6:2a00:1450:4864:20::246])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id A0A1810CC6C
+	for <lorenz.leutgeb@falsum.org>; Wed, 18 Mar 2026 13:58:39 +0100 (CET)
+Received: by mail-lj1-x246.google.com with SMTP id 38308e7fff4ca-389fef1b721sf5186951fa.2
+        for <lorenz.leutgeb@falsum.org>; Wed, 18 Mar 2026 05:58:39 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1773838714; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=NMgMjwQLBv7z7+lRu9oV1aV2JHVK6UeJGL6l3scD5ILwpPhh/B2JJkHOExy5wU95h0
+         sR2JWBdgZ/xXZAR7B4G4Hyj6jTUYxdoHBsrpla8/q81MQGBbSGcAjJZ3REiY8pm95PYz
+         EqcJKvqVbQ/T1uz4dwCCjtenT/bXyDoReYX5O6p2fJrmj98yYZvPWnSE6TSeWGRQhQF/
+         QzY+Nu3dfsaJj6TFYg+NEZSqoZQiSVF5hz2Ry18bDaQsKAPlEDmy9tFssAxx+XnMc0ut
+         wS11ft/UOU6Fi7XkLiOlu96OBbgSU/YZ/kRhpXEXU+EiVzMVRJiXnfUibd1wl5LmF/Id
+         PqOw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-subscribe:list-archive:list-help:list-post:list-id
+         :mailing-list:content-transfer-encoding:mime-version:subject
+         :message-id:to:reply-to:from:date:feedback-id:precedence
+         :list-unsubscribe-post:list-unsubscribe:dkim-signature;
+        bh=nkP2VLS8+CJP7P9LkQt1suJl9CcGlMT+IxV0keCUMJ8=;
+        fh=tS0/XNje7IfAzDMKcDn1WBonwEWnu4elmJib1uANTpg=;
+        b=aLquDjCfdr7eOe7E2heEFOv31N+kiVSRciVaMMduyA9zgYTuDX31RFGx/HmuMAAsWw
+         Cboej0zhNFurHJwJXin95OJve0YKmX0Qn2hMszfs/pu6EESbIJBBvdcAKD4qV8d9aHSZ
+         KAl9BNnbywU38yrRdKg72H97ubaOkxn3ywNxDszsoOgrkBAiU/ckznza3PAdVN7/E4Ei
+         D0NNLWqK1r0IDnBCbcnKA8rbrfJRrY6RX1/9vShsslhUUSgPtPEjsTZBGaOEGms1tnAy
+         ZWqm4B1i9JKktpx51UuSV9wmf01Tq9j5DYRu8zN7A+3kQkPcH6p/a6w6OQhBMV+W2YLH
+         OxYA==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@termt.com header.s=smtpbz header.b=dX53PuPd;
+       dkim=pass header.i=@mta530.zurumsg.com header.s=smtpbz header.b=jUN7EwMS;
+       spf=pass (google.com: domain of okdesk@termt.com designates 217.26.217.53 as permitted sender) smtp.mailfrom=okdesk@termt.com;
+       dmarc=pass (p=REJECT sp=QUARANTINE dis=NONE) header.from=termt.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=capturesoul.com; s=google; t=1773838714; x=1774443514; darn=falsum.org;
+        h=list-subscribe:list-archive:list-help:list-post:list-id
+         :mailing-list:x-original-authentication-results:x-original-sender
+         :content-transfer-encoding:mime-version:subject:message-id:to
+         :reply-to:from:date:feedback-id:precedence:list-unsubscribe-post
+         :list-unsubscribe:from:to:cc:subject:date:message-id:reply-to;
+        bh=nkP2VLS8+CJP7P9LkQt1suJl9CcGlMT+IxV0keCUMJ8=;
+        b=jLeDpXW3RE9hXCJJS+mw0zQK//tdaE7nx+ODmb3XztQtF4JBBy1n27dCca13DAtNPX
+         gULP3F6DGvlP0BHoSYTlS3vWDIOAIrBzX+lOyZcilyKwCjz5R06howA51L6dgKsoEDzE
+         Xi7aBDA+J6oevLVwXwZf7tqGhlZn6Nit2iDvc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1773838714; x=1774443514;
+        h=list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list
+         :x-original-authentication-results:x-original-sender
+         :content-transfer-encoding:mime-version:subject:message-id:to
+         :reply-to:from:date:feedback-id:precedence:list-unsubscribe-post
+         :list-unsubscribe:x-beenthere:x-beenthere:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to;
+        bh=nkP2VLS8+CJP7P9LkQt1suJl9CcGlMT+IxV0keCUMJ8=;
+        b=gs4VTzkmjRSS/Dc/mGaPZBlycxAMIj4yOjktx89o//mvIl3O5HfQa8j/S9Jm32Iw1n
+         3ET4GTNAGQu2HOYepLXO3+GEi7Hkzsgag+SOCF8ijAjvYG0JGrGWeabrPMDN2N7OQETR
+         sMMEe5fqknB1SKGmpNm7idMMHfhWsDOJ1K1TlaFoaxVsIcuxdliTiGJadBDm6E62pyhG
+         oICo9rKWkg4qM50y7FD63WjPngKlbDaChA1L1VS5AGBS40myXBgMTtKT6WS44CJE4kvC
+         ehwo5vM1hR+Y6Xp4zq59Dy15UsRLaZ2K6x3u3pV+/+YBJmjMQfbjQ0Vv+MwiUHJv4K/u
+         1YLQ==
+X-Forwarded-Encrypted: i=2; AJvYcCWS5wSR/hDMzAum7FVNW0kyvuVyxPOBCy6hwSLG2EtLuSZC8j4hn8tRyO4AJTSFq1QLqsEKp0h2ZsGdRqG4tA==@falsum.org
+X-Gm-Message-State: AOJu0YxXJkd8xv/xQu6naCQTd5Ct6bv9heCicfudGEOX82B6UmAGcK35
+	zPiTMXHjvWRRpCqz2FHAI/zYgLsy4vLdzuHuc3usbSfmqf2BVkyy1tBycA6+skMfDqM=
+X-Received: by 2002:a2e:3a07:0:b0:38a:437a:516c with SMTP id 38308e7fff4ca-38bd5860f1dmr10636161fa.17.1773838714075;
+        Wed, 18 Mar 2026 05:58:34 -0700 (PDT)
+X-BeenThere: bt@capturesoul.com; h="AV1CL+FDdEGrnGT6E3wDeAJkAVMxHt7lf9b/rU2OdTA9a8lSwA=="
+Received: by 2002:a2e:9951:0:b0:383:1432:9561 with SMTP id 38308e7fff4ca-38bce4b5b23ls2507531fa.0.-pod-prod-01-eu;
+ Wed, 18 Mar 2026 05:52:51 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AJvYcCVEgRdeuHmSq6745IV+rqFy9xZljBByIQYMFDHRExwjthLEBQ+3/emXIN2hZe7i8JG5yA==@capturesoul.com
+X-Received: by 2002:a05:651c:f0a:b0:38a:332c:777a with SMTP id 38308e7fff4ca-38bd5acca05mr14629991fa.34.1773838371280;
+        Wed, 18 Mar 2026 05:52:51 -0700 (PDT)
+X-BeenThere: service@capturesoul.com; h="AV1CL+F6Ft5CLOtz53kpkJRO/ZDGSr8qmNEl9r6T5OmUiZzhGw=="
+Received: by 2002:a2e:ae02:0:20b0:383:1460:e8 with SMTP id 38308e7fff4ca-38a87a4b27als8136831fa.2.-pod-prod-01-eu;
+ Wed, 18 Mar 2026 05:52:49 -0700 (PDT)
+X-Received: by 2002:a2e:3a15:0:b0:38a:4197:19c6 with SMTP id 38308e7fff4ca-38bd585c70fmr10911141fa.19.1773838369118;
+        Wed, 18 Mar 2026 05:52:49 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1773838369; cv=none;
+        d=google.com; s=arc-20240605;
+        b=lqbP0o6ygesceG+izRe+XmUs33gOPJ8xWaDFGi6A0aIZR9W9HZxUZawmUo0bAb3f/u
+         4SjmLxbFQal/WLIOgjnb9ceeR4sWvmTfMfYXxTTYkJC4m1clad54ncd5mTqbvfCUG8+5
+         UauYYIaW5RdpRU2h17chjvVO1e79w96osC5OF/oGDmvlzqwG/CN8PFQJjIjcf/Zp8dzY
+         NJXs7MGCWfwAX9ltIWWN/UQYEI2ay+JULv4O1XKel51sE2QwoM+DMdhjZti62zpNYRmC
+         2DjifiU9iUr7c+oNbUNf9xiR6gYPeiP63sQInV7ejCMRpOG2r8d/jy8olzVf0e42mNX0
+         RkNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:mime-version:subject:message-id:to
+         :reply-to:from:date:feedback-id:precedence:list-unsubscribe-post
+         :list-unsubscribe:dkim-signature:dkim-signature;
+        bh=nkP2VLS8+CJP7P9LkQt1suJl9CcGlMT+IxV0keCUMJ8=;
+        fh=HCLXoJkpbGeH4oKswUCth/Qj2Q2umm6nPK7wgQPE+yg=;
+        b=ZCQxOQOvbpDBf0x31cC2ZPDo0KF7E5BKDLVuwS3HTkhNOH5VujEPRBHYN22NITC+pS
+         S5r4QTP/O4PTT/aQk41yek8xh0d/5gH6TBjM4s8p1f48WRv/4dP1bh0Kmr5ULIkwPg5b
+         45DN/1ewd0Jmsl8cXRWmPGY9PynT+epL94dwL/gwNbcU52qHDTUH3M/4BAw6Sk/FslW8
+         97bSSMrvx12OJqqsEsvSQ9H64OfJ/0WJUuNMP36udFbUc6MB4ZdPWqItdEF9srZroC6k
+         FdggrUFfJ0Tt4RINs22ktXmZPPQpdmkc3VEk1xyVuCsqFgjWon0i6xdJ+FIovqp0P2ME
+         ATQw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@termt.com header.s=smtpbz header.b=dX53PuPd;
+       dkim=pass header.i=@mta530.zurumsg.com header.s=smtpbz header.b=jUN7EwMS;
+       spf=pass (google.com: domain of okdesk@termt.com designates 217.26.217.53 as permitted sender) smtp.mailfrom=okdesk@termt.com;
+       dmarc=pass (p=REJECT sp=QUARANTINE dis=NONE) header.from=termt.com
+Received: from mta530.zurumsg.com (mta530.zurumsg.com. [217.26.217.53])
+        by mx.google.com with ESMTPS id 38308e7fff4ca-38bd57daa8esi10622391fa.429.2026.03.18.05.52.49
+        for <service@capturesoul.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 18 Mar 2026 05:52:49 -0700 (PDT)
+Received-SPF: pass (google.com: domain of okdesk@termt.com designates 217.26.217.53 as permitted sender) client-ip=217.26.217.53;
+Received: from localhost (mta530.zurumsg.com [217.26.217.53])
+ by mta530.zurumsg.com (BullsMTA) with ESMTPS id 19d0105939e000edd7.001
+ envelope-from <okdesk@termt.com>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Wed, 18 Mar 2026 12:57:15 +0000
+List-Unsubscribe: <mailto:googlegroups-manage+542533473520+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/capturesoul.com/group/bt/subscribe>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Precedence: list
+Feedback-ID: bulk:ru:20505
+X-Report-Abuse: Please report abuse for this campaign here: http://stats.termt.com/report/MTlkMDEwNTkzOWUwMDBlZGQ3LjAwMQ
+X-Complaints-To: abuse@termt.com
+X-Identify: 19d0105939e000edd7.001
+Date: Wed, 18 Mar 2026 12:57:15 +0000
+From: "'Vendotek support' via cerple" <service@capturesoul.com>
+Reply-To: Vendotek support <okdesk@termt.com>
+To: service@capturesoul.com
+Message-ID: <69baa0197f487_11d741203913a@core-notifications-delayed-jobs-84c4db8d75-c6rfh.mail>
+Subject: =?UTF-8?Q?[TicketID:_178035]_=D0=92=D0=B0=D1=88=D0=B0?=
+ =?UTF-8?Q?_=D0=B7=D0=B0=D1=8F=D0=B2=D0=BA=D0=B0?=
+ =?UTF-8?Q?_=D0=B7=D0=B0=D1=80=D0=B5=D0=B3=D0=B8=D1=81=D1=82=D1=80=D0=B8=D1=80=D0=BE=D0=B2=D0=B0=D0=BD=D0=B0?=
+ =?UTF-8?Q?_\_Your_request_is_registered?=
+Mime-Version: 1.0
+Content-Type: multipart/mixed;
+ boundary="--==_mimepart_69baa01965850_11d74120390a8";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: okdesk@termt.com
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@termt.com header.s=smtpbz header.b=dX53PuPd;       dkim=pass
+ header.i=@mta530.zurumsg.com header.s=smtpbz header.b=jUN7EwMS;
+       spf=pass (google.com: domain of okdesk@termt.com designates
+ 217.26.217.53 as permitted sender) smtp.mailfrom=okdesk@termt.com;
+       dmarc=pass (p=REJECT sp=QUARANTINE dis=NONE) header.from=termt.com
+X-Original-From: Vendotek support <okdesk@termt.com>
+Mailing-list: list bt@capturesoul.com; contact bt+owners@capturesoul.com
+List-ID: <bt.capturesoul.com>
+X-Google-Group-Id: 542533473520
+List-Post: <https://groups.google.com/a/capturesoul.com/group/bt/post>, <mailto:bt@capturesoul.com>
+List-Help: <https://support.google.com/a/capturesoul.com/bin/topic.py?topic=25838>,
+ <mailto:bt+help@capturesoul.com>
+List-Archive: <https://groups.google.com/a/capturesoul.com/group/bt/>
+List-Subscribe: <https://groups.google.com/a/capturesoul.com/group/service/subscribe>,
+ <mailto:service+subscribe@capturesoul.com>
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 10.15
+X-Spam-Score: 10.15
+X-Migadu-Queue-Id: A0A1810CC6C
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: 9z3bj/bFPG9U
+
+
+----==_mimepart_69baa01965850_11d74120390a8
+Content-Type: multipart/mixed;
+ boundary="--==_mimepart_69baa01965747_11d7412038955";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+
+----==_mimepart_69baa01965747_11d7412038955
+Content-Type: multipart/related;
+ boundary="--==_mimepart_69baa0196563d_11d74120388b3";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+
+----==_mimepart_69baa0196563d_11d74120388b3
+Content-Type: multipart/alternative;
+ boundary="--==_mimepart_69baa019654fb_11d74120387dd";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Content-ID: <69baa01982040_11d741203929c@core-notifications-delayed-jobs-84c4db8d75-c6rfh.mail>
+
+
+----==_mimepart_69baa019654fb_11d74120387dd
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: base64
+
+0J7RgtCy0LXRgi3QutC+0LzQvNC10L3RgtCw0YDQuNC5INGA0LDQt9C80LXR
+idCw0LnRgtC1INCy0YvRiNC1INGN0YLQvtC5INGB0YLRgNC+0LrQuA0KCQ0K
+CQkNCgkJCQ0KCQkJDQoJCQkNCgkJCQ0KCQkJIChodHRwOi8vdGVybXQucnUp
+DQoJCQkNCgkJCQ0KCQkJDQoNCgkJCQ0KCQkJDQoJCQkNCgkJCQ0KCQkJ0JfQ
+tNGA0LDQstGB0YLQstGD0LnRgtC1LA0KDQrQktCw0YjQsCDQt9Cw0Y/QstC6
+0LAgwqAgMTc4MDM1IC3CoFNjaGVpYmUgZWluc2NobGFnZW4sIEd1cnQgc2No
+bmVpZGVuLCBGYW1pbGllIHJldHRlbiAhISAoaHR0cHM6Ly9zdXBwb3J0LnRl
+cm10LmNvbS9sb2dpbj90b2tlbj00OTQ4MDZkMjY1NDg2MTQwJnJlZGlyZWN0
+PS9pc3N1ZXMvMTc4MDM1KcKg0LfQsNGA0LXQs9C40YHRgtGA0LjRgNC+0LLQ
+sNC90LAg0Lgg0LHRg9C00LXRgiDQvtCx0YDQsNCx0L7RgtCw0L3QsCDQsiDR
+gdC+0L7RgtCy0LXRgtGB0YLQstC40Lgg0YEg0LPRgNCw0YTQuNC60L7QvCDR
+gNCw0LHQvtGC0Ysg0YHQu9GD0LbQsdGLINGC0LXRhdC90LjRh9C10YHQutC+
+0Lkg0L/QvtC00LTQtdGA0LbQutC4Lg0KwqANCtCT0YDQsNGE0LjQuiDRgNCw
+0LHQvtGC0Ys6DQrRgSDCoNC/0L7QvdC10LTQtdC70YzQvdC40LrQsCDQv9C+
+INC/0Y/RgtC90LjRhtGDIGMgOS4wMCDQtNC+IDE4LjAwINC/0L4g0LzQvtGB
+0LrQvtCy0YHQutC+0LzRgyDQstGA0LXQvNC10L3QuCzCoNC40YHQutC70Y7R
+h9Cw0Y/CoCDQvdC10YDQsNCx0L7Rh9C40LUg0L/RgNCw0LfQtNC90LjRh9C9
+0YvQtSDQtNC90LguDQogDQoNCiANCg0K0JLRiyDQvNC+0LbQtdGC0LUg0L/R
+gNC+0LTQvtC70LbQuNGC0Ywg0L/QtdGA0LXQv9C40YHQutGDINC/0L4g0L/Q
+vtGH0YLQtSwg0L3QsCDQv9C+0YDRgtCw0LvQtSDQuNC70Lgg0LIg0LzQvtCx
+0LjQu9GM0L3QvtC8INC/0YDQuNC70L7QttC10L3QuNC4wqANCkFuZHJvaWQg
+KGh0dHBzOi8vcGxheS5nb29nbGUuY29tL3N0b3JlL2FwcHMvZGV0YWlscz9p
+ZD1ydS5va2Rlc2suY2xpZW50c21vYmlsZSkgfCBpT1MgKGh0dHBzOi8vaXR1
+bmVzLmFwcGxlLmNvbS9pbi9hcHAv0LfQsNGP0LLQutCwLdCyLW9rZGVzay9p
+ZDE0MzQ4NTE4MTkpDQrQmtC+0LQg0LDQstGC0L7RgNC40LfQsNGG0LjQuDog
+Njk4Ny00MDM0LTQzOTItODAyNA0KDQrQntGE0LjRhtC40LDQu9GM0L3Ri9C5
+IFRlbGVncmFtLdC60LDQvdCw0LsgQFZlbmRvdGVrIChodHRwczovL3QubWUv
+dmVuZG90ZWspDQpUZWxlZ3JhbS3QsdC+0YIgQFZlbmRvdGVrX3N1cHBvcnTC
+oCAoaHR0cDovL3QubWUvVmVuZG90ZWtfc3VwcG9ydGJvdCkNCsKgDQogDQoN
+Cg0KSGVsbG8sDQoNCnlvdXIgcmVxdWVzdCAxNzgwMzUgaXMgcmVnaXN0ZXJl
+ZCBhbmQgd2lsbCBiZSBwcm9jZXNzZWQgYWNjb3JkaW5nIHRvIHdvcmtpbmcg
+aG91cnMgb2YgdGVjaG5pY2FsIHN1cHBvcnQgdGVhbS4NCg0KV29yayBzY2hl
+ZHVsZTogDQo5IGEubS4gdG8gNiBwLm0uIE1vbmRheSB0aHJvdWdoIEZyaWRh
+eSBleGNsdWRpbmcgaG9saWRheXMuDQoNCg0KWW91IGNhbiBjb250aW51ZSBj
+b21tdW5pY2F0aW9uIGJ5IG1haWwsIGdvIHRvIHRoZSBwb3J0YWwgb3IgTW9i
+aWxlIEFwcCANCkFuZHJvaWQgKGh0dHBzOi8vcGxheS5nb29nbGUuY29tL3N0
+b3JlL2FwcHMvZGV0YWlscz9pZD1ydS5va2Rlc2suY2xpZW50c21vYmlsZSkg
+fMKgaU9TIChodHRwczovL2l0dW5lcy5hcHBsZS5jb20vaW4vYXBwL9C30LDR
+j9Cy0LrQsC3Qsi1va2Rlc2svaWQxNDM0ODUxODE5KQ0KQXV0aG9yaXphdGlv
+biBjb2RlOiA2OTg3LTQwMzQtNDM5Mi04MDI0DQrCoCANCg0KwqANCiANCg0K
+IA0KCQkJwqANCgkJCQ0KCQkJDQoJCQkNCgkJCQ0KDQoJCQkNCgkJCQ0KCQkJ
+DQoJCQnQk9CaICLQotC10YDQvNC40L3QsNC70YzQvdGL0LUg0YLQtdGF0L3Q
+vtC70L7Qs9C40LgiDQoJCQnQntCe0J4gItCc0YPQu9GM0YLQuNC/0LDRgSIN
+CgkJCSs3ICg0OTkpIDcxMC0zNC0zMA0KCQkJd3d3LnRlcm10LnJ1DQoJCQkN
+CgkJCQ0KCQkJDQoJCQkNCgkJDQoJDQoNCg==
+
+----==_mimepart_69baa019654fb_11d74120387dd
+Content-Type: text/html;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<p style=3D"color:silver; font-family: 'helvetica', 'arial', sans-serif">=
+=D0=9E=D1=82=D0=B2=D0=B5=D1=82-=D0=BA=D0=BE=D0=BC=D0=BC=D0=B5=D0=BD=D1=82=
+=D0=B0=D1=80=D0=B8=D0=B9 =D1=80=D0=B0=D0=B7=D0=BC=D0=B5=D1=89=D0=B0=D0=B9=
+=D1=82=D0=B5 =D0=B2=D1=8B=D1=88=D0=B5 =D1=8D=D1=82=D0=BE=D0=B9 =D1=81=D1=82=
+=D1=80=D0=BE=D0=BA=D0=B8</p><div><table cellpadding=3D"0" cellspacing=3D"=
+0" style=3D"background-color:#f6f6f6; border-collapse:collapse; min-width=
+:320px; table-layout:fixed; width:100%">=0D
+	<tbody>=0D
+		<tr>=0D
+			<td>=0D
+			<div align=3D"center" role=3D"logo-center">=0D
+			<div style=3D"margin: 0 auto;max-width: 600px;min-width: 320px; width:=
+ 600px;background-color: #f6f6f6;">=0D
+			<div style=3D"font-size: 26px;line-height: 32px; align: center;">=0D
+			<div align=3D"center" style=3D"background-color: #f6f6f6;  min-height:=
+ 60px;"><a href=3D"http://termt.ru" style=3D"text-decoration: none;font-f=
+amily: Ubuntu,sans-serif;color: #e8e7e8;line-height: 60px;" target=3D"_bl=
+ank"><img alt=3D"" src=3D"https://support.termt.com/ckeditor/pictures/286=
+1110?token=3D52bb3b1f63" style=3D"height:50px; width:51px" /></a></div>=0D=
+
+			</div>=0D
+			</div>=0D
+			</div>=0D
+=0D
+			<div style=3D"margin: 0 auto;max-width: 600px;min-width: 320px; width:=
+ 600px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-=
+word;">=0D
+			<div style=3D"border-collapse: collapse;display: table;width: 100%;bac=
+kground-color: #ffffff;">=0D
+			<div style=3D"text-align: left;color: #787778;font-size: 16px;line-hei=
+ght: 24px;font-family: Ubuntu,sans-serif;max-width: 600px;min-width: 320p=
+x; width: 600px;">=0D
+			<div style=3D"margin: 20px;">=0D
+			<p><span style=3D"font-size:14px">=D0=97=D0=B4=D1=80=D0=B0=D0=B2=D1=81=
+=D1=82=D0=B2=D1=83=D0=B9=D1=82=D0=B5,<br />=0D
+<br />=0D
+=D0=92=D0=B0=D1=88=D0=B0 =D0=B7=D0=B0=D1=8F=D0=B2=D0=BA=D0=B0 &nbsp; </sp=
+an>178035 -&nbsp;<a href=3D"https://support.termt.com/login?token=3D49480=
+6d265486140&redirect=3D/issues/178035">Scheibe einschlagen, Gurt schneide=
+n, Familie retten !!</a>&nbsp;<span style=3D"font-size:14px">=D0=B7=D0=B0=
+=D1=80=D0=B5=D0=B3=D0=B8=D1=81=D1=82=D1=80=D0=B8=D1=80=D0=BE=D0=B2=D0=B0=D0=
+=BD=D0=B0 =D0=B8 =D0=B1=D1=83=D0=B4=D0=B5=D1=82 =D0=BE=D0=B1=D1=80=D0=B0=D0=
+=B1=D0=BE=D1=82=D0=B0=D0=BD=D0=B0 =D0=B2 =D1=81=D0=BE=D0=BE=D1=82=D0=B2=D0=
+=B5=D1=82=D1=81=D1=82=D0=B2=D0=B8=D0=B8 =D1=81 =D0=B3=D1=80=D0=B0=D1=84=D0=
+=B8=D0=BA=D0=BE=D0=BC =D1=80=D0=B0=D0=B1=D0=BE=D1=82=D1=8B =D1=81=D0=BB=D1=
+=83=D0=B6=D0=B1=D1=8B =D1=82=D0=B5=D1=85=D0=BD=D0=B8=D1=87=D0=B5=D1=81=D0=
+=BA=D0=BE=D0=B9 =D0=BF=D0=BE=D0=B4=D0=B4=D0=B5=D1=80=D0=B6=D0=BA=D0=B8.</=
+span><br />=0D
+&nbsp;=0D
+<p><span style=3D"font-size:14px"><strong>=D0=93=D1=80=D0=B0=D1=84=D0=B8=D0=
+=BA =D1=80=D0=B0=D0=B1=D0=BE=D1=82=D1=8B:</strong><br />=0D
+=D1=81 &nbsp;=D0=BF=D0=BE=D0=BD=D0=B5=D0=B4=D0=B5=D0=BB=D1=8C=D0=BD=D0=B8=
+=D0=BA=D0=B0 =D0=BF=D0=BE =D0=BF=D1=8F=D1=82=D0=BD=D0=B8=D1=86=D1=83 c 9.=
+00 =D0=B4=D0=BE 18.00 =D0=BF=D0=BE =D0=BC=D0=BE=D1=81=D0=BA=D0=BE=D0=B2=D1=
+=81=D0=BA=D0=BE=D0=BC=D1=83 =D0=B2=D1=80=D0=B5=D0=BC=D0=B5=D0=BD=D0=B8,&n=
+bsp;=D0=B8=D1=81=D0=BA=D0=BB=D1=8E=D1=87=D0=B0=D1=8F&nbsp; =D0=BD=D0=B5=D1=
+=80=D0=B0=D0=B1=D0=BE=D1=87=D0=B8=D0=B5 =D0=BF=D1=80=D0=B0=D0=B7=D0=B4=D0=
+=BD=D0=B8=D1=87=D0=BD=D1=8B=D0=B5 =D0=B4=D0=BD=D0=B8.</span></p>=0D
+<span style=3D"font-size:14px"> </span>=0D
+=0D
+<hr align=3D"left" width=3D"50%" /><span style=3D"font-size:14px"> </span=
+>=0D
+=0D
+<div><span style=3D"font-size:14px"><span style=3D"font-size:12px"><span =
+style=3D"color:#808080"><strong>=D0=92=D1=8B =D0=BC=D0=BE=D0=B6=D0=B5=D1=82=
+=D0=B5 =D0=BF=D1=80=D0=BE=D0=B4=D0=BE=D0=BB=D0=B6=D0=B8=D1=82=D1=8C =D0=BF=
+=D0=B5=D1=80=D0=B5=D0=BF=D0=B8=D1=81=D0=BA=D1=83 =D0=BF=D0=BE =D0=BF=D0=BE=
+=D1=87=D1=82=D0=B5, =D0=BD=D0=B0 =D0=BF=D0=BE=D1=80=D1=82=D0=B0=D0=BB=D0=B5=
+ =D0=B8=D0=BB=D0=B8 =D0=B2 =D0=BC=D0=BE=D0=B1=D0=B8=D0=BB=D1=8C=D0=BD=D0=BE=
+=D0=BC =D0=BF=D1=80=D0=B8=D0=BB=D0=BE=D0=B6=D0=B5=D0=BD=D0=B8=D0=B8&nbsp;=
+</strong></span><br />=0D
+<a href=3D"https://play.google.com/store/apps/details?id=3Dru.okdesk.clie=
+ntsmobile">Android</a> | <a href=3D"https://itunes.apple.com/in/app/=D0=B7=
+=D0=B0=D1=8F=D0=B2=D0=BA=D0=B0-=D0=B2-okdesk/id1434851819">iOS</a><br />=0D=
+
+<strong>=D0=9A=D0=BE=D0=B4 =D0=B0=D0=B2=D1=82=D0=BE=D1=80=D0=B8=D0=B7=D0=B0=
+=D1=86=D0=B8=D0=B8:</strong> 6987-4034-4392-8024</span><br />=0D
+<br />=0D
+<span style=3D"font-size:12px">=D0=9E=D1=84=D0=B8=D1=86=D0=B8=D0=B0=D0=BB=
+=D1=8C=D0=BD=D1=8B=D0=B9 Telegram-=D0=BA=D0=B0=D0=BD=D0=B0=D0=BB <a href=3D=
+"https://t.me/vendotek" target=3D"_blank">@Vendotek</a><br />=0D
+Telegram-=D0=B1=D0=BE=D1=82 <a href=3D"http://t.me/Vendotek_supportbot" t=
+arget=3D"_blank">@Vendotek_support&nbsp;</a></span><br />=0D
+&nbsp;</span></div>=0D
+<span style=3D"font-size:14px"> </span>=0D
+=0D
+<div>=0D
+<p><span style=3D"font-size:14px"><span style=3D"font-size:14px">Hello,</=
+span></span></p>=0D
+=0D
+<p><span style=3D"font-size:14px"><span style=3D"font-size:14px">your req=
+uest 178035 is registered and will be processed according to working hour=
+s of technical support team.</span></span></p>=0D
+=0D
+<p><span style=3D"font-size:14px"><span style=3D"font-size:14px"><strong>=
+Work schedule: </strong><br />=0D
+9 a.m. to 6 p.m. Monday through Friday excluding holidays.</span></span><=
+/p>=0D
+=0D
+<hr align=3D"left" width=3D"25%" />=0D
+<div><span style=3D"font-size:14px"><span style=3D"font-size:12px"><span =
+style=3D"color:#808080"><strong>You can continue communication by mail, g=
+o to the portal or Mobile App </strong></span><br />=0D
+<a href=3D"https://play.google.com/store/apps/details?id=3Dru.okdesk.clie=
+ntsmobile">Android</a> |&nbsp;<a href=3D"https://itunes.apple.com/in/app/=
+=D0=B7=D0=B0=D1=8F=D0=B2=D0=BA=D0=B0-=D0=B2-okdesk/id1434851819">iOS</a><=
+br />=0D
+<strong>Authorization code:</strong> 6987-4034-4392-8024</span><br />=0D
+&nbsp; </span>=0D
+=0D
+<p><span style=3D"font-size:14px">&nbsp;</span></p>=0D
+<span style=3D"font-size:14px"> </span></div>=0D
+</div>=0D
+<span style=3D"font-size:14px"> </span><br />=0D
+			&nbsp;</p>=0D
+			</div>=0D
+			</div>=0D
+			</div>=0D
+			</div>=0D
+=0D
+			<div style=3D"text-align: center;font-size: 12px;line-height: 17px;col=
+or: black;font-family: HelveticaNeue-Light, Helvetica Neue Light, Helveti=
+ca Neue, Helvetica, Arial, Lucida Grande, sans-serif;">=0D
+			<div style=3D"margin-left: 20px;margin-right: 20px;margin-top: 20px;ma=
+rgin-bottom: 20px;">=0D
+			<div style=3D"font-size: 12px;line-height: 17px;text-align: center;">=0D=
+
+			<div>=D0=93=D0=9A &quot;=D0=A2=D0=B5=D1=80=D0=BC=D0=B8=D0=BD=D0=B0=D0=BB=
+=D1=8C=D0=BD=D1=8B=D0=B5 =D1=82=D0=B5=D1=85=D0=BD=D0=BE=D0=BB=D0=BE=D0=B3=
+=D0=B8=D0=B8&quot;<br />=0D
+			=D0=9E=D0=9E=D0=9E &quot;=D0=9C=D1=83=D0=BB=D1=8C=D1=82=D0=B8=D0=BF=D0=
+=B0=D1=81&quot;<br />=0D
+			+7 (499) 710-34-30<br />=0D
+			www.termt.ru</div>=0D
+			</div>=0D
+			</div>=0D
+			</div>=0D
+			</td>=0D
+		</tr>=0D
+	</tbody>=0D
+</table>=0D
+</div>=
+
+----==_mimepart_69baa019654fb_11d74120387dd--
+
+----==_mimepart_69baa0196563d_11d74120388b3--
+
+----==_mimepart_69baa01965747_11d7412038955--
+
+----==_mimepart_69baa01965850_11d74120390a8--

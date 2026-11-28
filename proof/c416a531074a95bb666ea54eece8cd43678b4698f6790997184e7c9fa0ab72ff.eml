@@ -1,0 +1,110 @@
+Return-Path: <academic@engineering-sciences.com>
+Delivered-To: lorenz
+Received: from sam ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id ePdAIk+U52iKBhUADozqwA:P1
+	(envelope-from <academic@engineering-sciences.com>)
+	for <lorenz>; Thu, 09 Oct 2025 12:54:07 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam with LMTPS
+	id ePdAIk+U52iKBhUADozqwA
+	(envelope-from <academic@engineering-sciences.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Thu, 09 Oct 2025 12:54:07 +0200
+Received: from engineering-sciences.com ([212.227.27.54]:56753)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <academic@engineering-sciences.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1v6oHc-0000000BWpT-3wDT
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 09 Oct 2025 12:54:07 +0200
+Received: from engineering-sciences.com (pedantic-stonebraker.212-227-27-54.plesk.page [212.227.27.54])
+	by pedantic-stonebraker.212-227-27-54.plesk.page (Postfix) with ESMTPSA id ABE51443F9
+	for <lorenz@mpi-inf.mpg.de>; Thu,  9 Oct 2025 10:54:03 +0000 (UTC)
+X-Notes-Item: [BBB]   RCVD_TLS_ALL  FROM_HAS_DN  FROM_EQ_ENVFROM  DMARC_POLICY_ALLOW  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  PREVIOUSLY_DELIVERED  BAD_REP_POLICIES  R_DKIM_ALLOW  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_VERYGOOD  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  ARC_NA  BAYES_SPAM  DKIM_TRACE  
+    [HH] RCVD_IN_MSPIKE_H4 DKIM_VALID DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF RCVD_IN_MSPIKE_WL BAYES_00 ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=engineering-sciences.com; s=default; t=1760007243;
+	bh=ls+JC3+ZIbqYQU70k7wV00UmvLv2N1Q4tPFx1WvmhOs=; h=To:From:Subject;
+	b=ZP5pr6FkKt8OBgBWacW8V8vov8pL/784kiIplvo3/g/BpYx4NIYJ83rmmAei3WBnn
+	 kUKalXK66ltA5J0GKIornCfbd+I/efgLoKtNxiK0C8Xc6+rDEjp0fznny54jXc6BlS
+	 Z5oYXp/C5/UXv2Is4A/tnk27PQCk4uMa0KBPM3jLG1VL5MzqK2e4yWFm+5LDz1+7dA
+	 AqH8nTlB8Wbpw463VVsQzFsdp5htEcMF5ARcBpQsdaaTaa3wPXqt0OoR7LE0vH8fRJ
+	 ZyEfOni7u6/b63vgNGkiSutH036W7yBgS+s2urduYWk3AWttt3SdglmZfhiPN3dE3r
+	 8U6ps2h2liJ4g==
+Date: Thu, 9 Oct 2025 12:54:03 +0200
+To: lorenz@mpi-inf.mpg.de
+From: Richard Huber <academic@engineering-sciences.com>
+Subject: Recent Academic Job Postings
+Message-ID: 
+ <hIonA0G1liPjmFUnUGBvbKVOd63IPn6WsxcEa3vm78@engineering-sciences.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-PPP-Message-ID: 
+ <176000724389.2824888.3949527593507156007@pedantic-stonebraker.212-227-27-54.plesk.page>
+X-PPP-Vhost: engineering-sciences.com
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 3.2 (+++)
+X-RSPAMD-Report: Action: no action
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: RWL_MAILSPIKE_VERYGOOD(-0.20)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: BAYES_SPAM(3.44)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: hIonA0G1liPjmFUnUGBvbKVOd63IPn6WsxcEa3vm78@engineering-sciences.com
+X-RSPAMD-Bar: +++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_MSPIKE_H4 RBL: Very Good reputation (+4)
+ *      [212.227.27.54 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ -------------------------------------------------------------------------------
+ * -2.1 Total Score
+X-Spam-MPI-Level: [BBB]   RCVD_TLS_ALL  FROM_HAS_DN  FROM_EQ_ENVFROM  DMARC_POLICY_ALLOW  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  PREVIOUSLY_DELIVERED  BAD_REP_POLICIES  R_DKIM_ALLOW  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_VERYGOOD  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  ARC_NA  BAYES_SPAM  DKIM_TRACE  
+    [HH] RCVD_IN_MSPIKE_H4 DKIM_VALID DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF RCVD_IN_MSPIKE_WL BAYES_00 
+X-MPI-Decontamination: 210AD00D824AF0A06AE63FF9D3CA524C9531260C
+X-TUID: RsVlpPPTUgN9
+
+Dear Colleagues,
+
+There are new academic vacancies that have recently become available on Computeroxy in the past 15 days.
+
+Take a look at the latest academic positions or share your own opportunities on Computeroxy . com
+
+Best regards,
+
+Richard Huber
+
+Computeroxy Engineeroxy Physicaloxy Psychoneuroxy Educaloxy Socioloxy
+Medicinoxy Bioloxy Interdisciplinoxy Adminoxy Americanoxy Universitoxy
+
+If you do not wish to receive Computeroxy messages or have received them in error at lorenz mpi-inf mpg de, 
+you may stop by responding to that message with the word STOP in the subject line. Thank you very much.
+

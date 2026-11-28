@@ -1,0 +1,847 @@
+Return-Path: <bounce+bounce_69f36b11d89fb287158606@auctorespublishingonline.com>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id 0GCeOtvW82kQ1CUA0JsgaQ:P1
+	(envelope-from <bounce+bounce_69f36b11d89fb287158606@auctorespublishingonline.com>)
+	for <lorenz>; Fri, 01 May 2026 00:25:32 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id 0GCeOtvW82kQ1CUA0JsgaQ
+	(envelope-from <bounce+bounce_69f36b11d89fb287158606@auctorespublishingonline.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Fri, 01 May 2026 00:25:32 +0200
+Received: from list5.clinicalcasereportsauctores.org ([193.181.214.154]:37220)
+	by juno.mpi-klsb.mpg.de (envelope-from <bounce+bounce_69f36b11d89fb287158606@auctorespublishingonline.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wIZp2-0000000Grsg-35BK
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 01 May 2026 00:25:31 +0200
+Received: from pk.auctorespublishingonline.com (unknown [5.255.122.49])
+	by list5.clinicalcasereportsauctores.org (Postfix) with ESMTPA id 1EF6A7F119
+	for <lorenz@mpi-inf.mpg.de>; Thu, 30 Apr 2026 22:15:32 +0000 (UTC)
+X-Notes-Item: [BBBBBBBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  ALIAS_RESOLVED  R_DKIM_NA  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  MISSING_XM_UA  NEURAL_SPAM  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  TAGGED_FROM  TO_DN_ALL  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  DBL_SPAM  GREYLIST  URI_COUNT_ODD  FUZZY_RATELIMITED  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RECEIVED_SPAMHAUS_XBL  HAS_REPLYTO  BAYES_SPAM  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [ijccr@auctorespublishingonline.com, bounce@auctorespublishingonline.com]
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: R_DKIM_NA(0.00); Missing DKIM signature
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [193.181.214.154:from]
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:193.181.214.154]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ASN(0.00) [asn:44803, ipnet:193.181.208.0/20, country:DK]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [0.403]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [auctorespublishingonline.com, none]
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [bounce_69f36b11d89fb287158606]
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: DBL_SPAM(6.50); A domain in the message is listed in Spamhaus DBL as spam [auctorespublishingonline.com:from_smtp, auctorespublishingonline.com:replyto, auctorespublishingonline.com:from_mime, auctorespublishingonline.com:url]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: URI_COUNT_ODD(1.00); Odd number of URIs in multipart/alternative message [1]
+ X-Symbol: FUZZY_RATELIMITED(0.00); Fuzzy rate limit is reached [rspamd.com]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [ijccr@auctorespublishingonline.com, bounce@auctorespublishingonline.com]
+ X-Symbol: RECEIVED_SPAMHAUS_XBL(1.00); Received address is listed in Spamhaus XBL [5.255.122.49:received]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [ijccr@auctorespublishingonline.com]
+ X-Symbol: BAYES_SPAM(0.01); Message probably spam, probability:  [49.27%]
+ 
+ X-Milter-Del: X-Spam
+    [X] URIBL_DBL_SPAM RCVD_IN_MSPIKE_H2 BAYES_00 DATE_IN_PAST_06_12 HTML_MESSAGE ;
+    name=$DNSBLSite
+Message-ID: <0e8cc97130d3749d8e92ffcda949b22e@swift.generated>
+Date: Thu, 30 Apr 2026 14:45:37 +0000
+Subject: Clinical Research and Reports
+From: Lea Sanchez <ijccr@auctorespublishingonline.com>
+Reply-To: ijccr@auctorespublishingonline.com
+To: LorenzLeutgeb <lorenz@mpi-inf.mpg.de>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1777560337_ab0b0e47f68e8a87ee8412407ab70913_=_"
+X-EMAIL-ID: 218
+List-Unsubscribe: <mailto:bounce+unsubscribe_69f36b11d89fb287158606@auctorespublishingonline.com>,
+ <https://pk.auctorespublishingonline.com/email/unsubscribe/69f36b11d89fb287158606>
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 8.8 (++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: REPLYTO_ADDR_EQ_FROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: ALIAS_RESOLVED(0.00)
+ Symbol: R_DKIM_NA(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: DBL_SPAM(6.50)
+ Symbol: GREYLIST(0.00)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: FUZZY_RATELIMITED(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: RECEIVED_SPAMHAUS_XBL(1.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(0.01)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [ijccr@auctorespublishingonline.com, bounce@auctorespublishingonline.com]
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: R_DKIM_NA(0.00); Missing DKIM signature
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [193.181.214.154:from]
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:193.181.214.154]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ASN(0.00) [asn:44803, ipnet:193.181.208.0/20, country:DK]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [0.403]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [auctorespublishingonline.com, none]
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [bounce_69f36b11d89fb287158606]
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: DBL_SPAM(6.50); A domain in the message is listed in Spamhaus DBL as spam [auctorespublishingonline.com:from_smtp, auctorespublishingonline.com:replyto, auctorespublishingonline.com:from_mime, auctorespublishingonline.com:url]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: URI_COUNT_ODD(1.00); Odd number of URIs in multipart/alternative message [1]
+ X-Symbol: FUZZY_RATELIMITED(0.00); Fuzzy rate limit is reached [rspamd.com]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [ijccr@auctorespublishingonline.com, bounce@auctorespublishingonline.com]
+ X-Symbol: RECEIVED_SPAMHAUS_XBL(1.00); Received address is listed in Spamhaus XBL [5.255.122.49:received]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [ijccr@auctorespublishingonline.com]
+ X-Symbol: BAYES_SPAM(0.01); Message probably spam, probability:  [49.27%]
+ Message-ID: 0e8cc97130d3749d8e92ffcda949b22e@swift.generated
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: ++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ *  2.5 URIBL_DBL_SPAM Contains a spam URL listed in the Spamhaus DBL
+ *      blocklist
+ *      [URI: pk.auctorespublishingonline.com]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [193.181.214.154 listed in wl.mailspike.net]
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.5 DATE_IN_PAST_06_12 Date: is 6 to 12 hours before Received: date
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * 01.1 Total Score
+X-Spam-MPI-Level: [BBBBBBBB]   FROM_HAS_DN  FROM_NEQ_ENVFROM  REPLYTO_ADDR_EQ_FROM  RCVD_COUNT_TWO  HAS_LIST_UNSUB  PREVIOUSLY_DELIVERED  MIME_GOOD  ALIAS_RESOLVED  R_DKIM_NA  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  MISSING_XM_UA  NEURAL_SPAM  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  TAGGED_FROM  TO_DN_ALL  RCVD_TLS_LAST  TO_MATCH_ENVRCPT_ALL  DBL_SPAM  GREYLIST  URI_COUNT_ODD  FUZZY_RATELIMITED  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  FORGED_SENDER  RECEIVED_SPAMHAUS_XBL  HAS_REPLYTO  BAYES_SPAM  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_NEQ_ENVFROM(0.00); From address is different to the envelope [ijccr@auctorespublishingonline.com, bounce@auctorespublishingonline.com]
+ X-Symbol: REPLYTO_ADDR_EQ_FROM(0.00); Reply-To header is identical to SMTP From
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: R_DKIM_NA(0.00); Missing DKIM signature
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [193.181.214.154:from]
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:193.181.214.154]
+ X-Symbol: RCVD_VIA_SMTP_AUTH(0.00); Authenticated hand-off was seen in Received headers
+ X-Symbol: ASN(0.00) [asn:44803, ipnet:193.181.208.0/20, country:DK]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [0.403]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [auctorespublishingonline.com, none]
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [bounce_69f36b11d89fb287158606]
+ X-Symbol: TO_DN_ALL(0.00); All the recipients have display names
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: DBL_SPAM(6.50); A domain in the message is listed in Spamhaus DBL as spam [auctorespublishingonline.com:from_smtp, auctorespublishingonline.com:replyto, auctorespublishingonline.com:from_mime, auctorespublishingonline.com:url]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: URI_COUNT_ODD(1.00); Odd number of URIs in multipart/alternative message [1]
+ X-Symbol: FUZZY_RATELIMITED(0.00); Fuzzy rate limit is reached [rspamd.com]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FORGED_SENDER(0.30); Sender is forged (different From: header and smtp MAIL FROM: addresses) [ijccr@auctorespublishingonline.com, bounce@auctorespublishingonline.com]
+ X-Symbol: RECEIVED_SPAMHAUS_XBL(1.00); Received address is listed in Spamhaus XBL [5.255.122.49:received]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [ijccr@auctorespublishingonline.com]
+ X-Symbol: BAYES_SPAM(0.01); Message probably spam, probability:  [49.27%]
+ 
+ X-Milter-Del: X-Spam
+    [X] URIBL_DBL_SPAM RCVD_IN_MSPIKE_H2 BAYES_00 DATE_IN_PAST_06_12 HTML_MESSAGE 
+X-MPI-Decontamination: 5778276545CB127D3D0FA73D0D68266F2C5C7E77
+X-TUID: zh7avxluvzxn
+
+
+--_=_swift_1777560337_ab0b0e47f68e8a87ee8412407ab70913_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+=C2=A0
+
+INTERNATIONAL JOURNAL OF CLINICAL CASE REPORTS AND REVIEWS
+=
+
+=C2=A0E-ISSN: 2690-4861
+
+Impact Factor: 3.899
+
+Dear Dr. =C2=
+=A0LorenzLeutgeb=E2=80=8D ,
+Greetings from Journal of=C2=A0International =
+Journal of Clinical Case
+Reports and Reviews!
+[https://pk.auctorespubli=
+shingonline.com/r/cb1d3ef6e5b040ebc9cbda144?ct=3DYTo1OntzOjY6InNvdXJjZSI7YT=
+oyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjIxNTt9czo1OiJlbWFpbCI7aToyM=
+Tg7czo0OiJzdGF0IjtzOjIyOiI2OWYzNmIxMWQ4OWZiMjg3MTU4NjA2IjtzOjQ6ImxlYWQiO3M6=
+NzoiNDA2NTA2MiI7czo3OiJjaGFubmVsIjthOjE6e3M6NToiZW1haWwiO2k6MjE4O319&]
+We=
+ are delighted to update you that_=C2=A0__IJCCR__=C2=A0_is planning to
+re=
+lease=C2=A0Volume 35 Issue 2=C2=A0by the end of this month, Journal accepts=
+
+Case Reports, Reviews/Mini Reviews, Short Commentaries, Editorials,
+Pe=
+rspectives etc.,
+We sincerely appreciate your professionalism and experti=
+se after
+reviewing your previously published articles.
+We would like to=
+ invite you to submit your unpublished manuscripts for
+publication in our=
+ journal as well. Submitting your manuscript by=C2=A0May
+15th, 2026.=
+=C2=A0would be highly appreciated.
+If your manuscript is prepared and rea=
+dy for submission,kindly submit
+it through our=C2=A0online submission sys=
+tem
+[https://pk.auctorespublishingonline.com/r/5d0741a8a04ae55c7d96ea3f6?=
+ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6MT=
+tpOjIxNTt9czo1OiJlbWFpbCI7aToyMTg7czo0OiJzdGF0IjtzOjIyOiI2OWYzNmIxMWQ4OWZiM=
+jg3MTU4NjA2IjtzOjQ6ImxlYWQiO3M6NzoiNDA2NTA2MiI7czo3OiJjaGFubmVsIjthOjE6e3M6=
+NToiZW1haWwiO2k6MjE4O319&]=C2=A0please
+send it as an attachment to this=
+
+email.(or)=C2=A0contact@auctorespublishing.com
+When you are submitting=
+ through our INFO mail, please mention the
+respective Editorial Coordinat=
+or name=C2=A0(Lea Sanchez)
+If you are interested in joining our Editorial=
+ Board, kindly share
+your CV, a short biography, your research interests,=
+ and a recent
+photograph.
+Note:=C2=A0We are currently conducting Specia=
+l Issues
+[https://pk.auctorespublishingonline.com/r/2280e8555e05db7bc1dea=
+cf6e?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO=
+2k6MTtpOjIxNTt9czo1OiJlbWFpbCI7aToyMTg7czo0OiJzdGF0IjtzOjIyOiI2OWYzNmIxMWQ4=
+OWZiMjg3MTU4NjA2IjtzOjQ6ImxlYWQiO3M6NzoiNDA2NTA2MiI7czo3OiJjaGFubmVsIjthOjE=
+6e3M6NToiZW1haWwiO2k6MjE4O319&]
+in the International Journal of Clinical =
+Case Reports and Reviews. If
+you are interested in contributing to any of=
+ the listed topics, we
+kindly invite you to prepare and submit your manus=
+cript.
+
+Best Regards,
+Lea Sanchez,
+Editorial Coordinator,
+Interna=
+tional Journal of Clinical Case Reports and Reviews,
+Auctores Publishing =
+LLC, USA.
+Office: +1-(302)-520-2644
+
+Disclaimer:=C2=A0This email is i=
+ntended only for the named recipient. If
+received in error, please notify=
+ the sender and delete it.
+Unauthorized use is prohibited, and we are not=
+ liable for any loss
+arising from this message or its attachments.
+
+=
+=C2=A0
+
+=C2=A0
+
+=C2=A0
+
+=C2=A0
+
+--_=_swift_1777560337_ab0b0e47f68e8a87ee8412407ab70913_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.=
+w3.org/TR/html4/loose.dtd"><!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Tra=
+nsitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" lang=3D"en" class=3D" js flexb=
+ox flexboxlegacy canvas canvastext webgl no-touch geolocation postmessage n=
+o-websqldatabase indexeddb hashchange history draganddrop websockets rgba h=
+sla multiplebgs backgroundsize borderimage borderradius boxshadow textshado=
+w opacity cssanimations csscolumns cssgradients no-cssreflections csstransf=
+orms csstransforms3d csstransitions fontface generatedcontent video audio l=
+ocalstorage sessionstorage webworkers no-applicationcache svg inlinesvg smi=
+l svgclippaths responsejs " style=3D""><head>
+        <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Du=
+tf-8" />
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1" />
+        <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+        <meta name=3D"robots" content=3D"noindex, nofollow" />
+        <title>Clinical Research and Reports</title>
+        <style type=3D"text/css">
+            body, table, td, a{-webkit-text-size-adjust: 100%; -ms-text-siz=
+e-adjust: 100%;}
+            table, td{mso-table-lspace: 0pt; mso-table-rspace: 0pt;}
+            img{border: 0; height: auto; line-height: 100%; outline: none; =
+text-decoration: none; -ms-interpolation-mode: bicubic;}
+            table{border-collapse: collapse !important;}
+            body{font-family: 'Open Sans', Verdana, Arial, sans-serif; heig=
+ht: 100% !important; margin: 0 !important; padding: 0 !important; width: 10=
+0% !important; -webkit-font-smoothing: antialiased !important; font-smoothi=
+ng: antialiased !important;}
+            div[style*=3D"margin: 16px 0;"] { margin:0 !important; }
+            a[x-apple-data-detectors] {
+                color: inherit !important;
+                text-decoration: none !important;
+                font-size: inherit !important;
+                font-family: inherit !important;
+                font-weight: inherit !important;
+                line-height: inherit !important;
+            }
+            @media only screen and (min-width: 660px) {
+                .shrinker {
+                    padding: 0 55px !important;
+                }
+                .c4 {
+                    width: 35% !important;
+                    float: left !important;
+                    display: block !important;
+                }
+                .c8 {
+                    width: 60% !important;
+                    padding-left: 5% !important;
+                    float: left !important;
+                    display: block !important;
+                }
+            }
+            @media only screen and (max-width: 660px) {
+                .shrinker {
+                    width: 100% !important;
+                }
+                .c1,.c2,.c3,.c4,.c5,.c6,.c7,.c8,.c10,.c11,.c12 {
+                    width: 100% !important;
+                    float: left !important;
+                    display: block;
+                    padding: 0 !important;
+                    margin: 10px 0;
+                }
+            }
+        </style>
+        <!--[if !mso]><!---->
+        <style type=3D"text/css">
+            /* Opens sans font */
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://pk.auctorespublishingonline.com/themes/auro=
+ra/assets/open-sans/OpenSans-Regular.WOFF') format('woff'),
+                   url('https://pk.auctorespublishingonline.com/themes/auro=
+ra/assets/open-sans/OpenSans-Regular.ttf')  format('truetype');=20
+              font-weight: 300;
+            }
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://pk.auctorespublishingonline.com/themes/auro=
+ra/assets/open-sans/OpenSans-Italic.WOFF') format('woff'),
+                   url('https://pk.auctorespublishingonline.com/themes/auro=
+ra/assets/open-sans/OpenSans-Italic.ttf')  format('truetype');=20
+              font-weight: 300;
+              font-style: italic;
+            }
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://pk.auctorespublishingonline.com/themes/auro=
+ra/assets/open-sans/OpenSans-SemiBold.WOFF') format('woff'),
+                   url('https://pk.auctorespublishingonline.com/themes/auro=
+ra/assets/open-sans/OpenSans-SemiBold.ttf')  format('truetype');=20
+              font-weight: 700;
+            }
+            @font-face {
+              font-family: 'Open Sans';
+              src: url('https://pk.auctorespublishingonline.com/themes/auro=
+ra/assets/open-sans/OpenSans-SemiBoldItalic.WOFF') format('woff'),
+                   url('https://pk.auctorespublishingonline.com/themes/auro=
+ra/assets/open-sans/OpenSans-SemiBoldItalic.ttf')  format('truetype');=20
+              font-weight: 700;
+              font-style: italic;
+            }
+        </style>
+        <!--<![endif]-->
+                                      </head>
+    <body style=3D"margin:0; padding:0;" class=3D"ui-sortable">
+    <!--[if mso]>
+    <style type=3D"text/css">
+    body, table, td {font-family: 'Open Sans', Verdana, Arial, sans-serif; =
+!important;}
+    </style>
+    <![endif]-->
+    <table width=3D"100%" height=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0" align=3D"center">
+        <tbody><tr>
+            <td width=3D"100%" valign=3D"top" align=3D"center">
+                <center>
+                    <!-- START HERO -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <div data-slot-container=3D"1" class=3D"ui-=
+sortable">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif;" class=3D"shrinker ui-sort=
+able" data-slot-container=3D"1">
+                                            <div data-slot=3D"text"><table =
+align=3D"center" bgcolor=3D"#00bf9a" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"max-width:660px; background: #00bf9a;" width=3D"100%"><=
+tbody><tr><td align=3D"center" bgcolor=3D"#00bf9a" class=3D"shrinker" style=
+=3D"font-family: 'Open Sans', Verdana, Arial, sans-serif; background: #00bf=
+9a; padding: 0 15px;"><table align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" style=3D"max-width:550px; background: #ffffff" width=3D=
+"100%"><tbody><tr><td height=3D"40" style=3D"font-size: 40px; line-height: =
+40px;">=C2=A0<br /></td></tr><tr><td align=3D"center" style=3D"padding: 0 1=
+5px" valign=3D"top"><h1 style=3D"text-align: center; font-family: 'Open San=
+s', Verdana, Arial, sans-serif; font-size:36px; line-height:36px; font-weig=
+ht:700; color:#212121; padding:0; margin:0;"><span style=3D"font-size: 24px=
+;"><span style=3D"font-family: Georgia,serif;"><span style=3D"color: rgb(41=
+, 105, 176);"><strong>International Journal of Clinical Case Reports and Re=
+views</strong></span></span></span></h1></td></tr><tr><td height=3D"20" sty=
+le=3D"font-size: 20px; line-height: 20px;"><div style=3D"text-align: center=
+;"><span style=3D"font-family: Georgia,serif;"><span style=3D"color: rgb(0,=
+ 168, 133);"><span style=3D"font-size: 24px;">=C2=A0<strong>E-ISSN: 2690-48=
+61</strong></span></span></span></div><br /></td></tr><tr><td align=3D"cent=
+er" style=3D"padding: 0 15px" valign=3D"top"><p style=3D"text-align: center=
+; font-family: 'Open Sans', Verdana, Arial, sans-serif; font-size:16px; lin=
+e-height:24px; font-weight:400; color:#212121; padding:0; margin:0;"><span =
+style=3D"font-family: Georgia,serif;"><span style=3D"font-size: 18px;"><str=
+ong>Impact Factor: 3.899</strong></span></span></p></td></tr></tbody></tabl=
+e><br /></td></tr></tbody></table></div></td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END HERO -->
+                    <!-- START SECTION 1 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                            <div data-slot=3D"text" class=
+=3D""><div style=3D"text-align: justify;"><span style=3D"font-size: 18px;">=
+<span style=3D"font-family: Times New Roman,Times,serif;"><span style=3D"ba=
+ckground-color: rgb(239, 239, 239);"><span style=3D"color: rgb(0, 0, 0);"><=
+strong>Dear Dr. =C2=A0<span class=3D"atwho-inserted" data-atwho-at-query=3D=
+"{fi" data-fr-verified=3D"true">LorenzLeutgeb</span>=E2=80=8D ,</strong></s=
+pan></span></span></span></div><div style=3D"text-align: justify;"><span st=
+yle=3D"font-size: 18px;"><span style=3D"font-family: Times New Roman,Times,=
+serif;"><span style=3D"background-color: rgb(239, 239, 239);"><span style=
+=3D"color: rgb(0, 0, 0);">Greetings from Journal of<strong>=C2=A0</strong><=
+a href=3D"https://pk.auctorespublishingonline.com/r/cb1d3ef6e5b040ebc9cbda1=
+44?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k=
+6MTtpOjIxNTt9czo1OiJlbWFpbCI7aToyMTg7czo0OiJzdGF0IjtzOjIyOiI2OWYzNmIxMWQ4OW=
+ZiMjg3MTU4NjA2IjtzOjQ6ImxlYWQiO3M6NzoiNDA2NTA2MiI7czo3OiJjaGFubmVsIjthOjE6e=
+3M6NToiZW1haWwiO2k6MjE4O319&"><strong>International Journal of Clinical Cas=
+e Reports and Reviews!</strong></a></span></span></span></span></div><div s=
+tyle=3D"text-align: justify;"><span style=3D"font-size: 18px;"><span style=
+=3D"font-family: Times New Roman,Times,serif;"><span style=3D"background-co=
+lor: rgb(239, 239, 239);"><span style=3D"color: rgb(0, 0, 0);">We are delig=
+hted to update you that<strong><em>=C2=A0</em><em>IJCCR</em><em>=C2=A0</em>=
+</strong>is planning to release<strong>=C2=A0Volume 35 Issue 2=C2=A0</stron=
+g>by the end of this month, Journal accepts Case Reports, Reviews/Mini Revi=
+ews, Short Commentaries, Editorials, Perspectives etc.,</span></span></span=
+></span></div><div style=3D"text-align: justify;"><span style=3D"font-size:=
+ 18px;"><span style=3D"font-family: Times New Roman,Times,serif;"><span sty=
+le=3D"background-color: rgb(239, 239, 239);"><span style=3D"color: rgb(0, 0=
+, 0);">We sincerely appreciate your professionalism and expertise after rev=
+iewing your previously published articles.</span></span></span></span></div=
+><div style=3D"text-align: justify;"><span style=3D"font-size: 18px;"><span=
+ style=3D"font-family: Times New Roman,Times,serif;"><span style=3D"backgro=
+und-color: rgb(239, 239, 239);"><span style=3D"color: rgb(0, 0, 0);">We wou=
+ld like to invite you to submit your unpublished manuscripts for publicatio=
+n in our journal as well. Submitting your manuscript by=C2=A0</span></span>=
+</span><span style=3D"font-family: Verdana, Geneva, sans-serif;"><span styl=
+e=3D"color: rgb(0, 168, 133);"><strong>May 15th, 2026.</strong></span></spa=
+n><span style=3D"font-family: Times New Roman,Times,serif;"><span style=3D"=
+background-color: rgb(239, 239, 239);"><span style=3D"color: rgb(0, 0, 0);"=
+>=C2=A0would be highly appreciated.</span></span></span></span></div><div s=
+tyle=3D"text-align: justify;"><span style=3D"font-size: 18px;"><span style=
+=3D"font-family: Times New Roman,Times,serif;"><span style=3D"background-co=
+lor: rgb(239, 239, 239);"><span style=3D"color: rgb(0, 0, 0);">If your manu=
+script is prepared and ready for submission,kindly submit it through our</s=
+pan></span><a href=3D"https://pk.auctorespublishingonline.com/r/5d0741a8a04=
+ae55c7d96ea3f6?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24=
+uZXZlbnQiO2k6MTtpOjIxNTt9czo1OiJlbWFpbCI7aToyMTg7czo0OiJzdGF0IjtzOjIyOiI2OW=
+YzNmIxMWQ4OWZiMjg3MTU4NjA2IjtzOjQ6ImxlYWQiO3M6NzoiNDA2NTA2MiI7czo3OiJjaGFub=
+mVsIjthOjE6e3M6NToiZW1haWwiO2k6MjE4O319&"><span style=3D"background-color: =
+rgb(239, 239, 239);"><span style=3D"color: rgb(0, 0, 0);">=C2=A0</span></sp=
+an><span style=3D"color: rgb(85, 57, 130);"><span style=3D"background-color=
+: rgb(255, 255, 255);"><strong>online submission system</strong></span></sp=
+an></a><span style=3D"background-color: rgb(239, 239, 239);"><span style=3D=
+"color: rgb(0, 0, 0);">=C2=A0please send it as an attachment to this email.=
+(or)=C2=A0</span><strong><u>contact@auctorespublishing.com</u></strong></sp=
+an></span></span></div><div style=3D"text-align: justify;"><span style=3D"f=
+ont-size: 18px;"><span style=3D"font-family: Verdana,Geneva,sans-serif;"><s=
+pan style=3D"background-color: rgb(239, 239, 239);"><span style=3D"color: r=
+gb(226, 80, 65);"><strong>When you are submitting through our INFO mail, pl=
+ease mention the respective Editorial Coordinator name</strong></span></spa=
+n></span><span style=3D"font-family: Verdana, Geneva, sans-serif;"><span st=
+yle=3D"background-color: rgb(239, 239, 239);"><span style=3D"color: rgb(0, =
+0, 0);">=C2=A0<strong>(Lea Sanchez)</strong></span></span></span></span></d=
+iv><div style=3D"text-align: justify;"><span style=3D"font-size: 18px;"><sp=
+an style=3D"font-family: Times New Roman,Times,serif;"><span style=3D"backg=
+round-color: rgb(239, 239, 239);"><span style=3D"color: rgb(0, 0, 0);">If y=
+ou are interested in joining our <strong>Editorial Board,</strong> kindly s=
+hare your CV, a short biography, your research interests, and a recent phot=
+ograph.</span></span></span></span></div><div style=3D"text-align: justify;=
+"><span style=3D"font-size: 18px;"><span style=3D"font-family: Times New Ro=
+man,Times,serif;"><span style=3D"background-color: rgb(239, 239, 239);"><sp=
+an style=3D"color: rgb(0, 0, 0);"><strong>Note:=C2=A0</strong>We are curren=
+tly conducting <a href=3D"https://pk.auctorespublishingonline.com/r/2280e85=
+55e05db7bc1deacf6e?ct=3DYTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGF=
+pZ24uZXZlbnQiO2k6MTtpOjIxNTt9czo1OiJlbWFpbCI7aToyMTg7czo0OiJzdGF0IjtzOjIyOi=
+I2OWYzNmIxMWQ4OWZiMjg3MTU4NjA2IjtzOjQ6ImxlYWQiO3M6NzoiNDA2NTA2MiI7czo3OiJja=
+GFubmVsIjthOjE6e3M6NToiZW1haWwiO2k6MjE4O319&"><strong>Special Issues</stron=
+g></a> in the <strong>International Journal of Clinical Case Reports and Re=
+views.</strong> If you are interested in contributing to any of the listed =
+topics, we kindly invite you to prepare and submit your manuscript.<div><br=
+ /></div><strong>Best Regards,<br />Lea Sanchez,<br />Editorial Coordinator=
+,<br />International Journal of Clinical Case Reports and Reviews,<br />Auc=
+tores Publishing LLC, USA.<br />Office: +1-(302)-520-2644</strong></span></=
+span></span></span></div><div style=3D"text-align: justify;"><span style=3D=
+"font-size: 18px;"><span style=3D"font-family: Times New Roman,Times,serif;=
+"><span style=3D"background-color: rgb(239, 239, 239);"><span style=3D"colo=
+r: rgb(0, 0, 0);"><br /></span></span></span></span><span style=3D"font-siz=
+e: 10px;"><span style=3D"font-family: Times New Roman,Times,serif;"><span s=
+tyle=3D"background-color: rgb(239, 239, 239);"><span style=3D"color: rgb(0,=
+ 0, 0);"><div><strong>Disclaimer:=C2=A0</strong>This email is intended only=
+ for the named recipient. If received in error, please notify the sender an=
+d delete it. Unauthorized use is prohibited, and we are not liable for any =
+loss arising from this message or its attachments.</div></span></span></spa=
+n></span></div></div>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 1-->
+                    <!-- START SECTION 2 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 2 -->
+                    <!-- START SECTION 3 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 3 -->
+                    <!-- START SECTION 4 -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; background:#f0f0f0; color:=
+#212121; padding: 0 15px;" class=3D"shrinker ui-sortable" data-slot-contain=
+er=3D"1">
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SECTION 4 -->
+                   <!-- START COMPANY INFO -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td height=3D"15" style=3D"font-siz=
+e: 15px; line-height: 15px;">=C2=A0</td>
+                                    </tr>
+                                    <tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; color:#212121; text-transf=
+orm: uppercase;" data-slot-container=3D"1" class=3D"ui-sortable">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td height=3D"15" style=3D"font-siz=
+e: 15px; line-height: 15px;">=C2=A0</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END COMPANY INFO -->
+                    <!-- START COPYRIGHT -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" style=3D"font-=
+family: 'Open Sans', Verdana, Arial, sans-serif; color:#212121; text-transf=
+orm: uppercase;" data-slot-container=3D"1" class=3D"ui-sortable">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td height=3D"20" style=3D"font-siz=
+e: 20px; line-height: 20px;">=C2=A0</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END COPYRIGHT -->
+                    <!-- START SOCIAL -->
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ height=3D"100%" width=3D"100%" data-section-wrapper=3D"1">
+                        <tbody><tr data-section=3D"1">
+                            <td align=3D"center" height=3D"100%" valign=3D"=
+top" width=3D"100%">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align=3D"center" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" width=3D"660">
+                                <tr>
+                                <td align=3D"center" valign=3D"top" width=
+=3D"660">
+                                <![endif]-->
+                                <table align=3D"center" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px;" bgc=
+olor=3D"#f0f0f0">
+                                    <tbody><tr>
+                                        <td align=3D"center" height=3D"100%=
+" valign=3D"top" width=3D"100%" data-slot-container=3D"1" class=3D"ui-sorta=
+ble">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td height=3D"40" style=3D"font-siz=
+e: 40px; line-height: 40px;">=C2=A0</td>
+                                    </tr>
+                                </tbody></table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <!-- END SOCIAL -->
+                    <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                    </tr>
+                    </table>
+                    <![endif]-->
+                </center>
+            </td>
+        </tr>
+    </tbody></table>             =20
+    <div style=3D"display:none; white-space:nowrap; font:15px courier; line=
+-height:0;">
+    </div>
+<img height=3D"1" width=3D"1" src=3D"https://pk.auctorespublishingonline.co=
+m/email/69f36b11d89fb287158606.gif" alt=3D"" /></body></html>
+
+--_=_swift_1777560337_ab0b0e47f68e8a87ee8412407ab70913_=_--
+

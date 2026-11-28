@@ -1,0 +1,277 @@
+Return-Path: <bounces-grtwu-financialdataapi=gmail.com@kb.d.sender-sib.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id kH7yEttoamjX9gAA62LTzQ:P1
+	(envelope-from <bounces-grtwu-financialdataapi=gmail.com@kb.d.sender-sib.com>)
+	for <lorenz@leutgeb.xyz>; Sun, 06 Jul 2025 12:15:23 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id kH7yEttoamjX9gAA62LTzQ
+	(envelope-from <bounces-grtwu-financialdataapi=gmail.com@kb.d.sender-sib.com>)
+	for <lorenz@leutgeb.xyz>; Sun, 06 Jul 2025 14:15:23 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=sendinblue.com header.s=mail header.b=EmWSs75S;
+	dmarc=fail reason="SPF not aligned (relaxed), DKIM not aligned (relaxed)" header.from=gmail.com (policy=none);
+	spf=pass (aspmx1.migadu.com: domain of "bounces-grtwu-financialdataapi=gmail.com@kb.d.sender-sib.com" designates 77.32.148.106 as permitted sender) smtp.mailfrom="bounces-grtwu-financialdataapi=gmail.com@kb.d.sender-sib.com"
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1751804119; a=rsa-sha256; cv=none;
+	b=FwWPxpuFVBhZILI/0vL04Uu8hqf6Yr7Ql1+tptg4wUfQLKQyevhqYX8Fm7HXGyNlr4eV/B
+	1oDE8hRqo0jSKLOMAGWP9bFcfw6I4JNhQhoW41e51VWSSJpJrJEIti618paMPjL9i7zxUT
+	OsMMaq54qNpZCGZ9vOLjcmlpwlRL40Y=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=sendinblue.com header.s=mail header.b=EmWSs75S;
+	dmarc=fail reason="SPF not aligned (relaxed), DKIM not aligned (relaxed)" header.from=gmail.com (policy=none);
+	spf=pass (aspmx1.migadu.com: domain of "bounces-grtwu-financialdataapi=gmail.com@kb.d.sender-sib.com" designates 77.32.148.106 as permitted sender) smtp.mailfrom="bounces-grtwu-financialdataapi=gmail.com@kb.d.sender-sib.com"
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1751804119; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=EYXN+/QMNngX8flEwc93HhDb+V776H7a4FdCGr1IIZQ=;
+	b=fArDpACXNfIOvSM3uQFiDd9l/JovmnUKTIsGtoDYw5CX49dBdKNPPMtg3lQrCyGzGlfG+4
+	iO9xJSdpaeWKpamXLTbGYzAoLLx+jclveMblLrLk4KwYOwk3rSZ7vfoiVNSmI650SwV1uZ
+	Gx9mDBzMtM3qABhj7fjxbjq8czQ5zeY=
+Received: from kb.d.sender-sib.com (kb.d.sender-sib.com [77.32.148.106])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 220269F2A9
+	for <lorenz@leutgeb.xyz>; Sun, 06 Jul 2025 14:15:18 +0200 (CEST)
+DKIM-Signature: a=rsa-sha256; bh=EYXN+/QMNngX8flEwc93HhDb+V776H7a4FdCGr1IIZQ=;
+ c=relaxed/relaxed; d=sendinblue.com;
+ h=to:cc:from:reply-to:subject:date:mime-version:content-type:list-id:list-unsubscribe:x-csa-complaints:list-unsubscribe-post:message-id:sender:x-sib-id:x-mailin-client:x-mailin-campaign:feedback-id;
+ q=dns/txt; s=mail; t=1751804118; v=1;
+ b=EmWSs75SzRY3bEssbmfDZNM53ZLxdmXBiTiZ9zQaGbuBF+QalVs7tl6dlC8Er6l2CzyxKitI
+ EQ0kgRNA2XAJxRu2nf7m/PcMsXpb0jC+KmRTEHAVhML5IYdcg8Mim6KXr/lbLoiFvWBh/OW2aDB
+ y/0V/8FzZxENMsoAkm+xmkWw=
+To: <lorenz@leutgeb.xyz>
+Subject: Stock Market and Financial Data API
+Content-Type: multipart/alternative; boundary="-------?=_48807-8522207170833"
+Date: Sun, 06 Jul 2025 12:15:18 +0000
+Feedback-ID: 77.32.148.106:9527526_1:9527526:Sendinblue
+From: Financial Data <financialdataapi@gmail.com>
+List-Id: OTUyNzUyNi04NDcxLTI= <OTUyNzUyNi04NDcxLTI=.list-id.mailin.fr>
+List-Unsubscribe: <mailto:unsubscribe@kb.d.sender-sib.com?subject=unsub-7yydncfbnfj&body=7yydncfbnfj>,<https://grtwu.r.ag.d.sendibm3.com/mk/un/li/sh/SMJz09a0vkbXpgO0APPFFw0BFA7d/vuyDFHZE-igx>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+MIME-Version: 1.0
+Message-Id: <202506071215.7yydncfbnfj@kb.d.sender-sib.com>
+Reply-To: <financialdataapi@gmail.com>
+X-Csa-Complaints: csa-complaints@eco.de
+X-Mailer: Sendinblue
+X-Mailin-Campaign: 1
+X-Mailin-Client: 9527526
+X-sib-id: 5qvhG-uqiKCRb1fFOoKUh3yVlU4jexzEcYcjZPEgY3Sea7q2f-e8XoV2tfPzE3q9RH-5J3Q8PD94ZJMgmqw3tLYlV_JCnn9S77u9nN2c8ciuFaFPHfhjmxqyzXr-gqJJbT_0xLolxcrprSjfBabNwJsvNtmR2dOjIqVcR_7k9iRoAICXJml3EqSS0aKWjsWgbvnc0g4mUTlxFz6uowOIstWQDw
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: FR
+X-Migadu-Spam-Score: 8.74
+X-Spam-Score: 8.74
+X-Migadu-Queue-Id: 220269F2A9
+X-Migadu-Scanner: mx12.migadu.com
+X-TUID: SUnBy3ZkKSBR
+
+---------?=_48807-8522207170833
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+**Financial Data API** provides end-of-day and intraday stock market data, =
+company financial statements and ratios, insider and institutional trading =
+data, sustainability data, earnings releases, and much more.
+
+=C2=A0
+
+Over 20 years of historical data available, including information on 17.000=
++ stocks, 20.000+ funds, 2000+ ETFs, 13.000+ OTC securities, and 200.000+ d=
+erivatives.=C2=A0
+
+**For more information visit**[**https://grtwu.r.ag.d.sendibm3.com/mk/cl/f/=
+sh/SMK1E8tHeFuBlbThSBLZEcjIcTf7/tPRoAHqPTsCG**](https://financialdata.net/)
+
+
+[Click here to unsubscribe](https://grtwu.r.ag.d.sendibm3.com/mk/un/v2/sh/S=
+MJz09a0vkbXpgO0APPFFw0BFA7d/vuyDFHZE-igx)
+
+
+---------?=_48807-8522207170833
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=UTF-8
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org=
+/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office"><head><meta=
+ http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"><meta h=
+ttp-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge"><meta name=3D"format-de=
+tection" content=3D"telephone=3Dno"><meta name=3D"viewport" content=3D"widt=
+h=3Ddevice-width, initial-scale=3D1.0"><title>Stock Market and Financial Da=
+ta API</title><style type=3D"text/css" emogrify=3D"no">#outlook a { padding=
+:0; } .ExternalClass { width:100%; } .ExternalClass, .ExternalClass p, .Ext=
+ernalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div=
+ { line-height: 100%; } table td { border-collapse: collapse; mso-line-heig=
+ht-rule: exactly; } .editable.image { font-size: 0 !important; line-height:=
+ 0 !important; } .nl2go_preheader { display: none !important; mso-hide:all =
+!important; mso-line-height-rule: exactly; visibility: hidden !important; l=
+ine-height: 0px !important; font-size: 0px !important; } body { width:100% =
+!important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margi=
+n:0; padding:0; } img { outline:none; text-decoration:none; -ms-interpolati=
+on-mode: bicubic; } a img { border:none; } table { border-collapse:collapse=
+; mso-table-lspace:0pt; mso-table-rspace:0pt; } th { font-weight: normal; t=
+ext-align: left; } *[class=3D"gmail-fix"] { display: none !important; } </s=
+tyle><style type=3D"text/css" emogrify=3D"no"> @media (max-width: 600px) { =
+.gmx-killpill { content: ' \03D1';} } </style><style type=3D"text/css" emog=
+rify=3D"no">@media (max-width: 600px) { .gmx-killpill { content: ' \03D1';}=
+ .r0-o { border-style: solid !important; margin: 0 auto 0 0 !important; wid=
+th: 100% !important } .r1-i { background-color: #ffffff !important } .r2-c =
+{ box-sizing: border-box !important; text-align: center !important; valign:=
+ top !important; width: 100% !important } .r3-o { border-style: solid !impo=
+rtant; margin: 0 auto 0 auto !important; width: 100% !important } .r4-i { p=
+adding-left: 0px !important; padding-right: 0px !important; padding-top: 20=
+px !important } .r5-c { box-sizing: border-box !important; display: block !=
+important; valign: top !important; width: 100% !important } .r6-o { border-=
+style: solid !important; width: 100% !important } .r7-c { box-sizing: borde=
+r-box !important; text-align: left !important; valign: top !important; widt=
+h: 100% !important } .r8-c { box-sizing: border-box !important; padding-top=
+: 15px !important; text-align: left !important; valign: top !important; wid=
+th: 100% !important } .r9-c { box-sizing: border-box !important; padding-to=
+p: 30px !important; text-align: left !important; valign: top !important; wi=
+dth: 100% !important } body { -webkit-text-size-adjust: none } .nl2go-respo=
+nsive-hide { display: none } .nl2go-body-table { min-width: unset !importan=
+t } .mobshow { height: auto !important; overflow: visible !important; max-h=
+eight: unset !important; visibility: visible !important } .resp-table { dis=
+play: inline-table !important } .magic-resp { display: table-cell !importan=
+t } } </style><style type=3D"text/css">p, h1, h2, h3, h4, ol, ul, li { marg=
+in: 0; } .nl2go-default-textstyle { color: #3b3f44; font-family: arial,helv=
+etica,sans-serif; font-size: 16px; line-height: 1.5; word-break: break-word=
+ } .default-button { color: #ffffff; font-family: arial,helvetica,sans-seri=
+f; font-size: 16px; font-style: normal; font-weight: normal; line-height: 1=
+.15; text-decoration: none; word-break: break-word } a, a:link { color: #69=
+6969; text-decoration: underline } .default-heading1 { color: #1F2D3D; font=
+-family: arial,helvetica,sans-serif; font-size: 36px; font-weight: 400; wor=
+d-break: break-word } .default-heading2 { color: #1F2D3D; font-family: aria=
+l,helvetica,sans-serif; font-size: 32px; font-weight: 400; word-break: brea=
+k-word } .default-heading3 { color: #1F2D3D; font-family: arial,helvetica,s=
+ans-serif; font-size: 24px; font-weight: 400; word-break: break-word } .def=
+ault-heading4 { color: #1F2D3D; font-family: arial,helvetica,sans-serif; fo=
+nt-size: 18px; font-weight: 400; word-break: break-word } a[x-apple-data-de=
+tectors] { color: inherit !important; text-decoration: inherit !important; =
+font-size: inherit !important; font-family: inherit !important; font-weight=
+: inherit !important; line-height: inherit !important; } .no-show-for-you {=
+ border: none; display: none; float: none; font-size: 0; height: 0; line-he=
+ight: 0; max-height: 0; mso-hide: all; overflow: hidden; table-layout: fixe=
+d; visibility: hidden; width: 0; } </style><!--[if mso]><xml> <o:OfficeDocu=
+mentSettings> <o:AllowPNG/> <o:PixelsPerInch>96</o:PixelsPerInch> </o:Offic=
+eDocumentSettings> </xml><![endif]--><style type=3D"text/css">a:link{color:=
+ #696969; text-decoration: underline;}</style></head><body bgcolor=3D"#ffff=
+ff" text=3D"#3b3f44" link=3D"#696969" yahoo=3D"fix" style=3D"background-col=
+or: #ffffff;"> <table cellpadding=3D"0" border=3D"0" cellspacing=3D"0" styl=
+e=3D" mso-hide: all; display: none;"><tr><td>financialdata.net&zwnj; &nbsp;=
+ &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp=
+; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbs=
+p; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nb=
+sp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &n=
+bsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &=
+nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; =
+&nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj;=
+ &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj=
+; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwn=
+j; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zw=
+nj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&z=
+wnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&=
+zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;=
+&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy=
+;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &sh=
+y;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &s=
+hy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &=
+shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; =
+&shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp;=
+ &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp=
+; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbs=
+p; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nb=
+sp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &n=
+bsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &=
+nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; =
+&nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj;=
+ &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj=
+; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwn=
+j; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zw=
+nj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&z=
+wnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&=
+zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;=
+&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy=
+;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &sh=
+y;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &s=
+hy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &=
+shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; =
+&shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp;=
+ &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp=
+; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbs=
+p; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nb=
+sp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &n=
+bsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &=
+nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; =
+&nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj;=
+ &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj=
+; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwn=
+j; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zw=
+nj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&z=
+wnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;&=
+zwnj; &nbsp; &shy;&zwnj; &nbsp; &shy;</td></tr></table> <!--[if mso]> <img =
+width=3D"1" height=3D"1" src=3D"https://grtwu.r.ag.d.sendibm3.com/mk/op/sh/=
+SMJz09hnzmooBlrfw9Z2OitIUrjl/k_-1WuMKt5yH" /> <![endif]-->
+	<!--[if !mso]> <!----> <img style=3D"display:none" src=3D"https://grtwu.r.=
+ag.d.sendibm3.com/mk/op/sh/SMJz09hnzmooBlrfw9Z2OitIUrjl/k_-1WuMKt5yH" /> <!=
+-- <![endif]-->  <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" ro=
+le=3D"presentation" class=3D"nl2go-body-table" width=3D"100%" style=3D"back=
+ground-color: #ffffff; width: 100%;"><tr><td> <table cellspacing=3D"0" cell=
+padding=3D"0" border=3D"0" role=3D"presentation" width=3D"100%" align=3D"le=
+ft" class=3D"r0-o" style=3D"table-layout: fixed; width: 100%;"><tr><td vali=
+gn=3D"top" class=3D"r1-i" style=3D"background-color: #ffffff;"> <table cell=
+spacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" width=3D=
+"100%" align=3D"center" class=3D"r3-o" style=3D"table-layout: fixed; width:=
+ 100%;"><tr><td class=3D"r4-i" style=3D"padding-top: 20px;"> <table width=
+=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presenta=
+tion"><tr><th width=3D"100%" valign=3D"top" class=3D"r5-c" style=3D"font-we=
+ight: normal;"> <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" rol=
+e=3D"presentation" width=3D"100%" align=3D"left" class=3D"r0-o" style=3D"ta=
+ble-layout: fixed; width: 100%;"><tr><td valign=3D"top"> <table width=3D"10=
+0%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation">=
+<tr><td class=3D"r8-c nl2go-default-textstyle" align=3D"left" style=3D"colo=
+r: #3b3f44; font-family: arial,helvetica,sans-serif; font-size: 16px; line-=
+height: 1.5; word-break: break-word; padding-top: 15px; text-align: left; v=
+align: top;"> <div><p style=3D"margin: 0;"><strong>Financial Data API</stro=
+ng> provides end-of-day and intraday stock market data, company financial s=
+tatements and ratios, insider and institutional trading data, sustainabilit=
+y data, earnings releases, and much more.</p><p style=3D"margin: 0;">=C2=A0=
+</p><p style=3D"margin: 0;">Over 20 years of historical data available, inc=
+luding information on 17.000+ stocks, 20.000+ funds, 2000+ ETFs, 13.000+ OT=
+C securities, and 200.000+ derivatives.=C2=A0</p><p style=3D"margin: 0;"><b=
+r><strong>For more information visit </strong><a href=3D"https://grtwu.r.ag=
+.d.sendibm3.com/mk/cl/f/sh/SMK1E8tHeFuBlbThSBLZEcjIcTf7/tPRoAHqPTsCG" targe=
+t=3D"_blank" style=3D"color: #696969; text-decoration: underline;" sib_link=
+_id=3D"0" templating=3D"n"><strong>https://financialdata.net/</strong></a><=
+/p></div> </td> </tr><tr><td class=3D"r9-c nl2go-default-textstyle" align=
+=3D"left" style=3D"color: #3b3f44; font-family: arial,helvetica,sans-serif;=
+ font-size: 16px; line-height: 1.5; word-break: break-word; padding-top: 30=
+px; text-align: left; valign: top;"> <div><p style=3D"margin: 0;"><a href=
+=3D"https://grtwu.r.ag.d.sendibm3.com/mk/un/v2/sh/SMJz09a0vkbXpgO0APPFFw0BF=
+A7d/vuyDFHZE-igx" style=3D"color: #696969; text-decoration: underline;">Cli=
+ck here to unsubscribe</a></p></div> </td> </tr></table></td> </tr></table>=
+</th> </tr></table></td> </tr></table></td> </tr></table></td> </tr></table=
+>  <div style=3D"font:normal 10px Arial; color:#ccc; text-align:center; mar=
+gin:20px auto 5px; width:200px;">
+	<div style=3D"margin:10px auto 0px; width:200px;">
+			<a href=3D"https://grtwu.r.ag.d.sendibm3.com/tracking/?utm_campaign=3D28=
+7ec6dadc14e5cee423792d8b2b11f2&amp;utm_medium=3Demail&amp;utm_source=3Dlogo=
+_mailin">
+					<img alt=3D"Mailin" src=3D"https://grtwu.r.ag.d.sendibm3.com/public/im=
+ages/logo_nb_en.png" width=3D"129" height=3D"48" />
+			</a>
+		</div>
+	</div> </body></html>
+
+
+---------?=_48807-8522207170833--
+

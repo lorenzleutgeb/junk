@@ -1,0 +1,397 @@
+Return-Path: <bounces-hg91o-ic.niss2025=gmail.com@hx.d.sender-sib.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp2.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id 2D0cClGq42j9BAAAe85BDQ:P1
+	(envelope-from <bounces-hg91o-ic.niss2025=gmail.com@hx.d.sender-sib.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 06 Oct 2025 13:38:57 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id 2D0cClGq42j9BAAAe85BDQ
+	(envelope-from <bounces-hg91o-ic.niss2025=gmail.com@hx.d.sender-sib.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 06 Oct 2025 13:38:57 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=sendinblue.com header.s=mail header.b=qSSv5CiQ;
+	dmarc=fail reason="SPF not aligned (relaxed), DKIM not aligned (relaxed)" header.from=gmail.com (policy=none);
+	spf=pass (aspmx1.migadu.com: domain of "bounces-hg91o-ic.niss2025=gmail.com@hx.d.sender-sib.com" designates 77.32.148.50 as permitted sender) smtp.mailfrom="bounces-hg91o-ic.niss2025=gmail.com@hx.d.sender-sib.com"
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1759750736; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=Rag9Z9KY8WaN6Z3cUXKKKK7IVGv2hvMN1YJiMxM3InU=;
+	b=gyqGozXvDqhMff3cJsthzUGEj4tn2cI6rZMh0SMWJmFb+oKDDmskQtbtmqaAgFXsrVVI0s
+	uaC4ecx4o9xK7gpP4zZ44mWz2tFLb1RAP0XrG5xaqZGl+yDoyMMvq2TY5WoCw7dkrP78Tu
+	vtN+jBw+Vg1oqmUew03dQR3aboXGhPI=
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1759750736; a=rsa-sha256; cv=none;
+	b=BD6TMgBU9DYe0bWxZx2muLbgX+6LKsYmbs7/et6RS+ZP0nVmEPGdRyroQlCPsGp9gXfZV/
+	jEY862kcJWil1nbWqhFkIO9KaUkSDlyQ9cVhaOjgqpRJH9pJL1gxcIpkI8EDhWOBRutd7y
+	JlyOR1w5AhD1brVZkd/0oAh/6KNFsgw=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=sendinblue.com header.s=mail header.b=qSSv5CiQ;
+	dmarc=fail reason="SPF not aligned (relaxed), DKIM not aligned (relaxed)" header.from=gmail.com (policy=none);
+	spf=pass (aspmx1.migadu.com: domain of "bounces-hg91o-ic.niss2025=gmail.com@hx.d.sender-sib.com" designates 77.32.148.50 as permitted sender) smtp.mailfrom="bounces-hg91o-ic.niss2025=gmail.com@hx.d.sender-sib.com"
+Received: from hx.d.sender-sib.com (hx.d.sender-sib.com [77.32.148.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 92DBAB2464
+	for <lorenz@leutgeb.xyz>; Mon, 06 Oct 2025 13:38:56 +0200 (CEST)
+DKIM-Signature: a=rsa-sha256; bh=Rag9Z9KY8WaN6Z3cUXKKKK7IVGv2hvMN1YJiMxM3InU=;
+ c=relaxed/relaxed; d=sendinblue.com;
+ h=to:cc:from:reply-to:subject:date:mime-version:content-type:list-id:list-unsubscribe:x-csa-complaints:list-unsubscribe-post:message-id:sender:x-sib-id:x-mailin-client:x-mailin-campaign:feedback-id;
+ q=dns/txt; s=mail; t=1759750730; v=1;
+ b=qSSv5CiQ3iqMuNG73NiTKLRiPjOegsFhf4yuVa2qziFXTIczxl1bBEOk3ZUnBe4qYnInLgP7
+ C+//16uhq31usbPRSqHkiv/FIuh09qIfAoKkK6b6uSftkdP1VjqqVj49SHI/u7XwhWi4360c1/T
+ t8EIX2iJoPtGvI3L9Z48bx/0=
+To: <lorenz@leutgeb.xyz>
+Subject: 9th Conference NISS Malaga Proceedings IEEE Xplore
+Content-Type: multipart/alternative; boundary="-------?=_18012-4842713405788"
+Date: Mon, 06 Oct 2025 11:38:50 +0000
+Feedback-ID: 77.32.148.50:9996950_1:9996950:Sendinblue
+From: NISS International Conference <ic.niss2025@gmail.com>
+List-Id: OTk5Njk1MC01NzMyMy00 <OTk5Njk1MC01NzMyMy00.list-id.mailin.fr>
+List-Unsubscribe: <mailto:unsubscribe@hx.d.sender-sib.com?subject=unsub-2mocgpn506rj&body=2mocgpn506rj>,<https://hg91o.r.ag.d.sendibm3.com/mk/un/li/sh/1t6AVsdYhqSR1kh59BtChOB7fnaeMr/DvYIg2vkFFrd>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+MIME-Version: 1.0
+Message-Id: <202506101138.2mocgpn506rj@hx.d.sender-sib.com>
+Reply-To: <ic.niss2025@gmail.com>
+X-Csa-Complaints: csa-complaints@eco.de
+X-Mailer: Sendinblue
+X-Mailin-Campaign: 1
+X-Mailin-Client: 9996950
+X-sib-id: EYb8JOJjLYuCkfnmAQ_ciyha4H6BgU1kWrkndMBoUVpUZxYzkwgnqvYrjabnJPWt-srf1cptIWiKDVH4kE4XmHfOyILYINoOMj7kDDhcJ3zLONGMgHZkHtsERD6laxQVFfqbT_nyCNLE2XQBZifk6rsrgzfzNPnfkViEMM3mfa91-KVqFKoAdvo9JMiX_k9-Gocm546vOusV7_QAsmOeHR8jZJI
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: FR
+X-Migadu-Spam-Score: 7.04
+X-Spam-Score: 7.04
+X-Migadu-Queue-Id: 92DBAB2464
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: sJSijgIkcW82
+
+---------?=_18012-4842713405788
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+[ Afficher dans le navigateur](https://hg91o.r.ag.d.sendibm3.com/mk/mr/sh/1=
+t6AVsd2XFnIGDUScikcGTtG5qkYvp/oxui62DnAIB2)
+
+Call for Papers =E2=80=94 NISS 2026
+
+Call for Papers =E2=80=94 NISS 2026
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+
+
+9th International Conference on Networking, Intelligent Systems and Securit=
+y
+
+April 1=E2=80=932, 2026 | NH Hotels M=C3=A1laga, Spain
+
+
+About NISS 2026
+---------------
+The **International Conference on Networking, Intelligent Systems & Securit=
+y (NISS 2026)** is a leading academic event that brings together researcher=
+s, professionals, and industry experts from around the world to share the l=
+atest advances in networking technologies, artificial intelligence, and cyb=
+ersecurity. The event will feature keynote talks, technical sessions, and n=
+etworking opportunities in a hybrid format (on-site and online).
+
+
+###Topics of Interest
+
+- Artificial Intelligence, Deep Learning & Machine Learning=20
+- Computer Networks and Communication Systems=20
+- Cybersecurity, Cryptography, and Digital Forensics=20
+- Cloud Computing and Internet of Things (IoT)=20
+- Intelligent Systems, Robotics, and Smart Cities=20
+- Data Analytics, Big Data, and Information Security=20
+
+###Publication
+All accepted and presented papers will be published in the **Conference Pro=
+ceedings by IEEE Conference Publishing Services (CPS)** and submitted for i=
+nclusion in the **IEEE Xplore Digital Library**. The proceedings will be fu=
+rther submited for indexing by **Scopus, DBLP, and Web of Science**.
+
+
+###Important Dates
+
+- **Paper Submission Deadline:** November 30, 2025=20
+- **Notification of Acceptance:** January 20, 2026=20
+- **Camera-Ready Deadline:** February 15, 2026=20
+- **Early Registration:** February 15, 2026=20
+- **Conference Dates:** April 1=E2=80=932, 2026=20
+
+###Keynote Speakers
+
+- **Dr. Prof. Alvaro Rocha** =E2=80=94 ISEG - Universidade de Lisboa, Portu=
+gal=20
+- **Dr. Prof. Vipul JAIN** =E2=80=94 Victoria University of Wellington New =
+Zealand=20
+[ Submit Your Paper ](https://hg91o.r.ag.d.sendibm3.com/mk/cl/f/sh/1t6Af4Oi=
+GsDg0dqofvH9VslXyFrKcj/pU_MRgCktk8c)
+
+For full details, please visit our official website:
+[https://hg91o.r.ag.d.sendibm3.com/mk/cl/f/sh/1t6Af4OiGsE8LM3F4HN4g8pNM4q4K=
+n/gVY0_R4ARDhj](https://niss.medi-asd.org)
+
+NISS 2026 Organizing Committee
+
+Email: ic.niss2025@gmail.com
+
+=C2=A9 2026 NISS Conference =E2=80=94 All Rights Reserved
+
+
+Cet email a =C3=A9t=C3=A9 envoy=C3=A9 =C3=A0 lorenz@leutgeb.xyz.
+
+Vous avez re=C3=A7u cet email parce que vous vous =C3=AAtes inscrit =C3=A0 =
+notre newsletter.
+
+
+[Se d=C3=A9sinscrire](https://hg91o.r.ag.d.sendibm3.com/mk/un/v2/sh/1t6AVsd=
+YhqSR1kh59BtChOB7fnaeMr/DvYIg2vkFFrd)
+
+
+---------?=_18012-4842713405788
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=UTF-8
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org=
+/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office"><head><meta=
+ http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"><meta h=
+ttp-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge"><meta name=3D"format-de=
+tection" content=3D"telephone=3Dno"><meta name=3D"viewport" content=3D"widt=
+h=3Ddevice-width, initial-scale=3D1.0"><title>9th Conference NISS Malaga Pr=
+oceedings IEEE Xplore</title><style type=3D"text/css" emogrify=3D"no">#outl=
+ook a { padding:0; } .ExternalClass { width:100%; } .ExternalClass, .Extern=
+alClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .Ex=
+ternalClass div { line-height: 100%; } table td { border-collapse: collapse=
+; mso-line-height-rule: exactly; } .editable.image { font-size: 0 !importan=
+t; line-height: 0 !important; } .nl2go_preheader { display: none !important=
+; mso-hide:all !important; mso-line-height-rule: exactly; visibility: hidde=
+n !important; line-height: 0px !important; font-size: 0px !important; } bod=
+y { width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adj=
+ust:100%; margin:0; padding:0; } img { outline:none; text-decoration:none; =
+-ms-interpolation-mode: bicubic; } a img { border:none; } table { border-co=
+llapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; } th { font-we=
+ight: normal; text-align: left; } *[class=3D"gmail-fix"] { display: none !i=
+mportant; } </style><style type=3D"text/css" emogrify=3D"no"> @media (max-w=
+idth: 600px) { .gmx-killpill { content: ' \03D1';} } </style><style type=3D=
+"text/css" emogrify=3D"no">@media (max-width: 600px) { .gmx-killpill { cont=
+ent: ' \03D1';} .r0-o { border-style: solid !important; margin: 0 auto 0 au=
+to !important; width: 100% !important } .r1-i { background-color: transpare=
+nt !important } .r2-c { box-sizing: border-box !important; text-align: cent=
+er !important; valign: top !important; width: 100% !important } .r3-i { pad=
+ding-bottom: 5px !important; padding-top: 5px !important } .r4-c { box-sizi=
+ng: border-box !important; display: block !important; valign: top !importan=
+t; width: 100% !important } .r5-o { border-style: solid !important; width: =
+100% !important } .r6-i { padding-left: 10px !important; padding-right: 10p=
+x !important; text-align: center !important } .r7-i { background-color: #ff=
+ffff !important } .r8-i { padding-bottom: 20px !important; padding-left: 15=
+px !important; padding-right: 15px !important; padding-top: 20px !important=
+ } .r9-i { padding-left: 0px !important; padding-right: 0px !important } .r=
+10-c { box-sizing: border-box !important; padding-bottom: 15px !important; =
+padding-top: 15px !important; text-align: center !important; valign: top !i=
+mportant; width: 100% !important } .r11-c { box-sizing: border-box !importa=
+nt; padding-bottom: 15px !important; padding-top: 15px !important; width: 1=
+00% !important } .r12-i { padding-bottom: 20px !important; padding-left: 15=
+px !important; padding-right: 15px !important; padding-top: 80px !important=
+ } .r13-c { box-sizing: border-box !important; padding-bottom: 0px !importa=
+nt; padding-left: 0px !important; padding-right: 0px !important; padding-to=
+p: 10px !important; text-align: center !important; valign: top !important; =
+width: 100% !important } body { -webkit-text-size-adjust: none } .nl2go-res=
+ponsive-hide { display: none } .nl2go-body-table { min-width: unset !import=
+ant } .mobshow { height: auto !important; overflow: visible !important; max=
+-height: unset !important; visibility: visible !important } .resp-table { d=
+isplay: inline-table !important } .magic-resp { display: table-cell !import=
+ant } } </style><style type=3D"text/css">p, h1, h2, h3, h4, ol, ul, li { ma=
+rgin: 0; } .nl2go-default-textstyle { color: #414141; font-family: Arial; f=
+ont-size: 16px; line-height: 1.5; word-break: break-word } .default-button =
+{ color: #ffffff; font-family: Arial; font-size: 16px; font-style: normal; =
+font-weight: normal; line-height: 1.15; text-decoration: none; word-break: =
+break-word } a, a:link { color: #666666; text-decoration: underline } .defa=
+ult-heading1 { color: #414141; font-family: Arial; font-size: 36px; font-we=
+ight: 400; word-break: break-word } .default-heading2 { color: #414141; fon=
+t-family: Arial; font-size: 32px; font-weight: 400; word-break: break-word =
+} .default-heading3 { color: #1F2D3D; font-family: Arial; font-size: 24px; =
+font-weight: 400; word-break: break-word } .default-heading4 { color: #1F2D=
+3D; font-family: Arial; font-size: 18px; font-weight: 400; word-break: brea=
+k-word } a[x-apple-data-detectors] { color: inherit !important; text-decora=
+tion: inherit !important; font-size: inherit !important; font-family: inher=
+it !important; font-weight: inherit !important; line-height: inherit !impor=
+tant; } .no-show-for-you { border: none; display: none; float: none; font-s=
+ize: 0; height: 0; line-height: 0; max-height: 0; mso-hide: all; overflow: =
+hidden; table-layout: fixed; visibility: hidden; width: 0; } </style><!--[i=
+f mso]><xml> <o:OfficeDocumentSettings> <o:AllowPNG/> <o:PixelsPerInch>96</=
+o:PixelsPerInch> </o:OfficeDocumentSettings> </xml><![endif]--><style type=
+=3D"text/css">a:link{color: #666; text-decoration: underline;}</style></hea=
+d><body bgcolor=3D"#ffffff" text=3D"#414141" link=3D"#666666" yahoo=3D"fix"=
+ style=3D"background-color: #ffffff;">  <!--[if mso]> <img width=3D"1" heig=
+ht=3D"1" src=3D"https://hg91o.r.ag.d.sendibm3.com/mk/op/sh/1t6AVse4sR7ZnHth=
+ff1n8ISzFkQjnt/Z0h0RNa01B1w" /> <![endif]-->
+	<!--[if !mso]> <!----> <img style=3D"display:none" src=3D"https://hg91o.r.=
+ag.d.sendibm3.com/mk/op/sh/1t6AVse4sR7ZnHthff1n8ISzFkQjnt/Z0h0RNa01B1w" /> =
+<!-- <![endif]-->  <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" =
+role=3D"presentation" class=3D"nl2go-body-table" width=3D"100%" style=3D"ba=
+ckground-color: #ffffff; width: 100%;"><tr><td> <table cellspacing=3D"0" ce=
+llpadding=3D"0" border=3D"0" role=3D"presentation" width=3D"100%" align=3D"=
+center" class=3D"r0-o" style=3D"table-layout: fixed; width: 100%;"><tr><td =
+valign=3D"top" class=3D"r1-i" style=3D"background-color: transparent;"> <ta=
+ble cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" =
+width=3D"600" align=3D"center" class=3D"r0-o" style=3D"table-layout: fixed;=
+"><tr><td class=3D"r3-i" style=3D"padding-bottom: 5px; padding-top: 5px;"> =
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=
+=3D"presentation"><tr><th width=3D"100%" valign=3D"top" class=3D"r4-c" styl=
+e=3D"font-weight: normal;"> <table cellspacing=3D"0" cellpadding=3D"0" bord=
+er=3D"0" role=3D"presentation" width=3D"100%" align=3D"center" class=3D"r0-=
+o" style=3D"table-layout: fixed; width: 100%;"><tr><td align=3D"center" cla=
+ss=3D"r6-i nl2go-default-textstyle" style=3D"color: #414141; font-family: A=
+rial; font-size: 16px; line-height: 1.5; word-break: break-word; padding-le=
+ft: 30px; padding-right: 30px; text-align: center;"> <div><p style=3D"margi=
+n: 0;"><a href=3D"https://hg91o.r.ag.d.sendibm3.com/mk/mr/sh/1t6AVsd2XFnIGD=
+UScikcGTtG5qkYvp/oxui62DnAIB2" style=3D"color: #666; text-decoration: under=
+line;"> <span style=3D"font-family: arial,helvetica,sans-serif; color: #858=
+588; font-size: 12px; text-decoration: underline;"> Afficher dans le naviga=
+teur</span></a></p></div> </td> </tr></table></th> </tr></table></td> </tr>=
+</table></td> </tr></table><table cellspacing=3D"0" cellpadding=3D"0" borde=
+r=3D"0" role=3D"presentation" width=3D"600" align=3D"center" class=3D"r0-o"=
+ style=3D"table-layout: fixed; width: 600px;"><tr><td valign=3D"top" class=
+=3D"r7-i" style=3D"background-color: #ffffff;"> <table cellspacing=3D"0" ce=
+llpadding=3D"0" border=3D"0" role=3D"presentation" width=3D"100%" align=3D"=
+center" class=3D"r0-o" style=3D"table-layout: fixed; width: 100%;"><tr><td =
+class=3D"r8-i" style=3D"padding-bottom: 20px; padding-top: 20px;"> <table w=
+idth=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"pres=
+entation"><tr><th width=3D"100%" valign=3D"top" class=3D"r4-c" style=3D"fon=
+t-weight: normal;"> <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0"=
+ role=3D"presentation" width=3D"100%" class=3D"r5-o" style=3D"table-layout:=
+ fixed; width: 100%;"><tr><td valign=3D"top" class=3D"r9-i" style=3D"paddin=
+g-left: 15px; padding-right: 15px;"> <table width=3D"100%" cellspacing=3D"0=
+" cellpadding=3D"0" border=3D"0" role=3D"presentation"><tr><td class=3D"r10=
+-c" align=3D"center" style=3D"font-size: 0px; line-height: 0px; padding-bot=
+tom: 15px; padding-top: 15px; valign: top;"> <img src=3D"https://hg91o.img.=
+ag.d.sendibm3.com/im/sh/EZft7Dyu89CX.png?u=3DWtVElij8PJZGcPbQEipyjhrtbSviXy=
+sT" width=3D"570" border=3D"0" style=3D"display: block; width: 100%;" sib_i=
+mg_id=3D"0"></td> </tr></table></td> </tr></table></th> </tr></table></td> =
+</tr></table><table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=
+=3D"presentation" width=3D"100%" align=3D"center" class=3D"r0-o" style=3D"t=
+able-layout: fixed; width: 100%;"><tr><td class=3D"r8-i" style=3D"padding-b=
+ottom: 20px; padding-top: 20px;"> <table width=3D"100%" cellspacing=3D"0" c=
+ellpadding=3D"0" border=3D"0" role=3D"presentation"><tr><th width=3D"100%" =
+valign=3D"top" class=3D"r4-c" style=3D"font-weight: normal;"> <table cellsp=
+acing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" width=3D"1=
+00%" class=3D"r5-o" style=3D"table-layout: fixed; width: 100%;"><tr><td val=
+ign=3D"top" class=3D"r9-i" style=3D"padding-left: 15px; padding-right: 15px=
+;"> <table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" =
+role=3D"presentation"><tr><td class=3D"r11-c nl2go-default-textstyle" style=
+=3D"color: #414141; font-family: Arial; font-size: 16px; line-height: 1.5; =
+word-break: break-word; padding-bottom: 15px; padding-top: 15px;"> <meta ch=
+arset=3D"UTF-8"><meta name=3D"viewport" content=3D"width=3Ddevice-width, in=
+itial-scale=3D1.0"><title>Call for Papers =E2=80=94 NISS 2026</title><div s=
+tyle=3D"max-width: 700px; margin: auto; background: #ffffff; border-radius:=
+ 8px; box-shadow: 0 0 10px rgba(0,0,0,0.08); padding: 30px;"> <div style=3D=
+"text-align: center;"> <img src=3D"https://hg91o.img.ag.d.sendibm3.com/im/s=
+h/dZ9nP6Shy0rW.png?u=3DWtVElij8PJZGcrw8R9EKpd29fIJXWiaX" alt=3D"NISS Logo" =
+style=3D"max-width: 120px; margin-bottom: 20px;" sib_img_id=3D"1"><h1 style=
+=3D"margin: 0; color: #003366; margin-bottom: 10px;">Call for Papers =E2=80=
+=94 NISS 2026</h1> <p style=3D"font-size: 16px; color: #555; margin: 0;">9t=
+h International Conference on Networking, Intelligent Systems and Security<=
+/p> <p style=3D"margin: 0; color: #777; margin-top: 5px;">April 1=E2=80=932=
+, 2026 | NH Hotels M=C3=A1laga, Spain</p> </div> <hr style=3D"margin: 25px =
+0; border: none; border-top: 1px solid #ddd;"><h2 style=3D"margin: 0; color=
+: #003366;">About NISS 2026</h2> <p style=3D"margin: 0;"> The <strong>Inter=
+national Conference on Networking, Intelligent Systems & Security (NISS 202=
+6)</strong> is a leading academic event that brings together researchers, p=
+rofessionals, and industry experts from around the world to share the lates=
+t advances in networking technologies, artificial intelligence, and cyberse=
+curity. The event will feature keynote talks, technical sessions, and netwo=
+rking opportunities in a hybrid format (on-site and online). </p> <h3 style=
+=3D"margin: 0; color: #003366; margin-top: 25px;">Topics of Interest</h3> <=
+ul style=3D"margin: 0; line-height: 1.6;"><li style=3D"margin: 0;">Artifici=
+al Intelligence, Deep Learning & Machine Learning</li> <li style=3D"margin:=
+ 0;">Computer Networks and Communication Systems</li> <li style=3D"margin: =
+0;">Cybersecurity, Cryptography, and Digital Forensics</li> <li style=3D"ma=
+rgin: 0;">Cloud Computing and Internet of Things (IoT)</li> <li style=3D"ma=
+rgin: 0;">Intelligent Systems, Robotics, and Smart Cities</li> <li style=3D=
+"margin: 0;">Data Analytics, Big Data, and Information Security</li> </ul><=
+h3 style=3D"margin: 0; color: #003366; margin-top: 25px;">Publication</h3> =
+<p style=3D"margin: 0;"> All accepted and presented papers will be publishe=
+d in the <strong>Conference Proceedings by IEEE Conference Publishing Servi=
+ces (CPS)</strong> and submitted for inclusion in the <strong>IEEE Xplore D=
+igital Library</strong>. The proceedings will be further submited for index=
+ing by <strong>Scopus, DBLP, and Web of Science</strong>. </p> <h3 style=3D=
+"margin: 0; color: #003366; margin-top: 25px;">Important Dates</h3> <ul sty=
+le=3D"margin: 0; line-height: 1.6;"><li style=3D"margin: 0;"><strong>Paper =
+Submission Deadline:</strong> November 30, 2025</li> <li style=3D"margin: 0=
+;"><strong>Notification of Acceptance:</strong> January 20, 2026</li> <li s=
+tyle=3D"margin: 0;"><strong>Camera-Ready Deadline:</strong> February 15, 20=
+26</li> <li style=3D"margin: 0;"><strong>Early Registration:</strong> Febru=
+ary 15, 2026</li> <li style=3D"margin: 0;"><strong>Conference Dates:</stron=
+g> April 1=E2=80=932, 2026</li> </ul><h3 style=3D"margin: 0; color: #003366=
+; margin-top: 25px;">Keynote Speakers</h3> <ul style=3D"margin: 0; line-hei=
+ght: 1.6;"><li style=3D"margin: 0;"><strong>Dr. Prof. Alvaro Rocha</strong>=
+ =E2=80=94 ISEG - Universidade de Lisboa, Portugal</li> <li style=3D"margin=
+: 0;"><strong>Dr. Prof. Vipul JAIN</strong> =E2=80=94 Victoria University o=
+f Wellington New Zealand</li> </ul><div style=3D"text-align: center; margin=
+: 35px 0;"> <a href=3D"https://hg91o.r.ag.d.sendibm3.com/mk/cl/f/sh/1t6Af4O=
+iGsDg0dqofvH9VslXyFrKcj/pU_MRgCktk8c" style=3D"background-color: #003366; c=
+olor: white; padding: 14px 30px; border-radius: 5px; text-decoration: none;=
+ font-weight: bold;" sib_link_id=3D"0" templating=3D"n"> Submit Your Paper =
+</a> </div> <p style=3D"margin: 0; text-align: center; font-size: 14px; col=
+or: #666;"> For full details, please visit our official website:<br><a href=
+=3D"https://hg91o.r.ag.d.sendibm3.com/mk/cl/f/sh/1t6Af4OiGsE8LM3F4HN4g8pNM4=
+q4Kn/gVY0_R4ARDhj" style=3D"text-decoration: underline; color: #003366;" si=
+b_link_id=3D"1" templating=3D"n">https://niss.medi-asd.org</a> </p> <hr sty=
+le=3D"margin: 25px 0; border: none; border-top: 1px solid #ddd;"><div style=
+=3D"text-align: center; font-size: 12px; color: #888;"> <p style=3D"margin:=
+ 0;">NISS 2026 Organizing Committee</p> <p style=3D"margin: 0;">Email: ic.n=
+iss2025@gmail.com</p> <p style=3D"margin: 0;">=C2=A9 2026 NISS Conference =
+=E2=80=94 All Rights Reserved</p> </div> </div> </td> </tr></table></td> </=
+tr></table></th> </tr></table></td> </tr></table><table cellspacing=3D"0" c=
+ellpadding=3D"0" border=3D"0" role=3D"presentation" width=3D"100%" align=3D=
+"center" class=3D"r0-o" style=3D"table-layout: fixed; width: 100%;"><tr><td=
+ class=3D"r12-i" style=3D"padding-bottom: 20px; padding-top: 80px;"> <table=
+ width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"pr=
+esentation"><tr><th width=3D"100%" valign=3D"top" class=3D"r4-c" style=3D"f=
+ont-weight: normal;"> <table cellspacing=3D"0" cellpadding=3D"0" border=3D"=
+0" role=3D"presentation" width=3D"100%" class=3D"r5-o" style=3D"table-layou=
+t: fixed; width: 100%;"><tr><td valign=3D"top" class=3D"r9-i" style=3D"padd=
+ing-left: 15px; padding-right: 15px;"> <table width=3D"100%" cellspacing=3D=
+"0" cellpadding=3D"0" border=3D"0" role=3D"presentation"><tr><td class=3D"r=
+13-c nl2go-default-textstyle" align=3D"left" style=3D"color: #414141; font-=
+family: Arial; font-size: 16px; line-height: 1.5; word-break: break-word; p=
+adding-top: 10px; text-align: left; valign: top;"> <div><p style=3D"margin:=
+ 0;"><span style=3D"color: #666666; font-size: 14px;">Cet email a =C3=A9t=
+=C3=A9 envoy=C3=A9 =C3=A0 lorenz@leutgeb.xyz.</span></p><p style=3D"margin:=
+ 0;"><span style=3D"color: #666666; font-size: 14px;">Vous avez re=C3=A7u c=
+et email parce que vous vous =C3=AAtes inscrit =C3=A0 notre newsletter.</sp=
+an></p></div> </td> </tr><tr><td class=3D"r13-c nl2go-default-textstyle" al=
+ign=3D"left" style=3D"color: #414141; font-family: Arial; font-size: 16px; =
+line-height: 1.5; word-break: break-word; padding-top: 10px; text-align: le=
+ft; valign: top;"> <div><p style=3D"margin: 0;"><a href=3D"https://hg91o.r.=
+ag.d.sendibm3.com/mk/un/v2/sh/1t6AVsdYhqSR1kh59BtChOB7fnaeMr/DvYIg2vkFFrd" =
+target=3D"_blank" style=3D"color: #666; text-decoration: underline;"><span =
+style=3D"color: #666666; font-size: 14px;"><u>Se d=C3=A9sinscrire</u></span=
+></a></p></div> </td> </tr></table></td> </tr></table></th> </tr></table></=
+td> </tr></table></td> </tr></table></td> </tr></table>  <div style=3D"font=
+:normal 10px Arial; color:#ccc; text-align:center; margin:20px auto 5px; wi=
+dth:200px;">
+	<div style=3D"margin:10px auto 0px; width:200px;">
+			<a href=3D"https://hg91o.r.ag.d.sendibm3.com/tracking/?utm_campaign=3D6c=
+96e4f6831ce53ec73d9a1901adc86a&amp;utm_medium=3Demail&amp;utm_source=3Dlogo=
+_mailin">
+					<img alt=3D"Mailin" src=3D"https://hg91o.r.ag.d.sendibm3.com/public/im=
+ages/logo_nb_en.png" width=3D"129" height=3D"48" />
+			</a>
+		</div>
+	</div> </body></html>
+
+
+---------?=_18012-4842713405788--
+

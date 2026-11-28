@@ -1,0 +1,259 @@
+Return-Path: <bounce+830967.4590a6-lorenz=mpi-inf.mpg.de@cs.iwacce.org>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id UCaeLFSwcGZmTQsAPvvapA:P1
+	(envelope-from <bounce+830967.4590a6-lorenz=mpi-inf.mpg.de@cs.iwacce.org>)
+	for <lorenz>; Mon, 17 Jun 2024 23:53:25 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id UCaeLFSwcGZmTQsAPvvapA
+	(envelope-from <bounce+830967.4590a6-lorenz=mpi-inf.mpg.de@cs.iwacce.org>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Mon, 17 Jun 2024 23:53:24 +0200
+Received: from m37-181.mailgun.net ([69.72.37.181]:28181)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <bounce+830967.4590a6-lorenz=mpi-inf.mpg.de@cs.iwacce.org>) 
+	with utf8esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.97) id 1sJKHt-0000000CCrU-08Vw
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 17 Jun 2024 23:53:24 +0200
+X-Notes-Item: [/]   ARC_NA  FROM_HAS_DN  FROM_NEQ_ENVFROM  DMARC_POLICY_ALLOW  RCVD_COUNT_TWO  TO_DN_NONE  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  HAS_LIST_UNSUB  MIME_GOOD  MV_CASE  R_DKIM_ALLOW  MID_RHS_MATCH_FROM  NEURAL_HAM  URI_COUNT_ODD  R_SPF_ALLOW  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  RCVD_NO_TLS_LAST  FORGED_SENDER  RCVD_IN_DNSWL_NONE  DKIM_TRACE  
+    [HH] RCVD_IN_DNSWL_NONE DKIM_SIGNED DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 HTML_MESSAGE HTML_FONT_FACE_BAD UNPARSEABLE_RELAY ;
+    name=$DNSBLSite
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=cs.iwacce.org; q=dns/txt; s=pic; t=1718661194; x=1718668394;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: Sender: Sender: List-Unsubscribe: List-Unsubscribe-Post;
+ bh=bM2DMxp4XRjz7D2nfmILhIV7f5vLpFR7jq8YSCSnzG8=;
+ b=FQyyBJ+bSeQKGjUE5M5zBdb4OZwUFeMPnMCl6fmuWBzGEJr0Rl+uUMnXJ+eAMqO7CiDBYYVNkjlo38wED9CN23MUjSuBzc2fhwKvFtsa4UoeM43/wVLyhmtO1RDU7bg8mBldBkr6P7GhSywh7g3yYdnowtHs3Xunr+yw5gxDZI8=
+X-Mailgun-Sending-Ip: 69.72.37.181
+X-Mailgun-Sid: WyJlOTg1NCIsImxvcmVuekBtcGktaW5mLm1wZy5kZSIsIjQ1OTBhNiJd
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <mailto:u+mq6tinjzgbqtmjtihuygimzumiygkmztmyzteyldg5rdinjqg42diodfgu3timjymvrdmjtio5pwwzlzhvwvaxzsin4eyvtgkzptcysqpe3geqk2ivptcwlqifptaxzqezut2mrqgi2danrrg4zdcnjtgeys4nbqg42tmojwgnrtcyjxmzrginjfgqygg4zonf3wcy3dmuxg64thezzd23dpojsw46rfgqyg24djfvuw4zronvygoltemuthipkjk5augq2fgnpuktrgoy6te@cs.iwacce.org>,
+ <http://email.cs.iwacce.org/u/eJwEwL1OhTAUAOCnud1szmlP28vQgRAGE2OYMLo0_YVG-QkaEZ_-fsmSasBrNltIkgJkKYsUPppACgzRPStDeM9Bs_l0n_myy-BE9_cyltFhGC4d2o_e4fveOnDAqhUgCDQagUoicgKjdKNlRG9KSOpGEL95PX2MmW_HxA77tR15_b8RLHt9qmvhyz7xlNmPfX5ru66Xrn9lv1Y8AgAA__-x2zKS>
+Received: from <unknown> (<unknown> []) by b45504824a26 with HTTP id
+ 6670b04711d1f68d5dc5582d; Mon, 17 Jun 2024 21:53:11 GMT
+X-Mailgun-Batch-Id: 6670b04716b80fa2cdab3fe4
+Sender: info_828406521@cs.iwacce.org
+Date: Mon, 17 Jun 2024 21:53:11 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="175aa308b01ca2aea2736db0cc0b4b3419c4bc65828661adb572544192ec"
+Subject: IWACCE2024 Focuses on Automation Control and Communication Engineering and
+ Looks Forward to Your New Insights
+From: IWACCE 2024 <info_828406521@cs.iwacce.org>
+To: lorenz@mpi-inf.mpg.de
+X-Mailgun-Tag: IWACCE3_EN
+X-Mailgun-Track: true
+X-Mailgun-Track-Opens: true
+X-Mailgun-Track-Clicks: true
+X-Mailgun-Variables: {"hw_key":"mP_2CxLVfV_1bPy6bAZE_1YpA_0_0"}
+Message-Id: <20240617215311.40756963c1a7fbd5@cs.iwacce.org>
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 0.9 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: ARC_NA(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MV_CASE(0.50)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: URI_COUNT_ODD(1.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCVD_NO_TLS_LAST(0.10)
+ Symbol: FORGED_SENDER(0.30)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: 20240617215311.40756963c1a7fbd5@cs.iwacce.org
+X-RSPAMD-Bar: /
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [69.72.37.181 listed in list.dnswl.org]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.0 HTML_FONT_FACE_BAD BODY: HTML font face is not a word
+ *  0.0 UNPARSEABLE_RELAY Informational: message has unparseable relay lines
+ -------------------------------------------------------------------------------
+ * -2.1 Total Score
+X-Spam-MPI-Level: [/]   ARC_NA  FROM_HAS_DN  FROM_NEQ_ENVFROM  DMARC_POLICY_ALLOW  RCVD_COUNT_TWO  TO_DN_NONE  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  HAS_LIST_UNSUB  MIME_GOOD  MV_CASE  R_DKIM_ALLOW  MID_RHS_MATCH_FROM  NEURAL_HAM  URI_COUNT_ODD  R_SPF_ALLOW  RCPT_COUNT_ONE  ASN  MISSING_XM_UA  MIME_TRACE  RCVD_NO_TLS_LAST  FORGED_SENDER  RCVD_IN_DNSWL_NONE  DKIM_TRACE  
+    [HH] RCVD_IN_DNSWL_NONE DKIM_SIGNED DKIM_VALID_AU DKIM_VALID DKIM_VALID_EF BAYES_00 HTML_MESSAGE HTML_FONT_FACE_BAD UNPARSEABLE_RELAY 
+X-MPI-Decontamination: 4E83125151FCB8133473676974F52A08A8D81015
+X-TUID: xX+ND4tzVkWi
+
+--175aa308b01ca2aea2736db0cc0b4b3419c4bc65828661adb572544192ec
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+INVITATION
+
+The 3rd International Workshop on Automation, Control and Communication Eng=
+ineering
+
+IWACCE 2024
+
+Website: http://email.cs.iwacce.org/c/eJxMyTFPhDAUAOBf026S914fLR06EAKJiTE3n=
+dGloaU9iMcdQWI9f72r8zc5ri2MWiaHBhutES3L2aUcclLMDcfGRDSAduTGgraKmhhIzsV_podb=
+T566n5dzPnsMp4cO7Ufv8X1rPXiQiyMgBo2GsFaIFYOptdUq4mhymGrBEL-qpYwxpuq-X-TVzce=
+xCdUKGgQNpZR_KmiQu7ve93T7FQzrtjwtt1yt26Wakjzc81vbdb3y_av8dvQXAAD__1UnP-4
+
+Introduction
+
+The Third International Workshop on Automation, Control and Communication E=
+ngineering (IWACCE2024) will focus on the latest progress and breakthrough =
+research in the field of automation, control and communication engineering,=
+ and strives to provide an effective platform for researchers, practitioner=
+s and scholars worldwide to share their research results and development ac=
+tivities.
+
+We are honored to be joined by many experts and scholars in the conference =
+field, including IEEE Fellows and IET Fellow, and look forward to meeting m=
+ore scholars and friends in Hohhot.
+
+Media Partner: Journal of Electronics and Information Technology
+
+Publication and Index: Articles accepted and presented at IWACCE 2024 will =
+be published by SPIE (ISSN: 0277-786X) and submitted to databases such as E=
+i Compendex, Scopus, Web of Science Conference Proceedings Citation Index, =
+etc. after publication.
+
+Conference History: IWACCE series has been successfully held for two years,=
+ the proceedings are published online by SPIE, and all the articles in the =
+proceedings have been included in Ei Compendex, Scopus.
+
+Manuscript Fields
+
+IWACCE2024 seeks original, Full-English manuscripts in the field of Automat=
+ion, Control and Communication Engineering, with articles in areas includin=
+g, but not limited to, the following:
+
+Automation and Control: Control Theory and Control Engineering, Intelligent=
+ Information Processing, High-Performance Computing in Control, Technologie=
+s for Control and Human-Machine Systems=E2=80=A6=E2=80=A6
+Communication Engineering: Signal Processing, Random Signal Analysis, Image=
+ Processing and Pattern Recognition, Information Network and Signal Coding=
+=E2=80=A6=E2=80=A6
+Contact us
+
+Email: info@iwacce.org
+
+Tel/ WeChat: 15549059767
+
+QQ: 1540019220
+
+If you are not interested, please click here to unsubscribe. Thanks for you=
+r time.
+--175aa308b01ca2aea2736db0cc0b4b3419c4bc65828661adb572544192ec
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"margin:0px auto; width:750px; font-family:Arial; font-size:16=
+px; line-height:24px;">
+<p align=3D"center" style=3D"text-align: center;"><b><span lang=3D"EN-US" s=
+tyle=3D"font-size: 12pt;"><span style=3D"color: rgb(0, 32, 96);"><font face=
+=3D"=E7=AD=89=E7=BA=BF">INVITATION</font></span></span></b></p>
+
+<p align=3D"center" style=3D"text-align: center;"><span lang=3D"EN-US" styl=
+e=3D"font-size: 12pt;"><font face=3D"=E7=AD=89=E7=BA=BF">The 3rd Internatio=
+nal Workshop on Automation, Control and Communication Engineering</font></s=
+pan></p>
+
+<p align=3D"center" style=3D"text-align: center;"><b><font face=3D"=E7=AD=
+=89=E7=BA=BF">IWACCE 2024</font></b></p>
+
+<p align=3D"center" style=3D"text-align: center;"><font face=3D"=E7=AD=89=
+=E7=BA=BF">Website: </font><a href=3D"http://email.cs.iwacce.org/c/eJxMyTFP=
+hDAUAOBf026S914fLR06EAKJiTE3ndGloaU9iMcdQWI9f72r8zc5ri2MWiaHBhutES3L2aUcclL=
+MDcfGRDSAduTGgraKmhhIzsV_podbT566n5dzPnsMp4cO7Ufv8X1rPXiQiyMgBo2GsFaIFYOptd=
+Uq4mhymGrBEL-qpYwxpuq-X-TVzcexCdUKGgQNpZR_KmiQu7ve93T7FQzrtjwtt1yt26Wakjzc8=
+1vbdb3y_av8dvQXAAD__1UnP-4"><font color=3D"#0563c1"><font face=3D"=E7=AD=89=
+=E7=BA=BF">http://www.iwacce.org/</font></font></a></p>
+
+<p><b><span lang=3D"EN-US" style=3D"color: rgb(0, 32, 96);"><font face=3D"=
+=E7=AD=89=E7=BA=BF">Introduction </font></span></b></p>
+
+<p><font face=3D"=E7=AD=89=E7=BA=BF">The Third International Workshop on Au=
+tomation, Control and Communication Engineering (IWACCE2024) will focus on =
+the latest progress and breakthrough research in the field of automation, c=
+ontrol and communication engineering, and strives to provide an effective p=
+latform for researchers, practitioners and scholars worldwide to share thei=
+r research results and development activities.</font></p>
+
+<p><font face=3D"=E7=AD=89=E7=BA=BF">We are honored to be joined by many ex=
+perts and scholars in the conference field, including IEEE Fellows and IET =
+Fellow, and look forward to meeting more scholars and friends in Hohhot.</f=
+ont></p>
+
+<p><font face=3D"=E7=AD=89=E7=BA=BF"><b><span lang=3D"EN-US" style=3D"color=
+: rgb(0, 32, 96);">Media Partner: </span></b>Journal of Electronics and Inf=
+ormation Technology</font></p>
+
+<p><font face=3D"=E7=AD=89=E7=BA=BF"><b><span lang=3D"EN-US" style=3D"color=
+: rgb(0, 32, 96);">Publication and Index: </span></b>Articles accepted and =
+presented at IWACCE 2024 will be published and submitted to databases such =
+as Ei Compendex, Scopus, Web of Science Conference Proceedings Citation Ind=
+ex, etc. after publication.</font></p>
+
+<p><font face=3D"=E7=AD=89=E7=BA=BF"><b><span lang=3D"EN-US" style=3D"color=
+: rgb(0, 32, 96);">Conference History: </span></b>IWACCE series has been su=
+ccessfully held for two years, the proceedings were published online , and =
+all the articles in the proceedings have been included in Ei Compendex, Sco=
+pus.</font></p>
+
+<p><b><span lang=3D"EN-US" style=3D"color: rgb(0, 32, 96);"><font face=3D"=
+=E7=AD=89=E7=BA=BF">Manuscript Fields</font></span></b></p>
+
+<p><font face=3D"=E7=AD=89=E7=BA=BF">IWACCE2024 seeks original, Full-Englis=
+h manuscripts in the field of Automation, Control and Communication Enginee=
+ring, with articles in areas including, but not limited to, the following:<=
+/font></p>
+
+<ol>
+	<li style=3D"margin-left: 24px;"><font face=3D"=E7=AD=89=E7=BA=BF">Automat=
+ion and Control: Control Theory and Control Engineering, Intelligent Inform=
+ation Processing, High-Performance Computing in Control, Technologies for C=
+ontrol and Human-Machine Systems=E2=80=A6=E2=80=A6</font></li>
+	<li style=3D"margin-left: 24px;"><font face=3D"=E7=AD=89=E7=BA=BF">Communi=
+cation Engineering: Signal Processing, Random Signal Analysis, Image Proces=
+sing and Pattern Recognition, Information Network and Signal Coding=E2=80=
+=A6=E2=80=A6</font></li>
+</ol>
+
+<p><b><span lang=3D"EN-US" style=3D"color: rgb(0, 32, 96);"><font face=3D"=
+=E7=AD=89=E7=BA=BF">Contact us</font></span></b></p>
+
+<p><font face=3D"=E7=AD=89=E7=BA=BF">Email: info@iwacce.org</font></p>
+
+<p><font face=3D"=E7=AD=89=E7=BA=BF">Tel/ WeChat: 15549059767</font></p>
+
+<p><font face=3D"=E7=AD=89=E7=BA=BF">QQ: 1540019220</font></p>
+<p style=3D"margin-top:100px;">If you are not interested, please <a href=3D=
+"http://email.cs.iwacce.org/u/eJwEwL1OhTAUAOCnud1szmlP28vQgRAGE2OYMLo0_YVG-=
+QkaEZ_-fsmSasBrNltIkgJkKYsUPppACgzRPStDeM9Bs_l0n_myy-BE9_cyltFhGC4d2o_e4fve=
+OnDAqhUgCDQagUoicgKjdKNlRG9KSOpGEL95PX2MmW_HxA77tR15_b8RLHt9qmvhyz7xlNmPfX5=
+ru66Xrn9lv1Y8AgAA__-x2zKS">click here</a> to unsubscribe. Thanks for your t=
+ime.</p></div><img width=3D"1px" height=3D"1px" alt=3D"" src=3D"http://emai=
+l.cs.iwacce.org/o/eJwEwL1OwzAQAOCnqTesO8c-28MNUZQBCaFORbBY_m0tSBsFRAlP36-wN=
+h4iicpo0REhei0ujLXl5mLxKamIzefqnLfOJVDRFU_icg-fdeflGNT093Jqp4DpuFMaP-aA7-sY=
+IIDorEBpILQKzYAoNVhDnoaM0bZUzEFD_pb9HnOu8radxcZft61e_w8alrU_9WuTy3qWpYoffn4=
+bp2kewvwqflk9AgAA__9WdzZ1">
+--175aa308b01ca2aea2736db0cc0b4b3419c4bc65828661adb572544192ec--

@@ -1,0 +1,306 @@
+Return-Path: <faye.west@ijomafs.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy1.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id WAltGK68b2m6KQAAePqFYg
+	(envelope-from <faye.west@ijomafs.com>)
+	for <lorenz@leutgeb.xyz>; Tue, 20 Jan 2026 18:34:38 +0100
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=ijomafs.com header.s=aliyun-eu-central-1-2048 header.b=hO1z9jAE;
+	dmarc=pass (policy=none) header.from=ijomafs.com;
+	spf=pass (aspmx1.migadu.com: domain of faye.west@ijomafs.com designates 47.245.195.40 as permitted sender) smtp.mailfrom=faye.west@ijomafs.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1768930478; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=BbMFN7hI4CgTn/KWRusJOviIaK67KLA7okZN29rSLPg=;
+	b=v2O/cnmIRw8I7Zl6oProFKqU8vNxnVh2NbMK8IarV1EPSoBT+O2gFeZ960IjOH42fJvyLf
+	WetNUZQizV2qBT9mgeljyoiDX8InBI/mhnM+1Xq9tZjKWaMHYLwDO8uUwlUTg01qzurhrg
+	TLUqZdZtsgenBTqf/Ic1VyRU0EAiHlY=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=ijomafs.com header.s=aliyun-eu-central-1-2048 header.b=hO1z9jAE;
+	dmarc=pass (policy=none) header.from=ijomafs.com;
+	spf=pass (aspmx1.migadu.com: domain of faye.west@ijomafs.com designates 47.245.195.40 as permitted sender) smtp.mailfrom=faye.west@ijomafs.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1768930478; a=rsa-sha256; cv=none;
+	b=MHqMTklcSo3OKZouixVZGjxrq7hyD8mGVFfXup1o9YNbfHUQ5i80YB5o/wuKzTqRMJDZBJ
+	T+TjXgOdDwBViBX36H1Xo3+Y71ArueCWbL3YMdRbzgRtMkxFS1i1WSIxIn4i2gOsT88N6R
+	xtqoHH+kqbwpHlI+DH1zy/A/0b02xqk=
+Received: from static195-40.de.dm.aliyun.com (static195-40.de.dm.aliyun.com [47.245.195.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 6330E7BD96
+	for <lorenz@leutgeb.xyz>; Tue, 20 Jan 2026 17:34:37 +0000 (UTC)
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:faye.west@ijomafs.com:alibabak_SmtpBatch:78523
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=ijomafs.com; s=aliyun-eu-central-1-2048;
+	t=1768930477; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=BbMFN7hI4CgTn/KWRusJOviIaK67KLA7okZN29rSLPg=;
+	b=hO1z9jAELgpUyHDZev9wVv4RoSqgRULYiZSFG2LpRkdI4p/JEAIGi+hp4AXlHXYPrxKFOEFHmeW+9AFlp0X41FdgUpm7WEFtFe2iobGtXSWCPD7jFD2SBvD+rkgUFWEIz9eVIpG3+wSsUlvZ4f9C9ONoe4Qox4Dmb2zctapUGuOr7M3iMiTxA4XznqKT0NRRNFUTl3rHHb0JFq5oJeaZGKg4+aK3+PesiK0pAaKX+P0KIv1Gh1L7Fn1QVRlEv93vuf6UhouT2Vs44aki4toPa6MVBTNaoexK7Zg/Mxf+VC0ZJHq+dRQ7l1IhEu7jDSdJg2YMlqoCEQbRbNA4Pj2hDg==
+Received: from iZtgan4nrrwya8Z(mailfrom:Faye.West@ijomafs.com fp:SMTPD_-----KmqIxf cluster:dm-ay35de-a)
+          by smtp.aliyun-inc.com(33.27.136.192);
+          Wed, 21 Jan 2026 01:28:30 +0800
+X-EnvId: 24475422572
+Date: Wed, 21 Jan 2026 01:28:30 +0800 (CST)
+From: Faye West <Faye.West@ijomafs.com>
+Reply-To: Faye.West@ijoveatr.com
+To: lorenz@leutgeb.xyz
+Message-ID: <390f840b-e104-4501-bbd3-0cc332857742@ijomafs.com>
+Subject: Invitation of Editorial Board Members or Reviewers of Science,
+ Technology & Public Policy
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-AliDM-Settings: eyJWZXJzaW9uIjoiMS4wIiwiVW5zdWJzY3JpYmUiOnsiRmlsdGVyTGV2ZWwiOiJtYWlsZnJvbV9kb21haW4iLCJMaW5rVHlwZSI6ImRlZmF1bHQifX0=
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: CN
+X-Migadu-Spam-Score: 15.83
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam: Yes
+X-Spam-Score: 15.83
+X-Migadu-Queue-Id: 6330E7BD96
+X-Spam: Yes
+X-Migadu-Mailbox-Spam: Yes
+X-TUID: Z10a/OkEPzlV
+
+<br/><br/><meta charset=3D'utf-8' /><html lang=3D"en"> <body> <table style=
+=3D"background:#eceeee;color:#131313;padding:22px 24px;display:block; width=
+:100%;"> =09<tr><td style=3D"padding:0px;"><table cellspacing=3D"0" cellpad=
+ding=3D"0" border=3D"0" width=3D"780" style=3D"border:0;border-spacing:0;">=
+<tr><td style=3D"padding:0px;"><table cellspacing=3D"0" cellpadding=3D"0" b=
+order=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0;"> =09<tr><td=
+ style=3D"width: 760px;padding:10px;"> =09<table cellspacing=3D"0" cellpadd=
+ing=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0;bo=
+rder-collapse:collapse;"> =09=09<tr><td style=3D" background:#e9f7ff;border=
+:1px solid #f1f1f1;"> =09=09=09<table cellspacing=3D"0" cellpadding=3D"0" b=
+order=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0;border-collap=
+se:collapse;text-align:center;"> =09=09=09=09<tr><td style=3D"display:inlin=
+e-block;"> =09=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=
+=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0;border-collapse:co=
+llapse;"> =09=09=09=09=09=09<tr><td style=3D"padding:20px 0px 20px; color:#=
+223a6a; font-size: 24px;line-height: 24px;text-align:center;font-weight: bo=
+ld;"><font face=3D"Times New Roman">Join our Editorial Board or Reviewer Te=
+am</font></td></tr> =09=09=09=09=09</table> =09=09=09=09</td></tr> =09=09=
+=09=09</table> =09=09=09</td></tr> =09=09=09<tr><td style=3D"padding: 14px =
+20px; background:#0e9aeb;"> =09=09=09<table cellspacing=3D"0" cellpadding=
+=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0;borde=
+r-collapse:collapse;"> =09=09=09<tr><td style=3D"border: 1px dashed #5292d4=
+; text-align:center;"> =09=09=09=09<table cellspacing=3D"0" cellpadding=3D"=
+0" border=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0;border-co=
+llapse:collapse;"> =09=09=09=09<tr><td style=3D"padding:0px;"> =09=09=09=09=
+=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"100%" s=
+tyle=3D"border:0;border-spacing:0;border-collapse:collapse;text-align:cente=
+r;"> =09=09=09=09=09=09<tr><td style=3D"display:inline-block;"> =09=09=09=
+=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=
+=3D"100%" style=3D"border:0;border-spacing:0;border-collapse:collapse;"> =
+=09=09=09=09=09=09=09<tr><td style=3D"display:inline-block; padding:2px 0px=
+; line-height:24px; border-radius:4px; color:#faffff; font-size: 13px;font-=
+family: Tahoma, Arial, Helvetica, sans-serif;">Help to Advance Your Career&=
+nbsp;&nbsp;|&nbsp;&nbsp;</td> =09=09=09=09=09=09=09<td style=3D"display:inl=
+ine-block; padding:2px 0px; line-height:24px; border-radius:4px; color:#faf=
+fff; font-size: 13px;font-family: Tahoma, Arial, Helvetica, sans-serif;">Au=
+gment Your Academic Reputation&nbsp;&nbsp;|&nbsp;&nbsp;</td> =09=09=09=09=
+=09=09=09<td style=3D"display:inline-block; padding:2px 0px; line-height:24=
+px; border-radius:4px; color:#faffff; font-size: 13px;font-family: Tahoma, =
+Arial, Helvetica, sans-serif;">Access to the Latest Research</td></tr> =09=
+=09=09=09=09=09=09</table> =09=09=09=09=09=09</td></tr> =09=09=09=09=09=09<=
+/table> =09=09=09=09=09</td></tr> =09=09=09=09</table> =09=09=09</td></tr> =
+=09=09=09</table> =09=09</td></tr> =09=09<tr><td style=3D"background:#fffdf=
+e;"> =09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=
+=3D"100%" style=3D"border:0;border-spacing:0;border-collapse:collapse;"> =
+=09=09<tr><td style=3D"padding:0 20px;"> =09=09=09<table cellspacing=3D"0" =
+cellpadding=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;border-spac=
+ing:0;border-collapse:collapse;"> =09=09=09<tr><td style=3D"padding:0px;"> =
+=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=
+=3D"100%" style=3D"border:0;border-spacing:0;border-collapse:collapse;"> =
+=09=09=09=09<tr><td style=3D"padding-top:20px;font-family: Tahoma, Arial, H=
+elvetica, sans-serif; font-size: 14px; line-height: 24px; text-align: left;=
+">Dear Leutgeb, L; Moser, G; Zuleger, F,</td></tr> =09=09=09=09<tr><td styl=
+e=3D"padding:10px 0;font-family: Tahoma, Arial, Helvetica, sans-serif; font=
+-size: 14px; line-height: 24px; text-align: left;">Greetings from the assis=
+tant editor!</td></tr><tr><td style=3D"padding: 0;font-family: Tahoma, Aria=
+l, Helvetica, sans-serif; font-size: 14px; line-height: 24px; text-align: l=
+eft;">As an open access and peer-reviewed journal, <span style=3D"font-weig=
+ht: bold;color: #f9420a"><i>Science, Technology & Public Policy</i></span> =
+(e-ISSN: 2640-4621) has been published for many years. It aims to create a =
+highly discoverable publishing venue so that researchers, academicians, tea=
+chers, and students across the world to transfer and share knowledge.</td><=
+/tr> =09=09=09=09</table> =09=09=09</td></tr> =09=09=09</table> =09=09</td>=
+</tr> =09=09<tr><td style=3D"padding:20px 20px 0px;"> =09=09<table cellspac=
+ing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;b=
+order-spacing:0;border-collapse:collapse;"> =09=09<tr><td style=3D"padding:=
+0px;"> =09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" wid=
+th=3D"100%" style=3D"border:0;border-spacing:0;border-collapse:collapse;"> =
+=09=09=09<tr><td style=3D"background: #223a6a; font-size: 18px; font-weight=
+: bold; color:#faffff; padding:12px 5px; text-align:center;font-family: Tah=
+oma, Arial, Helvetica, sans-serif; line-height: 24px; ">Join Us as One of t=
+he Editorial Board Members or Reviewers</td></tr> =09=09=09</table> =09=09<=
+/td></tr> =09=09<tr><td style=3D"padding-top:10px; padding-bottom:10px;"> =
+=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"1=
+00%" style=3D"border:0;border-spacing:0;border-collapse:collapse;"> =09=09=
+=09<tr><td style=3D"background:#faffff; padding:0px 16px;"> =09=09=09=09<ta=
+ble cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"100%" style=
+=3D"border:0;border-spacing:0;border-collapse:collapse;"> =09=09=09=09<tr><=
+td style=3D"padding-top:10px;font-family: Tahoma, Arial, Helvetica, sans-se=
+rif; font-size: 14px; line-height: 24px; text-align: left;">Your academic a=
+rticle <span style=3D"font-style:italic;">"ATLAS: Automated Amortised Compl=
+exity Analysis of Self-adjusting Data Structures"</span> has impressed us d=
+eeply, so we sincerely send you this invitation to join us as an Editorial =
+Committee Member or a Reviewer. It is expected that your contribution will =
+help ensure the high quality of the journal.</td></tr> =09=09=09=09<tr><td =
+style=3D"padding-top:10px;font-family: Tahoma, Arial, Helvetica, sans-serif=
+; font-size: 14px; line-height: 24px; text-align: left;">Via the following =
+link, you can find the steps for joining us:</td></tr> =09=09=09=09<tr><td =
+style=3D"padding-bottom:10px;"> =09=09=09=09<a href=3D"http://www.stppj.com=
+/qj/wo9chS" border=3D"0" target=3D"_blank" style=3D"text-decoration:none;fo=
+nt-size: 14px;color:#0000ff;white-space:nowrap; font-weight:bold;font-famil=
+y: Tahoma, Arial, Helvetica, sans-serif;">http://www.stppj.com/qj/wo9chS</a=
+> =09=09=09=09</td></tr> =09=09=09=09</table> =09=09=09</td></tr> =09=09=09=
+</table> =09=09</td></tr> =09=09<tr><td style=3D"padding:0px;"> =09=09=09<t=
+able cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"100%" style=
+=3D"border:0;border-spacing:0;border-collapse:collapse;"> =09=09=09<tr><td =
+style=3D"background: #223a6a; font-size: 18px; font-weight: bold; color:#fa=
+ffff; padding:12px 5px; text-align:center;font-family: Tahoma, Arial, Helve=
+tica, sans-serif; line-height: 24px; ">More Journals</td></tr> =09=09=09</t=
+able> =09=09</td></tr> =09=09<tr><td style=3D"padding-top:10px; padding-bot=
+tom:10px;"> =09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0=
+" width=3D"100%" style=3D"border:0;border-spacing:0;border-collapse:collaps=
+e;"> =09=09=09<tr><td style=3D"background:#faffff; padding:0px 16px;"> =09=
+=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"1=
+00%" style=3D"border:0;border-spacing:0;border-collapse:collapse;"> =09=09=
+=09=09<tr><td style=3D"padding-top:10px;font-family: Tahoma, Arial, Helveti=
+ca, sans-serif; font-size: 14px; line-height: 24px; text-align: left;">If t=
+his journal doesn't meet your needs, we recommend exploring the journals li=
+sted below:</td></tr> =09=09=09=09<tr><td style=3D"padding-top:10px;font-fa=
+mily: Tahoma, Arial, Helvetica, sans-serif; font-size: 14px; line-height: 2=
+4px; text-align: left;"> =09=09=09=09=09<ul style=3D"margin: 0;font-style: =
+italic;padding-left: 18px;color: #ea4511"> =09=09=09=09=09=09<li style=3D"f=
+ont-weight: bold;">American Journal of Traffic and Transportation Engineeri=
+ng</li> =09=09=09=09=09=09<li style=3D"font-weight: bold;padding-top: 3px;"=
+>Economics</li> =09=09=09=09=09=09<li style=3D"font-weight: bold;padding-to=
+p: 3px;">American Journal of Health Research</li> =09=09=09=09=09=09<li sty=
+le=3D"font-weight: bold;padding-top: 3px;">Composite Materials</li> =09=09=
+=09=09=09=09<li style=3D"font-weight: bold;padding-top: 3px;">American Jour=
+nal of Entomology</li> =09=09=09=09=09</ul> =09=09=09=09</td></tr> =09=09=
+=09=09<tr><td style=3D"padding-top:10px;font-family: Tahoma, Arial, Helveti=
+ca, sans-serif; font-size: 14px; line-height: 24px; text-align: left;">If y=
+ou seek further recommended journals, click the following link:</td></tr> =
+=09=09=09=09<tr><td style=3D"padding-bottom:10px;"> =09=09=09=09<a href=3D"=
+http://www.stppj.com/rj/wo9chS" border=3D"0" target=3D"_blank" style=3D"tex=
+t-decoration:none;font-size: 14px;color:#0000ff;white-space:nowrap; font-we=
+ight:bold;font-family: Tahoma, Arial, Helvetica, sans-serif;">http://www.st=
+ppj.com/rj/wo9chS</a> =09=09=09=09</td></tr> =09=09=09=09</table> =09=09=09=
+</td></tr> =09=09=09</table> =09=09</td></tr> =09=09<tr><td style=3D"paddin=
+g:0px; border:1px dashed #bbb9ba;"> =09=09=09<table cellspacing=3D"0" cellp=
+adding=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0=
+;border-collapse:collapse;"> =09=09=09<tr><td style=3D"padding-top:10px; ba=
+ckground:#f2f6ff; top; border-top:1px dashed #cccccc;"> =09=09=09=09<table =
+cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"100%" style=3D"bo=
+rder:0;border-spacing:0;border-collapse:collapse;"> =09=09=09=09<tr><td sty=
+le=3D"padding:0px 16px;font-family: Tahoma, Arial, Helvetica, sans-serif; f=
+ont-size: 14px; line-height: 24px; text-align: left;">An Editorial Board/Re=
+viewer Team of high quality is of great importance for a journal to advance=
+ continuously. Below are some of the Reviewers and Editorial Members.</td><=
+/tr> =09=09=09=09<tr><td style=3D" padding:0px;"> =09=09=09=09=09<table cel=
+lspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"100%" style=3D"borde=
+r:0;border-spacing:0;border-collapse:collapse;"> =09=09=09=09=09<tr><td sty=
+le=3D"padding:16px; border-radius:6px;"> =09=09=09=09=09=09<table cellspaci=
+ng=3D"0" cellpadding=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;bo=
+rder-spacing:0;border-collapse:collapse;"> =09=09=09=09=09=09 =09=09=09=09=
+=09=09<tr><td style=3D"padding-top:0px; padding-bottom:6px;"> =09=09=09=09=
+=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"1=
+00%" style=3D"border:0;border-spacing:0;border-collapse:collapse;"> =09=09=
+=09=09=09=09=09<tr><td style=3D"font-family: Tahoma, Arial, Helvetica, sans=
+-serif; font-size: 14px; line-height: 24px; text-align: left;"><span style=
+=3D"color:#0075b9;">Dr. Qiong Chen</span><br/>School of Materials Science a=
+nd Engineering, Central South University, Changsha, China<br/><span style=
+=3D"font-style: italic">International Journal of Materials Science and Appl=
+ications</span></td></tr> =09=09=09=09=09=09=09</table> =09=09=09=09=09=09<=
+/td></tr> =09=09=09=09=09=09<tr><td style=3D"padding-bottom:6px;"> =09=09=
+=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=
+=3D"100%" style=3D"border:0;border-spacing:0;border-collapse:collapse;"> =
+=09=09=09=09=09=09<tr><td style=3D"font-family: Tahoma, Arial, Helvetica, s=
+ans-serif; font-size: 14px; line-height: 24px; text-align: left;"><span sty=
+le=3D"color:#0075b9;">Dr. Sathiya Pandi Narayanan</span><br/>Department of =
+Gastroenterology and Hepatology, Mayo Clinic, Rochester, United States<br/>=
+<span style=3D"font-style: italic">International Journal of Genetics and Ge=
+nomics</span></td></tr> =09=09=09=09=09=09</table> =09=09=09=09=09=09</td><=
+/tr> =09=09=09=09=09=09<tr><td style=3D"padding-bottom:6px;"> =09=09=09=09=
+=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"1=
+00%" style=3D"border:0;border-spacing:0;border-collapse:collapse;"> =09=09=
+=09=09=09=09=09<tr><td style=3D"font-family: Tahoma, Arial, Helvetica, sans=
+-serif; font-size: 14px; line-height: 24px; text-align: left;"><span style=
+=3D"color:#0075b9;">Dr. Kyle Buchheit</span><br/>Research and Innovation Ce=
+nter, Department of Energy, National Energy Technology Laboratory, Pittsbur=
+gh, United States<br/><span style=3D"font-style: italic">International Jour=
+nal of Energy and Power Engineering</span></td></tr> =09=09=09=09=09=09=09<=
+/table> =09=09=09=09=09=09</td></tr> =09=09=09=09=09=09<tr><td style=3D"pad=
+ding-bottom:6px;"> =09=09=09=09=09=09=09<table cellspacing=3D"0" cellpaddin=
+g=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0;bord=
+er-collapse:collapse;"> =09=09=09=09=09=09=09<tr><td style=3D"font-family: =
+Tahoma, Arial, Helvetica, sans-serif; font-size: 14px; line-height: 24px; t=
+ext-align: left;"><span style=3D"color:#0075b9;">Dr. Jinpeng Gao</span><br/=
+>Department of Chemistry, University of Michigan, Ann Arbor, United States<=
+br/><span style=3D"font-style: italic">American Journal of Quantum Chemistr=
+y and Molecular Spectroscopy</span></td></tr> =09=09=09=09=09=09=09</table>=
+ =09=09=09=09=09=09</td></tr> =09=09=09=09=09=09<tr><td style=3D" padding:0=
+px;">...</td></tr> =09=09=09=09=09=09</table> =09=09=09=09=09</td></tr> =09=
+=09=09=09=09</table> =09=09=09=09</td></tr> =09=09=09=09<tr><td style=3D"pa=
+dding:0px 16px 16px; border-radius:6px;"><table cellspacing=3D"0" cellpaddi=
+ng=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0;bor=
+der-collapse:collapse;">=09<tr><td style=3D"font-family: Tahoma, Arial, Hel=
+vetica, sans-serif; font-size: 14px;color:#242424; line-height: 24px; text-=
+align: justify;font-weight:bold;padding-bottom:5px;">Indispensability of Ed=
+itorial Members/Reviewers:</td></tr>=09<tr><td style=3D"padding:0;font-fami=
+ly: Tahoma, Arial, Helvetica, sans-serif; font-size: 14px;color:#242424; li=
+ne-height: 24px; text-align: justify;">=09=09<ol style=3D"list-style-type:u=
+pper-latin;margin:0;padding:0 0 0 17px;">=09=09=09<li>Provide the journals =
+with great motivation from a perspective generating growth.</li><li>Cover a=
+s many subject matters of the journal as possible.</li><li>Make journals th=
+e platform of scientific research excellence.</li><li>Improve the journal i=
+mpact to the larger extend and connect with the editorial teams.</li>=09=09=
+</ol>=09</td></tr></table></td></tr> =09=09=09=09</table> =09=09=09</td></t=
+r> =09=09=09</table> =09=09=09</td></tr> =09=09=09</table> =09=09</td></tr>=
+ =09<tr><td style=3D"padding:20px;"> =09=09<table cellspacing=3D"0" cellpad=
+ding=3D"0" border=3D"0" width=3D"100%" style=3D"border:0;border-spacing:0;b=
+order-collapse:collapse;"> =09=09<tr><td style=3D" background:#faffff;borde=
+r-radius: 0px 0px 16px 16px;font-family: Tahoma, Arial, Helvetica, sans-ser=
+if; font-size: 14px; line-height: 24px; text-align: left;"><span style=3D"f=
+ont-family: Tahoma, Arial, Helvetica, sans-serif; font-size: 14px; line-hei=
+ght: 24px; text-align: justify;">Detailed abstract of your published paper =
+(<span style=3D"font-style:italic;">ATLAS: Automated Amortised Complexity A=
+nalysis of Self-adjusting Data Structures</span>): Being able to argue abou=
+t the performance of self-adjusting data structures such as splay trees has=
+ been a main objective, when Sleator and Tarjan introduced the notion of am=
+ortised complexity. Analysing these data structures requires sophisticated =
+potential functions, which typically contain logarithmic expressions. Possi=
+bly for these reasons, and despite the recent progress in automated resourc=
+e analysis, they have so far eluded automation. In this paper, we report on=
+ the first fully-automated amortised complexity analysis of self-adjusting =
+data structures. Following earlier work, our analysis is based on potential=
+ function templates with unknown coefficients. We make the following contri=
+butions: 1) We encode the search for concrete potential function coefficien=
+ts as an optimisation problem over a suitable constraint system. Our target=
+ function steers the search towards coefficients that minimise the inferred=
+ amortised complexity. 2) Automation is achieved by using a linear constrai=
+nt system in conjunction with suitable lemmata schemes that encapsulate the=
+ required non-linear facts about the logarithm. We discuss our choices that=
+ achieve a scalable analysis. 3) We present our tool ATLAS and report on ex=
+perimental results for splay trees, splay heaps and pairing heaps. We compl=
+etely automatically infer complexity estimates that match previous results =
+(obtained by sophisticated pen-and-paper proofs), and in some cases even in=
+fer better complexity estimates than previously published.<span></td></tr> =
+=09=09</table> =09=09</td></tr> =09=09</table> =09</td></tr>  =09</table> <=
+/td></tr> </table><tr><td style=3D"font-size: 14px;text-align:center;paddin=
+g: 20px 0;line-height:18px;font-family:Tahoma, Arial, Helvetica, sans-serif=
+;color: #131313;">Would like to stop the mailing list? <a href=3D"http://ww=
+w.stppj.com/us/wo9chS" border=3D"0" target=3D"_blank" style=3D"display:inli=
+ne-block;background:#f9bf12;padding:2px 6px;border-radius:6px;text-decorati=
+on:none;color:#252525;white-space:nowrap;font-size:15px;line-height:18px;">=
+Unsubscribe</a></td></tr></td></tr></table></td></tr></table> </body> </htm=
+l>=20

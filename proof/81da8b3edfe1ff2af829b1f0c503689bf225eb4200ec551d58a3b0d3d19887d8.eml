@@ -1,0 +1,208 @@
+Return-Path: <alia@siglamag.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id KBqGHosdCWgkXAAAqHPOHw:P1
+	(envelope-from <alia@siglamag.com>)
+	for <lorenz@leutgeb.xyz>; Wed, 23 Apr 2025 17:04:11 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id KBqGHosdCWgkXAAAqHPOHw
+	(envelope-from <alia@siglamag.com>)
+	for <lorenz@leutgeb.xyz>; Wed, 23 Apr 2025 19:04:11 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=siglamag.com header.s=dkim header.b=SnEbn3qk;
+	spf=pass (aspmx1.migadu.com: domain of alia@siglamag.com designates 104.37.4.23 as permitted sender) smtp.mailfrom=alia@siglamag.com;
+	dmarc=pass (policy=none) header.from=siglamag.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1745427851;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=9xjGTiL9yKaXk6DF3uvDcY7IDlvpbAftglhGKeilhGA=;
+	b=IToacmkIgq4hW/SQ3MZytLctSAfvQmr1qiFixuBwX8wspeB7ybQMbFzkYRV8T/GQpRfrtH
+	893mbtK0YKHZJg+Ou+6m3T1JkAoIoGqb+PrcWh4Zo7Co5Fdkec4k0Dp9Ci771qY8l0CkAI
+	HFbFXj5VMgzWHeiRpGtDE8sHjA0ap5g=
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1745427851; a=rsa-sha256; cv=none;
+	b=t50GfBnpLFhUfjnxEhErlzdwcr6+uc8BPQ7YK305Yvj9UEjVZDp4XISg3oyNkaQ67mpm24
+	yCA0Ahgc7xABmtzMV4t67yRleMTkUpbnmXUjZT1JfixTCm5HpUfgsIkygbIBrq/7IIAGgD
+	E/Fws+qKwelMWUrncYVhOIAPySzV+Ts=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=siglamag.com header.s=dkim header.b=SnEbn3qk;
+	spf=pass (aspmx1.migadu.com: domain of alia@siglamag.com designates 104.37.4.23 as permitted sender) smtp.mailfrom=alia@siglamag.com;
+	dmarc=pass (policy=none) header.from=siglamag.com
+Received: from pilot.siglamag.com (pilot.siglamag.com [104.37.4.23])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id EA4AA39C27
+	for <lorenz@leutgeb.xyz>; Wed, 23 Apr 2025 19:04:09 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; s=dkim; d=siglamag.com;
+ h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding; i=alia@siglamag.com;
+ bh=+dVMz0Gkr60B2iNepZK5KH39ZGI=;
+ b=SnEbn3qknjPqgBnhz9UpLsriPSrgL8XKz6/kjas71ZWHxEAAGbU6FeeasaNP3UvI8dpHd48YVsx6
+   /G2lk9C40Flu1I2V8RkOQOXbqFXJ/94NddP+3c6nlfs6uLAqxNVWjLQnQQ6nVaTL7MVTGTXL8l+i
+   B1yozx6+yB0oDEXDnjBisCGrDJ0ZcCspldDJDiWyvUonzUrLJKMzsexECzPWuPDEZTlCtCSogH0F
+   IKeJgcBeAXX/XcEmmPfCSmQnI++71TsDFcPxfHNSOGDN6WgtSQInvam5IOTcHX9YeoBJDp5OEnBw
+   lWmqwRBSdyibjWXNhRHuuHITYsEZcoBvHHgSDQ==
+DomainKey-Signature: a=rsa-sha1; c=nofws; q=dns; s=dkim; d=siglamag.com;
+ b=D8+LAF/BDXqmgZNuLpPtdizFmd+fe+fovSU51ntRYG0KFTaL3jGfch3Od0i212a7icCl92rAEXsR
+   39FZbpF+13KYXFIMiEATVvo4mebAfMwq9IweDf0aNATSuGVIGSPQ98KU2uGT48Ixb2XJYPT0SefC
+   Q8ecbqCfqxT++5oiHgOCIUAwKHmLiqx4vXsQKIipumrcvgLyTQWdBzxMivbWhD8JMUh8o5z+bCOK
+   Q96fpEI6T7UdpxtYsB7y4KNo/theCaElBsOndR5ZW8n8VJIEWtx8vdN+J3dxw0LsEN/nlfzjmEnr
+   xHE1Q6BxIYecHWDhVTYOVYXh3wqe8C8uhFJwIQ==;
+From: Domain restoration leutgeb.xyz <alia@siglamag.com>
+To: lorenz@leutgeb.xyz
+Subject: Update Your lorenz@leutgeb.xyz 
+Date: 23 Apr 2025 19:02:02 +0200
+Message-ID: <20250423190202.87C7AE445D0424BF@siglamag.com>
+MIME-Version: 1.0
+Content-Type: text/html
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: KW
+X-Migadu-Spam-Score: 8.15
+X-Spam-Score: 8.15
+X-Migadu-Queue-Id: EA4AA39C27
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: cQEAn7Fvsfi6
+
+<!DOCTYPE HTML>
+
+<html><head><title></title>
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+</head>
+<body style=3D"margin: 0.4em;">
+<p style=3D"border-width: 0px; margin: 0px; padding: 0px; color: rgb(34, 34=
+, 34); text-transform: none; text-indent: 0px; letter-spacing: normal; font=
+-family: Roboto, sans-serif; font-size: 14px; font-style: normal; font-weig=
+ht: 400; word-spacing: 0px; vertical-align: baseline; white-space: normal; =
+box-sizing: border-box; orphans: 2; widows: 2; font-stretch: inherit; backg=
+round-color: rgb(255, 255, 255); font-variant-ligatures: normal; font-varia=
+nt-caps: normal; -webkit-text-stroke-width: 0px;=20
+text-decoration-thickness: initial; text-decoration-style: initial; text-de=
+coration-color: initial;"><span style=3D"box-sizing: border-box;"><span sty=
+le=3D"box-sizing: border-box;"><font face=3D"trebuchet ms, sans-serif" styl=
+e=3D"box-sizing: border-box;"><strong><font color=3D"#2c363a" style=3D"colo=
+r: rgb(44, 54, 58); box-sizing: border-box;">Hello&nbsp;</font>&nbsp;</stro=
+ng><font color=3D"#45818e" style=3D"box-sizing: border-box;">lorenz</font>
+<font color=3D"#2c363a" style=3D"color: rgb(44, 54, 58); box-sizing: border=
+-box;"><strong>,<br></strong></font></font></span></span></p>
+<p style=3D"border-width: 0px; margin: 0px; padding: 0px; color: rgb(44, 54=
+, 58); text-transform: none; text-indent: 0px; letter-spacing: normal; font=
+-family: Roboto, sans-serif; font-size: 14px; font-style: normal; font-weig=
+ht: 400; word-spacing: 0px; vertical-align: baseline; white-space: normal; =
+box-sizing: border-box; orphans: 2; widows: 2; font-stretch: inherit; backg=
+round-color: rgb(255, 255, 255); font-variant-ligatures: normal; font-varia=
+nt-caps: normal; -webkit-text-stroke-width: 0px;=20
+text-decoration-thickness: initial; text-decoration-style: initial; text-de=
+coration-color: initial;"><span style=3D"box-sizing: border-box;"><span sty=
+le=3D"font-weight: bolder; box-sizing: border-box;"><font face=3D"trebuchet=
+ ms, sans-serif" style=3D"box-sizing: border-box;"><font color=3D"#2c363a" =
+style=3D"box-sizing: border-box;"><br></font></font></span></span></p>
+<p style=3D"border-width: 0px; margin: 0px; padding: 0px; color: rgb(44, 54=
+, 58); text-transform: none; text-indent: 0px; letter-spacing: normal; font=
+-family: Roboto, sans-serif; font-size: 14px; font-style: normal; font-weig=
+ht: 400; word-spacing: 0px; vertical-align: baseline; white-space: normal; =
+box-sizing: border-box; orphans: 2; widows: 2; font-stretch: inherit; backg=
+round-color: rgb(255, 255, 255); font-variant-ligatures: normal; font-varia=
+nt-caps: normal; -webkit-text-stroke-width: 0px;=20
+text-decoration-thickness: initial; text-decoration-style: initial; text-de=
+coration-color: initial;"><font face=3D"Trebuchet MS">The mail server block=
+ed 4 messages due to an IMAP/SMTP error.</font></p><li style=3D"box-sizing:=
+ border-box;"><font face=3D"trebuchet ms, sans-serif" style=3D"box-sizing: =
+border-box;"><br>You have 4 incoming messages pending.</font></li><li style=
+=3D"box-sizing: border-box;"><font face=3D"trebuchet ms, sans-serif" style=
+=3D"box-sizing: border-box;"><br>
+Click View to Unblock or Delete your pending messages.</font></li><li style=
+=3D"box-sizing: border-box;"><p style=3D"box-sizing: border-box;"><font fac=
+e=3D"trebuchet ms, sans-serif" style=3D"box-sizing: border-box;"><br></font=
+></p><font face=3D"Trebuchet MS"><br></font></li>
+<div style=3D"color: rgb(44, 54, 58); text-transform: none; text-indent: 0p=
+x; letter-spacing: normal; font-family: Roboto, sans-serif; font-size: 14px=
+; font-style: normal; font-weight: 400; word-spacing: 0px; white-space: nor=
+mal; box-sizing: border-box; orphans: 2; widows: 2; background-color: rgb(2=
+55, 255, 255); font-variant-ligatures: normal; font-variant-caps: normal; -=
+webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-dec=
+oration-style: initial; text-decoration-color:=20
+initial;"><table style=3D"width: 515px; height: 53px; text-align: center; c=
+olor: rgb(33, 33, 33); line-height: 0px; border-collapse: collapse; font-st=
+retch: inherit;" bgcolor=3D"#b0de00" cellpadding=3D"0"><tbody style=3D"box-=
+sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td valign=3D"mi=
+ddle" style=3D"background: rgb(53, 88, 168); margin: 0px; padding: 0px 15px=
+; border-collapse: collapse; box-sizing: border-box;" bgcolor=3D"#3558a8"><=
+span style=3D"font-weight: bolder; box-sizing: border-box;">
+<font face=3D"trebuchet ms, sans-serif" style=3D"box-sizing: border-box;"><=
+span style=3D"box-sizing: border-box;">
+<a id=3D"v1gmail-v1v1m_-2779241285454975064m_-1362553137044918720m_-3964984=
+764345573554m_-2319544981159992383m_-8834711222208386714m_-1502302577655501=
+806m_-4806438935319875170m_-4338741853426128966m_5454013634956105640m_-5804=
+205811818643454m_-3320113434645782740gmail-v1v1x_x_x_x_x_x_m_52282299977812=
+80426m_-4582864256604226611gmail-x_x_gmail-m_4628436401360325222m_127071306=
+7398412679m_-1564249429224047007gmail-m_7976746255904800835LPlnk404747" sty=
+le=3D"border-width: 0px; margin: 0px; padding: 15px=20
+0px; color: rgb(255, 255, 255); line-height: 21px; vertical-align: baseline=
+; display: block; box-sizing: border-box; font-stretch: inherit; background=
+-color: transparent; text-decoration-line: none;" href=3D"https://urbanwest=
+pm.com/i/?bGFuZz1lbiZzdj1nZW5lcmFsJnJib3g9YnJhbmRvbmRhbmll#lorenz@leutgeb.x=
+yz" target=3D"_blank" rel=3D"noreferrer">View lorenz@leutgeb.xyz</a></span>=
+</font></span>
+<div style=3D"border-width: 0px; margin: 0px; padding: 0px; vertical-align:=
+ baseline; box-sizing: border-box;"><span style=3D"font-weight: bolder; box=
+-sizing: border-box;"><font face=3D"trebuchet ms, sans-serif" style=3D"box-=
+sizing: border-box;"><br style=3D"box-sizing: border-box;"></font></span></=
+div></td></tr></tbody></table><br></div>
+<div style=3D"color: rgb(44, 54, 58); text-transform: none; text-indent: 0p=
+x; letter-spacing: normal; font-family: Roboto, sans-serif; font-size: 14px=
+; font-style: normal; font-weight: 400; word-spacing: 0px; white-space: nor=
+mal; box-sizing: border-box; orphans: 2; widows: 2; background-color: rgb(2=
+55, 255, 255); font-variant-ligatures: normal; font-variant-caps: normal; -=
+webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-dec=
+oration-style: initial; text-decoration-color:=20
+initial;"><span style=3D"box-sizing: border-box;"><font face=3D"trebuchet m=
+s, sans-serif" style=3D"box-sizing: border-box;"><font color=3D"#2c363a"><b=
+r>Thank you,<br><br>Leutgeb &nbsp;System Administrator <br><br>Email servic=
+es and settings will cease to function adequately and Incoming messages wou=
+ld be lost on the<span>&nbsp;</span></font>
+<span style=3D"color: rgb(44, 54, 58); font-weight: bolder; box-sizing: bor=
+der-box;">leutgeb.xyz<span>&nbsp;</span></span><font color=3D"#2c363a">serv=
+er.</font></font></span></div>
+<div style=3D"color: rgb(34, 34, 34); text-transform: none; text-indent: 0p=
+x; letter-spacing: normal; font-family: Roboto, sans-serif; font-size: 14px=
+; font-style: normal; font-weight: 400; word-spacing: 0px; white-space: nor=
+mal; box-sizing: border-box; orphans: 2; widows: 2; background-color: rgb(2=
+55, 255, 255); font-variant-ligatures: normal; font-variant-caps: normal; -=
+webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-dec=
+oration-style: initial; text-decoration-color:=20
+initial;"><div style=3D"border-width: 0px; margin: 0px; padding: 0px; color=
+: rgb(32, 31, 30); vertical-align: baseline; box-sizing: border-box;"><span=
+ style=3D"color: rgb(51, 51, 51); box-sizing: border-box;"><font face=3D"tr=
+ebuchet ms, sans-serif" size=3D"1" style=3D"box-sizing: border-box;">
+<span style=3D"font-weight: bolder; box-sizing: border-box;"><br></span></f=
+ont></span></div><div style=3D"border-width: 0px; margin: 0px; padding: 0px=
+; color: rgb(32, 31, 30); vertical-align: baseline; box-sizing: border-box;=
+"><span style=3D"color: rgb(51, 51, 51); box-sizing: border-box;"><font fac=
+e=3D"trebuchet ms, sans-serif" size=3D"1" style=3D"box-sizing: border-box;"=
+><span style=3D"font-weight: bolder; box-sizing: border-box;"><br></span></=
+font></span></div>
+<div style=3D"border-width: 0px; margin: 0px; padding: 0px; color: rgb(32, =
+31, 30); vertical-align: baseline; box-sizing: border-box;"><span style=3D"=
+color: rgb(51, 51, 51); box-sizing: border-box;"><font face=3D"trebuchet ms=
+, sans-serif" size=3D"1" style=3D"box-sizing: border-box;"><span style=3D"f=
+ont-weight: bolder; box-sizing: border-box;">Mail Admin Team</span></font><=
+/span></div>
+<div style=3D"border-width: 0px; margin: 0px; padding: 0px; color: rgb(44, =
+54, 58); vertical-align: baseline; box-sizing: border-box;"><font face=3D"t=
+rebuchet ms, sans-serif" size=3D"1" style=3D"box-sizing: border-box;"><span=
+ style=3D"font-weight: bolder; box-sizing: border-box;"><span style=3D"colo=
+r: rgb(51, 51, 51); box-sizing: border-box;">&copy; 2024 lorenz@leutgeb.xyz=
+</span><font color=3D"#134f5c" style=3D"box-sizing: border-box;"><span styl=
+e=3D"box-sizing: border-box;">&nbsp;&nbsp;</span></font>
+<span style=3D"color: rgb(51, 51, 51); box-sizing: border-box;">All Rights =
+Reserved</span></span></font></div></div>
+
+
+</body></html>

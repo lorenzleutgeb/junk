@@ -1,0 +1,556 @@
+Return-Path: <bounces+xOrXVpehXedppwYo@dalarodyksallskap.se>
+Delivered-To: lorenz
+Received: from max ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id cEgFJMK6AWq2eQgAMUk40A:P1
+	(envelope-from <bounces+xOrXVpehXedppwYo@dalarodyksallskap.se>)
+	for <lorenz>; Mon, 11 May 2026 13:17:22 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by max with LMTPS
+	id cEgFJMK6AWq2eQgAMUk40A
+	(envelope-from <bounces+xOrXVpehXedppwYo@dalarodyksallskap.se>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Mon, 11 May 2026 13:17:22 +0200
+Received: from email.dalarodyksallskap.se ([103.193.179.24]:41878)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <bounces+xOrXVpehXedppwYo@dalarodyksallskap.se>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1wMOdQ-0000000Dly7-3DXa
+	for lorenz@mpi-inf.mpg.de;
+	Mon, 11 May 2026 13:17:22 +0200
+Received: by email.dalarodyksallskap.se (Postfix, from userid 1000)
+	id 25F49C784E; Mon, 11 May 2026 11:17:11 +0000 (UTC)
+X-Notes-Item: [B]   FROM_HAS_DN  FROM_EQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  REPLYTO_DOM_EQ_FROM_DOM  TO_DN_NONE  HAS_LIST_UNSUB  BAYES_SPAM  MIME_GOOD  ALIAS_RESOLVED  MID_RHS_MATCH_FROM  R_SPF_ALLOW  ASN  MISSING_XM_UA  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  ZERO_FONT  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  HAS_DATA_URI  HAS_REPLYTO  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: MANY_INVISIBLE_PARTS(0.10); Many parts are visually hidden [2]
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: REPLYTO_DOM_EQ_FROM_DOM(0.00); Reply-To domain matches the From domain
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: BAYES_SPAM(1.66); Message probably spam, probability:  [86.91%]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+mx]
+ X-Symbol: ASN(0.00) [asn:136052, ipnet:103.193.179.0/24, country:ID]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [0.969]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [dalarodyksallskap.se:+]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [dalarodyksallskap.se, none]
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [xOrXVpehXedppwYo]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [dalarodyksallskap.se:s=default]
+ X-Symbol: ZERO_FONT(0.10); Zero sized font used [1]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: HAS_DATA_URI(0.00); Has Data URI encoding
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [do-not-reply@dalarodyksallskap.se]
+ 
+ X-Milter-Del: X-Spam
+    [HH] DKIM_VALID DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU BAYES_00 HTML_MESSAGE HTML_NONELEMENT_30_40 HTML_FONT_LOW_CONTRAST ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dalarodyksallskap.se;
+	s=default; t=1778498232; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-unsubscribe:list-unsubscribe-post;
+	bh=jTiqmxmx0zYgq7WU+1uzqGvJ+GVWTmdQMrn8DkvO2b8=;
+	b=HotG63xGPyudBGHQuyFVXf9CvbnzKrInX2i73gjQmAfZuc/jE+6s7QrcS4e7c6ctV26bpy
+	B4YrWkzDA3wn8sR2OpAPjNdPrnzsmy9vswJQnCfEb6btx+1dv8QPL348E32NAJG5SBrN4+
+	wxdhiY2/dt2mWmW9lcC8abh26F2eDfc=
+To: lorenz@mpi-inf.mpg.de
+Subject: =?UTF-8?B?QWt0aW9uIGVyZm9yZGVybGljaDogQmVzdMOkdGlnZW4gU2llIElociBQYXlQ?= =?UTF-8?B?YWwtS29udG8=?=
+Date: Mon, 11 May 2026 11:17:11 +0000
+From: PayPal <bounces+xOrXVpehXedppwYo@dalarodyksallskap.se>
+Reply-To: do-not-reply@dalarodyksallskap.se
+Message-ID: <20260511111711.e6f92cebeb2b8f41@dalarodyksallskap.se>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_Part_108d78fbdd4b3a6957e504f30bad5911"
+List-Unsubscribe: <mailto:unsubscribe@dalarodyksallskap.se>, <https://dalarodyksallskap.se/unsubscribe?id=f89ae36517847a626d427329182322a0>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Auto-Submitted: auto-generated
+X-Auto-Response-Suppress: All
+X-Auto-Notice: This is an automated notification from our system. Replies to this email are not monitored.
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.9 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: MANY_INVISIBLE_PARTS(0.10)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: REPLYTO_DOM_EQ_FROM_DOM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: BAYES_SPAM(1.66)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: ALIAS_RESOLVED(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: ZERO_FONT(0.10)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: HAS_DATA_URI(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: MANY_INVISIBLE_PARTS(0.10); Many parts are visually hidden [2]
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: REPLYTO_DOM_EQ_FROM_DOM(0.00); Reply-To domain matches the From domain
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: BAYES_SPAM(1.66); Message probably spam, probability:  [86.91%]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+mx]
+ X-Symbol: ASN(0.00) [asn:136052, ipnet:103.193.179.0/24, country:ID]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [0.969]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [dalarodyksallskap.se:+]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [dalarodyksallskap.se, none]
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [xOrXVpehXedppwYo]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [dalarodyksallskap.se:s=default]
+ X-Symbol: ZERO_FONT(0.10); Zero sized font used [1]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: HAS_DATA_URI(0.00); Has Data URI encoding
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [do-not-reply@dalarodyksallskap.se]
+ Message-ID: 20260511111711.e6f92cebeb2b8f41@dalarodyksallskap.se
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.0 HTML_NONELEMENT_30_40 BODY: 30% to 40% of HTML elements are
+ *      non-standard
+ *  0.0 HTML_FONT_LOW_CONTRAST BODY: HTML font color similar or identical to
+ *       background
+ -------------------------------------------------------------------------------
+ * -2.1 Total Score
+X-Spam-MPI-Level: [B]   FROM_HAS_DN  FROM_EQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  REPLYTO_DOM_EQ_FROM_DOM  TO_DN_NONE  HAS_LIST_UNSUB  BAYES_SPAM  MIME_GOOD  ALIAS_RESOLVED  MID_RHS_MATCH_FROM  R_SPF_ALLOW  ASN  MISSING_XM_UA  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  DMARC_POLICY_ALLOW  TAGGED_FROM  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  ZERO_FONT  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  HAS_DATA_URI  HAS_REPLYTO  X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: MANY_INVISIBLE_PARTS(0.10); Many parts are visually hidden [2]
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: REPLYTO_DOM_EQ_FROM_DOM(0.00); Reply-To domain matches the From domain
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: HAS_LIST_UNSUB(-0.01); Has List-Unsubscribe header
+ X-Symbol: BAYES_SPAM(1.66); Message probably spam, probability:  [86.91%]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: ALIAS_RESOLVED(0.00); Address was resolved through aliases
+ X-Symbol: MID_RHS_MATCH_FROM(0.00); Message-ID RHS matches From domain
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+mx]
+ X-Symbol: ASN(0.00) [asn:136052, ipnet:103.193.179.0/24, country:ID]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [0.969]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [dalarodyksallskap.se:+]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [dalarodyksallskap.se, none]
+ X-Symbol: TAGGED_FROM(0.00); From address has plus-tags [xOrXVpehXedppwYo]
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [dalarodyksallskap.se:s=default]
+ X-Symbol: ZERO_FONT(0.10); Zero sized font used [1]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: HAS_DATA_URI(0.00); Has Data URI encoding
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [do-not-reply@dalarodyksallskap.se]
+ 
+ X-Milter-Del: X-Spam
+    [HH] DKIM_VALID DKIM_SIGNED DKIM_VALID_EF DKIM_VALID_AU BAYES_00 HTML_MESSAGE HTML_NONELEMENT_30_40 HTML_FONT_LOW_CONTRAST 
+X-MPI-Decontamination: 13412A8F13E48A8CC29E0BC4D2E5489249644887
+X-TUID: dtLcOiyNAENJ
+
+--=_Part_108d78fbdd4b3a6957e504f30bad5911
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+PayPal=09Kontosicherheit
+=20
+Aktion erforderlich
+Best=C3=A4tigen Sie Ihr PayPal-Konto
+Eine kurze =C3=9Cberpr=C3=BCfung sorgt f=C3=BCr die Sicherheit Ihres Kontos=
+.
+
+Sehr geehrte Kundin, sehr geehrter Kunde,
+Wir haben k=C3=BCrzlich ungew=C3=B6hnliche Anmeldeaktivit=C3=A4ten auf Ihre=
+m PayPal-Konto festgestellt. Zu Ihrem Schutz und dem Schutz Ihres Guthabens=
+ haben wir einige Funktionen vor=C3=BCbergehend eingeschr=C3=A4nkt, bis wir=
+ Ihre Identit=C3=A4t best=C3=A4tigen k=C3=B6nnen.
+
+Bitte =C3=BCberpr=C3=BCfen Sie Ihre Kontoinformationen innerhalb der n=
+=C3=A4chsten 48 Stunden, um den vollst=C3=A4ndigen Zugriff auf Ihr PayPal-G=
+uthaben, Zahlungen und =C3=9Cberweisungen wiederherzustellen.
+
+Konto best=C3=A4tigen =E2=86=92
+Sicherheitshinweis: PayPal wird Sie niemals per E-Mail nach Ihrem Passwort,=
+ Ihrer PIN oder Ihren Kartendaten fragen. Diese =C3=9Cberpr=C3=BCfung dauer=
+t nur eine Minute.
+Vielen Dank, dass Sie uns helfen, Ihr Konto sicher zu halten.
+
+Mit freundlichen Gr=C3=BC=C3=9Fen,
+Das PayPal Trust & Safety Team
+
+=C2=A9 2026 PayPal (Europe) S.=C3=A0 r.l. et Cie, S.C.A.
+22-24 Boulevard Royal
+L-2449 Luxemburg
+Dies ist eine automatische Nachricht. Bitte antworten Sie nicht auf diese E=
+-Mail. Falls Sie diese =C3=9Cberpr=C3=BCfung nicht angefordert haben oder d=
+ie E-Mail irrt=C3=BCmlich erhalten haben, k=C3=B6nnen Sie sie ignorieren. P=
+ayPal wird Sie niemals per E-Mail nach Ihren Anmeldedaten, Ihrem Sicherheit=
+scode oder Ihrer vollst=C3=A4ndigen Kartennummer fragen.
+
+PayPal (Europe) S.=C3=A0 r.l. et Cie, S.C.A. =C2=B7 Referenz-ID: PP-2026-VE=
+RIFY =C2=B7 Vertraulich
+--=_Part_108d78fbdd4b3a6957e504f30bad5911
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html lang=3D"de">
+<head>
+  <meta charset=3D"UTF-8">
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1.0">
+  <title>Aktion erforderlich: Best=C3=A4tigen Sie Ihr PayPal-Konto</title>
+</head>
+
+<body style=3D"margin:0;padding:0;background:#f5f7fa;font-family:-apple-sys=
+tem,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+
+  <div style=3D"display:none;font-size:1px;color:#f5f7fa;line-height:1px;ma=
+x-height:0;max-width:0;opacity:0;overflow:hidden;">
+    Wir haben ungew=C3=B6hnliche Aktivit=C3=A4ten auf Ihrem PayPal-Konto fe=
+stgestellt. Bitte best=C3=A4tigen Sie Ihre Identit=C3=A4t, um den vollst=
+=C3=A4ndigen Zugriff wiederherzustellen.
+  </div>
+
+  <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" st=
+yle=3D"padding:24px 12px;background:#f5f7fa;">
+    <tr>
+      <td align=3D"center">
+
+        <!-- Container -->
+        <table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"=
+0" style=3D"max-width:600px;background:#ffffff;border-radius:8px;overflow:h=
+idden;border:1px solid #e5e9f0;">
+
+          <!-- Header -->
+          <tr>
+            <td style=3D"background:#ffffff;padding:22px 32px;border-bottom=
+:1px solid #eef1f6;">
+              <table width=3D"100%">
+                <tr>
+                  <td valign=3D"middle">
+                    <img src=3D"data:image/png;base64,iVBORw0KGgoAAAANSUhEU=
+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
+YY414/B+s741Um8qXsAAAAABJRU5ErkJggg=3D=3D"
+                         alt=3D"PayPal"
+                         width=3D"110"
+                         height=3D"29"
+                         style=3D"display:block;border:0;height:29px;width:=
+110px;max-width:110px;">
+                  </td>
+                  <td align=3D"right" valign=3D"middle" style=3D"font-size:=
+12px;color:#5a6b85;letter-spacing:.5px;text-transform:uppercase;font-weight=
+:600;">
+                    Kontosicherheit
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Accent -->
+          <tr>
+            <td style=3D"height:4px;background:#009cde;line-height:0;font-s=
+ize:0;">&nbsp;</td>
+          </tr>
+
+          <!-- Hero -->
+          <tr>
+            <td align=3D"center" style=3D"background:#ffffff;padding:36px 3=
+2px 24px 32px;border-bottom:1px solid #eef1f6;">
+              <div style=3D"display:inline-block;padding:6px 14px;backgroun=
+d:#fff4e5;color:#b25400;border-radius:999px;font-size:12px;letter-spacing:.=
+5px;text-transform:uppercase;font-weight:700;margin-bottom:18px;">
+                Aktion erforderlich
+              </div>
+              <h1 style=3D"margin:0;font-size:24px;line-height:32px;color:#=
+001c64;font-weight:700;">
+                Best=C3=A4tigen Sie Ihr PayPal-Konto
+              </h1>
+              <p style=3D"margin:10px 0 0 0;font-size:14px;color:#5a6b85;li=
+ne-height:20px;">
+                Eine kurze =C3=9Cberpr=C3=BCfung sorgt f=C3=BCr die Sicherh=
+eit Ihres Kontos.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style=3D"padding:32px 40px;color:#2c3e50;font-size:16px;lin=
+e-height:24px;">
+
+              <h2 style=3D"margin:0 0 16px 0;font-size:18px;line-height:26p=
+x;color:#001c64;font-weight:600;">
+                Sehr geehrte Kundin, sehr geehrter Kunde,
+              </h2>
+
+              <p style=3D"margin:0 0 16px 0;">
+                Wir haben k=C3=BCrzlich <strong style=3D"color:#001c64;">un=
+gew=C3=B6hnliche Anmeldeaktivit=C3=A4ten</strong> auf Ihrem PayPal-Konto fe=
+stgestellt. Zu Ihrem Schutz und dem Schutz Ihres Guthabens haben wir einige=
+ Funktionen vor=C3=BCbergehend eingeschr=C3=A4nkt, bis wir Ihre Identit=
+=C3=A4t best=C3=A4tigen k=C3=B6nnen.
+              </p>
+
+              <p style=3D"margin:0 0 16px 0;">
+                Bitte <strong>=C3=BCberpr=C3=BCfen Sie Ihre Kontoinformatio=
+nen</strong> innerhalb der n=C3=A4chsten 48 Stunden, um den vollst=C3=A4ndi=
+gen Zugriff auf Ihr PayPal-Guthaben, Zahlungen und =C3=9Cberweisungen wiede=
+rherzustellen.
+              </p>
+
+              <!-- CTA -->
+              <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"margin:28px auto;">
+                <tr>
+                  <td align=3D"center" style=3D"background:#0070ba;border-r=
+adius:999px;">
+                    <a href=3D"https://tr.ee/eJgFF6"
+                       style=3D"display:inline-block;padding:14px 40px;colo=
+r:#ffffff;text-decoration:none;font-size:16px;font-weight:700;">
+                      Konto best=C3=A4tigen&nbsp;=E2=86=92
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Security Notice -->
+              <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0" style=3D"background:#f0f7ff;border-left:3px solid #0070ba;border-=
+radius:6px;">
+                <tr>
+                  <td valign=3D"middle" width=3D"40" style=3D"padding:14px =
+0 14px 16px;font-size:0;line-height:0;">
+                    <svg xmlns=3D"http://www.w3.org/2000/svg"
+                         width=3D"24"
+                         height=3D"24"
+                         viewBox=3D"0 0 64 64"
+                         style=3D"display:block;width:24px;height:24px;">
+                      <defs>
+                        <linearGradient id=3D"ppBody" x1=3D"0" y1=3D"0" x2=
+=3D"0" y2=3D"1">
+                          <stop offset=3D"0%" stop-color=3D"#009cde"/>
+                          <stop offset=3D"100%" stop-color=3D"#003087"/>
+                        </linearGradient>
+                        <linearGradient id=3D"ppShackle" x1=3D"0" y1=3D"0" =
+x2=3D"0" y2=3D"1">
+                          <stop offset=3D"0%" stop-color=3D"#3fb3e8"/>
+                          <stop offset=3D"100%" stop-color=3D"#0070ba"/>
+                        </linearGradient>
+                      </defs>
+                      <path d=3D"M20 30 V20 a12 12 0 0 1 24 0 V30"
+                            fill=3D"none"
+                            stroke=3D"url(#ppShackle)"
+                            stroke-width=3D"6"
+                            stroke-linecap=3D"round"/>
+                      <rect x=3D"10" y=3D"28" width=3D"44" height=3D"30" rx=
+=3D"6" ry=3D"6" fill=3D"url(#ppBody)"/>
+                      <rect x=3D"11.5" y=3D"29.5" width=3D"41" height=3D"27=
+" rx=3D"5" ry=3D"5"
+                            fill=3D"none" stroke=3D"#ffffff" stroke-opacity=
+=3D"0.18" stroke-width=3D"1"/>
+                      <circle cx=3D"32" cy=3D"40" r=3D"4.2" fill=3D"#ffffff=
+"/>
+                      <rect x=3D"30.4" y=3D"42.4" width=3D"3.2" height=3D"9=
+" rx=3D"1.4" fill=3D"#ffffff"/>
+                    </svg>
+                  </td>
+                  <td valign=3D"middle" style=3D"padding:14px 18px 14px 8px=
+;font-size:14px;line-height:22px;color:#2c3e50;">
+                    <strong style=3D"color:#001c64;">Sicherheitshinweis:</s=
+trong>
+                    PayPal wird Sie niemals per E-Mail nach Ihrem Passwort,=
+ Ihrer PIN oder Ihren Kartendaten fragen. Diese =C3=9Cberpr=C3=BCfung dauer=
+t nur eine Minute.
+                  </td>
+                </tr>
+              </table>
+
+              <p style=3D"margin:24px 0 0 0;">
+                Vielen Dank, dass Sie uns helfen, Ihr Konto sicher zu halte=
+n.
+              </p>
+
+              <p style=3D"margin:8px 0 0 0;">
+                Mit freundlichen Gr=C3=BC=C3=9Fen,<br>
+                <strong style=3D"color:#001c64;">Das PayPal Trust &amp; Saf=
+ety Team</strong>
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style=3D"background:#001c64;padding:28px 40px;color:#a8b8d9=
+;">
+              <div style=3D"font-size:13px;line-height:20px;color:#ffffff;f=
+ont-weight:700;padding-bottom:8px;">
+                =C2=A9 2026 PayPal (Europe) S.=C3=A0 r.l. et Cie, S.C.A.
+              </div>
+              <div style=3D"font-size:12px;line-height:18px;color:#a8b8d9;p=
+adding-bottom:14px;">
+                22-24 Boulevard Royal<br>
+                L-2449 Luxemburg
+              </div>
+              <div style=3D"border-top:1px solid rgba(255,255,255,.10);padd=
+ing-top:14px;">
+                <p style=3D"margin:0;font-size:11px;line-height:17px;color:=
+#a8b8d9;">
+                  Dies ist eine automatische Nachricht. Bitte antworten Sie=
+ nicht auf diese E-Mail. Falls Sie diese =C3=9Cberpr=C3=BCfung nicht angefo=
+rdert haben oder die E-Mail irrt=C3=BCmlich erhalten haben, k=C3=B6nnen Sie=
+ sie ignorieren. PayPal wird Sie niemals per E-Mail nach Ihren Anmeldedaten=
+, Ihrem Sicherheitscode oder Ihrer vollst=C3=A4ndigen Kartennummer fragen.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+        </table>
+
+        <!-- Legal Footer -->
+        <table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"=
+0" style=3D"max-width:600px;">
+          <tr>
+            <td align=3D"center" style=3D"padding:16px 24px;font-size:11px;=
+line-height:17px;color:#8895a8;">
+              PayPal (Europe) S.=C3=A0 r.l. et Cie, S.C.A. =C2=B7 Referenz-=
+ID: PP-2026-VERIFY =C2=B7 Vertraulich
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
+--=_Part_108d78fbdd4b3a6957e504f30bad5911--
+

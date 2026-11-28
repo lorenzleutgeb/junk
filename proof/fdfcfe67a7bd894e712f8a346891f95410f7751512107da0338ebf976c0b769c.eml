@@ -1,0 +1,559 @@
+Return-Path: <noreply@dalid-bae50.firebaseapp.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp0.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id AKr6Hjk7t2gGaAEAqHPOHw:P1
+	(envelope-from <noreply@dalid-bae50.firebaseapp.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Tue, 02 Sep 2025 20:45:13 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id AKr6Hjk7t2gGaAEAqHPOHw
+	(envelope-from <noreply@dalid-bae50.firebaseapp.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Tue, 02 Sep 2025 20:45:13 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=MaDT8Oy3;
+	spf=pass (aspmx1.migadu.com: domain of noreply@dalid-bae50.firebaseapp.com designates 2607:f8b0:4864:20::a46 as permitted sender) smtp.mailfrom=noreply@dalid-bae50.firebaseapp.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1756838713;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=egAg5UrOyiZp3z7Oybluf+jNVelX2HMXQlhQ0FBJyJ0=;
+	b=doVC6VXmcGM8SFFyIR4zQaYNqJI1QYoHk4Z34gMcCY5k7Uk2oXeTTToH2TJzRoleip64sT
+	YAXmTFbZd84tjiGnRhzcMKKapOu9Mg4kknOZ5qveWhSZrQoJyGkfU7v+nKFUn6dwE2xJ77
+	jZNUhpfsW9PAmGVmgqJusNdz3Cn2/7ncLBcT6yIcuOe58/9H1JWPAq9rGnmDvBVLyMweRj
+	kMueMy9qzGSi96tLREwUgFbqZx1eFHCWqaoUHoq0kSse43qM/Qvd3VAIV0KFl4YVSnIMZn
+	Lku477rj/PRABaLCywcHeigoLxD+nbcTLqAfmzGpHH6RO3jwvs51mk/3VcOGZg==
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1756838713; a=rsa-sha256;
+	cv=none;
+	b=uZef2EW6Z0tOCzGfjCZ7571LF60/EGyl5Yyh/ys3H+FhvIza3YWzXqJRSkyNJ/AS2vnPLm
+	Rb2geKuWBftaFkc3OAbFkk2oCpwM+k/nMrJEV434ACGUJopSCOTjLhkyQVuBlZQg+QQEaU
+	0ZL6JVV77j8fYRbMEAIWzVzBu0FfNTxQG0ljUVMEkrbCTF4xW1tx6MZfklfDbFP3MrmD45
+	ne5Li46Dk1RLUYXOzabCzVIYDdQ+0doMOfjpJsc6t1Z9C+Jwbv4IjUMQCqc5MqW90Ra0nG
+	tg1GWk+pFulVYghV1NgGBmc5onZ5dJliPdAqcUNr2jE3KI6criGfT0QzvELgdA==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=MaDT8Oy3;
+	spf=pass (aspmx1.migadu.com: domain of noreply@dalid-bae50.firebaseapp.com designates 2607:f8b0:4864:20::a46 as permitted sender) smtp.mailfrom=noreply@dalid-bae50.firebaseapp.com;
+	dmarc=none
+Received: from mail-vk1-xa46.google.com (mail-vk1-xa46.google.com [IPv6:2607:f8b0:4864:20::a46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id F29F5AAE13
+	for <kontakt@htlwienwest-alumni.at>; Tue, 02 Sep 2025 20:45:02 +0200 (CEST)
+Received: by mail-vk1-xa46.google.com with SMTP id 71dfb90a1353d-54491771ec4so4286656e0c.2
+        for <kontakt@htlwienwest-alumni.at>; Tue, 02 Sep 2025 11:45:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=firebaseapp.com; s=20230601; t=1756838696; x=1757443496; darn=htlwienwest-alumni.at;
+        h=to:from:subject:date:message-id:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=egAg5UrOyiZp3z7Oybluf+jNVelX2HMXQlhQ0FBJyJ0=;
+        b=MaDT8Oy3uas9WixmTtm6Vope4Ikz7hjq/ybp/rt1Y4AAjVoB2sI54UyNm4Dyzio38A
+         cAFNQRQK67aYmJvXlPs/4TNrCaGRV/pMuBwUNkA8l/A0wFPO9aSSNxtaMbd7vvzo8jei
+         yQv1bRQRp0oWz3k+xcNr4OP7iS+rNOPEMy7jUcgLzONtyE0jQawzz8h7sprdN2hAvbA6
+         YrR/kQyf3ep3eMJDpZMRrOTRhSTt7vJbUkxRdHC43XVwDfP457X9s6R45Ipjr/glcVpm
+         3JYAf9Ys0vA3LOaA7ql440kuRkvP/jfKSoOG6bsaylJSlkguq5XLuuZVn0juX2Ds4j83
+         jcoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1756838696; x=1757443496;
+        h=to:from:subject:date:message-id:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=egAg5UrOyiZp3z7Oybluf+jNVelX2HMXQlhQ0FBJyJ0=;
+        b=kU1HVGXvsX4DwUJM39SdQYtpViMtDdMttWxUWBPx1zxlbxgmke3xyG4dao4VBFAPYA
+         UA/5QtpzMjdUXry4pR1vvqPlQhhOnm3QibaMe5MINHQX2G8B+2PGcGq++1a0FBdJ/N7y
+         0jAZwfFxq8zHMIZeG7iS36hRI+rH1OB0oc0K0oLMbuCHKNUxYtE9gSON+Lhpmvy033yT
+         NeVQAn9TdGL5R2ZFrt0y0I1y8hXnjAK8lFbGCPCdY1Dq3gYy3P5m30RoO2msCi3TxbQb
+         aaFRZXucEd4dHh6z2lGQzGX9hZE7EONrhrBgpeBwm/v0ZJKLV0HeDvNckKR4B5udG3/j
+         vFxA==
+X-Gm-Message-State: AOJu0YzFObrKPR0S5U9jB8uAMEqgzADRKmMuJ/vritXl7wOJyicKHmlC
+	f1m2dhp0/9C7xGnneyV362BCwL5PAzO7O21fpkidwRExvH/LJBDPkKktP3jeFji7AZK1jg4MAxO
+	Tf5RIVjiuAg==
+X-Google-Smtp-Source: AGHT+IFUHpANGsPLNATpExI6J32SzruUE8TurR3NGFYdvEsyil/jPd1culqUtf9+cgi4JTwo7M545tPBy4JJeME=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6122:4696:b0:544:9313:8387 with SMTP id
+ 71dfb90a1353d-544a02a8c01mr4627273e0c.15.1756838696237; Tue, 02 Sep 2025
+ 11:44:56 -0700 (PDT)
+Message-ID: <0000000000006abdac063dd5e29a@google.com>
+Date: Tue, 02 Sep 2025 18:44:56 +0000
+Subject: Wichtige Sicherheitsmeldung!
+From: Technischer Support <noreply@dalid-bae50.firebaseapp.com>
+To: kontakt@htlwienwest-alumni.at
+Content-Type: multipart/alternative; boundary="0000000000006abda2063dd5e297"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx11.migadu.com
+X-Migadu-Spam-Score: 4.34
+X-Spam-Score: 4.34
+X-Migadu-Queue-Id: F29F5AAE13
+X-TUID: Iu0auPS1+Jg1
+
+--0000000000006abda2063dd5e297
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+U2ljaGVyaGVpdHNiZW5hY2hyaWNodGlndW5nDQoNClNlaHIgZ2VlaHJ0ZXIgS3VuZGUsDQoNCldp
+ciBoYWJlbiBlaW5lbiB1bmdld8O2aG5saWNoZW4gQW5tZWxkZXZlcnN1Y2ggc293aWUgZWluZSBL
+YXVmYWt0aXZpdMOkdCBpbiAgDQpJaHJlbSBQYXlQYWwtS29udG8gZmVzdGdlc3RlbGx0LiBCaXR0
+ZSBiZXN0w6R0aWdlbiBTaWUgZGllIEFrdGlvbiDDvGJlciBkZW4gIA0KQnV0dG9uIHVudGVuLg0K
+DQoNCkpldHp0IMO8YmVycHLDvGZlbg0KDQoNCg0KRGF0dW0gMDIuMDkuMjAyNQ0KDQpCZXRyYWcg
+ODc5LDAwIEVVUg0KDQpJUC1BZHJlc3NlIDEyMC40MC4yMy41MA0KDQpIw6RuZGxlciBBbGlFeHBy
+ZXNzDQoNClN0YW5kb3J0IFNoYW5naGFpLCBDaGluYQ0KDQoNCldlbm4gZGllc2UgQWt0aW9uIG5p
+Y2h0IHZvbiBJaG5lbiBzdGFtbXQsIMOkbmRlcm4gU2llIGJpdHRlIHNvZm9ydCBJaHIgIA0KUGFz
+c3dvcnQgdW5kIMO8YmVycHLDvGZlbiBTaWUgSWhyZSBTaWNoZXJoZWl0c29wdGlvbmVuLg0KDQoN
+CsKpIDIwMjUgUGF5UGFsLg0KMjLigJMyNCBCb3VsZXZhcmQgUm95YWwsIEwtMjQ0OSBMdXhlbWJv
+dXJnDQpBYm1lbGRlbg0KDQoNCg0KaHR0cHM6Ly9kYWxpZC1iYWU1MC5maXJlYmFzZWFwcC5jb20v
+X18vYXV0aC9hY3Rpb24/bW9kZT1yZXNldFBhc3N3b3JkJm9vYkNvZGU9T3EwQlhYVU93V0t6eGR3
+SXZGUHIyanRMNU5SNi15VnhTLUUtZVotaUpDWUFBQUdaQzc4VHV3JmFwaUtleT1BSXphU3lCVXZY
+aVY0bG5GQ1JKaWJiOHhvY1pTRkZMMkpFNW9saDAmbGFuZz1lbg0K
+--0000000000006abda2063dd5e297
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html lang=3D"de" xmlns=3D"http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset=3D"utf-8" />
+	<meta content=3D"width=3Ddevice-width" name=3D"viewport" />
+	<meta content=3D"ie=3Dedge" http-equiv=3D"x-ua-compatible" />
+	<title>Sicherheitsbenachrichtigung</title>
+	<style type=3D"text/css">body, table, td, a { -webkit-text-size-adjust:100=
+%; -ms-text-size-adjust:100%; }
+		table, td { mso-table-lspace:0pt; mso-table-rspace:0pt; }
+		img { -ms-interpolation-mode:bicubic; border:0; outline:none; text-decora=
+tion:none; }
+		table { border-collapse:collapse !important; }
+		body { margin:0 !important; padding:0 !important; width:100% !important; =
+background:#f3f6fb; font-family:Arial, sans-serif; font-size:14px; }
+		.container { width:520px; max-width:100%; }
+		@media screen and (max-width: 600px) {
+			.container { width:100% !important; }
+			.btn { display:block !important; width:100% !important; }
+			.info-row td { display:block !important; width:100% !important; padding-=
+bottom:8px !important; }
+		}
+	</style>
+</head>
+<body>
+<table bgcolor=3D"#f3f6fb" role=3D"presentation" width=3D"100%">
+	<tbody>
+		<tr>
+			<td align=3D"center" style=3D"padding:24px 12px;">
+			<table class=3D"container" role=3D"presentation" style=3D"background:#ff=
+ffff; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.08);" width=3D=
+"520">
+				<tbody>
+					<tr>
+						<td style=3D"padding:24px;"><!-- Title -->
+						<h2 style=3D"margin:0 0 16px; font-size:20px; font-weight:bold; color=
+:#003366; text-align:center;">Sicherheitsbenachrichtigung</h2>
+
+						<p style=3D"margin:0 0 14px; font-size:14px; color:#374151;"><strong>=
+Sehr geehrter Kunde,</strong></p>
+
+						<p style=3D"margin:0 20px 20px 0; font-size:14px; color:#374151; line=
+-height:1.4;">Wir haben einen ungew&ouml;hnlichen Anmeldeversuch sowie eine=
+ Kaufaktivit&auml;t in Ihrem PayPal-Konto festgestellt. Bitte best&auml;tig=
+en Sie die Aktion &uuml;ber den Button unten.</p>
+						<!-- Button (avant les infos) -->
+
+						<table role=3D"presentation" style=3D"margin:18px 0;" width=3D"100%">
+							<tbody>
+								<tr>
+									<td><a href=3D"https://rebrand.ly/ztv7uoi" style=3D"display:block;=
+ width:100%; text-align:center; background:#0070ba; color:#ffffff; font-siz=
+e:15px; font-weight:bold; text-decoration:none; padding:12px; border-radius=
+:20px;" target=3D"_blank">Jetzt &uuml;berpr&uuml;fen </a></td>
+								</tr>
+							</tbody>
+						</table>
+						<!-- Infos de paiement -->
+
+						<table role=3D"presentation" style=3D"margin:14px 0 20px; border:1px =
+solid #e5e7eb; border-radius:8px; overflow:hidden;" width=3D"100%">
+							<tbody>
+								<tr style=3D"background:#f0f4f9;">
+									<td style=3D"padding:8px; font-weight:bold; color:#003366;">Datum<=
+/td>
+									<td style=3D"padding:8px; color:#374151;">02.09.2025</td>
+								</tr>
+								<tr>
+									<td style=3D"padding:8px; font-weight:bold; color:#003366;">Betrag=
+</td>
+									<td style=3D"padding:8px; color:#374151;">879,00 EUR</td>
+								</tr>
+								<tr style=3D"background:#f0f4f9;">
+									<td style=3D"padding:8px; font-weight:bold; color:#003366;">IP-Adr=
+esse</td>
+									<td style=3D"padding:8px; color:#374151;">120.40.23.50</td>
+								</tr>
+								<tr>
+									<td style=3D"padding:8px; font-weight:bold; color:#003366;">H&auml=
+;ndler</td>
+									<td style=3D"padding:8px; color:#374151;">AliExpress</td>
+								</tr>
+								<tr style=3D"background:#f0f4f9;">
+									<td style=3D"padding:8px; font-weight:bold; color:#003366;">Stando=
+rt</td>
+									<td style=3D"padding:8px; color:#374151;">Shanghai, China</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p style=3D"margin:0; font-size:12px; color:#6b7280; line-height:1.4;=
+">Wenn diese Aktion nicht von Ihnen stammt, &auml;ndern Sie bitte sofort Ih=
+r Passwort und &uuml;berpr&uuml;fen Sie Ihre Sicherheitsoptionen.</p>
+						</td>
+					</tr>
+					<!-- Footer -->
+					<tr>
+						<td style=3D"padding:12px; font-size:11px; color:#6b7280; text-align:=
+center;">&copy; 2025 PayPal.<br />
+						22&ndash;24 Boulevard Royal, L-2449 Luxembourg<br />
+						<a href=3D"#" style=3D"color:#003366; text-decoration:underline;">Abm=
+elden</a></td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+https://dalid-bae50.firebaseapp.com/__/auth/action?mode=3DresetPassword&amp=
+;oobCode=3DOq0BXXUOwWKzxdwIvFPr2jtL5NR6-yVxS-E-eZ-iJCYAAAGZC78Tuw&amp;apiKe=
+y=3DAIzaSyBUvXiV4lnFCRJibb8xocZSFFL2JE5olh0&amp;lang=3Den
+</body>
+</html>
+
+--0000000000006abda2063dd5e297--

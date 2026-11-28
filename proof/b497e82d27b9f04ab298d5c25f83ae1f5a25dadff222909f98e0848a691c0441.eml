@@ -1,0 +1,302 @@
+Return-Path: <sg+bncBDQZHTMMTUJBBRUKWDGQMGQEIINUN7A@yichang68.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id sGUBAi4GrGnj5gAAePqFYg
+	(envelope-from <sg+bncBDQZHTMMTUJBBRUKWDGQMGQEIINUN7A@yichang68.com>)
+	for <lorenz.leutgeb@falsum.org>; Sat, 07 Mar 2026 12:04:14 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=yichang68.com header.s=google header.b=kIjamHM2;
+	spf=pass (aspmx1.migadu.com: domain of sg+bncBDQZHTMMTUJBBRUKWDGQMGQEIINUN7A@yichang68.com designates 2607:f8b0:4864:20::1145 as permitted sender) smtp.mailfrom=sg+bncBDQZHTMMTUJBBRUKWDGQMGQEIINUN7A@yichang68.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+ARC-Message-Signature: i=4; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1772881453;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:list-id:
+	 list-help:list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=T8rpCw4Vx5eh/BAlrSatZ7FZLpyvMr9LmVbTp6hluU4=;
+	b=qL5cSNyoK1su+BWfZAa0gNvKvLZGE59sWsx4NQAcE1tNBKl91si9/qzElhza416vR33Xes
+	t0SUzadb+sVO3q0Q2d6VQclF0rrvx/II9OXE+2rHQXAP2vTTJYxrnIfnRY5C3ZK3uwqA4Y
+	Ep+kPva2Mo66LrSa/J6h8JxnfMy8lJ0=
+ARC-Seal: i=4; s=key1; d=falsum.org; t=1772881453; a=rsa-sha256; cv=pass;
+	b=aTpsJFEwUm9NY0dMoGvXFbzGbhnc3HM6dHvUZ8ArdvoShfH/JG4ls/n7jBhvCsnIkXHyuG
+	JLN9PqpqfH2+nbx8nPmUOe1y6kgDKcMwhHfvZzXG586E46A675X3IXhjZ8K0T2CbgCRsJQ
+	FfcZrMizRI1L2eNpadcWitiFcZggU4w=
+ARC-Authentication-Results: i=4;
+	aspmx1.migadu.com;
+	dkim=pass header.d=yichang68.com header.s=google header.b=kIjamHM2;
+	spf=pass (aspmx1.migadu.com: domain of sg+bncBDQZHTMMTUJBBRUKWDGQMGQEIINUN7A@yichang68.com designates 2607:f8b0:4864:20::1145 as permitted sender) smtp.mailfrom=sg+bncBDQZHTMMTUJBBRUKWDGQMGQEIINUN7A@yichang68.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=3")
+Received: from mail-yw1-x1145.google.com (mail-yw1-x1145.google.com [IPv6:2607:f8b0:4864:20::1145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id B20568D608
+	for <lorenz.leutgeb@falsum.org>; Sat, 07 Mar 2026 11:04:13 +0000 (UTC)
+Received: by mail-yw1-x1145.google.com with SMTP id 00721157ae682-7965223b026sf160854357b3.0
+        for <lorenz.leutgeb@falsum.org>; Sat, 07 Mar 2026 03:04:13 -0800 (PST)
+ARC-Seal: i=3; a=rsa-sha256; t=1772881452; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=a8rY7Y0P9TivpNL1uMkk24DqkZQLhsYHv9/InyPsYbnQxP1oHnFeWpmLIz/edW2U3g
+         c2Qr4b1487VxoeVqIX6kssLjIocJB4E1y+RLvNKLmZM+lvzPvXbfxKVpC59rTJO94XGO
+         cBjag9xci/M7CDlU6pHcb/EGX/SDVr2PZ5Ib2h2Poes7/HYziizv/EN3tyshZOEkTfoU
+         YKkHk4Ay8jFa/QkRs7J7GwGfsIcYlNffgY2Gflaew4JZZaUgyueXJu+o+BfhI06stROR
+         nzvI8nnDsK3gAASIP+f1fQwCjNdtQxJPHIZSbWSOkP2N3jF3MxyjJP5KzeGzOzHIN5br
+         RJcw==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=T8rpCw4Vx5eh/BAlrSatZ7FZLpyvMr9LmVbTp6hluU4=;
+        fh=VSVZzDM5eEgXF0pPAvpO0ZComQq+b9q3dE3ojwTHLnY=;
+        b=aNdRpNCHU3RS82eMpMhm6EE4A1h8tL3Y/OwOl+zqZ0f6JjFhM0r1i0CKaGgWZXwA1a
+         Y72HpLrZ7MB6Y7WK6G3W5EAe+4pSVckutPFbpIdVbEtmWJtxJcvPyL/TToI+2+c9P1a/
+         J66C9CdLEdAXUDpbyh2fd+actz/xX9JsiSy1jFWLIl84vbae0Tnyo+elzEv1n1GhDMB9
+         h4F55FHc2Y1Pfmtsz1QCSaMN5ltyezujYeG3LRvc3m+lYnzM5tz72tc3IMx6oiHwd9yU
+         8gZ2k8dL7nXnApIlR0eNSkmBqTT8B2ZWhV6DNP9XQbVt30XoJigoQN6rZmkNpD4/fj00
+         fLOA==;
+        darn=falsum.org
+ARC-Authentication-Results: i=3; mx.google.com;
+       dkim=pass header.i=@yichang68.com header.s=google header.b=cpKPE9Ml;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of service@yichang68.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=service@yichang68.com;
+       dara=neutral header.i=@yichang68.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=yichang68.com; s=google; t=1772881452; x=1773486252; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=T8rpCw4Vx5eh/BAlrSatZ7FZLpyvMr9LmVbTp6hluU4=;
+        b=kIjamHM2VgyrBlwDDCjs/C5O8k4V05w0RJkKrl0ynANNcsQJs9KBrzC168T7ZDhwSx
+         ZE3U2mMjAJivT3UXAJ5+Yh82ZeeW7K2GnvdJFdYeKfH/V5Dt9Zyqzd71SyikJDM0gyUV
+         VWpr//lZC5l0z7yBLO1r1x+N6fWsHUEesGpWo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1772881452; x=1773486252;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender:to:subject
+         :message-id:date:from:mime-version:x-gm-gg:x-beenthere:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=T8rpCw4Vx5eh/BAlrSatZ7FZLpyvMr9LmVbTp6hluU4=;
+        b=DqY8fq7SdiB2YtLJatOLJZS/euR+xLi0idSnSTiJcPTdcIBwUEDX/kEWf5KxIJekwr
+         hPSaLkaB69Ghfdwfxqpz4AHIXT1f8Cp8hO28wg+7BQZjr6MN683jSzlDs28TQTPH6Vqo
+         3lwX8bP1fIkb02kVKF5Jk/rNF5idbwyhVtS6HB6ADd7D0+VyECNQGTn3E/GGU+31w2TD
+         kaWVUg93q6DqkUPedenEHggM9zFY0+lv8lnH6xHLWPQT3H4HrKxA9tvhQisKjNDzPWD8
+         4cdzRKFodgRohWzydbY9hk1qktBpD+TCr8oFplYQVy5rU4t0XJ0TABpT3fWG+EWL2VGM
+         wCLQ==
+X-Forwarded-Encrypted: i=3; AJvYcCWNmrfIJzdUNu+zVusI6+5KL2KOjnOfvynZJuy6vMnCfuNevAnx5AccGgVhm9lqBz9Lp8DjUBU29WM/A54Sbg==@falsum.org
+X-Gm-Message-State: AOJu0Yyds8S8p27z3oG3YpvWk9gED0rk4I9t7iKFMTOtAKAmBdqfEBhd
+	Lskg9dcmRwRLlbecy82ouhUrCMj0z0rDfpGU0FL7ZlfgYKr6x9GB9AdBXS6UmJt4K14=
+X-Received: by 2002:a05:690e:d4f:b0:64c:f4fa:4016 with SMTP id 956f58d0204a3-64d14198961mr4820417d50.39.1772881452248;
+        Sat, 07 Mar 2026 03:04:12 -0800 (PST)
+X-BeenThere: sg@yichang68.com; h="AV1CL+HKXLN4YsYsrvLBSGAWRmuYZ81POpmf8+fjd4J2toFQqw=="
+Received: by 2002:a53:e1d1:0:b0:63f:a0cf:c5f1 with SMTP id 956f58d0204a3-64d051f3304ls4137312d50.2.-pod-prod-04-us;
+ Sat, 07 Mar 2026 03:00:21 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AJvYcCViNA05sKIf+kNt6/HNKYS6wlbX6ePdutaKOSqMl3P89VOiopp/v8nb96r6IGmbfCSxtg==@yichang68.com
+X-Received: by 2002:a05:690e:1381:b0:64c:97bc:52bf with SMTP id 956f58d0204a3-64d142824f5mr4981431d50.43.1772881221511;
+        Sat, 07 Mar 2026 03:00:21 -0800 (PST)
+X-BeenThere: support@yichang68.com; h="AV1CL+HmpMipWdDwREAk+JaYO03PPsZZ6GhtkiJIo5Fw4Xxjlw=="
+Received: by 2002:a53:ac51:0:b0:64a:fe79:6bc8 with SMTP id 956f58d0204a3-64d0518f295ls4082837d50.1.-pod-prod-04-us;
+ Sat, 07 Mar 2026 03:00:20 -0800 (PST)
+X-Received: by 2002:a05:6102:2909:b0:5db:e77e:7828 with SMTP id ada2fe7eead31-5ffe5f89dfdmr2394968137.16.1772881220299;
+        Sat, 07 Mar 2026 03:00:20 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1772881220; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=Hx2sPgT5eD9afRvPAa16kgal46kfPoMdyOq9IUCFdUbSMu36oumvJvksP4e1UhlQfz
+         8VHu2IPoY93YbFaCoC2Tcz+zRPnwc88Ry6zeimzxQ2BSUer32JJhl4/DAEyCKv2Gylae
+         ZnnIIedn2t6fJb4R70n4QhFvTjy/C2VcKIUst1vj1H7olaqE5HPiF4RXGB/h2q8NaGvL
+         gHmlJuUQZgnPwHaJ71ks/rAlf+D9qUrquaMfnjrn6quCN0rNmAhvhWCRwNYSGUCQc0sz
+         odWC5i8mRUvaJBEX4qdC9oZcUQSfH/WY9QrV7ajfeEjNhDr134FC7fNvRBBAIImBrj5Y
+         PX+w==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=T8rpCw4Vx5eh/BAlrSatZ7FZLpyvMr9LmVbTp6hluU4=;
+        fh=3QPEMgrCmlEo/4ft4wXLoa7NOtdRwYnAypmK3qt/rms=;
+        b=LKzLLQoab31BrKfWj1OlS6qTwgmC8nTjPYvgvJEaKqK7oR4JlZ0FkkKxOou95VRiTb
+         hPNG/X5rQENX5ckPrelOCWijvcvYnPB4Gs4wkgVMLkHuUxVpZwDX6UuXJQTyssDvNh8T
+         vVvtimy381EXVgLD6JSZNKEnRWdMrK8J+P9SRTNPX+nrTbSTkRFhYNtBhutEKNdR1FhZ
+         gC3yO0Z2JYy9vheX096jQOI0VRVTCFU+w05XfV4Vszeol/uBD8VCi7KM662ZSRWCWvtd
+         +nO1J2qj2YBZFRCPvvhRcV6UVF4wkyXt81xD0MunvRulBcG6iQDRYtPaoZ804bnOagbL
+         4eHg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@yichang68.com header.s=google header.b=cpKPE9Ml;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of service@yichang68.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=service@yichang68.com;
+       dara=neutral header.i=@yichang68.com
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id a1e0cc1a2514c-94e7b105cf4sor999075241.10.2026.03.07.03.00.19
+        for <support@yichang68.com>
+        (Google Transport Security);
+        Sat, 07 Mar 2026 03:00:19 -0800 (PST)
+Received-SPF: pass (google.com: domain of service@yichang68.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+ARC-Seal: i=1; a=rsa-sha256; t=1772881219; cv=none;
+        d=google.com; s=arc-20240605;
+        b=bML4IKXyxtw8jS9EFRnFZo7Ip8KCzagRCxxbs/3Trgu23Q1QINd6ZRErAdme2o0ARQ
+         +0r9x6A3syiPFEWx+zIX0BzlbXEFCIydR8kgoJ53K2sZZKhAX+Wh8TR4ynAlyYoPoi86
+         RyLGPHGK3ywbRYhvuy0UaZPgWkE4/rcQlMsg3177GKpfF2m7G+dihQ+5irSp9cNr6DPZ
+         E3amqdafFxrURfmQ3bQvJEvxftwAAmd0bbp4ix8VkipdW4uGYGXRGXlcHQ05gAwVKz0s
+         ovK8YXN3mS/ue3U8bLpFFNuuHQUd9QP7+fr5jrMXDBgZk2VFh8kphwbbaVCNH3kpkro3
+         4I7Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=T8rpCw4Vx5eh/BAlrSatZ7FZLpyvMr9LmVbTp6hluU4=;
+        fh=3QPEMgrCmlEo/4ft4wXLoa7NOtdRwYnAypmK3qt/rms=;
+        b=j56rFmHVSCgneghh6MNfXA46j19jSWOBXv/nVrICGfZxPA4YSSWB+/9CCviCxylCdV
+         HecbSGmCsabvLUrzNZ9ujO0Qgn6RyFb0toXANjb4jWhpERmzwd5L/5qc6BY/dgoIQARV
+         tUzkcimXHfBhEoFdd3kH5/I8sk9r3TMCRILyMDInDMJ0V3KkGLdpBtGzNuU3IGhrtrWg
+         6et0RRQsEhNPePwPVZT8WdoHSQGpmkw8ROFIgdhAVubzCpvDUE6wffc04m1j6NLlINsZ
+         2FGbf6AIjb7iDz92/pMAs7unNJU4JkhbdrrtngcHABUtWLmYZee7rvRyaNC6lZNm7tpj
+         vugA==;
+        darn=yichang68.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Gm-Gg: ATEYQzyZNxQMLmu4ZZ5gfftIAWoQ8XfnfwDwVvBhNlRSXkFgzQK6jk3/vBJ5Z/S9N64
+	hGP2DdKk2ogBS0ymZo+sWO4qYi7G7JuAybxG+TD1hdUvT6TvG6VadFqTE88+wii2F5MH3MilwW6
+	rPYRqPAgI+PkWYSRwmcq1rB5Ze1+qIb+jhUN8xgk3agO3RMJFIgYhixGRvN6+N6JFB0MaYp4T1e
+	SaLY7WIirhGzNe5j/xs6cGF9SIWZYII0m/pWemH261NhhlnFjld7f7itNAT8jy24T/JcnNUhzKY
+	Sy3XGhqoTCZfkRiKKAprdqlh5cQJQn6B4Zw87yurJwP0pA==
+X-Received: by 2002:a05:6102:54a5:b0:5ff:e0be:f518 with SMTP id
+ ada2fe7eead31-5ffe5ed2df1mr2308991137.6.1772881219317; Sat, 07 Mar 2026
+ 03:00:19 -0800 (PST)
+MIME-Version: 1.0
+From: =?UTF-8?Q?=27Smart=27_Heater_L=C3=B6sungen=2E?= <service@yichang68.com>
+Date: Sat, 7 Mar 2026 11:00:08 +0000
+X-Gm-Features: AaiRm50tO25_GE1E1jpl0zagKDhlwLFzSzhoUJUbw6lsC3BUnBdIGnbtk8SdwIk
+Message-ID: <CAB0k4XCBZt6+xJJJcH_GtEOgi23UEOO1H4mOrdDEB1cN_uSdbw@mail.gmail.com>
+Subject: =?UTF-8?Q?Sch=C3=BCtzen=2C_Sie_sich_jetzt_=27vor_steigenden_Heizkosten?=
+	=?UTF-8?Q?=27_=21=21?=
+To: support@yichang68.com
+Content-Type: multipart/alternative; boundary="0000000000004e7cc7064c6d13a5"
+X-Original-Sender: service@yichang68.com
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@yichang68.com header.s=google header.b=cpKPE9Ml;       arc=pass
+ (i=1);       spf=pass (google.com: domain of service@yichang68.com designates
+ 209.85.220.41 as permitted sender) smtp.mailfrom=service@yichang68.com;
+       dara=neutral header.i=@yichang68.com
+Precedence: list
+Mailing-list: list sg@yichang68.com; contact sg+owners@yichang68.com
+List-ID: <sg.yichang68.com>
+X-Google-Group-Id: 869364343158
+List-Post: <https://groups.google.com/a/yichang68.com/group/sg/post>, <mailto:sg@yichang68.com>
+List-Help: <https://support.google.com/a/yichang68.com/bin/topic.py?topic=25838>,
+ <mailto:sg+help@yichang68.com>
+List-Archive: <https://groups.google.com/a/yichang68.com/group/sg/>
+List-Subscribe: <https://groups.google.com/a/yichang68.com/group/support/subscribe>,
+ <mailto:support+subscribe@yichang68.com>
+List-Unsubscribe: <mailto:googlegroups-manage+869364343158+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/yichang68.com/group/sg/subscribe>
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: -2.13
+X-Spam-Score: -2.13
+X-Migadu-Queue-Id: B20568D608
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: RiIvlwDRQ/Uj
+
+--0000000000004e7cc7064c6d13a5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+998% Energieeffizienz f=C3=BCr maximale Ersparnis
+<https://www.yichang68.com/vrc1/*>
+<https://www.yichang68.com/vrc2/*>
+
+--0000000000004e7cc7064c6d13a5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" ro=
+le=3D"presentation" width=3D"100%" style=3D"border-collapse:collapse;backgr=
+ound-color:rgb(255,255,255);width:100%"><tbody><tr><td style=3D"border-coll=
+apse:collapse"> <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" rol=
+e=3D"presentation" width=3D"600" align=3D"center" style=3D"border-collapse:=
+collapse;table-layout:fixed;width:600px"><tbody><tr><td valign=3D"top" styl=
+e=3D"border-collapse:collapse;background-color:rgb(255,255,255)"> <table ce=
+llspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" width=
+=3D"100%" align=3D"center" style=3D"border-collapse:collapse;table-layout:f=
+ixed;width:100%"><tbody><tr><td style=3D"border-collapse:collapse;padding-b=
+ottom:20px;padding-top:20px"> <table width=3D"100%" cellspacing=3D"0" cellp=
+adding=3D"0" border=3D"0" role=3D"presentation" style=3D"border-collapse:co=
+llapse"><tbody><tr><th width=3D"100%" valign=3D"top" style=3D"text-align:le=
+ft;font-weight:normal"> <table cellspacing=3D"0" cellpadding=3D"0" border=
+=3D"0" role=3D"presentation" width=3D"100%" style=3D"border-collapse:collap=
+se;table-layout:fixed;width:100%"><tbody><tr><td valign=3D"top" style=3D"bo=
+rder-collapse:collapse;padding-left:15px;padding-right:15px"> <table width=
+=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presenta=
+tion" style=3D"border-collapse:collapse"><tbody><tr><td align=3D"left" styl=
+e=3D"border-collapse:collapse"> <table cellspacing=3D"0" cellpadding=3D"0" =
+border=3D"0" role=3D"presentation" width=3D"100%" style=3D"border-collapse:=
+collapse;table-layout:fixed;width:100%"><tbody><tr><td align=3D"center" val=
+ign=3D"top" style=3D"border-collapse:collapse;color:rgb(59,63,68);font-fami=
+ly:arial,helvetica,sans-serif;font-size:16px;line-height:1.5;word-break:bre=
+ak-word;padding-top:15px;text-align:center"> <div><p style=3D"margin:0px"><=
+a href=3D"https://www.yichang68.com/vrc1/*" type=3D"absoluteLink" target=3D=
+"_blank" rel=3D"noopener noreferrer" style=3D"color:rgb(105,105,105);text-d=
+ecoration:underline"><span id=3D"isPasted" style=3D"font-style:normal;font-=
+weight:400;font-family:&#39;Arial Black&#39;,Gadget,sans-serif;font-size:28=
+px;color:rgb(33,167,54)">998% Energieeffizienz f=C3=BCr maximale Ersparnis<=
+/span></a></p></div> </td> </tr></tbody></table></td> </tr><tr><td align=3D=
+"center" style=3D"border-collapse:collapse;font-size:0px;line-height:0px;pa=
+dding-bottom:15px;padding-top:15px"> <a href=3D"https://www.yichang68.com/v=
+rc2/*" target=3D"_blank" style=3D"color:rgb(105,105,105);text-decoration:un=
+derline"> <img src=3D"https://img.mailinblue.com/10582628/images/content_li=
+brary/original/69abff59ebc09e950c64fddd.jpg" width=3D"570" border=3D"0" sty=
+le=3D"outline: none; text-decoration: none; border: none; display: block; w=
+idth: 100%;"></a> </td> </tr></tbody></table></td> </tr></tbody></table></t=
+h> </tr></tbody></table></td> </tr></tbody></table><table cellspacing=3D"0"=
+ cellpadding=3D"0" border=3D"0" role=3D"presentation" width=3D"100%" align=
+=3D"center" style=3D"border-collapse:collapse;table-layout:fixed;width:100%=
+"><tbody><tr><td style=3D"border-collapse:collapse;padding-bottom:20px;padd=
+ing-top:20px"> <table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" bo=
+rder=3D"0" role=3D"presentation" style=3D"border-collapse:collapse"><tbody>=
+<tr><th width=3D"50%" valign=3D"top" style=3D"text-align:left;font-weight:n=
+ormal"> <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"pre=
+sentation" width=3D"100%" style=3D"border-collapse:collapse;table-layout:fi=
+xed;width:100%"><tbody><tr><td valign=3D"top" style=3D"border-collapse:coll=
+apse;padding-left:15px;padding-right:15px"> <table width=3D"100%" cellspaci=
+ng=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" style=3D"bord=
+er-collapse:collapse"></table></td> </tr></tbody></table></th> <th width=3D=
+"50%" valign=3D"top" style=3D"text-align:left;font-weight:normal"> <table c=
+ellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" width=
+=3D"100%" style=3D"border-collapse:collapse;table-layout:fixed;width:100%">=
+<tbody><tr><td valign=3D"top" style=3D"border-collapse:collapse;padding-lef=
+t:15px;padding-right:15px"> <table width=3D"100%" cellspacing=3D"0" cellpad=
+ding=3D"0" border=3D"0" role=3D"presentation" style=3D"border-collapse:coll=
+apse"></table></td> </tr></tbody></table></th> </tr></tbody></table></td> <=
+/tr></tbody></table><table cellspacing=3D"0" cellpadding=3D"0" border=3D"0"=
+ role=3D"presentation" width=3D"100%" align=3D"center" style=3D"border-coll=
+apse:collapse;table-layout:fixed;width:100%"><tbody><tr><td style=3D"border=
+-collapse:collapse;background-color:rgb(239,242,247);padding-bottom:20px;pa=
+dding-top:20px"> <table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" =
+border=3D"0" role=3D"presentation" style=3D"border-collapse:collapse"><tbod=
+y><tr><th width=3D"100%" valign=3D"top" style=3D"text-align:left;font-weigh=
+t:normal"> <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"=
+presentation" width=3D"100%" style=3D"border-collapse:collapse;table-layout=
+:fixed;width:100%"><tbody><tr><td valign=3D"top" style=3D"border-collapse:c=
+ollapse;padding-left:15px;padding-right:15px"> <table width=3D"100%" cellsp=
+acing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" style=3D"b=
+order-collapse:collapse"><tbody><tr><td align=3D"center" style=3D"border-co=
+llapse:collapse"> <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" r=
+ole=3D"presentation" width=3D"100%" align=3D"center" style=3D"border-collap=
+se:collapse;table-layout:fixed;width:100%"><tbody><tr><td valign=3D"top" st=
+yle=3D"border-collapse:collapse;padding-bottom:15px"> <table width=3D"100%"=
+ cellspacing=3D"0" cellpadding=3D"0" border=3D"0" role=3D"presentation" sty=
+le=3D"border-collapse:collapse"><tbody><tr><td align=3D"center" style=3D"bo=
+rder-collapse:collapse"> <table cellspacing=3D"0" cellpadding=3D"0" border=
+=3D"0" role=3D"presentation" width=3D"129" style=3D"border-collapse:collaps=
+e;table-layout:fixed"><tbody><tr><td height=3D"48" style=3D"border-collapse=
+:collapse;font-size:0px;line-height:0px"> <img src=3D"https://creative-asse=
+ts.mailinblue.com/rnb-assets/en.png" width=3D"129" height=3D"48" border=3D"=
+0" style=3D"outline: none; text-decoration: none; display: block; width: 10=
+0%;"></td> </tr></tbody></table></td> </tr></tbody></table></td> </tr></tbo=
+dy></table></td> </tr></tbody></table></td> </tr></tbody></table></th> </tr=
+></tbody></table></td> </tr></tbody></table></td> </tr></tbody></table></td=
+> </tr></tbody></table>
+<br></div>
+
+--0000000000004e7cc7064c6d13a5--

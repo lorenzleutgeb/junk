@@ -1,0 +1,297 @@
+Return-Path: <noreply+3aa41f70-d933-11f1-9058-e23f717f7d6f_vt1@eu-service.mailer.zohosupport.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id MMGTFiiq7GoDdwAAvAYmHA
+	(envelope-from <noreply+3aa41f70-d933-11f1-9058-e23f717f7d6f_vt1@eu-service.mailer.zohosupport.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Thu, 05 Nov 2026 17:09:12 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from system9.eu.zeptomail.net (136.143.168.9)
+	by mizu2.migadu.com with ESMTPS id 4e5f4fb72736d8d7;
+	Thu, 05 Nov 2026 16:09:12 +0000
+X-Mizu-Trace-ID: 4e5f4fb72736d8d7
+ARC-Seal: i=2; s=key1; d=htlwienwest-alumni.at; t=1793894952; a=rsa-sha256;
+	cv=pass;
+	b=mwR8DkQQ0aMGVTsPd326VYxcTkPiOMTyLy5ePFRTvRYrY1UM0wOvnaiLzbHBayTbK9HfnS
+	QTWln6lkAEsl/3zijhkw8o6a/hKW3EnUnFveI9smEUzMjCFp5pip4dH/UKKSBzNrU5uVsI
+	Dkj+ZBVT5fMUSTAyX6QafLd4Pi7qTKeepaio4MU4JkQL6TrAXAo0S0tweKR1CkKwfo0/4N
+	JEX68s2Sfaw99a6dz85IPk1wv+jHxmw7I28RZalw6HrlJrbdtXKh8LiuHe+FAG2+jOSYJh
+	mjxH9RSL0nqsoBkmWOBkWF3eOfajwBsNom4lZSQBNwK6thCbLqaEhe9mS7x2Vg==
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: -3.79
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1793894952;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=Heh/P9Uj6azjM+HMhPvIKhEntmOJx1jgKZ34ybf3rLM=;
+	b=Pck3TlNsCCrRoTrfpQKDNQTMOlbBoKbKz7XrRFgOqrCotHDKXGwYYrc7MNxrEWMO5iNLnc
+	fAbHYRpDduc25nCmdhPfdHE3yWXiujzeLLnP76Q8fuBG7imziq+ftJZL4O2L/bZcEcUrbC
+	kHz75YR3zzw9TTKausqkxi0huG/vbBZ4rfWvRCVgKc9i2RyuYBq2mxwdHKUMRqKdW6cAAZ
+	Pre5HlaYll7rIjklWYuviJCYIe6JxizO3BJtMTJedWMK0SO8BcvIsU7R53jrFTSaRzOIsI
+	0++G18mlOuIo4HPbVwNQGadqgDU1EWV9FdPe7Si+zyla23VvuQXnJzuBi1yh0w==
+X-Migadu-Queue-Id: 4e5f4fb72736d8d7
+X-Migadu-Flow: FLOW_IN
+X-Spam-Score: -3.79
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=zohodesk.eu header.s=1522905495316 header.b="Xt//B1X1";
+	arc=pass ("zohomail360.eu:s=zohoarc:i=1");
+	spf=pass (mx13.migadu.com: domain of noreply+3aa41f70-d933-11f1-9058-e23f717f7d6f_vt1@eu-service.mailer.zohosupport.com designates 136.143.168.9 as permitted sender) smtp.mailfrom=noreply+3aa41f70-d933-11f1-9058-e23f717f7d6f_vt1@eu-service.mailer.zohosupport.com;
+	dmarc=pass (policy=none) header.from=zohodesk.eu
+X-Migadu-Country: NL
+ARC-Authentication-Results: i=2;
+	mx13.migadu.com;
+	dkim=pass header.d=zohodesk.eu header.s=1522905495316 header.b="Xt//B1X1";
+	arc=pass ("zohomail360.eu:s=zohoarc:i=1");
+	spf=pass (mx13.migadu.com: domain of noreply+3aa41f70-d933-11f1-9058-e23f717f7d6f_vt1@eu-service.mailer.zohosupport.com designates 136.143.168.9 as permitted sender) smtp.mailfrom=noreply+3aa41f70-d933-11f1-9058-e23f717f7d6f_vt1@eu-service.mailer.zohosupport.com;
+	dmarc=pass (policy=none) header.from=zohodesk.eu
+ARC-Seal: i=1; a=rsa-sha256; t=1793894950; cv=none; 
+	d=zohomail360.eu; s=zohoarc; 
+	b=RSIgLwnkVjwbmxwx+Xfik7KKjdTr6SfOk2qjcT1VLwXtqwOrLz881TgP/kVw4vcqLqQuJ4ROy3d1lzaSofIOs/+3AJOOHzBVXLHDClQE6vvo9PirygZ8uZQXt6Q4HQ2vI997RPeg1SXcuInfbKxu2wtzH09q9uzJuyaDOKIcsSI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail360.eu; s=zohoarc; 
+	t=1793894950; h=Content-Type:Date:Date:From:From:MIME-Version:Message-ID:Reply-To:Reply-To:Subject:Subject:To:To:Message-Id:Cc; 
+	bh=Heh/P9Uj6azjM+HMhPvIKhEntmOJx1jgKZ34ybf3rLM=; 
+	b=K6qxXMSBcPNKijNAqEsYMdwFpPgLazIpQF2Do3XHOh2fwPf+XaeLs3PXJLLnrR9oKV6IKaCk8ac7k31W9PwSI5Pk21PP2RQBtmSa7wEGf2w3+BPSKcArI8TziSzexmDuwJhjs7+bPiO2QEOlQfZqnGa5zpjStQ3skxIO5pKOqUk=
+ARC-Authentication-Results: i=1; mx.zohomail360.eu;
+	dkim=pass  header.i=aizac.zohodesk.eu;
+	spf=pass  smtp.mailfrom=noreply+3aa41f70-d933-11f1-9058-e23f717f7d6f_vt1@eu-service.mailer.zohosupport.com;
+	dmarc=pass header.from=<support@aizac.zohodesk.eu>
+Received: by smtp.zoho.eu with SMTPS id 1793894948461354.1694193358619;
+	Thu, 5 Nov 2026 17:09:08 +0100 (CET)
+DKIM-Signature: a=rsa-sha256; b=Xt//B1X1LpbCI89Szo8CsCq9Wsv+xnyfe8ogtZCi2MmfB3ic8giKkrjxhlxHzVcjkOB1i2Rqe26qxHxsTE1UY+R54JrpRT1Q/yJn3rLpLsHDi4Qql8xIuymxA1Pl6aoK5ZtdLUulI9fhz+sRyLsO6dPLflrFBH+iQKb0fEXGv1U=; c=relaxed/relaxed; s=1522905495316; d=zohodesk.eu; v=1; bh=Heh/P9Uj6azjM+HMhPvIKhEntmOJx1jgKZ34ybf3rLM=; h=date:from:reply-to:to:message-id:subject:mime-version:content-type:date:from:reply-to:to:message-id:subject;
+Date: Thu, 5 Nov 2026 17:09:08 +0100 (CET)
+From: =?UTF-8?B?RNGW0LUg0J3DttK7bNC1IETQtXIgTMO21J3QtW4=?=
+ <support@aizac.zohodesk.eu>
+Reply-To: =?UTF-8?B?RNGW0LUg0J3DttK7bNC1IETQtXIgTMO21J3QtW4=?=
+ <support@aizac.zohodesk.eu>
+To: kontakt@htlwienwest-alumni.at
+Message-ID: <13ef.4a819ecd5.m1.3aa41f70-d933-11f1-9058-e23f717f7d6f.1a1ac789ae7@eu-service.mailer.zohosupport.com>
+Subject: =?UTF-8?Q?Bietergefecht_im_Studio:_Warum_alle?=
+ =?UTF-8?Q?_5_L=C3=B6wen_gleichzeitig_bieten_wollten?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_2895859_509298395.1793894948179"
+Original-Envelope-Id: 13ef.4a819ecd5.m1.3aa41f70-d933-11f1-9058-e23f717f7d6f.1a1ac789ae7
+X-JID: 13ef.4a819ecd5.m1.3aa41f70-d933-11f1-9058-e23f717f7d6f.1a1ac789ae7
+TM-MAIL-JID: 13ef.4a819ecd5.m1.3aa41f70-d933-11f1-9058-e23f717f7d6f.1a1ac789ae7
+X-App-Message-ID: 13ef.4a819ecd5.m1.3aa41f70-d933-11f1-9058-e23f717f7d6f.1a1ac789ae7
+X-Report-Abuse: <abuse+13ef.4a819ecd5.m1.3aa41f70-d933-11f1-9058-e23f717f7d6f.1a1ac789ae7@zohocpaas.eu>
+Feedback-ID: zu08031229074c6571d7e9e54a5036fa9200008a45aaff0a3b72841150f59d1f11c503b869b3b5cf3a6b48e84901:ZohoMail
+X-Zoho-CM-AccountID: 743a56795b25f0abb0788b6e637f672944c5eb8ed27ab7cc02460e77d6c40399
+X-ZohoMailClient: External
+X-TUID: Vh/eE4UxJXHq
+
+------=_Part_2895859_509298395.1793894948179
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Exklusivbericht: Rekord-Deal in der TV-Gr=C3=BCndershow =E2=80=93 Biotech-I=
+nnovation begeistert Investorenjury l=C3=BCckenlos. =CD=8F=E2=80=8C =E2=80=
+=87=EF=BB=BF=CD=8F=E2=80=8C =E2=80=87=EF=BB=BF=CD=8F=E2=80=8C =E2=80=87=EF=
+=BB=BF
+ACCEPT THE INVITATION
+
+
+DHDL HIGHLIGHT   STARTUP-DOKUMENTATION REF: 2026-DHDL-DE=20
+=20
+=E2=97=86 Redaktionelle TV-Auswertung &amp; Marktrecherche=20
+Historische Einigung im TV: L=C3=B6wen-Jury b=C3=BCndelt Millionenangebot f=
+=C3=BCr revolution=C3=A4re Fettverbrennungs-Formel
+=20
+W=C3=A4hrend der aktuellen Staffel sorgte die Pr=C3=A4sentation dreier Gr=
+=C3=BCnderinnen f=C3=BCr beispielloses Aufsehen: Die entwickelte Wirkstoffk=
+ombination setzt direkt am braunen Fettgewebe an, um den Kalorienverbrauch =
+ohne riskante Nadelkuren oder radikalen Verzicht sp=C3=BCrbar hochzuregulie=
+ren.
+=20
+=E2=97=8F Empf=C3=A4nger-Validierung: kontakt@htlwienwest-alumni.at=20
+=20
+=20
+=20
+=E2=96=B6 Komplette Sendungsanalyse &amp; Laborbericht ansehen Dauer: 03:42=
+ Min=20
+=20
+=20
+Kernpunkte der wissenschaftlichen Evaluierung:
+=E2=9C=93 Thermogenetischer Wirkmechanismus: Nat=C3=BCrliche Beschleunigung=
+ des Ruhestoffwechsels ohne nerv=C3=B6se Unruhe.=20
+=E2=9C=93 Biochemische S=C3=A4ttigungsbalance: Signifikante D=C3=A4mpfung s=
+pontaner Hei=C3=9Fhungerattacken im Alltag.=20
+=E2=9C=93 Rezeptfreie Verf=C3=BCgbarkeit: Gepr=C3=BCfte Qualit=C3=A4tsstand=
+ards mit unkomplizierter Direktbelieferung.=20
+=20
+=20
+Status zur TV-Erstausstrahlung: Infolge des hohen Publikumsinteresses wurde=
+ das rabattierte Premieren-Kontingent f=C3=BCr den heutigen Tag zentral fre=
+igeschaltet.=20
+=20
+JETZT VERF=C3=9CGBARKEIT PR=C3=9CFEN =E2=86=92=20
+=E2=9C=93 Gepr=C3=BCfte Qualit=C3=A4t =E2=80=A2 Diskrete Verpackung =E2=80=
+=A2 100% Geld-zur=C3=BCck-Garantie=20
+=20
+Transparenzhinweis: Redaktionelle Zusammenfassung im Rahmen der aktuellen M=
+arktbeobachtung 2026. S=C3=A4mtliche Schutzmarken und Logos unterliegen dem=
+ Urheberrecht der jeweiligen Rechteinhaber.
+=20
+Diese Nachricht enth=C3=A4lt redaktionelle Produktinformationen. Falls Sie =
+in Zukunft keine Benachrichtigungen dieser Art mehr erhalten m=C3=B6chten, =
+klicken Sie bitte auf Abmelden.
+=20
+=20
+
+This email has been sent to you(kontakt@htlwienwest-alumni.at) by support@a=
+izac.zohodesk.eu from aizac. Please contact the sender(support@aizac.zohode=
+sk.eu) for any clarifications.
+
+------=_Part_2895859_509298395.1793894948179
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"font-size: 13px; font-family: Arial, Helvetica, Verdana, sans=
+-serif"><div style=3D"display: none; max-height: 0px; overflow: hidden; fon=
+t-size: 1px; line-height: 1px; opacity: 0; color: rgb(11, 15, 25)">Exklusiv=
+bericht: Rekord-Deal in der TV-Gr=C3=BCndershow =E2=80=93 Biotech-Innovatio=
+n begeistert Investorenjury l=C3=BCckenlos.
+    =CD=8F=E2=80=8C&nbsp;=E2=80=87=EF=BB=BF=CD=8F=E2=80=8C&nbsp;=E2=80=87=
+=EF=BB=BF=CD=8F=E2=80=8C&nbsp;=E2=80=87=EF=BB=BF</div><table style=3D"backg=
+round-color: rgb(11, 15, 25); width: 100%; max-width: 100%" cellspacing=3D"=
+0" cellpadding=3D"0" border=3D"0" width=3D"100%" role=3D"presentation"><tbo=
+dy><tr><td style=3D"padding: 24px 10px 40px 10px" align=3D"center"><div sty=
+le=3D"font-size: 0; line-height: 0; height: 0; max-height: 0; overflow: hid=
+den; visibility: hidden"><div style=3D"padding: 15.0px 46.0px;text-align: c=
+enter;width: 250.0px;color: white;font: 20.0px sans-serif;border: 1.0px sol=
+id rgb(240,240,240);background: rgb(11,187,152);cursor: pointer;text-shadow=
+: none;margin: auto;margin-top: 60.0px;"><a href=3D"https://aizac.zohodesk.=
+eu/portal/aizac/PortalLoginPage.do?mode=3DinviteAndRegister&servicename=3DZ=
+ohoSupport&contact=3Dedbsnba7d4656caf8af1e848bbfc1ecb73f7c21c5499bfb0fd7add=
+f4308f88cd4ab0b&digest=3DAC-OcD4HOQrD9O0M9DI7t0ZKJ5WD&isIAM2=3Dtrue" target=
+=3D"_blank" style=3D"color: white;text-decoration: blink;">ACCEPT THE INVIT=
+ATION</a><br/></div></div><table style=3D"width: 580px; max-width: 580px; b=
+ackground-color: rgb(17, 24, 39); border: 1px solid rgb(31, 41, 55); border=
+-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65=
+)" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"580" class=3D"=
+container-table" role=3D"presentation"><tbody><tr><td style=3D"background-c=
+olor: rgb(13, 19, 31); padding: 14px 24px; border-bottom: 1px solid rgb(31,=
+ 41, 55)"><table style=3D"max-width: 100%" cellspacing=3D"0" cellpadding=3D=
+"0" border=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td valign=
+=3D"middle" align=3D"left"><span class=3D"highlight" style=3D"background-co=
+lor: rgb(217, 119, 6)"><span class=3D"colour" style=3D"color: rgb(0, 0, 0)"=
+><span class=3D"size" style=3D"font-size: 10px">DHDL HIGHLIGHT </span></spa=
+n></span> <span class=3D"colour" style=3D"color: rgb(156, 163, 175)"><span =
+class=3D"size" style=3D"font-size: 12px"> STARTUP-DOKUMENTATION</span></spa=
+n></td><td style=3D"font-size: 11px; color: rgb(107, 114, 128); font-family=
+: monospace" valign=3D"middle" align=3D"right">REF: 2026-DHDL-DE</td></tr><=
+/tbody></table></td></tr><tr><td style=3D"padding: 28px 24px 14px 24px" cla=
+ss=3D"p-responsive"><table style=3D"max-width: 100%" cellspacing=3D"0" cell=
+padding=3D"0" border=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr>=
+<td style=3D"padding-bottom: 8px"><span class=3D"colour" style=3D"color: rg=
+b(56, 189, 248)"><b><span class=3D"size" style=3D"font-size: 11px">=E2=97=
+=86 Redaktionelle TV-Auswertung &amp; Marktrecherche</span></b></span></td>=
+</tr><tr><td><h1 style=3D"margin: 0 0 14px 0; font-size: 23px; font-weight:=
+ 800; line-height: 1.35; color: rgb(249, 250, 251); letter-spacing: -0.3px"=
+ class=3D"headline-main">Historische Einigung im TV: L=C3=B6wen-Jury b=C3=
+=BCndelt Millionenangebot f=C3=BCr revolution=C3=A4re Fettverbrennungs-Form=
+el</h1></td></tr><tr><td><p style=3D"margin: 0px 0px 16px; line-height: 1.6=
+2"><span class=3D"colour" style=3D"color: rgb(148, 163, 184)"><span class=
+=3D"size" style=3D"font-size: 14px">W=C3=A4hrend der aktuellen Staffel sorg=
+te die Pr=C3=A4sentation dreier Gr=C3=BCnderinnen f=C3=BCr beispielloses Au=
+fsehen: Die entwickelte Wirkstoffkombination setzt direkt am braunen Fettge=
+webe an, um den Kalorienverbrauch ohne riskante Nadelkuren oder radikalen V=
+erzicht sp=C3=BCrbar hochzuregulieren.</span></span></p></td></tr><tr><td><=
+table style=3D"background-color: rgb(23, 32, 51); border: 1px solid rgb(30,=
+ 41, 59); border-radius: 6px; max-width: 100%" cellspacing=3D"0" cellpaddin=
+g=3D"0" border=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td st=
+yle=3D"padding: 10px 14px; font-size: 12px; color: rgb(203, 213, 225)"><spa=
+n class=3D"colour" style=3D"color: rgb(16, 185, 129)"><b>=E2=97=8F</b></spa=
+n> Empf=C3=A4nger-Validierung: <span class=3D"colour" style=3D"color: rgb(2=
+41, 245, 249)">kontakt@htlwienwest-alumni.at</span></td></tr></tbody></tabl=
+e></td></tr></tbody></table></td></tr><tr><td style=3D"padding: 10px 24px 1=
+8px 24px" class=3D"p-responsive"><table style=3D"border: 1px solid rgb(38, =
+50, 68); border-radius: 8px; overflow: hidden; background-color: rgb(7, 11,=
+ 20); max-width: 100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" wid=
+th=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"line-height: 0; p=
+adding: 0" align=3D"center"><a style=3D"display: block; text-decoration: no=
+ne" target=3D"_blank" href=3D"https://dhdlat.mkc1.cdn.digitaloceanspaces.co=
+m/atwego17.html" rel=3D"noopener noreferrer"><img style=3D"display: block; =
+width: 100%; max-width: 532px; height: auto" width=3D"532" alt=3D"Pitch Pr=
+=C3=A4sentation Die H=C3=B6hle der L=C3=B6wen" src=3D"https://desk.zoho.eu:=
+443/support/ImageDisplay?downloadType=3DuploadedFile&amp;fileName=3D1792065=
+503414.png&amp;blockId=3Dedbsne198db202e30a376d4c51f3a55156a2622c4f283e5841=
+24ea483e69fa418b1ef&amp;zgId=3Dedbsn6b88024af3ff8a7728e7f46b594757b0&amp;mo=
+de=3Dview"/></a></td></tr><tr><td style=3D"background-color: rgb(12, 18, 31=
+); padding: 12px 16px; border-top: 1px solid rgb(30, 41, 59)"><table style=
+=3D"max-width: 100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=
+=3D"100%" role=3D"presentation"><tbody><tr><td valign=3D"middle" align=3D"l=
+eft"><a style=3D"color: rgb(56, 189, 248); font-size: 13px; font-weight: 70=
+0; text-decoration: none" target=3D"_blank" href=3D"https://dhdlat.mkc1.cdn=
+.digitaloceanspaces.com/atwego17.html" rel=3D"noopener noreferrer">=E2=96=
+=B6 Komplette Sendungsanalyse &amp; Laborbericht ansehen</a></td><td style=
+=3D"font-size: 11px; color: rgb(100, 116, 139); white-space: nowrap" valign=
+=3D"middle" align=3D"right">Dauer: 03:42 Min</td></tr></tbody></table></td>=
+</tr></tbody></table></td></tr><tr><td style=3D"padding: 0 24px 18px 24px" =
+class=3D"p-responsive"><table style=3D"background-color: rgb(22, 32, 50); b=
+order: 1px solid rgb(34, 50, 73); border-radius: 8px; max-width: 100%" cell=
+spacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"100%" role=3D"present=
+ation"><tbody><tr><td style=3D"padding: 16px 20px"><p style=3D"margin: 0px =
+0px 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3p=
+x"><span class=3D"colour" style=3D"color: rgb(241, 245, 249)"><span class=
+=3D"size" style=3D"font-size: 13px">Kernpunkte der wissenschaftlichen Evalu=
+ierung:</span></span></p><table style=3D"font-size: 13px; line-height: 1.6;=
+ color: rgb(203, 213, 225); max-width: 100%" cellspacing=3D"0" cellpadding=
+=3D"0" border=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td sty=
+le=3D"width: 22px; padding: 5px 0; color: rgb(16, 185, 129); font-weight: 8=
+00" valign=3D"top">=E2=9C=93</td><td style=3D"padding: 5px 0"><b>Thermogene=
+tischer Wirkmechanismus:</b> Nat=C3=BCrliche Beschleunigung des Ruhestoffwe=
+chsels ohne nerv=C3=B6se Unruhe.</td></tr><tr><td style=3D"width: 22px; pad=
+ding: 5px 0; color: rgb(16, 185, 129); font-weight: 800" valign=3D"top">=E2=
+=9C=93</td><td style=3D"padding: 5px 0"><b>Biochemische S=C3=A4ttigungsbala=
+nce:</b> Signifikante D=C3=A4mpfung spontaner Hei=C3=9Fhungerattacken im Al=
+ltag.</td></tr><tr><td style=3D"width: 22px; padding: 5px 0; color: rgb(16,=
+ 185, 129); font-weight: 800" valign=3D"top">=E2=9C=93</td><td style=3D"pad=
+ding: 5px 0"><b>Rezeptfreie Verf=C3=BCgbarkeit:</b> Gepr=C3=BCfte Qualit=C3=
+=A4tsstandards mit unkomplizierter Direktbelieferung.</td></tr></tbody></ta=
+ble></td></tr></tbody></table></td></tr><tr><td style=3D"padding: 0 24px 20=
+px 24px" class=3D"p-responsive"><table style=3D"background-color: rgb(26, 2=
+2, 8); border-width: 1px 1px 1px 4px; border-style: solid; border-color: rg=
+b(120, 76, 12) rgb(120, 76, 12) rgb(120, 76, 12) rgb(245, 158, 11); border-=
+image: none; border-radius: 6px; max-width: 100%" cellspacing=3D"0" cellpad=
+ding=3D"0" border=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td=
+ style=3D"padding: 12px 16px; font-size: 12px; color: rgb(254, 243, 199); l=
+ine-height: 1.5"><b>Status zur TV-Erstausstrahlung:</b> Infolge des hohen P=
+ublikumsinteresses wurde das rabattierte Premieren-Kontingent f=C3=BCr den =
+heutigen Tag zentral freigeschaltet.</td></tr></tbody></table></td></tr><tr=
+><td style=3D"padding: 4px 24px 24px 24px" class=3D"p-responsive" align=3D"=
+center"><table style=3D"width: 100%; max-width: 440px" cellspacing=3D"0" ce=
+llpadding=3D"0" border=3D"0" role=3D"presentation"><tbody><tr><td style=3D"=
+background-color: rgb(217, 119, 6); border-radius: 8px; box-shadow: 0 6px 2=
+0px rgba(217, 119, 6, 0.35)" class=3D"cta-cell" align=3D"center"><a style=
+=3D"display: block; padding: 16px 24px; font-size: 15px; font-weight: 800; =
+color: rgb(11, 15, 25); text-decoration: none; text-align: center; letter-s=
+pacing: 0.3px" target=3D"_blank" href=3D"https://dhdlat.mkc1.cdn.digitaloce=
+anspaces.com/atwego17.html" rel=3D"noopener noreferrer">JETZT VERF=C3=9CGBA=
+RKEIT PR=C3=9CFEN =E2=86=92</a></td></tr></tbody></table><table style=3D"ma=
+rgin-top: 14px; max-width: 100%" cellspacing=3D"0" cellpadding=3D"0" border=
+=3D"0" role=3D"presentation"><tbody><tr><td style=3D"font-size: 11px; color=
+: rgb(148, 163, 184); font-weight: 500" align=3D"center">=E2=9C=93 Gepr=C3=
+=BCfte Qualit=C3=A4t =E2=80=A2 Diskrete Verpackung =E2=80=A2 100% Geld-zur=
+=C3=BCck-Garantie</td></tr></tbody></table></td></tr><tr><td style=3D"paddi=
+ng: 14px 24px; background-color: rgb(12, 18, 30); border-top: 1px solid rgb=
+(26, 36, 54)" class=3D"p-responsive"><div style=3D"font-size: 11px; color: =
+rgb(100, 116, 139); line-height: 1.5">Transparenzhinweis: Redaktionelle Zus=
+ammenfassung im Rahmen der aktuellen Marktbeobachtung 2026. S=C3=A4mtliche =
+Schutzmarken und Logos unterliegen dem Urheberrecht der jeweiligen Rechtein=
+haber.</div></td></tr><tr><td style=3D"padding: 16px 20px; background-color=
+: rgb(9, 13, 21); border-top: 1px solid rgb(19, 28, 44); font-size: 11px; c=
+olor: rgb(75, 85, 99); line-height: 1.5" class=3D"p-responsive" align=3D"ce=
+nter">Diese Nachricht enth=C3=A4lt redaktionelle Produktinformationen. Fall=
+s Sie in Zukunft keine Benachrichtigungen dieser Art mehr erhalten m=C3=B6c=
+hten, klicken Sie bitte auf <a style=3D"color: rgb(107, 114, 128); text-dec=
+oration: underline" target=3D"_blank" href=3D"https://dhdlat.mkc1.cdn.digit=
+aloceanspaces.com/atwego17.html" rel=3D"noopener noreferrer">Abmelden</a>.<=
+br/></td></tr></tbody></table></td></tr></tbody></table></div><div style=3D=
+"text-align:left; color:#787878;font-size:10px;">This email has been sent t=
+o you(kontakt@htlwienwest-alumni.at) by support@aizac.zohodesk.eu from aiza=
+c. Please contact the sender(support@aizac.zohodesk.eu) for any clarificati=
+ons.</div>
+------=_Part_2895859_509298395.1793894948179--

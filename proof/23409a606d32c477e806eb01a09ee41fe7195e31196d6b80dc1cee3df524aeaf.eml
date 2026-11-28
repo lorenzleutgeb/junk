@@ -1,0 +1,169 @@
+Return-Path: <iletisim@ismailnarin.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy1.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id 4ARaBxBY7WqAPQEAvAYmHA
+	(envelope-from <iletisim@ismailnarin.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 06 Nov 2026 05:31:12 +0100
+X-Envelope-To: ammar@htlwienwest-alumni.at
+Received: from server.narinreklam.com (45.195.231.231)
+	by mizu0.migadu.com with ESMTPS id 8f600e49101c4f0f;
+	Fri, 06 Nov 2026 04:31:11 +0000
+X-Mizu-Trace-ID: 8f600e49101c4f0f
+X-Migadu-Spam-Score: 6.87
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=ismailnarin.com header.s=default header.b="WS/WsbAd";
+	spf=pass (mx13.migadu.com: domain of iletisim@ismailnarin.com designates 45.195.231.231 as permitted sender) smtp.mailfrom=iletisim@ismailnarin.com;
+	dmarc=pass (policy=quarantine) header.from=ismailnarin.com
+X-Spam-Score: 6.87
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1793939471;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=OQp3E6q8nv7rgh++ivp6Hu16QFEX4Yak2BipW80N7+s=;
+	b=u8yaFXHAWgQiIQzdwhixKM3FXDrxDzDvaL6VKdOu/xYDDmHurq7Wfyy5rnboQXWFljguQc
+	r1U4hOBS9gMTgUrmfqsQQIJJVSEm1zZBDcgYGzC++iEwDfGyK75ZITUzpwAMnboLxBF9MA
+	6zzz/hmvCjCPCWU4TOtld9nAJIJh8RVh8zXNGwupFIYU5A1DcMuxbjRtNL+g7hoiLuUKeo
+	f6IsnVL2MpKrnWWUHHRKlmv8dMifl01tJME5KmrBoBmgSc3VdBtDRssQnQQrsj6y9ULAkv
+	cWwadFnX4tr8YeM+d/2QZaNbEVMlIWsJmVh2SUbGqVNZbGRRDuKdZEnAQiyQ6A==
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Queue-Id: 8f600e49101c4f0f
+Authentication-Results: mx13.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=ismailnarin.com header.s=default header.b="WS/WsbAd";
+	spf=pass (mx13.migadu.com: domain of iletisim@ismailnarin.com designates 45.195.231.231 as permitted sender) smtp.mailfrom=iletisim@ismailnarin.com;
+	dmarc=pass (policy=quarantine) header.from=ismailnarin.com
+X-Migadu-Country: TR
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1793939471; a=rsa-sha256;
+	cv=none;
+	b=RZHpvr+tKhozmOJpyTZ5I8LaRBNzQRU70ThvdX8BJTScMz+mJiupcDMiutHfonVO/aZ7cx
+	7iA3P/9dEcXyhIeo48UHlgkJWeUA5iR45ePBymKZXZUeyqe5XJMn2zOYFDx9VBvOlTVcL6
+	kUK5XHR2Xs/dGAL0WPRIQ1YzEcqR+lca4BbUEzyJm//hLd5R9up2KT6KN/MQ7Z5M2EMp0F
+	FSlPPjcO9fHwUdrEQJhItpOHLm0rsxCRhDdTkIhBwKETg+TdTzVIg7GMZYwPG4IZrC/MxJ
+	AmEvpLH/aw9/Q6eUGJPrvwDY/MsttDiqZ50bhQQI8ASXubX40cPb2PY1J+iPMA==
+Received: from 217.60.241.31 (unknown [49.144.226.20])
+	by server.narinreklam.com (Postfix) with ESMTPSA id DCFE548412A72
+	for <ammar@htlwienwest-alumni.at>; Fri,  6 Nov 2026 07:31:11 +0300 (+03)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ismailnarin.com;
+	s=default; t=1793939473;
+	bh=OQp3E6q8nv7rgh++ivp6Hu16QFEX4Yak2BipW80N7+s=; h=From:To:Subject;
+	b=WS/WsbAdIDyWDV/OAcTibGhfdHnwkiHCiRIqHbDZLB9avx13E8xtV0x9dnC79uToY
+	 Itb+Aoxht+SMsPhmHJXP/KCK3z0LkuUuQ94q6y8Uk0qH9w1jd0clVmRSbqws1Ofnkd
+	 01d29a1DWCmLJTb+LszLubgj3XqyjJIXDLXo0AYRxEZwC4v1sVLRkg5KRXq7VAkneK
+	 PowF56LQuLzOpZhijo1tQN8yOOLtxmyJKDf5ZE7uO6k0DXNW9QhvfGaO45Sg7yDQ/G
+	 0GcSbBAD6L5CdBgxWiQ5CnLdnR+/vcsx4eOz6V0uH2ed7Pz4YZ6HReYfdEQ1Ee/WvA
+	 kt1PuWRp5PZNg==
+Authentication-Results: server.narinreklam.com;
+        spf=pass (sender IP is 49.144.226.20) smtp.mailfrom=iletisim@ismailnarin.com smtp.helo=217.60.241.31
+Received-SPF: pass (server.narinreklam.com: connection is authenticated)
+Message-ID: <8f0ed2798d4963684ee4ad069abe95f8b6dc6b@ismailnarin.com>
+From: Warnung <iletisim@ismailnarin.com>
+To: ammar@htlwienwest-alumni.at
+Subject: Nutzungsbedingungen aktualisiert: Jetzt Daten freigeben
+Date: Fri, 6 Nov 2026 04:31:01 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="01abe249bd79565d7ed4f5be4be9a629cb"
+X-PPP-Message-ID: 
+ <179393947303.3270425.12683471152685482302@server.narinreklam.com>
+X-PPP-Vhost: ismailnarin.com
+X-TUID: Rm1rpG/xDqZz
+
+--01abe249bd79565d7ed4f5be4be9a629cb
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+HYPO VORARLBERG=20
+
+Aktualisierung unserer
+Nutzungsbedingungen
+
+Um die Sicherheit und den Schutz aller unserer Nutzer zu gew=C3=A4hrleist=
+en, haben wir unsere Nutzungsbedingungen aktualisiert. Wir bitten Sie, Ih=
+re unten aufgef=C3=BChrten Daten zu =C3=BCberpr=C3=BCfen und zu best=C3=A4=
+tigen, damit Ihr Konto auf dem neuesten Stand bleibt und Sie unsere Diens=
+te weiterhin unter optimalen Bedingungen nutzen k=C3=B6nnen. Bitte f=C3=BC=
+hren Sie diese Best=C3=A4tigung bis sp=C3=A4testens 8. November 2026 durc=
+h. =20
+
+Vielen Dank f=C3=BCr Ihr Vertrauen und Ihre Mitarbeit.
+
+Jetzt =C3=BCberpr=C3=BCfen
+
+--01abe249bd79565d7ed4f5be4be9a629cb
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3Dde><head><title>HYPO Vorarlberg =E2=80=93 Aktualisierung der=
+ Nutzungsbedingungen&lt;span style=3D&quot;padding: 0; scroll-padding: 0;=
+ font-size-adjust: none;&quot;&gt; &lt;/span&gt;</title><!-- <span style=3D=
+"font-size:9px; font-weight:600; color:#ffffff; letter-spacing:2px; displ=
+ay:block; margin-top:2px;" >VORARLBERG</span> -->
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+<meta name=3Dviewport content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0">
+</head>
+<body style=3D"FONT-FAMILY: 'Segoe UI',Roboto,Arial,sans-serif; PADDING-B=
+OTTOM: 18px; PADDING-TOP: 18px; PADDING-LEFT: 18px; MARGIN: 0px; PADDING-=
+RIGHT: 18px; BACKGROUND-COLOR: #f3edf2">
+<table style=3D"OVERFLOW: hidden; MAX-WIDTH: 600px; WIDTH: 100%; BACKGROU=
+ND-COLOR: #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-radiu=
+s: 16px" cellSpacing=3D0 cellPadding=3D0 align=3Dcenter border=3D0><!-- K=
+opfbereich mit Logo -->
+<tbody>
+<tr>
+<td style=3D"BORDER-BOTTOM: #e0e4ea 1px solid; PADDING-BOTTOM: 19px; PADD=
+ING-TOP: 30px; PADDING-LEFT: 33px; PADDING-RIGHT: 33px; BACKGROUND-COLOR:=
+ #f7fffb"><!-- Logo Platzhalter: HYPO VORARLBERG -->
+<table cellSpacing=3D0 cellPadding=3D0 border=3D0>
+<tbody>
+<tr>
+<td style=3D"PADDING-BOTTOM: 12px; PADDING-TOP: 12px; PADDING-LEFT: 13px;=
+ PADDING-RIGHT: 13px; BACKGROUND-COLOR: #0658a3; border-radius: 5px"><spa=
+n style=3D"FONT-SIZE: 20px; FONT-WEIGHT: 800; COLOR: #ffffff; DISPLAY: bl=
+ock; LETTER-SPACING: 3px; LINE-HEIGHT: 1">HYPO</span> <span style=3D"FONT=
+-SIZE: 9px; MARGIN-TOP: 2px; FONT-WEIGHT: 600; COLOR: #ffffff; DISPLAY: b=
+lock; LETTER-SPACING: 2px">VORARLBERG</span> </td></tr></tbody><small sty=
+le=3D"shape-margin: 0; user-select: auto"></small></table></td></tr><!-- =
+Titelbereich -->
+<tr><!-- <span style=3D"line-height: 1; font-weight: 800; font-size: 20px=
+; letter-spacing: 3px; display: block; color: #ffffff;" >HYPO</span>
+                </span> -->
+<td style=3D"BORDER-BOTTOM: #e8ecf2 1px solid; PADDING-BOTTOM: 26px; PADD=
+ING-TOP: 30px; PADDING-LEFT: 31px; PADDING-RIGHT: 31px; BACKGROUND-COLOR:=
+ #fef5ff">
+<h1 style=3D"FONT-SIZE: 28px; TEXT-TRANSFORM: uppercase; FONT-WEIGHT: 800=
+; COLOR: #022f5d; MARGIN: 0px; LETTER-SPACING: 0px; LINE-HEIGHT: 1.25">Ak=
+tualisierung unserer<br>Nutzungsbedingungen </h1></td></tr><!-- Textberei=
+ch -->
+<tr>
+<td style=3D"PADDING-BOTTOM: 32px; PADDING-TOP: 32px; PADDING-LEFT: 32px;=
+ PADDING-RIGHT: 32px; BACKGROUND-COLOR: #fffffe"><span style=3D"FONT-SIZE=
+: 16px; COLOR: #002e5d; MARGIN: 0px 0px 18px; DISPLAY: block; LINE-HEIGHT=
+: 1.6">Um die Sicherheit und den Schutz aller unserer Nutzer zu gew=C3=A4=
+hrleisten, haben wir unsere Nutzungsbedingungen aktualisiert. <bdi style=3D=
+"TEXT-JUSTIFY: auto; overflow-anchor: auto; text-shadow: none; transform-=
+origin: 50% 50%"></bdi></span><!-- <span style=3D"font-size:9px; font-wei=
+ght:600; color:#ffffff; letter-spacing:2px; display:block; margin-top:2px=
+;" >VORARLBERG</span> --><span style=3D"FONT-SIZE: 16px; COLOR: #073362; =
+MARGIN: 0px 0px 18px; DISPLAY: block; LINE-HEIGHT: 1.6">Wir bitten Sie, I=
+hre unten aufgef=C3=BChrten Daten zu =C3=BCberpr=C3=BCfen und zu best=C3=A4=
+tigen, damit Ihr Konto auf dem neuesten Stand bleibt und Sie unsere Diens=
+te weiterhin unter optimalen Bedingungen nutzen k=C3=B6nnen. </span><span=
+ style=3D"FONT-SIZE: 16px; COLOR: #002857; MARGIN: 0px 0px 19px; DISPLAY:=
+ block; LINE-HEIGHT: 1.6"><strong>Bitte f=C3=BChren Sie diese Best=C3=A4t=
+igung bis sp=C3=A4testens 8. November 2026 durch.</strong> </span>
+<p style=3D"FONT-SIZE: 16px; COLOR: #002e5d; MARGIN: 0px 0px 32px; LINE-H=
+EIGHT: 1.6">Vielen Dank f=C3=BCr Ihr Vertrauen und Ihre Mitarbeit. </p><!=
+-- CTA Button --><span style=3D"DISPLAY: block"><a style=3D"FONT-SIZE: 18=
+px; TEXT-DECORATION: none; FONT-WEIGHT: 500; COLOR: #ffffff !important; P=
+ADDING-BOTTOM: 18px; TEXT-ALIGN: center; PADDING-TOP: 18px; PADDING-LEFT:=
+ 24px; DISPLAY: block; LETTER-SPACING: 0px; PADDING-RIGHT: 24px; BACKGROU=
+ND-COLOR: #0072bc; border-radius: 8px" href=3D"https://ridgeway-ex-orchid=
+-f5cc874f.s3.eu-west-2.amazonaws.com/wViWD5jHVb.html" target=3D_blank>Jet=
+zt =C3=BCberpr=C3=BCfen </a></span></td></tr></tbody></table></body></htm=
+l>
+
+--01abe249bd79565d7ed4f5be4be9a629cb--

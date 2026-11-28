@@ -1,0 +1,153 @@
+Return-Path: <evagado@t-online.hu>
+Delivered-To: lorenz
+Received: from zak ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id NPo/AJQD0Wpg+QIAQ6f/oA:P1
+	(envelope-from <evagado@t-online.hu>)
+	for <lorenz>; Thu, 15 Oct 2026 18:47:16 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id NPo/AJQD0Wpg+QIAQ6f/oA
+	(envelope-from <evagado@t-online.hu>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Thu, 15 Oct 2026 18:47:16 +0200
+Received: from mail-outd.mail.t-online.hu ([195.228.240.50]:52906)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <evagado@t-online.hu>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.98.2) id 1xHObo-00000003ZCa-3AvB
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 15 Oct 2026 18:47:15 +0200
+X-Notes-Item: [BBBBBBBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  R_MIXED_CHARSET  TO_DN_NONE  MIME_HTML_ONLY  R_SPF_ALLOW  DWL_DNSWL_LOW  MSBL_EBL  ASN  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  INTRODUCTION  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  FORGED_RECIPIENTS  RWL_MAILSPIKE_NEUTRAL  FREEMAIL_TO  GREYLIST  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  HAS_CD_HEADER  BAYES_SPAM                             
+    [/] DKIM_VALID_AU DKIM_VALID DKIM_SIGNED DKIM_VALID_EF BAYES_20 MIME_HTML_ONLY HTML_MESSAGE ADVANCE_FEE_3_NEW ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=t-online.hu; s=mail;
+	t=1792082384; bh=xDwh/EQyFvlK8SmCy9qGV7fMU6F0RsCaWQtdcLJXQMc=;
+	h=Date:From:To:Subject;
+	b=DWvx48j8Ete8DnrK6cCV566Gjw6+EJP8IXj5GrZxArseBfMV3j0Zpt3biW8ifHfrn
+	 ARSvdPEHw8SOnoqEOkqrEacZCFGy1vp9lAVBEPYiLoTLaRcwnarTvzY4+L//X58xM3
+	 lIKmGNLsx+ZM3noQbgFPISIqBuOBm56K8r/UvE3iANS3+h1LZQGLOQGNwJ7kTu+43i
+	 qXv+puWwQRgu88NAcVPcBHFf2Hw8jGNyBIJEBuv7Hv08VwLfMddwLRzYWjqSxUWXht
+	 qACNlce77J3OoGhyHeMOqvMlp82+2cvO+uA7Qlry+GjB3mLBmVxu30wu0QXXZDwdat
+	 cBs/OaF7B6p/A==
+Received: from maxwm03a.mail.t-online.hu (maxwm03a.mail.telekom.hu [195.228.240.101])
+	by mail-outd.mail.t-online.hu (Postfix) with ESMTP id 4j5DCM1YtGzJg9r;
+	Thu, 15 Oct 2026 18:33:18 +0200 (CEST)
+Received: from [146.70.120.219] ([146.70.120.219]) by webmail.telekom.hu
+ (Horde Framework) with HTTP; Thu, 15 Oct 2026 18:39:45 +0200
+Date: Thu, 15 Oct 2026 18:39:45 +0200
+Message-ID: <20261015183945.Horde.G6UBLu-gdMXclfksACgDk9M@webmail.telekom.hu>
+From: =?utf-8?b?R2Fkw7Mgw4l2YQ==?= <evagado@t-online.hu>
+To: me@me.com
+Subject: Greetings
+User-Agent: Horde Application Framework 5
+Content-Type: text/html; charset=utf-8
+Content-Description: HTML =?utf-8?b?bGV2w6ls?=
+MIME-Version: 1.0
+Content-Disposition: inline
+X-Vadesecure-Status: clean
+X-Vadesecure-Score: 0
+X-Vadesecure-Cause: gggruggvucftvghtrhhoucdtuddrgeefiedrtddvgdduvddvkeekucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecupdfqfgfvnecuuegrihhlohhuthemuceftddtnecunecujfgurhephffvufgftgggugeshhdttddttderjeenucfhrhhomhepifgrugmnolcunmjgvhgruceovghvrghgrgguohesthdqohhnlhhinhgvrdhhuheqnecuggftrfgrthhtvghrnhepgffgleegteeludeuhfekueevffeiteffhefggeeufeejffejiefhgedvjeeghffhnecukfhppeduleehrddvvdekrddvgedtrddutddupddugeeirdejtddruddvtddrvdduleenucevlhhushhtvghrufhiiigvpeeftdenucfrrghrrghmpehinhgvthepudelhedrvddvkedrvdegtddruddtuddphhgvlhhopehmrgigfihmtdefrgdrmhgrihhlrdhtqdhonhhlihhnvgdrhhhupdhmrghilhhfrhhomhepvghvrghgrgguohesthdqohhnlhhinhgvrdhhuhdpnhgspghrtghpthhtohepfedupdhrtghpthhtohepmhgvsehmvgdrtghomhdprhgtphhtthhopehlohhrtggrnhdrkhgvlhhlhiesvghsrhhirdhivgdprhgtphhtthhopehlohhrvggurghnrgdrtghrihhsthgrlhguihesphholhhimhhirdhithdprhgtphhtthhopehlohhrvggurghnrgdrtghuphhisehunhhithhordhithdprhgtphhtthhopehlohhrvggurghnrgdrmhgrrhhtuhhstghivghllhhosehiihhtrdgtnhhrrdhithdprhgtphhtthhopehlohhrvggurg
+ hnrgdrphgvrhhlrgesuhhnihgsrgdrihhtpdhrtghpthhtoheplhhorhgvlhhlrgdrghhirghnnhgrnhgurhgvrgesuhhnihhmtgdrihhtpdhrtghpthhtoheplhhorhgvnhdrvhgvrhhrvgihvghnsehurghnthifvghrphgvnhdrsggv
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 12.1 (++++++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: R_MIXED_CHARSET(1.25)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: DWL_DNSWL_LOW(-1.00)
+ Symbol: MSBL_EBL(7.50)
+ Symbol: ASN(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: INTRODUCTION(2.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: FORGED_RECIPIENTS(2.00)
+ Symbol: RWL_MAILSPIKE_NEUTRAL(0.00)
+ Symbol: FREEMAIL_TO(0.00)
+ Symbol: GREYLIST(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: HAS_CD_HEADER(0.00)
+ Symbol: BAYES_SPAM(0.09)
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: R_MIXED_CHARSET(1.25); Mixed characters in a message [subject]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: MIME_HTML_ONLY(0.20); Message has only an HTML part
+ X-Symbol: R_SPF_ALLOW(0.00); SPF verification allows sending [+ip4:195.228.240.48/28:c]
+ X-Symbol: DWL_DNSWL_LOW(-1.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, low trust [t-online.hu:dkim]
+ X-Symbol: MSBL_EBL(7.50); MSBL emailbl (https://www.msbl.org/) [olenazelenska57@gmail.com:email]
+ X-Symbol: ASN(0.00) [asn:5483, ipnet:195.228.240.0/24, country:HU]
+ X-Symbol: NEURAL_SPAM(0.00); Neural network SPAM [0.914]
+ X-Symbol: BAD_REP_POLICIES(0.10); Contains valid policies but are also marked by fuzzy/bayes/SURBL/RBL
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [t-online.hu:+]
+ X-Symbol: DMARC_POLICY_ALLOW(0.00); DMARC permit policy [t-online.hu, reject]
+ X-Symbol: INTRODUCTION(2.00); Sender introduces themselves
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(0.00); DKIM verification succeed [t-online.hu:s=mail]
+ X-Symbol: RCVD_COUNT_THREE(0.00); Message has 3-5 Received headers [3]
+ X-Symbol: FORGED_RECIPIENTS(2.00); Recipients are not the same as RCPT TO: mail command [m:me@me.com, s:lorenz@mpi-inf.mpg.de]
+ X-Symbol: RWL_MAILSPIKE_NEUTRAL(0.00); Neutral result from Mailspike [195.228.240.50:from]
+ X-Symbol: FREEMAIL_TO(0.00); To is a Freemail address [me.com]
+ X-Symbol: GREYLIST(0.00) [pass, body]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: MIME_TRACE(0.00) [0:~]
+ X-Symbol: HAS_CD_HEADER(0.00); Has Content-Description header
+ X-Symbol: BAYES_SPAM(0.09); Message probably spam, probability:  [60.56%]
+ Message-ID: 20261015183945.Horde.G6UBLu-gdMXclfksACgDk9M@webmail.telekom.hu
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: ++++++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.0 BAYES_20 BODY: Bayes spam probability is 5 to 20%
+ *      [score: 0.0685]
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.0 ADVANCE_FEE_3_NEW Appears to be advance fee fraud (Nigerian 419)
+ -------------------------------------------------------------------------------
+ * 00.9 Total Score
+X-Spam-MPI-Level: [BBBBBBBBBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  R_MIXED_CHARSET  TO_DN_NONE  MIME_HTML_ONLY  R_SPF_ALLOW  DWL_DNSWL_LOW  MSBL_EBL  ASN  NEURAL_SPAM  BAD_REP_POLICIES  DKIM_TRACE  DMARC_POLICY_ALLOW  INTRODUCTION  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  FORGED_RECIPIENTS  RWL_MAILSPIKE_NEUTRAL  FREEMAIL_TO  GREYLIST  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  HAS_CD_HEADER  BAYES_SPAM                             
+    [/] DKIM_VALID_AU DKIM_VALID DKIM_SIGNED DKIM_VALID_EF BAYES_20 MIME_HTML_ONLY HTML_MESSAGE ADVANCE_FEE_3_NEW 
+X-MPI-Decontamination: 7107E2389F927957206E4BFDAADCCF91C62A53D5
+X-TUID: FZ1XKLGQtNWo
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html><head><meta http-equiv="content-type" content="text/html; charset=UTF-8"></head><body style="font-family:Arial;font-size:14px"><div><div>
+	Greetings.</div>
+<div>
+	&nbsp;</div>
+<div>
+	This is Mrs. Olena Zelenska, I am contacting you based on my personal interest to develop a mutual businesRelationship with you in your country or your company. which I believe we could mutually benefit from.</div>
+<div>
+	&nbsp;</div>
+<div>
+	I will be waiting for your reply for more details at olenazelenska57@gmail.com</div>
+<div>
+	&nbsp;</div>
+<div>
+	Please contact me only on this email olenazelenska57@gmail.com</div>
+<div>
+	&nbsp;</div>
+<div>
+	Regards,</div>
+<div>
+	Mrs. Olena Zelenska</div>
+</div></body></html>
+

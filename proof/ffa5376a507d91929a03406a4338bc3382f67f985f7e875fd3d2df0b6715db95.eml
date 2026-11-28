@@ -1,0 +1,115 @@
+Return-Path: <m.infocustoms@gmail.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id 8DMiHlPEcGhzaAAAqHPOHw:P1
+	(envelope-from <m.infocustoms@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Fri, 11 Jul 2025 07:59:15 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id 8DMiHlPEcGhzaAAAqHPOHw
+	(envelope-from <m.infocustoms@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Fri, 11 Jul 2025 09:59:15 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=PH+DvkEV;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of m.infocustoms@gmail.com designates 2607:f8b0:4864:20::1034 as permitted sender) smtp.mailfrom=m.infocustoms@gmail.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1752220750; a=rsa-sha256; cv=none;
+	b=SPhi9l7b+j1yMDYiWjIlItU12yyiCQsfaU2yxg2IUF7Cu82gFVxzwCuSr2HAcHGlUzkQNo
+	RvZ3jH3owSsUl+nLhgiabKvEVezMvpK526YOA4TXmwZJYKxMQ/iN1QMZ33YAtBIilF8I5x
+	uRREP/CJbVl19fP5i0Z1B0GvRXMTTn4=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=PH+DvkEV;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (aspmx1.migadu.com: domain of m.infocustoms@gmail.com designates 2607:f8b0:4864:20::1034 as permitted sender) smtp.mailfrom=m.infocustoms@gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1752220750;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=RNB55DWWhg+M8rkvRhK51GQShp9HvEQ1A1mbPihTag0=;
+	b=myeXF8/uwqnSx+nx5+il14tklgI0Ephv5S+ZGAZ+IcTI31Mg7OpcnPkUMwcBKUfhF7WIv2
+	1er/MKZYiT15UIpO2zRBPWwXV2WNGBQJ4NuEp2M9ZJvem4I6tsenbrOT9k2IdcTJeYMMUQ
+	IrAl7Rk8nzJ6fn2hDhTAedyfXBNDaow=
+Received: from mail-pj1-x1034.google.com (mail-pj1-x1034.google.com [IPv6:2607:f8b0:4864:20::1034])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 3BB059DBBC
+	for <lorenz@leutgeb.xyz>; Fri, 11 Jul 2025 09:59:10 +0200 (CEST)
+Received: by mail-pj1-x1034.google.com with SMTP id 98e67ed59e1d1-3122368d7c4so1644700a91.1
+        for <lorenz@leutgeb.xyz>; Fri, 11 Jul 2025 00:59:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1752220748; x=1752825548; darn=leutgeb.xyz;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=RNB55DWWhg+M8rkvRhK51GQShp9HvEQ1A1mbPihTag0=;
+        b=PH+DvkEVEJwaRQKbajKLz/Iwx1grFVvcIgu53PV+TSW9zB6ClzhJN5WVfPJsxX9wIe
+         EZeQBRLDe57Ov7ZQrh1JAE8vGLNwdWLmFutJEzUTMsJK87uug/eNNrnN2UWbHH57JZaR
+         +fikOO6+ISusSkSnNzDEWkY7DcN6ZQM5sBLlUpMv5wBAjzDcJDo6bnMtb9NA7Mka1ULz
+         seF0VUiPuAypRAq+xAt95DFLfUTn/pRpAPNaJzJzBffqUtpYTWU0IG5lZG7FhZhxofBt
+         zlvEVaCnZk5OF4lOkQxIO13okRl2H4Fura7X910hrt9slplCqSyz4gFZ0nnuA+CgpyAb
+         kqhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1752220748; x=1752825548;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=RNB55DWWhg+M8rkvRhK51GQShp9HvEQ1A1mbPihTag0=;
+        b=TzKd/DnFO08vJFznz94pHFgpeQknczvDmVHbdYv/gY03ZxWnBqCqd6cvH7pBw6XTFl
+         3jPk+xzwKj3ZBZUBdLHTEv/0idcCfHbsKW3xxExKEqt8oSY24fBLIypBaFcCZd2+FTJD
+         B2vlESob6Ibe5Wrkss8nZkx3XdpmhKCxCTOqLi19QRI9iszrg+ie3e0CcSE/wv/+RKYm
+         FnVZ7H2DGdIdt3Ep48fmoK3HlKHHwjAH0uQrMy6ZR0vMfpS3sVl7t7JfHMVqGmcDij7H
+         qpfiSN5d0ALD98uAzp1WqmMQucwXV3JdKQ+avCcTT1U3jT45lhpfdxUAHd7llmF66n/Y
+         CD7A==
+X-Forwarded-Encrypted: i=1; AJvYcCWwJs2hSnrSucF9ztH6v5N8Lb2yqDoKn7VEytawr84rfMIWbgcs1W5Irj72hz599kRlHDXs4F8=@leutgeb.xyz
+X-Gm-Message-State: AOJu0Yy82BnR0puAqEseYm+qkqhF3EUhaQLQfNKsgvjdmFjdkCPgzWmv
+	XcRi/dQ8gUXLoGjdhR8xQs2kWtjtPl0Qdjw6FxkypWAZJkfeZ/H1DUvlRyxY08Mb5NtcWIi+Rv3
+	6p+NLH7yjBXNWCxBZss1wke0fvqqRAt4=
+X-Gm-Gg: ASbGncty1sjEIgdnOw63KcBzcLyRO0tqhO7KNm5s7TRe6/MEvl5dkmGXiUtRYRKE/GD
+	XT4oMXpgoNLaeL9wQjtEid3pl2Oxl+cyUI2G81ABNs9LkzrQ9BYh/IN1pF/muUwVfW1PZqvMNlD
+	jHNP0ivilOphSxPAYtFR1HkOFvmaRRpOh1lf0c/hykCAPTgN8VutYt57ja1ofFAoPBtu15CRvrD
+	o4m1fY=
+X-Google-Smtp-Source: AGHT+IHNKKB0msvePriojbPyDtG8jlI81cfrJ1JzyBZxr31ED8p1vNQdKIJZylWed52542bAs6ZyjdWhapyY5KYV3c8=
+X-Received: by 2002:a17:90b:4b8d:b0:313:b1a:3939 with SMTP id
+ 98e67ed59e1d1-31c50da140amr1968465a91.15.1752220748428; Fri, 11 Jul 2025
+ 00:59:08 -0700 (PDT)
+MIME-Version: 1.0
+From: =?UTF-8?B?w5ZaQ0FOIE9Sw4dVTg==?= <info.avoozcan@gmail.com>
+Date: Fri, 11 Jul 2025 08:58:54 +0100
+X-Gm-Features: Ac12FXy1AlSSYk8d-kQq_mZzL6AknSbxSvodvEWQd8ao2cA4ThJy-Xlaw_oQ5Pk
+Message-ID: <CAJ74gA-DrShACH4zm2tPoThzpdu8k1iCoRUs0-a+mKBs=T_fGA@mail.gmail.com>
+Subject: 9573563
+To: undisclosed-recipients:;
+Content-Type: multipart/alternative; boundary="000000000000473c2d0639a2afa9"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Spam-Score: 2.22
+X-Migadu-Queue-Id: 3BB059DBBC
+X-Migadu-Spam-Score: 2.22
+X-TUID: 8CHxSiIg7y7F
+
+--000000000000473c2d0639a2afa9
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hallo,
+Ich m=C3=B6chte mich noch einmal mit der Nachricht von vor ein paar Tagen
+befassen. K=C3=B6nnten Sie bitte best=C3=A4tigen, ob Sie sie erhalten haben=
+?
+
+Vielen Dank,
+Av Ozcan Orcun
+
+--000000000000473c2d0639a2afa9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hallo,<br>Ich m=C3=B6chte mich noch einmal mit der Nachric=
+ht von vor ein paar Tagen befassen. K=C3=B6nnten Sie bitte best=C3=A4tigen,=
+ ob Sie sie erhalten haben?<br><br>Vielen Dank,<br>Av Ozcan Orcun</div>
+
+--000000000000473c2d0639a2afa9--

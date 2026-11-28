@@ -1,0 +1,991 @@
+Return-Path: <bounces@lacommunication.ma>
+Delivered-To: lorenz
+Received: from zak ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas with LMTPS
+	id EKTWBvJIbmgnVysAQ6f/oA:P1
+	(envelope-from <bounces@lacommunication.ma>)
+	for <lorenz>; Wed, 09 Jul 2025 12:48:18 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id EKTWBvJIbmgnVysAQ6f/oA
+	(envelope-from <bounces@lacommunication.ma>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Wed, 09 Jul 2025 12:48:18 +0200
+Received: from pmg01.likuid.com ([173.209.60.237]:33942)
+	by juno.mpi-klsb.mpg.de (envelope-from <bounces@lacommunication.ma>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1uZSLX-00000000LeD-12S5
+	for lorenz@mpi-inf.mpg.de;
+	Wed, 09 Jul 2025 12:48:18 +0200
+Received: from pmg01.likuid.com (localhost [127.0.0.1])
+	by pmg01.likuid.com (Proxmox) with ESMTP id 34A4528F17
+	for <lorenz@mpi-inf.mpg.de>; Wed,  9 Jul 2025 06:48:13 -0400 (EDT)
+Received: from cleul01.likuid.com (unknown [89.149.192.81])
+	by pmg01.likuid.com (Proxmox) with ESMTPS id 5BCAE28F03
+	for <lorenz@mpi-inf.mpg.de>; Wed,  9 Jul 2025 06:48:12 -0400 (EDT)
+X-Notes-Item: [/]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  PRECEDENCE_BULK  TO_DN_NONE  HAS_X_POS  PREVIOUSLY_DELIVERED  HAS_LIST_UNSUB  MIME_GOOD  MAILLIST  MID_RHS_MATCH_FROM  MPI_BODY_RCPTEMAIL  FORGED_SENDER_MAILLIST  R_SPF_ALLOW  ASN  MISSING_XM_UA  NEURAL_SPAM  HAS_X_ANTIABUSE  DKIM_TRACE  DMARC_POLICY_ALLOW  HAS_X_SOURCE  BAD_REP_POLICIES  HAS_PHPMAILER_SIG  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  HAS_X_AS  HAS_X_GMSV  HTTP_TO_HTTPS  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  BAYES_SPAM  
+    [HH] RCVD_IN_MSPIKE_H5 DKIM_VALID DKIM_SIGNED DKIM_VALID_AU RCVD_IN_MSPIKE_WL BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=med-sc.org;
+	s=default; h=Content-Type:MIME-Version:List-Owner:List-Subscribe:
+	List-Unsubscribe:List-Help:Message-ID:From:Date:Subject:To:Sender:Reply-To:Cc
+	:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Id:List-Post:List-Archive;
+	bh=lBF65IN+Br4rLO1q7ZkBy3s0DAQQWj2z5iz9KruX8Nk=; b=MAzixJVonCvFnpImKx5JTAIgs7
+	7MLawE2ySiWXRmCQ/TGP209EeLntB2sL46p1TzMPD82dZKgE1b27Yy8Qeejo1Xo0+RgKQzyaPDzIh
+	h3ehr5GGW4MOmNWIoCt0mxssPMeBigoXpc2NonM9UwB1I4WNANBbSoP8vfmhQI1EUkiZJ7go61P9k
+	QMv/Dgb/JJzlsIpMF2aQi0D4xLgPW8uQYJTstAF1d4A2Mf3qX+kU68H8HfKYxi3BOgrwViX/+Rkk6
+	G0lWhDGNEW/aOvZMaYaRjh+FYPRnRuYxe+EJaVOnyrnf7k860RlzLwfpPJrn3hXKm6e8gOJMqVC1r
+	AeeAepXg==;
+Received: from flshtnet by cleul01.likuid.com with local (Exim 4.98.2)
+	(envelope-from <bounces@lacommunication.ma>)
+	id 1uZSLT-00000000r3Z-2NZV
+	for lorenz@mpi-inf.mpg.de;
+	Wed, 09 Jul 2025 12:48:11 +0200
+To: lorenz@mpi-inf.mpg.de
+Subject: =?UTF-8?Q?MSCC_2025:_Call_for_Papers_-Springer/Scopus_Indexe?=
+ =?UTF-8?Q?d_Publication:_Submission_Deadline=C2=A0:=C2=A0?=
+ =?UTF-8?Q?=C2=A020=C2=A0July=C2=A02025?=
+X-PHP-Originating-Script: 1094:PHPMailer.php
+Date: Wed, 9 Jul 2025 06:48:11 -0400
+From: med-sc <ads@med-sc.org>
+Message-ID: <WL5Z52WT9ILcUKL5LOcieT0PgfofibpXyDkq068S1A@med-sc.org>
+X-phpList-version: 3.6.15
+X-MessageID: 24
+X-ListMember: lorenz@mpi-inf.mpg.de
+Precedence: bulk
+List-Help: =?us-ascii?Q?<https://med-sc.org/livepub/=3Fp=3Dpreferences&?=
+ =?us-ascii?Q?uid=3D1de2a1043f7f59faa7bceedd877c614d>?=
+List-Unsubscribe: =?us-ascii?Q?<https://med-sc.org/livepub/=3Fp=3Dunsubscribe&?=
+ =?us-ascii?Q?uid=3D1de2a1043f7f59faa7bceedd877c614d&jo=3D1>?=
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Subscribe: <https://med-sc.org/livepub/?p=subscribe>
+List-Owner: <mailto:bounces@lacommunication.ma>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="b1_WL5Z52WT9ILcUKL5LOcieT0PgfofibpXyDkq068S1A"
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cleul01.likuid.com
+X-AntiAbuse: Original Domain - mpi-inf.mpg.de
+X-AntiAbuse: Originator/Caller UID/GID - [1094 977] / [47 12]
+X-AntiAbuse: Sender Address Domain - lacommunication.ma
+X-Get-Message-Sender-Via: cleul01.likuid.com: authenticated_id: flshtnet/from_h
+X-Authenticated-Sender: cleul01.likuid.com: ads@med-sc.org
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: flsht.net:/med-sc.org/livepub/admin
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -0.0 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: RWL_MAILSPIKE_EXCELLENT(-0.40)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: PRECEDENCE_BULK(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_X_POS(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MAILLIST(-0.10)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: MPI_BODY_RCPTEMAIL(0.00)
+ Symbol: FORGED_SENDER_MAILLIST(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: HAS_X_ANTIABUSE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: HAS_X_SOURCE(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: HAS_PHPMAILER_SIG(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: HAS_X_AS(0.00)
+ Symbol: HAS_X_GMSV(0.00)
+ Symbol: HTTP_TO_HTTPS(0.50)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: BAYES_SPAM(0.00)
+ Message-ID: WL5Z52WT9ILcUKL5LOcieT0PgfofibpXyDkq068S1A@med-sc.org
+X-Spam-MPI-Report: Content analysis details:
+ * -1.0 RCVD_IN_MSPIKE_H5 RBL: Excellent reputation (+5)
+ *      [173.209.60.237 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -2.0 Total Score
+X-Spam-MPI-Level: [/]   RWL_MAILSPIKE_EXCELLENT  FROM_HAS_DN  FROM_NEQ_ENVFROM  PRECEDENCE_BULK  TO_DN_NONE  HAS_X_POS  PREVIOUSLY_DELIVERED  HAS_LIST_UNSUB  MIME_GOOD  MAILLIST  MID_RHS_MATCH_FROM  MPI_BODY_RCPTEMAIL  FORGED_SENDER_MAILLIST  R_SPF_ALLOW  ASN  MISSING_XM_UA  NEURAL_SPAM  HAS_X_ANTIABUSE  DKIM_TRACE  DMARC_POLICY_ALLOW  HAS_X_SOURCE  BAD_REP_POLICIES  HAS_PHPMAILER_SIG  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  HAS_X_AS  HAS_X_GMSV  HTTP_TO_HTTPS  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  BAYES_SPAM  
+    [HH] RCVD_IN_MSPIKE_H5 DKIM_VALID DKIM_SIGNED DKIM_VALID_AU RCVD_IN_MSPIKE_WL BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS HTML_MESSAGE 
+X-MPI-Decontamination: 9251B855CCED494C008460B78357EA11D51E1917
+X-TUID: 3tyvovuTDzd1
+
+This is a multi-part message in MIME format.
+
+--b1_WL5Z52WT9ILcUKL5LOcieT0PgfofibpXyDkq068S1A
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+
+ Apologies if you receive multiple copies of this CFP
+Please, send to your colleagues
+
+ The 2nd Mediterranean Smart Cities Conference (MSCC2025)
+
+ October 13 - 15, 2025
+
+ Tetuan - Martil, Morocco
+
+ http://med-sc.org/livepub/lt.php?tid=3DaWiBpPRNw+2dWbPo8fIHbjgxXNoS6QJcm4T=
++tJt6pgwGxvG5eIF8eLEjcv8xg3WO
+
+ Call for Papers - Springer/Scopus indexed publication: Submission
+deadline: 20 July 2025
+
+ The conference will be held as a hybrid conference allowing registrants to
+participate virtually "online" or in-person "live".=20
+
+ Dear  ,
+
+ We are excited to invite you to submit your research papers for the
+Springer/Scopus
+ MSCC2025
+<http://med-sc.org/livepub/lt.php?tid=3DaWiBpPRNw+2dWbPo8fIHbjgxXNoS6QJcm4T=
++tJt6pgwGxvG5eIF8eLEjcv8xg3WO>
+conference, which will be held from 13 to 15 October 2025 in Tetuan and
+Martil, Morocco =E2=80=94 a UNESCO World Heritage site where tradition and
+innovation converge.
+
+ This edition builds on the success of our inaugural conference and
+continues our mission to explore cutting-edge ideas and sustainable
+solutions shaping the future of smart cities across the Mediterranean
+region. Join thought leaders, policymakers, urban planners, technology
+experts, researchers, and PhD students for an immersive experience with
+keynotes, technical sessions, panels, workshops, and tutorials. Together,
+we will navigate the intersection of heritage and innovation, and
+contribute to reimagining urban life in the 21st century.
+
+ Publication options:
+
+ - MSCC2025 presented papers will be published in conference proceedings by
+Springer LNNS
+<http://med-sc.org/livepub/lt.php?tid=3DZUG5A7hiBtS+Z9oV0ANeLzgxXNoS6YJcm4T=
++tJt6pgwGxvG5eIHMeLEjcv8xg3WO>
+, ISSN: 2367-3370.
+
+ - Selected papers may be extended for special issues in renowned Scopus
+indexed journals.
+
+ Indexing:
+
+ - Indexed by SCOPUS, EI Compendex, INSPEC, WTI Frankfurt eG, zbMATH,
+SCImago. All books are submitted for Web of Science.
+
+ Topics include but are not limited to:
+
+ - Smart Cities Technologies and Applications: AI, Data Science, Big Data,
+5G, 6G, IoT, Smart Grid, Smart Education, Smart Agriculture, Smart Health,
+Smart Economy, Smart Mobility, Cyber Security, Smart Building and
+Automation, Microelectronics, Smart Services, Smart Manufacturing, etc.
+
+ - Digital Transformation: The role of technology in reshaping urban
+landscapes.
+
+ - Sustainable Urban Planning: Sustainable development practices and their
+impact.
+
+ - Community Engagement: Involving citizens in decision-making for
+inclusive cities.
+
+ - Data Analytics for Smart Cities: Using data to optimize urban services.
+
+ - Innovation in Infrastructure: Trends in smart infrastructure design.
+
+ - Resilience and Climate Action: Addressing climate change and building
+resilient cities.
+
+ - Digital Inclusion: Bridging the digital divide for all citizens.
+
+ - Inclusive Smart City: Understanding local needs for sustainable
+transformation.
+
+ Submission Guidelines:
+
+ Submit original unpublished full papers including tables, figures, and
+references. Authors must register with Microsoft Conference Management
+Toolkit (CMT). How to create a CMT account: Account creation guide
+<http://med-sc.org/livepub/lt.php?tid=3DgkmG/Thp0mWdUcwYolzUojgxXNoS6WJcm4T=
++tJt6pgwGxvG5eIFMeLEjcv8xg3WO>
+.
+
+ - Submission link:
+http://med-sc.org/livepub/lt.php?tid=3DUJH4fzoaIKudc/O/NTWhjDgxXNoS6eJcm4T+=
+tJt6pgwGxvG5eIEMeLEjcv8xg3WO
+
+ - Registration:
+http://med-sc.org/livepub/lt.php?tid=3DCGOk+tTBUsGDL+pj3rrl1TgxXNoS6YJcm4T+=
+tJt6pgwGxvG5eIHceLEjcv8xg3WO
+
+ Formatting:
+
+ - Conference language is English.
+
+ - Papers in PDF format only, unlocked.
+
+ - Maximum 8 pages.
+
+ - Follow Springer template: Instructions
+<http://med-sc.org/livepub/lt.php?tid=3DOmFbLzTDUiC5wWZi231r4zgxXNoS6WJcm4T=
++tJt6pgwGxvG5eIGseLEjcv8xg3WO>
+
+ - Templates: (Word
+<http://med-sc.org/livepub/lt.php?tid=3DuooBxyrr6nejmwFRO6zXiTgxXNoS6cJcm4T=
++tJt6pgwGxvG5eIEseLEjcv8xg3WO>
+, LaTeX
+<http://med-sc.org/livepub/lt.php?tid=3Daed1mhLdeBinFc3IQYA7eTgxXNoS6TJcm4T=
++tJt6pgwGxvG5eIEseLEjcv8xg3WO>
+)
+
+ Important Dates:
+
+ - Paper Submission Deadline: July 20th, 2025
+
+ - Paper Acceptance: August 10th, 2025
+
+ - Camera-ready: August 20th, 2025
+
+ - Registration: August 25th, 2025
+
+ Keynote Speakers:
+
+ =E2=80=A2 Sultan Al Sultan, CEO, Environmental Center Of Remote Sensing, K=
+SA
+=E2=80=A2 Ali Benbrahim, Co-Chair Fiware, Tunisia
+=E2=80=A2 Abderrahim Ksiri, Pr=C3=A9sident of AESVT, Morocco
+=E2=80=A2 Abdessamad Ben Hamza, Concordia University, Montreal
+=E2=80=A2 Khalid Berrada, Director of ICESCO=E2=80=99s Open Education
+=E2=80=A2 Badr Ben Hichou, Smart Cities Expert, Sidi Mohamed Ben Abdellah
+University, Fez, Morocco
+=E2=80=A2 Mohamed Essaaidi, ENSIAS, Mohammed V University, Morocco
+=E2=80=A2 Serena Fraiese, University of Salerno, Italy
+=E2=80=A2 Zohor Gourram, Mohammed V University, Morocco
+=E2=80=A2 Antonio J. Jara, Chief Scientific Officer, Libelium, Spain
+=E2=80=A2 Mohammed J.K. Bashir, Central Queensland University, Australia
+=E2=80=A2 Mohamed Kayyali, IFGICT President
+=E2=80=A2 Abdelilah Kadili, President of Tamkine Foundation, Morocco
+=E2=80=A2 Houssain Kettani, Al-Akhawayn University, Morocco
+=E2=80=A2 Xiangjie Kong, Zhejiang University of Technology, China
+=E2=80=A2 Robert Laurini, University of Lyon, France
+=E2=80=A2 Tarik Moudni, Director of STM, Morocco
+=E2=80=A2 Mohammed Naquib, CEO MRHB.Network, Saudi Arabia
+=E2=80=A2 Bashir Saleh, Libyan Academy, Tripoli
+=E2=80=A2 Mohammed Seaid, Durham University, UK
+=E2=80=A2 Sudeep Tanwar, Nirma University, India
+=E2=80=A2 Kris Villanueva-Libunao, Digital Gov & Smart City Advisor, Philip=
+pines
+
+ CONTACT US:
+Conference Chair: AHMED BENDAHMANE
+Website:
+http://med-sc.org/livepub/lt.php?tid=3DaWiBpPRNw+2dWbPo8fIHbjgxXNoS6QJcm4T+=
+tJt6pgwGxvG5eIF8eLEjcv8xg3WO
+<http://med-sc.org/livepub/lt.php?tid=3DOq0mI986hhKj3Uiq2m6RMTgxXNoS6SJcm4T=
++tJt6pgwGxvG5eIHseLEjcv8xg3WO>
+
+Email: abendahman@uae.ac.ma <mailto:abendahman@uae.ac.ma>
+
+Tel: +212669447481 <tel:+212669447481>
+
+
+
+--
+
+ This message was sent to lorenz@mpi-inf.mpg.de by ads@med-sc.org.
+
+ To forward this message, please do not use the forward button of your
+email application, because this message was made specifically for you only.
+Instead use the forward page
+<http://med-sc.org/livepub/lt.php?tid=3D9PRLwSOwzku1yAi5loimbDgxXNoS6dJcm4T=
++tJt6pgwGxvG5eIEMeLEjcv8xg3WO
+>
+in our newsletter system.
+
+ To change your details and to choose which lists to be subscribed to,
+visit your personal preferences page
+<http://med-sc.org/livepub/lt.php?tid=3DbouTRB2pm2KCG2Iay9CxWjgxXNoS6VJcm4T=
++tJt6pgwGxvG5eIGMeLEjcv8xg3WO>
+.
+
+ Or you can opt-out completely
+<http://med-sc.org/livepub/lt.php?tid=3DXBFY22XQLn+SHCG7T9hZVDgxXNoS6cJcm4T=
++tJt6pgwGxvG5eIGceLEjcv8xg3WO>
+from all future mailings.
+
+=20
+
+
+-- powered by Up Network Maroc, www.upnetworkmaroc.com --
+
+
+--b1_WL5Z52WT9ILcUKL5LOcieT0PgfofibpXyDkq068S1A
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office">
+
+<head>
+  <title>
+  </title>
+  <!--[if !mso]><!-->
+  <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+  <!--<![endif]-->
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1">
+  <style type=3D"text/css">
+    #outlook a {
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+
+    p {
+      display: block;
+      margin: 13px 0;
+    }
+  </style>
+  <!--[if mso]>
+        <noscript>
+        <xml>
+        <o:OfficeDocumentSettings>
+          <o:AllowPNG/>
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+        </xml>
+        </noscript>
+        <![endif]-->
+  <!--[if lte mso 11]>
+        <style type=3D"text/css">
+          .mj-outlook-group-fix { width:100% !important; }
+        </style>
+        <![endif]-->
+  <style type=3D"text/css">
+    @media only screen and (min-width:480px) {
+      .mj-column-per-100 {
+        width: 100% !important;
+        max-width: 100%;
+      }
+    }
+  </style>
+  <style media=3D"screen and (min-width:480px)">
+    .moz-text-html .mj-column-per-100 {
+      width: 100% !important;
+      max-width: 100%;
+    }
+  </style>
+  <style type=3D"text/css">
+    @media only screen and (max-width:480px) {
+      table.mj-full-width-mobile {
+        width: 100% !important;
+      }
+
+      td.mj-full-width-mobile {
+        width: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body style=3D"word-spacing:normal;">
+  <div style=3D"">
+    <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" class=3D"" style=3D"width:600px;" width=3D"600" ><tr><t=
+d style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![=
+endif]-->
+    <div style=3D"margin:0px auto;max-width:600px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"width:100%;">
+        <tbody>
+          <tr>
+            <td style=3D"direction:ltr;font-size:0px;padding:20px 0;text-al=
+ign:center;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-ali=
+gn:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" style=3D"vertical-align:top;" width=3D"100%">
+                  <tbody>
+                    <tr>
+                      <td align=3D"center" style=3D"font-size:0px;padding:1=
+0px 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:center;color=
+:#000000;">Apologies if you receive multiple copies of this CFP<br /> Pleas=
+e, send to your colleagues</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" style=3D"font-size:0px;padding:1=
+0px 25px;word-break:break-word;">
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;border-spaci=
+ng:0px;">
+                          <tbody>
+                            <tr>
+                              <td style=3D"width:100px;">
+                                <img alt=3D"Logo" height=3D"auto" src=3D"ht=
+tps://med-sc.org/mscc2025/images/logosm.png" style=3D"border:0;display:bloc=
+k;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;"=
+ width=3D"100" />
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" style=3D"font-size:0px;padding:1=
+0px 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:20px;line-height:1.5;text-align:center;color=
+:#0649f9;"><strong>The 2<sup>nd</sup> Mediterranean Smart Cities Conference=
+ (MSCC2025)</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" style=3D"font-size:0px;padding:1=
+0px 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:14px;line-height:1.5;text-align:center;color=
+:#2c363a;"><strong>October 13 - 15, 2025</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" style=3D"font-size:0px;padding:1=
+0px 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:14px;line-height:1.5;text-align:center;color=
+:#008000;"><strong>Tetuan - Martil, Morocco</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" style=3D"font-size:0px;padding:1=
+0px 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:14px;line-height:1.5;text-align:center;color=
+:#00acff;"><a href=3D"https://med-sc.org/mscc2025"><strong>https://med-sc.o=
+rg/mscc2025</strong></a></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" style=3D"font-size:0px;padding:1=
+0px 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:center;color=
+:#ff0000;"><strong><span style=3D"color:#0649f9;">Call for Papers - Springe=
+r/Scopus indexed publication:</span> Submission deadline: 20 July 2025</str=
+ong></div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" class=3D"" style=3D"width:600px;" wid=
+th=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-=
+rule:exactly;"><![endif]-->
+    <div style=3D"margin:0px auto;max-width:600px;">
+      <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"width:100%;">
+        <tbody>
+          <tr>
+            <td style=3D"direction:ltr;font-size:0px;padding:20px 0;text-al=
+ign:center;">
+              <!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-ali=
+gn:top;width:600px;" ><![endif]-->
+              <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;">
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" style=3D"vertical-align:top;" width=3D"100%">
+                  <tbody>
+                    <tr>
+                      <td align=3D"center" style=3D"font-size:0px;padding:1=
+0px 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:center;color=
+:#ff0000;"><strong> The conference will be held as a <span style=3D"color:#=
+843fa1;"><u>hybrid</u></span> conference allowing registrants to participat=
+e virtually "online" or in-person "live". </strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">Dear  ,</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">We are excited to invite you to submit your research papers for th=
+e <strong>Springer/Scopus</strong>
+                          <a href=3D"http://med-sc.org/livepub/lt.php?tid=
+=3DeRgDXFBbXQkAUhwAAwFRFQMDUgVPAAACCx9WA1wIAAdXVgVSUAYZC1lVAFNUUVQVBgJSWE8N=
+VgJRHw1SAQRLUFQGAVwEVARZV1ZSGgcDVg5RAVVYTw5cDwMfAFMOCEtUAFYGSFFRA15SVwlVAAA=
+NXQ" ><strong>MSCC2025</strong></a> conference, which will be held from <st=
+rong>13 to 15 October 2025</strong> in Tetuan and Martil, Morocco =E2=80=
+=94 a UNESCO World Heritage site where tradition and innovation converge.
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">This edition builds on the success of our inaugural conference and=
+ continues our mission to explore cutting-edge ideas and sustainable soluti=
+ons shaping the future of smart cities across the Mediterranean region. Joi=
+n thought leaders, policymakers, urban planners, technology experts, resear=
+chers, and PhD students for an immersive experience with keynotes, technica=
+l sessions, panels, workshops, and tutorials. Together, we will navigate th=
+e intersection of heritage and innovation, and contribute to reimagining ur=
+ban life in the 21st century.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:18px;line-height:1.5;text-align:left;color:#=
+000000;"><strong>Publication options:</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- MSCC2025 presented papers will be published in conference procee=
+dings by <a href=3D"http://med-sc.org/livepub/lt.php?tid=3DeRgDUFJSBwFRVRwE=
+DwMHFQMGU1VPWwEBBR9QUQgFAgYBVwAAVAUZC1lVAFNUUVQVBgJSWE8NVgJRHw1SAQRLUFQGAVw=
+EVARZV1ZSGgcDVg5RAVVYTw5cDwMfAFMOCEtUAFYGSFFRA15SVwlVAAANXQ" ><strong>Sprin=
+ger LNNS</strong></a>, ISSN: 2367-3370.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Selected papers may be extended for special issues in renowned S=
+copus indexed journals.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:18px;line-height:1.5;text-align:left;color:#=
+000000;"><strong>Indexing:</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Indexed by SCOPUS, EI Compendex, INSPEC, WTI Frankfurt eG, zbMAT=
+H, SCImago. All books are submitted for Web of Science.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:18px;line-height:1.5;text-align:left;color:#=
+000000;"><strong>Topics include but are not limited to:</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong><span style=3D"color:#0649f9;">- Smart Cities Technologies=
+ and Applications:</span></strong> AI, Data Science, Big Data, 5G, 6G, IoT,=
+ Smart Grid, Smart Education, Smart Agriculture, Smart Health, Smart Econom=
+y, Smart Mobility, Cyber Security, Smart Building and Automation, Microelec=
+tronics, Smart Services, Smart Manufacturing, etc.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong><span style=3D"color:#0649f9;">- Digital Transformation:</=
+span></strong> The role of technology in reshaping urban landscapes.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong><span style=3D"color:#0649f9;">- Sustainable Urban Plannin=
+g:</span></strong> Sustainable development practices and their impact.</div=
+>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong><span style=3D"color:#0649f9;">- Community Engagement:</sp=
+an></strong> Involving citizens in decision-making for inclusive cities.</d=
+iv>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong><span style=3D"color:#0649f9;">- Data Analytics for Smart =
+Cities:</span></strong> Using data to optimize urban services.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong><span style=3D"color:#0649f9;">- Innovation in Infrastruct=
+ure:</span></strong> Trends in smart infrastructure design.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong><span style=3D"color:#0649f9;">- Resilience and Climate Ac=
+tion:</span></strong> Addressing climate change and building resilient citi=
+es.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong><span style=3D"color:#0649f9;">- Digital Inclusion:</span>=
+</strong> Bridging the digital divide for all citizens.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong><span style=3D"color:#0649f9;">- Inclusive Smart City:</sp=
+an></strong> Understanding local needs for sustainable transformation.</div=
+>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:18px;line-height:1.5;text-align:left;color:#=
+000000;"><strong>Submission Guidelines:</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">Submit original unpublished full papers including tables, figures,=
+ and references. Authors must register with <strong>Microsoft Conference Ma=
+nagement Toolkit (CMT)</strong>. How to create a CMT account: <a href=3D"ht=
+tp://med-sc.org/livepub/lt.php?tid=3DeRgNV1JaXQ4HAhxVDwMMFQMCAVRPAAACAx9XUw=
+gIBwQEB1FRB1EZC1lVAFNUUVQVBgJSWE8NVgJRHw1SAQRLUFQGAVwEVARZV1ZSGgcDVg5RAVVYT=
+w5cDwMfAFMOCEtUAFYGSFFRA15SVwlVAAANXQ" >Account creation guide</a>.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong>- Submission link:</strong> <a href=3D"https://cmt3.resear=
+ch.microsoft.com/MSCC2025/Track/1/Submission/Create">https://cmt3.research.=
+microsoft.com/MSCC2025/Track/1/Submission/Create</a></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong>- Registration:</strong> <a href=3D"https://med-sc.org/msc=
+c2025/registration.php">https://med-sc.org/mscc2025/registration.php</a></d=
+iv>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;"><strong>Formatting:</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Conference language is English.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Papers in PDF format only, unlocked.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Maximum 8 pages.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Follow Springer template: <a href=3D"http://med-sc.org/livepub/l=
+t.php?tid=3DeRgGBFBSUFpTABxVA1YGFQMCBVFPW11UAx8CBg8CAlQGAAMHA1AZC1lVAFNUUVQ=
+VBgJSWE8NVgJRHw1SAQRLUFQGAVwEVARZV1ZSGgcDVg5RAVVYTw5cDwMfAFMOCEtUAFYGSFFRA1=
+5SVwlVAAANXQ" >Instructions</a></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Templates: (<a href=3D"http://med-sc.org/livepub/lt.php?tid=3DeR=
+hXBF4CVQkCURxUVlBXFQNRAFZPWFcOUB8EAQwBVVRQB1FSXloZC1lVAFNUUVQVBgJSWE8NVgJRH=
+w1SAQRLUFQGAVwEVARZV1ZSGgcDVg5RAVVYTw5cDwMfAFMOCEtUAFYGSFFRA15SVwlVAAANXQ" =
+>Word</a>, <a href=3D"http://med-sc.org/livepub/lt.php?tid=3DeRgDXANUUg1YBx=
+xXBVFRFQMIBllPWFMGBx9XVFoIUgcJVAYHUVoZC1lVAFNUUVQVBgJSWE8NVgJRHw1SAQRLUFQGA=
+VwEVARZV1ZSGgcDVg5RAVVYTw5cDwMfAFMOCEtUAFYGSFFRA15SVwlVAAANXQ" >LaTeX</a>)<=
+/div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:18px;line-height:1.5;text-align:left;color:#=
+000000;"><strong>Important Dates:</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+ff0000;">- Paper Submission Deadline: <strong>July 20th, 2025</strong></div=
+>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Paper Acceptance: <strong>August 10th, 2025</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Camera-ready: <strong>August 20th, 2025</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">- Registration: <strong>August 25th, 2025</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:18px;line-height:1.5;text-align:left;color:#=
+000000;"><strong>Keynote Speakers:</strong></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#=
+000000;">=E2=80=A2 <strong>Sultan Al Sultan</strong>, CEO, Environmental Ce=
+nter Of Remote Sensing, KSA<br /> =E2=80=A2 <strong>Ali Benbrahim</strong>,=
+ Co-Chair Fiware, Tunisia<br /> =E2=80=A2 <strong>Abderrahim Ksiri</strong>=
+, Pr=C3=A9sident of AESVT, Morocco<br /> =E2=80=A2 <strong>Abdessamad Ben H=
+amza</strong>, Concordia University, Montreal<br /> =E2=80=A2 <strong>Khali=
+d Berrada</strong>, Director of ICESCO=E2=80=99s Open Education<br /> =
+=E2=80=A2 <strong>Badr Ben Hichou</strong>, Smart Cities Expert, Sidi Moham=
+ed Ben Abdellah University, Fez, Morocco<br /> =E2=80=A2 <strong>Mohamed Es=
+saaidi</strong>, ENSIAS, Mohammed V University, Morocco<br /> =E2=80=A2 <st=
+rong>Serena Fraiese</strong>, University of Salerno, Italy<br /> =E2=80=
+=A2 <strong>Zohor Gourram</strong>, Mohammed V University, Morocco<br /> =
+=E2=80=A2 <strong>Antonio J. Jara</strong>, Chief Scientific Officer, Libel=
+ium, Spain<br /> =E2=80=A2 <strong>Mohammed J.K. Bashir</strong>, Central Q=
+ueensland University, Australia<br /> =E2=80=A2 <strong>Mohamed Kayyali</st=
+rong>, IFGICT President<br /> =E2=80=A2 <strong>Abdelilah Kadili</strong>, =
+President of Tamkine Foundation, Morocco<br /> =E2=80=A2 <strong>Houssain K=
+ettani</strong>, Al-Akhawayn University, Morocco<br /> =E2=80=A2 <strong>Xi=
+angjie Kong</strong>, Zhejiang University of Technology, China<br /> =
+=E2=80=A2 <strong>Robert Laurini</strong>, University of Lyon, France<br />=
+ =E2=80=A2 <strong>Tarik Moudni</strong>, Director of STM, Morocco<br /> =
+=E2=80=A2 <strong>Mohammed Naquib</strong>, CEO MRHB.Network, Saudi Arabia<=
+br /> =E2=80=A2 <strong>Bashir Saleh</strong>, Libyan Academy, Tripoli<br /=
+> =E2=80=A2 <strong>Mohammed Seaid</strong>, Durham University, UK<br /> =
+=E2=80=A2 <strong>Sudeep Tanwar</strong>, Nirma University, India<br /> =
+=E2=80=A2 <strong>Kris Villanueva-Libunao</strong>, Digital Gov & Smart Cit=
+y Advisor, Philippines</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" style=3D"font-size:0px;padding:10p=
+x 25px;word-break:break-word;">
+                        <div style=3D"font-family:Segoe UI, Tahoma, Geneva,=
+ Verdana, sans-serif;font-size:16px;font-weight:bold;line-height:1.5;text-a=
+lign:left;color:#000000;">CONTACT US:<br /> Conference Chair: AHMED BENDAHM=
+ANE<br /> Website: <a href=3D"http://www.med-sc.org">https://med-sc.org/msc=
+c2025</a><br /> Email: <a href=3D"mailto:abendahman@uae.ac.ma">abendahman@u=
+ae.ac.ma</a><br /> Tel: <a href=3D"tel:+212669447481">+212669447481</a></di=
+v>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!--[if mso | IE]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+  </div>
+<br />--
+
+    <div class=3D"footer" style=3D"text-align:left; font-size: 75%;">
+      <p>This message was sent to lorenz@mpi-inf.mpg.de by ads@med-sc.org.<=
+/p>
+      <p>To forward this message, please do not use the forward button of y=
+our email application, because this message was made specifically for you o=
+nly. Instead use the <a href=3D"http://med-sc.org/livepub/lt.php?tid=3DeRhT=
+UQBXUVoCVxxUBFcFFQNVAwNPW1FUCh8ECFsJXwAJXFRTUAAZC1lVAFNUUVQVBgJSWE8NVgJRHw1=
+SAQRLUFQGAVwEVARZV1ZSGgcDVg5RAVVYTw5cDwMfAFMOCEtUAFYGSFFRA15SVwlVAAANXQ" >f=
+orward page</a> in our newsletter system.<br/>
+      To change your details and to choose which lists to be subscribed to,=
+ visit your personal <a href=3D"http://med-sc.org/livepub/lt.php?tid=3DeRgD=
+AF4BXAtVUhxXU1QMFQNSAVNPAVYGUB8CAghRBVRVVFdUUwIZC1lVAFNUUVQVBgJSWE8NVgJRHw1=
+SAQRLUFQGAVwEVARZV1ZSGgcDVg5RAVVYTw5cDwMfAFMOCEtUAFYGSFFRA15SVwlVAAANXQ" >p=
+references page</a>.<br/>
+      Or you can <a href=3D"http://med-sc.org/livepub/lt.php?tid=3DeRgABldS=
+UAAFBBxQAlEFFQNVAAdPAFYGUR8GAVtSUlBVXABcU1cZC1lVAFNUUVQVBgJSWE8NVgJRHw1SAQR=
+LUFQGAVwEVARZV1ZSGgcDVg5RAVVYTw5cDwMfAFMOCEtUAFYGSFFRA15SVwlVAAANXQ" >opt-o=
+ut completely</a> from all future mailings.</p>
+    </div>
+
+ =20
+<div align=3D"center" id=3D"signature"><a href=3D"http://med-sc.org/livepub=
+/lt.php?tid=3DeRhRVwABBAFZVhwAUlYDFQMCUlNPW1xUBx8HCV8GUwIABwdRAFoZC1lVAFNUU=
+VQVBgJSWE8NVgJRHw1SAQRLUFQGAVwEVARZV1ZSGgcDVg5RAVVYTw5cDwMfAFMOCEtUAFYGSFFR=
+A15SVwlVAAANXQ" ><img src=3D"https://med-sc.org/livepub/images/powered-upne=
+tworkmaroc.png" width=3D88 height=3D31 title=3D"Powered by Up Network Maroc=
+" alt=3D"Powered by Up Network Maroc" border=3D"0" /></a></div><img src=3D"=
+http://med-sc.org/livepub/ut.php?u=3D1de2a1043f7f59faa7bceedd877c614d&amp;m=
+=3D24" width=3D"1" height=3D"1" border=3D"0" alt=3D"" /></body>
+
+</html>
+
+--b1_WL5Z52WT9ILcUKL5LOcieT0PgfofibpXyDkq068S1A--
+
+

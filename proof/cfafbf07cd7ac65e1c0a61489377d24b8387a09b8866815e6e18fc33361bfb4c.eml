@@ -1,0 +1,264 @@
+Return-Path: <noreply@devic-e27e9.firebaseapp.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp2.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id sBUqLo/RsWhFWQEAe85BDQ:P1
+	(envelope-from <noreply@devic-e27e9.firebaseapp.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 29 Aug 2025 18:13:04 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:403:58f0::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id sBUqLo/RsWhFWQEAe85BDQ
+	(envelope-from <noreply@devic-e27e9.firebaseapp.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 29 Aug 2025 18:13:03 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=LIiGF0l3;
+	dmarc=none;
+	spf=pass (aspmx1.migadu.com: domain of noreply@devic-e27e9.firebaseapp.com designates 209.85.221.197 as permitted sender) smtp.mailfrom=noreply@devic-e27e9.firebaseapp.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1756483983;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=2hz/UA2gVNnw8AgqerqmyR6Iqj5cGz3kwrwMdN9PX6w=;
+	b=DKP9FUhyxXrBXe0A1Nv+FmDW5MzQ5jIMjUY9HJkUWx/YQm07pHe5jN5TU4iwRv+K5J8yff
+	DLkMThugwa/y3fhDv4/5dRKBfIQBI6r+vV/8GJ7orj2E5Z/v9JbwbS+n9+Vuhrum9GTpDY
+	RH0WfSFaULjWbB9of7e5WOS+PCtIcTUlfMoltBTeZM/Iqw3N5uO4kuWpiRirK0xLWkGUJE
+	DK5jdwQINIjuxhEbeRYELsDbU7chIaRv5TIm3kei0TQyFx6ZOXh5O3bY79uLSDCp8GkVmb
+	WOb0hcb27w0U0i4EngLY1CFm7Cdb+B/zvBpOkMxDBXK8mt21cIr0ho89jhB/sQ==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=LIiGF0l3;
+	dmarc=none;
+	spf=pass (aspmx1.migadu.com: domain of noreply@devic-e27e9.firebaseapp.com designates 209.85.221.197 as permitted sender) smtp.mailfrom=noreply@devic-e27e9.firebaseapp.com
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1756483983; a=rsa-sha256;
+	cv=none;
+	b=MxMMW5xTdzeM9fuyAVN2mfX6og1LGcD0kIIWAMDUTM6Bbu/E8MGGyChgxFIFvVIx4WhYyk
+	RuL2vXwBLYgZBcPjcfNxZ7b0b2T2+eeSq5r78c0O+B+cX98/xtQ8YIBCq4BagUGOr2z5wj
+	Af/Fmasukg7jGKb+sZyAkz9BXpMzk+v63l3O4GxcKL0tVlERNnBCiBnShyVm1nWphBH3o0
+	pI06y7q7vmg5w+U2OeMa7zERDFNCQtMB+/B9wVGGnM44xyLPMlWqhT7DO7DeqlIdZncvKA
+	TZ6XUTudnuvFzYPaSoMEeilduGukewo7h9268/UOoXHTGkhvuW1H5bzVQrGmgg==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 0A3A481A47
+	for <kontakt@htlwienwest-alumni.at>; Fri, 29 Aug 2025 18:12:52 +0200 (CEST)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-53b17394ddaso899746e0c.1
+        for <kontakt@htlwienwest-alumni.at>; Fri, 29 Aug 2025 09:12:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=firebaseapp.com; s=20230601; t=1756483849; x=1757088649; darn=htlwienwest-alumni.at;
+        h=to:from:subject:date:message-id:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=2hz/UA2gVNnw8AgqerqmyR6Iqj5cGz3kwrwMdN9PX6w=;
+        b=LIiGF0l3wvTEraubqNxr5pFbHmfGefsdBubSGMR0gC19hq+fe2Ft+CgCMNe6tnp12b
+         fxbKHcZ2nf5Hqulh102jl813sPofVut1FvJeADa+ufhFXAhsg4RYYioAfjHRf1z/Lr9k
+         dPU9yamDVWHVM1Bai6hUygkoYqBeU4NlyL+QFJFnLmz5ISr9SecgxeFshDAjR2qymGDe
+         lKn80AWHLpjVtecNVdqyrIjZY0LEh3kRIz1sfC4MA2aWCSYEjqJcyAklq6W2rL+MR5Gh
+         YpG1YaImhSgc0muuoMho/lknx51n0uW0Efd1zHT4ieo8n6Gb/Q3k91x8peHB1I3R4P/G
+         wo6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1756483849; x=1757088649;
+        h=to:from:subject:date:message-id:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=2hz/UA2gVNnw8AgqerqmyR6Iqj5cGz3kwrwMdN9PX6w=;
+        b=Z5A6+1gOPQ63tZUB5pR0iYLp6SBRDjgZ2MkXuQGLZOyzR52gHdZgXN/3Iqrw3Ce4N1
+         uXhiScqCuyoaYbclDl1/Fphn8RQTw9PWzUjIQTBqLqpWIQ9fugX96+SoKTKMei9i3Czw
+         +TnBqT3DBiurqXUVw4kVOiCDTc2Wcpg4ls8AQHJQoCLTf5KG0yjqXCW3KuvOfB0DszG5
+         WEPuoGC4jiipMYg+b/mOCvcMbkHwWgAB2kefQhdHeTV4lhYrqVWnjUPooiKoXzztv02T
+         dTykBGKtXgCy1HM15rtCIhKjEbh/Tl9R9KEA8tvbUcufuab75YNsiCN6WHke5zw70AV+
+         gebA==
+X-Gm-Message-State: AOJu0YyBzWY1VjTYsO4dEEOWRrm3splkTnBhB0mkLL95l0DotkV2RlDU
+	w7p8lAtMQe0kUAvZmP/0Jwj1zqzZH7Zu/RpFqX8jvwf3XoqCMb8LPYizw42o/wKmLgCxztT1WMO
+	kUhjQ+CJNWA==
+X-Google-Smtp-Source: AGHT+IH+oSLWV2q8X2rR+fwZJqsE9Jdefoa9XESmQLzgpDSVrjzBdSlwztqgfSSUNfXblUfPnOU5UcjmHUioPj4=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6122:2208:b0:541:fdc4:2551 with SMTP id
+ 71dfb90a1353d-541fdc436dfmr5367157e0c.3.1756483849676; Fri, 29 Aug 2025
+ 09:10:49 -0700 (PDT)
+Message-ID: <000000000000e9ec8e063d83438c@google.com>
+Date: Fri, 29 Aug 2025 16:10:49 +0000
+Subject: Wichtige Sicherheitsmeldung!
+From: Technischer Support <noreply@devic-e27e9.firebaseapp.com>
+To: kontakt@htlwienwest-alumni.at
+Content-Type: multipart/alternative; boundary="000000000000e9ec81063d834389"
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx11.migadu.com
+X-Migadu-Spam-Score: 1.58
+X-Spam-Score: 1.58
+X-Migadu-Queue-Id: 0A3A481A47
+X-TUID: BNrYaDM2LcaY
+
+--000000000000e9ec81063d834389
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+UGF5UGFsIExvZ28NCg0KDQoNCg0KU2ljaGVyaGVpdHNiZW5hY2hyaWNodGlndW5nDQoNClNlaHIg
+Z2VlaHJ0ZXIgS3VuZGUsDQp3aXIgaGFiZW4gZWluZW4gdW5nZXfDtmhubGljaGVuIEFubWVsZGV2
+ZXJzdWNoIHNvd2llIGVpbmUgS2F1ZmFrdGl2aXTDpHQgaW4gIA0KSWhyZW0gUGF5UGFsLUtvbnRv
+IGZlc3RnZXN0ZWxsdC4gQml0dGUgcHLDvGZlbiBTaWUgZGllIEFuZ2FiZW4gdW50ZW4gdW5kICAN
+CmJlc3TDpHRpZ2VuIFNpZSBkaWUgQWt0aW9uLg0KDQoNCkRhdHVtIDI5LjA4LjIwMjUNCg0KQmV0
+cmFnIDgyMCwwMCBFVVINCg0KSVAtQWRyZXNzZSAxMjAuNDAuMjMuNTANCg0KSMOkbmRsZXIgQWxp
+RXhwcmVzcw0KDQpTdGFuZG9ydCBTaGFuZ2hhaSwgQ2hpbmENCg0KDQoNCkpldHp0IMO8YmVycHLD
+vGZlbg0KDQoNCldlbm4gZGllc2UgQWt0aW9uIG5pY2h0IHZvbiBJaG5lbiBzdGFtbXQsIMOkbmRl
+cm4gU2llIGJpdHRlIHNvZm9ydCBJaHIgIA0KUGFzc3dvcnQgdW5kIMO8YmVycHLDvGZlbiBTaWUg
+SWhyZSBTaWNoZXJoZWl0c29wdGlvbmVuLg0KDQoNCg0KDQrCqSAyMDI1IFBheVBhbCBFdXJvcGUg
+Uy7DoCBybCBldCBDaWUsIFNDQQ0KMjLigJMyNCBCb3VsZXZhcmQgUm95YWwsIEwtMjQ0OSBMdXhl
+bWJvdXJnDQpBYm1lbGRlbg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoN
+Cg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0K
+DQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoN
+Cg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0K
+DQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoN
+Cg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0KDQoNCg0K
+DQoNCg0KDQo=
+--000000000000e9ec81063d834389
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html lang=3D"de" xmlns=3D"http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset=3D"utf-8" />
+	<meta content=3D"width=3Ddevice-width" name=3D"viewport" />
+	<meta content=3D"ie=3Dedge" http-equiv=3D"x-ua-compatible" />
+	<title>Sicherheitsbenachrichtigung</title>
+	<style type=3D"text/css">body, table, td, a { -webkit-text-size-adjust:100=
+%; -ms-text-size-adjust:100%; }
+    table, td { mso-table-lspace:0pt; mso-table-rspace:0pt; }
+    img { -ms-interpolation-mode:bicubic; border:0; outline:none; text-deco=
+ration:none; }
+    table { border-collapse:collapse !important; }
+    body { margin:0 !important; padding:0 !important; width:100% !important=
+; background:#f3f6fb; font-family:Arial, sans-serif; }
+    @media screen and (max-width: 600px) {
+      .container { width:100% !important; }
+      .stack { display:block !important; width:100% !important; }
+      .text-center-sm { text-align:center !important; }
+      .btn { display:block !important; width:100% !important; }
+      .info-row td { display:block !important; width:100% !important; paddi=
+ng-bottom:8px !important; }
+    }
+	</style>
+</head>
+<body>
+<table bgcolor=3D"#f3f6fb" role=3D"presentation" width=3D"100%">
+	<tbody>
+		<tr>
+			<td align=3D"center" style=3D"padding:32px 16px;">
+			<table class=3D"container" role=3D"presentation" style=3D"width:600px; m=
+ax-width:100%;" width=3D"600"><!-- Header -->
+				<tbody>
+					<tr>
+						<td style=3D"padding:24px 0; text-align:center;"><img alt=3D"PayPal L=
+ogo" src=3D"https://www.paypalobjects.com/webstatic/icon/pp258.png" style=
+=3D"display: block; margin: 0px auto; width: 50px; height: 50px;" /></td>
+					</tr>
+					<!-- Card -->
+					<tr>
+						<td>
+						<table role=3D"presentation" style=3D"background:#ffffff; border-radi=
+us:12px; box-shadow:0 4px 16px rgba(0,0,0,0.08);" width=3D"100%">
+							<tbody>
+								<tr>
+									<td style=3D"padding:28px;">
+									<h2 style=3D"margin:0 0 12px; font-size:20px; color:#1a1f36;">Sich=
+erheitsbenachrichtigung</h2>
+
+									<p style=3D"margin:0 0 16px; font-size:14px; color:#374151;">Sehr =
+geehrter Kunde,<br />
+									wir haben einen ungew&ouml;hnlichen Anmeldeversuch sowie eine Kauf=
+aktivit&auml;t in Ihrem PayPal-Konto festgestellt. Bitte pr&uuml;fen Sie di=
+e Angaben unten und best&auml;tigen Sie die Aktion.</p>
+									<!-- Info Table -->
+
+									<table role=3D"presentation" style=3D"margin:12px 0 16px; border:1=
+px solid #e5e7eb; border-radius:8px;" width=3D"100%">
+										<tbody>
+											<tr>
+												<td style=3D"padding:8px; font-weight:bold; color:#111827;">Dat=
+um</td>
+												<td style=3D"padding:8px; color:#374151;">29.08.2025</td>
+											</tr>
+											<tr style=3D"background:#f9fafb;">
+												<td style=3D"padding:8px; font-weight:bold; color:#111827;">Bet=
+rag</td>
+												<td style=3D"padding:8px; color:#374151;">820,00 EUR</td>
+											</tr>
+											<tr>
+												<td style=3D"padding:8px; font-weight:bold; color:#111827;">IP-=
+Adresse</td>
+												<td style=3D"padding:8px; color:#374151;">120.40.23.50</td>
+											</tr>
+											<tr style=3D"background:#f9fafb;">
+												<td style=3D"padding:8px; font-weight:bold; color:#111827;">H&a=
+uml;ndler</td>
+												<td style=3D"padding:8px; color:#374151;">AliExpress</td>
+											</tr>
+											<tr>
+												<td style=3D"padding:8px; font-weight:bold; color:#111827;">Sta=
+ndort</td>
+												<td style=3D"padding:8px; color:#374151;">Shanghai, China</td>
+											</tr>
+										</tbody>
+									</table>
+									<!-- Button -->
+
+									<table align=3D"center" role=3D"presentation" style=3D"margin:16px=
+ 0;">
+										<tbody>
+											<tr>
+												<td bgcolor=3D"#0070ba" style=3D"border-radius:8px;"><a href=3D=
+"https://rebrand.ly/gaz9xtz" style=3D"display:inline-block; padding:12px 20=
+px; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none; =
+border-radius:8px;" target=3D"_blank">Jetzt &uuml;berpr&uuml;fen </a></td>
+											</tr>
+										</tbody>
+									</table>
+
+									<p style=3D"margin:0; font-size:12px; color:#6b7280;">Wenn diese A=
+ktion nicht von Ihnen stammt, &auml;ndern Sie bitte sofort Ihr Passwort und=
+ &uuml;berpr&uuml;fen Sie Ihre Sicherheitsoptionen.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+					<!-- Footer -->
+					<tr>
+						<td style=3D"padding:16px; font-size:11px; color:#6b7280; text-align:=
+center;">&copy; 2025 PayPal Europe S.&agrave; r.l. et Cie, S.C.A.<br />
+						22&ndash;24 Boulevard Royal, L-2449 Luxembourg<br />
+						<a href=3D"#" style=3D"color:#6b7280; text-decoration:underline;">Abm=
+elden</a></td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</body>
+</html>
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br=
+><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><b=
+r><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><=
+br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>=
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br=
+><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><b=
+r><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><=
+br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>=
+<br><br><br><br><br><br><br><br><br><br><br><br><br>
+<p><a href=3D"https://devic-e27e9.firebaseapp.com/__/auth/action?mode=3Dres=
+etPassword&amp;oobCode=3Dw36BA9aSiD456DkxVnQ47jj5Bwntjo1AAEPRHgTr2d8AAAGY9p=
+iMxg&amp;apiKey=3DAIzaSyC2FRvY7Gs8Nxw1suOnS92wBzGLh2ruj4M&amp;lang=3Den"></=
+a></p>
+</body>
+</html>
+
+
+
+--000000000000e9ec81063d834389--

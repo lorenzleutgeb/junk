@@ -1,0 +1,85 @@
+Return-Path: <partnership@nexatask.website>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id sDVsME3RBWsdDQEAvAYmHA
+	(envelope-from <partnership@nexatask.website>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Tue, 24 Nov 2026 19:02:53 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from mail.businesscontrolinfo.website (95.111.240.226)
+	by mizu0.migadu.com with ESMTPS id b1966fae0d577aa5;
+	Tue, 24 Nov 2026 18:02:53 +0000
+X-Mizu-Trace-ID: b1966fae0d577aa5
+X-Migadu-Queue-Id: b1966fae0d577aa5
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1795543373; a=rsa-sha256;
+	cv=none;
+	b=j7nUSxj1aFYPhWrJOfBv+NiLd69xpczEcNf5pqSKjH4LqPYr55I72UcOcXfRn7fB1wpIxH
+	wbLL8uHEEDo6I8fydHtoNsZA5H1Gc03oQKHIiJt4uYiEvT6wmYIjja1KChL7C5Xf8vc11v
+	Ey1VRj8RGr4ruD8ypx7M8rAufaIJFW2AxxRMQHyoc6/iW6jFDtWvCRJcBsldMwQV60E1qO
+	+tlS0zAyHNyfWHAjVFMTKaM2otpMtuyxgtfhXgaEuU6nj8oOYJ7zRYaRfOS736AYmhYuMW
+	0zlO58touRC+n4W9akoVX/nMVei9Y/ih9lDvtM5mkm6DwDLPUaP6cn+2JZ5eFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1795543373;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=4CXzjj1xouccxzE95pc0sU+d9qaiOIDpE4gYt63/h2o=;
+	b=cRH+PUXQyMI5z/KpYtEZpFe2LWjC4Kv+UMUuJcn3ECbQi4wniktyPhK9sYPvk9TC8P8XGW
+	iRGdwMZFWb48OnONKqIJj5v13aBddtMSd0ZN8wt6Mdnf6NuNQyhcxezcZpHpF/2Vy11gxY
+	ScP5Y54XC6j3aet5IEb9zS5o8Az9NDYhSu6rVogV9YWVN+46Ex7bEAerbhNaGH/mul3ko2
+	RvKwEKoaxYBQArH7dO+uVt6kQfdd0dwyGe3Lz//JZ7bEdfbLoZ6/6TgcgyV6N4wY3LJIlF
+	Ss/ITgHIu3ObHOcebyD4XwP7/krV7//z2E4T+QEXR/u+sPsJKdoCz7/YxncG1A==
+X-Spam-Score: 2.93
+X-Migadu-Country: DE
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=nexatask.website header.s=mail header.b=KLX4c3ad;
+	spf=pass (mx13.migadu.com: domain of partnership@nexatask.website designates 95.111.240.226 as permitted sender) smtp.mailfrom=partnership@nexatask.website;
+	dmarc=pass (policy=none) header.from=nexatask.website
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx13.migadu.com
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=nexatask.website header.s=mail header.b=KLX4c3ad;
+	spf=pass (mx13.migadu.com: domain of partnership@nexatask.website designates 95.111.240.226 as permitted sender) smtp.mailfrom=partnership@nexatask.website;
+	dmarc=pass (policy=none) header.from=nexatask.website
+X-Migadu-Spam-Score: 2.93
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=nexatask.website; s=mail; h=Content-Type:MIME-Version:Date:
+	Content-Transfer-Encoding:Message-ID:Subject:Reply-To:To:From:Sender:Cc:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=4CXzjj1xouccxzE95pc0sU+d9qaiOIDpE4gYt63/h2o=; b=KLX4c3ad2ch2uKou4DZAqz99In
+	KXUK3i8XzOj1T4dL4sxQaSGrv3TqINlLAW5VAVHDwGLspEx/5zp4RLL8AZR2WhuYNbMOdZgD2ZrDD
+	FUOM36QAhB0LyA88AvDj+CFJnYAzNSsS9OJmufznf8ijCCt+X90HTv6Sep1gb5giBDrTV8qvrYGT2
+	vroKpA0Wq47qix2Pnp3oqdYrePAX+pzgRxuYAH3fbR1w2PbAgDpTJiGs91MjPbrJYZONjmzBwYd1e
+	5N7jjpyn3uuLzdAzZLR44IfP5wWzsgR2/lMLmPXX7VVoQMXs6JAOqeY34X+E84ckP3QrzIIX0RCr0
+	xglS4Eng==;
+Received: from Debian-exim by mail.businesscontrolinfo.website with coldmail-https (Exim 4.97)
+	(envelope-from <partnership@nexatask.website>)
+	id 1xVuq3-00000001wAS-0ol8
+	for kontakt@htlwienwest-alumni.at;
+	Tue, 24 Nov 2026 19:01:55 +0100
+From: Izaan <partnership@nexatask.website>
+To: kontakt@htlwienwest-alumni.at
+Reply-To: partnership@nexatask.website
+Subject: Your online marketing
+Message-ID: <cmq.32617502.13845@nexatask.website>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 24 Nov 2026 18:01:54 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+X-TUID: pbS51lj6vQpM
+
+Hi Team,
+
+We specialize in Google Ads, Facebook and Instagram ads, and SEO =
+for businesses. I was wondering if being visible when potential customers =
+search is important for htlwienwest.at at the moment. If it is, would you =
+be up for a short call?
+
+
+Best regards,
+Izaan

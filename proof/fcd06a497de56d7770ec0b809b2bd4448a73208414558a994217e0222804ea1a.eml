@@ -1,0 +1,194 @@
+Return-Path: <evan@rankmama.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([2001:41d0:303:d163::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id aIPSMj2462lHwgAAePqFYg
+	(envelope-from <evan@rankmama.com>)
+	for <lorenz.leutgeb@falsum.org>; Fri, 24 Apr 2026 20:36:45 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=rankmama-com.20251104.gappssmtp.com header.s=20251104 header.b=WBhxYpZH;
+	spf=pass (aspmx1.migadu.com: domain of evan@rankmama.com designates 2607:f8b0:4864:20::543 as permitted sender) smtp.mailfrom=evan@rankmama.com;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1777055805; a=rsa-sha256; cv=none;
+	b=wANHlWFs907ZgC6EjdrQiqnPL3R25Z2CdBFpH1Vxz/ku4lsEnGMGTRnTVqdlQuRBel/AwA
+	HcM4i0WNiOGR5IWMYIJY1cw0IQIUnZHPfyWOm+qnBE/qNlhv6YMLVkwyOhJ8nirIiTI2EH
+	maMuyARv31/drBAQOonHUB7KuVNSqdM=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=rankmama-com.20251104.gappssmtp.com header.s=20251104 header.b=WBhxYpZH;
+	spf=pass (aspmx1.migadu.com: domain of evan@rankmama.com designates 2607:f8b0:4864:20::543 as permitted sender) smtp.mailfrom=evan@rankmama.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1777055805;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=491zSooRVv51SsSO0qsA3Vg+ti42NMk4vy2Tbl14QEs=;
+	b=ErRWRv5c/h2X2v4kNCzBiTx+WFqnvCTpZ6RMKfzAt4N5qq51iiYCWD8S0cQSZtvCZ41502
+	PT/DJXQF7oVYxzHnmw7MxINvkfANbErsUB+cjZPwkrLNweVj+8/+SBqbwSakYIm8hwjiuN
+	FvuTB2HKty3vrj4ew8n5nuiFHiaU7Qc=
+Received: from mail-pg1-x543.google.com (mail-pg1-x543.google.com [IPv6:2607:f8b0:4864:20::543])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 23BC1B32EE
+	for <lorenz.leutgeb@falsum.org>; Fri, 24 Apr 2026 18:36:33 +0000 (UTC)
+Received: by mail-pg1-x543.google.com with SMTP id 41be03b00d2f7-c79662bbd2eso5589175a12.3
+        for <lorenz.leutgeb@falsum.org>; Fri, 24 Apr 2026 11:36:33 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rankmama-com.20251104.gappssmtp.com; s=20251104; t=1777055785; x=1777660585; darn=falsum.org;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=491zSooRVv51SsSO0qsA3Vg+ti42NMk4vy2Tbl14QEs=;
+        b=WBhxYpZHtXrXZSr7z3tprTBxXE6WeYVx1cTTkX50Dm7IbbRjkNEcsrc/7gFjMCGZJq
+         yLssB0FmR66UglKeAmeGPf0QMbSja7yFcNbS/dX2QSZun/0lc3VVlp97B478WPLNycXL
+         Ca14e6dkCKekit/jd9pinHHCH/YqC7NpQu4GLOTP2QXRpOv/uXEwozN1RH+O3JFJhDTQ
+         nypttpZLr5rpOhfw1bDnepnHcRDMa4AP7qfiqL8V+uL26ogCpozMLSXBLq1+PzYggC0r
+         H7e1ww1M/+ndM8IDsVzadfxPtURyeMDqtVyVzGyw5VniTM5dcut/Hqh0sahN+NnwXPVi
+         uxHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1777055785; x=1777660585;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=491zSooRVv51SsSO0qsA3Vg+ti42NMk4vy2Tbl14QEs=;
+        b=qab68hZbpAK3JGgNcaZf1kQg4G/xa7cmE0pQprgnFsOd/bQ4PCWuAVgLx5amW9LkRJ
+         rfSwo+mV/G7dntvoGVPJGRa1sbQdcOOLFoeGcycjtJQ/YpXxRosXAw7SeR9g08+rnc9a
+         BgJZhDz9JwDE69MEZdIndBje/RRT1kUoDv5Gc9BdmD3moucLAys+42Wo77VOz+4G1MTr
+         HDweVHLIwS+r2EUNlPMK3XMw7KUx+JMWsKjd4lajf0R/2/K/7EWDmbpQqQVyAd4heuHz
+         3GilQmaQRF6SDueLLhaBsWuDNfCEWum1XlY2lAVIKZCYMXDAo562Tpp7fpyW0rOrx7FP
+         kF3g==
+X-Gm-Message-State: AOJu0Yx1MRg0/4TPwi+MJ2h4KhL7sm6HVnf9ci0Ph5a7FK5eWiUds48Z
+	Klbuux2ot3HnItcKrDKRBFq4GuXyZ8cqeE73krAQlbDAk2NgjadP/qL3YG6jtLIWyes7S1oUP05
+	wfUxACUA=
+X-Gm-Gg: AeBDievzCVhxLQUqtILWyxziQYh5Uuxn5kIm7gg0zbdNOG2uEd3mLI41nFaMMMZoC4l
+	LL4oqMxz6pEw0Ff5CwqS4C88YtdWnZVMrVUSb3KJSU8Bkzs/FcTkCYAyWMGk0+1EQ78CWEv0nd5
+	7352g4RyI5kyvDCSyNRXx0TzuNx0rAgf/jnZoDvmrH65rRyQQ4fpVbPU67PxWoBI/MTkOu7EyM3
+	8gYLLSQA5442cXRINCNwuheaKwo5eecM+FGUgrvvlJhEAwO6uJNN5dYmgbRKZGJpQrvMx4dqlr2
+	/0Y07CVICCip8lLVHvLppx+xK8r6Gk/U5lL9Xx7gXefhpQoZeOZMKVDZtepAb04+5SVFTXxzbr6
+	EzgC9PNX06a7DahDcOisc2Jl5tvKS/O6jBgB9cJ8Q8HwQS5+Pj9i94U7f4+Wk4oVNLWCJxsR2P+
+	tVP8dXjV/eAqIAC3UE2bE/MAmCRCQXaMibMDFSb2OheecB
+X-Received: by 2002:a17:903:35c6:b0:2b2:4029:d781 with SMTP id d9443c01a7336-2b5f9f1a959mr312577935ad.20.1777055785340;
+        Fri, 24 Apr 2026 11:36:25 -0700 (PDT)
+Received: from DESKTOP4LLU5D4 ([2409:40e3:30a7:6dac:3d4b:8238:b6aa:42f9])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2b60003ffd7sm215003705ad.80.2026.04.24.11.36.23
+        for <lorenz.leutgeb@falsum.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 24 Apr 2026 11:36:24 -0700 (PDT)
+From: "Evan" <evan@rankmama.com>
+To: <lorenz.leutgeb@falsum.org>
+Subject: App?
+Date: Fri, 24 Apr 2026 23:52:32 +0530
+Message-ID: <7ab201dcd419$410a57a0$c31f06e0$@rankmama.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_7AB3_01DCD447.5AC293A0"
+X-Mailer: Microsoft Outlook 14.0
+Thread-Index: AdzT2shreuHHHmN8RkuLi5pedDk14w==
+Content-Language: en-gb
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 5.04
+X-Spam-Score: 5.04
+X-Migadu-Queue-Id: 23BC1B32EE
+X-TUID: 9MPkh/LOWqeL
+
+This is a multipart message in MIME format.
+
+------=_NextPart_000_7AB3_01DCD447.5AC293A0
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Hi,
+ 
+Sorry for disturbing you,
+ 
+Do you want to develop a mobile app for your business?
+ 
+If you are interested, I can send you our Packages with the best offer.
+ 
+Regards,
+Evan,
+
+
+------=_NextPart_000_7AB3_01DCD447.5AC293A0
+Content-Type: text/html;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><META =
+HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Dus-ascii"><meta name=3DGenerator content=3D"Microsoft Word 14 =
+(filtered medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+p.v1msonormal1, li.v1msonormal1, div.v1msonormal1
+	{mso-style-name:v1msonormal1;
+	margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DEN-GB><div =
+class=3DWordSection1><p class=3Dv1msonormal1 =
+style=3D'margin-bottom:0cm;margin-bottom:.0001pt;line-height:normal'><spa=
+n =
+style=3D'font-family:"Cambria","serif";color:#222222;background:white'>Hi=
+,</span><span =
+style=3D'font-family:"Cambria","serif";color:#222222'><br><span =
+style=3D'background:white'>&nbsp;</span><br><span =
+style=3D'background:white'>Sorry for disturbing you,</span><br><span =
+style=3D'background:white'>&nbsp;</span><br><span =
+style=3D'background:white'>Do you want to develop a mobile app for your =
+business?</span><br><span =
+style=3D'background:white'>&nbsp;</span><br><span =
+style=3D'background:white'>If you are interested, I can send you our =
+Packages with the best offer.</span><br><span =
+style=3D'background:white'>&nbsp;</span><br><span =
+style=3D'background:white'>Regards,</span><br><span =
+style=3D'background:white'>Evan,</span></span></p></div></body></html>
+------=_NextPart_000_7AB3_01DCD447.5AC293A0--
+

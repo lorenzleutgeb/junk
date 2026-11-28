@@ -1,0 +1,169 @@
+Return-Path: <gabriel.garcia@acad-publisher.net>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id KLk4MYfg6Gd8PgEA62LTzQ:P1
+	(envelope-from <gabriel.garcia@acad-publisher.net>)
+	for <lorenz@leutgeb.xyz>; Sun, 30 Mar 2025 06:11:19 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id KLk4MYfg6Gd8PgEA62LTzQ
+	(envelope-from <gabriel.garcia@acad-publisher.net>)
+	for <lorenz@leutgeb.xyz>; Sun, 30 Mar 2025 08:11:19 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=acad-publisher-net.20230601.gappssmtp.com header.s=20230601 header.b=AVwULeA9;
+	spf=pass (aspmx1.migadu.com: domain of gabriel.garcia@acad-publisher.net designates 2607:f8b0:4864:20::62c as permitted sender) smtp.mailfrom=gabriel.garcia@acad-publisher.net;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1743315079; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=6m91yPEWiE3tdzrKcGgAH+xZznA4na8F/5opPmmXc1I=;
+	b=DhcPdMGUovW2jBX6dI2OYkqQT4Bnhb2S+44PVRVv45jRi2lXSTQgJXm4QeaUwGcuyTIn8L
+	VPXyX5q7cYjQZPqlPM/sraYwXRomqLDWd3kGYYDVFD1ecAQHCBiZcFRVjgopX3sssutd22
+	8WpP3dGa8h98TReWWGNBcRm88lsX0Ak=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=acad-publisher-net.20230601.gappssmtp.com header.s=20230601 header.b=AVwULeA9;
+	spf=pass (aspmx1.migadu.com: domain of gabriel.garcia@acad-publisher.net designates 2607:f8b0:4864:20::62c as permitted sender) smtp.mailfrom=gabriel.garcia@acad-publisher.net;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1743315079; a=rsa-sha256; cv=none;
+	b=cuav6RRaAfAlahMcyLPKYGBVw/hDNau24Sx/U6HodX0hjkgjDHmocCZtpm34KIP8LSiX0E
+	fhFLpbAqMb9mvG+MnDlzDzzYeVuFA5W0/2/gjZ+NHEFqQuZ/jh6pEBkXcAF3VvzgvfAvaj
+	whDWQ7+bGX3lv4rRG9Tz5O3OlLzQM/c=
+Received: from mail-pl1-x62c.google.com (mail-pl1-x62c.google.com [IPv6:2607:f8b0:4864:20::62c])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id AF456809E8
+	for <lorenz@leutgeb.xyz>; Sun, 30 Mar 2025 08:11:07 +0200 (CEST)
+Received: by mail-pl1-x62c.google.com with SMTP id d9443c01a7336-2264aefc45dso92299725ad.0
+        for <lorenz@leutgeb.xyz>; Sat, 29 Mar 2025 23:11:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=acad-publisher-net.20230601.gappssmtp.com; s=20230601; t=1743315066; x=1743919866; darn=leutgeb.xyz;
+        h=message-id:date:reply-to:mime-version:to:subject:from:from:to:cc
+         :subject:date:message-id:reply-to;
+        bh=6m91yPEWiE3tdzrKcGgAH+xZznA4na8F/5opPmmXc1I=;
+        b=AVwULeA94MRhaIjcH+5jzE2woeCYonZ6JMM2fpULte8lrkEqdXfXN1UoXc9mtxm1l9
+         /azw2LITdzaxzphWuRhHNNUh3ITlVR4gvQ8R1NTDZxAANQmsiHPtVT+CZPKkGGTCCYob
+         eesaXd8r7g/cX41QJjdURqYd41EwRh70sJkzNid5pMdnc5yd/1L1h43cz1TjqNTDf3Ra
+         XWjXMrmud+PvT4gzgkICwCzEn6qiREv7bbnBOhGb54stVKY31U2R9EXr6MKaGXRb0qci
+         brVIFrbDcsRnUF70Nr0vZx850a0CmWgsZO9pb16ztKs8PfOCiE0h9jWi5T16SWtnvYkk
+         NXCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1743315066; x=1743919866;
+        h=message-id:date:reply-to:mime-version:to:subject:from
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=6m91yPEWiE3tdzrKcGgAH+xZznA4na8F/5opPmmXc1I=;
+        b=JouUbJyi9G1F3D2HPqZJ1y4pJJPZYMZx2AF8Y2j9r99ChhRKTqyMckwWs8YD3AVwVJ
+         ugRngN8xNvZsV+cAk5cRuXgP9iywTvYpCZ8Yd2hJoWfPxmJ1Omth5Zf8dBQHGe2fqs2Z
+         J7d6DX6cCFFfDxFGxI4MPqYqv4bND50mnr7IxP9GRSIFxvqXGTdxXuQMSwJAT0fEGUEH
+         JCC6nNSfkTSwIbfjIXjXGFI++sEnQZ1LebIews2m8HGLUXSuItF0Imp2ZpHl/fgOCFqd
+         r5csOm5FRSL+g86xHzBqnKdu3b1ty3NZWJJ/G6moESbCA3298JeFBdBHcPU74pO/ts5j
+         qIKg==
+X-Gm-Message-State: AOJu0YzcvbviOvUakHDJEtTHL7mqCAgUosQMeUJaBTd1Xoa0UdzYt1+T
+	Cav3LrNsMl3kbki86Uo29Wfi7MwtXR4b13od77Cd0KecKYIm/zPtGGpHZHRyPS6AeEtw29cnQ6i
+	B
+X-Gm-Gg: ASbGncv3CWb+RC2dRvSIJHyf4IJkJJQgyPdGF41sw/OZWzEKUOhZKNiHGpeilQbdptd
+	JI6dpu0952N0rO87YqlYgTc1B++56LrlHHazlXUQIHBXgjZBW1Hpd3rJbRdSSmBIUY3GL4/CZhA
+	XDCCm1g3VgbkVE8i3dhUnwBeLwJA/znosAfdPF/QApJiMphJ0PuiFhKwrTjEYlSKJUMwPnbrffk
+	qYFyMwsP6n5rdLtU9MbWq2oMkuBN91SF0i/CoMDmweJMX8YTEkkLYkqed4jvY7DTxrTiiYFzKBw
+	oy1jVIoBa3utwPY+keJQm7qnda9xODL8THBFJ7s4XMWRXlQrPXeKFqSZE+G5vKurmjPs/z+HjO9
+	kZimYCJRdJIUg
+X-Google-Smtp-Source: AGHT+IGHUxCxMnFRyhjlX9Q/8IizD/339nk7d/yaNjkXxn8QxsV5XxVImXXt8/AWsfvtVxVjzsFdZQ==
+X-Received: by 2002:a05:6a00:14c1:b0:736:520a:58f9 with SMTP id d2e1a72fcca58-73980462e7dmr5483392b3a.17.1743315065540;
+        Sat, 29 Mar 2025 23:11:05 -0700 (PDT)
+Received: from gabriel.Garcia ([47.251.41.78])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-73970deebd4sm4765394b3a.16.2025.03.29.23.11.04
+        for <lorenz@leutgeb.xyz>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 29 Mar 2025 23:11:05 -0700 (PDT)
+From: Gabriel Garcia <gabriel.garcia@acad-publisher.net>
+X-Google-Original-From: "Gabriel Garcia" <gabriel.Garcia@acad-publisher.net>
+Subject: [ESCI Indexed][ADECP] Call for Papers --- Advances in Differential
+ Equations and Control Processes (ISSN:3048-734X)
+To: lorenz@leutgeb.xyz
+Content-Type: multipart/alternative; charset=UTF-8; boundary="EQrCcsNHm7hbC42N9o1ox9QuPJ1iHZB4=_"
+MIME-Version: 1.0
+Reply-To: "Gabriel Garcia" <goossens.chee@sin-chn.net>
+Date: Sun, 30 Mar 2025 14:11:05 +0800
+Message-Id: <20250330141104901.149035@acad-publisher.net>
+X-Mailer: Foxmail 7.2.21.453[cn]
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx12.migadu.com
+X-Migadu-Spam-Score: 0.60
+X-Spam-Score: 0.60
+X-Migadu-Queue-Id: AF456809E8
+X-TUID: XiLh7gRFAdGB
+
+This is a multi-part message in MIME format
+
+--EQrCcsNHm7hbC42N9o1ox9QuPJ1iHZB4=_
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: Base64
+Content-Disposition: inline
+
+RGVhciBQcm9mLkxvcmVueiBMZXV0Z2ViLA0KDQpIb3BlIHRoaXMgZW1haWwgZmluZHMgeW91IHdl
+bGwuDQoNCk9uIGJlaGFsZiBvZiB0aGUgam91cm5hbCAiQWR2YW5jZXMgaW4gRGlmZmVyZW50aWFs
+IEVxdWF0aW9ucyBhbmQgQ29udHJvbCBQcm9jZXNzZXMiLCBJIGFtIHdyaXRpbmcgdG8gaW52aXRl
+IHlvdSB0byBzdWJtaXQgeW91ciBsYXRlc3QgcmVzZWFyY2ggdG8gb3VyIGpvdXJuYWwuDQoNClRo
+ZSBBZHZhbmNlcyBpbiBEaWZmZXJlbnRpYWwgRXF1YXRpb25zIGFuZCBDb250cm9sIFByb2Nlc3Nl
+cyBpcyBhbiBlc3RlZW1lZCBpbnRlcm5hdGlvbmFsIGpvdXJuYWwgaW5kZXhlZCBpbiB0aGUgRW1l
+cmdpbmcgU291cmNlcyBDaXRhdGlvbiBJbmRleCAoRVNDSSkuIEl0IHB1Ymxpc2hlcyBvcmlnaW5h
+bCByZXNlYXJjaCBhcnRpY2xlcyByZWxhdGVkIHRvIHJlY2VudCBkZXZlbG9wbWVudHMgaW4gYm90
+aCB0aGVvcnkgYW5kIGFwcGxpY2F0aW9ucyBvZiBvcmRpbmFyeSBhbmQgcGFydGlhbCBkaWZmZXJl
+bnRpYWwgZXF1YXRpb25zLCBpbnRlZ3JhbCBlcXVhdGlvbnMsIGFuZCBjb250cm9sIHRoZW9yeS4N
+Cg0KQURFQ1AgZW5jb3VyYWdlcyBzdWJtaXNzaW9ucyByZWxhdGVkIHRvIHByb2Nlc3Mvc3lzdGVt
+IHJlc2VhcmNoIGluIGZpZWxkcyBzdWNoIGFzOg0KMS5FbmdpbmVlcmluZyBkaXNjaXBsaW5lcw0K
+Mi5CaW9sb2d5DQozLk1hdGVyaWFscyBzY2llbmNlDQo0LkVuZXJneQ0KNS5FbnZpcm9ubWVudGFs
+IHNjaWVuY2UNCjYuUGhhcm1hY2V1dGljYWxzDQo3Lk1hbnVmYWN0dXJpbmcNCjguQXV0b21hdGlv
+biBjb250cm9sDQo5LkNhdGFseXNpcw0KDQoNCklmIHlvdSBhcmUgaW50ZXJlc3RlZCBpbiBzdWJt
+aXR0aW5nIHlvdXIgdmFsdWFibGUgbWFudXNjcmlwdCwgcGxlYXNlIGxldCBtZSBrbm93IGF0IHlv
+dXIgZWFybGllc3QgY29udmVuaWVuY2UuIFdlIGFyZSBlYWdlciB0byBoZWFyIGZyb20geW91IGFu
+ZCBleHBsb3JlIHRoZSBwb3NzaWJpbGl0eSBvZiBjb2xsYWJvcmF0aW5nIHRvIHNoYXJlIHlvdXIg
+dmFsdWFibGUgcmVzZWFyY2ggd2l0aCBvdXIgcmVhZGVyc2hpcC4NCg0KSWYgeW91IG5lZWQgZnVy
+dGhlciBkZXRhaWxzIG9yIHdpc2ggdG8gZGlzY3VzcyBhbnl0aGluZywgcGxlYXNlIGRvbid0IGhl
+c2l0YXRlIHRvIHJlYWNoIG91dC4gSSdtIGVhZ2VybHkgYXdhaXRpbmcgeW91ciBtZXNzYWdlLg0K
+DQpCZXN0IHJlZ2FyZHMsDQpDb21taXNzaW9uaW5nIEVkaXRvcg0KQWR2YW5jZXMgaW4gRGlmZmVy
+ZW50aWFsIEVxdWF0aW9ucyBhbmQgQ29udHJvbCBQcm9jZXNzZXMNCg==
+
+--EQrCcsNHm7hbC42N9o1ox9QuPJ1iHZB4=_
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: Base64
+Content-Disposition: inline
+
+PGh0bWw+PGhlYWQ+PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1UeXBlIiBjb250ZW50PSJ0ZXh0
+L2h0bWw7Y2hhcnNldD1VVEYtOCI+PHRpdGxlPjwvdGl0bGU+PG1ldGEgbmFtZT0iR0VORVJBVE9S
+IiBjb250ZW50PSJNU0hUTUwgMTEuMDAuMTA1NzAuMTAwMSI+PC9oZWFkPjxib2R5PjxwPkRlYXIg
+UHJvZi5Mb3JlbnogTGV1dGdlYiw8L3A+PHA+SG9wZSB0aGlzIGVtYWlsIGZpbmRzIHlvdSB3ZWxs
+LjwvcD48cD5PbiBiZWhhbGYgb2YgdGhlIGpvdXJuYWwgIkFkdmFuY2VzIGluIERpZmZlcmVudGlh
+bCBFcXVhdGlvbnMgYW5kIENvbnRyb2wgUHJvY2Vzc2VzIiwgSSBhbSB3cml0aW5nIHRvIGludml0
+ZSB5b3UgdG8gc3VibWl0IHlvdXIgbGF0ZXN0IHJlc2VhcmNoIHRvIG91ciBqb3VybmFsLjwvcD48
+cD5UaGUmbmJzcDtBZHZhbmNlcyBpbiBEaWZmZXJlbnRpYWwgRXF1YXRpb25zIGFuZCBDb250cm9s
+IFByb2Nlc3NlcyZuYnNwO2lzIGFuIGVzdGVlbWVkIGludGVybmF0aW9uYWwgam91cm5hbCBpbmRl
+eGVkIGluIHRoZSZuYnNwO0VtZXJnaW5nIFNvdXJjZXMgQ2l0YXRpb24gSW5kZXggKEVTQ0kpLiBJ
+dCBwdWJsaXNoZXMgb3JpZ2luYWwgcmVzZWFyY2ggYXJ0aWNsZXMgcmVsYXRlZCB0byByZWNlbnQg
+ZGV2ZWxvcG1lbnRzIGluIGJvdGggdGhlb3J5IGFuZCBhcHBsaWNhdGlvbnMgb2Ygb3JkaW5hcnkg
+YW5kIHBhcnRpYWwgZGlmZmVyZW50aWFsIGVxdWF0aW9ucywgaW50ZWdyYWwgZXF1YXRpb25zLCBh
+bmQgY29udHJvbCB0aGVvcnkuPC9wPjxwPkFERUNQIGVuY291cmFnZXMgc3VibWlzc2lvbnMgcmVs
+YXRlZCB0byBwcm9jZXNzL3N5c3RlbSByZXNlYXJjaCBpbiBmaWVsZHMgc3VjaCBhczo8YnI+MS5F
+bmdpbmVlcmluZyBkaXNjaXBsaW5lczxicj4yLkJpb2xvZ3k8YnI+My5NYXRlcmlhbHMgc2NpZW5j
+ZTxicj40LkVuZXJneTxicj41LkVudmlyb25tZW50YWwgc2NpZW5jZTxicj42LlBoYXJtYWNldXRp
+Y2Fsczxicj43Lk1hbnVmYWN0dXJpbmc8YnI+OC5BdXRvbWF0aW9uIGNvbnRyb2w8YnI+OS5DYXRh
+bHlzaXM8YnI+PC9wPjxwPklmIHlvdSBhcmUgaW50ZXJlc3RlZCBpbiBzdWJtaXR0aW5nIHlvdXIg
+dmFsdWFibGUgbWFudXNjcmlwdCwgcGxlYXNlIGxldCBtZSBrbm93IGF0IHlvdXIgZWFybGllc3Qg
+Y29udmVuaWVuY2UuIFdlIGFyZSBlYWdlciB0byBoZWFyIGZyb20geW91IGFuZCBleHBsb3JlIHRo
+ZSBwb3NzaWJpbGl0eSBvZiBjb2xsYWJvcmF0aW5nIHRvIHNoYXJlIHlvdXIgdmFsdWFibGUgcmVz
+ZWFyY2ggd2l0aCBvdXIgcmVhZGVyc2hpcC48L3A+PHA+SWYgeW91IG5lZWQgZnVydGhlciBkZXRh
+aWxzIG9yIHdpc2ggdG8gZGlzY3VzcyBhbnl0aGluZywgcGxlYXNlIGRvbid0IGhlc2l0YXRlIHRv
+IHJlYWNoIG91dC4gSSdtIGVhZ2VybHkgYXdhaXRpbmcgeW91ciBtZXNzYWdlLjwvcD48cD5CZXN0
+IHJlZ2FyZHMsPGJyPkNvbW1pc3Npb25pbmcgRWRpdG9yPGJyPkFkdmFuY2VzIGluIERpZmZlcmVu
+dGlhbCBFcXVhdGlvbnMgYW5kIENvbnRyb2wgUHJvY2Vzc2VzPC9wPg0KDQo8L2JvZHk+PC9odG1s
+Pg0K
+
+--EQrCcsNHm7hbC42N9o1ox9QuPJ1iHZB4=_--
+

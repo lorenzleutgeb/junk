@@ -1,0 +1,91 @@
+Return-Path: <bounces-492067762-3115390875@mail.gptcenter.at>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id 4Lz4LS4wf2oH8QAAePqFYg
+	(envelope-from <bounces-492067762-3115390875@mail.gptcenter.at>)
+	for <lorenz@leutgeb.xyz>; Fri, 14 Aug 2026 17:11:42 +0200
+X-Envelope-To: info@leutgeb.wien
+Received: from kf.d.sender-sib.com (77.32.148.110)
+	by mizu0.migadu.com with ESMTPS id 5efc0b7d6d54643d;
+	Fri, 14 Aug 2026 15:11:42 +0000
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.wien;
+	s=key1; t=1786720302; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=Pctdh/B1QofY2owq3sl1Msqp5x44TLd91DcWyR0Q8bQ=;
+	b=RIvUlp8QneHdofkqDlkpxT9+BgrhO14KKuyD28LQBcniKzD7iCpJhsVyw7lD9VwkWAPG4R
+	03VMt53XE3njY4NrQBZ2NjQnUgXNU4kGLxsep28LW4c1evdKLoaYGFmEZcwYzMxEttNBWx
+	HHwkFg5YzTHUEY5zHiJdpJHj/71BamUfYkKgE+QWpCSoxXk1csTIHmoDvOiCO5X9rl/rak
+	3zUB2pSR+H7IcqAuBy8X7Kv1qT2DPuz0UcQbpEzN3uT/CVb3hUh+R9pEPBC9WNXzCqeRqo
+	9/Qtlinw9xqfpEJzaSiuYa/ov7eKzc004Wv+oAOd0GfDL5wwNovujqzAg985xQ==
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=gptcenter.at header.s=brevo2 header.b=YTnxlG4k;
+	spf=pass (mx13.migadu.com: domain of bounces-492067762-3115390875@mail.gptcenter.at designates 77.32.148.110 as permitted sender) smtp.mailfrom=bounces-492067762-3115390875@mail.gptcenter.at;
+	dmarc=pass (policy=none) header.from=gptcenter.at
+X-Migadu-Flow: FLOW_IN
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=gptcenter.at header.s=brevo2 header.b=YTnxlG4k;
+	spf=pass (mx13.migadu.com: domain of bounces-492067762-3115390875@mail.gptcenter.at designates 77.32.148.110 as permitted sender) smtp.mailfrom=bounces-492067762-3115390875@mail.gptcenter.at;
+	dmarc=pass (policy=none) header.from=gptcenter.at
+X-Migadu-Queue-Id: 5efc0b7d6d54643d
+X-Spam-Score: 2.32
+X-Migadu-Spam-Score: 2.32
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Country: FR
+ARC-Seal: i=1; s=key1; d=leutgeb.wien; t=1786720302; a=rsa-sha256;
+	cv=none;
+	b=Sd65VSJu/bQtcdBJ3ALEVMkXCJPg57lGdurdj95wqfNnItWJexp9t3ow1WEy06wwZrLe0V
+	jv/vkYu5hYYQY17s+89DLn7V/9OE2MKQut3HKSLLKBF63HRCFQ78IBqCm4HFjvhJHQLVu/
+	g6nwGLq907B5KJ52oJEEgn6usdvR1UGnDxtgC024zggd0gQUQXO5ibL7Zvt3xvHrmOdBM1
+	zL3cUSz3FlMWZj09sOZCtob3v3QZwygXhr/pZ1UKBj8mJ4F8Q72RAKKoy0YBI4oS5NV1pl
+	An4HJJxKf6dwU+LxGAZzZI767rUI8aSsAM7kiLupGLICkskp5wqS2LffRAn6/Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gptcenter.at;
+ q=dns/txt; s=brevo2; bh=Pctdh/B1QofY2owq3sl1Msqp5x44TLd91DcWyR0Q8bQ=;
+ h=from:reply-to:subject:date:to:mime-version:content-type:content-transfer-encoding:list-unsubscribe:x-csa-complaints:list-unsubscribe-post:message-id:x-sib-id:feedback-id;
+        b=YTnxlG4kEohxcwXZK4JDmfRFZeHpjKCLu0sTKhphBPKinZCBEmvo17Vo+7hcZU3zBSzEFDvkIP4u
+        +kb/B7jg6KoD56js6fmU1DyCvlYOOM0zhiHZ+aivhPqcaBRjyIQDslfBQ0KGEKbS3ZWROQ8vxpw3
+        4lnmbB0hZxT56c7lYo4t/fIYNfUiiOPy6Mif//Xb+BtpjxFufHzyrZGdQ5LsWHic5m8PLOJwr/eB
+        /AqeC28160U0RzKV2uoEKK55BrWrzDaLmJdotoQpZ5y+wHwAe963jGxHljFHn1G85XK2p4kJkACx
+        CEmKNOa5anJT7H2La/4PKqD9y5ZNvpie/5m3Hw==
+X-Mailin-EID: NDkyMDY3NzYyfmluZm9AbGV1dGdlYi53aWVufjwyMDI2MDgxNDE1MTEuNTU2MjY1MjU1ODVAc210cC1yZWxheS5tYWlsaW4uZnI%2Bfm1haWwuZ3B0Y2VudGVyLmF0
+To: <info@leutgeb.wien>
+Subject: =?utf-8?q?Sind_Sie_f=C3=BCr_leutgeb.wien_verantwortlich=3F?=
+Reply-To: <stefanie_barnett@gptcenter.at>
+List-Unsubscribe: <https://r.mail.gptcenter.at/tr/un/li/T6XcJY-CJeQACOc0ggmK7S-RxUnS4VvDeIVWYbwisP1CV53-XMdGGMqF4eWAR3IjFQsCDl1klpzyoBG0wcSAye24LAIbzfi_H37xp1kev9p5uPUpa75A0Kkn38o3UvqFR2XRso62gm3N8l9mo_Sna66cGnROStGriEH_OH8CqM8gFMATufbrWFJajfsr6WMdED0gTsVHdFMvef3iTYPWYH6W-GgUhof6stfBxlqf_Fm2og>
+X-CSA-Complaints: csa-complaints@eco.de
+Date: Fri, 14 Aug 2026 15:11:35 +0000
+X-sib-id: cnxg4CM0-ZAN7WuV7PXQGvZwptFvBqpt2kdiaOSx8P8Se_ZKcr_G1AR0XMLoXvI5XOSFnNer8rtCrkUcdCIzfn9A1tb-GoIYhTE2ott-cFhLVC-xHJft8_4snFCILPX4syotV6l4nxTS5AGPXq7LBe2fZtERvvlZtlydD5RUGy0
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Origin-messageId: <202608141511.55626525585@smtp-relay.mailin.fr>
+Feedback-ID: 77.32.148.110:11896152_-1:11896152:Sendinblue
+From: "Stefanie Barnett" <stefanie_barnett@gptcenter.at>
+Message-Id: <202608141511.55626525585@smtp-relay.mailin.fr>
+Mime-Version: 1.0
+X-Api-Version: v3
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+X-TUID: GkQ6v6WxSiYA
+
+<html><head></head><body><!--[if mso]> <img width=3D"1" height=3D"1" src=3D=
+"https://r.mail.gptcenter.at/tr/op/KVGw-B5SHIHU37MQ1gRZvJ0uc4Nv-xeyq305CFUs=
+BkKhBva6Zt8twFT756wZcdyPJhAd1N99wSfc-5MD6AezXSN1GGy65J9eQA1Ei-UWEju_dXSV7ct=
+H89qnH2iGvncS9uXH0q9bw_VFW7mCYLy2UiidzSCZf6ymr9tfr7kUveqHuqRWaVJ6IDN52OR_YU=
+VhTLzcqxZ2aIW4XA" /> <![endif]--><!--[if !mso]><!--> <img style=3D"display:=
+none" src=3D"https://r.mail.gptcenter.at/tr/op/KVGw-B5SHIHU37MQ1gRZvJ0uc4Nv=
+-xeyq305CFUsBkKhBva6Zt8twFT756wZcdyPJhAd1N99wSfc-5MD6AezXSN1GGy65J9eQA1Ei-U=
+WEju_dXSV7ctH89qnH2iGvncS9uXH0q9bw_VFW7mCYLy2UiidzSCZf6ymr9tfr7kUveqHuqRWaV=
+J6IDN52OR_YUVhTLzcqxZ2aIW4XA" /> <!--<![endif]-->Guten Tag,<br/><br/>mein N=
+ame ist Stefanie. Bei gptcenter.at arbeite ich mit Unternehmen in =C3=96ste=
+rreich.<br/><br/>Dabei pr=C3=BCfen wir, wie eindeutig ChatGPT, Claude und G=
+emini anhand der =C3=B6ffentlich verf=C3=BCgbaren Inhalte erkennen, wof=C3=
+=BCr ein Unternehmen steht und wann sein Angebot relevant ist.<br/><br/>Fal=
+ls Sie leutgeb.wien betreuen, k=C3=B6nnen Sie die Pr=C3=BCfung hier =C3=B6f=
+fnen und die einzelnen Analysebereiche ansehen:<br/>https://gptcenter.at/ge=
+t-started=C2=A0<br/><br/>Danke, dass Sie sich kurz Zeit daf=C3=BCr nehmen.<=
+br/><br/>Beste Gr=C3=BC=C3=9Fe<br/>Stefanie Barnett<br/>gptcenter.at<br/></=
+body></html>

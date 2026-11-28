@@ -1,0 +1,2646 @@
+Return-Path: <bounce-mc.us13_218768926.6085861-083b4a56d5@mail86.wdc01.mcdlv.net>
+Delivered-To: lorenz.leutgeb@posteo.de
+Received: from mailin06.posteo.de ([127.0.0.1])
+	by dovecot16.posteo.name (Dovecot) with LMTP id JrE3CN5Se2nDGwIAchYRkQ
+	for <lorenz.leutgeb@posteo.de>; Thu, 29 Jan 2026 13:37:38 +0100
+Received: from mx04.posteo.de (localhost [IPv6:::1])
+	by mailin06.posteo.de (Postfix) with ESMTP id A85F12051C
+	for <lorenz.leutgeb@posteo.de>; Thu, 29 Jan 2026 13:37:38 +0100 (CET)
+X-Virus-Scanned: amavisd-new at posteo.de
+X-Posteo-Spam-Status: v=1; e=base64; a=aes-256-gcm;
+ d=qfv/drke/QydbCwTddNFTgzwbWPnxou6k0aTAfEjZnI6pBz3zIi+UtHcNMv6BeVUbenVraSAH
+ Di9ez84Jpb69ZxEfgoH8P/o5Wr7uAIeA8o1Ju3LWILxQhq30mZh2hN6xCDDQCPC09k/dJ+DTut2
+ 7GlVOo4tzYyBU4V7gIAqmJ6T6A5m5KEPwQEeDzj3kjlf6bFVIFXzUuoJs+OUjDnRuFle0b+SwAU
+ K1YmIAlHA9Jtv0rbOQQiOGgMF8bQl9QUvQYLbvZdRez5Xn3GFzUWXDhPkmENA6ZE2LBQ4mqdBUk
+ ZtbCDGPJQpuHaOy8QktrXVzjoGaTNx9o4dgIryfQJ+ooVC6jxGLtZgR1LIJJwpgWRqA1BueJB8E
+ dg0rDhrMUC7KAqWDV3DLeUym2ZfEtoT6ky6wzhIpxAQMJFAVFQwqVX8N944Fl6TLGRjx77HsdhK
+ hGR2xwEgzWdNRZ5O5I/0CnbnnamFnoTCGX8qU1qE13sretpDZOgFwSVCO4SyvE5cNBanV/Jxayx
+ iHcir7YfrTDPBIRzjH8F6AS001VyLrVauxXdAhlU/O2dJi6bZGs2Me8YMrcuFedeCjXhQ2sXwUR
+ +4nBC1dZfdYrx9kcbRiCiojN4DLYlcLeAMXx2sasj78JxvdQu6fdrZVP6Q90aV9q+ubaGp6GrHH
+ dCTSIX3+hcTqJpoP3zuJK3Xx1Jzv1bClKiFPeaIJ4WyrxPIB+Qnetw/u0NZWvzVWK4Y7Pc=
+Authentication-Results: posteo.de; dmarc=pass (p=none dis=none) header.from=erasedtapes.com
+Authentication-Results: posteo.de; spf=pass smtp.mailfrom=mail86.wdc01.mcdlv.net
+X-Posteo-Antispam-Signature: v=1; e=base64; a=aes-256-gcm; d=qEFsaymSV1flvMeHzs14wcBrjgTRXCrEAbQyA/A1O1+9b2FUOEX8tRVj9e098jSyU41E+pcgrMaAXH6sY4d+xxsSuyoII98uvbjO4k1wq4Kc1Z335qxTmvTmukmV/yDMwx3ZipeL
+Authentication-Results: posteo.de;
+	dkim=pass (2048-bit key) header.d=erasedtapes.com header.i=hello@erasedtapes.com header.b=pPI0+lBJ;
+	dkim-atps=neutral
+X-Posteo-TLS-Received-Status: TLSv1.3
+Received: from mail86.wdc01.mcdlv.net (mail86.wdc01.mcdlv.net [205.201.129.86])
+	by mx04.posteo.de (Postfix) with ESMTPS id 4f1zDw4Bn6zysT
+	for <lorenz.leutgeb@posteo.eu>; Thu, 29 Jan 2026 13:37:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=erasedtapes.com;
+	s=k3; t=1769690199; x=1769960199; i=hello@erasedtapes.com;
+	bh=0zWjCZNTM8Ilv9LSSoW0ceesAOuynfLITR1vpEKOQZo=;
+	h=Subject:From:Reply-To:To:Date:Message-ID:X-MC-User:Feedback-ID:
+	 List-ID:List-Unsubscribe:List-Unsubscribe-Post:Content-Type:
+	 MIME-Version:CC:Date:Subject:From;
+	b=pPI0+lBJUkFpDfsf3S47mKf0zdCQEnD8PLlG5ix839QvfaW+91mmDKj3wffTgGWeD
+	 /5QhIic4PJV+NeiD5whP4IQRRxn18HNZnmswRcP6huPzrPJfbrY4LzW9jE1+w3fPzI
+	 KKBkooXXK6eDcqYQH6CC5SZQYijxOxOU+Y7v/5DA4GPqGsMyGVQrfzu+nwP/qUO71E
+	 qKQAssgvMMBNVkZXPKQt6HM89i23s/nktDGArD7W+OlkuLIBQO/eF8NigcX60cv1HT
+	 ltYFeVDjwlt6duwBuZLzmJSz1Ivh1fnLvrCBrVBDzLJUXp/wT37P5/we0JUu2XU/+X
+	 5x4Zqu5oOBMtA==
+Received: from localhost (localhost [127.0.0.1])
+	by mail86.wdc01.mcdlv.net (Mailchimp) with ESMTP id 4f1zCq5DF4z9L68wF
+	for <lorenz.leutgeb@posteo.eu>; Thu, 29 Jan 2026 12:36:39 +0000 (GMT)
+Subject: =?utf-8?Q?Erased=20Tapes=2020=EF=BD=A5=EF=BD=A5=EF=BC=8D=EF=BC=8D=EF=BC=8D6=20Issue=2001=3A=20Tristan=20Perich=20&=20James=20McVinnie=2C=20Peter=20Broderick=2C=20=C3=93lafur=20Arnalds=2C=20Sheherazaad=2C=20Dawn=20of=20Midi=2C=20Rival=20Consoles=2C=20and=20more?=
+From: Erased Tapes <hello@erasedtapes.com>
+Reply-To: =?utf-8?Q?Erased=20Tapes?= <hello@erasedtapes.com>
+To: <lorenz.leutgeb@posteo.eu>
+Date: Thu, 29 Jan 2026 12:35:25 +0000
+Message-ID: <5602b8a717e6ee68e3084b83b.083b4a56d5.20260129123513.6907792bc3.5b8580ab@mail86.wdc01.mcdlv.net>
+X-Mailer: Mailchimp Mailer - **CID6907792bc3083b4a56d5**
+X-Campaign: mailchimp5602b8a717e6ee68e3084b83b.6907792bc3
+X-campaignid: mailchimp5602b8a717e6ee68e3084b83b.6907792bc3
+X-Report-Abuse: Please report abuse for this campaign here: https://mailchimp.com/contact/abuse/?u=5602b8a717e6ee68e3084b83b&id=6907792bc3&e=083b4a56d5
+X-MC-User: 5602b8a717e6ee68e3084b83b
+Feedback-ID: 218768926:218768926.6085861:us13:mc
+List-ID: 5602b8a717e6ee68e3084b83bmc list <5602b8a717e6ee68e3084b83b.420146.list-id.mcsv.net>
+X-Accounttype: pr
+List-Unsubscribe: <https://erasedtapes.us13.list-manage.com/unsubscribe?u=5602b8a717e6ee68e3084b83b&id=417258f9db&t=h&e=083b4a56d5&c=6907792bc3>, <mailto:unsubscribe-mc.us13_5602b8a717e6ee68e3084b83b.6907792bc3-083b4a56d5@unsubscribe.mailchimpapp.net?subject=unsubscribe>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Content-Type: multipart/alternative; boundary="_----------=_MCPart_671478884"
+MIME-Version: 1.0
+X-TUID: Gee98f4HC+LP
+
+This is a multi-part message in MIME format
+
+--_----------=_MCPart_671478884
+Content-Type: text/plain; charset="utf-8"; format="fixed"
+Content-Transfer-Encoding: quoted-printable
+
+View this email in your browser (https://mailchi.mp/erasedtapes/erased-tap=
+es-issue-26-01-tristan-perich-james-mcvinnie-peter-broderick-olafur-arnald=
+s-sheherazaad-dawn-of-midi-rival-consoles?e=3D083b4a56d5)
+http://www.erasedtapes.com
+
+20=EF=BD=A5=EF=BD=A5=EF=BC=8D=EF=BC=8D=EF=BC=8D6
+
+01
+
+Beloved Erased Tapes listener=2C follower and enthusiast.
+
+Recent travels brought me to many beautiful places=2C but what I most cher=
+ish is a conversation I had with Grace=2C the programmer at the Englert Th=
+eatre in Iowa City.
+
+Her former colleague Chris tragically passed away very suddenly two years=
+ ago=2C just before I had the opportunity to visit during Mission Creek Fe=
+stival. He=E2=80=99s the sole reason why Erased Tapes has a place within t=
+heir community=2C and Grace very much carries on his curiosity=2C his hung=
+er for what he=E2=80=99d call =E2=80=9Cweird things=E2=80=9D. She said tha=
+t he would have loved the performance that night=2C I nodded and we both p=
+aused for a moment of silence.
+
+Her enthusiasm for our work was a much needed reminder of why we create an=
+d share music in the first place=2C that it continues to bring us closer t=
+ogether=2C particularly in dark times like these when our hearts lay heavy=
+ and our minds are struggling to comprehend what=E2=80=99s happening to ou=
+r friends around the world =E2=80=94 from America to Iran.
+
+After many cloudy days=2C I=E2=80=99m excited for change and new things to=
+ come.
+
+Robert Raths
+https://www.erasedtapes.com/releases/eratp178-tristan-perich-james-mcvinni=
+e-infinity-gradient
+https://www.erasedtapes.com/releases/eratp178-tristan-perich-james-mcvinni=
+e-infinity-gradient
+
+Infinity Gradient is out now in physical form
+
+Tristan Perich=E2=80=99s collaborative album with organist James McVinnie=
+=2C Infinity Gradient=2C is out now on vinyl and digitally. Tristan has al=
+so contributed an hour-long mix for BBC 6 Music=E2=80=99s long-running Fre=
+ak Zone Playlist show=2C featuring music by ensemble 0=2C Mark Fell=2C Luc=
+ky Dragons=2C Science Ficta=2C Rival Consoles=2C Meitei=2C H-Fusion=2C and=
+ more.
+
+James McVinnie will perform Infinity Gradient at Norfolk & Norwich Festiva=
+l on May 9=2C and at Angelica Festival in Bologna on May 16.
+
+=C2=B7 order (https://www.erasedtapes.com/releases/eratp178-tristan-perich=
+-james-mcvinnie-infinity-gradient) Infinity Gradient on vinyl
+
+=C2=B7 discover (https://www.bbc.co.uk/programmes/m002pvs6) his Freak Zone=
+ playlist
+
+=C2=B7 book (https://www.songkick.com/artists/1943264-tristan-perich) tick=
+ets to the performances
+
+=E2=80=9CA joyful=2C uplifting album=E2=80=9D =E2=80=94 Electronic Sound
+https://www.erasedtapes.com/releases/eratp178-tristan-perich-james-mcvinni=
+e-infinity-gradient
+https://www.erasedtapes.com/news/peter-broderick-presents-new-project-the-=
+white-mages-with-debut-album-ode-to-final-fantasy
+https://idol-io.ffm.to/odetofinalfantasy
+
+Peter Broderick presents new project The White Mages
+
+Ode to Final Fantasy=2C the first offering from Peter Broderick=E2=80=99s=
+ new project The White Mages=2C is out March 20. It=E2=80=99s an album tha=
+t celebrates the music of the legendary Japanese video game series=2C with=
+ 11 new recordings of Broderick=E2=80=99s favourite songs=2C from the much=
+-loved Aerith=E2=80=99s Theme to deeper cuts such as Hymn of the Fayth and=
+ Eternity=2C Memory of Lightwaves.
+
+Peter=E2=80=99s own music origin story is intimately tied to the Final Fan=
+tasy series. As a child=2C he was obsessed with the seventh instalment in=
+ the series=2C known as FFVII to fans. His mother=2C the poet/musician Sel=
+ah Broderick=2C promised she=E2=80=99d gift him a PlayStation if he practi=
+ced the violin for 100 days in a row. An eager=2C young Broderick took his=
+ mum up on this offer=2C and as he improved on the violin=2C he was given=
+ the PlayStation as promised. In his own words=2C =E2=80=9CI learned to pl=
+ay music because of my drive to play video games=E2=80=9D.
+
+Erased Tapes and Broderick pledge to donate half of all proceeds from the=
+ album to Doctors Without Borders (https://msf.org.uk/urgent-medical-respo=
+nse) . Adding to this=2C Broderick says=2C =E2=80=9CAs I began to share th=
+is project with friends=2C someone close to me suggested donating some of=
+ the proceeds to a real-world cause. To take this world of fantasy and esc=
+apism and bring it into our broken=2C sad and beautiful world with some ta=
+ngible consequence. I felt it was a very good idea=2C taking what was alre=
+ady a very meaningful project to me and imbuing it with even more meaning=
+ and purpose.=E2=80=9D
+
+=C2=B7 listen (https://idol-io.ffm.to/odetofinalfantasy)  to The Prelude
+
+=C2=B7 pre-order (https://www.erasedtapes.com/releases/eratm011-the-white-=
+mages-ode-to-final-fantasy) the album
+
+=C2=B7 read (https://www.erasedtapes.com/releases/eratm011-the-white-mages=
+-ode-to-final-fantasy)  more about the project
+https://idol-io.ffm.to/odetofinalfantasy
+https://youtu.be/QzEsaXYYLIE
+https://youtu.be/QzEsaXYYLIE
+
+
+** =C3=93lafur Arnalds resumes his annual Sunrise Session series
+------------------------------------------------------------
+
+On the shortest day of daylight=2C =C3=93lafur Arnalds and his string quar=
+tet performed =C3=9E=C3=BA ert s=C3=B3lin=2C taken from his 2010 album =E2=
+=80=A6And They Have Escaped the Weight of Darkness=2C as he resumes his an=
+nual Sunrise Session series taking place on Winter Solstice.
+
+In addition to this=2C =C3=93li has just announced new solo tour dates for=
+ the autumn with tickets on sale now.
+
+=E2=80=9CFalling Apart Together is a live experience I=E2=80=99ve been wor=
+king on for a couple of years that explores what becomes possible when we=
+ let ourselves unravel just enough to collectively open up. And during thi=
+s most adventurous project of my life I=E2=80=99ll be premiering new music=
+!=E2=80=9D =E2=80=94 =C3=93lafur Arnalds
+
+=C2=B7 watch (https://youtu.be/QzEsaXYYLIE)  the Sunrise Session
+=C2=B7 book (https://fallingaparttogether.com/)  tickets to the tour
+https://fallingaparttogether.com/
+https://bnds.us/yz1ryu
+https://bnds.us/yz1ryu
+
+Sheheerazaad brings new music to Belgium and The Netherlands
+
+American songstress Sheherazaad is going to tour with new material with he=
+r ensemble across the Belgian countryside in January and February. They wi=
+ll also return to Utrecht for a one-off show in April.
+
+28.01.  Leuven (BE) 30CC/Predikherenkerk
+29.01.  Bruges (BE) Koninklijke Stadsschouwburg
+30.01.  Beveren (BE) CC Ter Vesten
+31.01.  Eeklo (BE) Muziekclub N9
+01.02.  Roeselare (BE) De Spil
+05.02.  Bornem (BE) Cultuurcentrum Ter Dilft
+06.02.  Zottegem (BE) CC Zoetegem
+07.02.  Lokeren (BE) CC Lokeren
+
+14.04.  Utrecht (NL) TivoliVredenburg
+
+=C2=B7 book (https://bnds.us/yz1ryu) tickets for the tour
+
+=C2=B7 (re)discover (https://idol-io.ffm.to/gulukara)  her latest single G=
+ulukara
+https://www.hearingthings.co/dawn-of-midi-interview-dysnomia/?fbclid=3DPAd=
+GRleAPgrQ9leHRuA2FlbQIxMABzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadqz8lS5iO=
+B98kqG50CpZcqOUyZRqd4VtqJ-Hv2l0k_n8kriFJD5XXvzfXKEg_aem_e-a0Tgp9TQuRm0Y-IQ=
+0HgA&utm_source=3Dig&utm_medium=3Dsocial&utm_content=3Dlink_in_bio
+https://www.hearingthings.co/dawn-of-midi-interview-dysnomia/?fbclid=3DPAd=
+GRleAPgrQ9leHRuA2FlbQIxMABzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadqz8lS5iO=
+B98kqG50CpZcqOUyZRqd4VtqJ-Hv2l0k_n8kriFJD5XXvzfXKEg_aem_e-a0Tgp9TQuRm0Y-IQ=
+0HgA&utm_source=3Dig&utm_medium=3Dsocial&utm_content=3Dlink_in_bio
+
+Dawn of Midi=E2=80=99s eternal return
+
+=E2=80=9COver a decade on from its original release=2C Dawn of Midi=E2=80=
+=99s Dysnomia remains a one-of-a-kind album. The trio that made it has the=
+ instrumentation of a jazz ensemble: upright bassist Aakaash Israni=2C pia=
+nist Amino Belyamani=2C and drummer Qasim Naqvi. The band has a jazz backg=
+round=2C and had released one earlier record of free improvisation=2C but=
+ they tacked hard in the opposite direction for Dysnomia=2C which consists=
+ of a single strictly composed piece of music based on the repetition and=
+ gradual development of complexly overlapping rhythms. The results sound s=
+omething like cubist techno=2C like being sucked into the monochrome kalei=
+doscope on the album cover and spit out 45 minutes later.=E2=80=9D
+
+Ahead of the trio=E2=80=99s first New York performance in over eight years=
+ as part of NYC Winter Jazzfest=2C they sat down with Hearing Things=E2=80=
+=99 Andy Cush to talk about Dysnomia=2C opening for Radiohead at Madison S=
+quare Garden and the potentiality of a new album.
+
+=C2=B7 read (https://www.hearingthings.co/dawn-of-midi-interview-dysnomia/=
+) the conversation
+
+=C2=B7 (re)discover (https://idol-io.ffm.to/dysnomia) Dysnomia
+https://www.rivalconsoles.net/tour
+https://www.rivalconsoles.net/tour
+
+Rival Consoles continues his Landscape from Memory world tour
+
+Ryan Lee West=E2=80=99s Rival Consoles live A/V tour continues this year=
+=2C with remaining shows in Australia=2C a stop in India in February and E=
+uropean dates leading into the summer.
+
+30.01. Melbourne (AU) Recital Centre
+
+31.01. Melbourne (AU) Recital Centre =E2=80=94 sold out
+
+06.02. Sydney (AU) City Recital Hall
+
+08.02. Canberra (AU) The Street Theatre
+
+15.02. Khetri (IN) Magnetic Fields Nomads
+
+03.05. Prague (CZ) Spectaculare Festival
+
+06.05. Warsaw (PL) Niebo
+
+11.03. Copenhagen (DK) DR Studie 2
+
+13.03. Stockholm (SE) Slaktkyrkan
+
+14.03. Oslo (NO) Parkteatret
+
+16.04. Gent (BE) Club Wintercircus
+
+18.04. Rotterdam (NL) MOMO Festival
+
+23.04. Leipzig (DE) UT Connewitz
+
+24.04. Munich (DE) Ampere
+
+01.05. Lisbon (PT) LAV
+
+02.05. Porto (PT) Casa da M=C3=BAsica
+
+07.05. London (UK) KOKO
+
+15.05. Edinburgh (UK) Liquid Room
+
+16.05. Manchester (UK) Gorilla
+
+27.06. Paris (FR) Marathon!
+
+=C2=B7 book (https://www.rivalconsoles.net/tour) tickets to the tour
+
+=C2=B7 read (https://beat.com.au/rival-consoles-to-explore-different-extre=
+mes-at-melbourne-recital-i-love-music-to-be-crude-at-times-and-elegant-at-=
+others/) his interview with Beat Magazine
+
+=C2=B7 (re)discover (https://idol-io.ffm.to/landscapefrommemory) Landscape=
+ from Memory
+https://www.erasedtapes.com/editorials/behind-the-tapes-volume-two-bell-or=
+chestre-richard-reed-parry-in-conversation-with-nico-muhly
+https://www.erasedtapes.com/editorials/behind-the-tapes-volume-two-bell-or=
+chestre-richard-reed-parry-in-conversation-with-nico-muhly
+
+Richard Reed Parry in conversation with Nico Muhly
+
+We=E2=80=99ve shared the second volume of our editorial series Behind the=
+ Tapes=2C in which two creators are in conversation with one another about=
+ their process=2C how they see the world=2C where they find inspiration an=
+d the space needed to create art.
+
+For the new issue=2C Arcade Fire=E2=80=99s Richard Reed Parry jumped on a=
+ video call with his peer and dear friend Nico Muhly. The two begin their=
+ chat by discussing Bell Orchestre=E2=80=99s As Seen Through Windows=2C wi=
+th Nico probing into the spaces in which it was created and its =E2=80=9Cs=
+pecificity of thought=E2=80=9D.
+
+=C2=B7 read (https://www.erasedtapes.com/editorials/behind-the-tapes-volum=
+e-two-bell-orchestre-richard-reed-parry-in-conversation-with-nico-muhly) t=
+he conversation
+
+=C2=B7 listen (https://soundcloud.com/erasedtapes/behind-the-tapes-volume-=
+two-richard-reed-parry-and-nico-muhly) to the conversation
+https://www.erasedtapes.com/store/releases
+https://www.erasedtapes.com/releases/eratm011-the-white-mages-ode-to-final=
+-fantasy
+https://www.erasedtapes.com/releases/eratp178-tristan-perich-james-mcvinni=
+e-infinity-gradient
+https://www.erasedtapes.com/releases/eratp174-rival-consoles-landscape-fro=
+m-memory
+https://www.erasedtapes.com/store
+https://www.erasedtapes.com/store/open-symmetry
+https://www.erasedtapes.com/store/and-they-have-escaped-the-weight-of-dark=
+ness-hoodie
+https://www.erasedtapes.com/store/gaivotas-t-shirt
+https://www.erasedtapes.com/store/releases
+
+Words by Robert Raths and Anton Magnusson
+
+Editorial design by Robert Raths
+
+Artwork
+
+Falling Apart Together tour poster by Studio Torsten Posselt (https://www.=
+instagram.com/studio_t_p/)
+
+Photography
+
+Tristan Perich by L.F.
+
+Peter Broderick by Peter Broderick (https://www.instagram.com/bropeterick/=
+)
+
+=C3=93lafur Arnalds by krassasig (https://www.instagram.com/krassasig/)
+
+Sheherazaad by Zayira Ray (https://www.instagram.com/zay.ira/)
+
+Dawn of Midi by Robert Raths
+
+Richard Reed Parry by Zachary Hertzman (https://zacharyhertzman.com/)
+
+Nico Muhly by Heidi Solander (https://www.instagram.com/heidi.solander/)
+https://erasedtapes.bandcamp.com
+https://web-cdn.bsky.app/profile/erasedtapes.com
+https://instagram.com/erasedtapesrecords
+https://facebook.com/erasedtapes
+
+=C2=A9 2026 Erased Tapes Records Ltd. All rights reserved. All tapes erase=
+d.
+
+erasedtapes.com (http://www.erasedtapes.com)
+
+1 Mentmore Terrace=2C London E8 3PN=2C UK
+Want to change how you receive these emails?
+You can update your preferences (https://erasedtapes.us13.list-manage.com/=
+profile?u=3D5602b8a717e6ee68e3084b83b&id=3D417258f9db&e=3D083b4a56d5&c=3D690=
+7792bc3) or unsubscribe (https://erasedtapes.us13.list-manage.com/unsubscr=
+ibe?u=3D5602b8a717e6ee68e3084b83b&id=3D417258f9db&t=3Db&e=3D083b4a56d5&c=3D6=
+907792bc3)
+--_----------=_MCPart_671478884
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn=
+:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:of=
+fice"><head>
+<!--[if gte mso 15]>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG/>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+<![endif]-->
+<meta charset=3D"UTF-8" />
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+<meta name=3D"viewport" content=3D"width=3Ddevice-width=2C initial-scale=
+=3D1" />
+<title>Erased Tapes 20=EF=BD=A5=EF=BD=A5=EF=BC=8D=EF=BC=8D=EF=BC=8D6 Issue=
+ 01: Tristan Perich & James McVinnie=2C Peter Broderick=2C =C3=93lafur Arn=
+alds=2C Sheherazaad=2C Dawn of Midi=2C Rival Consoles=2C and more</title>
+<link rel=3D"preconnect" href=3D"https://fonts.googleapis.com" />
+<link rel=3D"preconnect" href=3D"https://fonts.gstatic.com" crossorigin=3D=
+"" />
+<style>img{-ms-interpolation-mode:bicubic;}
+table=2C td{mso-table-lspace:0pt;mso-table-rspace:0pt;}
+=2EmceStandardButton=2C .mceStandardButton td=2C .mceStandardButton td a{mso=
+-hide:all!important;}
+p=2C a=2C li=2C td=2C blockquote{mso-line-height-rule:exactly;}
+p=2C a=2C li=2C td=2C body=2C table=2C blockquote{-ms-text-size-adjust:100=
+%;-webkit-text-size-adjust:100%;}
+=2EmcnPreviewText{display:none!important;}
+=2EbodyCell{margin:0 auto;padding:0;width:100%;}
+=2EExternalClass=2C .ExternalClass p=2C .ExternalClass td=2C .ExternalClass=
+ div=2C .ExternalClass span=2C .ExternalClass font{line-height:100%;}
+=2EReadMsgBody=2C .ExternalClass{width:100%;}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!im=
+portant;font-size:inherit!important;font-family:inherit!important;font-wei=
+ght:inherit!important;line-height:inherit!important;}
+body{height:100%;margin:0;padding:0;width:100%;background:#ffffff;}
+p{margin:0;padding:0;}
+table{border-collapse:collapse;}
+td=2C p=2C a{word-break:break-word;}
+h1=2C h2=2C h3=2C h4=2C h5=2C h6{display:block;margin:0;padding:0;}
+img=2C a img{border:0;height:auto;outline:none;text-decoration:none;}
+a[href^=3D"tel"]=2C a[href^=3D"sms"]{color:inherit;cursor:default;text-d=
+ecoration:none;}
+=2EmceColumn .mceButtonLink=2C
+            .mceColumn-1 .mceButtonLink=2C
+            .mceColumn-2 .mceButtonLink=2C
+            .mceColumn-3 .mceButtonLink=2C
+            .mceColumn-4 .mceButtonLink{min-width:30px;}
+div[contenteditable=3D"true"]{outline:0;}
+=2EmceImageBorder{display:inline-block;}
+=2EmceImageBorder img{border:0!important;}
+body=2C #bodyTable{background-color:rgb(248=2C 248=2C 248);}
+=2EmceText=2C .mcnTextContent=2C .mceLabel{font-family:"Trebuchet MS"=2C "Lu=
+cida Grande"=2C "Lucida Sans Unicode"=2C "Lucida Sans"=2C Tahoma=2C sans-s=
+erif;}
+=2EmceText=2C .mcnTextContent=2C .mceLabel{color:rgb(0=2C 0=2C 0);}
+=2EmceText h4=2C .mceText p=2C .mceText label=2C .mceText input{margin-botto=
+m:0;}
+=2EmceSpacing-24 .mceInput + .mceErrorMessage{margin-top:-12px;}
+=2EmceSpacing-12 .mceInput + .mceErrorMessage{margin-top:-6px;}
+=2EmceInput{background-color:transparent;border:2px solid rgb(208=2C 208=2C=
+ 208);width:60%;color:rgb(77=2C 77=2C 77);display:block;}
+=2EmceInput[type=3D"radio"]=2C .mceInput[type=3D"checkbox"]{float:left;mar=
+gin-right:12px;display:inline;width:auto!important;}
+=2EmceLabel > .mceInput{margin-bottom:0;margin-top:2px;}
+=2EmceLabel{display:block;}
+=2EmceText p=2C .mcnTextContent p{color:rgb(0=2C 0=2C 0);font-family:"Trebuc=
+het MS"=2C "Lucida Grande"=2C "Lucida Sans Unicode"=2C "Lucida Sans"=2C Ta=
+homa=2C sans-serif;font-size:16px;font-weight:normal;line-height:1.5;mso-l=
+ine-height-alt:150%;text-align:center;letter-spacing:0;direction:ltr;margi=
+n:0;}
+=2EmceText h4=2C .mcnTextContent h4{color:rgb(0=2C 0=2C 0);font-family:"Helv=
+etica Neue"=2C Helvetica=2C Arial=2C Verdana=2C sans-serif;font-size:16px;=
+font-weight:bold;line-height:1.5;mso-line-height-alt:150%;text-align:cente=
+r;letter-spacing:0;direction:ltr;}
+=2EmceText a=2C .mcnTextContent a{color:rgb(0=2C 0=2C 0);font-style:normal;f=
+ont-weight:normal;text-decoration:underline;direction:ltr;}
+p.mcePastedContent=2C h1.mcePastedContent=2C h2.mcePastedContent=2C h3.mce=
+PastedContent=2C h4.mcePastedContent=2C #d97 p=2C #d97 h1=2C #d97 h2=2C #d=
+97 h3=2C #d97 h4=2C #d97 ul=2C #d222 p=2C #d222 h1=2C #d222 h2=2C #d222 h3=
+=2C #d222 h4=2C #d222 ul=2C #d226 p=2C #d226 h1=2C #d226 h2=2C #d226 h3=2C=
+ #d226 h4=2C #d226 ul=2C #d273 p=2C #d273 h1=2C #d273 h2=2C #d273 h3=2C #d=
+273 h4=2C #d273 ul=2C #d321 p=2C #d321 h1=2C #d321 h2=2C #d321 h3=2C #d321=
+ h4=2C #d321 ul=2C #d327 p=2C #d327 h1=2C #d327 h2=2C #d327 h3=2C #d327 h4=
+=2C #d327 ul=2C #d335 p=2C #d335 h1=2C #d335 h2=2C #d335 h3=2C #d335 h4=2C=
+ #d335 ul=2C #d338 p=2C #d338 h1=2C #d338 h2=2C #d338 h3=2C #d338 h4=2C #d=
+338 ul{text-align:left;}
+#d62 p=2C #d62 h1=2C #d62 h2=2C #d62 h3=2C #d62 h4=2C #d62 ul{text-align:c=
+enter;}
+@media only screen and (max-width: 480px) {
+body=2C table=2C td=2C p=2C a=2C li=2C blockquote{-webkit-text-size-adjust=
+:none!important;}
+body{width:100%!important;min-width:100%!important;}
+body.mobile-native{-webkit-user-select:none;user-select:none;transition:tr=
+ansform 0.2s ease-in;transform-origin:top center;}
+colgroup{display:none;}
+=2EmceLogo img=2C .mceImage img=2C .mceSocialFollowIcon img{height:auto!impo=
+rtant;}
+=2EmceWidthContainer{max-width:660px!important;}
+=2EmceColumn=2C .mceColumn-2{display:block!important;width:100%!important;}
+=2EmceColumn-forceSpan{display:table-cell!important;width:auto!important;}
+=2EmceColumn-forceSpan .mceButton a{min-width:0!important;}
+=2EmceReverseStack{display:table;width:100%;}
+=2EmceColumn-1{display:table-footer-group;width:100%!important;}
+=2EmceColumn-3{display:table-header-group;width:100%!important;}
+=2EmceColumn-4{display:table-caption;width:100%!important;}
+=2EmceKeepColumns .mceButtonLink{min-width:0;}
+=2EmceBlockContainer=2C .mceSpacing-24{padding-right:16px!important;padding-=
+left:16px!important;}
+=2EmceBlockContainerE2E{padding-right:0;padding-left:0;}
+=2EmceImage=2C .mceLogo{width:100%!important;height:auto!important;}
+=2EmceText img{max-width:100%!important;}
+=2EmceFooterSection .mceText=2C .mceFooterSection .mceText p{font-size:16px!=
+important;line-height:140%!important;}
+=2EmceText p{margin:0;font-size:16px!important;line-height:1.5!important;mso=
+-line-height-alt:150%;}
+=2EmceText h4{font-size:16px!important;line-height:1.5!important;mso-line-he=
+ight-alt:150%;}
+=2EbodyCell{padding-left:16px!important;padding-right:16px!important;}
+#b1 .mceTextBlockContainer{padding:48px 24px 12px!important;}
+#gutterContainerId-1=2C #gutterContainerId-5=2C #gutterContainerId-48=2C #=
+gutterContainerId-62=2C #gutterContainerId-97=2C #gutterContainerId-222=2C=
+ #gutterContainerId-226=2C #gutterContainerId-273=2C #gutterContainerId-32=
+1=2C #gutterContainerId-327=2C #gutterContainerId-335=2C #gutterContainerI=
+d-338{padding:0!important;}
+#b2=2C #b5 .mceTextBlockContainer=2C #b48 .mceTextBlockContainer=2C #b340{=
+padding:12px 24px!important;}
+#b2 table=2C #b6 table=2C #b11 table=2C #b29 table=2C #b30 table=2C #b32 t=
+able=2C #b38 table=2C #b39 table=2C #b41 table=2C #b43 table=2C #b47 table=
+=2C #b49 table=2C #b51 table=2C #b53 table=2C #b55 table=2C #b220 table=2C=
+ #b224 table=2C #b227 table=2C #b293 table=2C #b318 table=2C #b324 table=
+=2C #b326 table=2C #b328 table=2C #b331 table=2C #b332 table=2C #b333 tabl=
+e=2C #b334 table=2C #b336 table=2C #b337 table=2C #b339 table=2C #b340 tab=
+le{margin-left:auto!important;margin-right:auto!important;float:none!impor=
+tant;}
+#b6=2C #b11=2C #b29=2C #b30=2C #b32=2C #b38=2C #b39=2C #b41=2C #b43=2C #b4=
+7=2C #b49=2C #b51=2C #b53=2C #b55=2C #b220=2C #b224=2C #b227=2C #b318=2C #=
+b324=2C #b326=2C #b328=2C #b331=2C #b332=2C #b333=2C #b334=2C #b336=2C #b3=
+37=2C #b339{padding:12px 0!important;}
+#b62 .mceTextBlockContainer=2C #b97 .mceTextBlockContainer=2C #b222 .mceTe=
+xtBlockContainer=2C #b226 .mceTextBlockContainer=2C #b273 .mceTextBlockCon=
+tainer=2C #b293=2C #b321 .mceTextBlockContainer=2C #b327 .mceTextBlockCont=
+ainer=2C #b335 .mceTextBlockContainer=2C #b338 .mceTextBlockContainer{padd=
+ing:12px 16px!important;}
+}
+@media only screen and (max-width: 640px) {
+=2EmceClusterLayout td{padding:4px!important;}
+}</style></head>
+<body>
+<!--
+-->
+<!--[if !gte mso 9]><!----><span class=3D"mcnPreviewText" style=3D"displa=
+y:none; font-size:0px; line-height:0px; max-height:0px; max-width:0px; opa=
+city:0; overflow:hidden; visibility:hidden; mso-hide:all;">Peter Broderick=
+=2C =C3=93lafur Arnalds=2C Rival Consoles=2C Sheherazaad=2C Dawn of Midi=
+=2C Richard Reed Parry=2C and more</span><!--<![endif]-->
+<!--
+-->
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">=CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F=
+ =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C=
+ =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0=
+ =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=
+  =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+ =CD=8F =E2=80=8C =C2=A0 =E2=80=87  =CD=8F =E2=80=8C =C2=A0 =E2=80=87=C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD=
+ =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD</div><div styl=
+e=3D"display:none;"><img src=3D"https://erasedtapes.us13.list-manage.com/t=
+rack/open.php?u=3D5602b8a717e6ee68e3084b83b&id=3D6907792bc3&e=3D083b4a56d5" height=3D"1" width=3D"1" style=3D"display:none;" alt=3D""></div>
+<center>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" height=3D"100%" wi=
+dth=3D"100%" id=3D"bodyTable" style=3D"background-color: rgb(248=2C 248=2C=
+ 248);">
+<tbody><tr>
+<td class=3D"bodyCell" align=3D"center" valign=3D"top">
+<table id=3D"root" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%"><tbody data-block-id=3D"4" class=3D"mceWrapper"><tr><td style=3D=
+"background-color:#f8f8f8" valign=3D"top" align=3D"center" class=3D"mceSec=
+tionHeader"><!--[if (gte mso 9)|(IE)]><table align=3D"center" border=3D"0=
+" cellspacing=3D"0" cellpadding=3D"0" width=3D"660" style=3D"width:660px;"=
+><tr><td><![endif]--><table border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width:660px" role=3D"presentation"><tbody>=
+<tr><td style=3D"background-color:#ffffff" valign=3D"top" class=3D"mceWrap=
+perInner"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%" role=3D"presentation" data-block-id=3D"3"><tbody><=
+tr class=3D"mceRow"><td style=3D"background-position:center;background-rep=
+eat:no-repeat;background-size:cover" valign=3D"top"><table border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tb=
+ody><tr><td style=3D"padding-top:0;padding-bottom:0" valign=3D"top" class=
+=3D"mceColumn" id=3D"mceColumnId--10" data-block-id=3D"-10" colspan=3D"12"=
+ width=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;p=
+adding-bottom:0;padding-right:0;padding-left:0" valign=3D"top" class=3D"mc=
+eGutterContainer" id=3D"gutterContainerId-1"><table border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-collapse:separat=
+e" role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;padding-bot=
+tom:0;padding-right:0;padding-left:0;border:0;border-radius:0" valign=3D"t=
+op" id=3D"b1"><table width=3D"100%" style=3D"border:0;background-color:#f8=
+f8f8;border-radius:0;border-collapse:separate"><tbody><tr><td style=3D"pad=
+ding-left:24px;padding-right:24px;padding-top:48px;padding-bottom:12px" cl=
+ass=3D"mceTextBlockContainer"><div data-block-id=3D"1" class=3D"mceText" i=
+d=3D"d1" style=3D"width:100%"><p class=3D"last-child"><a href=3D"https://m=
+ailchi.mp/erasedtapes/erased-tapes-issue-26-01-tristan-perich-james-mcvinn=
+ie-peter-broderick-olafur-arnalds-sheherazaad-dawn-of-midi-rival-consoles?=
+e=3D083b4a56d5">View this email in your browser</a></p></div></td></tr></tbo=
+dy></table></td></tr></tbody></table></td></tr><tr><td style=3D"background=
+-color:#f8f8f8;padding-top:12px;padding-bottom:12px;padding-right:24px;pad=
+ding-left:24px;border:0;border-radius:0" valign=3D"top" class=3D"mceImageB=
+lockContainer" align=3D"center" id=3D"b2"><div><!--[if !mso]><!--></div><=
+a href=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a=
+717e6ee68e3084b83b&id=3D2850761001&e=3D083b4a56d5" style=3D"display:block=
+" target=3D"_blank" data-block-id=3D"2"><table align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"10%" style=3D"border-colla=
+pse:separate;margin:0;vertical-align:top;max-width:10%;width:10%;height:au=
+to" role=3D"presentation" data-testid=3D"image-2"><tbody><tr><td style=3D"=
+border:0;border-radius:0;margin:0" valign=3D"top"><img alt=3D"" src=3D"htt=
+ps://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/e3987965-51f2-2149=
+-4781-08a6c182dd45.png" width=3D"61.2" height=3D"auto" style=3D"display:bl=
+ock;max-width:100%;height:auto;border-radius:0" class=3D"imageDropZone mce=
+Logo" /></td></tr></tbody></table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"http://www.erasedtapes.com"><span class=3D"mceImageBorder" styl=
+e=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img role=3D"p=
+resentation" class=3D"imageDropZone mceLogo" src=3D"https://mcusercontent.=
+com/5602b8a717e6ee68e3084b83b/images/e3987965-51f2-2149-4781-08a6c182dd45.=
+png" alt=3D"" width=3D"61.2" height=3D"auto" style=3D"display:block;max-wi=
+dth:61.2px;width:61.2px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbod=
+y></table></td></tr></tbody></table><!--[if (gte mso 9)|(IE)]></td></tr><=
+/table><![endif]--></td></tr></tbody><tbody data-block-id=3D"60" class=3D=
+"mceWrapper"><tr><td style=3D"background-color:#f8f8f8" valign=3D"top" ali=
+gn=3D"center" class=3D"mceSectionBody"><!--[if (gte mso 9)|(IE)]><table a=
+lign=3D"center" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"=
+660" style=3D"width:660px;"><tr><td><![endif]--><table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width:660px" ro=
+le=3D"presentation"><tbody><tr><td style=3D"background-color:#ffffff" vali=
+gn=3D"top" class=3D"mceWrapperInner"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"=
+ data-block-id=3D"59"><tbody><tr class=3D"mceRow"><td style=3D"background-=
+position:center;background-repeat:no-repeat;background-size:cover" valign=
+=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"=
+100%" role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;padding-=
+bottom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId--14" data-b=
+lock-id=3D"-14" colspan=3D"12" width=3D"100%"><table border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><t=
+r><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-left=
+:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gutterContainerId-5"=
+><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" st=
+yle=3D"border-collapse:separate" role=3D"presentation"><tbody><tr><td styl=
+e=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-left:0;border:=
+0;border-radius:0" valign=3D"top" id=3D"b5"><table width=3D"100%" style=3D=
+"border:0;background-color:#f8f8f8;border-radius:0;border-collapse:separat=
+e"><tbody><tr><td style=3D"padding-left:24px;padding-right:24px;padding-to=
+p:12px;padding-bottom:12px" class=3D"mceTextBlockContainer"><div data-bloc=
+k-id=3D"5" class=3D"mceText" id=3D"d5" style=3D"width:100%"><p><span style=
+=3D"font-family: &quot;Trebuchet MS&quot;=2C &quot;Lucida Grande&quot;=2C=
+ &quot;Lucida Sans Unicode&quot;=2C &quot;Lucida Sans&quot;=2C Tahoma=2C s=
+ans-serif">20=EF=BD=A5=EF=BD=A5=EF=BC=8D=EF=BC=8D=EF=BC=8D6</span></p><p c=
+lass=3D"last-child"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida=
+ Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif=
+">01</span></p></div></td></tr></tbody></table></td></tr></tbody></table><=
+/td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;p=
+adding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gutterCon=
+tainerId-97"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" style=3D"border-collapse:separate" role=3D"presentation"><tbody>=
+<tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;border:0;border-radius:0" valign=3D"top" id=3D"b97"><table width=3D"1=
+00%" style=3D"border:0;background-color:#f6f6f8;border-radius:0;border-col=
+lapse:separate"><tbody><tr><td style=3D"padding-left:16px;padding-right:16=
+px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockContainer"><=
+div data-block-id=3D"97" class=3D"mceText" id=3D"d97" style=3D"width:100%"=
+><p style=3D"line-height: 0; mso-line-height-alt: 0%;"><br /></p><p class=
+=3D"mcePastedContent"><br /></p><p class=3D"mcePastedContent"><em><span st=
+yle=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: &quot;Trebuche=
+t MS&quot;=2C &quot;Lucida Grande&quot;=2C &quot;Lucida Sans Unicode&quot;=
+=2C &quot;Lucida Sans&quot;=2C Tahoma=2C sans-serif"><span style=3D"font-w=
+eight:normal;"><span style=3D"background-color: transparent">Beloved Erase=
+d Tapes listener=2C follower and enthusiast.</span></span></span></span></=
+em></p><p class=3D"mcePastedContent"><br /></p><p class=3D"mcePastedConten=
+t"><em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family:=
+ &quot;Trebuchet MS&quot;=2C &quot;Lucida Grande&quot;=2C &quot;Lucida San=
+s Unicode&quot;=2C &quot;Lucida Sans&quot;=2C Tahoma=2C sans-serif"><span=
+ style=3D"font-weight:normal;"><span style=3D"background-color: transparen=
+t">Recent travels brought me to many beautiful places=2C but what I most c=
+herish is a conversation I had with Grace=2C the programmer at the Englert=
+ Theatre in Iowa City.</span></span></span></span></em></p><p class=3D"mce=
+PastedContent"><br /></p><p class=3D"mcePastedContent"><em><span style=3D"=
+color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: &quot;Trebuchet MS&qu=
+ot;=2C &quot;Lucida Grande&quot;=2C &quot;Lucida Sans Unicode&quot;=2C &qu=
+ot;Lucida Sans&quot;=2C Tahoma=2C sans-serif"><span style=3D"font-weight:n=
+ormal;"><span style=3D"background-color: transparent">Her former colleague=
+ Chris tragically passed away very suddenly two years ago=2C just before I=
+ had the opportunity to visit during Mission Creek Festival. He=E2=80=99s=
+ the sole reason why Erased Tapes has a place within their community=2C an=
+d Grace very much carries on his curiosity=2C his hunger for what he=E2=80=
+=99d call =E2=80=9Cweird things=E2=80=9D. She said that he would have love=
+d the performance that night=2C I nodded and we both paused for a moment o=
+f silence.</span></span></span></span></em></p><p class=3D"mcePastedConten=
+t"><br /></p><p class=3D"mcePastedContent"><em><span style=3D"color:rgb(0=
+=2C 0=2C 0);"><span style=3D"font-family: &quot;Trebuchet MS&quot;=2C &quo=
+t;Lucida Grande&quot;=2C &quot;Lucida Sans Unicode&quot;=2C &quot;Lucida S=
+ans&quot;=2C Tahoma=2C sans-serif"><span style=3D"font-weight:normal;"><sp=
+an style=3D"background-color: transparent">Her enthusiasm for our work was=
+ a much needed reminder of why we create and share music in the first plac=
+e=2C that it continues to bring us closer together=2C particularly in dark=
+ times like these when our hearts lay heavy and our minds are struggling t=
+o comprehend what=E2=80=99s happening to our friends around the world =E2=
+=80=94 from America to Iran.</span></span></span></span></em></p><p class=
+=3D"mcePastedContent"><br /></p><p class=3D"mcePastedContent"><em><span st=
+yle=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: &quot;Trebuche=
+t MS&quot;=2C &quot;Lucida Grande&quot;=2C &quot;Lucida Sans Unicode&quot;=
+=2C &quot;Lucida Sans&quot;=2C Tahoma=2C sans-serif"><span style=3D"font-w=
+eight:normal;"><span style=3D"background-color: transparent">After many cl=
+oudy days=2C</span></span></span></span><span style=3D"font-family: 'Trebu=
+chet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C T=
+ahoma=2C sans-serif"><span style=3D"font-weight:normal;"> I=E2=80=99m exci=
+ted for change and new things to come.</span></span></em></p><p class=3D"m=
+cePastedContent"><br /></p><p class=3D"mcePastedContent last-child"><em><s=
+pan style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida San=
+s Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D"font-w=
+eight:normal;">Robert Raths</span></span></em></p></div></td></tr></tbody>=
+</table></td></tr></tbody></table></td></tr><tr><td style=3D"background-co=
+lor:#f8f8f8;padding-top:12px;padding-bottom:12px;padding-right:0;padding-l=
+eft:0;border:0;border-radius:0" valign=3D"top" class=3D"mceImageBlockConta=
+iner" align=3D"center" id=3D"b6"><div><!--[if !mso]><!--></div><a href=3D=
+"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6ee68=
+e3084b83b&id=3D151ba30d89&e=3D083b4a56d5" style=3D"display:block" target=
+=3D"_blank" data-block-id=3D"6"><table align=3D"center" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-collapse:sep=
+arate;margin:0;vertical-align:top;max-width:100%;width:100%;height:auto" r=
+ole=3D"presentation" data-testid=3D"image-6"><tbody><tr><td style=3D"borde=
+r:0;border-radius:0;margin:0" valign=3D"top"><img alt=3D"" src=3D"https://=
+mcusercontent.com/5602b8a717e6ee68e3084b83b/images/69f2e6c9-a4fd-dd2d-aded=
+-3002a920a1a9.png" width=3D"660" height=3D"auto" style=3D"display:block;ma=
+x-width:100%;height:auto;border-radius:0" class=3D"imageDropZone mceImage"=
+ /></td></tr></tbody></table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/releases/eratp178-tristan-perich-ja=
+mes-mcvinnie-infinity-gradient"><span class=3D"mceImageBorder" style=3D"bo=
+rder:0;border-width:2px;vertical-align:top;margin:0"><img role=3D"presenta=
+tion" class=3D"imageDropZone mceImage" src=3D"https://mcusercontent.com/56=
+02b8a717e6ee68e3084b83b/images/69f2e6c9-a4fd-dd2d-aded-3002a920a1a9.png" a=
+lt=3D"" width=3D"660" height=3D"auto" style=3D"display:block;max-width:660=
+px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius=
+:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D=
+"b318"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.=
+list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D1e52fc2cdc&=
+e=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=
+=3D"318"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical=
+-align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" da=
+ta-testid=3D"image-318"><tbody><tr><td style=3D"border:0;border-radius:0;m=
+argin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/560=
+2b8a717e6ee68e3084b83b/images/279e64f2-fffc-bacc-7ae7-3d295c937452.png" wi=
+dth=3D"660" height=3D"auto" style=3D"display:block;max-width:100%;height:a=
+uto;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody>=
+</table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/releases/eratp178-tristan-perich-ja=
+mes-mcvinnie-infinity-gradient"><span class=3D"mceImageBorder" style=3D"bo=
+rder:0;border-width:2px;vertical-align:top;margin:0"><img role=3D"presenta=
+tion" class=3D"imageDropZone mceImage" src=3D"https://mcusercontent.com/56=
+02b8a717e6ee68e3084b83b/images/279e64f2-fffc-bacc-7ae7-3d295c937452.png" a=
+lt=3D"" width=3D"660" height=3D"auto" style=3D"display:block;max-width:660=
+px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-ri=
+ght:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gu=
+tterContainerId-222"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation"=
+><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;pa=
+dding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b222"><table w=
+idth=3D"100%" style=3D"border:0;background-color:#f8f8f8;border-radius:0;b=
+order-collapse:separate"><tbody><tr><td style=3D"padding-left:16px;padding=
+-right:16px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockCon=
+tainer"><div data-block-id=3D"222" class=3D"mceText" id=3D"d222" style=3D"=
+width:100%"><p><em><strong><span style=3D"font-family: 'Trebuchet MS'=2C '=
+Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans=
+-serif">Infinity Gradient</span></strong></em><strong><span style=3D"font-=
+family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Luc=
+ida Sans'=2C Tahoma=2C sans-serif"> is out now in physical form<br /></spa=
+n></strong></p><p><br /></p><p><strong><span style=3D"font-family: 'Trebuc=
+het MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Ta=
+homa=2C sans-serif">Tristan Perich</span></strong><span style=3D"font-fami=
+ly: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida=
+ Sans'=2C Tahoma=2C sans-serif">=E2=80=99s collaborative album with organi=
+st </span><strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Gr=
+ande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">J=
+ames McVinnie</span></strong><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">=2C</span><em><span style=3D"font-family: 'Trebuchet MS'=2C 'Luc=
+ida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-se=
+rif"> Infinity Gradient</span></em><span style=3D"font-family: 'Trebuchet=
+ MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahom=
+a=2C sans-serif">=2C is out now on vinyl and digitally. Tristan has also c=
+ontributed an hour-long mix for BBC 6 Music=E2=80=99s long-running Freak Z=
+one Playlist show=2C featuring music by </span><strong><span style=3D"font=
+-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lu=
+cida Sans'=2C Tahoma=2C sans-serif">ensemble 0</span></strong><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=2C </span><strong><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Mark Fell</span></strong><span=
+ style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans U=
+nicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=2C </span><strong><span=
+ style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans U=
+nicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Lucky Dragons</span></st=
+rong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Luc=
+ida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=2C </span><st=
+rong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Luc=
+ida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Science Ficta<=
+/span></strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grand=
+e'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=2C=
+ </span><strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Gran=
+de'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Riv=
+al Consoles</span></strong><span style=3D"font-family: 'Trebuchet MS'=2C '=
+Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans=
+-serif">=2C </span><strong><span style=3D"font-family: 'Trebuchet MS'=2C '=
+Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans=
+-serif">Meitei</span></strong><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">=2C </span><strong><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">H-Fusion</span></strong><span style=3D"font-family: 'Trebuche=
+t MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Taho=
+ma=2C sans-serif">=2C and more. </span></p><p><br /></p><p><span style=3D"=
+font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">James McVinnie will perform </span=
+><em><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Luc=
+ida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Infinity Gradi=
+ent</span></em><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grand=
+e'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"> at=
+ Norfolk &amp; Norwich Festival on May 9=2C and at Angelica Festival in Bo=
+logna on May 16.</span></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><spa=
+n style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans=
+ Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><br />=C2=B7=C2=A0</sp=
+an></span><a href=3D"https://erasedtapes.us13.list-manage.com/track/click?=
+u=3D5602b8a717e6ee68e3084b83b&id=3Df00b3d8ece&e=3D083b4a56d5" target=3D"_=
+blank"><strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grand=
+e'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">orde=
+r</span></strong></a><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"> </span></span><em><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">Infinity Gradient</span></span></em><span style=3D"color:rgb(0=
+=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande=
+'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"> on v=
+inyl </span></span></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span st=
+yle=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unic=
+ode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=B7 </span></span><a hre=
+f=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6=
+ee68e3084b83b&id=3D8b1880d4e3&e=3D083b4a56d5" target=3D"_blank"><strong><=
+span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sa=
+ns Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">discover</span></str=
+ong></a><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family=
+: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sa=
+ns'=2C Tahoma=2C sans-serif"> his Freak Zone playlist</span></span></p><p=
+ class=3D"mcePastedContent"><span style=3D"color:rgb(0=2C 0=2C 0);"><span=
+ style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans U=
+nicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=B7 </span></span><a=
+ href=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a7=
+17e6ee68e3084b83b&id=3D27476eea6a&e=3D083b4a56d5" target=3D"_blank"><stro=
+ng><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucid=
+a Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">book</span></str=
+ong></a><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"fon=
+t-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'L=
+ucida Sans'=2C Tahoma=2C sans-serif"> </span></span></strong><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">tickets to the performances</span></span></p><p><br /></p><p sty=
+le=3D"text-align: center;" class=3D"last-child"><em><span style=3D"color:r=
+gb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Gr=
+ande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=
+=E2=80=9CA joyful=2C uplifting album=E2=80=9D</span></span></em><span styl=
+e=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif"> =E2=80=94 Electronic Sound</span></span></p></div></td></tr>=
+</tbody></table></td></tr></tbody></table></td></tr><tr><td style=3D"backg=
+round-color:#f8f8f8;padding-top:12px;padding-bottom:12px;padding-right:0;p=
+adding-left:0;border:0;border-radius:0" valign=3D"top" class=3D"mceImageBl=
+ockContainer" align=3D"center" id=3D"b339"><div><!--[if !mso]><!--></div>=
+<a href=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8=
+a717e6ee68e3084b83b&id=3Da2a199b20d&e=3D083b4a56d5" style=3D"display:bloc=
+k" target=3D"_blank" data-block-id=3D"339"><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-=
+collapse:separate;margin:0;vertical-align:top;max-width:100%;width:100%;he=
+ight:auto" role=3D"presentation" data-testid=3D"image-339"><tbody><tr><td=
+ style=3D"border:0;border-radius:0;margin:0" valign=3D"top"><img alt=3D""=
+ src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/6135b7d=
+f-0e07-f730-2e29-e3f9d0c1689c.jpg" width=3D"660" height=3D"auto" style=3D"=
+display:block;max-width:100%;height:auto;border-radius:0" class=3D"imageDr=
+opZone mceImage" /></td></tr></tbody></table></a><div><!--<![endif]--></d=
+iv><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/releases/eratp178-tristan-perich-ja=
+mes-mcvinnie-infinity-gradient"><span class=3D"mceImageBorder" style=3D"bo=
+rder:0;border-width:2px;vertical-align:top;margin:0"><img role=3D"presenta=
+tion" class=3D"imageDropZone mceImage" src=3D"https://mcusercontent.com/56=
+02b8a717e6ee68e3084b83b/images/6135b7df-0e07-f730-2e29-e3f9d0c1689c.jpg" a=
+lt=3D"" width=3D"660" height=3D"auto" style=3D"display:block;max-width:660=
+px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius=
+:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D=
+"b220"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.=
+list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D41a3f59c2a&=
+e=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=
+=3D"220"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical=
+-align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" da=
+ta-testid=3D"image-220"><tbody><tr><td style=3D"border:0;border-radius:0;m=
+argin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/560=
+2b8a717e6ee68e3084b83b/images/1ee08402-359b-9324-1b9a-0eed5a127a25.png" wi=
+dth=3D"660" height=3D"auto" style=3D"display:block;max-width:100%;height:a=
+uto;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody>=
+</table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/news/peter-broderick-presents-new-p=
+roject-the-white-mages-with-debut-album-ode-to-final-fantasy"><span class=
+=3D"mceImageBorder" style=3D"border:0;border-width:2px;vertical-align:top;=
+margin:0"><img role=3D"presentation" class=3D"imageDropZone mceImage" src=
+=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/1ee08402-35=
+9b-9324-1b9a-0eed5a127a25.png" alt=3D"" width=3D"660" height=3D"auto" styl=
+e=3D"display:block;max-width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:16px;padding-left:16px;border:0;border-=
+radius:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center"=
+ id=3D"b293"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes=
+=2Eus13.list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D6a489=
+27fa5&e=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-bloc=
+k-id=3D"293"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vert=
+ical-align:top;max-width:100%;width:100%;height:auto" role=3D"presentation=
+" data-testid=3D"image-293"><tbody><tr><td style=3D"border:0;border-radius=
+:0;margin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com=
+/5602b8a717e6ee68e3084b83b/images/ff9e7fb0-ac66-a036-d73a-6a7d28d3a144.jpg=
+" width=3D"628" height=3D"auto" style=3D"display:block;max-width:100%;heig=
+ht:auto;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tb=
+ody></table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://idol-io.ffm.to/odetofinalfantasy"><span class=3D"mceIma=
+geBorder" style=3D"border:0;border-width:2px;vertical-align:top;margin:0">=
+<img role=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https:/=
+/mcusercontent.com/5602b8a717e6ee68e3084b83b/images/ff9e7fb0-ac66-a036-d73=
+a-6a7d28d3a144.jpg" alt=3D"" width=3D"628" height=3D"auto" style=3D"displa=
+y:block;max-width:628px;width:628px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-ri=
+ght:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gu=
+tterContainerId-273"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation"=
+><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;pa=
+dding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b273"><table w=
+idth=3D"100%" style=3D"border:0;background-color:#f8f8f8;border-radius:0;b=
+order-collapse:separate"><tbody><tr><td style=3D"padding-left:16px;padding=
+-right:16px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockCon=
+tainer"><div data-block-id=3D"273" class=3D"mceText" id=3D"d273" style=3D"=
+width:100%"><p><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Peter Broderick presents new p=
+roject The White Mages </span></span></strong></p><p><br /></p><p><em><spa=
+n style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet=
+ MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahom=
+a=2C sans-serif">Ode to Final Fantasy</span></span></em><span style=3D"col=
+or:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucid=
+a Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-seri=
+f">=2C the first offering from </span></span><strong><span style=3D"color:=
+rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida G=
+rande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=
+Peter Broderick</span></span></strong><span style=3D"color:rgb(0=2C 0=2C 0=
+);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Luci=
+da Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=E2=80=99s new=
+ project </span></span><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><sp=
+an style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans=
+ Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">The White Mages</span>=
+</span></strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"fon=
+t-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'L=
+ucida Sans'=2C Tahoma=2C sans-serif">=2C is out March 20. It=E2=80=99s <sp=
+an style=3D"font-weight:normal;">an album that celebrates the music of the=
+ legendary Japanese video game series=2C with 11 new recordings of Broderi=
+ck=E2=80=99s favourite songs=2C from the much-loved </span></span></span><=
+em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Tr=
+ebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=
+=2C Tahoma=2C sans-serif"><span style=3D"font-weight:normal;">Aerith=E2=80=
+=99s Theme</span></span></span></em><span style=3D"color:rgb(0=2C 0=2C 0);=
+"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida=
+ Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D"fo=
+nt-weight:normal;"> to deeper cuts such as </span></span></span><em><span=
+ style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet=
+ MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahom=
+a=2C sans-serif"><span style=3D"font-weight:normal;">Hymn of the Fayth</sp=
+an></span></span></em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D"font-weight:nor=
+mal;"> and </span></span></span><em><span style=3D"color:rgb(0=2C 0=2C 0);=
+"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida=
+ Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D"fo=
+nt-weight:normal;">Eternity=2C Memory of Lightwaves</span></span></span></=
+em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Tr=
+ebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=
+=2C Tahoma=2C sans-serif"><span style=3D"font-weight:normal;">. </span></s=
+pan></span></p><p><br /></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><sp=
+an style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans=
+ Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D"font-we=
+ight:normal;">Peter=E2=80=99s own music origin story is intimately tied to=
+ the Final Fantasy series. As a child=2C he was obsessed with the seventh=
+ instalment in the series=2C known as FFVII to fans. His mother=2C the poe=
+t/musician </span></span></span><strong><span style=3D"color:rgb(0=2C 0=2C=
+ 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lu=
+cida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Selah Broderi=
+ck</span></span></strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span sty=
+le=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unico=
+de'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D"font-weight:n=
+ormal;">=2C promised she=E2=80=99d gift him a PlayStation if he practiced=
+ the violin for 100 days in a row. An eager=2C young Broderick took his mu=
+m up on this offer=2C and as he improved on the violin=2C he was given the=
+ PlayStation as promised. In his own words=2C </span></span></span><em><sp=
+an style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuche=
+t MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Taho=
+ma=2C sans-serif"><span style=3D"font-weight:normal;">=E2=80=9CI learned t=
+o play music because of my drive to play video games=E2=80=9D</span></span=
+></span></em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-f=
+amily: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Luci=
+da Sans'=2C Tahoma=2C sans-serif"><span style=3D"font-weight:normal;">.</s=
+pan></span></span></p><p><br /></p><p><strong><span style=3D"color:rgb(0=
+=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande=
+'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span=
+ style=3D"font-weight:normal;">Erased Tapes and Broderick pledge to donate=
+ half of all proceeds from the album to </span></span></span></strong><a h=
+ref=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717=
+e6ee68e3084b83b&id=3Df0910d187a&e=3D083b4a56d5" target=3D"_blank"><strong=
+><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida=
+ Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Doctors Without B=
+orders</span></strong></a><strong><span style=3D"color:rgb(0=2C 0=2C 0);">=
+<span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida S=
+ans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D"font=
+-weight:normal;">. Adding to this=2C Broderick says=2C </span></span></spa=
+n></strong><em><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D"font-weight:nor=
+mal;">=E2=80=9CAs I began to share this project with friends=2C someone cl=
+ose to me suggested donating some of the proceeds to a real-world cause. T=
+o take this world of fantasy and escapism and bring it into our broken=2C=
+ sad and beautiful world with some tangible consequence. I felt it was a v=
+ery good idea=2C taking what was already a very meaningful project to me a=
+nd imbuing it with even more meaning and purpose.=E2=80=9D</span></span></=
+span></strong></em></p><p><br /></p><p><em><span style=3D"color:rgb(0=2C 0=
+=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C=
+ 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span sty=
+le=3D"font-weight:normal;">=C2=B7=C2=A0</span></span></span></em><a href=
+=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6e=
+e68e3084b83b&id=3D24648b9a1d&e=3D083b4a56d5" target=3D"_blank"><strong><s=
+pan style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida San=
+s Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">listen</span></strong=
+></a><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Luc=
+ida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D=
+"font-weight:normal;">=C2=A0</span></span><span style=3D"color:rgb(0=2C 0=
+=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C=
+ 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span sty=
+le=3D"font-weight:normal;">to</span></span></span><em><span style=3D"color=
+:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida=
+ Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif=
+"><span style=3D"font-weight:normal;"> The Prelude</span></span></span></e=
+m></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-famil=
+y: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida S=
+ans'=2C Tahoma=2C sans-serif"><span style=3D"font-weight:normal;">=C2=B7 <=
+/span></span></span><a href=3D"https://erasedtapes.us13.list-manage.com/tr=
+ack/click?u=3D5602b8a717e6ee68e3084b83b&id=3D5b50fa4e4a&e=3D083b4a56d5" t=
+arget=3D"_blank"><strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lu=
+cida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-s=
+erif">pre-order</span></strong></a><span style=3D"color:rgb(0=2C 0=2C 0);"=
+><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida=
+ Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><span style=3D"fo=
+nt-weight:normal;"> the album</span></span></span></p><p class=3D"last-chi=
+ld"><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'T=
+rebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=
+=2C Tahoma=2C sans-serif"><span style=3D"font-weight:normal;">=C2=B7 </spa=
+n></span></span><a href=3D"https://erasedtapes.us13.list-manage.com/track/=
+click?u=3D5602b8a717e6ee68e3084b83b&id=3D06ab6873dc&e=3D083b4a56d5" targe=
+t=3D"_blank"><strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida=
+ Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif=
+">read</span></strong></a><span style=3D"font-family: 'Trebuchet MS'=2C 'L=
+ucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-=
+serif"><span style=3D"font-weight:normal;">=C2=A0more about the project</s=
+pan></span></p></div></td></tr></tbody></table></td></tr></tbody></table><=
+/td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px;paddin=
+g-bottom:12px;padding-right:24px;padding-left:24px;border:0;border-radius:=
+0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D"=
+b340"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.l=
+ist-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D6a0c263832&e=
+=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=3D=
+"340"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical-=
+align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" dat=
+a-testid=3D"image-340"><tbody><tr><td style=3D"border:0;border-radius:0;ma=
+rgin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/5602=
+b8a717e6ee68e3084b83b/images/25592660-675b-8e48-9d56-a21f535c413e.jpg" wid=
+th=3D"612" height=3D"auto" style=3D"display:block;max-width:100%;height:au=
+to;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody><=
+/table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://idol-io.ffm.to/odetofinalfantasy"><span class=3D"mceIma=
+geBorder" style=3D"border:0;border-width:2px;vertical-align:top;margin:0">=
+<img role=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https:/=
+/mcusercontent.com/5602b8a717e6ee68e3084b83b/images/25592660-675b-8e48-9d5=
+6-a21f535c413e.jpg" alt=3D"" width=3D"612" height=3D"auto" style=3D"displa=
+y:block;max-width:612px;width:612px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius=
+:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D=
+"b227"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.=
+list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3Dc9e7fa7578&=
+e=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=
+=3D"227"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical=
+-align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" da=
+ta-testid=3D"image-227"><tbody><tr><td style=3D"border:0;border-radius:0;m=
+argin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/560=
+2b8a717e6ee68e3084b83b/images/dc1839fe-a38b-ada2-2eeb-9246f28674c4.png" wi=
+dth=3D"660" height=3D"auto" style=3D"display:block;max-width:100%;height:a=
+uto;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody>=
+</table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://youtu.be/QzEsaXYYLIE"><span class=3D"mceImageBorder" st=
+yle=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img role=3D=
+"presentation" class=3D"imageDropZone mceImage" src=3D"https://mcuserconte=
+nt.com/5602b8a717e6ee68e3084b83b/images/dc1839fe-a38b-ada2-2eeb-9246f28674=
+c4.png" alt=3D"" width=3D"660" height=3D"auto" style=3D"display:block;max-=
+width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius=
+:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D=
+"b326"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.=
+list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3Dfd95095e6f&=
+e=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=
+=3D"326"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical=
+-align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" da=
+ta-testid=3D"image-326"><tbody><tr><td style=3D"border:0;border-radius:0;m=
+argin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/560=
+2b8a717e6ee68e3084b83b/images/938bc953-e49a-e4e7-fb44-db2b0898515a.jpg" wi=
+dth=3D"660" height=3D"auto" style=3D"display:block;max-width:100%;height:a=
+uto;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody>=
+</table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://youtu.be/QzEsaXYYLIE"><span class=3D"mceImageBorder" st=
+yle=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img role=3D=
+"presentation" class=3D"imageDropZone mceImage" src=3D"https://mcuserconte=
+nt.com/5602b8a717e6ee68e3084b83b/images/938bc953-e49a-e4e7-fb44-db2b089851=
+5a.jpg" alt=3D"" width=3D"660" height=3D"auto" style=3D"display:block;max-=
+width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-ri=
+ght:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gu=
+tterContainerId-327"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation"=
+><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;pa=
+dding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b327"><table w=
+idth=3D"100%" style=3D"border:0;background-color:#f8f8f8;border-radius:0;b=
+order-collapse:separate"><tbody><tr><td style=3D"padding-left:16px;padding=
+-right:16px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockCon=
+tainer"><div data-block-id=3D"327" class=3D"mceText" id=3D"d327" style=3D"=
+width:100%"><h4 class=3D"mcePastedContent" style=3D"text-align: left; line=
+-height: 1.5; mso-line-height-alt: 150%;"><span style=3D"font-family: Treb=
+uchet MS=2C Lucida Grande=2C Lucida Sans Unicode=2C Lucida Sans=2C Tahoma=
+=2C sans-serif;"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Gra=
+nde'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=
+=C3=93lafur Arnalds resumes his annual Sunrise Session series </span></spa=
+n></h4><p style=3D"line-height: 1.5; mso-line-height-alt: 150%;"><br /></p=
+><p style=3D"line-height: 1.5; mso-line-height-alt: 150%;"><span style=3D"=
+font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">On the shortest day of daylight=2C=
+ </span><strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Gran=
+de'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C3=
+=93lafur Arnalds </span></strong><span style=3D"font-family: 'Trebuchet MS=
+'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=
+=2C sans-serif">and his string quartet performed </span><em><span style=3D=
+"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=
+=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C3=9E=C3=BA ert s=C3=B3lin</sp=
+an></em><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C '=
+Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=2C taken f=
+rom his 2010 album </span><em><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">=E2=80=A6And They Have Escaped the Weight of Darkness</span><=
+/em><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Luci=
+da Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=2C as he resum=
+es his annual Sunrise Session series taking place on Winter Solstice.</spa=
+n></p><p style=3D"line-height: 1.5; mso-line-height-alt: 150%;"><br /></p>=
+<p style=3D"line-height: 1.5; mso-line-height-alt: 150%;"><span style=3D"f=
+ont-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">In addition to this=2C =C3=93li ha=
+s just announced new solo tour dates for the autumn with tickets on sale n=
+ow.</span></p><p style=3D"line-height: 1.5; mso-line-height-alt: 150%;"><b=
+r /></p><p style=3D"line-height: 1.5; mso-line-height-alt: 150%;"><em><spa=
+n style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans=
+ Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=E2=80=9CFalling Apart=
+ Together is a live experience I=E2=80=99ve been working on for a couple o=
+f years that explores what becomes possible when we let ourselves unravel=
+ just enough to collectively open up. And during this most adventurous pro=
+ject of my life I=E2=80=99ll be premiering new music!=E2=80=9D</span></em>=
+<span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida S=
+ans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"> =E2=80=94 =C3=93la=
+fur Arnalds</span></p><p class=3D"" style=3D"margin: 0px; padding: 0px; wo=
+rd-break: break-word; font-weight: 400; line-height: 1.5; text-align: left=
+; letter-spacing: normal; direction: ltr; caret-color: rgb(0=2C 0=2C 0); f=
+ont-variant-caps: normal; orphans: auto; text-indent: 0px; text-transform:=
+ none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-=
+stroke-width: 0px; text-decoration: none; mso-line-height-alt: 150%;"><br=
+ /></p><p class=3D"last-child" style=3D"margin: 0px; padding: 0px; word-br=
+eak: break-word; font-weight: 400; line-height: 1.5; text-align: left; let=
+ter-spacing: normal; direction: ltr; caret-color: rgb(0=2C 0=2C 0); font-v=
+ariant-caps: normal; orphans: auto; text-indent: 0px; text-transform: none=
+; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-strok=
+e-width: 0px; text-decoration: none; mso-line-height-alt: 150%;"><span sty=
+le=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">=C2=B7=C2=A0</span></span><a href=3D"https://erasedtapes.us13=
+=2Elist-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3Da8de7893d1=
+&e=3D083b4a56d5" target=3D"_blank"><strong><span style=3D"font-family: 'T=
+rebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=
+=2C Tahoma=2C sans-serif">watch</span></strong></a><strong><span style=3D"=
+font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=A0</span></strong><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">the Sunrise Session</span></span><em><span style=3D"color:rgb(0=
+=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande=
+'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><br /=
+></span></span></em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D=
+"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=
+=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=B7 </span></span><a href=3D=
+"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6ee68=
+e3084b83b&id=3D3ce91ec13e&e=3D083b4a56d5" target=3D"_blank"><strong><span=
+ style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans U=
+nicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">book</span></strong></a>=
+<span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebu=
+chet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C T=
+ahoma=2C sans-serif">=C2=A0tickets to the tour</span></span></p></div></td=
+></tr></tbody></table></td></tr></tbody></table></td></tr><tr><td style=3D=
+"background-color:#f8f8f8;padding-top:12px;padding-bottom:12px;padding-rig=
+ht:0;padding-left:0;border:0;border-radius:0" valign=3D"top" class=3D"mceI=
+mageBlockContainer" align=3D"center" id=3D"b324"><div><!--[if !mso]><!-->=
+</div><a href=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D=
+5602b8a717e6ee68e3084b83b&id=3D4dfc83fd3f&e=3D083b4a56d5" style=3D"displa=
+y:block" target=3D"_blank" data-block-id=3D"324"><table align=3D"center" b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"bo=
+rder-collapse:separate;margin:0;vertical-align:top;max-width:100%;width:10=
+0%;height:auto" role=3D"presentation" data-testid=3D"image-324"><tbody><tr=
+><td style=3D"border:0;border-radius:0;margin:0" valign=3D"top"><img alt=
+=3D"" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/04=
+92f7e2-9f0b-e1ae-9bf1-869eb590edd1.jpg" width=3D"660" height=3D"auto" styl=
+e=3D"display:block;max-width:100%;height:auto;border-radius:0" class=3D"im=
+ageDropZone mceImage" /></td></tr></tbody></table></a><div><!--<![endif]-=
+-></div><div>
+<!--[if mso]>
+<a href=3D"https://fallingaparttogether.com/"><span class=3D"mceImageBorde=
+r" style=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img ro=
+le=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https://mcuser=
+content.com/5602b8a717e6ee68e3084b83b/images/0492f7e2-9f0b-e1ae-9bf1-869eb=
+590edd1.jpg" alt=3D"" width=3D"660" height=3D"auto" style=3D"display:block=
+;max-width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius=
+:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D=
+"b224"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.=
+list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D8045d2c4a3&=
+e=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=
+=3D"224"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical=
+-align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" da=
+ta-testid=3D"image-224"><tbody><tr><td style=3D"border:0;border-radius:0;m=
+argin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/560=
+2b8a717e6ee68e3084b83b/images/da99b1ec-9327-8a88-38dd-d1f93756e196.png" wi=
+dth=3D"660" height=3D"auto" style=3D"display:block;max-width:100%;height:a=
+uto;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody>=
+</table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://bnds.us/yz1ryu"><span class=3D"mceImageBorder" style=3D=
+"border:0;border-width:2px;vertical-align:top;margin:0"><img role=3D"prese=
+ntation" class=3D"imageDropZone mceImage" src=3D"https://mcusercontent.com=
+/5602b8a717e6ee68e3084b83b/images/da99b1ec-9327-8a88-38dd-d1f93756e196.png=
+" alt=3D"" width=3D"660" height=3D"auto" style=3D"display:block;max-width:=
+660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius=
+:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D=
+"b332"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.=
+list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3Ddaaecdfec7&=
+e=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=
+=3D"332"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical=
+-align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" da=
+ta-testid=3D"image-332"><tbody><tr><td style=3D"border:0;border-radius:0;m=
+argin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/560=
+2b8a717e6ee68e3084b83b/images/e994db62-26ec-fa26-b12f-f0342a2f1974.jpg" wi=
+dth=3D"660" height=3D"auto" style=3D"display:block;max-width:100%;height:a=
+uto;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody>=
+</table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://bnds.us/yz1ryu"><span class=3D"mceImageBorder" style=3D=
+"border:0;border-width:2px;vertical-align:top;margin:0"><img role=3D"prese=
+ntation" class=3D"imageDropZone mceImage" src=3D"https://mcusercontent.com=
+/5602b8a717e6ee68e3084b83b/images/e994db62-26ec-fa26-b12f-f0342a2f1974.jpg=
+" alt=3D"" width=3D"660" height=3D"auto" style=3D"display:block;max-width:=
+660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-ri=
+ght:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gu=
+tterContainerId-321"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation"=
+><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;pa=
+dding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b321"><table w=
+idth=3D"100%" style=3D"border:0;background-color:#f8f8f8;border-radius:0;b=
+order-collapse:separate"><tbody><tr><td style=3D"padding-left:16px;padding=
+-right:16px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockCon=
+tainer"><div data-block-id=3D"321" class=3D"mceText" id=3D"d321" style=3D"=
+width:100%"><p><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Sheheerazaad brings new music=
+ to Belgium and The Netherlands </span></span></strong></p><p><br /></p><p=
+><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida=
+ Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">American songstre=
+ss </span><strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Gr=
+ande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">S=
+heherazaad</span></strong><span style=3D"font-family: 'Trebuchet MS'=2C 'L=
+ucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-=
+serif"> is going to tour with new material with her ensemble across the Be=
+lgian countryside in January and February. They will also return to Utrech=
+t for a one-off show in April.</span></p><p class=3D"mcePastedContent"><br=
+ /></p><p class=3D"mcePastedContent"><span style=3D"color:rgb(0=2C 0=2C 0)=
+;"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucid=
+a Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">28.01. =C2=A0Leu=
+ven (BE) 30CC/Predikherenkerk<br />29.01. =C2=A0Bruges (BE) Koninklijke St=
+adsschouwburg<br />30.01. =C2=A0Beveren (BE) CC Ter Vesten<br />31.01. =C2=
+=A0Eeklo (BE) Muziekclub N9<br />01.02. =C2=A0Roeselare (BE) De Spil<br />=
+05.02. =C2=A0Bornem (BE) Cultuurcentrum Ter Dilft<br />06.02. =C2=A0Zotteg=
+em (BE) <span style=3D"background-color: rgb(248=2C 248=2C 248)">CC Zoeteg=
+em</span><br />07.02. =C2=A0Lokeren (BE) CC Lokeren</span></span></p><p cl=
+ass=3D"mcePastedContent"><span style=3D"color:rgb(0=2C 0=2C 0);"><span sty=
+le=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unico=
+de'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">14.04. =C2=A0Utrecht (NL) Ti=
+voliVredenburg</span></span></p><p class=3D"mcePastedContent"><br /></p><p=
+ class=3D"mcePastedContent"><span style=3D"color:rgb(0=2C 0=2C 0);"><span=
+ style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans U=
+nicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=B7 </span></span><a=
+ href=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a7=
+17e6ee68e3084b83b&id=3D514db85709&e=3D083b4a56d5" target=3D"_blank"><stro=
+ng><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucid=
+a Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">book</span></str=
+ong></a><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family=
+: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sa=
+ns'=2C Tahoma=2C sans-serif"> tickets for the tour</span></span></p><p cla=
+ss=3D"mcePastedContent last-child"><span style=3D"color:rgb(0=2C 0=2C 0);"=
+><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida=
+ Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=B7 </span></s=
+pan><a href=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D56=
+02b8a717e6ee68e3084b83b&id=3D9b7ffe448a&e=3D083b4a56d5" target=3D"_blank"=
+><strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C=
+ 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">(re)disco=
+ver</span></strong></a><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><sp=
+an style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans=
+ Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=A0</span></span></=
+strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family:=
+ 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida San=
+s'=2C Tahoma=2C sans-serif">her latest single </span></span><em><span styl=
+e=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">Gulukara</span></span></em><span style=3D"color:rgb(0=2C 0=2C=
+ 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lu=
+cida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"> </span></spa=
+n></p></div></td></tr></tbody></table></td></tr></tbody></table></td></tr>=
+<tr><td style=3D"background-color:#f8f8f8;padding-top:12px;padding-bottom:=
+12px;padding-right:0;padding-left:0;border:0;border-radius:0" valign=3D"to=
+p" class=3D"mceImageBlockContainer" align=3D"center" id=3D"b331"><div><!--=
+[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.list-manage.com/=
+track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D7e5091ddd1&e=3D083b4a56d5"=
+ style=3D"display:block" target=3D"_blank" data-block-id=3D"331"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" style=3D"border-collapse:separate;margin:0;vertical-align:top;max-wid=
+th:100%;width:100%;height:auto" role=3D"presentation" data-testid=3D"image=
+-331"><tbody><tr><td style=3D"border:0;border-radius:0;margin:0" valign=3D=
+"top"><img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084=
+b83b/images/9c991116-5793-d0a4-5818-4f790e22828b.png" width=3D"660" height=
+=3D"auto" style=3D"display:block;max-width:100%;height:auto;border-radius:=
+0" class=3D"imageDropZone mceImage" /></td></tr></tbody></table></a><div><=
+!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.hearingthings.co/dawn-of-midi-interview-dysnomia/?f=
+bclid=3DPAdGRleAPgrQ9leHRuA2FlbQIxMABzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQA=
+Aadqz8lS5iOB98kqG50CpZcqOUyZRqd4VtqJ-Hv2l0k_n8kriFJD5XXvzfXKEg_aem_e-a0Tgp=
+9TQuRm0Y-IQ0HgA&utm_source=3Dig&utm_medium=3Dsocial&utm_content=3Dlink_in_=
+bio"><span class=3D"mceImageBorder" style=3D"border:0;border-width:2px;ver=
+tical-align:top;margin:0"><img role=3D"presentation" class=3D"imageDropZon=
+e mceImage" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/ima=
+ges/9c991116-5793-d0a4-5818-4f790e22828b.png" alt=3D"" width=3D"660" heigh=
+t=3D"auto" style=3D"display:block;max-width:660px;width:660px;height:auto"=
+/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius=
+:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D=
+"b333"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.=
+list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D0d32fc89ec&=
+e=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=
+=3D"333"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical=
+-align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" da=
+ta-testid=3D"image-333"><tbody><tr><td style=3D"border:0;border-radius:0;m=
+argin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/560=
+2b8a717e6ee68e3084b83b/images/f2174d63-9adc-7103-209f-15d7a1d92676.png" wi=
+dth=3D"660" height=3D"auto" style=3D"display:block;max-width:100%;height:a=
+uto;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody>=
+</table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.hearingthings.co/dawn-of-midi-interview-dysnomia/?f=
+bclid=3DPAdGRleAPgrQ9leHRuA2FlbQIxMABzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQA=
+Aadqz8lS5iOB98kqG50CpZcqOUyZRqd4VtqJ-Hv2l0k_n8kriFJD5XXvzfXKEg_aem_e-a0Tgp=
+9TQuRm0Y-IQ0HgA&utm_source=3Dig&utm_medium=3Dsocial&utm_content=3Dlink_in_=
+bio"><span class=3D"mceImageBorder" style=3D"border:0;border-width:2px;ver=
+tical-align:top;margin:0"><img role=3D"presentation" class=3D"imageDropZon=
+e mceImage" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/ima=
+ges/f2174d63-9adc-7103-209f-15d7a1d92676.png" alt=3D"" width=3D"660" heigh=
+t=3D"auto" style=3D"display:block;max-width:660px;width:660px;height:auto"=
+/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-ri=
+ght:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gu=
+tterContainerId-226"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation"=
+><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;pa=
+dding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b226"><table w=
+idth=3D"100%" style=3D"border:0;background-color:#f8f8f8;border-radius:0;b=
+order-collapse:separate"><tbody><tr><td style=3D"padding-left:16px;padding=
+-right:16px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockCon=
+tainer"><div data-block-id=3D"226" class=3D"mceText" id=3D"d226" style=3D"=
+width:100%"><p><span style=3D"font-family: Trebuchet MS=2C Lucida Grande=
+=2C Lucida Sans Unicode=2C Lucida Sans=2C Tahoma=2C sans-serif;"><strong><=
+span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sa=
+ns Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Dawn of Midi=E2=80=
+=99s eternal return</span></strong></span></p><p><br /></p><p><em><span st=
+yle=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">=E2=80=9COver a decade on from its original release=2C </span=
+></span><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"fon=
+t-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'L=
+ucida Sans'=2C Tahoma=2C sans-serif">Dawn of Midi</span></span></strong><s=
+pan style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuch=
+et MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tah=
+oma=2C sans-serif">=E2=80=99s Dysnomia remains a one-of-a-kind album. The=
+ trio that made it has the instrumentation of a jazz ensemble: upright bas=
+sist </span></span><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span s=
+tyle=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Uni=
+code'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Aakaash Israni</span></spa=
+n></strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-fam=
+ily: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida=
+ Sans'=2C Tahoma=2C sans-serif">=2C pianist </span></span><strong><span st=
+yle=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">Amino Belyamani</span></span></strong><span style=3D"color:rg=
+b(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Gra=
+nde'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=
+=2C and drummer </span></span><strong><span style=3D"color:rgb(0=2C 0=2C 0=
+);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Luci=
+da Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Qasim Naqvi</sp=
+an></span></strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"=
+font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">. The band has a jazz background=
+=2C and had released one earlier record of free improvisation=2C but they=
+ tacked hard in the opposite direction for Dysnomia=2C which consists of a=
+ single strictly composed piece of music based on the repetition and gradu=
+al development of complexly overlapping rhythms. The results sound somethi=
+ng like cubist techno=2C like being sucked into the monochrome kaleidoscop=
+e on the album cover and spit out 45 minutes later.=E2=80=9D</span></span>=
+</em></p><p><br /></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span sty=
+le=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unico=
+de'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Ahead of the trio=E2=80=99s=
+ first New York performance in over eight years as part of NYC Winter Jazz=
+fest=2C they sat down with Hearing Things=E2=80=99 Andy Cush to talk about=
+ </span></span><em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"=
+font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">Dysnomia</span></span></em><span s=
+tyle=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS=
+'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=
+=2C sans-serif">=2C opening for Radiohead at Madison Square Garden and the=
+ potentiality of a new album.</span></span></p><p><br /></p><p><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">=C2=B7 </span></span><a href=3D"https://erasedtapes.us13.list-ma=
+nage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3Dac55b252e9&e=3D083b4a56d5" target=3D"_blank"><strong><span style=3D"font-family: 'Trebuchet=
+ MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahom=
+a=2C sans-serif">read</span></strong></a><strong><span style=3D"color:rgb(=
+0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grand=
+e'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"> </s=
+pan></span></strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D=
+"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=
+=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">the conversation </span></span>=
+</p><p class=3D"last-child"><span style=3D"color:rgb(0=2C 0=2C 0);"><span=
+ style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans U=
+nicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=B7 </span></span><a=
+ href=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a7=
+17e6ee68e3084b83b&id=3Dba57cfb56c&e=3D083b4a56d5" target=3D"_blank"><stro=
+ng><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucid=
+a Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">(re)discover</sp=
+an></strong></a><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span styl=
+e=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicod=
+e'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"> </span></span></strong><em><=
+span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuc=
+het MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Ta=
+homa=2C sans-serif">Dysnomia</span></span></em></p></div></td></tr></tbody=
+></table></td></tr></tbody></table></td></tr><tr><td style=3D"background-c=
+olor:#f8f8f8;padding-top:12px;padding-bottom:12px;padding-right:0;padding-=
+left:0;border:0;border-radius:0" valign=3D"top" class=3D"mceImageBlockCont=
+ainer" align=3D"center" id=3D"b334"><div><!--[if !mso]><!--></div><a href=
+=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6e=
+e68e3084b83b&id=3Dfef1454850&e=3D083b4a56d5" style=3D"display:block" targ=
+et=3D"_blank" data-block-id=3D"334"><table align=3D"center" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-collapse=
+:separate;margin:0;vertical-align:top;max-width:100%;width:100%;height:aut=
+o" role=3D"presentation" data-testid=3D"image-334"><tbody><tr><td style=3D=
+"border:0;border-radius:0;margin:0" valign=3D"top"><img alt=3D"" src=3D"ht=
+tps://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/5dc49ac5-367d-043=
+8-617d-1b792afc2200.png" width=3D"660" height=3D"auto" style=3D"display:bl=
+ock;max-width:100%;height:auto;border-radius:0" class=3D"imageDropZone mce=
+Image" /></td></tr></tbody></table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.rivalconsoles.net/tour"><span class=3D"mceImageBord=
+er" style=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img r=
+ole=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https://mcuse=
+rcontent.com/5602b8a717e6ee68e3084b83b/images/5dc49ac5-367d-0438-617d-1b79=
+2afc2200.png" alt=3D"" width=3D"660" height=3D"auto" style=3D"display:bloc=
+k;max-width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius=
+:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D=
+"b336"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.=
+list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D30e1f2f1a6&=
+e=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=
+=3D"336"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical=
+-align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" da=
+ta-testid=3D"image-336"><tbody><tr><td style=3D"border:0;border-radius:0;m=
+argin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/560=
+2b8a717e6ee68e3084b83b/images/c062afd2-2393-ad38-63dc-5f236ec01b20.jpg" wi=
+dth=3D"660" height=3D"auto" style=3D"display:block;max-width:100%;height:a=
+uto;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody>=
+</table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.rivalconsoles.net/tour"><span class=3D"mceImageBord=
+er" style=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img r=
+ole=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https://mcuse=
+rcontent.com/5602b8a717e6ee68e3084b83b/images/c062afd2-2393-ad38-63dc-5f23=
+6ec01b20.jpg" alt=3D"" width=3D"660" height=3D"auto" style=3D"display:bloc=
+k;max-width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-ri=
+ght:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gu=
+tterContainerId-338"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation"=
+><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;pa=
+dding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b338"><table w=
+idth=3D"100%" style=3D"border:0;background-color:#f8f8f8;border-radius:0;b=
+order-collapse:separate"><tbody><tr><td style=3D"padding-left:16px;padding=
+-right:16px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockCon=
+tainer"><div data-block-id=3D"338" class=3D"mceText" id=3D"d338" style=3D"=
+width:100%"><p><span style=3D"font-family: Trebuchet MS=2C Lucida Grande=
+=2C Lucida Sans Unicode=2C Lucida Sans=2C Tahoma=2C sans-serif;"><strong><=
+span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sa=
+ns Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Rival Consoles conti=
+nues his </span></strong><em><strong><span style=3D"font-family: 'Trebuche=
+t MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Taho=
+ma=2C sans-serif">Landscape from Memory</span></strong></em><strong><span=
+ style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans U=
+nicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"> world tour</span></stro=
+ng></span></p><p><br /></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><spa=
+n style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans=
+ Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Ryan Lee West=E2=80=99=
+s </span></span><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span styl=
+e=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicod=
+e'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Rival Consoles</span></span><=
+/strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family=
+: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sa=
+ns'=2C Tahoma=2C sans-serif"> live A/V tour continues this year=2C with re=
+maining shows in Australia=2C a stop in India in February and European dat=
+es leading into the summer.</span></span></p><p><br /></p><p><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">30.01. Melbourne (AU) Recital Centre</span></span></p><p><span s=
+tyle=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS=
+'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=
+=2C sans-serif">31.01. Melbourne (AU) Recital Centre</span></span><strong>=
+<span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebu=
+chet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C T=
+ahoma=2C sans-serif"> </span></span></strong><em><span style=3D"color:rgb(=
+0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grand=
+e'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=E2=
+=80=94 sold out</span></span></em></p><p class=3D"mcePastedContent"><span=
+ style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet=
+ MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahom=
+a=2C sans-serif">06.02. Sydney (AU) City Recital Hall</span></span></p><p=
+ class=3D"mcePastedContent"><span style=3D"color:rgb(0=2C 0=2C 0);"><span=
+ style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans U=
+nicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">08.02. Canberra (AU) The=
+ Street Theatre</span></span></p><p class=3D"mcePastedContent"><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">15.02. Khetri (IN) Magnetic Fields Nomads </span></span></p><p><=
+span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuc=
+het MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Ta=
+homa=2C sans-serif">03.05. Prague (CZ) Spectaculare Festival</span></span>=
+</p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family:=
+ 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida San=
+s'=2C Tahoma=2C sans-serif">06.05. Warsaw (PL) Niebo</span></span></p><p><=
+span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuc=
+het MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Ta=
+homa=2C sans-serif">11.03. Copenhagen (DK) DR Studie 2</span></span></p><p=
+><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Treb=
+uchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C=
+ Tahoma=2C sans-serif">13.03. Stockholm (SE) Slaktkyrkan</span></span></p>=
+<p><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Tr=
+ebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=
+=2C Tahoma=2C sans-serif">14.03. Oslo (NO) Parkteatret</span></span></p><p=
+><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Treb=
+uchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C=
+ Tahoma=2C sans-serif">16.04. Gent (BE) Club Wintercircus</span></span></p=
+><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'T=
+rebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=
+=2C Tahoma=2C sans-serif">18.04. Rotterdam (NL) MOMO Festival</span></span=
+></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family=
+: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sa=
+ns'=2C Tahoma=2C sans-serif">23.04. Leipzig (DE) UT Connewitz</span></span=
+></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family=
+: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sa=
+ns'=2C Tahoma=2C sans-serif">24.04. Munich (DE) Ampere</span></span></p><p=
+><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Treb=
+uchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C=
+ Tahoma=2C sans-serif">01.05. Lisbon (PT) LAV</span></span></p><p><span st=
+yle=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">02.05. Porto (PT) Casa da M=C3=BAsica</span></span></p><p><sp=
+an style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuche=
+t MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Taho=
+ma=2C sans-serif">07.05. London (UK) KOKO</span></span></p><p><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">15.05. Edinburgh (UK) Liquid Room</span></span></p><p><span styl=
+e=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">16.05. Manchester (UK) Gorilla</span></span></p><p><span styl=
+e=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">27.06. Paris (FR) Marathon!</span></span></p><p><br /></p><p>=
+<span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebu=
+chet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C T=
+ahoma=2C sans-serif">=C2=B7 </span></span><a href=3D"https://erasedtapes.u=
+s13.list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3Da193481=
+c1b&e=3D083b4a56d5" target=3D"_blank"><strong><span style=3D"font-family:=
+ 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida San=
+s'=2C Tahoma=2C sans-serif">book</span></strong></a><strong><span style=3D=
+"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'L=
+ucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-=
+serif"> </span></span></strong><span style=3D"color:rgb(0=2C 0=2C 0);"><sp=
+an style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans=
+ Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">tickets to the tour</s=
+pan></span></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"f=
+ont-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=B7 </span></span><a href=3D"ht=
+tps://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6ee68e30=
+84b83b&id=3Dd078d69fc1&e=3D083b4a56d5" target=3D"_blank"><strong><span st=
+yle=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unic=
+ode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">read</span></strong></a><sp=
+an style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuche=
+t MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Taho=
+ma=2C sans-serif"> his interview with Beat Magazine</span></span></p><p cl=
+ass=3D"last-child"><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"=
+font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=B7 </span></span><a href=3D"ht=
+tps://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6ee68e30=
+84b83b&id=3D74327d61ad&e=3D083b4a56d5" target=3D"_blank"><strong><span st=
+yle=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unic=
+ode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">(re)discover</span></strong=
+></a><em><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"fo=
+nt-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C '=
+Lucida Sans'=2C Tahoma=2C sans-serif"> </span></span></strong><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">Landscape from Memory</span></span></em></p></div></td></tr></tb=
+ody></table></td></tr></tbody></table></td></tr><tr><td style=3D"backgroun=
+d-color:#f8f8f8;padding-top:12px;padding-bottom:12px;padding-right:0;paddi=
+ng-left:0;border:0;border-radius:0" valign=3D"top" class=3D"mceImageBlockC=
+ontainer" align=3D"center" id=3D"b337"><div><!--[if !mso]><!--></div><a h=
+ref=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717=
+e6ee68e3084b83b&id=3D949376197a&e=3D083b4a56d5" style=3D"display:block" t=
+arget=3D"_blank" data-block-id=3D"337"><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-colla=
+pse:separate;margin:0;vertical-align:top;max-width:100%;width:100%;height:=
+auto" role=3D"presentation" data-testid=3D"image-337"><tbody><tr><td style=
+=3D"border:0;border-radius:0;margin:0" valign=3D"top"><img alt=3D"" src=3D=
+"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/3f833d93-7497-=
+f789-7481-5e906502872b.png" width=3D"660" height=3D"auto" style=3D"display=
+:block;max-width:100%;height:auto;border-radius:0" class=3D"imageDropZone=
+ mceImage" /></td></tr></tbody></table></a><div><!--<![endif]--></div><di=
+v>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/editorials/behind-the-tapes-volume-=
+two-bell-orchestre-richard-reed-parry-in-conversation-with-nico-muhly"><sp=
+an class=3D"mceImageBorder" style=3D"border:0;border-width:2px;vertical-al=
+ign:top;margin:0"><img role=3D"presentation" class=3D"imageDropZone mceIma=
+ge" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/3f83=
+3d93-7497-f789-7481-5e906502872b.png" alt=3D"" width=3D"660" height=3D"aut=
+o" style=3D"display:block;max-width:660px;width:660px;height:auto"/></span=
+></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"background-color:#f8f8f8;padding-top:12px=
+;padding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius=
+:0" valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D=
+"b11"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.l=
+ist-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D6b4c2347fd&e=
+=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=3D=
+"11"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical-ali=
+gn:top;max-width:100%;width:100%;height:auto" role=3D"presentation" data-t=
+estid=3D"image-11"><tbody><tr><td style=3D"border:0;border-radius:0;margin=
+:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/5602b8a7=
+17e6ee68e3084b83b/images/4e5430cf-e6ed-7442-01c4-0badf4022a4e.jpg" width=
+=3D"660" height=3D"auto" style=3D"display:block;max-width:100%;height:auto=
+;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody></t=
+able></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/editorials/behind-the-tapes-volume-=
+two-bell-orchestre-richard-reed-parry-in-conversation-with-nico-muhly"><sp=
+an class=3D"mceImageBorder" style=3D"border:0;border-width:2px;vertical-al=
+ign:top;margin:0"><img role=3D"presentation" class=3D"imageDropZone mceIma=
+ge" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/4e54=
+30cf-e6ed-7442-01c4-0badf4022a4e.jpg" alt=3D"" width=3D"660" height=3D"aut=
+o" style=3D"display:block;max-width:660px;width:660px;height:auto"/></span=
+></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-ri=
+ght:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gu=
+tterContainerId-335"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation"=
+><tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;pa=
+dding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b335"><table w=
+idth=3D"100%" style=3D"border:0;background-color:#f8f8f8;border-radius:0;b=
+order-collapse:separate"><tbody><tr><td style=3D"padding-left:16px;padding=
+-right:16px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockCon=
+tainer"><div data-block-id=3D"335" class=3D"mceText" id=3D"d335" style=3D"=
+width:100%"><p><span style=3D"font-family: Trebuchet MS=2C Lucida Grande=
+=2C Lucida Sans Unicode=2C Lucida Sans=2C Tahoma=2C sans-serif;"><strong><=
+span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sa=
+ns Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Richard Reed Parry i=
+n conversation with Nico Muhly</span></strong></span></p><p><br /></p><p><=
+span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuc=
+het MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Ta=
+homa=2C sans-serif">We=E2=80=99ve shared the second volume of our editoria=
+l series </span></span><em><span style=3D"color:rgb(0=2C 0=2C 0);"><span s=
+tyle=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Uni=
+code'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Behind the Tapes</span></s=
+pan></em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-famil=
+y: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida S=
+ans'=2C Tahoma=2C sans-serif">=2C in which two creators are in conversatio=
+n with one another about their process=2C how they see the world=2C where=
+ they find inspiration and the space needed to create art. =C2=A0</span></=
+span></p><p><br /></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span sty=
+le=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unico=
+de'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">For the new issue=2C </span>=
+</span><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font=
+-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lu=
+cida Sans'=2C Tahoma=2C sans-serif">Arcade Fire</span></span></strong><spa=
+n style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet=
+ MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahom=
+a=2C sans-serif">=E2=80=99s </span></span><strong><span style=3D"color:rgb=
+(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Gran=
+de'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Ric=
+hard Reed Parry </span></span></strong><span style=3D"color:rgb(0=2C 0=2C=
+ 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lu=
+cida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">jumped on a v=
+ideo call with his peer and dear friend </span></span><strong><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">Nico Muhly</span></span></strong><span style=3D"color:rgb(0=2C 0=
+=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C=
+ 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">. The two=
+ begin their chat by discussing </span></span><strong><span style=3D"color=
+:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida=
+ Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif=
+">Bell Orchestre</span></span></strong><span style=3D"color:rgb(0=2C 0=2C=
+ 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lu=
+cida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=E2=80=99s </=
+span></span><em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"fon=
+t-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'L=
+ucida Sans'=2C Tahoma=2C sans-serif">As Seen Through Windows</span></span>=
+</em><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: '=
+Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=
+=2C Tahoma=2C sans-serif">=2C with Nico probing into the spaces in which i=
+t was created and its =E2=80=9Cspecificity of thought=E2=80=9D.</span></sp=
+an></p><p><br /></p><p><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C2=B7 </span></span><a href=
+=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6e=
+e68e3084b83b&id=3De27c84bd24&e=3D083b4a56d5" target=3D"_blank"><strong><s=
+pan style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida San=
+s Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">read</span></strong><=
+/a><strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-fam=
+ily: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida=
+ Sans'=2C Tahoma=2C sans-serif"> </span></span></strong><span style=3D"col=
+or:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucid=
+a Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-seri=
+f">the conversation </span></span></p><p class=3D"last-child"><span style=
+=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C=
+ 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sa=
+ns-serif">=C2=B7 </span></span><a href=3D"https://erasedtapes.us13.list-ma=
+nage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D24e084afcb&e=3D083b4a56d5" target=3D"_blank"><strong><span style=3D"font-family: 'Trebuchet=
+ MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahom=
+a=2C sans-serif">listen</span></strong></a><strong><span style=3D"color:rg=
+b(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Gra=
+nde'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"> <=
+/span></span></strong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">to the conversation </span></s=
+pan></p></div></td></tr></tbody></table></td></tr></tbody></table></td></t=
+r><tr><td style=3D"background-color:#f8f8f8;padding-top:12px;padding-botto=
+m:12px;padding-right:0;padding-left:0;border:0;border-radius:0" valign=3D"=
+top" class=3D"mceImageBlockContainer" align=3D"center" id=3D"b29"><div><!-=
+-[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.list-manage.com=
+/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3Dc7b741eceb&e=3D083b4a56d5=
+" style=3D"display:block" target=3D"_blank" data-block-id=3D"29"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" style=3D"border-collapse:separate;margin:0;vertical-align:top;max-wid=
+th:100%;width:100%;height:auto" role=3D"presentation" data-testid=3D"image=
+-29"><tbody><tr><td style=3D"border:0;border-radius:0;margin:0" valign=3D"=
+top"><img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b=
+83b/images/3962a74c-97e7-d64a-2af3-3a740bf9740c.jpg" width=3D"660" height=
+=3D"auto" style=3D"display:block;max-width:100%;height:auto;border-radius:=
+0" class=3D"imageDropZone mceImage" /></td></tr></tbody></table></a><div><=
+!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/store/releases"><span class=3D"mceI=
+mageBorder" style=3D"border:0;border-width:2px;vertical-align:top;margin:0=
+"><img role=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https=
+://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/3962a74c-97e7-d64a-2=
+af3-3a740bf9740c.jpg" alt=3D"" width=3D"660" height=3D"auto" style=3D"disp=
+lay:block;max-width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td valign=3D"top" class=3D"mceGutterContainer" id=3D"=
+gutterContainerId-37"><table border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation=
+"><tbody><tr><td style=3D"background-color:#f8f8f8;padding-top:12px;paddin=
+g-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius:0" val=
+ign=3D"top" class=3D"mceLayoutContainer" id=3D"b37"><table align=3D"center=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"=
+presentation" data-block-id=3D"37" id=3D"section_c9f196604c7ff2bd64cd99b7f=
+1dd612d" class=3D"mceLayout"><tbody><tr class=3D"mceRow"><td style=3D"back=
+ground-position:center;background-repeat:no-repeat;background-size:cover"=
+ valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" role=3D"presentation"><tbody><tr><td valign=3D"top" class=3D"=
+mceColumn" id=3D"mceColumnId--11" data-block-id=3D"-11" colspan=3D"12" wid=
+th=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"border:0;border-ra=
+dius:0" valign=3D"top" align=3D"center" id=3D"b-5"><table align=3D"center"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"p=
+resentation" data-block-id=3D"-5"><tbody><tr class=3D"mceRow"><td style=3D=
+"background-position:center;background-repeat:no-repeat;background-size:co=
+ver" valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" role=3D"presentation"><tbody><tr><td valign=3D"top" class=
+=3D"mceColumn" id=3D"mceColumnId--16" data-block-id=3D"-16" colspan=3D"12"=
+ width=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"border:0;border=
+-radius:0" valign=3D"top" id=3D"b36"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"=
+ data-block-id=3D"36"><tbody><tr class=3D"mceRow"><td style=3D"background-=
+position:center;background-repeat:no-repeat;background-size:cover;padding-=
+top:0px;padding-bottom:0px" valign=3D"top"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"24" width=3D"100%" style=3D"table-layout:fixed" role=
+=3D"presentation"><colgroup><col span=3D"1" width=3D"8.333333333333332%" /=
+><col span=3D"1" width=3D"8.333333333333332%" /><col span=3D"1" width=3D"8=
+=2E333333333333332%" /><col span=3D"1" width=3D"8.333333333333332%" /><col s=
+pan=3D"1" width=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.333333=
+333333332%" /><col span=3D"1" width=3D"8.333333333333332%" /><col span=3D"=
+1" width=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.3333333333333=
+32%" /><col span=3D"1" width=3D"8.333333333333332%" /><col span=3D"1" widt=
+h=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.333333333333332%" />=
+</colgroup><tbody><tr><td style=3D"padding-top:0;padding-bottom:0" valign=
+=3D"top" class=3D"mceColumn" id=3D"mceColumnId-314" data-block-id=3D"314"=
+ colspan=3D"4" width=3D"33.33333333333333%"><table border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr>=
+<td style=3D"background-color:transparent;padding-top:12px;padding-bottom:=
+12px;padding-right:0;padding-left:0;border:0;border-radius:0" valign=3D"to=
+p" class=3D"mceImageBlockContainer" align=3D"center" id=3D"b30"><div><!--[=
+if !mso]><!--></div><a href=3D"https://erasedtapes.us13.list-manage.com/t=
+rack/click?u=3D5602b8a717e6ee68e3084b83b&id=3De19657c796&e=3D083b4a56d5"=
+ style=3D"display:block" target=3D"_blank" data-block-id=3D"30"><table ali=
+gn=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"10=
+0%" style=3D"border-collapse:separate;margin:0;vertical-align:top;max-widt=
+h:100%;width:100%;height:auto" role=3D"presentation" data-testid=3D"image-=
+30"><tbody><tr><td style=3D"border:0;border-radius:0;margin:0" valign=3D"t=
+op"><img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b8=
+3b/images/1a5f279c-0680-2616-c42c-e391fdd85516.png" width=3D"220" height=
+=3D"auto" style=3D"display:block;max-width:100%;height:auto;border-radius:=
+0" class=3D"imageDropZone mceImage" /></td></tr></tbody></table></a><div><=
+!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/releases/eratm011-the-white-mages-o=
+de-to-final-fantasy"><span class=3D"mceImageBorder" style=3D"border:0;bord=
+er-width:2px;vertical-align:top;margin:0"><img role=3D"presentation" class=
+=3D"imageDropZone mceImage" src=3D"https://mcusercontent.com/5602b8a717e6e=
+e68e3084b83b/images/1a5f279c-0680-2616-c42c-e391fdd85516.png" alt=3D"" wid=
+th=3D"220" height=3D"auto" style=3D"display:block;max-width:220px;width:22=
+0px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td><td style=3D"padding-top:0;padding-bo=
+ttom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId-329" data-blo=
+ck-id=3D"329" colspan=3D"4" width=3D"33.33333333333333%"><table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation=
+"><tbody><tr><td style=3D"background-color:transparent;padding-top:12px;pa=
+dding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius:0"=
+ valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D"b3=
+28"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.lis=
+t-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D3cee8035c2&e=
+=3D083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=3D=
+"328"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical-=
+align:top;max-width:100%;width:100%;height:auto" role=3D"presentation" dat=
+a-testid=3D"image-328"><tbody><tr><td style=3D"border:0;border-radius:0;ma=
+rgin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/5602=
+b8a717e6ee68e3084b83b/images/f2b52d75-3774-0dbc-53be-5ec3a0f64e8b.png" wid=
+th=3D"220" height=3D"auto" style=3D"display:block;max-width:100%;height:au=
+to;border-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody><=
+/table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/releases/eratp178-tristan-perich-ja=
+mes-mcvinnie-infinity-gradient"><span class=3D"mceImageBorder" style=3D"bo=
+rder:0;border-width:2px;vertical-align:top;margin:0"><img role=3D"presenta=
+tion" class=3D"imageDropZone mceImage" src=3D"https://mcusercontent.com/56=
+02b8a717e6ee68e3084b83b/images/f2b52d75-3774-0dbc-53be-5ec3a0f64e8b.png" a=
+lt=3D"" width=3D"220" height=3D"auto" style=3D"display:block;max-width:220=
+px;width:220px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td><td style=3D"padding-top:0;padding-bo=
+ttom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId-323" data-blo=
+ck-id=3D"323" colspan=3D"4" width=3D"33.33333333333333%"><table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation=
+"><tbody><tr><td style=3D"background-color:transparent;padding-top:12px;pa=
+dding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius:0"=
+ valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D"b3=
+2"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.list=
+-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D6b5b73b698&e=3D=
+083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=3D"32=
+"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical-align:=
+top;max-width:100%;width:100%;height:auto" role=3D"presentation" data-test=
+id=3D"image-32"><tbody><tr><td style=3D"border:0;border-radius:0;margin:0"=
+ valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e=
+6ee68e3084b83b/images/cb9e438d-49da-9208-7e15-48a430fa06a2.png" width=3D"2=
+20" height=3D"auto" style=3D"display:block;max-width:100%;height:auto;bord=
+er-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody></table>=
+</a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/releases/eratp174-rival-consoles-la=
+ndscape-from-memory"><span class=3D"mceImageBorder" style=3D"border:0;bord=
+er-width:2px;vertical-align:top;margin:0"><img role=3D"presentation" class=
+=3D"imageDropZone mceImage" src=3D"https://mcusercontent.com/5602b8a717e6e=
+e68e3084b83b/images/cb9e438d-49da-9208-7e15-48a430fa06a2.png" alt=3D"" wid=
+th=3D"220" height=3D"auto" style=3D"display:block;max-width:220px;width:22=
+0px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbod=
+y></table></td></tr></tbody></table></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></t=
+r></tbody></table></td></tr></tbody></table></td></tr><tr><td style=3D"bac=
+kground-color:#f8f8f8;padding-top:12px;padding-bottom:12px;padding-right:0=
+;padding-left:0;border:0;border-radius:0" valign=3D"top" class=3D"mceImage=
+BlockContainer" align=3D"center" id=3D"b38"><div><!--[if !mso]><!--></div=
+><a href=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b=
+8a717e6ee68e3084b83b&id=3D95013552cf&e=3D083b4a56d5" style=3D"display:blo=
+ck" target=3D"_blank" data-block-id=3D"38"><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-=
+collapse:separate;margin:0;vertical-align:top;max-width:100%;width:100%;he=
+ight:auto" role=3D"presentation" data-testid=3D"image-38"><tbody><tr><td s=
+tyle=3D"border:0;border-radius:0;margin:0" valign=3D"top"><img alt=3D"" sr=
+c=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/f1cfa18e-2=
+658-5f40-d72a-40bd49fd6a94.jpg" width=3D"660" height=3D"auto" style=3D"dis=
+play:block;max-width:100%;height:auto;border-radius:0" class=3D"imageDropZ=
+one mceImage" /></td></tr></tbody></table></a><div><!--<![endif]--></div>=
+<div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/store"><span class=3D"mceImageBorde=
+r" style=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img ro=
+le=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https://mcuser=
+content.com/5602b8a717e6ee68e3084b83b/images/f1cfa18e-2658-5f40-d72a-40bd4=
+9fd6a94.jpg" alt=3D"" width=3D"660" height=3D"auto" style=3D"display:block=
+;max-width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td valign=3D"top" class=3D"mceGutterContainer" id=3D"=
+gutterContainerId-46"><table border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation=
+"><tbody><tr><td style=3D"background-color:#f8f8f8;padding-top:12px;paddin=
+g-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius:0" val=
+ign=3D"top" class=3D"mceLayoutContainer" id=3D"b46"><table align=3D"center=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"=
+presentation" data-block-id=3D"46" id=3D"section_131bafe53e1f058a94b08fc3a=
+0cc133b" class=3D"mceLayout"><tbody><tr class=3D"mceRow"><td style=3D"back=
+ground-position:center;background-repeat:no-repeat;background-size:cover"=
+ valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" role=3D"presentation"><tbody><tr><td valign=3D"top" class=3D"=
+mceColumn" id=3D"mceColumnId--12" data-block-id=3D"-12" colspan=3D"12" wid=
+th=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"border:0;border-ra=
+dius:0" valign=3D"top" align=3D"center" id=3D"b-7"><table align=3D"center"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"p=
+resentation" data-block-id=3D"-7"><tbody><tr class=3D"mceRow"><td style=3D=
+"background-position:center;background-repeat:no-repeat;background-size:co=
+ver" valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" role=3D"presentation"><tbody><tr><td valign=3D"top" class=
+=3D"mceColumn" id=3D"mceColumnId--17" data-block-id=3D"-17" colspan=3D"12"=
+ width=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"border:0;border=
+-radius:0" valign=3D"top" id=3D"b45"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"=
+ data-block-id=3D"45"><tbody><tr class=3D"mceRow"><td style=3D"background-=
+position:center;background-repeat:no-repeat;background-size:cover;padding-=
+top:0px;padding-bottom:0px" valign=3D"top"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"24" width=3D"100%" style=3D"table-layout:fixed" role=
+=3D"presentation"><colgroup><col span=3D"1" width=3D"8.333333333333332%" /=
+><col span=3D"1" width=3D"8.333333333333332%" /><col span=3D"1" width=3D"8=
+=2E333333333333332%" /><col span=3D"1" width=3D"8.333333333333332%" /><col s=
+pan=3D"1" width=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.333333=
+333333332%" /><col span=3D"1" width=3D"8.333333333333332%" /><col span=3D"=
+1" width=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.3333333333333=
+32%" /><col span=3D"1" width=3D"8.333333333333332%" /><col span=3D"1" widt=
+h=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.333333333333332%" />=
+</colgroup><tbody><tr><td style=3D"padding-top:0;padding-bottom:0" valign=
+=3D"top" class=3D"mceColumn" id=3D"mceColumnId-299" data-block-id=3D"299"=
+ colspan=3D"4" width=3D"33.33333333333333%"><table border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr>=
+<td style=3D"background-color:transparent;padding-top:12px;padding-bottom:=
+12px;padding-right:0;padding-left:0;border:0;border-radius:0" valign=3D"to=
+p" class=3D"mceImageBlockContainer" align=3D"center" id=3D"b41"><div><!--[=
+if !mso]><!--></div><a href=3D"https://erasedtapes.us13.list-manage.com/t=
+rack/click?u=3D5602b8a717e6ee68e3084b83b&id=3Dc3a86b486c&e=3D083b4a56d5"=
+ style=3D"display:block" target=3D"_blank" data-block-id=3D"41"><table ali=
+gn=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"10=
+0%" style=3D"border-collapse:separate;margin:0;vertical-align:top;max-widt=
+h:100%;width:100%;height:auto" role=3D"presentation" data-testid=3D"image-=
+41"><tbody><tr><td style=3D"border:0;border-radius:0;margin:0" valign=3D"t=
+op"><img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b8=
+3b/images/5602d142-f14a-9559-290e-6ab1941a32be.png" width=3D"220" height=
+=3D"auto" style=3D"display:block;max-width:100%;height:auto;border-radius:=
+0" class=3D"imageDropZone mceImage" /></td></tr></tbody></table></a><div><=
+!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/store/open-symmetry"><span class=3D=
+"mceImageBorder" style=3D"border:0;border-width:2px;vertical-align:top;mar=
+gin:0"><img role=3D"presentation" class=3D"imageDropZone mceImage" src=3D"=
+https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/5602d142-f14a-9=
+559-290e-6ab1941a32be.png" alt=3D"" width=3D"220" height=3D"auto" style=3D=
+"display:block;max-width:220px;width:220px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td><td style=3D"padding-top:0;padding-bo=
+ttom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId-330" data-blo=
+ck-id=3D"330" colspan=3D"4" width=3D"33.33333333333333%"><table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation=
+"><tbody><tr><td style=3D"background-color:transparent;padding-top:12px;pa=
+dding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius:0"=
+ valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D"b4=
+3"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.list=
+-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D9ee689d2d2&e=3D=
+083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=3D"43=
+"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical-align:=
+top;max-width:100%;width:100%;height:auto" role=3D"presentation" data-test=
+id=3D"image-43"><tbody><tr><td style=3D"border:0;border-radius:0;margin:0"=
+ valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e=
+6ee68e3084b83b/images/990ce7da-8ed5-cf74-a60a-da5672bd7113.png" width=3D"2=
+20" height=3D"auto" style=3D"display:block;max-width:100%;height:auto;bord=
+er-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody></table>=
+</a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/store/and-they-have-escaped-the-wei=
+ght-of-darkness-hoodie"><span class=3D"mceImageBorder" style=3D"border:0;b=
+order-width:2px;vertical-align:top;margin:0"><img role=3D"presentation" cl=
+ass=3D"imageDropZone mceImage" src=3D"https://mcusercontent.com/5602b8a717=
+e6ee68e3084b83b/images/990ce7da-8ed5-cf74-a60a-da5672bd7113.png" alt=3D""=
+ width=3D"220" height=3D"auto" style=3D"display:block;max-width:220px;widt=
+h:220px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td><td style=3D"padding-top:0;padding-bo=
+ttom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId-317" data-blo=
+ck-id=3D"317" colspan=3D"4" width=3D"33.33333333333333%"><table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation=
+"><tbody><tr><td style=3D"background-color:transparent;padding-top:12px;pa=
+dding-bottom:12px;padding-right:0;padding-left:0;border:0;border-radius:0"=
+ valign=3D"top" class=3D"mceImageBlockContainer" align=3D"center" id=3D"b3=
+9"><div><!--[if !mso]><!--></div><a href=3D"https://erasedtapes.us13.list=
+-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3Df7d0a13821&e=3D=
+083b4a56d5" style=3D"display:block" target=3D"_blank" data-block-id=3D"39=
+"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ width=3D"100%" style=3D"border-collapse:separate;margin:0;vertical-align:=
+top;max-width:100%;width:100%;height:auto" role=3D"presentation" data-test=
+id=3D"image-39"><tbody><tr><td style=3D"border:0;border-radius:0;margin:0"=
+ valign=3D"top"><img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e=
+6ee68e3084b83b/images/6801c090-d3ba-7ca0-28ca-9c203ec8419d.png" width=3D"2=
+20" height=3D"auto" style=3D"display:block;max-width:100%;height:auto;bord=
+er-radius:0" class=3D"imageDropZone mceImage" /></td></tr></tbody></table>=
+</a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/store/gaivotas-t-shirt"><span class=
+=3D"mceImageBorder" style=3D"border:0;border-width:2px;vertical-align:top;=
+margin:0"><img role=3D"presentation" class=3D"imageDropZone mceImage" src=
+=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/6801c090-d3=
+ba-7ca0-28ca-9c203ec8419d.png" alt=3D"" width=3D"220" height=3D"auto" styl=
+e=3D"display:block;max-width:220px;width:220px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbod=
+y></table></td></tr></tbody></table></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></t=
+r></tbody></table></td></tr></tbody></table></td></tr><tr><td style=3D"bac=
+kground-color:#f8f8f8;padding-top:12px;padding-bottom:12px;padding-right:0=
+;padding-left:0;border:0;border-radius:0" valign=3D"top" class=3D"mceImage=
+BlockContainer" align=3D"center" id=3D"b47"><div><!--[if !mso]><!--></div=
+><a href=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b=
+8a717e6ee68e3084b83b&id=3D086bf2eeff&e=3D083b4a56d5" style=3D"display:blo=
+ck" target=3D"_blank" data-block-id=3D"47"><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border-=
+collapse:separate;margin:0;vertical-align:top;max-width:100%;width:100%;he=
+ight:auto" role=3D"presentation" data-testid=3D"image-47"><tbody><tr><td s=
+tyle=3D"border:0;border-radius:0;margin:0" valign=3D"top"><img alt=3D"" sr=
+c=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/e48ac34a-e=
+dde-7d2a-1de7-c66d96b4db06.jpg" width=3D"660" height=3D"auto" style=3D"dis=
+play:block;max-width:100%;height:auto;border-radius:0" class=3D"imageDropZ=
+one mceImage" /></td></tr></tbody></table></a><div><!--<![endif]--></div>=
+<div>
+<!--[if mso]>
+<a href=3D"https://www.erasedtapes.com/store/releases"><span class=3D"mceI=
+mageBorder" style=3D"border:0;border-width:2px;vertical-align:top;margin:0=
+"><img role=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https=
+://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/e48ac34a-edde-7d2a-1=
+de7-c66d96b4db06.jpg" alt=3D"" width=3D"660" height=3D"auto" style=3D"disp=
+lay:block;max-width:660px;width:660px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr><tr><td style=3D"padding-top:0;padding-bottom:0;padding-ri=
+ght:0;padding-left:0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gu=
+tterContainerId-48"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" style=3D"border-collapse:separate" role=3D"presentation">=
+<tbody><tr><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;pad=
+ding-left:0;border:0;border-radius:0" valign=3D"top" id=3D"b48"><table wid=
+th=3D"100%" style=3D"border:0;background-color:#f8f8f8;border-radius:0;bor=
+der-collapse:separate"><tbody><tr><td style=3D"padding-left:24px;padding-r=
+ight:24px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockConta=
+iner"><div data-block-id=3D"48" class=3D"mceText" id=3D"d48" style=3D"widt=
+h:100%"><p style=3D"text-align: left;"><span style=3D"font-family: 'Trebuc=
+het MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Ta=
+homa=2C sans-serif">Words by Robert Raths and Anton Magnusson=C2=A0</span>=
+</p><p style=3D"text-align: left;"><span style=3D"font-family: 'Trebuchet=
+ MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahom=
+a=2C sans-serif">Editorial design by Robert Raths</span></p><p style=3D"te=
+xt-align: left;"><br /></p><p style=3D"text-align: left;"><span style=3D"f=
+ont-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">Artwork</span></p><p style=3D"text=
+-align: left;"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grand=
+e'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Fall=
+ing Apart Together tour poster by </span><a href=3D"https://erasedtapes.us=
+13.list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3Dcd609b02=
+58&e=3D083b4a56d5" target=3D"_blank"><strong><span style=3D"font-family:=
+ 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida San=
+s'=2C Tahoma=2C sans-serif">Studio Torsten Posselt</span></strong></a></p>=
+<p style=3D"text-align: left;"><br /></p><p style=3D"text-align: left;"><s=
+pan style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida San=
+s Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Photography</span></p=
+><p style=3D"text-align: left;"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">Tristan Perich by L.F.</span></p><p class=3D"" style=3D"text-=
+align: left;"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande=
+'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Peter=
+ Broderick by </span><a href=3D"https://erasedtapes.us13.list-manage.com/t=
+rack/click?u=3D5602b8a717e6ee68e3084b83b&id=3Da9ac33f2d1&e=3D083b4a56d5"=
+ target=3D"_blank"><strong><span style=3D"font-family: 'Trebuchet MS'=2C '=
+Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans=
+-serif">Peter Broderick</span></strong></a></p><p style=3D"text-align: lef=
+t;"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Luci=
+da Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">=C3=93lafur Arn=
+alds by </span><a href=3D"https://erasedtapes.us13.list-manage.com/track/c=
+lick?u=3D5602b8a717e6ee68e3084b83b&id=3Dbdec31ab70&e=3D083b4a56d5" target=
+=3D"_blank"><strong><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida=
+ Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif=
+">krassasig</span></strong></a></p><p style=3D"text-align: left;"><span st=
+yle=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unic=
+ode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Sheherazaad by </span><a hr=
+ef=3D"https://erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e=
+6ee68e3084b83b&id=3Da7ee0d3c35&e=3D083b4a56d5" target=3D"_blank"><strong>=
+<span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida S=
+ans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Zayira Ray</span></=
+strong></a></p><p style=3D"text-align: left;"><span style=3D"font-family:=
+ 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida San=
+s'=2C Tahoma=2C sans-serif">Dawn of Midi by </span><strong><span style=3D"=
+font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C=
+ 'Lucida Sans'=2C Tahoma=2C sans-serif">Robert Raths</span></strong></p><p=
+ class=3D"" style=3D"margin: 0px; padding: 0px; word-break: break-word; fo=
+nt-weight: 400; line-height: 1.5; text-align: left; letter-spacing: normal=
+; direction: ltr; caret-color: rgb(0=2C 0=2C 0); font-variant-caps: normal=
+; orphans: auto; text-indent: 0px; text-transform: none; white-space: norm=
+al; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-=
+decoration: none; mso-line-height-alt: 150%;"><span style=3D"color:rgb(0=
+=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande=
+'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">Richa=
+rd Reed Parry by </span></span><a href=3D"https://erasedtapes.us13.list-ma=
+nage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D4db3c0d070&e=3D083b4a56d5" target=3D"_blank" style=3D"word-break: break-word; color: rgb(0=
+=2C 0=2C 0); font-style: normal; font-weight: normal; direction: ltr;"><st=
+rong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: '=
+Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=
+=2C Tahoma=2C sans-serif">Zachary Hertzman</span></span></strong></a></p><=
+p class=3D"last-child" style=3D"margin: 0px; padding: 0px; word-break: bre=
+ak-word; font-weight: 400; line-height: 1.5; text-align: left; letter-spac=
+ing: normal; direction: ltr; caret-color: rgb(0=2C 0=2C 0); font-variant-c=
+aps: normal; orphans: auto; text-indent: 0px; text-transform: none; white-=
+space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width:=
+ 0px; text-decoration: none; mso-line-height-alt: 150%;"><span style=3D"co=
+lor:rgb(0=2C 0=2C 0);"><span style=3D"font-family: 'Trebuchet MS'=2C 'Luci=
+da Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-ser=
+if">Nico Muhly by </span></span><a href=3D"https://erasedtapes.us13.list-m=
+anage.com/track/click?u=3D5602b8a717e6ee68e3084b83b&id=3D878756360b&e=3D083b4a56d5" target=3D"_blank" style=3D"word-break: break-word; color: rgb(0=
+=2C 0=2C 0); font-style: normal; font-weight: normal; direction: ltr;"><st=
+rong><span style=3D"color:rgb(0=2C 0=2C 0);"><span style=3D"font-family: '=
+Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=
+=2C Tahoma=2C sans-serif">Heidi Solander</span></span></strong></a></p></d=
+iv></td></tr></tbody></table></td></tr></tbody></table></td></tr><tr><td v=
+align=3D"top" class=3D"mceGutterContainer" id=3D"gutterContainerId-58"><ta=
+ble border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=
+=3D"border-collapse:separate" role=3D"presentation"><tbody><tr><td style=
+=3D"background-color:#f8f8f8;padding-top:12px;padding-bottom:12px;padding-=
+right:0;padding-left:0;border:0;border-radius:0" valign=3D"top" class=3D"m=
+ceLayoutContainer" id=3D"b58"><table align=3D"center" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" data-blo=
+ck-id=3D"58" id=3D"section_c2552e5d24bdee149d25c5078162b572" class=3D"mceL=
+ayout"><tbody><tr class=3D"mceRow"><td style=3D"background-position:center=
+;background-repeat:no-repeat;background-size:cover" valign=3D"top"><table=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"p=
+resentation"><tbody><tr><td valign=3D"top" class=3D"mceColumn" id=3D"mceCo=
+lumnId--13" data-block-id=3D"-13" colspan=3D"12" width=3D"100%"><table bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"prese=
+ntation"><tbody><tr><td style=3D"border:0;border-radius:0" valign=3D"top"=
+ align=3D"center" id=3D"b-9"><table align=3D"center" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" data-bloc=
+k-id=3D"-9"><tbody><tr class=3D"mceRow"><td style=3D"background-position:c=
+enter;background-repeat:no-repeat;background-size:cover" valign=3D"top"><t=
+able border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=
+=3D"presentation"><tbody><tr><td valign=3D"top" class=3D"mceColumn" id=3D"=
+mceColumnId--18" data-block-id=3D"-18" colspan=3D"12" width=3D"100%"><tabl=
+e border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"=
+presentation"><tbody><tr><td style=3D"border:0;border-radius:0" valign=3D"=
+top" id=3D"b57"><table align=3D"center" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" width=3D"100%" role=3D"presentation" data-block-id=3D"57"><=
+tbody><tr class=3D"mceRow"><td style=3D"background-position:center;backgro=
+und-repeat:no-repeat;background-size:cover;padding-top:0px;padding-bottom:=
+0px" valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"2=
+4" width=3D"100%" style=3D"table-layout:fixed" role=3D"presentation"><colg=
+roup><col span=3D"1" width=3D"8.333333333333332%" /><col span=3D"1" width=
+=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.333333333333332%" /><=
+col span=3D"1" width=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.3=
+33333333333332%" /><col span=3D"1" width=3D"8.333333333333332%" /><col spa=
+n=3D"1" width=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.33333333=
+3333332%" /><col span=3D"1" width=3D"8.333333333333332%" /><col span=3D"1"=
+ width=3D"8.333333333333332%" /><col span=3D"1" width=3D"8.333333333333332=
+%" /><col span=3D"1" width=3D"8.333333333333332%" /></colgroup><tbody><tr>=
+<td style=3D"padding-top:0;padding-bottom:0" valign=3D"top" class=3D"mceCo=
+lumn" id=3D"mceColumnId-50" data-block-id=3D"50" colspan=3D"3" width=3D"25=
+%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"=
+ role=3D"presentation"><tbody><tr><td style=3D"background-color:transparen=
+t;padding-top:12px;padding-bottom:12px;padding-right:0;padding-left:0;bord=
+er:0;border-radius:0" valign=3D"top" class=3D"mceImageBlockContainer" alig=
+n=3D"center" id=3D"b49"><div><!--[if !mso]><!--></div><a href=3D"https://=
+erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b83b=
+&id=3D81c29fb989&e=3D083b4a56d5" style=3D"display:block" target=3D"_blank=
+" data-block-id=3D"49"><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" width=3D"85%" style=3D"border-collapse:separate;marg=
+in:0;vertical-align:top;max-width:85%;width:85%;height:auto" role=3D"prese=
+ntation" data-testid=3D"image-49"><tbody><tr><td style=3D"border:0;border-=
+radius:0;margin:0" valign=3D"top"><img alt=3D"" src=3D"https://mcuserconte=
+nt.com/5602b8a717e6ee68e3084b83b/images/0aafc086-02ff-622f-a568-c3d26d5650=
+7c.png" width=3D"140.25" height=3D"auto" style=3D"display:block;max-width:=
+100%;height:auto;border-radius:0" class=3D"imageDropZone mceImage" /></td>=
+</tr></tbody></table></a><div><!--<![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://erasedtapes.bandcamp.com"><span class=3D"mceImageBorder=
+" style=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img rol=
+e=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https://mcuserc=
+ontent.com/5602b8a717e6ee68e3084b83b/images/0aafc086-02ff-622f-a568-c3d26d=
+56507c.png" alt=3D"" width=3D"140.25" height=3D"auto" style=3D"display:blo=
+ck;max-width:140.25px;width:140.25px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td><td style=3D"padding-top:0;padding-bo=
+ttom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId-52" data-bloc=
+k-id=3D"52" colspan=3D"3" width=3D"25%"><table border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td=
+ style=3D"background-color:transparent;padding-top:12px;padding-bottom:12p=
+x;padding-right:0;padding-left:0;border:0;border-radius:0" valign=3D"top"=
+ class=3D"mceImageBlockContainer" align=3D"center" id=3D"b51"><div><!--[i=
+f !mso]><!--></div><a href=3D"https://erasedtapes.us13.list-manage.com/tra=
+ck/click?u=3D5602b8a717e6ee68e3084b83b&id=3D12cdbc1462&e=3D083b4a56d5" st=
+yle=3D"display:block" target=3D"_blank" data-block-id=3D"51"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"85%"=
+ style=3D"border-collapse:separate;margin:0;vertical-align:top;max-width:8=
+5%;width:85%;height:auto" role=3D"presentation" data-testid=3D"image-51"><=
+tbody><tr><td style=3D"border:0;border-radius:0;margin:0" valign=3D"top"><=
+img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/im=
+ages/97444c0c-aef4-1a74-c0e1-a9af282fdf2f.jpg" width=3D"140.25" height=3D"=
+auto" style=3D"display:block;max-width:100%;height:auto;border-radius:0" c=
+lass=3D"imageDropZone mceImage" /></td></tr></tbody></table></a><div><!--<=
+![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://web-cdn.bsky.app/profile/erasedtapes.com"><span class=
+=3D"mceImageBorder" style=3D"border:0;border-width:2px;vertical-align:top;=
+margin:0"><img role=3D"presentation" class=3D"imageDropZone mceImage" src=
+=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/images/97444c0c-ae=
+f4-1a74-c0e1-a9af282fdf2f.jpg" alt=3D"" width=3D"140.25" height=3D"auto" s=
+tyle=3D"display:block;max-width:140.25px;width:140.25px;height:auto"/></sp=
+an></a>
+<![endif]-->
+</div></td></tr></tbody></table></td><td style=3D"padding-top:0;padding-bo=
+ttom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId-54" data-bloc=
+k-id=3D"54" colspan=3D"3" width=3D"25%"><table border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td=
+ style=3D"background-color:transparent;padding-top:12px;padding-bottom:12p=
+x;padding-right:0;padding-left:0;border:0;border-radius:0" valign=3D"top"=
+ class=3D"mceImageBlockContainer" align=3D"center" id=3D"b53"><div><!--[i=
+f !mso]><!--></div><a href=3D"https://erasedtapes.us13.list-manage.com/tra=
+ck/click?u=3D5602b8a717e6ee68e3084b83b&id=3D4708cd71bb&e=3D083b4a56d5" st=
+yle=3D"display:block" target=3D"_blank" data-block-id=3D"53"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"85%"=
+ style=3D"border-collapse:separate;margin:0;vertical-align:top;max-width:8=
+5%;width:85%;height:auto" role=3D"presentation" data-testid=3D"image-53"><=
+tbody><tr><td style=3D"border:0;border-radius:0;margin:0" valign=3D"top"><=
+img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/im=
+ages/06ee5c63-c4e8-70bc-79d1-74c90e43ef6c.jpg" width=3D"140.25" height=3D"=
+auto" style=3D"display:block;max-width:100%;height:auto;border-radius:0" c=
+lass=3D"imageDropZone mceImage" /></td></tr></tbody></table></a><div><!--<=
+![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://instagram.com/erasedtapesrecords"><span class=3D"mceIma=
+geBorder" style=3D"border:0;border-width:2px;vertical-align:top;margin:0">=
+<img role=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https:/=
+/mcusercontent.com/5602b8a717e6ee68e3084b83b/images/06ee5c63-c4e8-70bc-79d=
+1-74c90e43ef6c.jpg" alt=3D"" width=3D"140.25" height=3D"auto" style=3D"dis=
+play:block;max-width:140.25px;width:140.25px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td><td style=3D"padding-top:0;padding-bo=
+ttom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId-56" data-bloc=
+k-id=3D"56" colspan=3D"3" width=3D"25%"><table border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td=
+ style=3D"background-color:transparent;padding-top:12px;padding-bottom:12p=
+x;padding-right:0;padding-left:0;border:0;border-radius:0" valign=3D"top"=
+ class=3D"mceImageBlockContainer" align=3D"center" id=3D"b55"><div><!--[i=
+f !mso]><!--></div><a href=3D"https://erasedtapes.us13.list-manage.com/tra=
+ck/click?u=3D5602b8a717e6ee68e3084b83b&id=3Dc6fd2ef441&e=3D083b4a56d5" st=
+yle=3D"display:block" target=3D"_blank" data-block-id=3D"55"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"85%"=
+ style=3D"border-collapse:separate;margin:0;vertical-align:top;max-width:8=
+5%;width:85%;height:auto" role=3D"presentation" data-testid=3D"image-55"><=
+tbody><tr><td style=3D"border:0;border-radius:0;margin:0" valign=3D"top"><=
+img alt=3D"" src=3D"https://mcusercontent.com/5602b8a717e6ee68e3084b83b/im=
+ages/bedc1934-c0fd-467b-acf1-ea209baecfd2.jpg" width=3D"140.25" height=3D"=
+auto" style=3D"display:block;max-width:100%;height:auto;border-radius:0" c=
+lass=3D"imageDropZone mceImage" /></td></tr></tbody></table></a><div><!--<=
+![endif]--></div><div>
+<!--[if mso]>
+<a href=3D"https://facebook.com/erasedtapes"><span class=3D"mceImageBorder=
+" style=3D"border:0;border-width:2px;vertical-align:top;margin:0"><img rol=
+e=3D"presentation" class=3D"imageDropZone mceImage" src=3D"https://mcuserc=
+ontent.com/5602b8a717e6ee68e3084b83b/images/bedc1934-c0fd-467b-acf1-ea209b=
+aecfd2.jpg" alt=3D"" width=3D"140.25" height=3D"auto" style=3D"display:blo=
+ck;max-width:140.25px;width:140.25px;height:auto"/></span></a>
+<![endif]-->
+</div></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbod=
+y></table></td></tr></tbody></table></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></t=
+r></tbody></table></td></tr></tbody></table></td></tr></tbody></table></td=
+></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table>=
+<!--[if (gte mso 9)|(IE)]></td></tr></table><![endif]--></td></tr></tbod=
+y><tbody data-block-id=3D"66" class=3D"mceWrapper"><tr><td style=3D"backgr=
+ound-color:#f8f8f8" valign=3D"top" align=3D"center" class=3D"mceSectionFoo=
+ter"><!--[if (gte mso 9)|(IE)]><table align=3D"center" border=3D"0" cells=
+pacing=3D"0" cellpadding=3D"0" width=3D"660" style=3D"width:660px;"><tr><t=
+d><![endif]--><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wid=
+th=3D"100%" style=3D"max-width:660px" role=3D"presentation"><tbody><tr><td=
+ style=3D"background-color:#ffffff" valign=3D"top" class=3D"mceWrapperInne=
+r"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" role=3D"presentation" data-block-id=3D"65"><tbody><tr cla=
+ss=3D"mceRow"><td style=3D"background-position:center;background-repeat:no=
+-repeat;background-size:cover" valign=3D"top"><table border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><t=
+r><td style=3D"padding-top:0;padding-bottom:0" valign=3D"top" class=3D"mce=
+Column" id=3D"mceColumnId--15" data-block-id=3D"-15" colspan=3D"12" width=
+=3D"100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" role=3D"presentation"><tbody><tr><td style=3D"background-color:#f8f=
+8f8;padding-top:8px;padding-bottom:8px;padding-right:8px;padding-left:8px;=
+border:0;border-radius:0" valign=3D"top" id=3D"b64"><table align=3D"center=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"=
+presentation" data-block-id=3D"64" id=3D"section_4fa15b0dd322b64036183bf6b=
+0fa3dd7" class=3D"mceFooterSection"><tbody><tr class=3D"mceRow"><td style=
+=3D"background-color:#f8f8f8;background-position:center;background-repeat:=
+no-repeat;background-size:cover;padding-top:0px;padding-bottom:0px" valign=
+=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"12" width=3D=
+"100%" role=3D"presentation"><tbody><tr><td style=3D"padding-top:0;padding=
+-bottom:0" valign=3D"top" class=3D"mceColumn" id=3D"mceColumnId--3" data-b=
+lock-id=3D"-3" colspan=3D"12" width=3D"100%"><table border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr=
+><td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-left:=
+0" valign=3D"top" class=3D"mceGutterContainer" id=3D"gutterContainerId-62"=
+><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" st=
+yle=3D"border-collapse:separate" role=3D"presentation"><tbody><tr><td styl=
+e=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-left:0;border:=
+0;border-radius:0" valign=3D"top" align=3D"center" id=3D"b62"><table width=
+=3D"100%" style=3D"border:0;background-color:transparent;border-radius:0;b=
+order-collapse:separate"><tbody><tr><td style=3D"padding-left:16px;padding=
+-right:16px;padding-top:12px;padding-bottom:12px" class=3D"mceTextBlockCon=
+tainer"><div data-block-id=3D"62" class=3D"mceText" id=3D"d62" style=3D"di=
+splay:inline-block;width:100%"><p style=3D"text-align: center;"><span styl=
+e=3D"font-size: 14px"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucid=
+a Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-seri=
+f">=C2=A9 2026 Erased Tapes Records Ltd. All rights reserved. All tapes er=
+ased. </span></span></p><p style=3D"text-align: center;"><a href=3D"https:=
+//erasedtapes.us13.list-manage.com/track/click?u=3D5602b8a717e6ee68e3084b8=
+3b&id=3D3639751865&e=3D083b4a56d5" target=3D"_blank"><span style=3D"font-=
+size: 14px"><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=
+=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">erased=
+tapes.com</span></span></a><br /></p><p style=3D"text-align: center;" clas=
+s=3D"last-child"><span style=3D"font-size: 12px"><span style=3D"font-famil=
+y: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida S=
+ans'=2C Tahoma=2C sans-serif">1 Mentmore Terrace=2C London E8 3PN=2C UK</s=
+pan></span><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=
+=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><br />=
+</span><span style=3D"font-size: 12px"><span style=3D"font-family: 'Trebuc=
+het MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Ta=
+homa=2C sans-serif">Want to change how you receive these emails?</span></s=
+pan><span style=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Luci=
+da Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif"><br /></span><s=
+pan style=3D"font-size: 12px"><span style=3D"font-family: 'Trebuchet MS'=
+=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=2C=
+ sans-serif">You can </span></span><a href=3D"https://erasedtapes.us13.lis=
+t-manage.com/profile?u=3D5602b8a717e6ee68e3084b83b&id=3D417258f9db&e=3D083b4a56d5&c=3D6907792bc3"><span style=3D"font-size: 12px"><span style=3D"font-=
+family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Luc=
+ida Sans'=2C Tahoma=2C sans-serif">update your preferences</span></span></=
+a><span style=3D"font-size: 12px"><span style=3D"font-family: 'Trebuchet M=
+S'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode'=2C 'Lucida Sans'=2C Tahoma=
+=2C sans-serif"> or </span></span><a href=3D"https://erasedtapes.us13.list=
+-manage.com/unsubscribe?u=3D5602b8a717e6ee68e3084b83b&id=3D417258f9db&t=3D=
+b&e=3D083b4a56d5&c=3D6907792bc3"><span style=3D"font-size: 12px"><span style=
+=3D"font-family: 'Trebuchet MS'=2C 'Lucida Grande'=2C 'Lucida Sans Unicode=
+'=2C 'Lucida Sans'=2C Tahoma=2C sans-serif">unsubscribe</span></span></a><=
+/p></div></td></tr></tbody></table></td></tr></tbody></table></td></tr><tr=
+><td style=3D"border:0;border-radius:0" valign=3D"top" class=3D"mceLayoutC=
+ontainer" align=3D"center" id=3D"b-2"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"=
+ data-block-id=3D"-2"><tbody><tr class=3D"mceRow"><td style=3D"background-=
+position:center;background-repeat:no-repeat;background-size:cover;padding-=
+top:0px;padding-bottom:0px" valign=3D"top"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"24" width=3D"100%" role=3D"presentation"><tbody></tb=
+ody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr>=
+</tbody></table></td></tr></tbody></table></td></tr></tbody></table></td><=
+/tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table><!=
+--[if (gte mso 9)|(IE)]></td></tr></table><![endif]--></td></tr></tbody>=
+</table>
+</td>
+</tr>
+</tbody></table>
+</center>
+</body></html>
+--_----------=_MCPart_671478884--

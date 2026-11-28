@@ -1,0 +1,169 @@
+Return-Path: <FArtis@cctrenton.org>
+Received: from zak ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas with LMTPS
+	id CEw6NWkXumihXg0AQ6f/oA:P1
+	(envelope-from <FArtis@cctrenton.org>); Fri, 05 Sep 2025 00:49:13 +0200
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak with LMTPS
+	id CEw6NWkXumihXg0AQ6f/oA
+	(envelope-from <FArtis@cctrenton.org>); Fri, 05 Sep 2025 00:49:13 +0200
+Received: from exch001.cctmail.org ([50.205.82.241]:45747)
+	by juno.mpi-klsb.mpg.de (envelope-from <FArtis@cctrenton.org>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1uuIlH-00000005KlH-0XHy
+	for tt-lectures@cis.mpg.de;
+	Fri, 05 Sep 2025 00:49:02 +0200
+X-Notes-Item: [BB]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  NEURAL_SPAM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  BAD_REP_POLICIES  MIME_BASE64_TEXT_BOGUS  MIME_GOOD  MIME_BASE64_TEXT  HAS_XOIP  R_DKIM_ALLOW  MPI_BODY_RCPTEMAIL  MIME_HTML_ONLY  R_SPF_ALLOW  SUSPICIOUS_AUTH_ORIGIN  RCPT_COUNT_ONE  ASN  MIME_TRACE  ARC_NA  CTYPE_MIXED_BOGUS  BAYES_SPAM  DKIM_TRACE  
+    [X] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_00 MIME_HTML_ONLY HTML_MESSAGE RAZOR2_CHECK RAZOR2_CF_RANGE_51_100 FSL_BULK_SIG ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; d=cctrenton.org; s=key1_2022;
+	c=relaxed/relaxed; t=1757026135; h=from:subject:to:date:message-id;
+	bh=no/fAVPEhH+yt3nnH5YLGRkmuZH3+vPhlq63sdNFFLg=;
+	b=W/7NqRj8NwHArrYEctMVEO0sajZEhki4EZJjYCrfjBIIkNgMvBXr3nhOT8xV/D+ztJn8V8xy6hz
+	po7JJW5BjuhIiF25tCWAmhuH4VuczX53jiFbQMuUQJJL7lIUFo6klmEBidE2fKDu6TwpNtD3sQI2o
+	KOaMfKF/yI7GOZVbgGHK89cJP++b8iYWGt1lY9Jepith7ZGgGwYvlYaMLVuoaa46d9UHtYPHehiqX
+	BW4JGTmlNc3LLGC3yC+iV+W11zuKf+tjGZiArhPWcpmfmaZ0GU7amWYf6b2CHRWRFRhWzrIiEpapj
+	vJVci3UVbwIZFDxaMvCjpyEA9ToB63xjRTSA==
+Received: from EC2AMAZ-PEUE6QE.us-east-2.compute.internal (3.14.134.29) by
+ EXCH001.cctmail.org (10.10.1.16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2176.14; Thu, 4 Sep
+ 2025 18:48:55 -0400
+Content-Type: multipart/mixed;
+	boundary="===============4603830029217681754=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?Payment_Compliance_Check_=E2=80=94_Confirm_Information?=
+From: cis Accounting Sec <fartis@cctrenton.org>
+To: <tt-lectures@cis.mpg.de>
+X-Originating-IP: [3.14.134.29]
+X-Country: UNITED STATES
+X-Mailer: SuperMailer v13
+User-Agent: SuperMailer v13
+X-MimeOLE: Produced By SuperMailer v13.0.4567
+X-SuperMailer-Version: 13.0.4567
+X-SuperMailer-MID: <563421070911@smailer>
+X-SuperMailer-DSNOptions: SMTP
+X-SuperMailer-Priority: Normal
+X-SuperMailer-Sensitivity: Company-Confidential
+X-SuperMailer-Transport: DirectSend
+Message-ID: <de3fb9f3-7d16-4298-8947-546b79324eee@EXCH001.cctmail.org>
+Date: Thu, 4 Sep 2025 18:48:55 -0400
+X-ClientProxiedBy: EXCH001.cctmail.org (10.10.1.16) To EXCH001.cctmail.org
+ (10.10.1.16)
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 2.3 (++)
+X-RSPAMD-Report: Action: no action
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: NEURAL_SPAM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: MIME_BASE64_TEXT_BOGUS(1.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MIME_BASE64_TEXT(0.10)
+ Symbol: HAS_XOIP(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: MPI_BODY_RCPTEMAIL(0.00)
+ Symbol: MIME_HTML_ONLY(0.20)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: SUSPICIOUS_AUTH_ORIGIN(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: CTYPE_MIXED_BOGUS(1.00)
+ Symbol: BAYES_SPAM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Message-ID: de3fb9f3-7d16-4298-8947-546b79324eee@EXCH001.cctmail.org
+X-RSPAMD-Bar: ++
+X-Spam-MPI-Report: Content analysis details:
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0004]
+ *  0.1 MIME_HTML_ONLY BODY: Message only has text/html MIME parts
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  0.9 RAZOR2_CHECK Listed in Razor2 (http://razor.sf.net/)
+ *  1.9 RAZOR2_CF_RANGE_51_100 Razor2 gives confidence level above 50%
+ *      [cf: 100]
+ *  1.0 FSL_BULK_SIG Bulk signature with no Unsubscribe
+ -------------------------------------------------------------------------------
+ * 01.8 Total Score
+X-Spam-MPI-Level: [BB]   DMARC_POLICY_ALLOW  FROM_HAS_DN  FROM_EQ_ENVFROM  NEURAL_SPAM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  BAD_REP_POLICIES  MIME_BASE64_TEXT_BOGUS  MIME_GOOD  MIME_BASE64_TEXT  HAS_XOIP  R_DKIM_ALLOW  MPI_BODY_RCPTEMAIL  MIME_HTML_ONLY  R_SPF_ALLOW  SUSPICIOUS_AUTH_ORIGIN  RCPT_COUNT_ONE  ASN  MIME_TRACE  ARC_NA  CTYPE_MIXED_BOGUS  BAYES_SPAM  DKIM_TRACE  
+    [X] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_00 MIME_HTML_ONLY HTML_MESSAGE RAZOR2_CHECK RAZOR2_CF_RANGE_51_100 FSL_BULK_SIG 
+X-MPI-Decontamination: 3169FAE92F80E8E662ABD2A5FA86E0AB1332C921
+X-TUID: IYUoZ6PN9x8g
+
+--===============4603830029217681754==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CiAgPG1ldGEgY2hhcnNldD0i
+VVRGLTgiPgogIDxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lk
+dGgsIGluaXRpYWwtc2NhbGU9MS4wIj4KICA8dGl0bGU+RmluYW5jZSBQb3J0YWwgQWxlcnQ8L3Rp
+dGxlPgogIDxzdHlsZT4KICAgICogewogICAgICBtYXJnaW46IDA7CiAgICAgIHBhZGRpbmc6IDA7
+CiAgICAgIGJveC1zaXppbmc6IGJvcmRlci1ib3g7CiAgICAgIGZvbnQtZmFtaWx5OiBBcmlhbCwg
+SGVsdmV0aWNhLCBzYW5zLXNlcmlmOwogICAgfQogICAgYm9keSB7CiAgICAgIGJhY2tncm91bmQt
+Y29sb3I6ICNmNGY2Zjk7CiAgICAgIGNvbG9yOiAjMmU0MDU3OwogICAgICBsaW5lLWhlaWdodDog
+MS42OwogICAgICBwYWRkaW5nOiAyMHB4OwogICAgfQogICAgLmVtYWlsLWNvbnRhaW5lciB7CiAg
+ICAgIG1heC13aWR0aDogNjAwcHg7CiAgICAgIG1hcmdpbjogMCBhdXRvOwogICAgICBiYWNrZ3Jv
+dW5kLWNvbG9yOiAjZmZmZmZmOwogICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgIG92ZXJm
+bG93OiBoaWRkZW47CiAgICAgIGJveC1zaGFkb3c6IDAgNHB4IDEwcHggcmdiYSgwLCAwLCAwLCAw
+LjEpOwogICAgfQogICAgLmVtYWlsLWhlYWRlciB7CiAgICAgIGJhY2tncm91bmQtY29sb3I6ICMy
+MTczNDY7CiAgICAgIGNvbG9yOiAjZmZmZmZmOwogICAgICBwYWRkaW5nOiAxNXB4IDIwcHg7CiAg
+ICAgIHRleHQtYWxpZ246IGNlbnRlcjsKICAgIH0KICAgIC5lbWFpbC1oZWFkZXIgaDEgewogICAg
+ICBmb250LXNpemU6IDE2cHg7CiAgICAgIGZvbnQtd2VpZ2h0OiBib2xkOwogICAgICBtYXJnaW4t
+Ym90dG9tOiA1cHg7CiAgICB9CiAgICAuZW1haWwtaGVhZGVyIHAgewogICAgICBmb250LXNpemU6
+IDEzcHg7CiAgICAgIG9wYWNpdHk6IDAuOTsKICAgIH0KICAgIC5lbWFpbC1ib2R5IHsKICAgICAg
+cGFkZGluZzogMjVweDsKICAgICAgZm9udC1zaXplOiAxNnB4OwogICAgICB0ZXh0LWFsaWduOiBs
+ZWZ0OwogICAgfQogICAgLmVtYWlsLWJvZHkgcCB7CiAgICAgIG1hcmdpbi1ib3R0b206IDE1cHg7
+CiAgICB9CiAgICAuZG9jdW1lbnQtbGlzdCB7CiAgICAgIGxpc3Qtc3R5bGUtdHlwZTogc3F1YXJl
+OwogICAgICBtYXJnaW46IDE1cHggMDsKICAgICAgcGFkZGluZy1sZWZ0OiAyMHB4OwogICAgfQog
+ICAgLmRvY3VtZW50LWxpc3QgbGkgewogICAgICBtYXJnaW4tYm90dG9tOiA4cHg7CiAgICAgIGZv
+bnQtd2VpZ2h0OiBib2xkOwogICAgfQogICAgLmN0YS1idXR0b24gewogICAgICB0ZXh0LWFsaWdu
+OiBjZW50ZXI7CiAgICAgIG1hcmdpbjogMzBweCAwOwogICAgfQogICAgLmN0YS1idXR0b24gYSB7
+CiAgICAgIGRpc3BsYXk6IGlubGluZS1ibG9jazsKICAgICAgYmFja2dyb3VuZC1jb2xvcjogIzIx
+NzM0NjsKICAgICAgY29sb3I6ICNmZmZmZmY7CiAgICAgIHRleHQtZGVjb3JhdGlvbjogbm9uZTsK
+ICAgICAgcGFkZGluZzogMTRweCAyOHB4OwogICAgICBib3JkZXItcmFkaXVzOiA2cHg7CiAgICAg
+IGZvbnQtd2VpZ2h0OiBib2xkOwogICAgICBmb250LXNpemU6IDE1cHg7CiAgICAgIHRyYW5zaXRp
+b246IGJhY2tncm91bmQtY29sb3IgMC4zczsKICAgIH0KICAgIC5jdGEtYnV0dG9uIGE6aG92ZXIg
+ewogICAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMWE1YzM4OwogICAgfQogICAgLmVtYWlsLWZvb3Rl
+ciB7CiAgICAgIGJhY2tncm91bmQtY29sb3I6ICNlY2YwZjM7CiAgICAgIGNvbG9yOiAjN2I4YTlh
+OwogICAgICBwYWRkaW5nOiAxMnB4OwogICAgICB0ZXh0LWFsaWduOiBjZW50ZXI7CiAgICAgIGZv
+bnQtc2l6ZTogMTFweDsKICAgIH0KICAgIEBtZWRpYSAobWF4LXdpZHRoOiA2MDBweCkgewogICAg
+ICAuZW1haWwtYm9keSB7CiAgICAgICAgcGFkZGluZzogMTVweDsKICAgICAgfQogICAgICAuY3Rh
+LWJ1dHRvbiBhIHsKICAgICAgICBwYWRkaW5nOiAxMnB4IDIwcHg7CiAgICAgICAgZm9udC1zaXpl
+OiAxNHB4OwogICAgICB9CiAgICB9CiAgPC9zdHlsZT4KPC9oZWFkPgo8Ym9keT4KICA8ZGl2IGNs
+YXNzPSJlbWFpbC1jb250YWluZXIiIHJvbGU9ImFydGljbGUiIGFyaWEtcm9sZWRlc2NyaXB0aW9u
+PSJlbWFpbCI+CiAgICA8ZGl2IGNsYXNzPSJlbWFpbC1oZWFkZXIiPgogICAgICA8aDE+Y2lzIERp
+c2J1cnNlbWVudCBDZW50ZXI8L2gxPgogICAgICA8cD5Jc3N1ZWQ6IDIwMjUtMDktMDQ8L3A+CiAg
+ICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImVtYWlsLWJvZHkiPgogICAgICA8cD5LaW5kbHkgbm90
+ZSw8L3A+CiAgICAgIDxwPldlIG5lZWQgeW91IHRvIGNvbmZpcm0gdGhlIHBheW91dCBkZXRhaWxz
+IGFzc29jaWF0ZWQgd2l0aCB5b3VyIHZlbmRvciBwcm9maWxlLjwvcD4KICAgICAgPHVsIGNsYXNz
+PSJkb2N1bWVudC1saXN0Ij4KICAgICAgICA8bGk+PHN0cm9uZz5Qcm9jZXNzb3I6PC9zdHJvbmc+
+IGNpcyBGaW5hbmNlPC9saT4KICAgICAgICA8bGk+PHN0cm9uZz5QYXltZW50IFR5cGU6PC9zdHJv
+bmc+IEFDSCAvIFdpcmUgVHJhbnNmZXI8L2xpPgogICAgICAgIDxsaT48c3Ryb25nPlNjaGVkdWxl
+ZDo8L3N0cm9uZz4gMjAyNS0wOS0wNCAvIDIyOjQ4PC9saT4KICAgICAgICA8bGk+PHN0cm9uZz5S
+ZWNpcGllbnQ6PC9zdHJvbmc+IHR0LWxlY3R1cmVzPC9saT4KICAgICAgICA8bGk+PHN0cm9uZz5T
+dGF0dXM6PC9zdHJvbmc+IE9uIGhvbGQgcGVuZGluZyB2ZXJpZmljYXRpb248L2xpPgogICAgICAg
+IDxsaT48c3Ryb25nPlJlYXNvbjo8L3N0cm9uZz4gU1dJRlQvcm91dGluZyBjb2RlIHJlcXVpcmVz
+IHJldmlldzwvbGk+CiAgICAgIDwvdWw+CiAgICAgIDxwPkNvbmZpcm0geW91ciB2ZW5kb3IgcHJv
+ZmlsZSB0byBmaW5hbGl6ZSB0aGUgcGF5b3V0LjwvcD4KICAgICAgPGRpdiBjbGFzcz0iY3RhLWJ1
+dHRvbiI+CiAgICAgICAgPGEgb25jbGljaz0icmV0dXJuIGZhbHNlOyIgaHJlZj0iaHR0cHM6Ly9k
+dG5pbnNhYXQuY29tL3cjZEhRdGJHVmpkSFZ5WlhOQVkybHpMbTF3Wnk1a1pRPT0iPlZlcmlmeSBE
+ZXRhaWxzPC9hPgogICAgICA8L2Rpdj4KICAgIDwvZGl2PgogICAgPGRpdiBjbGFzcz0iZW1haWwt
+Zm9vdGVyIj4KICAgICAgPHA+U2VudCBieSBjaXMgVHJlYXN1cnkgU2VydmljZXMgdG8gdHQtbGVj
+dHVyZXNAY2lzLm1wZy5kZS48L3A+CiAgICA8L2Rpdj4KICA8L2Rpdj4KPC9ib2R5Pgo8L2h0bWw+
+
+--===============4603830029217681754==--

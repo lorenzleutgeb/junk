@@ -1,0 +1,222 @@
+Return-Path: <bounces@bounces.fra1.qemailserver.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id WLiCIS0bf2jDTQAAqHPOHw:P1
+	(envelope-from <bounces@bounces.fra1.qemailserver.com>)
+	for <lorenz@leutgeb.xyz>; Tue, 22 Jul 2025 05:01:33 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id WLiCIS0bf2jDTQAAqHPOHw
+	(envelope-from <bounces@bounces.fra1.qemailserver.com>)
+	for <lorenz@leutgeb.xyz>; Tue, 22 Jul 2025 07:01:33 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=qemailserver.com header.s=qualtrics2k1 header.b=LQITqVe1;
+	dmarc=pass (policy=reject) header.from=qemailserver.com;
+	spf=pass (aspmx1.migadu.com: domain of bounces@bounces.fra1.qemailserver.com designates 98.97.250.37 as permitted sender) smtp.mailfrom=bounces@bounces.fra1.qemailserver.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1753160492; a=rsa-sha256; cv=none;
+	b=pCS1FSF10BRo5mxvLV2CEYIcifSw1Plx4CByDd+CgrYcApmUX8ouGNsA62i4k5xOH7k5pn
+	RH7w2/CUmdRLn8G4vQwmjhvnM8UPVkvGkTBUmg2ea52FhYAJ3DM+flo0wTgOwEVERpKA6I
+	Kn2VdhbgQZlUCU5wElUKWcUELahLyhg=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=qemailserver.com header.s=qualtrics2k1 header.b=LQITqVe1;
+	dmarc=pass (policy=reject) header.from=qemailserver.com;
+	spf=pass (aspmx1.migadu.com: domain of bounces@bounces.fra1.qemailserver.com designates 98.97.250.37 as permitted sender) smtp.mailfrom=bounces@bounces.fra1.qemailserver.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1753160492;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=R7S7xnrBKwg6fSvJYUXUxGSh/le2REOusGQfbK6Hz1w=;
+	b=tWMQ2gQihXBpsYbmc1r6pQgZusJacUsqQZmtU5JMruSC9voppQpEO4kgI+aFfmJS6viEOz
+	83RqE+dNvXhj3pbzGFzHgTlKtb/LvyI39h3Vu9bH3Xj3SYVjYpZ3sMREh4rYVR+Yyw5mil
+	NjX0k5dXQlRIfREPhce7aKZGJKfUQZM=
+Received: from smtp-250-37.fra1.qemailserver.com (smtp-250-37.fra1.qemailserver.com [98.97.250.37])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 4A30895BD2
+	for <lorenz@leutgeb.xyz>; Tue, 22 Jul 2025 07:01:21 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=simple/relaxed; t=1753160477;
+	s=qualtrics2k1; d=qemailserver.com;
+	h=List-ID:List-Unsubscribe-Post:List-Unsubscribe:Content-Type:MIME-Version:Subject:Message-ID:To:Reply-To:Sender:From:Date;
+	bh=R7S7xnrBKwg6fSvJYUXUxGSh/le2REOusGQfbK6Hz1w=;
+	b=LQITqVe1WwEjy0c8ds51pQ+cZIAzywokQzezXCDaciTXWHYaQYJF3bfQuMWY5ovX
+	xReiOCO8Eo6fEDcNzssxl2LazC4mGTZLvUqHa27vh3pQD3N5tCl40cvaaKUouLGDB+K
+	lC1OgzwD/TcbgV3NFiynX6oaosmLbhMyXJYhih6Jf1Y70fT1zku5z1WPXiKWwiMXxH6
+	fUMUCYclKANIO+6zcthJViaYE5YXn9kaAj16opDpZiHXs5VhPQXXlXRc2OegfUGH7w9
+	9qiy+BZkdSvw2tyHa4aBSjJZDLYQjsntM+lCqBQg3qwaejO39wcE2K8LWGauIC4+l4m
+	5DHp9FnlZQ==
+Date: Mon, 21 Jul 2025 23:01:17 -0600 (MDT)
+From: Lisette Espin-Noboa <noreply@qemailserver.com>
+Sender: Lisette Espin-Noboa <noreply@qemailserver.com>
+Reply-To: Lisette Espin-Noboa <espin@csh.ac.at>
+To: lorenz@leutgeb.xyz
+Message-ID: <1393874834.10438519.1753160477252@jwm-596ff9d894-6t79c>
+Subject: Academic Careers in Europe: Family, Expectations, Policies & Your
+ Insights Needed (reminder)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_10438516_227786296.1753160477252"
+X-QUMID: UR_2gH6RprztOsXF4O-EMD_TNo8KzPkqGnD6gH-CGC_gVS0Mn7WfnnqSss-SV_3JIzwagFhKmw27Y
+List-Unsubscribe: <https://fra1.qualtrics.com/subscription/manage/unsubscribe?recipientId=CGC_gVS0Mn7WfnnqSss&libraryId=UR_2gH6RprztOsXF4O&distributionId=EMD_TNo8KzPkqGnD6gH&BT=Y2V1aHVuZ2FyeQ>,<mailto:BD.M5LFGMCNNY3VOZTONZYVG43T.GJTUQNSSOBZHU5CPONMEMNCP@unsubscribe.qemailserver.com?subject=qunsub_CGC_gVS0Mn7WfnnqSss.UR_2gH6RprztOsXF4O.ceuhungary.EMD_TNo8KzPkqGnD6gH.SV_3JIzwagFhKmw27Y.UR_2gH6RprztOsXF4O.CG_DpWPDxjNeTa8coh.https%3A%2F%2Fqualtrics.ceu.edu%2FCP%2FRegister.php>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-ID: <6e00e842a513d15e68ed297f83c9f2e8d574ebfc.qemailserver.com>
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: -2.57
+X-Spam-Score: -2.57
+X-Migadu-Queue-Id: 4A30895BD2
+X-Migadu-Scanner: mx12.migadu.com
+X-TUID: lGm5a0Dh7oBq
+
+------=_Part_10438516_227786296.1753160477252
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_10438517_1753412516.1753160477252"
+
+------=_Part_10438517_1753412516.1753160477252
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Dear researcher,
+
+We still need your help! We're studying "career paths in academia with and
+without kids" to better understand how parenthood impacts academic careers,
+with a focus on support networks and policies in Europe.
+
+Your experience is vital to this work, even if you are not a parent. We see=
+k
+participation frompostdocs, un-tenured, tenured, and tenure-track faculty, =
+and
+those who left academia at any of these stages. All participants must have =
+a
+current or past affiliation with aEuropean academic or scientific instituti=
+on.
+
+Would you take 18min to complete this survey? If so, please, follow this li=
+nk:
+Take the Survey
+<https://qualtrics.ceu.edu/jfe/form/SV_3JIzwagFhKmw27Y?Q_DL=3DTNo8KzPkqGnD6=
+gH_3JIzwagFhKmw27Y_CGC_gVS0Mn7WfnnqSss&Q_CHL=3Demail>
+
+Or copy and paste the URL below into your internet browser:
+
+https://qualtrics.ceu.edu/jfe/form/SV_3JIzwagFhKmw27Y?Q_DL=3DTNo8KzPkqGnD6g=
+H_3JIzwagFhKmw27Y_CGC_gVS0Mn7WfnnqSss&Q_CHL=3Demail
+
+Please complete our survey by August 1. We'll send another friendly
+reminders, if needed.
+Your responses will remain confidential.
+
+Thank you for your time and consideration!
+
+For more information, please visit out project website:
+netin.csh.ac.at/parenthood_survey <https://netin.csh.ac.at/parenthood_surve=
+y>
+
+Sincerely,
+Lisette Esp=C3=ADn-Noboa (CSH, CEU)
+Paula Nauta (TU Graz)
+Fakhri Momeni (GESIS)
+Philipp Mayr (GESIS)
+Mirta Galesic (CSH)
+Aaron Clauset (CU Boulder)
+Fariba Karimi (CSH, TU Graz)
+
+CSH: Complexity Science Hub, Vienna
+CEU: Central European University, Vienna
+CSS: HUN-REN Centre for Social Sciences Budapest
+TU Graz: Graz University of Technology
+
+---
+PS. You were selected to participate in this survey because you are a
+corresponding author of at least one scholarly paper published between 2010=
+ and
+2023 that is indexed by SCOPUS.
+---
+Follow the link to opt out of future emails:
+Click here to unsubscribe
+<https://qualtrics.ceu.edu/subscription/manage/confirmation?recipientId=3DC=
+GC_gVS0Mn7WfnnqSss&libraryId=3DUR_2gH6RprztOsXF4O&distributionId=3DEMD_TNo8=
+KzPkqGnD6gH&BT=3DY2V1aHVuZ2FyeQ>
+------=_Part_10438517_1753412516.1753160477252
+Content-Type: multipart/related; 
+	boundary="----=_Part_10438518_407940611.1753160477252"
+
+------=_Part_10438518_407940611.1753160477252
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head></head><body><p data-sourcepos=3D"1:1-1:105">Dear researcher,</=
+p>
+
+<p data-sourcepos=3D"26:1-26:160">We still need your help! We're studying "=
+<strong>career paths in academia with and without kids</strong>" to better =
+understand how parenthood impacts academic careers, with a focus on support=
+ networks and policies in Europe.<br>
+<br>
+Your experience is vital to this work, <strong>even if you are not a parent=
+</strong>. We seek participation from <strong>postdocs, un-tenured, tenured=
+, and tenure-track faculty</strong>, <strong>and those who left academia</s=
+trong> at any of these stages. All participants must have a current or past=
+ affiliation with a <strong>European</strong> academic or scientific instit=
+ution.</p>
+
+<p data-sourcepos=3D"28:1-28:147">Would you take 18min to complete this sur=
+vey? <strong>If so, please, follow this link:</strong><br>
+<a href=3D"https://qualtrics.ceu.edu/jfe/form/SV_3JIzwagFhKmw27Y?Q_DL=3DTNo=
+8KzPkqGnD6gH_3JIzwagFhKmw27Y_CGC_gVS0Mn7WfnnqSss&amp;Q_CHL=3Demail">Take th=
+e Survey</a></p>
+
+<p>Or copy and paste the URL below into your internet browser:<br>
+https://qualtrics.ceu.edu/jfe/form/SV_3JIzwagFhKmw27Y?Q_DL=3DTNo8KzPkqGnD6g=
+H_3JIzwagFhKmw27Y_CGC_gVS0Mn7WfnnqSss&amp;Q_CHL=3Demail<br>
+<br>
+Please complete our survey by&nbsp;<strong>August 1</strong>. We'll send an=
+other friendly reminders, if needed.<br>
+Your responses will remain confidential.<br>
+<br>
+Thank you for your time and consideration!<br>
+<br>
+For more information, please visit out project website:&nbsp;<br>
+<a href=3D"https://netin.csh.ac.at/parenthood_survey" target=3D"_blank">net=
+in.csh.ac.at/parenthood_survey</a><br>
+<br>
+Sincerely,&nbsp;<br>
+Lisette Esp=C3=ADn-Noboa (CSH, CEU)<br>
+Paula Nauta (TU Graz)<br>
+Fakhri Momeni (GESIS)<br>
+Philipp Mayr (GESIS)<br>
+Mirta Galesic (CSH)<br>
+Aaron Clauset (CU Boulder)<br>
+Fariba Karimi (CSH, TU Graz)<br>
+<br>
+<strong>CSH</strong>: Complexity Science Hub, Vienna<br>
+<strong>CEU</strong>: Central European University, Vienna<br>
+<strong>CSS</strong>:&nbsp;HUN-REN Centre for Social Sciences Budapest<br>
+<strong>TU</strong> <strong>Graz</strong>: Graz University of Technology</p=
+>
+
+<p>---<br>
+PS.&nbsp;You were selected to participate in this survey because you are a =
+corresponding author of at least one scholarly paper published between 2010=
+ and 2023 that is indexed by SCOPUS.<br>
+---<br>
+<small>Follow the link to opt out of future emails:<br>
+<a href=3D"https://qualtrics.ceu.edu/subscription/manage/confirmation?recip=
+ientId=3DCGC_gVS0Mn7WfnnqSss&amp;libraryId=3DUR_2gH6RprztOsXF4O&amp;distrib=
+utionId=3DEMD_TNo8KzPkqGnD6gH&amp;BT=3DY2V1aHVuZ2FyeQ">Click here to unsubs=
+cribe</a></small></p>
+<img width=3D"1" height=3D"1" alt=3D"" src=3D"https://qualtrics.ceu.edu/sub=
+scription/watermark.gif?UID=3DUR_2gH6RprztOsXF4O&amp;EMD=3DEMD_TNo8KzPkqGnD=
+6gH&amp;CGC=3DCGC_gVS0Mn7WfnnqSss&amp;SV=3DSV_3JIzwagFhKmw27Y"></body></htm=
+l>
+------=_Part_10438518_407940611.1753160477252--
+
+------=_Part_10438517_1753412516.1753160477252--
+
+------=_Part_10438516_227786296.1753160477252--

@@ -1,0 +1,91 @@
+Return-Path: <bounces-490593658-161840949@mail.gptboost.at>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id MJXsOS9pdGocSwEAvAYmHA
+	(envelope-from <bounces-490593658-161840949@mail.gptboost.at>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Thu, 06 Aug 2026 13:00:00 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from hb.d.sender-sib.com (77.32.148.28)
+	by mizu0.migadu.com with ESMTPS id 76d4e67a8e7ced56;
+	Thu, 06 Aug 2026 10:59:59 +0000
+X-Spam-Score: 0.76
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=gptboost.at header.s=brevo2 header.b=oLZTPH4v;
+	spf=pass (mx13.migadu.com: domain of bounces-490593658-161840949@mail.gptboost.at designates 77.32.148.28 as permitted sender) smtp.mailfrom=bounces-490593658-161840949@mail.gptboost.at;
+	dmarc=pass (policy=none) header.from=gptboost.at
+X-Migadu-Country: FR
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=gptboost.at header.s=brevo2 header.b=oLZTPH4v;
+	spf=pass (mx13.migadu.com: domain of bounces-490593658-161840949@mail.gptboost.at designates 77.32.148.28 as permitted sender) smtp.mailfrom=bounces-490593658-161840949@mail.gptboost.at;
+	dmarc=pass (policy=none) header.from=gptboost.at
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1786013999; a=rsa-sha256;
+	cv=none;
+	b=LB3jATuHBb0G4eiM8PxnPwbhr/OAPaAMPpJ4hvhj//xpM7Dq6EWHy8UqSmuboglzX2mZvs
+	VzbjlXll07hO0k/4eCrnR6Oa1guo/IYE4VHGUa22toO9WuKt/AfShT9pjbNBxO+iF9g7y5
+	i7HciRD0CKtVejb6ihW12glvHcT/zPMTDKlqyCECYL+J4cFTsioTPqsqvAYwIwjMFXQuE1
+	r/RojpHQao48zGz9BhEa2Mxuz7dLnHea6Y1513hloR3PaYXVZxQc+A86XEZLk6ZmaLMze5
+	WP9b6BPwDNlf2mEpODNvfYwcxYo59egdt1D8Y/vL8ykzibRPFcRDl1dj0DFKSw==
+X-Migadu-Queue-Id: 76d4e67a8e7ced56
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1786013999;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=d6sVlQ5Gv0LySoLVaon7BtyymglV6c0ORB7QZUvkeTk=;
+	b=yb815mGvj9ozdriHN7yrh3VW7WK3gp4T1Q7fh8nWYzzp7yWKkDRZsSxBMwe+hl+iDV80Nm
+	MTETgMZ81a4ujHerm0f3m0m5pzPzhxsAn+WEfHOowq1X22T0YiHksBRh+SIzqTh6r3yCVI
+	DVwbYUKLlzsHL1eU1BLS36iAySddynQfOnJVaVmr7ngX2+IZgQiRkt4ngwGR18W6VJyTOP
+	pooJD1YvIWaE+qnME/xP14NL/F7MN9ysbccY19rHWiNCTTwkqicJdadnxcebpCylwQ/fVN
+	oeh4L0GsUpls6AQ0UQuhV9SgQb+N9uDp1w06kZe/vIbL+Z7ymJs1msMxiKyOrQ==
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 0.76
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gptboost.at;
+ q=dns/txt; s=brevo2; bh=d6sVlQ5Gv0LySoLVaon7BtyymglV6c0ORB7QZUvkeTk=;
+ h=from:reply-to:subject:date:to:mime-version:content-type:content-transfer-encoding:list-unsubscribe:x-csa-complaints:list-unsubscribe-post:message-id:x-sib-id:feedback-id;
+        b=oLZTPH4vYCUaGo6WvxKRRquVx3uAqhHUqB6NpEJHHX5fawoV3sNK/FUHLeQfzr8KLySKFutVEWsv
+        ZAk4O2HZTuI/m4mlxfTApYGs0Saf5NOhwlBtRSrq32BSPQXqaEJaz+gTeZaLqjWrruT+QWwyBLwT
+        sDR7NyhJmM6Bf7CpuRcFvNK1PpiiTZjtpnCbTwv5dlFO+VF4CCLJsKT6M3nP2kuVMAinh8rj1/Yv
+        2C+Masyoa6053sinty2jQn1+djCMDS3grg+1lXmlxmZ+dGmbnKk+alk7ONz/FMY9yvaGXwajeZea
+        jahVRQB1f6azm8I8n2Rvx0NUfkiIEEtYSIwXCw==
+Feedback-ID: 77.32.148.28:11837044_-1:11837044:Sendinblue
+X-Mailin-EID: NDkwNTkzNjU4fmtvbnRha3RAaHRsd2llbndlc3QtYWx1bW5pLmF0fjwyMDI2MDgwNjEwNTkuNzUwMTgxMTE5NDdAc210cC1yZWxheS5tYWlsaW4uZnI%2Bfm1haWwuZ3B0Ym9vc3QuYXQ%3D
+Subject: Guten Tag
+Message-Id: <202608061059.75018111947@smtp-relay.mailin.fr>
+X-sib-id: c4_-LJHW6lhTGQbL-LgCPiM6U3iDVHk8bzzXseVaijCDiwwinHrcuNT_tdfp2EwddJEQB_OBsyW92LpAgk4MReSSDkqZuv3xhXQNbpgbnP-xtcRx0zCLc5_XULCxGDbVc-94S867CIQT024Ckf9kdQwr3HKNhFg6Vs6tseOGuFFIPTXn5SoGZkJReEE
+Origin-messageId: <202608061059.75018111947@smtp-relay.mailin.fr>
+From: "Stefanie Barnett" <stefanie_barnett@gptboost.at>
+List-Unsubscribe: <https://r.mail.gptboost.at/tr/un/li/fXwSihlf2k3I0nJDlxCsPxtKzszmCnbsiR0ZJh6prNhU4JBFdTWwNWhPLqs0h9lEUZyKmUAtq2gHqB-FZmr9oRplvzwoFmLhkjyuT5hQ1pRxfHLod51YjvHYgbuDglRFIN7IhEjK-lEttrGg38rGz2MnzLuAI1_KXUFBHHfMFbK1V6m3HrabRTRE3H7fvEPHl0twKCF1sL45OQOoUiNBvUAk7vPsiRENk2S6exB9_Ngjt85Ct0ta8Z91pYY>
+X-CSA-Complaints: csa-complaints@eco.de
+To: <kontakt@htlwienwest-alumni.at>
+Date: Thu, 06 Aug 2026 10:59:59 +0000
+Reply-To: <stefanie_barnett@gptboost.at>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Mime-Version: 1.0
+X-Api-Version: v3
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-TUID: uBFiv3i0JY67
+
+<html><head></head><body><!--[if mso]> <img width=3D"1" height=3D"1" src=3D=
+"https://r.mail.gptboost.at/tr/op/Ycr-FoLBNfm6shzcOJN5Ix3Vrtz8rt34_99BtAVAi=
+gDmNxXReK1j2Lk6MQzzkIYyR8xArLnJFzlCY6HZOvhF6ZtOC4RmPf98Jva4DCBY4kdmvOXCJWM6=
+o5i7J7KknOn2yPuA6fhdC9S_q3g1sn3CarDeBNjZTB3pMZO__wYzSIUQusCUG7AOI9qCBJAn1hR=
+icagF-MRax7KLL7dhrFefTA3-bsrk" /> <![endif]--><!--[if !mso]><!--> <img styl=
+e=3D"display:none" src=3D"https://r.mail.gptboost.at/tr/op/Ycr-FoLBNfm6shzc=
+OJN5Ix3Vrtz8rt34_99BtAVAigDmNxXReK1j2Lk6MQzzkIYyR8xArLnJFzlCY6HZOvhF6ZtOC4R=
+mPf98Jva4DCBY4kdmvOXCJWM6o5i7J7KknOn2yPuA6fhdC9S_q3g1sn3CarDeBNjZTB3pMZO__w=
+YzSIUQusCUG7AOI9qCBJAn1hRicagF-MRax7KLL7dhrFefTA3-bsrk" /> <!--<![endif]-->=
+Guten Tag,<br/><br/>mein Name ist Stefanie. Bei gptboost.at arbeite ich mit=
+ Unternehmen in =C3=96sterreich.<br/><br/>Wir helfen Unternehmen dabei, von=
+ KI-Assistenten wie ChatGPT, Claude und Gemini klarer verstanden und bei pa=
+ssenden Suchanfragen besser ber=C3=BCcksichtigt zu werden.<br/><br/>Wenn Si=
+e sehen m=C3=B6chten, wie der Prozess f=C3=BCr htl-news.at abl=C3=A4uft und=
+ was genau gepr=C3=BCft wird, k=C3=B6nnen Sie den Test hier starten:<br/>ht=
+tps://gptboost.at/get-started=C2=A0<br/><br/>Vielen Dank f=C3=BCr Ihre Zeit=
+.<br/><br/>Stefanie Barnett<br/>gptboost.at<br/></body></html>

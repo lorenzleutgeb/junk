@@ -1,0 +1,152 @@
+Return-Path: <editor-lorna07@bilpublishing.net>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas with LMTPS
+	id IJXjLxFFF2eWTigA0JsgaQ:P1
+	(envelope-from <editor-lorna07@bilpublishing.net>)
+	for <lorenz>; Tue, 22 Oct 2024 08:24:17 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id IJXjLxFFF2eWTigA0JsgaQ
+	(envelope-from <editor-lorna07@bilpublishing.net>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Tue, 22 Oct 2024 08:24:17 +0200
+Received: from mail-ua1-f46.google.com ([209.85.222.46]:42326)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <editor-lorna07@bilpublishing.net>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98) id 1t38JR-00000000H6H-2GUH
+	for lorenz@mpi-inf.mpg.de;
+	Tue, 22 Oct 2024 08:24:17 +0200
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-84fd764f6ddso2863007241.1
+        for <lorenz@mpi-inf.mpg.de>; Mon, 21 Oct 2024 23:24:13 -0700 (PDT)
+X-Notes-Item: [BBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MISSING_MIME_VERSION  R_SPF_SOFTFAIL  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_POSSIBLE  RCVD_VIA_SMTP_AUTH  RBL_SENDERSCORE_REPUT_9  ASN  DMARC_POLICY_ALLOW_WITH_FAILURES  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  DMARC_POLICY_ALLOW  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  GREYLIST  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [HHH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_VALID_AU DKIM_SIGNED DKIM_VALID_EF DKIM_VALID BAYES_00 ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bilpublishing.net; s=google; t=1729578252; x=1730183052; darn=mpi-inf.mpg.de;
+        h=message-id:date:reply-to:content-transfer-encoding:to:subject:from
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=6N/usjD3Qquyz63hOx6AQ6Sdf7qP3ueChyS6qnSFaz4=;
+        b=k3LqZ0IxMtur4032x3SccH985gRBYkRyVVkRJtobk2T6xF9M1qwMo5LiUN1zQ9FSIq
+         GA2ANtXGhtQdSSgkXQyXfwl8t6IL2qKWrb8se5Foef7HUkEnRvGugP2Ti+KC6H6fIGhA
+         pZDeWgPxu5ejQdtxVQZvInPRekFS4EMLXCsd0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1729578252; x=1730183052;
+        h=message-id:date:reply-to:content-transfer-encoding:to:subject:from
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=6N/usjD3Qquyz63hOx6AQ6Sdf7qP3ueChyS6qnSFaz4=;
+        b=sOLHodGPmhUGS4giUFjxWK7PcN/0I2qMPZAXDX1SRT1xO9tHRugTyQIUDRj8eg4E8J
+         ZhySxhjZ+/iGBnoNagUFopWz+dyLHEmg0MXvtik12+5ONO7fAFYRnTEcw4TUfU/B+EFX
+         WKg3qtxHcPKDrPpe1aCSTBuh/rr7OWcKWonx1KaExU6jOowubTTYN45PDaZiNcJW2/1n
+         zbahfqF4cb2lC97bJ2+T/ao6hwOxMMu46H66JSqxl4upBU7nU/grlzvbw3h9mBFjgZMl
+         R8Q7XEv3mpNtsla/TQAEycmrNk978fByFOVQ4iDytC5PuWYOdODVbUAqst8dHSWBJu2t
+         9Evw==
+X-Gm-Message-State: AOJu0YzIO9AUPzV6qd79uBITccfZ0ZjDV92gbDVxDHw6klyqIMckN08P
+	oi7l7Z0nqOEQuEkYgA8KozTF1Sr40V++S5++KogHgcATPF24ROZHRO4O4DkW0xhxttg4bzL4BsI
+	w
+X-Google-Smtp-Source: AGHT+IH0dVGCp6v10jY0iC+BMdjuLrtlqiYSTRwRDfHr/+PExaNaW64ryp9ne5Res9CGrjncK1sgYQ==
+X-Received: by 2002:a17:90a:5201:b0:2e2:c744:2eea with SMTP id 98e67ed59e1d1-2e5dba93af9mr3057549a91.13.1729577883218;
+        Mon, 21 Oct 2024 23:18:03 -0700 (PDT)
+Received: from Editor-Lorna07 ([107.151.242.244])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-2e5ad517911sm5100732a91.57.2024.10.21.23.18.01
+        for <lorenz@mpi-inf.mpg.de>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 21 Oct 2024 23:18:02 -0700 (PDT)
+From: Editor-Lorna07 <editor-lorna07@bilpublishing.net>
+X-Google-Original-From: "Editor-Lorna07" <Editor-Lorna07@bilpublishing.net>
+Subject: Showcase Your Research: Publish with Forum for Linguistic Studies
+To: lorenz@mpi-inf.mpg.de
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Base64
+Reply-To: "Editor-Lorna07" <Lorna@bilpubgroup.com>
+Date: Tue, 22 Oct 2024 14:18:02 +0800
+Message-Id: <20241022141801870.1147@bilpublishing.net>
+X-Mailer: Foxmail 7.2.21.453[cn]
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 5.5 (+++++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: MISSING_MIME_VERSION(2.00)
+ Symbol: R_SPF_SOFTFAIL(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: RBL_SENDERSCORE_REPUT_9(-1.00)
+ Symbol: ASN(0.00)
+ Symbol: DMARC_POLICY_ALLOW_WITH_FAILURES(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: REPLYTO_DN_EQ_FROM_DN(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: MIME_BASE64_TEXT(0.10)
+ Symbol: GREYLIST(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(4.37)
+ Message-ID: 20241022141801870.1147@bilpublishing.net
+X-RSPAMD-Bar: +++++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.222.46 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.222.46 listed in wl.mailspike.net]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ -------------------------------------------------------------------------------
+ * -3.1 Total Score
+X-Spam-MPI-Level: [BBBBB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MISSING_MIME_VERSION  R_SPF_SOFTFAIL  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_POSSIBLE  RCVD_VIA_SMTP_AUTH  RBL_SENDERSCORE_REPUT_9  ASN  DMARC_POLICY_ALLOW_WITH_FAILURES  BAD_REP_POLICIES  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  DMARC_POLICY_ALLOW  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  GREYLIST  ARC_NA  RCPT_COUNT_ONE  MIME_TRACE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [HHH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_VALID_AU DKIM_SIGNED DKIM_VALID_EF DKIM_VALID BAYES_00 
+X-MPI-Decontamination: 52668C0A11D8A7BC33DE75E52934FC2A149485A8
+X-TUID: wSQU99Q/W6Zv
+
+RGVhciBEci4gTC4gTGV1dGdlYiwNCg0KSSBob3BlIHlvdSdyZSBoYXZpbmcgYSBnb29kIGRheS4g
+SSdtIExvcm5hLCB0aGUgUmVjZWl2ZSBlZGl0b3JzIGF0IEZvcnVtIGZvciBMaW5ndWlzdGljIFN0
+dWRpZXMuIEkgSXJlY2VudGx5IHJlYWQgeW91ciBhcnRpY2xlIHRpdGxlZCAnQW4gRWZmaWNpZW50
+IFN1YnN1bXB0aW9uIFRlc3QgUGlwZWxpbmUgZm9ywqBCUyhMUkEpIENsYXVzZXMnIGFuZCBpdCBs
+ZWZ0IGEgZGVlcCBpbXByZXNzaW9uIG9uIG1lLiBCYXNlZCBvbiB5b3VyIGluZmx1ZW5jZSwgSSB3
+b3VsZCBsaWtlIHRvIGtub3cgaWYgeW91IGN1cnJlbnRseSBoYXZlIGFueSBsYXRlc3QgcmVzZWFy
+Y2ggaW4gdGhlIGZpZWxkIG9mIGxpbmd1aXN0aWNzLg0KDQpGb3J1bSBmb3IgTGluZ3Vpc3RpYyBT
+dHVkaWVzwqAoRkxTKSBpcyBhbiBpbnRlcm5hdGlvbmFsLCBwZWVyLXJldmlld2VkIGpvdXJuYWwu
+IEZMUyBhaW1zIGF0IHB1Ymxpc2hpbmcgdGhlIGxhdGVzdCByZXNlYXJjaCByZXN1bHRzIGluIGdl
+bmVyYWwgYW5kIGFwcGxpZWQgbGluZ3Vpc3RpY3MgYXMgd2VsbCBhcyBwaGlsb3NvcGh5IG9mIGxh
+bmd1YWdlLiBUaGUgam91cm5hbCBjYXRlcnMgdG8gYSBjb21wcmVoZW5zaXZlIGF1ZGllbmNlLCBy
+YW5naW5nIGZyb20gbGFuZ3VhZ2UgcmVzZWFyY2hlcnMsIGxpbmd1aXN0cywgdGVhY2hlcnMsIGVk
+dWNhdGlvbmFsaXN0cywgcHJhY3RpdGlvbmVycyBhbmQgdGhvc2Ugd2l0aCBhIGdlbmVyYWwgaW50
+ZXJlc3QgaW4gbGFuZ3VhZ2UgYW5kIGxpbmd1aXN0aWNzLg0KDQpGb3J1bSBmb3IgTGluZ3Vpc3Rp
+YyBTdHVkaWVzIGlzIGluZGV4ZWQgYnkgU2NvcHVzIGFuZCBpcyByYW5rZWQgaW4gdGhlIFEyIHF1
+YXJ0aWxlIG9mIHRoZSBDaXRlc2NvcmUgaW5kZXguIFlvdXIgbWFudXNjcmlwdCB3aWxsIHVuZGVy
+Z28gYSB0aG9yb3VnaCBwZWVyLXJldmlldyBwcm9jZXNzLCBhbmQgSWYgeW91ciBwYXBlciBpcyBh
+Y2NlcHRlZCwgaXQgd2lsbCBiZSBxdWlja2x5IHB1Ymxpc2hlZCBpbiB0aGUgam91cm5hbC4gSWYg
+eW91IGhhdmUgYSBjb21wbGV0ZWQgbWFudXNjcmlwdCwgSSBzaW5jZXJlbHkgaW52aXRlIHlvdSB0
+byBzdWJtaXQgeW91ciBsYXRlc3QgcmVzZWFyY2ggdG8gb3VyIGpvdXJuYWwuDQoNClBsZWFzZSBu
+b3RlIHRoYXQgRkxTIGNoYXJnZXMgYW4gQXJ0aWNsZSBQcm9jZXNzaW5nIENoYXJnZSAoQVBDKSwg
+d2hpY2ggd2lsbCBiZSBjb25maXJtZWQgYWZ0ZXIgdGhlIGluaXRpYWwgc3VibWlzc2lvbiBhbmQg
+cmV2aWV3Lg0KDQpJZiB5b3Ugd2FudCB5b3VyIHBhcGVyIHRvIHJlY2VpdmUgdGltZWx5IHJldmll
+dywgcGxlYXNlIHNlbmQgbWUgeW91ciBJRCBhZnRlciBzdWJtaXNzaW9uLg0KDQpJZiB5b3UgaGF2
+ZSBhbnkgbmVlZHMsIHBsZWFzZSBhZGQgbWUgb24gV2VDaGF0Ois2MDAxMTEzMjA5NDE2DQoNCkJl
+c3QgcmVnYXJkcw0KDQpNcy5Mb3JuYQ0KUmVjZWl2aW5nIEVkaXRvcsKgDQpGb3J1bSBmb3IgTGlu
+Z3Vpc3RpYyBTdHVkaWVzDQpJU1NOOiAyNzA1LTA2MDIgKE9ubGluZSkNCklTU046IDI3MDUtMDYx
+MCAoUHJpbnQpDQo=

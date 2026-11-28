@@ -1,0 +1,105 @@
+Return-Path: <mberiukpabi673@gmail.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id mL+TChKGXWgRugAAqHPOHw:P1
+	(envelope-from <mberiukpabi673@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Thu, 26 Jun 2025 17:40:34 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id mL+TChKGXWgRugAAqHPOHw
+	(envelope-from <mberiukpabi673@gmail.com>)
+	for <lorenz@leutgeb.xyz>; Thu, 26 Jun 2025 19:40:34 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=ZjnPAdSb;
+	spf=pass (aspmx1.migadu.com: domain of mberiukpabi673@gmail.com designates 2a00:1450:4864:20::529 as permitted sender) smtp.mailfrom=mberiukpabi673@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1750959629; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=DEptBIQ1ICS0YQ5jubVhiHnlo8T92qoLo+V01HHKbPY=;
+	b=KIi9Hw3PoHC9tLEDCA0/EVGyvm77+I7lr280rbR6gQYvqsKerBUsb1XfKrLiuG/CemcnAm
+	VFYCPg/tkPqrj8E7nO1aRaCGfJNHaB8wTqCJF9xhtbEZBXIl1EuoiNqGVG1Bhxy0IVK6AY
+	zfrA5E/wAuWl1oOr5kLI2UrBnKUbO9I=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20230601 header.b=ZjnPAdSb;
+	spf=pass (aspmx1.migadu.com: domain of mberiukpabi673@gmail.com designates 2a00:1450:4864:20::529 as permitted sender) smtp.mailfrom=mberiukpabi673@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1750959629; a=rsa-sha256; cv=none;
+	b=uJ99dcQTbB5mAP46XMHpJ/sG8NAYUVvmocnJCHPOqrrhxqeVv845aHL2i3pGGjz3Gpws89
+	cITvBs8U7BLWuT/+TXJoa981t44ewve/vlxtrL0Ki1B8dPuG8A/N8qgNH2qdM5Id09yzNl
+	Wk5B6x2Tibl+kL14gkBzAugYR8DaN0E=
+Received: from mail-ed1-x529.google.com (mail-ed1-x529.google.com [IPv6:2a00:1450:4864:20::529])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id EB15C8870D
+	for <lorenz@leutgeb.xyz>; Thu, 26 Jun 2025 19:40:28 +0200 (CEST)
+Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-60c63a9bbabso2381621a12.0
+        for <lorenz@leutgeb.xyz>; Thu, 26 Jun 2025 10:40:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1750959622; x=1751564422; darn=leutgeb.xyz;
+        h=to:subject:message-id:date:from:reply-to:mime-version:from:to:cc
+         :subject:date:message-id:reply-to;
+        bh=DEptBIQ1ICS0YQ5jubVhiHnlo8T92qoLo+V01HHKbPY=;
+        b=ZjnPAdSb6IkMCMrgnvAEDzZ3NXkvT1SJc5SPWecFmyckALcN9/Cj95smy0E9vQ4+8L
+         YwUOdh2XIP8PLKXh8oQW+YosR1Fct95rv6x+CJ4ztLzI9qeLH118xiJtdrS9cpMbbEh9
+         9E/cWVRiM5Z3hT4KSgUpds3DDu2v5TDLeRq9yjoAvo9yXTcWIwTyI7gpH/zQ9iWGGgkP
+         aGN/2ZF2OzBi1vc7uIDcDY3EkiIuQgTT3N5m/NN7GdXZ2pWNZvCsW1XmckPMAFukQCNO
+         hl3LKxkdm/lb381OreH+YRlmYUviNkxyFs71U6bDhyyMU3dEUvqj88Mfy/v1morv57P3
+         5CfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1750959622; x=1751564422;
+        h=to:subject:message-id:date:from:reply-to:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=DEptBIQ1ICS0YQ5jubVhiHnlo8T92qoLo+V01HHKbPY=;
+        b=vneFDdYLOqbWJjKHBZ66dIJOL8ukRnFylb5/Tswe0FWHfvRH+hFVK0MAM0/oCj9mZC
+         CTkijxKqc1sk5bqOBP9oymBMRE0oy56KsTfG34LdNJ1YmasVuMVA3tPrH2LKwLvEhLPc
+         kzo9EGLDhlod4RoJSt+9hUNYNI8NFaTsMrZYnqKaRb6Or1l8pKN6kokrHlD85HGTF6hR
+         vRYqGbPajnlb+tw9MJMKsCnVul9dyQoG+YQetM0151V3v1i8eNV6jDoBuigLRTVTYHAX
+         LBlaje6p7MdR9JhFzn00tNGi3ezK+h8G/E7VamWOxWGLvAjDb0lS/g2iQKO77GUvHU+y
+         il3A==
+X-Forwarded-Encrypted: i=1; AJvYcCVocCAUSFkVM/BuBDRAyBrmXJmG+1qX9eE9gL2oGilXvGiFt5HwGqONr5/KePm9Qr1Vmq/Z2BI=@leutgeb.xyz
+X-Gm-Message-State: AOJu0Yw7jX5kiVmfvO2K72NPYNM3EN3aYuwjGJ8XkjqpNwxwEcJNdfql
+	/ZrIneSP3PujiLWLK9akx/HkfcL4P2lS4z02vO5iUx1gzTF3DJe8xwUBegTsiY4iiODAK5uPIxW
+	KS6wCApBrKmemmlfEFd5pEvmnGcOO7uc=
+X-Gm-Gg: ASbGnctt1va3FcCN2UGbZQ5RyuFI2jLU3dokTsfiQqizxMF3/SPMoSJ4CNn6ZO3UJN/
+	fFFSXG5tti9wYWdfQ4pMV6ST+A6+rQVZeBXmeBuuFObjUDUEiOGBEUZqXivGMfvhgZ0lWIiu80c
+	Aonaxv7TCJLsZxLONB/+79S0pZRu2/hGqmAhhfpOHTiUz6aAwWMy72cgc=
+X-Google-Smtp-Source: AGHT+IESFJW+N1V2nZmhdumCMOZr/uYjs/OVEZYrBjBihh4FLVfyR0Zswt+63DXlC+RNPIo03WArFZ8UJmnHZ9TgZVg=
+X-Received: by 2002:a17:907:3f1e:b0:ae0:a351:6208 with SMTP id
+ a640c23a62f3a-ae0d252741bmr449720866b.1.1750959621615; Thu, 26 Jun 2025
+ 10:40:21 -0700 (PDT)
+MIME-Version: 1.0
+Reply-To: ukpabimberi662@gmail.com
+From: Ukpabi Mberi <mberiukpabi673@gmail.com>
+Date: Thu, 26 Jun 2025 17:40:09 +0000
+X-Gm-Features: Ac12FXyGUPHs6T6Upq5dLHdVO73nFaKx-9WAj8ipP9xBXFCD0aH58phpxHOt6cQ
+Message-ID: <CAGbOFrX+vNek4w3gqoDPYb+yM4mspWkqJAns0u4zr7OKLyPu=A@mail.gmail.com>
+Subject: hi
+To: tukurdanjuma@gmail.com
+Content-Type: multipart/alternative; boundary="0000000000004338ae06387d0e7d"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: -2.07
+X-Spam-Score: -2.07
+X-Migadu-Queue-Id: EB15C8870D
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: x57Rw746uLY3
+
+--0000000000004338ae06387d0e7d
+Content-Type: text/plain; charset="UTF-8"
+
+If u can, pls kndly rspond quik
+
+--0000000000004338ae06387d0e7d
+Content-Type: text/html; charset="UTF-8"
+
+<div dir="ltr">If u can, pls kndly rspond quik</div>
+
+--0000000000004338ae06387d0e7d--

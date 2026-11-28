@@ -1,0 +1,1330 @@
+Return-Path: <bt+bncBCNK5UHP2QNBBS4Z5PGQMGQERZYN3EQ@capturesoul.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id gDxfDAfOumn4cwEAePqFYg
+	(envelope-from <bt+bncBCNK5UHP2QNBBS4Z5PGQMGQERZYN3EQ@capturesoul.com>)
+	for <lorenz.leutgeb@falsum.org>; Wed, 18 Mar 2026 17:08:39 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=capturesoul.com header.s=google header.b=RR9JxBXn;
+	spf=pass (aspmx1.migadu.com: domain of bt+bncBCNK5UHP2QNBBS4Z5PGQMGQERZYN3EQ@capturesoul.com designates 2a00:1450:4864:20::645 as permitted sender) smtp.mailfrom=bt+bncBCNK5UHP2QNBBS4Z5PGQMGQERZYN3EQ@capturesoul.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1773850118; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:in-reply-to:in-reply-to:
+	 references:references:list-id:list-help:list-unsubscribe:
+	 list-subscribe:list-post:dkim-signature;
+	bh=7u1/9u+ZfFnWYkbfSckk5JT0Pfb8IJT6COc4mOMEJ74=;
+	b=XBMLkfDVo7OzBN1AEmf4qeqkdu/i1RT7tnCMjE+GdpomdmxKM7nPfaBk+mf+wdimXb1Zt3
+	fIyeMvoBwZ49CYre/gJui/C4cDsFDUi+rhFxc45IIJzswVkrmLu6lTwsA2xuSaRkug8WBt
+	d4rBh+V7tB6qVGbZwe3twcbKCAMC5RQ=
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1773850118; a=rsa-sha256; cv=pass;
+	b=j/SpdEmdtIaDbJ1aYLWMwCiX4h5+oeWXzEbEnvwliUpryistIPoYz13To0FHMe326io+0r
+	gIhLPP0DrPszGmBzco0kEZogHJaLaiUQ9uuDpSsOXxHCE5kqbLxFjgQJIT1xnN4Sm1Hw42
+	jRD9RqLwbs8OBTYA7ZsxnSRTs951elw=
+ARC-Authentication-Results: i=3;
+	aspmx1.migadu.com;
+	dkim=pass header.d=capturesoul.com header.s=google header.b=RR9JxBXn;
+	spf=pass (aspmx1.migadu.com: domain of bt+bncBCNK5UHP2QNBBS4Z5PGQMGQERZYN3EQ@capturesoul.com designates 2a00:1450:4864:20::645 as permitted sender) smtp.mailfrom=bt+bncBCNK5UHP2QNBBS4Z5PGQMGQERZYN3EQ@capturesoul.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+Received: from mail-ej1-x645.google.com (mail-ej1-x645.google.com [IPv6:2a00:1450:4864:20::645])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id B0F8E10C530
+	for <lorenz.leutgeb@falsum.org>; Wed, 18 Mar 2026 17:08:38 +0100 (CET)
+Received: by mail-ej1-x645.google.com with SMTP id a640c23a62f3a-b90bb54d034sf102737266b.0
+        for <lorenz.leutgeb@falsum.org>; Wed, 18 Mar 2026 09:08:38 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1773850113; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=jpyBQCnb3RXW5GA3P+ISEjms7U/lBS6tCxbl+OnrG6I7o6QrN/mPNAPWBrgDTvwM1R
+         tUGfgpzG42e9Qi1Bdwe0R+LOlzRojfzJ5ks7YutCcu/gZnSck3xh/CSPAiMCr0f5UKy3
+         BI0h7+IWA3GDE27sXhLRyFn81lmee3gp1W8lPOdZo66O8LoAHImRboB/Obr3HlLtlWWW
+         zdrF0ZZEHuOkNadb7VpG+lyWvB5Iu3HmBliziIfVRyV5qdBRIBhgz63Ti9zwYv+eSax4
+         MjBzewGdCfX9n0nf20OHNMbhypJfRWJ+Vqddc2JvVpUX9xEaxVHYoF+udAzFHF/AjQ6Q
+         E1GA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:reply-to:feedback-id:precedence:auto-submitted
+         :mime-version:subject:references:in-reply-to:message-id:to:from:date
+         :dkim-signature;
+        bh=7u1/9u+ZfFnWYkbfSckk5JT0Pfb8IJT6COc4mOMEJ74=;
+        fh=DNE5KgxmjyyGajvpmgCqLnCaJ90UUPJ08u9dL95e43g=;
+        b=agmlxnbzBUG5OpeaBwpy8lGMPu5SNtIh1ClS+ff8qKgVvTbFGwu29PvvRNdrTlN+lg
+         LOQK03zb/Sa5uavIeNwclWia4MIY5F84BaqyFh7XsWuj6/SQrtS3NUeBVQ8bkiO2plQ6
+         hKQYcfEQnYflJ22hkpE5l/EB+tBzlT3d9LdHMC7kaNNL0C9RExwOnyFyBKJFRzDO9hOv
+         t66J70Xb3yPbXRqkOD408jCrpdmLYbGva/Wk6udP/RvC6V9Nz3uVd5QRixnM8BmNKam3
+         MjQAFgKxwk6TedOrbIEH1E39L77G703Of6wtT1py8qSPNyT6RV9xjVapCQB5Qc6R5Q1y
+         pkNg==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@service.aldi-suisse.ch header.s=u4d22twwewg4muwy4ch57jh7fyek2skr header.b="gBID4bc/";
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=qsMxiD37;
+       spf=pass (google.com: domain of 0102019d01afefa3-130b22d0-cd1e-43fb-ab7d-477ef4064eda-000000@bounce.service.aldi-suisse.ch designates 54.240.4.20 as permitted sender) smtp.mailfrom=0102019d01afefa3-130b22d0-cd1e-43fb-ab7d-477ef4064eda-000000@bounce.service.aldi-suisse.ch;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=aldi-suisse.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=capturesoul.com; s=google; t=1773850113; x=1774454913; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:reply-to:x-original-authentication-results
+         :x-original-sender:feedback-id:precedence:auto-submitted
+         :mime-version:subject:references:in-reply-to:message-id:to:from:date
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=7u1/9u+ZfFnWYkbfSckk5JT0Pfb8IJT6COc4mOMEJ74=;
+        b=RR9JxBXnASFOcTENIKM0CxCHvVQGdlRzBdKzcZz+RXTsDa9XBHAlHWsCAdJ1XD7wDu
+         sm7zn733YXhuO1WX0IgxY7kUVVHOEPy+lwpbDauWYXGvJtdtuXQtq1MKNUV0W8qJd3to
+         4BhJkHzKEOZYMQsel1dzbScdZN4MZOKbSd0GA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1773850113; x=1774454913;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:reply-to
+         :x-original-authentication-results:x-original-sender:feedback-id
+         :precedence:auto-submitted:mime-version:subject:references
+         :in-reply-to:message-id:to:from:date:x-beenthere:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=7u1/9u+ZfFnWYkbfSckk5JT0Pfb8IJT6COc4mOMEJ74=;
+        b=hyZBrjni8VdSaqWt9v6ytmbCiueCCPDZ68PJgcmf7Ci7B3/EPkssdPzNdO3FOb5Dmy
+         rVx17NkAdh0ObxgkZFbDo1PfvyFYLXtmc63bGubSGhPbuum+WAahu4MObpsXC13Y1+jp
+         E35KcvkWFC/WxBlHSUKfACmWHo5yYLp+/U5n3tbAMY0ZvhouwJKm0474/bF5DaPiTpVk
+         4ScOXPMKNWWWxk4xL67EDGksHaeS/vqaxuYUJmvFzuKbmSZqjvANV9gGWTq7zM+ZRxC5
+         WB1UPZ+gWN71qyrg6gfL+30BC7G3P6UTz1WB2UH99mZijLQulhOoqGzNmsV49tkZGakq
+         G5nA==
+X-Forwarded-Encrypted: i=2; AJvYcCWvTL/Q5F3alEWFpUrVPlmrTAGznH5/MgBdIogicgX9g99r1lEvYwiGlXb4ytesXgAJRCSRRgovoKAAY/LPIA==@falsum.org
+X-Gm-Message-State: AOJu0Yz+VQLseBxzOqM/sEdUDSJF1xCGmPWbjjzW4R9sGbBif4YwUFjq
+	FTuGx9PVV8/U71SgP8/5fdSsk2wv0HsZWo5yOUwG0TfyqpBNW/LpxUq/oA7Uh1Ta9S8=
+X-Received: by 2002:a17:907:3f8d:b0:b98:cfa:f54e with SMTP id a640c23a62f3a-b980f94f1c9mr12145366b.12.1773850112702;
+        Wed, 18 Mar 2026 09:08:32 -0700 (PDT)
+X-BeenThere: bt@capturesoul.com; h="AV1CL+FQjNCjdlcgpgwrNOZrfQ5dG+f3voMkkP18g9Kwkx8tOA=="
+Received: by 2002:a05:6402:4349:b0:666:f04f:ba67 with SMTP id
+ 4fb4d7f45d1cf-667b78d3098ls567864a12.2.-pod-prod-00-eu; Wed, 18 Mar 2026
+ 09:03:22 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AJvYcCWMIQOLq0zGKWPU6yiS9sqxzqFnZ+LQ3bqJn3Sic71/eD1oRPLaggivDL5r6PCst+GmoQ==@capturesoul.com
+X-Received: by 2002:a05:6402:2026:b0:665:27dc:fa2b with SMTP id 4fb4d7f45d1cf-66850ed92cemr45654a12.11.1773849802622;
+        Wed, 18 Mar 2026 09:03:22 -0700 (PDT)
+X-BeenThere: sdsdsdsdsdsdsdsdsdsdsdsdsdsdsd@capturesoul.com; h="AV1CL+FV+49fEpEGgOR4tQUB6GqOBR6HVxluSOs0xYAQdx+Jug=="
+Received: by 2002:a50:9e62:0:b0:660:aa5c:506c with SMTP id 4fb4d7f45d1cf-667b80c2e61ls482769a12.1.-pod-prod-00-eu-canary;
+ Wed, 18 Mar 2026 09:03:21 -0700 (PDT)
+X-Received: by 2002:a17:907:1c09:b0:b97:bcac:2fd8 with SMTP id a640c23a62f3a-b980f950567mr11035966b.13.1773849801101;
+        Wed, 18 Mar 2026 09:03:21 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1773849801; cv=none;
+        d=google.com; s=arc-20240605;
+        b=LimYZSROfp8MFpmWAYHKKGPJgzxxkLx3P6VJ4Fgq3r3grsi1pz2nuLrAD5UifpYiU5
+         2OU9rwFi2iVhQWFCDWOsbf97tK/+1vJxL6HV9lPgXZAbpltZV11YEEyHOeQKLhiVJbmt
+         jwNHVYkIA3/Ux7B/BWfnOS89HwNV8+unNHvg7LD+bcftRCsWuIutRfvl+aJ2FBV/w2TB
+         tkpTNKg6nhp/Bb33w1Z+XEFFnbo61yQVubiAaZp+VvlVQyEjDn8AOrIzksBRstuGEE8c
+         dNNHOpbUUMq8r8sRTjrv7F81hN4bELbI9V+0Yho1SwS3ya19nKEZVMPMeMu/BT+ZJH9L
+         dThg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:precedence:auto-submitted:mime-version:subject
+         :references:in-reply-to:message-id:to:from:date:dkim-signature
+         :dkim-signature;
+        bh=7u1/9u+ZfFnWYkbfSckk5JT0Pfb8IJT6COc4mOMEJ74=;
+        fh=Fb+KYS0VPZnZ6QoNgdQfZdwqR1uSHzqJKp8Zbrup2pM=;
+        b=ccNjmm+L3+bu4W/5h7Ku/aSS8NEkl+TdTS8Azei6+z+3hObm696IwSFyLUB0QytqU1
+         s3f10ID3NlGBMJ7xDSWzORrP6UnQ2VG0MbHlgocjcQJQ9zmyCCRhGxg9BkFOikfLwW14
+         SlD1R4sT37yDGxY/yXEUR8pMrBl3hdLcs23q/g7ybQAgS6Jo5iFCRczQLUjTuur+mnuS
+         E1f0t3tuAW2WZsgg00aOi9b4rZmClUmeRcYvYi7P5OLnZDgzbN10cmIou2H0/RXvN5+t
+         qBiGVLYph/EvHg2dJZcQ0Kw6K1F5l/zgFBegNGa6vpM7hyj+qBYkT4H/NAdO8oyf5mln
+         Zaaw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@service.aldi-suisse.ch header.s=u4d22twwewg4muwy4ch57jh7fyek2skr header.b="gBID4bc/";
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=qsMxiD37;
+       spf=pass (google.com: domain of 0102019d01afefa3-130b22d0-cd1e-43fb-ab7d-477ef4064eda-000000@bounce.service.aldi-suisse.ch designates 54.240.4.20 as permitted sender) smtp.mailfrom=0102019d01afefa3-130b22d0-cd1e-43fb-ab7d-477ef4064eda-000000@bounce.service.aldi-suisse.ch;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=aldi-suisse.ch
+Received: from a4-20.smtp-out.eu-west-1.amazonses.com (a4-20.smtp-out.eu-west-1.amazonses.com. [54.240.4.20])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-43b518502b3si7785283f8f.1.2026.03.18.09.03.20
+        for <sdsdsdsdsdsdsdsdsdsdsdsdsdsdsd@capturesoul.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 18 Mar 2026 09:03:21 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0102019d01afefa3-130b22d0-cd1e-43fb-ab7d-477ef4064eda-000000@bounce.service.aldi-suisse.ch designates 54.240.4.20 as permitted sender) client-ip=54.240.4.20;
+Date: Wed, 18 Mar 2026 16:03:20 +0000
+From: "'ALDI SUISSE Customer Service' via cerple" <sdsdsdsdsdsdsdsdsdsdsdsdsdsdsd@capturesoul.com>
+To: "sdsdsdsdsdsdsdsdsdsdsdsdsdsdsd@capturesoul.com" <sdsdsdsdsdsdsdsdsdsdsdsdsdsdsd@capturesoul.com>
+Message-ID: <0102019d01afefa3-130b22d0-cd1e-43fb-ab7d-477ef4064eda-000000@eu-west-1.amazonses.com>
+In-Reply-To: <MtscvMttAcVtTxq7TCHBIEPsaNcxitCSVTRMCj6VU@speed-hosting4you.de>
+References: <MtscvMttAcVtTxq7TCHBIEPsaNcxitCSVTRMCj6VU@speed-hosting4you.de>
+Subject: [ Ticket: 06336818 ] Ihr Anliegen vom / Votre demande du / La sua
+ richiesta dal 18.03.2026[ ref:_00D0Y1i8C3._500J8JJBLa:ref ]
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_2007_931708946.1773849799499"
+Auto-Submitted: auto-generated
+X-SFDC-AutoResponse: 500J800000JJBLa
+Precedence: list
+X-SFDC-LK: 00D0Y000001i8C3
+X-SFDC-User: 0051v000005eiwZ
+X-Sender: postmaster@salesforce.com
+X-mail_abuse_inquiries: http://www.salesforce.com/company/abuse.jsp
+X-SFDC-CORRELATION-ID: 0002ll44mmb9oaqm
+X-SFDCOrgRelay: 00D0Y000001i8C3
+X-SFDC-Binding: 1WrIRBV94myi25uB
+X-SFDC-EmailCategory: caseAutoResponseNotification
+X-SFDC-EntityId: 500J800000JJBLa
+X-SFDC-Interface: internal
+X-SFDC-Restrict: ^(.*)
+X-SFDCRelayAddr: email-smtp.eu-west-1.amazonaws.com
+X-SFDCRelayPort: 587
+X-SFDCTLS: 4
+Feedback-ID: ::1.eu-west-1.nCQSV9TnL9506bmQ1j6Ow1Lz5/Z1CbTWHXnzcAB4PSc=:AmazonSES
+X-SES-Outgoing: 2026.03.18-54.240.4.20
+X-Original-Sender: no-reply@service.aldi-suisse.ch
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@service.aldi-suisse.ch header.s=u4d22twwewg4muwy4ch57jh7fyek2skr
+ header.b="gBID4bc/";       dkim=pass header.i=@amazonses.com
+ header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=qsMxiD37;       spf=pass
+ (google.com: domain of 0102019d01afefa3-130b22d0-cd1e-43fb-ab7d-477ef4064eda-000000@bounce.service.aldi-suisse.ch
+ designates 54.240.4.20 as permitted sender) smtp.mailfrom=0102019d01afefa3-130b22d0-cd1e-43fb-ab7d-477ef4064eda-000000@bounce.service.aldi-suisse.ch;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=aldi-suisse.ch
+X-Original-From: ALDI SUISSE Customer Service <no-reply@service.aldi-suisse.ch>
+Reply-To: ALDI SUISSE Customer Service <no-reply@service.aldi-suisse.ch>
+Mailing-list: list bt@capturesoul.com; contact bt+owners@capturesoul.com
+List-ID: <bt.capturesoul.com>
+X-Google-Group-Id: 542533473520
+List-Post: <https://groups.google.com/a/capturesoul.com/group/bt/post>, <mailto:bt@capturesoul.com>
+List-Help: <https://support.google.com/a/capturesoul.com/bin/topic.py?topic=25838>,
+ <mailto:bt+help@capturesoul.com>
+List-Archive: <https://groups.google.com/a/capturesoul.com/group/bt/>
+List-Subscribe: <https://groups.google.com/a/capturesoul.com/group/sdsdsdsdsdsdsdsdsdsdsdsdsdsdsd/subscribe>,
+ <mailto:sdsdsdsdsdsdsdsdsdsdsdsdsdsdsd+subscribe@capturesoul.com>
+List-Unsubscribe: <mailto:googlegroups-manage+542533473520+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/capturesoul.com/group/bt/subscribe>
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 7.11
+X-Spam-Score: 7.11
+X-Migadu-Queue-Id: B0F8E10C530
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: fQIIuWvwtgCr
+
+------=_Part_2007_931708946.1773849799499
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Wir haben Ihre Anfrage erhalten.
+Ihre Vorgangsnummer: 06336818
+
+
+Sehr geehrte ALDI-Kundin,
+sehr geehrter ALDI-Kunde,
+
+vielen Dank f=FCr Ihre Nachricht, sowie die Zeit, die Sie sich f=FCr uns ge=
+nommen haben.
+
+Gerne k=FCmmern wir uns pers=F6nlich um Ihr Anliegen und setzen uns schnell=
+stm=F6glich mit Ihnen in Verbindung. Anbei nennen wir Ihnen Alternativen, u=
+m Ihr Anliegen zu platzieren oder dies m=F6glicherweise direkt selbst zu l=
+=F6sen. Klicken Sie einfach auf Ihre gew=FCnschte Option in unserem Hilfe- =
+und Servicebereich.
+
+Bestand pr=FCfen
+
+FAQs durchsuchen
+
+Garantieportal starten
+
+Sie m=F6chten uns zu Ihrer Anfrage weitere wichtige Informationen zukommen =
+lassen oder hilfreiche Unterlagen =FCbermitteln? Nutzen Sie eine der vielen=
+ Kontaktm=F6glichkeiten und verweisen Sie dabei auf Ihre Vorgangsnummer 063=
+36818.
+
+
+Freundliche Gr=FC=DFe
+
+Ihr ALDI-SUISSE Team
+
+Dies ist eine automatisch generierte Nachricht. Bitte hierauf nicht antwort=
+en. =DCber diese E-Mail-Adresse k=F6nnen keine Anfragen bearbeitet werden.
+
+Wir weisen Sie darauf hin, dass im Rahmen Ihrer Anfrage personenbezogene Da=
+ten im Sinne des Schweizer Datenschutzgesetz erfasst werden. N=E4here Infor=
+mationen zu den aktuell geltenden Datenschutzbestimmungen und Ihren damit z=
+usammenh=E4ngenden Rechten erhalten Sie unter https://www.aldi-suisse.ch/de=
+/informationen/datenschutzhinweis.html.
+
+__________________________________________________________________
+
+Nous avons bien re=E7u vos demandes.
+Votre num=E9ro de dossier: 06336818
+
+
+Ch=E8re cliente ALDI,
+cher client ALDI,
+
+merci beaucoup pour votre message et pour le temps que vous avez pris afin =
+de nous contacter.
+
+Nous avons bien pris en compte votre demande et vous contacterons dans les =
+plus brefs d=E9lais.  Vous trouverez ci-joint une liste d=92alternatives af=
+in de nous faire part de votre requ=EAte ou vous permettre de la r=E9soudre=
+ de mani=E8re autonome. Il vous suffit de cliquer sur l'option qui vous con=
+vient dans notre rubrique Aide et services.
+
+Demande de disponibilit=E9
+
+Chercher dans la FAQ
+
+Lancer le portail de garantie
+
+Vous souhaitez nous faire parvenir d'autres informations importantes concer=
+nant votre demande ou nous transmettre des documents utiles? Utilisez l'une=
+ des nombreuses possibilit=E9s de contact en indiquant votre num=E9ro de do=
+ssier 06336818.
+
+
+Meilleures salutations,
+
+Votre =E9quipe ALDI SUISSE
+
+__________________________________________________________________
+
+Abbiamo ricevuto la Sua richiesta.
+Numero di pratica: 06336818
+
+
+Gentile cliente ALDI,
+
+la ringraziamo per averci contattato e per il tempo che ci ha dedicato.
+
+Ci occuperemo personalmente della Sua richiesta e La contatteremo quanto pr=
+ima.  Di seguito alcune alternative che consentono di inoltrare la Sua rich=
+iesta oppure di risolverla autonomamente. Cliccare sull=92opzione pi=F9 ada=
+tta nel nostro servizio di assistenza.
+
+Verifica della disponibilit=E0
+
+Consultare le FAQ
+
+Portale garanzia
+
+Desidera trasmetterci importanti informazioni o documenti utili relativamen=
+te alla Sua richiesta? =C8 possibile ricorrere a una delle varie modalit=E0=
+ di contatto tenendo a portata di mano il Suo numero di pratica 06336818.
+
+
+Cordiali saluti.
+
+Il team ALDI SUISSE
+------=_Part_2007_931708946.1773849799499
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html lang=3D"en" xmlns=3D"" xmlns:o=3D"urn:schemas-microsoft-com:office:of=
+fice">
+<head>
+  <meta charset=3D"utf-8">
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1=
+">
+  <meta name=3D"x-apple-disable-message-reformatting">
+  <title></title>
+  <!--[if mso]>
+  <style>
+    table {border-collapse:collapse;border-spacing:0;border:none;margin:0;}
+    div, td {padding:0;}
+    div {margin:0 !important;}
+  </style>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style>
+    table, td, div, h1, p {
+      font-family: Arial, sans-serif;
+    }
+    @media screen and (max-width: 680px) {
+      .unsub {
+        display: block;
+        padding: 8px;
+        margin-top: 14px;
+        border-radius: 6px;
+        background-color: #ffffff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      .col-lge {
+        max-width: 100%;
+      }
+    }
+    @media screen and (min-width: 520px) {
+      .col-sml {
+        max-width: 27%;
+      }
+      .col-lge {
+        max-width: 73%;
+      }
+    }
+  </style>
+</head>
+<body style=3D"margin:0;padding:0;word-spacing:normal;background-color:#fff=
+fff;">
+  <div role=3D"article" aria-roledescription=3D"email" lang=3D"en" style=3D=
+"text-size-adjust:100%;-webkit-text-size-adjust:100%;-ms-text-size-adjust:1=
+00%;background-color:#ffffff;">
+    <table role=3D"presentation" style=3D"width:100%;border:none;border-spa=
+cing:0;">
+      <tr>
+        <td align=3D"center" style=3D"padding:0;">
+          <!--[if mso]>
+          <table role=3D"presentation" align=3D"center" style=3D"width:680p=
+x;">
+          <tr>
+          <td>
+          <![endif]-->
+          <table role=3D"presentation" style=3D"width:100%;max-width:680px;=
+border:none;border-spacing:0;text-align:left;font-family:Arial,sans-serif;f=
+ont-size:16px;line-height:22px;color:#363636;">
+=09=09=09<tr>
+=09=09=09 <td>
+=09=09=09=09<h2 class=3D"MsoNormal"><span style=3D"color: #000080;">Wir hab=
+en Ihre Anfrage erhalten.<br /></span><span style=3D"color: #000080;">Ihre =
+Vorgangsnummer:&nbsp;06336818</span></h2>
+=09=09=09 </td>
+=09=09=09</tr>
+=09=09=09<tr>
+=09=09=09 <td>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">&n=
+bsp;</p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">Se=
+hr geehrte ALDI-Kundin,<br />sehr geehrter ALDI-Kunde<br /><br />Vielen Dan=
+k f&uuml;r Ihre Nachricht, sowie die Zeit, die Sie sich f&uuml;r uns genomm=
+en haben.<br /><br />Gerne k&uuml;mmern wir uns pers&ouml;nlich um Ihr Anli=
+egen und setzen uns schnellstm&ouml;glich mit Ihnen in Verbindung. Anbei ne=
+nnen wir Ihnen Alternativen, um Ihr Anliegen zu platzieren oder dies m&ouml=
+;glicherweise direkt selbst zu l&ouml;sen. Klicken Sie einfach auf Ihre gew=
+&uuml;nschte Option in unserem&nbsp;<a title=3D"ALDI Services" href=3D"http=
+s://www.aldi-suisse.ch/de/services.html?utm_campaign=3Dautoresponse&utm_sou=
+rce=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dservices" target=3D"=
+_blank" rel=3D"noopener">Hilfe- und Servicebereich</a>.<br /><br /></p>
+=09=09=09 </td>
+=09=09=09</tr>
+=09=09=09<tr>
+=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09<table class=3DMsoNormalTable border=3D0 cellspacing=3D0 cel=
+lpadding=3D0 style=3D'max-width: 680px;border-collapse:collapse;mso-yfti-tb=
+llook:1184;mso-padding-alt:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yf=
+ti-lastrow:yes'>
+=09=09=09=09=09=09=09<td style=3D'background:#F3F3F3;padding:15.0pt 15.0pt =
+15.0pt 15.0pt'>
+=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=3D0 cellspa=
+cing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;border-collap=
+se:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-yfti-firstro=
+w:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal align=3Dcenter sty=
+le=3D'text-align:center'><span style=3D'mso-fareast-font-family:"Times New =
+Roman"'>&nbsp;<o:p></o:p></span></p>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D180 valign=3Dtop style=3D'widt=
+h:135.0pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=
+=3D0 cellspacing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;b=
+order-collapse:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0=
+cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-=
+yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D50 style=3D'width:=
+37.5pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/de/services/verfuegbarkeitsabfrage.html?utm_campaign=3Dautorespo=
+nse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dstorestoc=
+kchecker" target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-family:=
+Roboto;text-decoration:none; text-underline:none'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img border=3D0 width=3D40 =
+id=3D"_x0000_i1027" src=3D"https://s7g10.scene7.com/is/image/aldi/basket-da=
+rk-grey?fmt=3Dpng-alpha" style=3D'max-width:100%;display:inline-block;heigh=
+t:auto'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0=
+cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/de/services/verfuegbarkeitsabfrage.html?utm_campaign=3Dautorespo=
+nse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dstorestoc=
+kchecker" target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-size:12=
+.0pt;font-family:Roboto;color:#767171;text-decoration:none;text-underline:n=
+one'>Bestand pr=FCfen</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D30 style=3D'width:22.5pt;paddi=
+ng:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal align=3Dcenter sty=
+le=3D'text-align:center;line-height:22.5pt'><b><span style=3D'font-size:22.=
+5pt;mso-fareast-font-family:"Times New Roman"'>&nbsp;<o:p></o:p></span></b>=
+</p>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D180 valign=3Dtop style=3D'widt=
+h:135.0pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=
+=3D0 cellspacing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;b=
+order-collapse:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0=
+cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-=
+yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D50 style=3D'width:=
+37.5pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/de/informationen/hilfe-und-kontakt/faq.html?utm_campaign=3Dautor=
+esponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dfaqs"=
+ target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-family:=
+Roboto;text-decoration:none; text-underline:none'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img border=3D0 width=3D40 =
+id=3D"_x0000_i1027" src=3D"https://s7g10.scene7.com/is/image/aldi/question-=
+circle-dark-grey?fmt=3Dpng-alpha" style=3D'max-width:100%;display:inline-bl=
+ock;height:auto'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0=
+cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/de/informationen/hilfe-und-kontakt/faq.html?utm_campaign=3Dautor=
+esponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dfaqs"=
+ target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-size:12=
+.0pt;font-family:Roboto;color:#767171;text-decoration:none;text-underline:n=
+one'>FAQs durchsuchen</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D30 style=3D'width:22.5pt;paddi=
+ng:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal align=3Dcenter sty=
+le=3D'text-align:center;line-height:22.5pt'><b><span style=3D'font-size:22.=
+5pt;mso-fareast-font-family:"Times New Roman"'>&nbsp;<o:p></o:p></span></b>=
+</p>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D180 valign=3Dtop style=3D'widt=
+h:135.0pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=
+=3D0 cellspacing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;b=
+order-collapse:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0=
+cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-=
+yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D50 style=3D'width:=
+37.5pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/de/services/garantieportal.html?utm_campaign=3Dautoresponse&utm_=
+source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dwarrantyportal" t=
+arget=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-family:=
+Roboto;text-decoration:none; text-underline:none'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img border=3D0 width=3D40 =
+id=3D"_x0000_i1027" src=3D"https://s7g10.scene7.com/is/image/aldi/added-val=
+ue-dark-grey?fmt=3Dpng-alpha" style=3D'max-width:100%;display:inline-block;=
+height:auto'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0=
+cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/de/services/garantieportal.html?utm_campaign=3Dautoresponse&utm_=
+source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dwarrantyportal" t=
+arget=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-size:12=
+.0pt;font-family:Roboto;color:#767171;text-decoration:none;text-underline:n=
+one'>Garantieportal starten</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09</tr>
+
+            <tr>
+              <td style=3D"padding:15px 5px 0px 0px;background-color:#fffff=
+f;">
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><b=
+r />Sie m&ouml;chten uns zu Ihrer Anfrage weitere wichtige Informationen zu=
+kommen lassen oder hilfreiche Unterlagen &uuml;bermitteln? Nutzen Sie eine =
+der vielen <a title=3D"ALDI Kundenservicecenter" href=3D"https://www.aldi-s=
+uisse.ch/de/informationen/hilfe-und-kontakt/kontakt.html?utm_campaign=3Daut=
+oresponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dcon=
+tact" target=3D"_blank" rel=3D"noopener">Kontaktm&ouml;glichkeiten</a> und =
+verweisen Sie dabei auf Ihre Vorgangsnummer 06336818.</p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">&n=
+bsp;</p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><s=
+trong>Freundliche Gr&uuml;sse</strong></p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">Ih=
+r ALDI-SUISSE Team</p>
+              </td>
+            </tr>
+            <tr>
+              <td style=3D"padding:5px 5px 5px 5px;font-size:0;background-c=
+olor:#ffffff;border-bottom:1px solid #f0f0f5;border-color:rgba(201,201,207,=
+.35);">
+                <!--[if mso]>
+                <table role=3D"presentation" width=3D"100%">
+                <tr>
+                <td style=3D"width:145px;" align=3D"left" valign=3D"top">
+                <![endif]-->
+                <!--[if mso]>
+                </td>
+                <td style=3D"width:395px;padding-bottom:20px;" valign=3D"to=
+p">
+                <![endif]-->
+                <div class=3D"col-lge" style=3D"display:inline-block;width:=
+100%;max-width:395px;vertical-align:top;padding-bottom:20px;font-family:Ari=
+al,sans-serif;font-size:16px;line-height:22px;color:#363636;">
+                </div>
+                <!--[if mso]>
+                </td>
+                </tr>
+                </table>
+                <![endif]-->
+              </td>
+            </tr>
+            <tr>
+              <td style=3D"padding:5px 5px 0px 0px;background-color:#ffffff=
+;">
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><s=
+pan style=3D"font-size: 9.0px;"><span style=3D"font-size: 10.0px;">Dies ist=
+ eine automatisch generierte Nachricht. Bitte hierauf nicht antworten. &Uum=
+l;ber diese E-Mail-Adresse k&ouml;nnen keine Anfragen bearbeitet werden.</s=
+pan></span></p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><s=
+pan style=3D"font-size: 9.0px;"><span style=3D"font-size: 10.0px;">Wir weis=
+en Sie darauf hin, dass im Rahmen Ihrer Anfrage personenbezogene Daten im S=
+inne des Schweizer Datenschutzgesetz erfasst werden. N&auml;here Informatio=
+nen zu den aktuell geltenden Datenschutzbestimmungen und Ihren damit zusamm=
+enh&auml;ngenden Rechten erhalten Sie unter <a title=3D"Datenschutz" href=
+=3D"https://www.aldi-suisse.ch/de/informationen/datenschutzhinweis.html?utm=
+_campaign=3Dautoresponse&utm_source=3Dcustomerservice&utm_medium=3Demail&ut=
+m_content=3Ddataprivacy" target=3D"_blank" rel=3D"noopener">https://www.ald=
+i-suisse.ch/de/informationen/datenschutzhinweis.html</a>.</span></span></p>
+             =20
+<hr></hr>
+<body style=3D"margin:0;padding:0;word-spacing:normal;background-color:#fff=
+fff;">
+  <div role=3D"article" aria-roledescription=3D"email" lang=3D"en" style=3D=
+"text-size-adjust:100%;-webkit-text-size-adjust:100%;-ms-text-size-adjust:1=
+00%;background-color:#ffffff;">
+    <table role=3D"presentation" style=3D"width:100%;border:none;border-spa=
+cing:0;">
+      <tr>
+        <td align=3D"center" style=3D"padding:0;">
+          <!--[if mso]>
+          <table role=3D"presentation" align=3D"center" style=3D"width:680p=
+x;">
+          <tr>
+          <td>
+          <![endif]-->
+          <table role=3D"presentation" style=3D"width:100%;max-width:680px;=
+border:none;border-spacing:0;text-align:left;font-family:Arial,sans-serif;f=
+ont-size:16px;line-height:22px;color:#363636;">
+=09=09=09<tr>
+=09=09=09 <td>
+=09=09=09=09<br /><h2 class=3D"MsoNormal"><span style=3D"color: #000080;">N=
+ous avons bien re&ccedil;u vos demandes.<br /></span><span style=3D"color: =
+#000080;">Votre num&eacute;ro de dossier: 06336818</span></h2>
+=09=09=09 </td>
+=09=09=09</tr>
+=09=09=09<tr>
+=09=09=09 <td>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">&n=
+bsp;</p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">Ch=
+&egrave;re cliente ALDI,<br />cher client ALDI,<br /><br />merci beaucoup p=
+our votre message et pour le temps que vous avez pris afin de nous contacte=
+r.<br /><br />Nous avons bien pris en compte votre demande et vous contacte=
+rons dans les plus brefs d&eacute;lais.  Vous trouverez ci-joint une liste =
+d=92alternatives afin de nous faire part de votre requ&ecirc;te ou vous per=
+mettre de la r&eacute;soudre de mani&egrave;re autonome. Il vous suffit de =
+cliquer sur l'option qui vous convient dans notre <a title=3D"ALDI Services=
+" href=3D"https://www.aldi-suisse.ch/fr/services.html?utm_campaign=3Dautore=
+sponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dservic=
+es" target=3D"_blank" rel=3D"noopener">rubrique Aide et services.</a><br />=
+<br /></p>
+=09=09=09 </td>
+=09=09=09</tr>
+=09=09=09<tr>
+=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09<table class=3DMsoNormalTable border=3D0 cellspacing=3D0 cel=
+lpadding=3D0 style=3D'max-width: 680px;border-collapse:collapse;mso-yfti-tb=
+llook:1184;mso-padding-alt:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yf=
+ti-lastrow:yes'>
+=09=09=09=09=09=09=09<td style=3D'background:#F3F3F3;padding:15.0pt 15.0pt =
+15.0pt 15.0pt'>
+=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=3D0 cellspa=
+cing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;border-collap=
+se:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-yfti-firstro=
+w:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal align=3Dcenter sty=
+le=3D'text-align:center'><span style=3D'mso-fareast-font-family:"Times New =
+Roman"'>&nbsp;<o:p></o:p></span></p>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D180 valign=3Dtop style=3D'widt=
+h:135.0pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=
+=3D0 cellspacing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;b=
+order-collapse:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0=
+cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-=
+yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D50 style=3D'width:=
+37.5pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/fr/services/recherche-de-disponibilite.html?utm_campaign=3Dautor=
+esponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dstore=
+stockchecker" target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-family:=
+Roboto;text-decoration:none; text-underline:none'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img border=3D0 width=3D40 =
+id=3D"_x0000_i1027" src=3D"https://s7g10.scene7.com/is/image/aldi/basket-da=
+rk-grey?fmt=3Dpng-alpha" style=3D'max-width:100%;display:inline-block;heigh=
+t:auto'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0=
+cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/fr/services/recherche-de-disponibilite.html?utm_campaign=3Dautor=
+esponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dstore=
+stockchecker" target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-size:12=
+.0pt;font-family:Roboto;color:#767171;text-decoration:none;text-underline:n=
+one'>Demande de disponibilit&eacute;</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D30 style=3D'width:22.5pt;paddi=
+ng:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal align=3Dcenter sty=
+le=3D'text-align:center;line-height:22.5pt'><b><span style=3D'font-size:22.=
+5pt;mso-fareast-font-family:"Times New Roman"'>&nbsp;<o:p></o:p></span></b>=
+</p>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D180 valign=3Dtop style=3D'widt=
+h:135.0pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=
+=3D0 cellspacing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;b=
+order-collapse:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0=
+cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-=
+yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D50 style=3D'width:=
+37.5pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/fr/informations/help-and-contact/faq.html?utm_campaign=3Dautores=
+ponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dfaqs" t=
+arget=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-family:=
+Roboto;text-decoration:none; text-underline:none'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img border=3D0 width=3D40 =
+id=3D"_x0000_i1027" src=3D"https://s7g10.scene7.com/is/image/aldi/question-=
+circle-dark-grey?fmt=3Dpng-alpha" style=3D'max-width:100%;display:inline-bl=
+ock;height:auto'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0=
+cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/fr/informations/help-and-contact/faq.html?utm_campaign=3Dautores=
+ponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dfaqs" t=
+arget=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-size:12=
+.0pt;font-family:Roboto;color:#767171;text-decoration:none;text-underline:n=
+one'>Chercher dans la FAQ</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D30 style=3D'width:22.5pt;paddi=
+ng:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal align=3Dcenter sty=
+le=3D'text-align:center;line-height:22.5pt'><b><span style=3D'font-size:22.=
+5pt;mso-fareast-font-family:"Times New Roman"'>&nbsp;<o:p></o:p></span></b>=
+</p>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D180 valign=3Dtop style=3D'widt=
+h:135.0pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=
+=3D0 cellspacing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;b=
+order-collapse:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0=
+cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-=
+yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D50 style=3D'width:=
+37.5pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/fr/services/portail-de-gestion-de-la-garantie.html?utm_campaign=
+=3Dautoresponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=
+=3Dwarrantyportal" target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-family:=
+Roboto;text-decoration:none; text-underline:none'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img border=3D0 width=3D40 =
+id=3D"_x0000_i1027" src=3D"https://s7g10.scene7.com/is/image/aldi/added-val=
+ue-dark-grey?fmt=3Dpng-alpha" style=3D'max-width:100%;display:inline-block;=
+height:auto'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0=
+cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/fr/services/portail-de-gestion-de-la-garantie.html?utm_campaign=
+=3Dautoresponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=
+=3Dwarrantyportal" target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-size:12=
+.0pt;font-family:Roboto;color:#767171;text-decoration:none;text-underline:n=
+one'>Lancer le portail de garantie</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09</tr>
+
+            <tr>
+              <td style=3D"padding:15px 5px 0px 0px;background-color:#fffff=
+f;">
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><b=
+r />Vous souhaitez nous faire parvenir d'autres informations importantes co=
+ncernant votre demande ou nous transmettre des documents utiles? Utilisez l=
+'une des nombreuses <a title=3D"ALDI Kundenservicecenter" href=3D"https://w=
+ww.aldi-suisse.ch/fr/informations/help-and-contact/contact.html?utm_campaig=
+n=3Dautoresponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_conten=
+t=3Dcontact" target=3D"_blank" rel=3D"noopener">possibilit&eacute;s de cont=
+act</a> en indiquant votre num&eacute;ro de dossier 06336818.</p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">&n=
+bsp;</p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><s=
+trong>Meilleures salutations,</strong></p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">Vo=
+tre &eacute;quipe ALDI SUISSE</p>
+              </td>
+            </tr>
+            <tr>
+              <td style=3D"padding:5px 5px 5px 5px;font-size:0;background-c=
+olor:#ffffff;border-bottom:1px solid #f0f0f5;border-color:rgba(201,201,207,=
+.35);">
+                <!--[if mso]>
+                <table role=3D"presentation" width=3D"100%">
+                <tr>
+                <td style=3D"width:145px;" align=3D"left" valign=3D"top">
+                <![endif]-->
+                <!--[if mso]>
+                </td>
+                <td style=3D"width:395px;padding-bottom:20px;" valign=3D"to=
+p">
+                <![endif]-->
+                <div class=3D"col-lge" style=3D"display:inline-block;width:=
+100%;max-width:395px;vertical-align:top;padding-bottom:20px;font-family:Ari=
+al,sans-serif;font-size:16px;line-height:22px;color:#363636;">
+                </div>
+                <!--[if mso]>
+                </td>
+                </tr>
+                </table>
+                <![endif]-->
+              </td>
+            </tr>
+            <tr>
+              <td style=3D"padding:5px 5px 0px 0px;background-color:#ffffff=
+;">
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><s=
+pan style=3D"font-size: 9.0px;"><span style=3D"font-size: 10.0px;">Ce messa=
+ge est g&eacute;n&eacute;r&eacute; automatiquement. Merci de ne pas r&eacut=
+e;pondre &agrave; cet e-mail. Aucune demande ne peut &ecirc;tre trait&eacut=
+e;e via cette adresse e-mail.</span></span></p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><s=
+pan style=3D"font-size: 9.0px;"><span style=3D"font-size: 10.0px;">Nous att=
+irons votre attention sur le fait que, dans le cadre de votre demande, des =
+donn&eacute;es personnelles sont collect&eacute;es au sens de la loi suisse=
+ sur la protection des donn&eacute;es. Pour plus d'informations sur la poli=
+tique de confidentialit&eacute; actuellement en vigueur et sur vos droits e=
+n la mati&egrave;re, merci de consulter <a title=3D"Datenschutz" href=3D"ht=
+tps://www.aldi-suisse.ch/fr/informations/protection-des-donnees-personnelle=
+s.html?utm_campaign=3Dautoresponse&utm_source=3Dcustomerservice&utm_medium=
+=3Demail&utm_content=3Ddataprivacy" target=3D"_blank" rel=3D"noopener">http=
+s://www.aldi-suisse.ch/fr/informations/protection-des-donnees-personnelles.=
+html</a>.</span></span></p></td>
+            </tr>
+   =20
+<body style=3D"margin:0;padding:0;word-spacing:normal;background-color:#fff=
+fff;">
+  <div role=3D"article" aria-roledescription=3D"email" lang=3D"en" style=3D=
+"text-size-adjust:100%;-webkit-text-size-adjust:100%;-ms-text-size-adjust:1=
+00%;background-color:#ffffff;">
+    <table role=3D"presentation" style=3D"width:100%;border:none;border-spa=
+cing:0;">
+      <tr>
+       <hr></hr> <td align=3D"center" style=3D"padding:0;">
+          <!--[if mso]>
+          <table role=3D"presentation" align=3D"center" style=3D"width:680p=
+x;">
+          <tr>
+          <td>
+          <![endif]-->
+          <table role=3D"presentation" style=3D"width:100%;max-width:680px;=
+border:none;border-spacing:0;text-align:left;font-family:Arial,sans-serif;f=
+ont-size:16px;line-height:22px;color:#363636;">
+=09=09=09<tr>
+=09=09=09 <td>
+=09=09=09=09<br /><h2 class=3D"MsoNormal"><span style=3D"color: #000080;">A=
+bbiamo ricevuto la Sua richiesta.<br /></span><span style=3D"color: #000080=
+;">Numero di pratica: 06336818</span></h2>
+=09=09=09 </td>
+=09=09=09</tr>
+=09=09=09<tr>
+=09=09=09 <td>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">&n=
+bsp;</p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">Ge=
+ntile cliente ALDI, <br /><br />la ringraziamo per averci contattato e per =
+il tempo che ci ha dedicato. <br /><br />Ci occuperemo personalmente della =
+Sua richiesta e La contatteremo quanto prima.  Di seguito alcune alternativ=
+e che consentono di inoltrare la Sua richiesta oppure di risolverla autonom=
+amente. Cliccare sull=92opzione pi=F9 adatta nel nostro <a title=3D"ALDI Se=
+rvizio" href=3D"https://www.aldi-suisse.ch/it/services.html?utm_campaign=3D=
+autoresponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3D=
+services" target=3D"_blank" rel=3D"noopener">servizio di assistenza.</a><br=
+ /><br /></p>
+=09=09=09 </td>
+=09=09=09</tr>
+=09=09=09<tr>
+=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09<table class=3DMsoNormalTable border=3D0 cellspacing=3D0 cel=
+lpadding=3D0 style=3D'max-width: 680px;border-collapse:collapse;mso-yfti-tb=
+llook:1184;mso-padding-alt:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yf=
+ti-lastrow:yes'>
+=09=09=09=09=09=09=09<td style=3D'background:#F3F3F3;padding:15.0pt 15.0pt =
+15.0pt 15.0pt'>
+=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=3D0 cellspa=
+cing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;border-collap=
+se:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-yfti-firstro=
+w:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal align=3Dcenter sty=
+le=3D'text-align:center'><span style=3D'mso-fareast-font-family:"Times New =
+Roman"'>&nbsp;<o:p></o:p></span></p>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D180 valign=3Dtop style=3D'widt=
+h:135.0pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=
+=3D0 cellspacing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;b=
+order-collapse:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0=
+cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-=
+yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D50 style=3D'width:=
+37.5pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/it/services/verifica-della-disponibilita.html?utm_campaign=3Daut=
+oresponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dsto=
+restockchecker" target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-family:=
+Roboto;text-decoration:none; text-underline:none'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img border=3D0 width=3D40 =
+id=3D"_x0000_i1027" src=3D"https://s7g10.scene7.com/is/image/aldi/basket-da=
+rk-grey?fmt=3Dpng-alpha" style=3D'max-width:100%;display:inline-block;heigh=
+t:auto'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0=
+cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/it/services/verifica-della-disponibilita.html?utm_campaign=3Daut=
+oresponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dsto=
+restockchecker" target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-size:12=
+.0pt;font-family:Roboto;color:#767171;text-decoration:none;text-underline:n=
+one'>Verifica della disponibilit=E0</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D30 style=3D'width:22.5pt;paddi=
+ng:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal align=3Dcenter sty=
+le=3D'text-align:center;line-height:22.5pt'><b><span style=3D'font-size:22.=
+5pt;mso-fareast-font-family:"Times New Roman"'>&nbsp;<o:p></o:p></span></b>=
+</p>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D180 valign=3Dtop style=3D'widt=
+h:135.0pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=
+=3D0 cellspacing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;b=
+order-collapse:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0=
+cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-=
+yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D50 style=3D'width:=
+37.5pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/it/informazioni/help-and-contact/faq.html?utm_campaign=3Dautores=
+ponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dfaqs" t=
+arget=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-family:=
+Roboto;text-decoration:none; text-underline:none'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img border=3D0 width=3D40 =
+id=3D"_x0000_i1027" src=3D"https://s7g10.scene7.com/is/image/aldi/question-=
+circle-dark-grey?fmt=3Dpng-alpha" style=3D'max-width:100%;display:inline-bl=
+ock;height:auto'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0=
+cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/it/informazioni/help-and-contact/faq.html?utm_campaign=3Dautores=
+ponse&utm_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dfaqs" t=
+arget=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-size:12=
+.0pt;font-family:Roboto;color:#767171;text-decoration:none;text-underline:n=
+one'>Consultare le FAQ</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D30 style=3D'width:22.5pt;paddi=
+ng:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal align=3Dcenter sty=
+le=3D'text-align:center;line-height:22.5pt'><b><span style=3D'font-size:22.=
+5pt;mso-fareast-font-family:"Times New Roman"'>&nbsp;<o:p></o:p></span></b>=
+</p>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09<td width=3D180 valign=3Dtop style=3D'widt=
+h:135.0pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09<div align=3Dcenter>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<table class=3DMsoNormalTable border=
+=3D0 cellspacing=3D0 cellpadding=3D0 width=3D"100%" style=3D'width:100.0%;b=
+order-collapse:collapse;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0=
+cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr style=3D'mso-yfti-irow:0;mso-=
+yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D50 style=3D'width:=
+37.5pt;padding:0cm 0cm 0cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/it/services/portale-garanzia.html?utm_campaign=3Dautoresponse&ut=
+m_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dwarrantyportal"=
+ target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-family:=
+Roboto;text-decoration:none; text-underline:none'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img border=3D0 width=3D40 =
+id=3D"_x0000_i1027" src=3D"https://s7g10.scene7.com/is/image/aldi/added-val=
+ue-dark-grey?fmt=3Dpng-alpha" style=3D'max-width:100%;display:inline-block;=
+height:auto'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td style=3D'padding:0cm 0cm 0=
+cm 0cm'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<p class=3DMsoNormal>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'mso-fareast-=
+font-family:"Times New Roman"'>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://www.aldi=
+-suisse.ch/it/services/portale-garanzia.html?utm_campaign=3Dautoresponse&ut=
+m_source=3Dcustomerservice&utm_medium=3Demail&utm_content=3Dwarrantyportal"=
+ target=3D"_blank">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<span style=3D'font-size:12=
+.0pt;font-family:Roboto;color:#767171;text-decoration:none;text-underline:n=
+one'>Portale garanzia</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</b>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a><o:p></o:p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</span>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</p>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09=09</div>
+=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09</tr>
+
+            <tr>
+              <td style=3D"padding:15px 5px 0px 0px;background-color:#fffff=
+f;">
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><b=
+r />Desidera trasmetterci importanti informazioni o documenti utili relativ=
+amente alla Sua richiesta? =C8 possibile ricorrere a una delle varie <a tit=
+le=3D"ALDI Contatto" href=3D"https://www.aldi-suisse.ch/it/informazioni/hel=
+p-and-contact/contact.html?utm_campaign=3Dautoresponse&utm_source=3Dcustome=
+rservice&utm_medium=3Demail&utm_content=3Dcontact" target=3D"_blank" rel=3D=
+"noopener">modalit=E0 di contatto</a> tenendo a portata di mano il Suo nume=
+ro di pratica 06336818.</p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">&n=
+bsp;</p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><s=
+trong>Cordiali saluti.</strong></p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;">Il=
+ team ALDI SUISSE</p>
+              </td>
+            </tr>
+            <tr>
+              <td style=3D"padding:5px 5px 5px 5px;font-size:0;background-c=
+olor:#ffffff;border-bottom:1px solid #f0f0f5;border-color:rgba(201,201,207,=
+.35);">
+                <!--[if mso]>
+                <table role=3D"presentation" width=3D"100%">
+                <tr>
+                <td style=3D"width:145px;" align=3D"left" valign=3D"top">
+                <![endif]-->
+                <!--[if mso]>
+                </td>
+                <td style=3D"width:395px;padding-bottom:20px;" valign=3D"to=
+p">
+                <![endif]-->
+                <div class=3D"col-lge" style=3D"display:inline-block;width:=
+100%;max-width:395px;vertical-align:top;padding-bottom:20px;font-family:Ari=
+al,sans-serif;font-size:16px;line-height:22px;color:#363636;">
+                </div>
+                <!--[if mso]>
+                </td>
+                </tr>
+                </table>
+                <![endif]-->
+              </td>
+            </tr>
+            <tr>
+              <td style=3D"padding:5px 5px 0px 0px;background-color:#ffffff=
+;">
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><s=
+pan style=3D"font-size: 9.0px;"><span style=3D"font-size: 10.0px;">Questa e=
+-mail &egrave; stata generata automaticamente. La preghiamo di non risponde=
+re a questo messaggio. Le richieste pervenute a questo indirizzo non posson=
+o essere trattate. </span></span></p>
+=09=09=09=09<p style=3D"text-align: left; margin: 0; margin-bottom: 10px; f=
+ont-family: 'Helvetica', Arial, sans-serif; line-height: 1.3; padding: 0; w=
+ord-wrap: normal; color: #4a4a4a; font-size: 15px; font-weight: normal;"><s=
+pan style=3D"font-size: 9.0px;"><span style=3D"font-size: 10.0px;">Segnalia=
+mo che nell=92ambito della Sua richiesta saranno acquisiti dati personali a=
+i sensi della legge federale sulla protezione dei dati. Informazioni pi=F9 =
+precise sulle disposizioni vigenti in materia di protezione dati e sui Suoi=
+ diritti al riguardo sono disponibili alla pagina <a title=3D"Protezione de=
+i dati" href=3D"https://www.aldi-suisse.ch/it/informazioni/protezione-dei-d=
+ati.html?utm_campaign=3Dautoresponse&utm_source=3Dcustomerservice&utm_mediu=
+m=3Demail&utm_content=3Ddataprivacy" target=3D"_blank" rel=3D"noopener">htt=
+ps://www.aldi-suisse.ch/it/informazioni/protezione-dei-dati.html</a>.</span=
+></span></p></td>
+            </tr></table>
+=09=09 =20
+=09=09=09=09=09</table>
+=09=09=09=09</div>
+=09=09=09</tr>=09=09 =20
+=09=09 =20
+          <!--[if mso]>
+          </td>
+          </tr>
+          </table>
+          <![endif]-->
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>
+------=_Part_2007_931708946.1773849799499--

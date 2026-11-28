@@ -1,0 +1,182 @@
+Return-Path: <online01@jofmahc.org>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms13.migadu.com with LMTPS
+	id +NNcJ14sZ2hWhgAA62LTzQ:P1
+	(envelope-from <online01@jofmahc.org>)
+	for <lorenz@leutgeb.xyz>; Fri, 04 Jul 2025 01:20:30 +0000
+Received: from aspmx1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id +NNcJ14sZ2hWhgAA62LTzQ
+	(envelope-from <online01@jofmahc.org>)
+	for <lorenz@leutgeb.xyz>; Fri, 04 Jul 2025 03:20:30 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=jofmahc.org header.s=aliyun-cn-hangzhou header.b=hLebodph;
+	dmarc=pass (policy=none) header.from=jofmahc.org;
+	spf=pass (aspmx1.migadu.com: domain of online01@jofmahc.org designates 140.205.208.134 as permitted sender) smtp.mailfrom=online01@jofmahc.org
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1751592030; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=Kp1p3ELxGcR8bW46PQJulgr0g8VNHgpTbv5i/jZmuI4=;
+	b=vg7j6kOyFTA7+avzJ+mYC939mw8w141ZkKXA4iJ/tTU2dKR9lJS63n1jZuri8fW7ECQjm+
+	84lxoXaIAqZDLamU6BFvJXu3hiOO8o+8cYtw/2+oUibAagGa2E+DFsM6IXUkQPtgBaaLMR
+	+xMjvvB2Wxe9dh3QA7Jah2QcQdLHfCA=
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1751592030; a=rsa-sha256; cv=none;
+	b=FM+X3Sfo8JK+tEFdWfzepBwGyVJCBJqJyFHV+o+M51YWhVQodZX0Zb0ymYV62xDAygQOoT
+	9/msCqybicS/yIr9ElsAUxESm5IMXX7cD7Alwi/F6wbW2KKgfNafApthf/P/eigztvafB6
+	6R9z7+Z5FaLY+rVyuTo+ENW3D1tdVfU=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=jofmahc.org header.s=aliyun-cn-hangzhou header.b=hLebodph;
+	dmarc=pass (policy=none) header.from=jofmahc.org;
+	spf=pass (aspmx1.migadu.com: domain of online01@jofmahc.org designates 140.205.208.134 as permitted sender) smtp.mailfrom=online01@jofmahc.org
+Received: from out208-134.dm.aliyun.com (out208-134.dm.aliyun.com [140.205.208.134])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id A5FB8A3DD0
+	for <lorenz@leutgeb.xyz>; Fri, 04 Jul 2025 03:20:19 +0200 (CEST)
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:online01@jofmahc.org:alibabak_SmtpBatch:344509
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=jofmahc.org; s=aliyun-cn-hangzhou;
+	t=1751592010; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=Kp1p3ELxGcR8bW46PQJulgr0g8VNHgpTbv5i/jZmuI4=;
+	b=hLebodphmq+nfHom6H4nhdfQXZLAutK9qm2WK9cIxAwlL3CLhprPua2cA7jdHR3FSOLw+SmMyINkIkOtB2VzBvfoPAPBNaQbQUcEeDmQPTpY44Ky30pSD8czKodxz6iq5kHj1MxRFH0XwcZcM8gigs8koc707++GkNi0h6oFrow=
+Received: from iZ1ftp88kotgkoZ(mailfrom:online01@jofmahc.org fp:SMTPD_-VHcE5c8ItT cluster:AY35D)
+          by smtpdm.aliyun.com(127.0.0.1);
+          Fri, 04 Jul 2025 09:20:07 +0800
+X-EnvId: 600000204932468325
+Date: Fri, 4 Jul 2025 09:20:08 +0800 (CST)
+From: Johnson Emma <online01@jofmahc.org>
+Reply-To: online01@ajnnapps.org
+To: lorenz@leutgeb.xyz
+Message-ID: <0e63f6ee-12bf-471d-bdf1-9a6aaf3de53c@jofmahc.org>
+Subject: Dear Leutgeb, L.: An Invitation of Proposals for Special Issues
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: CN
+X-Migadu-Scanner: mx10.migadu.com
+X-Migadu-Spam-Score: 1.71
+X-Spam-Score: 1.71
+X-Migadu-Queue-Id: A5FB8A3DD0
+X-TUID: cIacAZNAJ4hu
+
+<br/><br/><meta charset=3D'utf-8' /><div style=3D"font-family:Tahoma, Arial=
+, Helvetica, sans-serif;font-size: 15px;line-height:24px;color:#262626;back=
+ground:#eeecee;padding:21px 2px 43px 24px;width:100%;"> =09<div style=3D"wi=
+dth:720px;text-align:left;"> =09=09<div style=3D"padding-bottom:8px;text-al=
+ign:right;font-size: 14px;">No emails will be sent to you by <a style=3D"co=
+lor:#0000ff;background:#fffbff;padding:3px 3px;text-decoration:none;white-s=
+pace:nowrap;" border=3D"0" target=3D"_blank" href=3D"http://www.amjcst.net/=
+us/NW7l0">unsubscribing here</a>.</div> =09=09<div style=3D"background:#fff=
+bff;border-bottom:15px solid #4F7E9C;"> =09=09=09<div style=3D"text-align:c=
+enter;padding:0 15px 15px 15px;background:#4f7e9c;"> =09=09=09=09<div style=
+=3D"background:#719ab4;padding:25px;font-size:26px;font-weight:bold;font-fa=
+mily:Georgia, Tahoma, Arial, Helvetica, sans-serif;line-height:28px;color:#=
+fff100;border-top:0;border-radius:0 0 16px 16px;">Editing a Special I=D1=95=
+=D1=95u=D0=B5</div> =09=09=09</div> =09=09=09<div style=3D"padding:20px 30p=
+x;border-bottom:11px solid #eeecee;"> =09=09=09=09<div style=3D"padding-bot=
+tom:10px;">Dear Leutgeb, L.,</div> =09=09=09=09<div style=3D"padding-bottom=
+: 10px;">Greetings from the j=CE=BF=D5=BDrnal ed=D1=96t=CE=BFr.</div> =09=
+=09=09=09<div style=3D"padding: 0px;"><span style=3D"font-weight: bold;font=
+-style: italic;">American Jo=D5=BDrn=D0=B0l of Computer Science and Technol=
+ogy</span> (AJCST) is a pioneering open-a=D1=81=D1=81=D0=B5ss platform acti=
+vely promoting the advancement of cutting-edge research within computer sci=
+ence and technology. To assert your position as a driving force behind s=D1=
+=81=D5=B0olarly advancement, You are =E1=B4=A1elc=D0=BEme to curate a Speci=
+al I=D1=95=D1=95u=D0=B5 on a topic where your expertise shines.</div> =09=
+=09=09</div> =09=09=09<div style=3D"padding:20px 30px 15px 30px;border-bott=
+om:11px solid #eeecee;"> =09=09=09=09<div style=3D"display:inline-block;"> =
+=09=09=09=09=09<div style=3D"background:#4f7e9c;border-radius:10px;padding:=
+0 5px;"> =09=09=09=09=09<div style=3D"display:table-cell;vertical-align:mid=
+dle;padding-left:8px;"> =09=09=09=09=09=09<div style=3D"width:10px;height:1=
+0px;border-radius:20%;background:#fffbff;font-size:0;">&nbsp;</div> =09=09=
+=09=09=09=09 =09=09=09=09=09</div> =09=09=09=09=09<div style=3D"display:tab=
+le-cell;vertical-align:middle;padding:8px 20px 8px 10px;color:#fffbff;font-=
+size: 18px;font-weight:bold;">What Sets AJCST Apart as a Partner?</div> =09=
+=09=09=09=09</div> =09=09=09=09</div> =09=09=09=09<div style=3D"padding: 15=
+px 0 30px;"> =09=09=09=09=09<div style=3D"display: table-cell;vertical-alig=
+n: top;width: 320px;"> =09=09=09=09=09=09<div style=3D"padding: 5px 6px;fon=
+t-weight: bold;text-align: center;border: 1px solid #719ab4;color: #4f7e9c;=
+">Fast =CE=A1=D5=BDblication</div> =09=09=09=09=09=09<div style=3D"height: =
+12px;line-height: 12px;">&nbsp;</div> =09=09=09=09=09=09<div style=3D"paddi=
+ng: 5px 6px;font-weight: bold;text-align: center;border: 1px solid #719ab4;=
+color: #4f7e9c;">Gold Open-a=D1=81=D1=81=D0=B5ss</div> =09=09=09=09=09</div=
+> =09=09=09=09=09<div style=3D"display: table-cell;vertical-align: top;widt=
+h: 20px;">&nbsp;</div> =09=09=09=09=09<div style=3D"display: table-cell;ver=
+tical-align: top;width: 320px;"> =09=09=09=09=09=09<div style=3D"padding: 5=
+px 6px;font-weight: bold;text-align: center;border: 1px solid #719ab4;color=
+: #4f7e9c;">Unconstrained =D0=95=D4=81itorial Autonomy</div> =09=09=09=09=
+=09</div> =09=09=09=09</div> =09=09=09=09<div style=3D"display:inline-block=
+;"> =09=09=09=09=09<div style=3D"background:#4f7e9c;border-radius:10px;padd=
+ing:0 5px;"> =09=09=09=09=09<div style=3D"display:table-cell;vertical-align=
+:middle;padding-left:8px;"> =09=09=09=09=09=09<div style=3D"width:10px;heig=
+ht:10px;border-radius:20%;background:#fffbff;font-size:0;">&nbsp;</div> =09=
+=09=09=09=09=09 =09=09=09=09=09</div> =09=09=09=09=09<div style=3D"display:=
+table-cell;vertical-align:middle;padding:8px 20px 8px 10px;color:#fffbff;fo=
+nt-size: 18px;font-weight:bold;">Call for Pro=D1=80os=D0=B0ls for Special I=
+=D1=95=D1=95u=D0=B5s</div> =09=09=09=09=09</div> =09=09=09=09</div> =09=09=
+=09=09<div style=3D"padding:15px 0px 30px;">You can =CF=B2li=CF=B2=CE=BA th=
+e following l=D1=96n=CE=BA and follow the procedures to =D1=80ro=D1=80os=D0=
+=B5 a special =D1=96=D1=95=D1=95ue if you would like to =D1=80ro=D1=80os=D0=
+=B5 one: <br><a href=3D"http://www.amjcst.net/as/NW7l0" border=3D"0" target=
+=3D"_blank" style=3D"text-decoration:none;color:#0000ff;font-size: 16px;fon=
+t-weight:bold;white-space:nowrap;display:inline-block;">http://www.amjcst.n=
+et/as/NW7l0</a></div> =09=09=09=09<div style=3D"display:inline-block;"> =09=
+=09=09=09=09<div style=3D"background:#4f7e9c;border-radius:10px;padding:0 5=
+px;"> =09=09=09=09=09<div style=3D"display:table-cell;vertical-align:middle=
+;padding-left:8px;"> =09=09=09=09=09=09<div style=3D"width:10px;height:10px=
+;border-radius:20%;background:#fffbff;font-size:0;">&nbsp;</div> =09=09=09=
+=09=09=09 =09=09=09=09=09</div> =09=09=09=09=09<div style=3D"display:table-=
+cell;vertical-align:middle;padding:8px 20px 8px 10px;color:#fffbff;font-siz=
+e: 18px;font-weight:bold;">Guidelines for Pro=D1=80os=D0=B0ls</div> =09=09=
+=09=09=09</div> =09=09=09=09</div> =09=09=09=09<div style=3D"padding: 15px =
+0 0;"> =09=09=09=09=09<div style=3D"font-weight: bold;">1. Special I=D1=95=
+=D1=95u=D0=B5 =CE=A4=D1=96tle</div> =09=09=09=09=09<div style=3D"font-style=
+: initial;padding: 10px 0 15px;">(We favor interdisciplinary and emerging s=
+ubjects)</div> =09=09=09=09=09<div style=3D"font-weight: bold;">2. Establis=
+h a Description that is Succinct, Within a 300-word =D0=85co=D1=80e</div> =
+=09=09=09=09=09<div style=3D"padding: 10px 0 15px;"> =09=09=09=09=09=09<ul =
+style=3D"margin: 0;"> =09=09=09=09=09=09=09<li style=3D"padding-bottom: 5px=
+;">Objectives and societal implications</li> =09=09=09=09=09=09=09<li style=
+=3D"padding-bottom: 5px;">Group of 3-5 rev=D1=96e=E1=B4=A1ers for potential=
+ evaluation</li> =09=09=09=09=09=09=09<li style=3D"padding: 0px;">Prospecti=
+ve contributors (optional)</li> =09=09=09=09=09=09</ul> =09=09=09=09=09</di=
+v> =09=09=09=09=09<div style=3D"font-weight: bold;">3. D=D0=B5=D0=B0dlin=D0=
+=B5 for =D0=85=D5=BDbmission completion</div> =09=09=09=09=09<div style=3D"=
+padding: 10px 0;">Flexible =D1=95ubm=D1=96=D1=95=D1=95=D1=96on d=D0=B5adl=
+=D1=96n=D0=B5: [Suggest 6-8 months post-approval]</div> =09=09=09=09=09<div=
+ style=3D"padding: 0;">Intended release period: [Quarter/Year]</div> =09=09=
+=09=09</div> =09=09=09</div> =09=09=09<div style=3D"padding:20px 30px 15px =
+30px;">We have presented one of your p=D5=BDblis=D5=B0ed =D1=80a=D1=80=D0=
+=B5rs and we think your research field fits into the j=CE=BF=D5=BDrnal: Bei=
+ng able to argue about the performance of self-adjusting data structures su=
+ch as splay trees has been a main objective, when Sleator and Tarjan introd=
+uced the notion of amortised complexity. Analysing these data structures re=
+quires sophisticated potential functions, which typically contain logarithm=
+ic expressions. Possibly for these reasons, and despite the recent progress=
+ in automated resource analysis, they have so far eluded automation. In thi=
+s =D1=80a=D1=80=D0=B5r, we r=D0=B5p=D0=BErt on the first f=D5=BDlly-automat=
+ed amortised complexity analysis of self-adjusting data structures. Followi=
+ng earlier work, our analysis is based on potential function templates with=
+ unknown coefficients. We make the following contributions: 1) We encode th=
+e search for concrete potential function coefficients as an optimisation pr=
+oblem over a suitable constraint system. Our target function steers the sea=
+rch towards coefficients that minimise the inferred amortised complexity. 2=
+) Automation is achieved by using a linear constraint system in conjunction=
+ with suitable lemmata schemes that encapsulate the required non-linear fac=
+ts about the logarithm. We discuss our choices that achieve a scalable anal=
+ysis. 3) We present our tool ATLAS and r=D0=B5p=D0=BErt on experimental res=
+ults for splay trees, splay heaps and pairing heaps. We completely automati=
+cally infer complexity estimates that match previous results (obtained by s=
+ophisticated pen-and-=D1=80a=D1=80=D0=B5r proofs), and in some cases even i=
+nfer better complexity estimates than previously p=D5=BDblis=D5=B0ed. ? 202=
+1, The =CE=91=D5=BDthor(s).</div> =09=09</div> =09</div> </div>=20

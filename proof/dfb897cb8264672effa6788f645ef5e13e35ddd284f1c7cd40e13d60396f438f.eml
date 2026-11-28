@@ -1,0 +1,226 @@
+Return-Path: <smtp@fastemail15.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id kIgxJNKjyWkiiwAAePqFYg
+	(envelope-from <smtp@fastemail15.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 30 Mar 2026 00:12:34 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=fastemail15.com header.s=202600 header.b=Lc8BY271;
+	spf=pass (aspmx1.migadu.com: domain of smtp@fastemail15.com designates 57.129.121.204 as permitted sender) smtp.mailfrom=smtp@fastemail15.com;
+	dmarc=pass (policy=quarantine) header.from=fastemail15.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1774822354; a=rsa-sha256; cv=none;
+	b=iCnG7ejwTi/NpPTxSdDhd1mE7l4U0XP4v4ByB1B2OHZAT2bzwmGfThW8r8BdYdElDTPoys
+	vE+Z55gYi4gHH/1DwhMl5CWGKtmKdjbNjnzWnGVmzHgPvgrsEIvnITsRj/a49G6vrvH9E7
+	9mDbavJ7S1MhR4yinJC4A44pLZTDKXE=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=fastemail15.com header.s=202600 header.b=Lc8BY271;
+	spf=pass (aspmx1.migadu.com: domain of smtp@fastemail15.com designates 57.129.121.204 as permitted sender) smtp.mailfrom=smtp@fastemail15.com;
+	dmarc=pass (policy=quarantine) header.from=fastemail15.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1774822354; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=9Z0mbmVgzvxJABh3Q+qRR8RP2PSEM15dgQu3gytEM3U=;
+	b=tNsm8jxACh5JKCcvGOmf5HcCju7Y3avCNkYkAMEXHdoOu2o7oZ4k5OQAlvBiIfV2bElv2O
+	dsSqkIKKwIZY0l+rtclo5+JI281XPPT9mdFGBEGjR07rcH08QBd0QaftRDQ19S7ouvTYVA
+	XxKJrH759XvLhxOXVZrA7Uz1ztAqhr8=
+Received: from mail.fastemail15.com (mail.fastemail15.com [57.129.121.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 096B811ED56
+	for <lorenz@leutgeb.xyz>; Mon, 30 Mar 2026 00:12:24 +0200 (CEST)
+Received: from [185.199.102.225] (unknown [185.199.102.225])
+	by mail.fastemail15.com (Postfix) with ESMTPSA id CD7944011515
+	for <lorenz@leutgeb.xyz>; Sun, 29 Mar 2026 22:12:22 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mail.fastemail15.com CD7944011515
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastemail15.com;
+	s=202600; t=1774822343;
+	bh=9Z0mbmVgzvxJABh3Q+qRR8RP2PSEM15dgQu3gytEM3U=;
+	h=Reply-To:From:To:Subject:Date:From;
+	b=Lc8BY271idywo745TQXMWgyV93cS8hxN19eE5Lry4TATzrp535AAKeQec7aGQ/8kW
+	 lvcIecwBggbOhSqXzTU4kNNmgcNR1fvJ6pNCdwuPdYBV2lcQtccfysAxx1/th+9NTy
+	 jerRjacSyKmQA3t8fdpE9So1Q0rYRJs1xSDcwL7nj5x2R9biiy16giuqydVGbPdmIF
+	 nQlGvZ9zDRFb3sTG07EF0WHGFvgIrhDTWwBJdjLuHzL2OWUL96V1wxw+5XxK14ORIu
+	 SX14yLsqWQizyaC/vlAoDyEe215dBC78H1fYx9BHDgG6ZRNqijFWRrYcISq7ME0g3M
+	 0sVRsAheUUS0Q==
+Reply-To: Ericwolters3@gmail.com
+From: Eric Wolters<smtp@fastemail15.com>
+To: lorenz@leutgeb.xyz
+Subject: Funding Opportunity for Business Expansion & Projects
+Date: 29 Mar 2026 15:12:18 -0700
+Message-ID: <20260329151218.287E1CE1B7B03814@fastemail15.com>
+MIME-Version: 1.0
+Content-Type: text/html
+Content-Transfer-Encoding: quoted-printable
+X-Greylist: Sender succeeded SMTP AUTH, not delayed by milter-greylist-4.6.4 (mail.fastemail15.com [0.0.0.0]); Sun, 29 Mar 2026 22:12:23 +0000 (UTC)
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: FR
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 10.52
+X-Spam-Score: 10.52
+X-Migadu-Queue-Id: 096B811ED56
+X-TUID: ckXeNR24VEQA
+
+<html><head>
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+</head>
+<body><span style=3D"color: rgb(34, 34, 34); text-transform: none; text-ind=
+ent: 0px; letter-spacing: normal; font-family: Arial, Helvetica, sans-serif=
+; font-size: small; font-style: normal; font-weight: 400; word-spacing: 0px=
+; float: none; display: inline !important; white-space: normal; orphans: 2;=
+ widows: 2; background-color: rgb(255, 255, 255); font-variant-ligatures: n=
+ormal; font-variant-caps: normal; -webkit-text-stroke-width: 0px; text-deco=
+ration-thickness: initial; text-decoration-style: initial; text-decoration-=
+color: initial;">For Your Attention, Sir/Madam,</span><div style=3D"color: =
+rgb(34, 34, 34); text-transform: none; text-indent: 0px; letter-spacing: no=
+rmal; font-family: Arial, Helvetica, sans-serif; font-size: small; font-sty=
+le: normal; font-weight: 400; word-spacing: 0px; white-space: normal; orpha=
+ns: 2; widows: 2; background-color: rgb(255, 255, 255); font-variant-ligatu=
+res: normal; font-variant-caps: normal; -webkit-text-stroke-width: 0px; tex=
+t-decoration-thickness: initial; text-decoration-style: initial; text-decor=
+ation-color: initial;" dir=3D"auto"><br></div><div style=3D"color: rgb(34, =
+34, 34); text-transform: none; text-indent: 0px; letter-spacing: normal; fo=
+nt-family: Arial, Helvetica, sans-serif; font-size: small; font-style: norm=
+al; font-weight: 400; word-spacing: 0px; white-space: normal; orphans: 2; w=
+idows: 2; background-color: rgb(255, 255, 255); font-variant-ligatures: nor=
+mal; font-variant-caps: normal; -webkit-text-stroke-width: 0px; text-decora=
+tion-thickness: initial; text-decoration-style: initial; text-decoration-co=
+lor: initial;" dir=3D"auto">My name is Eric Wolters , and I serve as a Brok=
+er and Head of Marketing at Pathway Brokers Ltd. I am reaching out to intro=
+duce a potential investment opportunity on behalf of one of our offshore cl=
+ients who is actively seeking viable projects and strategic collaborations =
+with strong growth potential.</div><div style=3D"color: rgb(34, 34, 34); te=
+xt-transform: none; text-indent: 0px; letter-spacing: normal; font-family: =
+Arial, Helvetica, sans-serif; font-size: small; font-style: normal; font-we=
+ight: 400; word-spacing: 0px; white-space: normal; orphans: 2; widows: 2; b=
+ackground-color: rgb(255, 255, 255); font-variant-ligatures: normal; font-v=
+ariant-caps: normal; -webkit-text-stroke-width: 0px; text-decoration-thickn=
+ess: initial; text-decoration-style: initial; text-decoration-color: initia=
+l;" dir=3D"auto"><br></div><div style=3D"color: rgb(34, 34, 34); text-trans=
+form: none; text-indent: 0px; letter-spacing: normal; font-family: Arial, H=
+elvetica, sans-serif; font-size: small; font-style: normal; font-weight: 40=
+0; word-spacing: 0px; white-space: normal; orphans: 2; widows: 2; backgroun=
+d-color: rgb(255, 255, 255); font-variant-ligatures: normal; font-variant-c=
+aps: normal; -webkit-text-stroke-width: 0px; text-decoration-thickness: ini=
+tial; text-decoration-style: initial; text-decoration-color: initial;" dir=
+=3D"auto">Our client is an experienced investor with a diversified portfoli=
+o and a keen interest in several sectors, including healthcare, oil and gas=
+, real estate development, manufacturing, commodity trading, shipping and l=
+ogistics, and agriculture. Additionally, the client remains open to reviewi=
+ng other sectors, provided that the proposed opportunity demonstrates a com=
+pelling business model, sound fundamentals, and an attractive rate of retur=
+n.</div><div style=3D"color: rgb(34, 34, 34); text-transform: none; text-in=
+dent: 0px; letter-spacing: normal; font-family: Arial, Helvetica, sans-seri=
+f; font-size: small; font-style: normal; font-weight: 400; word-spacing: 0p=
+x; white-space: normal; orphans: 2; widows: 2; background-color: rgb(255, 2=
+55, 255); font-variant-ligatures: normal; font-variant-caps: normal; -webki=
+t-text-stroke-width: 0px; text-decoration-thickness: initial; text-decorati=
+on-style: initial; text-decoration-color: initial;" dir=3D"auto"><br></div>=
+<div style=3D"color: rgb(34, 34, 34); text-transform: none; text-indent: 0p=
+x; letter-spacing: normal; font-family: Arial, Helvetica, sans-serif; font-=
+size: small; font-style: normal; font-weight: 400; word-spacing: 0px; white=
+-space: normal; orphans: 2; widows: 2; background-color: rgb(255, 255, 255)=
+; font-variant-ligatures: normal; font-variant-caps: normal; -webkit-text-s=
+troke-width: 0px; text-decoration-thickness: initial; text-decoration-style=
+: initial; text-decoration-color: initial;" dir=3D"auto">If your organizati=
+on is seeking funding for a new venture, project expansion, or operational =
+scaling, and you are confident in your ability to deliver measurable result=
+s, we invite you to submit a formal investment request or application. Your=
+ submission should clearly outline your area of specialization, the nature =
+of the project, and the total amount of funding required to proceed. Kindly=
+ note that the maximum investment or financing amount under consideration w=
+ill not exceed USD 50,000,000.</div><div style=3D"color: rgb(34, 34, 34); t=
+ext-transform: none; text-indent: 0px; letter-spacing: normal; font-family:=
+ Arial, Helvetica, sans-serif; font-size: small; font-style: normal; font-w=
+eight: 400; word-spacing: 0px; white-space: normal; orphans: 2; widows: 2; =
+background-color: rgb(255, 255, 255); font-variant-ligatures: normal; font-=
+variant-caps: normal; -webkit-text-stroke-width: 0px; text-decoration-thick=
+ness: initial; text-decoration-style: initial; text-decoration-color: initi=
+al;" dir=3D"auto"><br></div><div style=3D"color: rgb(34, 34, 34); text-tran=
+sform: none; text-indent: 0px; letter-spacing: normal; font-family: Arial, =
+Helvetica, sans-serif; font-size: small; font-style: normal; font-weight: 4=
+00; word-spacing: 0px; white-space: normal; orphans: 2; widows: 2; backgrou=
+nd-color: rgb(255, 255, 255); font-variant-ligatures: normal; font-variant-=
+caps: normal; -webkit-text-stroke-width: 0px; text-decoration-thickness: in=
+itial; text-decoration-style: initial; text-decoration-color: initial;" dir=
+=3D"auto">To facilitate our internal review and evaluation process, please =
+include a concise yet informative description of your investment proposal, =
+highlighting its commercial viability, expected returns, and any strategic =
+advantages. Proposals that meet our client&#8217;s parameters and investmen=
+t criteria will be shortlisted for approval.</div><div style=3D"color: rgb(=
+34, 34, 34); text-transform: none; text-indent: 0px; letter-spacing: normal=
+; font-family: Arial, Helvetica, sans-serif; font-size: small; font-style: =
+normal; font-weight: 400; word-spacing: 0px; white-space: normal; orphans: =
+2; widows: 2; background-color: rgb(255, 255, 255); font-variant-ligatures:=
+ normal; font-variant-caps: normal; -webkit-text-stroke-width: 0px; text-de=
+coration-thickness: initial; text-decoration-style: initial; text-decoratio=
+n-color: initial;" dir=3D"auto"><br></div><div style=3D"color: rgb(34, 34, =
+34); text-transform: none; text-indent: 0px; letter-spacing: normal; font-f=
+amily: Arial, Helvetica, sans-serif; font-size: small; font-style: normal; =
+font-weight: 400; word-spacing: 0px; white-space: normal; orphans: 2; widow=
+s: 2; background-color: rgb(255, 255, 255); font-variant-ligatures: normal;=
+ font-variant-caps: normal; -webkit-text-stroke-width: 0px; text-decoration=
+-thickness: initial; text-decoration-style: initial; text-decoration-color:=
+ initial;" dir=3D"auto">Upon approval, the investor will remit funds to a l=
+icensed attorney based in New York, USA. The attorney will prepare a compre=
+hensive investment agreement for review and execution by all parties. Funds=
+ will be disbursed only after the agreement has been duly signed. The lawye=
+r&#8217;s full contact details will be shared once the review and approval =
+process is completed.</div><div style=3D"color: rgb(34, 34, 34); text-trans=
+form: none; text-indent: 0px; letter-spacing: normal; font-family: Arial, H=
+elvetica, sans-serif; font-size: small; font-style: normal; font-weight: 40=
+0; word-spacing: 0px; white-space: normal; orphans: 2; widows: 2; backgroun=
+d-color: rgb(255, 255, 255); font-variant-ligatures: normal; font-variant-c=
+aps: normal; -webkit-text-stroke-width: 0px; text-decoration-thickness: ini=
+tial; text-decoration-style: initial; text-decoration-color: initial;" dir=
+=3D"auto"><br></div><div style=3D"color: rgb(34, 34, 34); text-transform: n=
+one; text-indent: 0px; letter-spacing: normal; font-family: Arial, Helvetic=
+a, sans-serif; font-size: small; font-style: normal; font-weight: 400; word=
+-spacing: 0px; white-space: normal; orphans: 2; widows: 2; background-color=
+: rgb(255, 255, 255); font-variant-ligatures: normal; font-variant-caps: no=
+rmal; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; t=
+ext-decoration-style: initial; text-decoration-color: initial;" dir=3D"auto=
+">Should you believe you have a suitable opportunity for equity investment =
+or loan facility financing, please contact me&nbsp; I look forward to your =
+response.</div><div style=3D"color: rgb(34, 34, 34); text-transform: none; =
+text-indent: 0px; letter-spacing: normal; font-family: Arial, Helvetica, sa=
+ns-serif; font-size: small; font-style: normal; font-weight: 400; word-spac=
+ing: 0px; white-space: normal; orphans: 2; widows: 2; background-color: rgb=
+(255, 255, 255); font-variant-ligatures: normal; font-variant-caps: normal;=
+ -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-d=
+ecoration-style: initial; text-decoration-color: initial;" dir=3D"auto"><br=
+></div><div style=3D"color: rgb(34, 34, 34); text-transform: none; text-ind=
+ent: 0px; letter-spacing: normal; font-family: Arial, Helvetica, sans-serif=
+; font-size: small; font-style: normal; font-weight: 400; word-spacing: 0px=
+; white-space: normal; orphans: 2; widows: 2; background-color: rgb(255, 25=
+5, 255); font-variant-ligatures: normal; font-variant-caps: normal; -webkit=
+-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoratio=
+n-style: initial; text-decoration-color: initial;" dir=3D"auto">Yours since=
+rely,</div><div style=3D"color: rgb(34, 34, 34); text-transform: none; text=
+-indent: 0px; letter-spacing: normal; font-family: Arial, Helvetica, sans-s=
+erif; font-size: small; font-style: normal; font-weight: 400; word-spacing:=
+ 0px; white-space: normal; orphans: 2; widows: 2; background-color: rgb(255=
+, 255, 255); font-variant-ligatures: normal; font-variant-caps: normal; -we=
+bkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decor=
+ation-style: initial; text-decoration-color: initial;" dir=3D"auto">Eric Wo=
+lters</div><div style=3D"color: rgb(34, 34, 34); text-transform: none; text=
+-indent: 0px; letter-spacing: normal; font-family: Arial, Helvetica, sans-s=
+erif; font-size: small; font-style: normal; font-weight: 400; word-spacing:=
+ 0px; white-space: normal; orphans: 2; widows: 2; background-color: rgb(255=
+, 255, 255); font-variant-ligatures: normal; font-variant-caps: normal; -we=
+bkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decor=
+ation-style: initial; text-decoration-color: initial;" dir=3D"auto">Head, M=
+arketing</div><div style=3D"color: rgb(34, 34, 34); text-transform: none; t=
+ext-indent: 0px; letter-spacing: normal; font-family: Arial, Helvetica, san=
+s-serif; font-size: small; font-style: normal; font-weight: 400; word-spaci=
+ng: 0px; white-space: normal; orphans: 2; widows: 2; background-color: rgb(=
+255, 255, 255); font-variant-ligatures: normal; font-variant-caps: normal; =
+-webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-de=
+coration-style: initial; text-decoration-color: initial;" dir=3D"auto">Path=
+way Brokers Ltd.</div></body></html>

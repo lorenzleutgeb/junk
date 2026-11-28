@@ -1,0 +1,251 @@
+Return-Path: <asabaaccounts@gigm.com>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id IMOEBpJZemmq3CMA0JsgaQ:P1
+	(envelope-from <asabaaccounts@gigm.com>)
+	for <lorenz>; Wed, 28 Jan 2026 19:46:42 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id IMOEBpJZemmq3CMA0JsgaQ
+	(envelope-from <asabaaccounts@gigm.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Wed, 28 Jan 2026 19:46:42 +0100
+Received: from [50.6.6.51] (port=43844 helo=server.gigm.com)
+	by juno.mpi-klsb.mpg.de (envelope-from <asabaaccounts@gigm.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2) id 1vlAYm-00000002CDA-1bgN
+	for lorenz@mpi-inf.mpg.de;
+	Wed, 28 Jan 2026 19:46:41 +0100
+X-Notes-Item: [BB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  TO_DN_NONE  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  MPI_BODY_RCPTEMAIL  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  MISSING_XM_UA  HAS_X_ANTIABUSE  DKIM_TRACE  RCVD_TLS_ALL  HAS_X_SOURCE  DMARC_POLICY_ALLOW  BAD_REP_POLICIES  TO_MATCH_ENVRCPT_ALL  RBL_VIRUSFREE_BOTNET  R_DKIM_ALLOW  HAS_X_AS  HAS_X_GMSV  ZERO_FONT  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  BAYES_SPAM  
+    [HH] DKIM_VALID_AU DKIM_VALID DKIM_SIGNED DKIM_VALID_EF BAYES_00 HTML_MESSAGE RDNS_NONE RCVD_IN_MSPIKE_H2 ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gigm.com;
+	s=default; h=Message-Id:Date:MIME-Version:Content-Type:To:Subject:From:Sender
+	:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=XM04hLcO1JJBliED8tRgXyBa1FS3ivweto/L0G3aPNo=; b=Xd9qH9n4xcQVVwGZU+IUHeMwx+
+	zYfhXFL3V1Y6NbRr9aVGqaNikY7DpYDscbO06lF2xwBnhIFzL78s2yeQl7p+UYi5AM1fd5ju2uA9A
+	/OJHy8UcPOj0HPfj2KRL+1pnJNuVzFi/GbyqG6B/wf/h3PyMea8vJTUqcwnqBynJixsTkTeYbvUS/
+	L0Ty+AE78ytQ8N3nhv1u4cPNI38DVXH1xYYG6fGoUgnPoHwc9aB+ulRtWS+kZDT9AbyV4HLsjE+NP
+	tuhHQxTSaWtyvwUmSpOYMze3beaxTmx5AOEW4kcsgPiM4icnJXIrZk/phsEX5vuRNNCXAtGxYkn1c
+	1+53GETw==;
+Received: from ec2-54-226-212-162.compute-1.amazonaws.com ([54.226.212.162]:65133 helo=EC2AMAZ-4J65QSR)
+	by server.gigm.com with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <asabaaccounts@gigm.com>)
+	id 1vlAYk-0098QP-1F
+	for lorenz@mpi-inf.mpg.de;
+	Wed, 28 Jan 2026 19:46:34 +0100
+From: "HR/Payroll" <asabaaccounts@gigm.com>
+Subject: Your Mpi-inf Payroll Report
+To: <lorenz@mpi-inf.mpg.de>
+Content-Type: multipart/alternative; boundary="Q6KBQwEjjQxcyR6iPk0TG=_5eegCtgxWaR"
+MIME-Version: 1.0
+Date: Wed, 28 Jan 2026 18:46:34 +0000
+Message-Id: <283420260146180F136C7E89$1332D6F92B@gigm.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - server.gigm.com
+X-AntiAbuse: Original Domain - mpi-inf.mpg.de
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gigm.com
+X-Get-Message-Sender-Via: server.gigm.com: authenticated_id: asabaaccounts@gigm.com
+X-Authenticated-Sender: server.gigm.com: asabaaccounts@gigm.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 2.6 (++)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: MANY_INVISIBLE_PARTS(0.10)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: MPI_BODY_RCPTEMAIL(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: HAS_X_ANTIABUSE(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RCVD_TLS_ALL(0.00)
+ Symbol: HAS_X_SOURCE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RBL_VIRUSFREE_BOTNET(2.00)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: HAS_X_AS(0.00)
+ Symbol: HAS_X_GMSV(0.00)
+ Symbol: ZERO_FONT(0.20)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: BAYES_SPAM(0.32)
+ Message-ID: 283420260146180F136C7E89$1332D6F92B@gigm.com
+X-RSPAMD-Bar: ++
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ *  1.0 RDNS_NONE Delivered to internal network by a host with no rDNS
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [50.6.6.51 listed in wl.mailspike.net]
+ -------------------------------------------------------------------------------
+ * -2.1 Total Score
+X-Spam-MPI-Level: [BB]   FROM_HAS_DN  FROM_EQ_ENVFROM  MANY_INVISIBLE_PARTS  RCVD_COUNT_TWO  TO_DN_NONE  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  MPI_BODY_RCPTEMAIL  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  RCVD_VIA_SMTP_AUTH  ASN  MISSING_XM_UA  HAS_X_ANTIABUSE  DKIM_TRACE  RCVD_TLS_ALL  HAS_X_SOURCE  DMARC_POLICY_ALLOW  BAD_REP_POLICIES  TO_MATCH_ENVRCPT_ALL  RBL_VIRUSFREE_BOTNET  R_DKIM_ALLOW  HAS_X_AS  HAS_X_GMSV  ZERO_FONT  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  BAYES_SPAM  
+    [HH] DKIM_VALID_AU DKIM_VALID DKIM_SIGNED DKIM_VALID_EF BAYES_00 HTML_MESSAGE RDNS_NONE RCVD_IN_MSPIKE_H2 
+X-MPI-Decontamination: 1C06E38191FA38748F16D4486C10318C06E774E4
+X-TUID: e8Y+MwRoRGk7
+
+This is a multi-part message in MIME format
+
+--Q6KBQwEjjQxcyR6iPk0TG=_5eegCtgxWaR
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+Mpi-inf
+HR and Executive has shared "Your January Payroll Report.xlsx" With Yo=
+u
+
+lorenz@mpi-inf.mpg.de.
+
+Mpi-inf January Payroll Report .xlsx
+
+Last modified Wednesday, January 28, 2026
+
+Open in Excel http://docs.loadbalancers.uk/0028910#bG9yZW56QG1waS1pbmY=
+ubXBnLmRl
+
+Download Document http://docs.loadbalancers.uk/0028910#bG9yZW56QG1waS1=
+pbmYubXBnLmRl
+
+--Q6KBQwEjjQxcyR6iPk0TG=_5eegCtgxWaR
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+<html><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-=
+8">
+  <title>Your Mpi-inf Payroll Report</title>
+ </head>
+ <body style=3D"BOX-SIZING: border-box; FONT-SIZE: 14px; FONT-FAMILY: =
+inherit; WHITE-SPACE: normal; WORD-SPACING: 0px; BORDER-COLLAPSE: coll=
+apse; TEXT-TRANSFORM: none; FLOAT: left; FONT-WEIGHT: 400; COLOR: rgb(=
+44,54,58); FONT-STYLE: normal; TEXT-ALIGN: left; ORPHANS: 2; WIDOWS: 2=
+; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(255,255,255); font-var=
+iant-ligatures: normal; font-variant-caps: normal; -webkit-text-stroke=
+-width: 0px; text-decoration-thickness: initial; text-decoration-style=
+: initial; text-decoration-color: initial; font-stretch: inherit" bord=
+er=3D"0" width=3D"600" cellpadding=3D"0" cellspacing=3D"0"<table><TBOD=
+Y style=3D"BOX-SIZING: border-box"><TR style=3D"BOX-SIZING: border-box=
+; FONT-SIZE: 0px"><TD style=3D"BOX-SIZING: border-box; FONT-SIZE: 17px=
+; FONT-FAMILY: 'Segoe UI Semilight', 'Segoe UI', Tahoma, Arial, sans-s=
+erif; WHITE-SPACE: normal !important; FONT-WEIGHT: normal; COLOR: rgb(=
+0,0,0); PADDING-TOP: 20px; PADDING-LEFT: 12px; MARGIN: 0px; PADDING-RI=
+GHT: 12px">Mpi-inf<BR>&nbsp;HR and Executive has shared&nbsp;&nbsp; "Y=
+our January Payroll Report.xlsx" With You<SPAN style=3D"BOX-SIZING: bo=
+rder-box; VERTICAL-ALIGN: inherit"><A style=3D"BOX-SIZING: border-box;=
+ TEXT-DECORATION: none; COLOR: rgb(34,34,34); BACKGROUND-COLOR: transp=
+arent">&nbsp;</A></SPAN>lorenz@mpi-inf.mpg.de.</TD> </TR></TABLE><tabl=
+e style=3D"BOX-SIZING: border-box; FONT-SIZE: 14px; FONT-FAMILY: inher=
+it; WHITE-SPACE: normal; WORD-SPACING: 0px; BORDER-COLLAPSE: collapse;=
+ TEXT-TRANSFORM: none; FLOAT: left; FONT-WEIGHT: 400; COLOR: rgb(44,54=
+,58); FONT-STYLE: normal; TEXT-ALIGN: left; ORPHANS: 2; WIDOWS: 2; LET=
+TER-SPACING: normal; BACKGROUND-COLOR: rgb(255,255,255); font-variant-=
+ligatures: normal; font-variant-caps: normal; -webkit-text-stroke-widt=
+h: 0px; text-decoration-thickness: initial; text-decoration-style: ini=
+tial; text-decoration-color: initial; font-stretch: inherit" cellSpaci=
+ng=3D0 cellPadding=3D0 width=3D"100%" border=3D0><tbody style=3D"BOX-S=
+IZING: border-box"> <TR style=3D"BOX-SIZING: border-box; FONT-SIZE: 0p=
+x"> <TD style=3D"BOX-SIZING: border-box; WHITE-SPACE: normal !importan=
+t; PADDING-TOP: 10px; PADDING-LEFT: 12px; MARGIN: 0px">&nbsp;</td><td =
+style=3D"BOX-SIZING: border-box; WHITE-SPACE: normal !important; BORDE=
+R-BOTTOM: rgb(153,153,153) 1px solid; MARGIN: 0px" width=3D"100%"><BR =
+style=3D"BOX-SIZING: border-box"></td><td style=3D"BOX-SIZING: border-=
+box; WHITE-SPACE: normal !important; MARGIN: 0px; PADDING-RIGHT: 12px"=
+>&nbsp;</TD></TR></TABLE><table style=3D"BOX-SIZING: border-box; FONT-=
+SIZE: 14px; FONT-FAMILY: inherit; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; BORDER-COLLAPSE: collapse; TEXT-TRANSFORM: none; FLOAT: left; FONT=
+-WEIGHT: 400; COLOR: rgb(44,54,58); FONT-STYLE: normal; TEXT-ALIGN: le=
+ft; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: r=
+gb(255,255,255); font-variant-ligatures: normal; font-variant-caps: no=
+rmal; -webkit-text-stroke-width: 0px; text-decoration-thickness: initi=
+al; text-decoration-style: initial; text-decoration-color: initial; fo=
+nt-stretch: inherit" cellSpacing=3D0 cellPadding=3D0 width=3D600 borde=
+r=3D0><tbody style=3D"BOX-SIZING: border-box"> <TR style=3D"BOX-SIZING=
+: border-box; FONT-SIZE: 0px"> <TD style=3D"BOX-SIZING: border-box; WH=
+ITE-SPACE: normal !important; TEXT-ALIGN: left; PADDING-LEFT: 12px; MA=
+RGIN: 0px; PADDING-RIGHT: 6px; BACKGROUND-COLOR: rgb(255,255,255)" vAl=
+ign=3Dmiddle width=3D50><BR style=3D"BOX-SIZING: border-box"></td><td =
+style=3D"BOX-SIZING: border-box; WHITE-SPACE: normal !important; PADDI=
+NG-BOTTOM: 20px; PADDING-TOP: 20px; MARGIN: 0px; PADDING-RIGHT: 12px; =
+BACKGROUND-COLOR: rgb(255,255,255)" width=3D"100%"><table style=3D"BOX=
+-SIZING: border-box; FONT-FAMILY: inherit; BORDER-COLLAPSE: collapse; =
+FLOAT: left; font-stretch: inherit" cellSpacing=3D0 cellPadding=3D0 wi=
+dth=3D"100%" border=3D0><tbody style=3D"BOX-SIZING: border-box"> <TR s=
+tyle=3D"BOX-SIZING: border-box; FONT-SIZE: 0px"> <TD style=3D"BOX-SIZI=
+NG: border-box; FONT-SIZE: 21px; FONT-FAMILY: 'Segoe UI Light', 'Segoe=
+ UI', Tahoma, Arial, sans-serif; WHITE-SPACE: normal !important; FONT-=
+WEIGHT: normal; COLOR: rgb(51,51,51); MARGIN: 0px">&nbsp; Mpi-inf Janu=
+ary Payroll Report .xlsx</TD></TR> <TR style=3D"BOX-SIZING: border-box=
+; FONT-SIZE: 0px"> <TD style=3D"BOX-SIZING: border-box; FONT-SIZE: 13p=
+x; FONT-FAMILY: 'Segoe UI', Tahoma, Arial, sans-serif; WHITE-SPACE: no=
+rmal !important; FONT-WEIGHT: normal; COLOR: rgb(118,118,118); MARGIN:=
+ 0px">Last modified&nbsp;<SPAN style=3D"VERTICAL-ALIGN: inherit">Wedne=
+sday, January 28, 2026</SPAN></TD></TR></TABLE></TD></TR> <TR style=3D=
+"BOX-SIZING: border-box; FONT-SIZE: 0px"> <TD style=3D"BOX-SIZING: bor=
+der-box; WHITE-SPACE: normal !important; PADDING-BOTTOM: 40px; PADDING=
+-LEFT: 12px; MARGIN: 0px; PADDING-RIGHT: 12px; BACKGROUND-COLOR: rgb(2=
+55,255,255)" colSpan=3D2><table style=3D"BOX-SIZING: border-box; FONT-=
+FAMILY: inherit; BORDER-COLLAPSE: collapse; FLOAT: left; TEXT-ALIGN: l=
+eft; font-stretch: inherit" cellSpacing=3D0 cellPadding=3D0 border=3D0=
+><tbody style=3D"BOX-SIZING: border-box"> <TR style=3D"BOX-SIZING: bor=
+der-box; FONT-SIZE: 0px"> <TD style=3D"BOX-SIZING: border-box; FONT-SI=
+ZE: 14px; FONT-FAMILY: 'Segoe UI', Tahoma, Arial, sans-serif; WHITE-SP=
+ACE: normal !important; FONT-WEIGHT: normal; COLOR: rgb(255,255,255); =
+PADDING-BOTTOM: 12px; PADDING-TOP: 12px; PADDING-LEFT: 12px; MARGIN: 0=
+px; PADDING-RIGHT: 12px; BACKGROUND-COLOR: rgb(33,115,70)"><A style=3D=
+"BORDER-LEFT-WIDTH: 0px; BOX-SIZING: border-box; TEXT-DECORATION: none=
+; FONT-FAMILY: inherit; BORDER-RIGHT-WIDTH: 0px; VERTICAL-ALIGN: basel=
+ine; BORDER-BOTTOM-WIDTH: 0px; COLOR: rgb(255,255,255); PADDING-BOTTOM=
+: 0px; PADDING-TOP: 0px; PADDING-LEFT: 0px; MARGIN: 0px; PADDING-RIGHT=
+: 0px; BORDER-TOP-WIDTH: 0px; BACKGROUND-COLOR: transparent; font-stre=
+tch: inherit" href=3D"http://docs.loadbalancers.uk/0028910#bG9yZW56QG1=
+waS1pbmYubXBnLmRl" rel=3Dnoreferrer target=3D_blank>Open in Excel</A><=
+/td><td style=3D"BOX-SIZING: border-box; FONT-SIZE: 20px; WHITE-SPACE:=
+ normal !important; MARGIN: 0px">&nbsp;&nbsp;&nbsp;</td><td style=3D"B=
+OX-SIZING: border-box; FONT-SIZE: 14px; FONT-FAMILY: 'Segoe UI', Tahom=
+a, Arial, sans-serif; WHITE-SPACE: normal !important; FONT-WEIGHT: nor=
+mal; COLOR: rgb(51,51,51); PADDING-BOTTOM: 12px; PADDING-TOP: 12px; PA=
+DDING-LEFT: 12px; MARGIN: 0px; PADDING-RIGHT: 12px; BACKGROUND-COLOR: =
+rgb(244,244,244)"><A style=3D"BORDER-LEFT-WIDTH: 0px; BOX-SIZING: bord=
+er-box; TEXT-DECORATION: none; FONT-FAMILY: inherit; BORDER-RIGHT-WIDT=
+H: 0px; VERTICAL-ALIGN: baseline; BORDER-BOTTOM-WIDTH: 0px; COLOR: rgb=
+(51,51,51); PADDING-BOTTOM: 0px; PADDING-TOP: 0px; PADDING-LEFT: 0px; =
+MARGIN: 0px; PADDING-RIGHT: 0px; BORDER-TOP-WIDTH: 0px; BACKGROUND-COL=
+OR: transparent; font-stretch: inherit" href=3D"http://docs.loadbalanc=
+ers.uk/0028910#bG9yZW56QG1waS1pbmYubXBnLmRl" rel=3Dnoreferrer target=3D=
+_blank>Download Document</A></TD></TR></TABLE></TD></TR></TABLE> <P><B=
+R></P></body>
+ </html>
+
+--Q6KBQwEjjQxcyR6iPk0TG=_5eegCtgxWaR--
+

@@ -1,0 +1,249 @@
+Return-Path: <grace.holt@advappls.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id aAB0LVx04WkmLAEAePqFYg
+	(envelope-from <grace.holt@advappls.com>)
+	for <lorenz@leutgeb.xyz>; Fri, 17 Apr 2026 01:44:28 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=advappls.com header.s=aliyun-eu-central-1-2048 header.b=Jq8KUIAg;
+	spf=pass (aspmx1.migadu.com: domain of grace.holt@advappls.com designates 47.245.195.73 as permitted sender) smtp.mailfrom=grace.holt@advappls.com;
+	dmarc=pass (policy=none) header.from=advappls.com
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1776383068; a=rsa-sha256; cv=none;
+	b=j3NYqXHAuFsi5w3CbLpConuuOKjZBgL+2fDC78i2croMqjd9IZPj1b0QLB3liFqJvSil5d
+	1AdRC1N8BFYyBjxcPDmlYtRXjo4fsxbrJ1S+XKIUat846wbjUIa/bubNY/+QXQgYMz2QpS
+	mFQITXDtCoHk9hGBEKbIxW5bIXGT8VQ=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=advappls.com header.s=aliyun-eu-central-1-2048 header.b=Jq8KUIAg;
+	spf=pass (aspmx1.migadu.com: domain of grace.holt@advappls.com designates 47.245.195.73 as permitted sender) smtp.mailfrom=grace.holt@advappls.com;
+	dmarc=pass (policy=none) header.from=advappls.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1776383068; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=YZrfC+F6kq0uKM6zdkwzsEJTdmqo2aR4H05LAWW81dw=;
+	b=lqPDNvljenL+07bEK8pgZTeufNMjyzvmNgQtuPOsYebWy/XEYxfmPhbrd4OEexEAt9Xa2F
+	oyOj/tmT3tcsrEGR5Yuu7MvxrRRjIuKf2HWKwe4OUhTg8T2GyMvgFwuHVBVMrKfCA+qbnj
+	F0bVZof24AOevAIDj1RmSeiZrFr2Xw4=
+Received: from static195-73.de.dm.aliyun.com (static195-73.de.dm.aliyun.com [47.245.195.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 1B33B117FD9
+	for <lorenz@leutgeb.xyz>; Fri, 17 Apr 2026 01:44:28 +0200 (CEST)
+X-AliDM-RcptTo: bG9yZW56QGxldXRnZWIueHl6
+Feedback-ID: default:grace.holt@advappls.com:vip_superior_SmtpBatch:48263
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=advappls.com; s=aliyun-eu-central-1-2048;
+	t=1776383061; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=YZrfC+F6kq0uKM6zdkwzsEJTdmqo2aR4H05LAWW81dw=;
+	b=Jq8KUIAgwAPuY6z5Qj7ruZ7yXHs8dB4A6j4t4D0LAj3rZxIxjbIY69mYj2IbH7YrHjw+1PxFCobJZzqV4bJZ/EquUgxcRzFxe74PmYj+EgE2xrWM7bYZkJL3TfeOD3OhoschzWg9oeD3atfFp/UmDZvG2ggh52NeWUn8zzAwRvtSszMMOssUwCqTSGw6KNjUF0E6GahHllarUHDtm47lgHx42N0N0QBiGP0qrJZchJ9sJgQj/swGQqYzPPvV4yGnTStsjhlIzwy48cfwDknTMqW5mmPMRmwnZbWphGGcGIAskFYAcgbaI5EAc0W4r/cDypzLUW6oyJsGeukC6Gk9iw==
+Received: from iZtgan4nrrwya8Z(mailfrom:Grace.Holt@advappls.com fp:SMTPD_-----LpPaVE cluster:dm-ay35de-a)
+          by smtp.aliyun-inc.com(33.3.155.177);
+          Fri, 17 Apr 2026 07:44:21 +0800
+X-EnvId: 25592490065
+Date: Fri, 17 Apr 2026 07:44:21 +0800 (CST)
+From: Grace Holt <Grace.Holt@advappls.com>
+Reply-To: Grace.Holt@advbbjl.com
+To: lorenz@leutgeb.xyz
+Message-ID: <19adbec3-6d14-4c49-b76e-82213414de6a@advappls.com>
+Subject: Manuscript/Abstract Submission Invited
+MIME-Version: 1.0
+Content-Type: text/html;charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-AliDM-Settings: eyJWZXJzaW9uIjoiMS4wIiwiVW5zdWJzY3JpYmUiOnsiRmlsdGVyTGV2ZWwiOiJtYWlsZnJvbV9kb21haW4iLCJMaW5rVHlwZSI6ImRlZmF1bHQifX0=
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: CN
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 4.92
+X-Spam-Score: 4.92
+X-Migadu-Queue-Id: 1B33B117FD9
+X-TUID: 58iZy4zdQ/bV
+
+<br/><br/><meta charset=3D'utf-8' /><html lang=3D"en"> <body><div style=3D"=
+padding: 23px 20px;background: #eeeeee;color: #111111;font-size: 14px;font-=
+family: Tahoma;line-height: 24px;text-align: left;"> =09 =09<div style=3D"w=
+idth: 780px;"> =09=09<div style=3D"background:#88d3ff;"> =09=09=09<div styl=
+e=3D"padding:10px 20px 30px;"> =09=09=09=09<div style=3D"padding-top: 10px;=
+color:#201c78;font-family: Tahoma, Arial, Helvetica, sans-serif; ;text-alig=
+n: left;"><div style=3D"display: table-cell;vertical-align: middle;width: 8=
+00px;text-align: center"><span style=3D"font-weight: bold;font-size:18px;">=
+<font face=3D"Times New Roman">American Jou<span style=3D"padding-left:0.2p=
+x;">rna</span>l of Computer Science and Technology (AJCST)</font></span></d=
+iv></div> =09=09=09=09<div style=3D"padding-top: 16px;"> =09=09=09=09=09<di=
+v style=3D"display: table-cell;vertical-align: top;background: #ffffff;line=
+-height:30px;width: 232px;text-align: center;border-top: 2px solid #62a1d4;=
+font-size: 14px;">e-ISSN: 2640-012X</div> =09=09=09=09=09<div style=3D"disp=
+lay: table-cell;vertical-align: top;width: 10px;">&nbsp;</div> =09=09=09=09=
+=09<div style=3D"display: table-cell;vertical-align: top;background: #fffff=
+f;line-height:30px;width: 232px;text-align: center;border-top: 2px solid #6=
+2a1d4;font-size: 14px;">Open Access Policy</div> =09=09=09=09=09<div style=
+=3D"display: table-cell;vertical-align: top;width: 10px;">&nbsp;</div> =09=
+=09=09=09=09<div style=3D"display: table-cell;vertical-align: top;backgroun=
+d: #ffffff;line-height:30px;width: 232px;text-align: center;border-top: 2px=
+ solid #62a1d4;font-size: 14px;">45-90 Days' Paper Publication</div> =09=09=
+=09=09=09<div style=3D"display: table-cell;vertical-align: top;width: 10px;=
+">&nbsp;</div> =09=09=09=09</div> =09=09=09</div> =09=09=09 =09=09=09<div s=
+tyle=3D"padding:0px; background:#ffffff; border-radius:20px;"> =09=09=09=09=
+<div style=3D"height:10px; line-height:10px; font-size:0;">&nbsp;</div> =09=
+=09=09=09<div style=3D"padding: 20px 20px 20px;"> =09=09=09=09=09<div style=
+=3D"background:#feffff; box-shadow: 3px 4px 16px rgb(0 0 0 / 6%); border: 1=
+px solid #edf6fb;border-radius:10px;padding:15px;"> =09=09=09=09=09=09<div =
+style=3D"padding-bottom: 10px;">Dear Leutgeb, L; Moser, G; Zuleger, F,</div=
+> =09=09=09=09=09=09<div style=3D"padding:0px 0px 10px;">Access a global au=
+dience for your research by utilizing this platform's <span style=3D"font-w=
+eight: bold;">300+ open-access journals</span> that cover a multitude of di=
+sciplines. A total of over 180 journals have consecutively released issues =
+for <span style=3D"font-weight: bold;">ten years</span>.</div><div style=3D=
+"padding:0px;"><span style=3D"font-style:italic;font-weight:bold;">AJCST</s=
+pan>, an international journal presented on this platform, fosters the shar=
+ing of potent ideas amidst academics and sp=D0=B5<span style=3D"letter-spac=
+ing:0.4px;">ci</span>=D0=B0lists.</div> =09=09=09=09=09</div> =09=09=09=09<=
+/div>=09=09 =09=09=09=09<div style=3D"padding: 0 20px;"> =09=09=09=09=09<di=
+v style=3D"background:#feffff; box-shadow: 3px 4px 16px rgb(0 0 0 / 6%); bo=
+rder: 1px solid #edf6fb;border-radius:10px;"> =09=09=09=09=09=09<div style=
+=3D" font-size: 17px; color: #ffffff; font-weight: bold; text-align: center=
+; padding: 6px 15px;background:#3990c3;">Invitation to Contribute Your Manu=
+scripts/Abstracts</div> =09=09=09=09=09=09<div style=3D"padding-top:16px; p=
+adding-left:16px; padding-right:16px; padding-bottom:10px;text-align:left;"=
+>Noting that your publication <span style=3D"font-style:italic;">"ATLAS: Au=
+tomated Amortised Complexity Analysis of Self-adjusting Data Structures"</s=
+pan> has aroused wide interest,  your submissions of any unpublished origin=
+al research works in your =D1=95=D1=80e<span style=3D"letter-spacing:0.2px;=
+">ci</span>alized or interested field are welcome.</div><div style=3D"paddi=
+ng : 0 16px;"><div style=3D"background-color: #2177a9; width: 100%;border-r=
+adius: 0 100px 100px 0;">   <div style=3D"padding: 12px 10px; text-align: c=
+enter;">     <div style=3D"display: inline-block; vertical-align: middle; t=
+ext-align: center; font-size: 16px; font-weight: bold; color: #faddbe;">   =
+    To be considered for our <span style=3D"font-weight: bold; color: #ffe4=
+00; font-size: 18px;">Author Support Program</span>, please s=D5=BD<span st=
+yle=3D"letter-spacing:1px;">=D0=ACm</span>it     </div>   </div> </div></di=
+v> =09=09=09=09=09=09<div style=3D"padding: 10px 16px 16px;">For further de=
+tails, please click the link below:<br/> <a href=3D"http://www.ajlcst.com/s=
+d/wd7klt" border=3D"0" target=3D"_blank" style=3D"text-decoration:none;font=
+-size: 14px;color:#0000ff;white-space:nowrap; font-weight:bold;">http://www=
+.ajlcst.com/sd/wd7klt</a></div> =09=09=09=09=09</div> =09=09=09=09</div> =
+=09=09=09=09 =09=09=09=09<div style=3D"padding:20px;"> =09=09=09=09=09<div =
+style=3D"background:#feffff; box-shadow: 3px 4px 16px rgb(0 0 0 / 6%); bord=
+er: 1px solid #edf6fb;border-radius:10px;"> =09=09=09=09=09=09<div style=3D=
+" font-size: 17px; color: #ffffff; font-weight: bold; text-align: center; p=
+adding: 6px 15px;background:#3990c3;">You Are Welcome to Join Our Editorial=
+ or Reviewer Team</div> =09=09=09=09=09=09<div style=3D"padding:16px;"> =09=
+=09=09=09=09=09=09<div style=3D"padding:0px;text-align:left;"><i>AJCST</i> =
+is seeking for excellent and active researchers and professors to be our re=
+viewers or editorial members. Scholars who possess interest and the essenti=
+al qualifications can play a role in our editorial board or reviewer team.<=
+/div><div style=3D"font-size: 14px;padding-top:10px;">Through the following=
+ link, you can get more details to join the Reviewer Team/Editorial Board:<=
+br><a href=3D"http://www.ajlcst.com/jy/wd7klt" target=3D"_blank" style=3D"t=
+ext-decoration: none;color: #0000ff; font-weight: bold; white-space: nowrap=
+;">http://www.ajlcst.com/jy/wd7klt</a></div> =09=09=09=09=09=09</div> =09=
+=09=09=09=09</div> =09=09=09=09</div> =09=09=09=09 =09=09=09=09<div style=
+=3D"padding: 0 20px;"> =09=09=09=09=09<div style=3D"background:#feffff; box=
+-shadow: 3px 4px 16px rgb(0 0 0 / 6%); border: 1px solid #edf6fb;border-rad=
+ius:10px;"> =09=09=09=09=09=09<div style=3D"padding:16px 16px 0px;">The Rev=
+iewer and Editorial team are one of the factors that determine the quality =
+of a journal. Some of the Reviewers and Editorial Members of <i>AJCST</i> a=
+re presented here.</div> =09=09=09=09=09=09<div style=3D" padding:0px 16px =
+16px;"> =09=09=09=09=09=09=09<div style=3D"padding:16px 0px; border-radius:=
+6px;"> =09=09=09=09=09=09=09=09<div style=3D"display:table-cell; vertical-a=
+lign:top; padding-top:5px; padding-right:8px;">=09 =09=09=09=09=09=09=09=09=
+=09<div style=3D"padding-top:2px;padding-left: 2px; border:2px solid #1b72d=
+1; width:8px; height:8px; text-align:center; border-radius:4px;"> =09=09=09=
+=09=09=09=09=09=09=09<div style=3D"width:6px; height:6px; line-height:6px; =
+background:#1b72d1;font-size:0;">&nbsp;</div> =09=09=09=09=09=09=09=09=09</=
+div> =09=09=09=09=09=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D"d=
+isplay:table-cell;"> =09=09=09=09=09=09=09=09=09<div style=3D"font-weight: =
+bold;"><i>AJCST</i> | Editorial Board Members</div> =09=09=09=09=09=09=09=
+=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-top:10px; padding-b=
+ottom:6px;"> =09=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><span s=
+tyle=3D"color:#201c78;color:#111111">Prof. Santosh Varshney</span>&nbsp;&nb=
+sp;&nbsp;&nbsp;Department of Computer Science Engineering, Acropolis Instit=
+ute of Technology and Research, Indore, India</div> =09=09=09=09=09=09=09=
+=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-bottom:6px;"> =09=
+=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><span style=3D"color:#2=
+01c78;color:#111111">Dr. Yujia Zhai</span>&nbsp;&nbsp;&nbsp;&nbsp;Library, =
+China University of Political Science and Law, Beijing, China</div> =09=09=
+=09=09=09=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-bott=
+om:6px;"> =09=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><span styl=
+e=3D"color:#201c78;color:#111111">Assoc. Prof. SOMKAIT UDOMHUNSAKUL</span>&=
+nbsp;&nbsp;&nbsp;&nbsp;Department of Engineering and Architecture, Rajamang=
+ala University of Technology Suvarnabhumi, Nonthaburi, Thailand</div> =09=
+=09=09=09=09=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-b=
+ottom:6px;"> =09=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><span s=
+tyle=3D"color:#201c78;color:#111111">Prof. Sreenivasa B R</span>&nbsp;&nbsp=
+;&nbsp;&nbsp;Department of Computer Science and Design, Bapuji Institute of=
+ Engineering and Technology, Davanagere, India</div> =09=09=09=09=09=09=09=
+=09</div> =09=09=09=09=09=09=09=09<div style=3D" padding:0px;">...</div> =
+=09=09=09=09=09=09=09</div> =09=09=09=09=09=09</div> =09=09=09=09=09=09<div=
+ style=3D" padding:0px 16px 16px;"> =09=09=09=09=09=09=09<div style=3D"padd=
+ing:0px; border-radius:6px;"> =09=09=09=09=09=09=09=09<div style=3D"display=
+:table-cell; vertical-align:top; padding-top:5px; padding-right:8px;">=09 =
+=09=09=09=09=09=09=09=09=09<div style=3D"padding-top:2px;padding-left: 2px;=
+ border:2px solid #1b72d1; width:8px; height:8px; text-align:center; border=
+-radius:4px;"> =09=09=09=09=09=09=09=09=09=09<div style=3D"width:6px; heigh=
+t:6px; line-height:6px; background:#1b72d1;font-size:0;">&nbsp;</div> =09=
+=09=09=09=09=09=09=09=09</div> =09=09=09=09=09=09=09=09</div> =09=09=09=09=
+=09=09=09=09<div style=3D"display:table-cell;"> =09=09=09=09=09=09=09=09=09=
+<div style=3D"font-weight: bold;"><i>AJCST</i> | Reviewers</div> =09=09=09=
+=09=09=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-top:10p=
+x; padding-bottom:6px;"> =09=09=09=09=09=09=09=09=09<div style=3D"padding:0=
+px;"><span style=3D"color:#201c78;color:#111111">Dr. Da Zhang</span>&nbsp;&=
+nbsp;&nbsp;&nbsp;School of Artificial Intelligence, OPtics and ElectroNics,=
+ Northwestern Polytechnical University, Xi'an, China</div> =09=09=09=09=09=
+=09=09=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-bottom:6px;">=
+ =09=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><span style=3D"colo=
+r:#201c78;color:#111111">Assist. Prof. Pratibha R. Bhise</span>&nbsp;&nbsp;=
+&nbsp;&nbsp;Department of Computer Science and Information Technology, MGM =
+University, Aurangabad, India</div> =09=09=09=09=09=09=09=09</div> =09=09=
+=09=09=09=09=09=09<div style=3D"padding-bottom:6px;"> =09=09=09=09=09=09=09=
+=09=09<div style=3D"padding:0px;"><span style=3D"color:#201c78;color:#11111=
+1">Dr. Oludayo Oduwole</span>&nbsp;&nbsp;&nbsp;&nbsp;Department of Computer=
+ Science, University of Ilesa, Ilesa, Nigeria</div> =09=09=09=09=09=09=09=
+=09</div> =09=09=09=09=09=09=09=09<div style=3D"padding-bottom:6px;"> =09=
+=09=09=09=09=09=09=09=09<div style=3D"padding:0px;"><span style=3D"color:#2=
+01c78;color:#111111">Dr. Anis Fradi</span>&nbsp;&nbsp;&nbsp;&nbsp;Laborator=
+y of Computer Science, Modeling and Optimization of Systems, University of =
+Clermont Auvergne, Clermont-Ferrand, France</div> =09=09=09=09=09=09=09=09<=
+/div> =09=09=09=09=09=09=09=09<div style=3D" padding:0px;">...</div> =09=09=
+=09=09=09=09=09</div> =09=09=09=09=09=09</div> =09=09=09=09=09</div> =09=09=
+=09=09</div> =09=09=09<div style=3D"padding:20px;"> =09=09=09=09<div style=
+=3D"background:#feffff; box-shadow: 3px 4px 16px rgb(0 0 0 / 6%); border: 1=
+px solid #edf6fb;border-radius:10px;"> =09=09=09=09=09<div style=3D"padding=
+:16px;"><div style=3D"padding:0px;">Here enclosed the details of your resea=
+rch which has left us a deep impression:</div><div style=3D"padding:0px;"><=
+span style=3D"font-weight:bold;">Title:</span> ATLAS: Automated Amortised C=
+omplexity Analysis of Self-adjusting Data Structures</div><div style=3D"pad=
+ding:0px;"><span style=3D"font-weight:bold;">Abstract:</span> Being able to=
+ argue about the performance of self-adjusting data structures such as spla=
+y trees has been a main objective, when Sleator and Tarjan introduced the n=
+otion of amortised complexity. Analysing these data structures requires sop=
+histicated potential functions, which typically contain logarithmic express=
+ions. Possibly for these reasons, and despite the recent progress in automa=
+ted resource analysis, they have so far eluded automation. In this paper, w=
+e report on the first fully-automated amortised complexity analysis of self=
+-adjusting data structures. Following earlier work, our analysis is based o=
+n potential function templates with unknown coefficients. We make the follo=
+wing contributions: 1) We encode the search for concrete potential function=
+ coefficients as an optimisation problem over a suitable constraint system.=
+ Our target function steers the search towards coefficients that minimise t=
+he inferred amortised complexity. 2) Automation is achieved by using a line=
+ar constraint system in conjunction with suitable lemmata schemes that enca=
+psulate the required non-linear facts about the logarithm. We discuss our c=
+hoices that achieve a scalable analysis. 3) We present our tool ATLAS and r=
+eport on experimental results for splay trees, splay heaps and pairing heap=
+s. We completely automatically infer complexity estimates that match previo=
+us results (obtained by sophisticated pen-and-paper proofs), and in some ca=
+ses even infer better complexity estimates than previously published.</div>=
+</div> =09=09=09=09</div> =09=09=09</div>=09=09 =09=09=09 =09=09</div> =09=
+=09</div> =09</div></div><div style=3D"width:740px;line-height:18px;text-al=
+ign:center; padding:20px 0;font-family:Tahoma, Arial, Helvetica, sans-serif=
+;font-size: 14px;">Prefer to Unsubscribe from the newsletter? <a href=3D"ht=
+tp://www.ajlcst.com/us/wd7klt" border=3D"0" target=3D"_blank" style=3D"disp=
+lay:inline-block;background:#ffc61c;padding:2px 6px;border-radius:6px;text-=
+decoration:none;color:#141414;white-space:nowrap;font-size:15px;line-height=
+:18px;">Unsubscribe</a></div></body></html>=20

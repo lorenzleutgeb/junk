@@ -1,0 +1,418 @@
+Return-Path: <hi+bncBD4INLMQT4GRBZPPRDHAMGQE674H43Y@zuoyoujixie.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id eAPlMGM5wmnBfQAAePqFYg
+	(envelope-from <hi+bncBD4INLMQT4GRBZPPRDHAMGQE674H43Y@zuoyoujixie.com>)
+	for <lorenz.leutgeb@falsum.org>; Tue, 24 Mar 2026 08:12:35 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=zuoyoujixie.com header.s=google header.b="Yy9o/ODo";
+	spf=pass (aspmx1.migadu.com: domain of hi+bncBD4INLMQT4GRBZPPRDHAMGQE674H43Y@zuoyoujixie.com designates 2607:f8b0:4864:20::b148 as permitted sender) smtp.mailfrom=hi+bncBD4INLMQT4GRBZPPRDHAMGQE674H43Y@zuoyoujixie.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1774336355; a=rsa-sha256; cv=pass;
+	b=iWliaxTnYjtmfCM1sUXlcojCnlvcHOkuA/zGI1R2JpeXAZBTBQGNCV2fsvqmG23KM+6KyK
+	qwTqv1507KpQ5nwoW9HppdRWnvTdwpIyG1p3ipgkzl1CcNSDl4oH8hPs+YY1H7NM5jek+s
+	Js0Gh4OEzfyVPOd5xf1sJW0G70xzLKU=
+ARC-Authentication-Results: i=3;
+	aspmx1.migadu.com;
+	dkim=pass header.d=zuoyoujixie.com header.s=google header.b="Yy9o/ODo";
+	spf=pass (aspmx1.migadu.com: domain of hi+bncBD4INLMQT4GRBZPPRDHAMGQE674H43Y@zuoyoujixie.com designates 2607:f8b0:4864:20::b148 as permitted sender) smtp.mailfrom=hi+bncBD4INLMQT4GRBZPPRDHAMGQE674H43Y@zuoyoujixie.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1774336355; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=lWg46jxangbUIyB9S07izx/gw0S8qu3OIvvKIiu0R+M=;
+	b=cbYnw06sAuQY8pwYKxalABL51UwZWg1voAdWte90QN/cJ/+UKYYtL834jhh3ulx8zkvg+A
+	R1ofG1aP6Qyd7ThWs46GeJ2VVHn3OLFovKSgqdLhkqPf63us3PgKNSarukqRAwCthhOxlw
+	BRaCKhWGnlJbkx0yuCbPTykavQSK+wQ=
+Received: from mail-yx1-xb148.google.com (mail-yx1-xb148.google.com [IPv6:2607:f8b0:4864:20::b148])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 752B9FC7ED
+	for <lorenz.leutgeb@falsum.org>; Tue, 24 Mar 2026 08:12:35 +0100 (CET)
+Received: by mail-yx1-xb148.google.com with SMTP id 956f58d0204a3-6445cf02fcbsf1868393d50.2
+        for <lorenz.leutgeb@falsum.org>; Tue, 24 Mar 2026 00:12:35 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1774336354; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=iRPAcnWvC+9JVL3105sFeF4ZoPvksCMVSc9R9A/kkrIsTqeXjYD5/Bvp7LW41G/fSa
+         FvtRc8kAnc9IbUEt5DViHivBNOc4d8CHWAvzNtmDU+xFJFioLfbaicPfSO+B+joaqXwr
+         juN3kvEvUY0tHti8hU6iwYvjVr5VQ3ASCXQs9HA3WL/cPoaR0l/tmFgWHVnw4KvIA/fl
+         VgmL5oXalOKPsnxSSsGpDRC99k6elnk7LSBrtScxZzWu4Y9rjDT5JL0Njf89suFwKTsB
+         FYw1/7VVZ4/rxC5kdkTYgcSFIBn7DqQ2pOwIhXJx+OFF+4shyZwBt7n2l3FZ5eYfVlAf
+         8axg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:mime-version:date
+         :content-transfer-encoding:message-id:subject:reply-to:cc:to:from
+         :in-reply-to:references:auto-submitted:dkim-signature;
+        bh=lWg46jxangbUIyB9S07izx/gw0S8qu3OIvvKIiu0R+M=;
+        fh=Oc9s/HCIoQO4zRHWcpro3LePVwK89E7yBkO8Crb97tQ=;
+        b=Qfkmoo+DHLHjqRpvN0orj1VdLz4ICBoFMeByUsB0jhDK3Z/19vYK7ALLkh+PBp4wBo
+         qVejFp2jtZHfwgNb74tgbGnhg+4I/uBh+vkDDOKAniG+kzexfnu+j+Nqb/WAJlrpFZ1w
+         cLtqv0r694V9pg/ap8YIcgmBPhdXFu2gy0bI9LbgGmAKf9vzSPgyavUroAglw/FHJPiN
+         hxInHUuVyFDZSq/cvvJ86EVwv0UVcVtH4++38UjP8JS9/GOrWVpdqglB+c1MosFuTA+W
+         zDLUy5WWEU7zAYdJDhLgonQya7SpXEytD5GjgY0wtDaBxilmYTIMIbkshpWYMX0n5jDI
+         pS6g==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@dxn-calicut.p.tawkto.email header.s=tawk1 header.b=TTi2Jzki;
+       dkim=pass header.i=@mailer.tawk.to header.s=sys1 header.b=DdKizmnZ;
+       spf=pass (google.com: domain of dsn@dxn-calicut.p.tawkto.email designates 34.67.242.171 as permitted sender) smtp.mailfrom=dsn@dxn-calicut.p.tawkto.email;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=dxn-calicut.p.tawkto.email
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=zuoyoujixie.com; s=google; t=1774336354; x=1774941154; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:x-original-authentication-results
+         :x-original-sender:mime-version:date:content-transfer-encoding
+         :message-id:subject:reply-to:cc:to:from:in-reply-to:references
+         :auto-submitted:from:to:cc:subject:date:message-id:reply-to;
+        bh=lWg46jxangbUIyB9S07izx/gw0S8qu3OIvvKIiu0R+M=;
+        b=Yy9o/ODoy1xwlgG3rtYkDbDo7cp7+kkUspmGLmO0G/bfD8tirm/avz7+2tSSNPQyaI
+         4qlUGLXjq6Chw3jVchztGN16YmtGCY4A5FALNMuMPrF8vCj92tj4JAhHEjKSAAQXPvag
+         Q0W978M2rB/py21uzUBUy2uJwLHMa47KtsWSs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1774336354; x=1774941154;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-authentication-results:x-original-sender:mime-version
+         :date:content-transfer-encoding:message-id:subject:reply-to:cc:to
+         :from:in-reply-to:references:auto-submitted:x-beenthere:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=lWg46jxangbUIyB9S07izx/gw0S8qu3OIvvKIiu0R+M=;
+        b=AL0GGz64q0ZxiyPdA9g7mVtNQWzOhGdRcLGCbvt3Rx2Jy2ELl0pTfOBQs00aMLQDHh
+         i6XjvufoyWhw3Jv9Epef2ptf9lGFK8y1zL/wH7fG0BM3pqe9iMwo8CnVKyJ6AIr04Inh
+         jhKY4ebaAjMpCsd55jvXnouUuqlnvnf73zB5ESSzstq2L35lvWXLPT6irWTUIYLKPIu0
+         gfhKwyu6naozr/hrxswQmteJd36Txaye9kMTgrPDgc19/Thd+RPIwQ8oSrNJ6DhdHW1N
+         H5nJh7zr/urGwfOcRm5GuertsZbNHPgxXsHz+5bkb7Ei/U/45sDRuF1pvvR+ift4iGGX
+         gTbw==
+X-Forwarded-Encrypted: i=2; AJvYcCWSHPGj2RTXDKMTjyU6CeJKPnQmnsoQm/I/C5w7/9a1fyFcixpZp9Seo9jTpyZYI1l2FmKf0KSrchk5sHa8IQ==@falsum.org
+X-Gm-Message-State: AOJu0YwF23UnSQmKfhf7jB/GBWCkeFMmmfvQcQeSUxX+5c+NeY7pFzcl
+	GobzzbLRbt8Svbdn4IpN70Hb9jHkvPUUNnYj0s7uKxN5Tc/+J78m0dAtoF9+EalQG3c=
+X-Received: by 2002:a05:622a:47:b0:50b:3be7:b04 with SMTP id d75a77b69052e-50b3be70bd8mr217785381cf.67.1774336353952;
+        Tue, 24 Mar 2026 00:12:33 -0700 (PDT)
+X-BeenThere: hi@zuoyoujixie.com; h="AV1CL+E1pukwz1qEGAmTxdvWvH437zgUJ3g2rWNvtPHjt4KO1Q=="
+Received: by 2002:ac8:58c7:0:b0:509:5f2:912e with SMTP id d75a77b69052e-50b2551af09ls87519231cf.1.-pod-prod-08-us;
+ Tue, 24 Mar 2026 00:06:13 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AJvYcCWevti9D7pj6U25nFGnpBwMOFuaP+ADJTst+14X6Z/Ko/aZCesEmZtsL7AufawPjLV2mQ==@zuoyoujixie.com
+X-Received: by 2002:a05:622a:4:b0:50b:52ee:62b6 with SMTP id d75a77b69052e-50b52ee68f1mr122637611cf.38.1774335972931;
+        Tue, 24 Mar 2026 00:06:12 -0700 (PDT)
+X-BeenThere: service@zuoyoujixie.com; h="AV1CL+EW/x2lSgQRfhld24Kl5+T6uCdeTltz+O0B/M/np1b8ng=="
+Received: by 2002:ac8:5d14:0:b0:509:3099:cc75 with SMTP id d75a77b69052e-50b25582db9ls97703931cf.2.-pod-prod-08-us;
+ Tue, 24 Mar 2026 00:06:12 -0700 (PDT)
+X-Received: by 2002:a05:620a:2996:b0:8cf:dfc9:c0a3 with SMTP id af79cd13be357-8cfdfc9c650mr1252325785a.6.1774335972094;
+        Tue, 24 Mar 2026 00:06:12 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1774335972; cv=none;
+        d=google.com; s=arc-20240605;
+        b=kol6uHUrek38cSJLKoH7Bf1BMg5xoC3ML/VmKkDLYFAa7F/BaHErrfjzFsfeLtq33V
+         R4KK1lTsum0+P7ZbJnWrbsTvfFsmbT3h+JW0wBxnpoF36sbIESsXQSpXJWzXFdD3U/I5
+         cY27rRBF6tH5afq6F/0tAU4+WFW45pb/1y+V2lWPPot5BmC+iHqNuu2xrxeGZ6gecco7
+         GlaIW4NEabROiWenUCo3cfyopZ2kkhRDb+LkR5/8ifOG10eZzMNXHHvAFLtMQzCFvoM2
+         0U0ieroMd+gZFfypWPYG0jM0MpjrkPa/45x4nJURXbLntVNTTGR9H4v06fs1che4lOtI
+         Psuw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:date:content-transfer-encoding:message-id:subject
+         :reply-to:cc:to:from:in-reply-to:references:auto-submitted
+         :dkim-signature:dkim-signature;
+        bh=lWg46jxangbUIyB9S07izx/gw0S8qu3OIvvKIiu0R+M=;
+        fh=h1dh6ELL6GgmiB4gaO6B+sYPYuHV6rYcb2MunWaGk2g=;
+        b=K/DtcFLg4xvF/acMz65inLQP35cZrc9GEEJS0vjKNtj5SAf1LZ1Ornrj0mHGVGOjRv
+         UcCuRpSZgNjtPS9TP50c4BvuORJ2931CYLj7QYlCT9y+pZGpZ7EpFmY/wZXePdcFCyno
+         JvK+F8JTYdJCNUyNAUnJLQq+JgliRsJr2jkd/tCBtFRG90g85pEYBVVqn9raY4f4pwPW
+         LqksxqiEf7UbMNtBcgJ+1fxDlN/OAYhOryRT0MagkenqC4zN3dA02CGCTa/9xDWTt0Sa
+         D+dnTj9XJyXhodE9TvyauyNhcEsU2p+dLRfzF1x0z0NJmo0rYU2mM02WMm7XhC+GsLoP
+         tqog==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@dxn-calicut.p.tawkto.email header.s=tawk1 header.b=TTi2Jzki;
+       dkim=pass header.i=@mailer.tawk.to header.s=sys1 header.b=DdKizmnZ;
+       spf=pass (google.com: domain of dsn@dxn-calicut.p.tawkto.email designates 34.67.242.171 as permitted sender) smtp.mailfrom=dsn@dxn-calicut.p.tawkto.email;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=dxn-calicut.p.tawkto.email
+Received: from mxtr4.mta.tawk.to (mxtr4.mta.tawk.to. [34.67.242.171])
+        by mx.google.com with ESMTPS id 6a1803df08f44-89c8530e11esi173140686d6.214.2026.03.24.00.06.11
+        for <service@zuoyoujixie.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 24 Mar 2026 00:06:11 -0700 (PDT)
+Received-SPF: pass (google.com: domain of dsn@dxn-calicut.p.tawkto.email designates 34.67.242.171 as permitted sender) client-ip=34.67.242.171;
+X-Auto-Response-Suppress: All
+Auto-Submitted: auto-generated
+References: <tickets-e86a8270-274f-11f1-b9ce-433c654e0d2a@dxn-calicut.p.tawk.email>
+ <CADQyp8sST9J2D3ROaULCooYkUFHb3bX_6DCJqJz-+3jYepAE0g@mail.gmail.com>
+In-Reply-To: <CADQyp8sST9J2D3ROaULCooYkUFHb3bX_6DCJqJz-+3jYepAE0g@mail.gmail.com>
+X-Tawk-Propertyid: 6479fdbb74285f0ec46f3234
+X-Tawk-Email-Type: ticket-reply
+From: "'DXN Calicut' via fgnhxfgh" <service@zuoyoujixie.com>
+To: "Haushalts-Nachrichten ." <support@zuoyoujixie.com>
+Cc: service@zuoyoujixie.com
+Reply-To: DXN Calicut
+ <tickets+e86a8270274f11f1b9ce433c654e0d2a@dxn-calicut.p.tawkto.email>
+Subject: =?UTF-8?Q?=5B=23459=5D_Re=3A_H=C3=B6ren_Sie_auf_zu?=
+ =?UTF-8?Q?_schrubben_und_lassen_Sie_den_Schaum_die?=
+ =?UTF-8?Q?_Arbeit_machen_!?=
+Message-ID: <0010019d1eaa502c-0300-26dd5826-cb48-4dc9-88e9-92374736345f-e86a8270-274f-11f1-b9ce-433c654e0d2a@dxn-calicut.p.tawk.email>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 24 Mar 2026 07:06:11 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+X-Original-Sender: tickets@dxn-calicut.p.tawkto.email
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@dxn-calicut.p.tawkto.email header.s=tawk1 header.b=TTi2Jzki;
+       dkim=pass header.i=@mailer.tawk.to header.s=sys1 header.b=DdKizmnZ;
+       spf=pass (google.com: domain of dsn@dxn-calicut.p.tawkto.email
+ designates 34.67.242.171 as permitted sender) smtp.mailfrom=dsn@dxn-calicut.p.tawkto.email;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=dxn-calicut.p.tawkto.email
+X-Original-From: DXN Calicut <tickets@dxn-calicut.p.tawkto.email>
+Precedence: list
+Mailing-list: list hi@zuoyoujixie.com; contact hi+owners@zuoyoujixie.com
+List-ID: <hi.zuoyoujixie.com>
+X-Google-Group-Id: 542533473520
+List-Post: <https://groups.google.com/a/zuoyoujixie.com/group/hi/post>, <mailto:hi@zuoyoujixie.com>
+List-Help: <https://support.google.com/a/zuoyoujixie.com/bin/topic.py?topic=25838>,
+ <mailto:hi+help@zuoyoujixie.com>
+List-Archive: <https://groups.google.com/a/zuoyoujixie.com/group/hi/>
+List-Subscribe: <https://groups.google.com/a/zuoyoujixie.com/group/service/subscribe>,
+ <mailto:service+subscribe@zuoyoujixie.com>
+List-Unsubscribe: <mailto:googlegroups-manage+542533473520+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/zuoyoujixie.com/group/hi/subscribe>
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: -0.86
+X-Spam-Score: -0.86
+X-Migadu-Queue-Id: 752B9FC7ED
+X-TUID: 97Xq6PGf7wpD
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; =
+charset=3D3DUTF-8">
+	<style type=3D"text/css" data-premailer=3D"ignore">
+	/* styles in here will not be inlined. Use for media queries etc */
+	/* force Outlook to provide a "view in browser" menu link. */
+	#outlook a {padding:0;}
+	/* prevent Webkit and Windows Mobile platforms from changing default font =
+sizes.*/
+	body{width:100% !important; -webkit-text-size-adjust:100%; =
+-ms-text-size-adjust:100%; margin:0; padding:0;}
+	/* force Hotmail to display emails at full width */
+	.ExternalClass {width:100%;}
+	/* force Hotmail to display normal line spacing. http://www.emailonacid.=
+com/forum/viewthread/43/ */
+	.ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font=
+, .ExternalClass td, .ExternalClass div {line-height: 100%;}
+	/* fix a padding issue on Outlook 07, 10 */
+	table td {border-collapse: collapse;}
+
+	@media only screen and (max-width: 480px)
+	{
+		br.hidden { display: block !important; }
+		td.padding_cell { display: none !important; }
+		table.message_footer_table td {
+			font-size: 11px !important;
+		}
+	}
+	@media only screen and (max-device-width: 480px)
+	{
+		br.hidden { display: block !important; }
+		td.padding_cell { display: none !important; }
+		table.message_footer_table td {
+			font-size: 11px !important;
+		}
+	}
+</style>
+
+<!--[if (mso 12)|(mso 14)|(mso 15)]>
+<style>
+#innerTable {
+	width: 600px;
+}
+</style>
+<![endif]-->
+
+	<style type=3D"text/css" data-premailer=3D"ignore">
+	/* styles in here will not be inlined. Use for media queries etc */
+	/* force Outlook to provide a "view in browser" menu link. */
+	#outlook a {padding:0;}
+	/* prevent Webkit and Windows Mobile platforms from changing default font =
+sizes.*/
+	body{width:100% !important; -webkit-text-size-adjust:100%; =
+-ms-text-size-adjust:100%; margin:0; padding:0;}
+	/* force Hotmail to display emails at full width */
+	.ExternalClass {width:100%;}
+	/* force Hotmail to display normal line spacing. http://www.emailonacid.=
+com/forum/viewthread/43/ */
+	.ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font=
+, .ExternalClass td, .ExternalClass div {line-height: 100%;}
+	/* fix a padding issue on Outlook 07, 10 */
+	table td {border-collapse: collapse;}
+
+	@media only screen and (max-width: 480px)
+	{
+		br.hidden { display: block !important; }
+		td.padding_cell { display: none !important; }
+		table.message_footer_table td {
+			font-size: 11px !important;
+		}
+	}
+	@media only screen and (max-device-width: 480px)
+	{
+		br.hidden { display: block !important; }
+		td.padding_cell { display: none !important; }
+		table.message_footer_table td {
+			font-size: 11px !important;
+		}
+	}
+</style>
+
+<!--[if (mso 12)|(mso 14)|(mso 15)]>
+<style>
+#innerTable {
+	width: 600px;
+}
+</style>
+<![endif]-->
+
+</head>
+<body>
+	<style type=3D"text/css">
+	#backgroundTable {
+		margin: 0; padding: 0; width: 100% !important; line-height: 100% !=
+important;
+	}
+	img {
+		outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; =
+max-width: 100%;
+	}
+	#backgroundTable {
+		margin: 0; padding: 0; width: 100% !important; line-height: 100% !=
+important;
+	}
+	img {
+		outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; =
+max-width: 100%;
+	}
+	</style>
+	<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" class=3D"bgtc" =
+align=3D"center" style=3D"margin: auto; max-width: 700px; min-width: 320px;=
+ border-collapse: collapse; line-height: 100% !important; mso-table-lspace:=
+ 0pt; mso-table-rspace: 0pt; padding: 0; width: 100% !important">
+		<tr>
+			<td style=3D"color: #666; padding : 15px 0">##- Please type your reply =
+above this line -##</td>
+		</tr>
+		<tr>
+			<td>
+				<table style=3D"border-collapse: collapse; mso-table-lspace: 0pt; =
+mso-table-rspace: 0pt; background: #f5f5f5; width: 100%;">
+					<tr>
+						<td valign=3D"top" class=3D"main_wrapper" style=3D"padding: 0px =
+20px;">
+							<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" =
+class=3D"comment_wrapper_table admin_comment" align=3D"center" =
+style=3D"-webkit-background-clip: padding-box; background-clip: =
+padding-box; border-collapse: collapse; color: #545454; font-family: =
+'Helvetica Neue',Arial,sans-serif; font-size: 14px; line-height: 20px; =
+margin: 0 auto; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: =
+100%">
+								<tr>
+									<td valign=3D"top" class=3D"comment_wrapper_td">
+										<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" =
+class=3D"comment_body" style=3D"-webkit-background-clip: padding-box; =
+background-clip: padding-box; border-collapse: separate; mso-table-lspace: =
+0pt; mso-table-rspace: 0pt; width: 100%; background: #fff; =
+-webkit-border-radius: 3px; -moz-border-radius: 3px; -ms-border-radius: =
+3px; -o-border-radius: 3px; border-radius: 3px;margin-top: 20px; =
+padding-bottom: 20px;">
+											<tr>
+												<td class=3D"comment_body_td" style=3D"overflow: hidden; =
+padding: 15px 20px">
+															<div>
+																<p style=3D"font-size: 15px; line-height: 18px; =
+margin-bottom: 0; margin-top: 0; padding: 0;color: #1b1d1e;">
+																	<strong>ALEX BOT</strong>
+																	<span style=3D"font-size: 13px; line-height: 25px; =
+margin-bottom: 15px; margin-top: 0; padding: 0; color : #666">
+																		Mar 24, 07:06
+																	</span>
+																</p>
+
+																<div style=3D"font-size: 14px; line-height: 22px; margin: =
+15px 0;">
+																	Es scheint, dass Sie Informationen =C3=BCber ein Produkt =
+oder eine Dienstleistung teilen m=C3=B6chten, die mit Toilettenreinigung zu=
+ tun hat. Wenn Sie Fragen zu unseren Produkten oder Dienstleistungen haben,=
+ lassen Sie es mich bitte wissen! Ich helfe Ihnen gerne weiter.
+																</div>
+																<div style=3D"font-size: 14px; line-height: 22px; margin: =
+15px 0;">
+																</div>
+															</div>
+																<div style=3D"width: 100%; height: 1px; background : =
+#e4e4e4; margin: 20px 0"></div>
+															<div>
+																<p style=3D"font-size: 15px; line-height: 18px; =
+margin-bottom: 0; margin-top: 0; padding: 0;color: #1b1d1e;">
+																	<strong>Haushalts-Nachrichten .</strong>
+																	<span style=3D"font-size: 13px; line-height: 25px; =
+margin-bottom: 15px; margin-top: 0; padding: 0; color : #666">
+																		Mar 24, 07:05
+																	</span>
+																</p>
+
+																<div style=3D"font-size: 14px; line-height: 22px; margin: =
+15px 0;">
+																	Ich werde nie wieder eine Toilettenb=C3=BCrste anfassen =
+[https://www.zuoyoujixie.com/*]<br>
+<br>
+https://www.zuoyoujixie.com/*<br>
+https://www.zuoyoujixie.com/*
+																</div>
+																<div style=3D"font-size: 14px; line-height: 22px; margin: =
+15px 0;">
+																		<p>Attachment(s) :</p>
+																		<ul style=3D"padding-left: 20px;">
+																				<li><a href=3D"https://tawk.link/6479fdbb74285f0ec46f32=
+34/t/e86a8270-274f-11f1-b9ce-433c654e0d2a/e8ff9680-274f-11f1-b9ce-433c654e0=
+d2a/5913785399975284014.jpg" target=3D"_blank" style=3D"color: =
+#8b8b8b;text-decoration: underline;">5913785399975284014.jpg</a></li>
+																		</ul>
+																</div>
+															</div>
+												</td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+							</table>
+							<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" =
+class=3D"message_footer_table" align=3D"center" style=3D"border-collapse: =
+collapse; color: #545454; font-family: 'Helvetica Neue',Arial,sans-serif; =
+font-size: 13px; line-height: 20px; margin: 0 auto; max-width: 100%; =
+mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%">
+								<tr>
+									<td style=3D"padding : 20px; color : #8b8b8b; text-align: =
+center;">
+										Message your customers with <a href=3D"https://www.tawk.to/?=
+utm_source=3Dticketing&utm_medium=3Demail&utm_campaign=3Dticket-link"  =
+style=3D"color: #8b8b8b;text-decoration: underline;">tawk.=
+to</a>&nbsp;-&nbsp;it=E2=80=99s Free!
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

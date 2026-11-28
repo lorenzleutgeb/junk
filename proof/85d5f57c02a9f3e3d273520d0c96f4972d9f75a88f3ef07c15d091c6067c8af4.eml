@@ -1,0 +1,111 @@
+Return-Path: <hydadmin@taikogroup.net>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy1.migadu.com ([51.38.57.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id cIhOHfP8rmr1JgEAvAYmHA
+	(envelope-from <hydadmin@taikogroup.net>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Sat, 19 Sep 2026 23:21:55 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from v22628659.sin01.serveradd.com (101.100.220.145)
+	by mizu1.migadu.com with ESMTPS id 5309d64ec2259afa;
+	Sat, 19 Sep 2026 21:21:55 +0000
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=taikogroup.net header.s=default header.b=RjPeJzdW;
+	spf=pass (mx13.migadu.com: domain of hydadmin@taikogroup.net designates 101.100.220.145 as permitted sender) smtp.mailfrom=hydadmin@taikogroup.net;
+	dmarc=pass (policy=none) header.from=taikogroup.net
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1789852912;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=Nt+6HtLByG6E/WnL805kmyR3QJbAJQEyJzSstxLWbqM=;
+	b=TnlfTvsfAgyNYdB2ANeuLUZ3z5/z4o1/523c1uL8B612PhraSyDcDZszRpb/QPV32cdEBu
+	cKLDp/u6Db3H+Kk6m1nOoBVvWGlElGSUkdtz6Dc6aQ6e2WN4en5Q4j6Yp+JbYfOy6tOyun
+	/CWwhsBQIdwDRYPKbPQEKMi6f+P3Xtc4LHmac88/SeDhH3QDbk9U7HCzaLouwq4a1vR8Zq
+	ztL2v9GZszH8YS+xhuvGMKvTwZ7s4D4PmSWg5WITxAYm69W5C+qTiXVUHK6QKbB5glpZrH
+	gpvIsSnjBKGxrHRZIdPZlE8DHYg16NF0BzPf24hG3SMRuDe7038WnHgCMyY7kw==
+X-Migadu-Spam-Score: 5.14
+X-Migadu-Country: US
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1789852912; a=rsa-sha256;
+	cv=none;
+	b=BR4YWeTp8gcRdIAjAlilKLaiDqqLEBtfOGaL3dpVUvJMYygFKZMsCCEy+nC9mPU6WiOMRR
+	nAc5JlpVvlT9dnSP7UpXVXDGP/3HAC8vOCY6o40poac2vpXZIcFxaTdSaHrEAhmdQspowh
+	qgG13SeD5r5RaZFNWLBb20Z4GV+oRvtw/UEqrYwdzP+cZ1A/lKUa5dIxuxc/EZCt0K1mBk
+	McNaQctvvlPGrrBHjz/mBqwFwqB5TPuBywzwELU++4XKqjtT+IiV8JQ95C2kZGZqXjJ9hK
+	IxbjDDaEhKti/lH2xZm1tmxKZicIoglaVNIn511+kgh5fBE8bjwdRfUThJhCQA==
+X-Migadu-Queue-Id: 5309d64ec2259afa
+X-Migadu-Flow: FLOW_IN
+X-Spam-Score: 5.14
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=taikogroup.net header.s=default header.b=RjPeJzdW;
+	spf=pass (mx13.migadu.com: domain of hydadmin@taikogroup.net designates 101.100.220.145 as permitted sender) smtp.mailfrom=hydadmin@taikogroup.net;
+	dmarc=pass (policy=none) header.from=taikogroup.net
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=taikogroup.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Date:Subject:To:From:Reply-To:Message-ID:Sender:Cc:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=Nt+6HtLByG6E/WnL805kmyR3QJbAJQEyJzSstxLWbqM=; b=RjPeJzdW/l8+x4+Fj/y1od/hIG
+	FmtQR7XexzAR8y/6O36LwU7ezHv3p5SpGUKApm9VoL4UWP+caH1IcZRj+Sog3k7vBquR8E8xnSMkD
+	T1jvIy4qeht//w4YBhOQhTm6EDL3zzpdx/F+50HM6asEp1BbN7TYGrJb+depV6s9IDF9pHD/ZcIrr
+	iI2a8IdndpqtSzyMRcWPq+egMo4KH3JlSRzOJX5EkW/L1pq3xhuduhn4ircghO3nzCYFDXXgvI6bg
+	CjWgaiD3H+B4K5n5xFkSUmGrHXJyZR2x+90BkufqlIoXIDi2yxBBJVg+TmEbz/GmGlSmtelIzKOIN
+	PbmmKc7w==;
+Received: from fixed-189-203-97-83.totalplay.net ([189.203.97.83]:22453 helo=googlemail.com)
+	by v22628659.sin01.serveradd.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100)
+	(envelope-from <hydadmin@taikogroup.net>)
+	id 1x82Tl-000000057Lw-2ryw;
+	Sun, 20 Sep 2026 05:20:14 +0800
+Message-ID: <aa80c9629652787605afe3cd09cc73baef62@taikogroup.net>
+Reply-To: Paul <hydadmin@taikogroup.net>
+From: Paul <hydadmin@taikogroup.net>
+To: Henri <efrwhjth@hotmail.com>
+Subject: 1win casino database for sale and cryptorino database for sale
+Date: Sat, 19 Sep 2026 23:19:20 +0200
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - v22628659.sin01.serveradd.com
+X-AntiAbuse: Original Domain - htlwienwest-alumni.at
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - taikogroup.net
+X-Get-Message-Sender-Via: v22628659.sin01.serveradd.com: authenticated_id: hydadmin@taikogroup.net
+X-Authenticated-Sender: v22628659.sin01.serveradd.com: hydadmin@taikogroup.net
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-TUID: tqENryBWUBam
+
+hello,
+
+I am selling the following databases
+
+All records contain contact details such as email addresses, names, physi=
+cal addresses, phone numbers, and more.
+
+cryptorino.io.sql (A crypto casino =E2=80=94 complete database)
+Price: $900
+
+1win.com.sql (An online casino =E2=80=94 very large)
+63 million records
+Price: $900
+
+If you are interested contact me on Telegram at @paulxq9 or paulxq99 or p=
+aulxq999 , if one username does not work try another.
+
+I accept only bitcoin or another cryptocurrency as payment method.
+
+Do not reply to this email, instead, contact me on Telegram if you are in=
+terested!
+
+
+
+
+vjhlwdhkgvcnamwmpnrfcrvrmmyzyttcpokmmnmzuzkcryhhqbdzh

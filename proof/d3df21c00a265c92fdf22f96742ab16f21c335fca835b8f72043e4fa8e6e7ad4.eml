@@ -1,0 +1,221 @@
+Return-Path: <journalpublication41125@gmail.com>
+Delivered-To: lorenz
+Received: from sam.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by u04imap-inf1.mpi-inf.mpg.de with LMTPS
+	id RcIfLB1ECWu0ewcA2bMhGA:P1
+	(envelope-from <journalpublication41125@gmail.com>)
+	for <lorenz>; Fri, 27 Nov 2026 09:49:33 +0100
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam.mpi-klsb.mpg.de with LMTPS
+	id RcIfLB1ECWu0ewcA2bMhGA
+	(envelope-from <journalpublication41125@gmail.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Fri, 27 Nov 2026 09:49:33 +0100
+Received: from mail-vs1-f69.google.com ([209.85.217.69]:46582)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <journalpublication41125@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1xWre6-000000059u4-2567
+	for lorenz@mpi-inf.mpg.de;
+	Fri, 27 Nov 2026 09:49:33 +0100
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2c7a903a1so3735154137.1
+        for <lorenz@mpi-inf.mpg.de>; Fri, 27 Nov 2026 00:49:30 -0800 (PST)
+X-Notes-Item: [B]   RCVD_IN_DNSWL_NONE  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  R_DKIM_ALIGNED  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  DMARC_POLICY_ALLOW  BAYES_HAM  MPI_FROM_5DIGITS  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  HAS_REPLYTO                                 
+    [H] DKIM_VALID DKIM_VALID_AU DKIM_SIGNED DKIM_VALID_EF BAYES_05 FREEMAIL_FROM FREEMAIL_ENVFROM_END_DIGIT HTML_MESSAGE RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795769369; x=1796374169; darn=mpi-inf.mpg.de;
+        h=content-type:to:from:subject:date:message-id:reply-to:mime-version
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=poZBLtK/5xnfabB4hE3WZ6GJU1HfXa8YI/LJsw9jM/s=;
+        b=paU42rNoUyPivw/K4ZUPme8sMhMdcubWlcHVBw8vNOiido39UvKGpi/5dajAHEKygF
+         WlLY8SREG33r1nAS1Zg8aDMoFUUMZXDRGBXxyCnawzZRYCe30w183Np+SvWV+LuOTQgJ
+         i4hpIjvDLwmdXC4wYIhQORXg9SDpC1DO7luVDMkBzEyfNbSXol/MQYFGckhaxfF8s502
+         MKmhuvo/1zC50PYy9EryQYLmoepNJanEXcaFnU7amIjVTLO8uhi8FMhkiYPxJCvNo9cQ
+         tDSD+sbPPpCUV5GyGklqvntiZrG3qg6bftmtV6PP37Z36y08qarSxLZXnt6PsgO1TEPr
+         q6ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795769369; x=1796374169;
+        h=content-type:to:from:subject:date:message-id:reply-to:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=poZBLtK/5xnfabB4hE3WZ6GJU1HfXa8YI/LJsw9jM/s=;
+        b=b+yC6/kyXppQSrwvaq5PD8kzqdWYPi1GiKZTVSr8nmwcke9IZlQ/IMsjnHPkaqDIQd
+         RqDbyPS+njnS3IWnvVfsVhL6lQjIxTm9RzMpgFKBHPveB5otdTIQZIQBQgbnXpvBZec0
+         R6EOfZJVrBk26sMZnbpjevLuib2IOG4I25aAJUYsxT1oBKrGk0oXvEAi3adGylTGSYrr
+         cpGhR9zxbk6bcSLkGwbgEuo5P5XPg1v1czi+Zb99Wp11Q9c83iM6otq6Lho3YfHVL+kU
+         hqFiy/w++Wrd4UHkdoICQ0Z0pYJaL6rT7nAQ/4ekEOhOvyKmDTlTmkh5yxQtR7eYpPNY
+         dW6A==
+X-Gm-Message-State: APuU4Z/kDVcAYiNiuZpdusePipM0T89wQPVspC8lJ4Lr7BZDDjt9lfJU
+	rlsmHrXVpNC+r65x0s16eE5iswx4NNTKrO/JmZ5sR0AyukKBCXu67MxQCSMbFrugorgWATOL+qE
+	MAnU=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6102:5107:b0:7be:25d4:7ff0 with SMTP id
+ ada2fe7eead31-7d72b340e0dmr13327039137.4.1795769369104; Fri, 27 Nov 2026
+ 00:49:29 -0800 (PST)
+Reply-To: sneha@jzuengineering.org
+Message-ID: <autogen-java-8b1b5a78-30cd-4c65-98e2-81c817659152@google.com>
+Date: Fri, 27 Nov 2026 08:49:29 +0000
+Subject: Editorial Communication from JZU Engineering Science Journal
+From: JZU Engineering Science <journalpublication41125@gmail.com>
+To: lorenz@mpi-inf.mpg.de
+Content-Type: multipart/alternative; boundary="000000000000581a8306613e2334"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.6 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(-0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: R_DKIM_ALIGNED(-0.10)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: BAYES_HAM(-0.38)
+ Symbol: MPI_FROM_5DIGITS(3.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.10)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ X-Symbol: RCVD_IN_DNSWL_NONE(0.00); Sender listed at https://www.dnswl.org, no trust [209.85.217.69:from]
+ X-Symbol: FROM_HAS_DN(0.00); From header has a display name
+ X-Symbol: FROM_EQ_ENVFROM(0.00); From address is the same as the envelope
+ X-Symbol: RCVD_COUNT_TWO(0.00); Message has two Received headers [2]
+ X-Symbol: TO_DN_NONE(0.00); None of the recipients have display names
+ X-Symbol: PREVIOUSLY_DELIVERED(0.00); Message either to a list or was forwarded [lorenz@mpi-inf.mpg.de]
+ X-Symbol: MIME_GOOD(-0.10); Known content-type [multipart/alternative, text/plain]
+ X-Symbol: NEURAL_HAM(-0.00); Neural network HAM [-1.000]
+ X-Symbol: RWL_MAILSPIKE_POSSIBLE(0.00); From address is listed in Mailspike RWL - possibly legit [209.85.217.69:from]
+ X-Symbol: R_SPF_ALLOW(-0.20); SPF verification allows sending [+ip4:209.85.128.0/17]
+ X-Symbol: MPI_FROM_GMAIL_MAILRU(0.00); from gmail/mail.ru
+ X-Symbol: ASN(0.00) [asn:15169, ipnet:209.85.128.0/17, country:US]
+ X-Symbol: MISSING_XM_UA(0.00); Message has neither X-Mailer nor User-Agent header
+ X-Symbol: R_DKIM_ALIGNED(-0.10); DKIM signing domain is aligned with the From domain [strict]
+ X-Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00); Reply-To domain does not match the To domain
+ X-Symbol: DKIM_TRACE(0.00); DKIM trace symbol [gmail.com:+]
+ X-Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00); Reply-To domain does not match the From domain
+ X-Symbol: DMARC_POLICY_ALLOW(-0.50); DMARC permit policy [gmail.com, none]
+ X-Symbol: BAYES_HAM(-0.38); Message probably ham, probability:  [77.16%]
+ X-Symbol: MPI_FROM_5DIGITS(3.00); local parts ends with at least 5 digits
+ X-Symbol: TO_MATCH_ENVRCPT_ALL(0.00); All of the recipients match the envelope
+ X-Symbol: RCVD_TLS_LAST(0.00); Last hop used encrypted transports
+ X-Symbol: R_DKIM_ALLOW(-0.10); DKIM verification succeed [gmail.com:s=20260707]
+ X-Symbol: RCPT_COUNT_ONE(0.00); One recipient [1]
+ X-Symbol: ARC_NA(0.00); ARC signature absent
+ X-Symbol: MIME_TRACE(0.00) [0:+, 1:+, 2:~]
+ X-Symbol: FREEMAIL_FROM(0.00); From is a Freemail address [gmail.com]
+ X-Symbol: DWL_DNSWL_NONE(0.00); Message has a valid dkim signature originated from domain listed at https://www.dnswl.org, no trust [gmail.com:dkim]
+ X-Symbol: FREEMAIL_ENVFROM(0.00); Envelope From is a Freemail address [gmail.com]
+ X-Symbol: HAS_REPLYTO(0.00); Has Reply-To header [sneha@jzuengineering.org]
+ Message-ID: autogen-java-8b1b5a78-30cd-4c65-98e2-81c817659152@google.com
+ X-Milter-Del: X-Spam
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.5 BAYES_05 BODY: Bayes spam probability is 1 to 5%
+ *      [score: 0.0389]
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [journalpublication41125(at)gmail.com]
+ *  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+ *      digit
+ *      [journalpublication41125(at)gmail.com]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.217.69 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.217.69 listed in wl.mailspike.net]
+ -------------------------------------------------------------------------------
+ * -1.4 Total Score
+X-Spam-MPI-Level: [B]   RCVD_IN_DNSWL_NONE  FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  PREVIOUSLY_DELIVERED  MIME_GOOD  NEURAL_HAM  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  R_DKIM_ALIGNED  REPLYTO_DOM_NEQ_TO_DOM  DKIM_TRACE  REPLYTO_DOM_NEQ_FROM_DOM  DMARC_POLICY_ALLOW  BAYES_HAM  MPI_FROM_5DIGITS  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  FREEMAIL_ENVFROM  HAS_REPLYTO                                 
+    [H] DKIM_VALID DKIM_VALID_AU DKIM_SIGNED DKIM_VALID_EF BAYES_05 FREEMAIL_FROM FREEMAIL_ENVFROM_END_DIGIT HTML_MESSAGE RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 
+X-MPI-Decontamination: 544565C8D64F5DCB83E80C4F605A65ACB55CEBC0
+X-TUID: X2wC1P15/Zdf
+
+--000000000000581a8306613e2334
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+Respected Lorenz,
+
+
+The Editorial Office of JZU Engineering Science Journal is pleased to share  
+this academic communication with members of the research community.
+
+Information regarding the journal's current and forthcoming issues is  
+available through JZU Engineering Science Journal. Researchers who may be  
+considering scholarly dissemination of their work are welcome to review the  
+journal information and publication procedures available on the journal  
+website.
+
+Abstracts or complete manuscripts may be prepared in accordance with the  
+journal requirements.
+
+Website: https://jzuengineering.org
+
+Email: editor@jzuengineering.org
+
+Thank you for your attention.
+
+Sincerely,
+Editorial Office
+JZU Engineering Science
+
+
+Friday, 27 Nov 2026 14:19:29
+
+
+--000000000000581a8306613e2334
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+          <div style=3D"font-family: Arial, sans-serif; font-size:14px; lin=
+e-height:1.6;">
+            <br>Respected Lorenz,<br><br><br>The Editorial Office of JZU En=
+gineering Science Journal is pleased to share this academic communication w=
+ith members of the research community.
+<br>
+<br>Information regarding the journal's current and forthcoming issues is a=
+vailable through JZU Engineering Science Journal. Researchers who may be co=
+nsidering scholarly dissemination of their work are welcome to review the j=
+ournal information and publication procedures available on the journal webs=
+ite.
+<br>
+<br>Abstracts or complete manuscripts may be prepared in accordance with th=
+e journal requirements.
+<br>
+<br>Website: <a href=3D"https://jzuengineering.org" target=3D"_blank">https=
+://jzuengineering.org</a>
+<br>
+<br>Email: editor@jzuengineering.org
+<br>
+<br>Thank you for your attention.
+<br>
+<br>Sincerely,
+<br>Editorial Office
+<br>JZU Engineering Science<br><br><br>Friday, 27 Nov 2026 14:19:29<br>
+          </div>
+       
+--000000000000581a8306613e2334--

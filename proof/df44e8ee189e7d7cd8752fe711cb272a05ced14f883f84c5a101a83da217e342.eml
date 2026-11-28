@@ -1,0 +1,96 @@
+Return-Path: <3MzZLag0JBiYOCMGGFbCKPdddIOCKN.EQONQTGPbNGWVIGD.Zab@maestro.bounces.google.com>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id cOtkITU2S2o0UAAAePqFYg
+	(envelope-from <3MzZLag0JBiYOCMGGFbCKPdddIOCKN.EQONQTGPbNGWVIGD.Zab@maestro.bounces.google.com>)
+	for <lorenz@leutgeb.xyz>; Mon, 06 Jul 2026 06:59:33 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Received: from mail-pj1-x1046.google.com (2607:f8b0:4864:20::1046)
+	by mizu0.migadu.com with ESMTPS id db033bfff0d2ec69;
+	Mon, 06 Jul 2026 04:59:33 +0000
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1783313973; a=rsa-sha256; cv=none;
+	b=e8+RDPDhL7YwwMHVTLjOLSTA16nM9TXQtcvxyINMiOSyr0ceZk6uWrhk2zUjCanai7r7e8
+	J/133xxxWB1LIr6hJ0M+L71kIwKTbMzGtFBNjXqP26zOo2sPo/SAaXnd/sEEYAkZ5SfBU/
+	Gh8bQxVxGGOUEgN4JiJZDPKtb12n7d0=
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Authentication-Results: i=1;
+	mx13.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b=G7+211L2;
+	spf=pass (mx13.migadu.com: domain of 3MzZLag0JBiYOCMGGFbCKPdddIOCKN.EQONQTGPbNGWVIGD.Zab@maestro.bounces.google.com designates 2607:f8b0:4864:20::1046 as permitted sender) smtp.mailfrom=3MzZLag0JBiYOCMGGFbCKPdddIOCKN.EQONQTGPbNGWVIGD.Zab@maestro.bounces.google.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+X-Migadu-Spam-Score: -3.17
+X-Migadu-Queue-Id: db033bfff0d2ec69
+X-Spam-Score: -3.17
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1783313973; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=fndOV9L06WYuWM533sT4enOIUE2M+JBPI/F9XWpXsMg=;
+	b=OT6COHwtyHMl58QqzJJTy2SXnv6Bis/Zh9Y0F8RnROudf0zXELmjTlRibFFCdRtQH+VeQ7
+	kl7ca12By/p17UY4kNmZDfOLRJOx3c452kBpD2onr/dl93VRepZOvVtR7/VWKfEKKuxcVd
+	JpY9Oj2rPk9NSpqvIWxE4V8bUJxW1Lw=
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=gmail.com header.s=20251104 header.b=G7+211L2;
+	spf=pass (mx13.migadu.com: domain of 3MzZLag0JBiYOCMGGFbCKPdddIOCKN.EQONQTGPbNGWVIGD.Zab@maestro.bounces.google.com designates 2607:f8b0:4864:20::1046 as permitted sender) smtp.mailfrom=3MzZLag0JBiYOCMGGFbCKPdddIOCKN.EQONQTGPbNGWVIGD.Zab@maestro.bounces.google.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj1-x1046.google.com with SMTP id 98e67ed59e1d1-380fe2a3fc7so2170771a91.2
+        for <lorenz@leutgeb.xyz>; Sun, 05 Jul 2026 21:59:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1783313971; x=1783918771; darn=leutgeb.xyz;
+        h=content-transfer-encoding:to:from:subject:date:message-id:reply-to
+         :mime-version:from:to:cc:subject:date:message-id:reply-to;
+        bh=fndOV9L06WYuWM533sT4enOIUE2M+JBPI/F9XWpXsMg=;
+        b=G7+211L2lqpo342IUGphcCGeG1CYUrZXSU6rWElozF1FRJPo3hYDz6JWyCrryDiaU9
+         3zhOIvtGnXKrKwz8wdbbAf2daDdK5b7ThapK6H55wa/0cbKK8kTMyc4YA19kw97pepLT
+         E8V44YeD87g0Qw9qo2HGVXZ2yvwWE9HkUmnq/HcdyVwQ7i3Z2BsBvbng5wXiRqj6B4xv
+         K5cZvj4cNbeNyDQ0mqFwAbBrqK0bSDyOA33vp6fhpGg0E2mWHetwY4o07ul3TFy852YB
+         DrpGP80X8FlxO/jUxxie1Hyx4bSNt3SibXZuLz8sE7CFeloSaaom39W+pJokvJnf5TbE
+         alFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1783313971; x=1783918771;
+        h=content-transfer-encoding:to:from:subject:date:message-id:reply-to
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=fndOV9L06WYuWM533sT4enOIUE2M+JBPI/F9XWpXsMg=;
+        b=qO94TI4+iQc1dN/YDrBAVlqsyaRtXxpycYQKP/HpGbsEHOH5/PmsVAdTKC7hh6MnYc
+         hE01Q1R5L1B/FYDfLL759cr7bm5QVQI2F9vT5xHbwSMYw/W5zKGPJI2Xm9rXgdf2a6Fv
+         jQl+wr4Owb+Y82ft9WUHLijF05pWqb+vQq5x+cWhZ/WVRyp1jlinvMxcfW/WMa1OkIER
+         4fzpwg7JKQqM5qqpmllp8j1J01YgjP6fv6R6DBlwUVDJxP9ln2PO6b8b2UP6lV3giDpt
+         NkaZoUGh2N/8QBUXBzDcTxwXeH1p0bBDHCkEUyKDxozmK4naIhM8wOvZbsSlhWpoYbqa
+         jCKA==
+X-Gm-Message-State: AOJu0YwhjBPusvThTejsdndxtjpqLhGaICk4szkcCuU35ojsBPU09AfY
+	ilHxmLPGbrsaT/PJbL6JAtJ6KD7NU40mZJmWW80cv/l1kzPnPzVAmoPfca6MIJ8a6UrZat2d0B6
+	7/1s=
+MIME-Version: 1.0
+X-Received: by 2002:a17:90b:5443:b0:37f:9ce0:af35 with SMTP id
+ 98e67ed59e1d1-3829f7ed7f4mr8332997a91.32.1783313971408; Sun, 05 Jul 2026
+ 21:59:31 -0700 (PDT)
+Reply-To: submit@atriojournal.com
+Message-ID: <autogen-java-69b384e5-1300-4620-ba0d-9e8b8bb70ed6@google.com>
+Date: Mon, 06 Jul 2026 04:59:31 +0000
+Subject: =?UTF-8?Q?Submit_Your_Research_to_Atrio_Journal_=E2=80=93_Scopus_=26_W?=
+	=?UTF-8?Q?eb_of_Science_Indexed?=
+From: Academic Review Office <makeedzain111@gmail.com>
+To: lorenz@leutgeb.xyz
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+X-TUID: p0OujZuZ9ivd
+
+RGVhciBMb3JlbnosDQoNCldlIGFyZSBwbGVhc2VkIHRvIGludml0ZSB5b3UgdG8gc3VibWl0IHlv
+dXIgcmVzZWFyY2ggbWFudXNjcmlwdCB0byBBdHJpbyAgDQpKb3VybmFsIGZvciBib3RoIGN1cnJl
+bnQgYW5kIGJhY2tkYXRlZCBwdWJsaWNhdGlvbnMuDQoNCldoeSBwdWJsaXNoIHdpdGggdXM/DQri
+nJQgU2NvcHVzIEluZGV4ZWQgSm91cm5hbA0K4pyUIFdlYiBvZiBTY2llbmNlIEluZGV4ZWQgKFND
+SS9TQ0lFL0VTQ0kpDQrinJQgUmlnb3JvdXMgUGVlci1SZXZpZXcgUHJvY2Vzcw0K4pyUIERPSSBB
+c3NpZ25lZCB0byBBbGwgQWNjZXB0ZWQgUGFwZXJzDQrinJQgRmFzdCAmIFRyYW5zcGFyZW50IFB1
+YmxpY2F0aW9uIFRpbWVsaW5lDQoNClN1Ym1pc3Npb24gRW1haWw6IHN1Ym1pdEBhdHJpb2pvdXJu
+YWwuY29tDQpBdXRob3IgR3VpZGVsaW5lczogaHR0cHM6Ly9hdHJpb2pvdXJuYWwuY29tLw0KDQpJ
+ZiB5b3UgaGF2ZSBhbnkgcXVlc3Rpb25zIG9yIG5lZWQgYXNzaXN0YW5jZSB3aXRoIHN1Ym1pc3Np
+b24sIGZlZWwgZnJlZSB0byAgDQpyZXBseSB0byB0aGlzIGVtYWlsLiBXZSBhcmUgaGFwcHkgdG8g
+c3VwcG9ydCB5b3UgdGhyb3VnaG91dCB0aGUgcHJvY2Vzcy4NCg0KV2UgbG9vayBmb3J3YXJkIHRv
+IHlvdXIgdmFsdWFibGUgY29udHJpYnV0aW9uLg0KDQpCZXN0IHJlZ2FyZHMsDQpBVFJJTyBFZGl0
+b3JpYWwgVGVhbQ0K

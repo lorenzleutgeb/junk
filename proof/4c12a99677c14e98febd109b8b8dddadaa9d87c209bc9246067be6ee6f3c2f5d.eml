@@ -1,0 +1,344 @@
+Return-Path: <daisy@theclareus.com>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id GAgIKMT222edDCEA0JsgaQ:P1
+	(envelope-from <daisy@theclareus.com>)
+	for <lorenz>; Thu, 20 Mar 2025 12:06:44 +0100
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id GAgIKMT222edDCEA0JsgaQ
+	(envelope-from <daisy@theclareus.com>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Thu, 20 Mar 2025 12:06:44 +0100
+Received: from mail-southindiaazon11020108.outbound.protection.outlook.com ([52.101.227.108]:40435 helo=MA0PR01CU009.outbound.protection.outlook.com)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <daisy@theclareus.com>) 
+	with esmtps (TLS1.3:ECDHE_SECP384R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.98) id 1tvDjV-000000050Fn-1wpP
+	for lorenz@mpi-inf.mpg.de;
+	Thu, 20 Mar 2025 12:06:44 +0100
+X-Notes-Item: [B]   FROM_HAS_DN  FROM_EQ_ENVFROM  RBL_SENDERSCORE_REPUT_6  MIME_GOOD  NEURAL_HAM  R_DKIM_NA  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  ARC_ALLOW  ASN  MISSING_XM_UA  BAD_REP_POLICIES  TO_DN_EQ_ADDR_ALL  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  DMARC_NA  RCVD_COUNT_THREE  RCPT_COUNT_ONE  MIME_TRACE  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [HHH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 ARC_VALID ARC_SIGNED BAYES_00 HTML_MESSAGE ;
+    name=$DNSBLSite
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jeejUsYNtawehRDDZvJ8q3IZ6z6RDGq6vZKve5W8ex21fH1+iYoj6eqqjQsfJOgkdATUS/wlOJ73paJkRvN1C84vjMfiOyjRuunAzH9LhQqDCxQIjMWSxPNq9ojz2YDFQCDB5WEs9Puqd5CSPUXnH4ezOO6rKB5yNdAsEcyHramYxa2ntqw8oxnGub56y63d7fCpHGoBl8LK9V0A0mSZuvVGTlj9PDIpZjPsPA7cjYm3rqBUeS39u6BmEEZD68FGTBylw8T6SDsI0KmEMiAbVc+y9fj1tprspQtL1PWNODZznHTEfMjq0Hzwq23AtnK3IUmpwV/GCAZWeC0ZNdX13g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=YkaTObunHY5qZ28QGMXIZdF9RZRL9dX7pFCmwCizOso=;
+ b=TCVJI3a+a/akiTyMLezKRYwFCdg9U7SQXBx/AzU1kYRyGpYQ6QNBD4tmLQm1jfmdIXkN89+99KyakSBvaDu2RL86AG0TTM8851FHFiCYutFEAYBCwwUe2sgCPMfX2zNdApa0KCBM2+Cb66pACE5mG8MxFUKLxkxZ8M7+1Z/d/ifxc0N5m1vAOgViWhgT018t/BzB0wPnTZYlgz4dS1LZYY0NTGj80mP9NM7GG+JTu7tWPUTKTS6Kz/1k4yKRdelspj37b++7K08eq2J+7VKOpCh9dHleiIBCbItBDRobY0SdweMsf9/uoRzf3YRLrr/PdMYRQiKTIfaY83UU23Y6fQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=theclareus.com; dmarc=pass action=none
+ header.from=theclareus.com; dkim=pass header.d=theclareus.com; arc=none
+Received: from PN0P287MB3192.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:221::13)
+ by PN3P287MB0765.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:101::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8534.34; Thu, 20 Mar
+ 2025 11:06:35 +0000
+Received: from PN0P287MB3192.INDP287.PROD.OUTLOOK.COM
+ ([fe80::8eae:5069:a4c:9e5b]) by PN0P287MB3192.INDP287.PROD.OUTLOOK.COM
+ ([fe80::8eae:5069:a4c:9e5b%4]) with mapi id 15.20.8534.034; Thu, 20 Mar 2025
+ 11:06:35 +0000
+From: Daisy Carson <daisy@theclareus.com>
+To: "lorenz@mpi-inf.mpg.de" <lorenz@mpi-inf.mpg.de>
+Subject: CSSE requesting articles for new issue
+Thread-Topic: CSSE requesting articles for new issue
+Thread-Index: AduZegJybn/ACg+ATpeFpqcKV3pBYA==
+Date: Thu, 20 Mar 2025 11:06:14 +0000
+Deferred-Delivery: Thu, 20 Mar 2025 11:03:24 +0000
+Message-ID:
+ <PN0P287MB3192B2E289BEE852A2392103D5D82@PN0P287MB3192.INDP287.PROD.OUTLOOK.COM>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=theclareus.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PN0P287MB3192:EE_|PN3P287MB0765:EE_
+x-ms-office365-filtering-correlation-id: 0a33cb5f-7f4a-4bc0-4716-08dd679f47c4
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|366016|10070799003|13003099007|8096899003|38070700018;
+x-microsoft-antispam-message-info:
+ =?us-ascii?Q?uynBrIq1JoweK5W6LJRKtRGSaMPHXa0fQauxkx1whMboVP2/vHhqYz9ZjzbP?=
+ =?us-ascii?Q?GGFQtuJCm3Cx9w0ue5x+NgN06xea3voLqMirdH75Yi1EH75MmpvJ9P1ik161?=
+ =?us-ascii?Q?CSfJSatORtB/5tdWnpaXdNpvRWcik8ZvwG9fA55dgY/vE3Obiqk+qr06dONq?=
+ =?us-ascii?Q?cmkhlRlv3wtxGt9VHao9mkWu/QnOp9eEEsYzkgfnwXvo/Xi5QMYt11ckId+P?=
+ =?us-ascii?Q?cFKJJpOorC45hzblWpcG1CT4+0lzLbOO1OwUAiV3Lj10FKBZvoWOnkhgpZfc?=
+ =?us-ascii?Q?9roMkAyn+fhLHsnEfh/yKjiYbDJocrBuBTjWfGx0tIiwwE2J6vDdS/E4mwy0?=
+ =?us-ascii?Q?b9TAUubD50muoFjdB2GTF5MVcxYUUKaNM2Q5454psIcR0cxff/hbFwj8EqOm?=
+ =?us-ascii?Q?mE9OXCCwbY+w2Yx4ZqvN1wo98CA3j8OYE5TEZTvZun1LiJvneFy2nRZGSbkL?=
+ =?us-ascii?Q?vvY68Ou2HiOtll11aXPqwYiVNQCSMvTm4dBMTHtcc7fkyLITtvIgB5/ZG3vG?=
+ =?us-ascii?Q?n2RcAOUMW+TSaIAZVLQyWDdM0dM3m2h4PslJpHA3foSBenD9q79lPBSG5Oru?=
+ =?us-ascii?Q?l8/BMNhaG5R0zwm6u6yq29Is6SIspgMM1rwIHBfNtSBW2/9VQ/FLI2WejGwm?=
+ =?us-ascii?Q?c5vQbPIhKqAId5l4Kz9na3gkF9lGyqVFnRbLZRpMrQddzQeIZkk2m5R1LZi+?=
+ =?us-ascii?Q?uhwSA3Lgz9jwoItNSbq5avjDyLlWMdXRORE/TWWEFbCbDThNZNyly966FH7Y?=
+ =?us-ascii?Q?5WuTNi4hWzIUargpwhEXbH4UixHndwl0gKp11LsbDn1GElhO4JQPWtiKJGFq?=
+ =?us-ascii?Q?qxfxOlDrKLwI/wZmbcfHJuVan39OnRFnuZjKLNohV7xhrRT96OEg2ie0CSuG?=
+ =?us-ascii?Q?/RyULKfbX+RPfdtizKkhLa3vCvpk8xdWISrKU+BuJttQoBY63/t2uwlFT1SN?=
+ =?us-ascii?Q?NTwJ0nDtdo4GusLKyQhY8z0zcBcJsbug3fdqMXnAKOGTl1Ss6SQvoLcIdxrC?=
+ =?us-ascii?Q?EjJQjklzfd0ysD1c3+t7gjxUY3lhv7b1qipgRroIwxg583pNc9CgoSu/5pbL?=
+ =?us-ascii?Q?dzT1r28ihYK1djuQ5gcN6WYz7I4AKoX7652TDk448U9AIC16cHMEtER5f89d?=
+ =?us-ascii?Q?BrNyUhEDqzEdhe06wuaEMTDB9JkErXjphuLjLRkFN4XCzbbM1sQoitbl+vr8?=
+ =?us-ascii?Q?2Zz8YdH8rqdBtORnYTkb2CArwRzk6ltuPwUi2ydU+NlD/iL1A5ymsQy21Pc0?=
+ =?us-ascii?Q?nwFh9cKQq6r1BFnj3BQzh+q9eljqBds3VI2F1Mwq/5zfByPGYVwsZPzt+qmP?=
+ =?us-ascii?Q?ghgODHM7N/OJJvb4uuaos6Z4gNOuq1t7ZCSTaYq1daV2PrIYowaKKRRAsulU?=
+ =?us-ascii?Q?ugIgS0jyNxBXwPa7vNTeLQNGDXl5?=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PN0P287MB3192.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(10070799003)(13003099007)(8096899003)(38070700018);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?/FwKAqkPD50mpINahAxg4HKgMJo8GaR7lUxJpALS4s6jOBBE/t4oqH+jlte8?=
+ =?us-ascii?Q?r+sFVYj42F4wchQsVnQvfqAamYtgHQ9tH6+4/IXUyfrMSKpnaJw/cPoP4ASh?=
+ =?us-ascii?Q?Fo+lFZLfGvxrOovwd9UG1hom6ET4kfpbM5oDz1H7kd+PVljwf28GUDOrSkSg?=
+ =?us-ascii?Q?GHQwDvxbaUr7CXGBTQY1iZVxKir5EzJXpOswj5NKDkx3b6RJrOcUq4t9aGql?=
+ =?us-ascii?Q?hxFOa2mL5/PjUrjjK6F1IcrqGPfx82/IcAccbv7Ur45RwxB4kvch1biPygB5?=
+ =?us-ascii?Q?0DJJ+f6vRgr7o0edbrkCNdnYq8gsoK++cA4QhTpjO/rsqeSNT1Vvv0/TPU5I?=
+ =?us-ascii?Q?ch2tQspUGDOna3sKsq3BLKOW34vCUA8hJZWtuH0dQhhi4rtVlHE+TGllS9gr?=
+ =?us-ascii?Q?KuYzUtr0FnbDw2e/oc1EPGJlYiu6NvP1rUwtsV57Lq1nVxzmNVzbyPO9fSRF?=
+ =?us-ascii?Q?Dysb7u2ChNCL4UKPtk4qtwUoTdsJCcJ8bKHuYdc2JX9LuWMYer1lqmQAaOrf?=
+ =?us-ascii?Q?nHkOWy3Z9bY7V86bc1axNBWi/wuntQSN6+LJN0aQRCAWsuLo7pInTtkvbM8c?=
+ =?us-ascii?Q?fBoaqENR86UAm7mpom1uYaRZAinhgMnYRpz8wWaj7eCX8xWQOpn8zfEuXhva?=
+ =?us-ascii?Q?I0zSPVsVK3nYX6HpFlXsqOCsCFeRJ1QDHjMbNZ/RjS7n6757o2RHIetbMaoo?=
+ =?us-ascii?Q?y9gvDQYQuUlNNTFUw+qL7HzvB+/ZKQOZDzn3PnEqkkJPZfrzCE9/Y95NQOOt?=
+ =?us-ascii?Q?HT51SoQdmIWYH2Wo1dYs8ZM2dFeDzZEx2DS4runv3T+TPjChBGnXVk7kvRMU?=
+ =?us-ascii?Q?OTpRFxpd6ONgKm60kg+dHDWIxECaWhH1uhvAIOQ2PqHtb9gEQSrMdZFfyNLt?=
+ =?us-ascii?Q?ht0q128iveH2S0g2MZf/SMeq41kB6NUl59aSwN047ppWvneDLToX7S4AmlK5?=
+ =?us-ascii?Q?tufwZOGoCKGEKGATAKTNVPznf3sQTyrUJy7HLEbuLap3zu/E1Mh6kCzzs3RM?=
+ =?us-ascii?Q?h/WlZS2SaOo2t/fpoiIesFQMpz+9c11+UoCRcVp0Gh4yQTbFN+fGRgV/O3eZ?=
+ =?us-ascii?Q?DwnEylCqr62UDueda7S++q7olcuw2zdZMUps+SHvgjAzy8ZVUAwiLG+diS16?=
+ =?us-ascii?Q?HCkAEh4mxwFx9KcJKFR3GKHC5AceXZZtxI1W081ovlRBjEMWPBvqDQDKos9r?=
+ =?us-ascii?Q?tVLD2mB7JXITQhbOH48RltFZ4tNfeiXHPsLCPM0mNPjkf6B7WOEDqFkB8NNO?=
+ =?us-ascii?Q?qef5oV7ZMD2SB/c8BCclOs1AdizxsW1tR72h7JD6jNvD++rCo7DrrhXxO43X?=
+ =?us-ascii?Q?+C+dV+sRfQakVVb1Dx8NK1dvzpoMX5Y9szdqFaUnxpEEc+UlK0MDe32/+RU4?=
+ =?us-ascii?Q?LJ126HO0MI2MiEnG4y/ks3D9RdQp0RyQ6rWbc/SXYACMdTVdX7H3VbeUwjEs?=
+ =?us-ascii?Q?fO1naCeOzbmvz/ui5Dc7f8EPdomcNuf4vrbLuaSkiE5yL9IBqAla/5peedDg?=
+ =?us-ascii?Q?UECDCZUiReIGXW9ubBkVv0e30JWS7uo7P86fXsKbB1IwWWGlvJioqBtw3P8i?=
+ =?us-ascii?Q?lXSNJnMrxI0P4TzKkb37eUh7qy/Z6sgXaK0PMSlrI+TDVPRURnRgSwKaEqTz?=
+ =?us-ascii?Q?HhIGeX9610GHn6wDqME7dukZRg1Si8a2/jM4pnMOZjS7?=
+Content-Type: multipart/alternative;
+	boundary="_000_PN0P287MB3192B2E289BEE852A2392103D5D82PN0P287MB3192INDP_"
+MIME-Version: 1.0
+X-OriginatorOrg: theclareus.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PN0P287MB3192.INDP287.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0a33cb5f-7f4a-4bc0-4716-08dd679f47c4
+X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Mar 2025 11:06:34.1539
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: c5b5e62e-45da-4b18-9171-37281f2eefca
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 7VKHSHyDEgw0Zdud7K/cbxo6InjNiCIl2bz6W8bMK96UpQbeA7zM89pXj7vAs/eLEf8E+tSXPCeOWwH8eTucbw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN3P287MB0765
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.2 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RBL_SENDERSCORE_REPUT_6(1.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: R_DKIM_NA(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ARC_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: TO_DN_EQ_ADDR_ALL(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: DMARC_NA(0.00)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(0.23)
+ Message-ID: PN0P287MB3192B2E289BEE852A2392103D5D82@PN0P287MB3192.INDP287.PROD.OUTLOOK.COM
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [52.101.227.108 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [52.101.227.108 listed in wl.mailspike.net]
+ * -0.1 ARC_VALID Message has a valid ARC signature
+ *  0.0 ARC_SIGNED Message has a ARC signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -3.0 Total Score
+X-Spam-MPI-Level: [B]   FROM_HAS_DN  FROM_EQ_ENVFROM  RBL_SENDERSCORE_REPUT_6  MIME_GOOD  NEURAL_HAM  R_DKIM_NA  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  ARC_ALLOW  ASN  MISSING_XM_UA  BAD_REP_POLICIES  TO_DN_EQ_ADDR_ALL  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  DMARC_NA  RCVD_COUNT_THREE  RCPT_COUNT_ONE  MIME_TRACE  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [HHH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 ARC_VALID ARC_SIGNED BAYES_00 HTML_MESSAGE 
+X-MPI-Decontamination: 7815496B9A80E9AB7FA6BCD14567277FEC90DCF8
+X-TUID: I9TxJRTydWaZ
+
+--_000_PN0P287MB3192B2E289BEE852A2392103D5D82PN0P287MB3192INDP_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Dr. Lorenz Leutgeb,
+
+Greetings from CSSE (ISSN: 3065-1182)
+
+I hope this message finds you well. I recently had the pleasure of reading =
+your previous article abstract entitled "An Efficient Subsumption Test Pipe=
+line for BS(LRA) Clauses". Your insights and perspectives were truly enligh=
+tening. On March 27, 2025, we are planning for the new Issue release so I w=
+ould like to invite you to contribute another article to our publication. Y=
+our expertise and voice would be a valuable addition to our upcoming issues=
+.
+
+Current Issue Link: https://clareus.org/csse/volume-2-issue-3
+Submission Link: editor@clareus.org<mailto:editor@clareus.org> or https://c=
+lareus.org/submission
+
+Note: We are seeking dedicated and passionate individuals to join as our bo=
+ard members. If you are interested, please share your CV.
+
+We look forward to your positive response.
+
+With Kind Regards,
+Ms. Daisy Carson
+CS Science and Engineering.
+
+
+--_000_PN0P287MB3192B2E289BEE852A2392103D5D82PN0P287MB3192INDP_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Verdana;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+@font-face
+	{font-family:Aptos;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:8.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;
+	mso-fareast-language:EN-US;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#467886;
+	text-decoration:underline;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-fareast-language:EN-US;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:8.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-IN" link=3D"#467886" vlink=3D"#96607D" style=3D"word-wrap:=
+break-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal"><a name=3D"_Hlk188609002"><span lang=3D"EN-US" style=
+=3D"font-size:10.0pt;line-height:115%;font-family:&quot;Verdana&quot;,sans-=
+serif">Dear Dr.
+</span></a><a name=3D"_Hlk185934622"><span style=3D"mso-bookmark:_Hlk188609=
+002"><span lang=3D"EN-US" style=3D"font-size:10.0pt;line-height:115%;font-f=
+amily:&quot;Verdana&quot;,sans-serif">Lorenz Leutgeb</span></span></a><span=
+ style=3D"mso-bookmark:_Hlk185934622"><span style=3D"mso-bookmark:_Hlk18860=
+9002"><span lang=3D"EN-US" style=3D"font-size:10.0pt;line-height:115%;font-=
+family:&quot;Verdana&quot;,sans-serif">,</span></span></span><span style=3D=
+"mso-bookmark:_Hlk188609002"><span lang=3D"EN-US" style=3D"font-size:10.0pt=
+;line-height:115%;font-family:&quot;Verdana&quot;,sans-serif"><o:p></o:p></=
+span></span></p>
+<p class=3D"MsoNormal"><span style=3D"mso-bookmark:_Hlk188609002"><span lan=
+g=3D"EN-US" style=3D"font-size:10.0pt;line-height:115%;font-family:&quot;Ve=
+rdana&quot;,sans-serif"><br>
+</span></span><span lang=3D"EN-US" style=3D"font-size:10.0pt;line-height:11=
+5%;font-family:&quot;Verdana&quot;,sans-serif">Greetings from
+<a name=3D"_Hlk188609016">CSSE (</a></span><span style=3D"mso-bookmark:_Hlk=
+188609016"><span style=3D"font-size:10.0pt;line-height:115%;font-family:&qu=
+ot;Verdana&quot;,sans-serif">ISSN: 3065-1182</span></span><span style=3D"ms=
+o-bookmark:_Hlk188609016"><span lang=3D"EN-US" style=3D"font-size:10.0pt;li=
+ne-height:115%;font-family:&quot;Verdana&quot;,sans-serif">)<o:p></o:p></sp=
+an></span></p>
+<span style=3D"mso-bookmark:_Hlk188609016"></span>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:10.0pt;line-=
+height:115%;font-family:&quot;Verdana&quot;,sans-serif"><br>
+I hope this message finds you well. I recently had the pleasure of reading =
+your previous article abstract entitled &#8220;An Efficient Subsumption Tes=
+t Pipeline for BS(LRA) Clauses&#8221;. Your insights and perspectives were =
+truly enlightening. On March 27, 2025, we are
+ planning for the new Issue release so I would like to invite you to contri=
+bute another article to our publication. Your expertise and voice would be =
+a valuable addition to our upcoming issues.<br>
+<br>
+Current Issue Link: </span><a href=3D"https://clareus.org/csse/volume-2-iss=
+ue-3">https://clareus.org/csse/volume-2-issue-3</a></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:10.0pt;line-=
+height:115%;font-family:&quot;Verdana&quot;,sans-serif">Submission Link:</s=
+pan><span lang=3D"EN-US">
+</span><a name=3D"_Hlk188609142"></a><a href=3D"mailto:editor@clareus.org">=
+<span style=3D"mso-bookmark:_Hlk188609142"><span lang=3D"EN-US" style=3D"fo=
+nt-size:10.0pt;line-height:115%;font-family:&quot;Verdana&quot;,sans-serif"=
+>editor@clareus.org</span></span><span style=3D"mso-bookmark:_Hlk188609142"=
+></span></a><span style=3D"mso-bookmark:_Hlk188609142"><span lang=3D"EN-US"=
+ style=3D"font-size:10.0pt;line-height:115%;font-family:&quot;Verdana&quot;=
+,sans-serif">
+ or </span></span><a href=3D"https://clareus.org/submission"><span style=3D=
+"mso-bookmark:_Hlk188609142"><span lang=3D"EN-US" style=3D"font-size:10.0pt=
+;line-height:115%;font-family:&quot;Verdana&quot;,sans-serif">https://clare=
+us.org/submission</span></span><span style=3D"mso-bookmark:_Hlk188609142"><=
+/span></a><span style=3D"mso-bookmark:_Hlk188609142"></span><span lang=3D"E=
+N-US" style=3D"font-size:10.0pt;line-height:115%;font-family:&quot;Verdana&=
+quot;,sans-serif"><br>
+<br>
+<b>Note:</b> <b>We are seeking dedicated and passionate individuals to join=
+ as our board members. If you are interested, please share your CV.</b><br>
+<br>
+We look forward to your positive response. <br>
+<br>
+<a name=3D"_Hlk188609089"><span style=3D"color:#0070C0">With Kind Regards,<=
+br>
+Ms. Daisy Carson<br>
+CS Science and Engineering.</span></a></span><span style=3D"mso-bookmark:_H=
+lk188609089"><span style=3D"font-size:10.0pt;line-height:115%;font-family:&=
+quot;Verdana&quot;,sans-serif;color:#0070C0"><o:p></o:p></span></span></p>
+<span style=3D"mso-bookmark:_Hlk188609089"></span>
+<p class=3D"MsoNormal"><span style=3D"font-size:10.0pt;line-height:115%;fon=
+t-family:&quot;Verdana&quot;,sans-serif;color:#0070C0"><o:p>&nbsp;</o:p></s=
+pan></p>
+</div>
+</body>
+</html>
+
+--_000_PN0P287MB3192B2E289BEE852A2392103D5D82PN0P287MB3192INDP_--

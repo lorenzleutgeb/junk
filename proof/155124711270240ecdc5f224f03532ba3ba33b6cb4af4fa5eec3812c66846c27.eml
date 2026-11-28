@@ -1,0 +1,205 @@
+Return-Path: <levi@siliconsavvytech.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from mp2.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id sHjdA1xu1miKrgAAe85BDQ:P1
+	(envelope-from <levi@siliconsavvytech.com>)
+	for <lorenz.leutgeb@falsum.org>; Fri, 26 Sep 2025 12:43:40 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id sHjdA1xu1miKrgAAe85BDQ
+	(envelope-from <levi@siliconsavvytech.com>)
+	for <lorenz.leutgeb@falsum.org>; Fri, 26 Sep 2025 12:43:40 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=siliconsavvytech-com.20230601.gappssmtp.com header.s=20230601 header.b="TX10q/s9";
+	dmarc=none;
+	spf=pass (aspmx1.migadu.com: domain of levi@siliconsavvytech.com designates 2607:f8b0:4864:20::542 as permitted sender) smtp.mailfrom=levi@siliconsavvytech.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1758883419;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=98RE806Rm4d4XZT5dXjHy2C65Jn24NK7fP58mSVkeWs=;
+	b=kcxx6e/3S1/7sBI3ROjKyXkcSYQjGhdc2NMKwDcUgH6wKVpprW618+C3BKm0KJjRgwRMDP
+	BHqSjaLnYmgVoxA6gPsVCXGD6kRz7FEBJykyIESKWjdWyW/HImSFxHCyOM5AisIpmCcD3I
+	BTp5iCpq4QINZolsPoAnqBju6IDzQIQ=
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1758883419; a=rsa-sha256; cv=none;
+	b=JYpHGLgTsouUax52EVqvean6R09Pes8bcxAbOI6MCl0nYs7EN/arxzyVq4yogNAuSVFysb
+	C/Alb/fSLEIpgorP2iysos88r2UDSOlJaRyOl23YIjx5wyfMCCC9Vs9OnPwSDpYX0ZDojS
+	rUzM5+nrfzTJJSZCvV3/3v3+Z3oCFc8=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=siliconsavvytech-com.20230601.gappssmtp.com header.s=20230601 header.b="TX10q/s9";
+	dmarc=none;
+	spf=pass (aspmx1.migadu.com: domain of levi@siliconsavvytech.com designates 2607:f8b0:4864:20::542 as permitted sender) smtp.mailfrom=levi@siliconsavvytech.com
+Received: from mail-pg1-x542.google.com (mail-pg1-x542.google.com [IPv6:2607:f8b0:4864:20::542])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id B2EB468904
+	for <lorenz.leutgeb@falsum.org>; Fri, 26 Sep 2025 12:43:29 +0200 (CEST)
+Received: by mail-pg1-x542.google.com with SMTP id 41be03b00d2f7-b57f361a8fdso461780a12.0
+        for <lorenz.leutgeb@falsum.org>; Fri, 26 Sep 2025 03:43:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=siliconsavvytech-com.20230601.gappssmtp.com; s=20230601; t=1758883407; x=1759488207; darn=falsum.org;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=98RE806Rm4d4XZT5dXjHy2C65Jn24NK7fP58mSVkeWs=;
+        b=TX10q/s9qdcq+Avhf7Ya7smDdE++nu2tSHViir8CS6//5r3S21PPnGv0x2OGaQLbPU
+         Mw04OiuYV1xsAsWAHQ2P6SO8mLQ5PgfB86H83WvdUl1mAjQUDSGAyIQuwCetwjF9TaVu
+         LvaeoYRRcGGiUsqzdDAAG/krb5bYrImZrCGAkSO1srHiI8zTiodFvR/q53zcJH6RFIf4
+         vnu9DJkXmI7e66fj2VKUffzjrGTgz6+9LX3/QVyCmVuqq0ksykvhIKxmtEfagW+bCHFE
+         xJuxxFTtGsutHbUBobH2mF6i3htjqXqYntlf0GwZQ0Rrp/hr6D9W3IsRJmcgCcqLVIp/
+         AyjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1758883407; x=1759488207;
+        h=content-language:thread-index:mime-version:message-id:date:subject
+         :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=98RE806Rm4d4XZT5dXjHy2C65Jn24NK7fP58mSVkeWs=;
+        b=odzzLl73oE0/CCU/tcT/aUpMHrlfRjibx0QniW/SNQibQck5wszK8+DN4BB2UgK4wH
+         9vtpCVTXJw47kUaM+NNE4MTz7sqV9OvpdqsHiGxvPkwPU/IsI3yoMi0y3pXHOHIGpUiZ
+         7Rn2vSUQvepMwRuZB0+QUILjtvUZKtdYOZe+IyyG9NrrR/3Wd/JtvWHga1+vkXA+94z7
+         OLJ/ExTk5XZ65HbTfv389ht5FhCUof61RJuz42XMbiWJWQNU6f/c9ksqNWAKOId3wG5g
+         Wr6Z3ZZfb+qh1G1Db+KQeDHQAfrhkhZHljH0JBkh61kOJJeIirE8q+KhGQHLYRsgfJok
+         F1WA==
+X-Gm-Message-State: AOJu0Yx5ZBO5nsxSGp9A8rgoiEZzrovb6iAFfeCagB5MaGt5srj99Y0S
+	OUZZlapOhV1WISGzkHDo3s6qQwxyRuxd/E5XksKpHDA0hyJzHb4gBvo0mh0vOlr3hFGRku9R6yV
+	Kw+/EZzA=
+X-Gm-Gg: ASbGncvxhn7bZ6HK8Lf0K5VizMcpm/WyCC3N2+Aw4hoYt4AXk8MYMbBt/1UVE0aXUHd
+	+flxJmgSeb538ZKZbMpPlUy8xjNiSwm9Y17JsCbqJ/DjK0TkZKjDXfq4GfcyWwqcOP7xVMQLY91
+	qhmIk0Ae5iRXeOsKdKpgmC4U1AC2oTaXlNio2cUxDAaw2UmUNkA1laFHxBQVLY7O42KRwHdxWeh
+	WxGh8eyZPTvPG2Rff9LzEHc3RspeUWyaOKLn/nt01vQlHEDHZ36/OfQjvuArrlGJzysvX582KZq
+	z5EDYEcmN7Ii/LFsJVH92AxJmhKTAefhZ98hUdjkSDuzMC0MewSAGq91+aOQAPlWoOxiEzU8nlm
+	jiJHlqwCpFh3hsFPqfaxXK9CbWeJroUQ/DeR0vtcSJG3OR3VJ
+X-Google-Smtp-Source: AGHT+IFq4AJCfLU6LmC7niwqAzoMo6FqQaFPj4jc0fR5S648LgrZU22OH8gVTVsvg4UjIstZPmsUsA==
+X-Received: by 2002:a17:902:f785:b0:27d:c542:fe25 with SMTP id d9443c01a7336-27ed4a92191mr71272795ad.41.1758883406816;
+        Fri, 26 Sep 2025 03:43:26 -0700 (PDT)
+Received: from Raaz ([122.161.66.217])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-27ed68a0203sm49985225ad.100.2025.09.26.03.43.24
+        for <lorenz.leutgeb@falsum.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 26 Sep 2025 03:43:25 -0700 (PDT)
+From: "Levi" <levi@siliconsavvytech.com>
+To: <lorenz.leutgeb@falsum.org>
+Subject: App Proposal
+Date: Fri, 26 Sep 2025 15:57:53 +0530
+Message-ID: <d01601dc2ed2$457026e0$d05074a0$@com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_D017_01DC2F00.5F2862E0"
+X-Mailer: Microsoft Office Outlook 12.0
+Thread-Index: Adwux9w78GamDDOkQCunuZCLrpY5CA==
+Content-Language: en-gb
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Spam-Score: 3.64
+X-Spam-Score: 3.64
+X-Migadu-Queue-Id: B2EB468904
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: crPazZj2tvlT
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_D017_01DC2F00.5F2862E0
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Hi,
+
+Do you need a new app for Android or iPhone, or want to make your app
+better? Our team in India is here to help. We make apps just the way you
+need them.
+
+I'd love to talk about what you're looking for and show you what we can do.
+You can tell me your ideas, or if it's easier, share your WhatsApp number
+for a quick chat.
+
+Hope to hear from you soon!
+
+Best,
+Levi
+
+P.S.: If you'd prefer not to receive further emails from me, simply reply
+with "NO" in the subject line.
+
+ 
+
+
+------=_NextPart_000_D017_01DC2F00.5F2862E0
+Content-Type: text/html;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><META =
+HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Dus-ascii"><meta name=3DGenerator content=3D"Microsoft Word 12 =
+(filtered medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Verdana;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";}
+p
+	{mso-style-priority:99;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";}
+span.colour
+	{mso-style-name:colour;}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DEN-GB><div =
+class=3DWordSection1><p><span =
+style=3D'font-size:10.0pt;font-family:"Verdana","sans-serif"'>Hi,<br><br>=
+Do you need a new app for <b>Android or iPhone</b>, or want to make your =
+app better? Our team in India is here to help. We make apps just the way =
+you need them.<br><br>I'd love to talk about what you're looking for and =
+show you what we can do. You can tell me your ideas, or if it's easier, =
+share your <b>WhatsApp</b> number for a quick chat.<br><br>Hope to hear =
+from you soon!<br><br>Best,<br><b>Levi</b><o:p></o:p></span></p><p><span =
+class=3Dcolour><span =
+style=3D'font-size:10.0pt;font-family:"Verdana","sans-serif";color:#CD593=
+7'>P.S.: If you'd prefer not to receive further emails from me, simply =
+reply with &quot;NO&quot; in the subject line.</span></span><span =
+style=3D'font-size:10.0pt;font-family:"Verdana","sans-serif"'><o:p></o:p>=
+</span></p><p class=3DMsoNormal><span =
+style=3D'font-size:10.0pt;font-family:"Verdana","sans-serif"'>&nbsp;<o:p>=
+</o:p></span></p></div></body></html>
+------=_NextPart_000_D017_01DC2F00.5F2862E0--
+

@@ -1,0 +1,116 @@
+Return-Path: <91e2a345.BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO@a3001041.bnc3.mailjet.com>
+Received: from mp2.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id mOYGFpa3tGdrXwAAe85BDQ:P1
+	(envelope-from <91e2a345.BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO@a3001041.bnc3.mailjet.com>); Tue, 18 Feb 2025 17:38:46 +0100
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id mOYGFpa3tGdrXwAAe85BDQ
+	(envelope-from <91e2a345.BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO@a3001041.bnc3.mailjet.com>); Tue, 18 Feb 2025 17:38:46 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=boostai.at header.s=mailjet header.b=ost+bV3T;
+	spf=pass (aspmx1.migadu.com: domain of 91e2a345.BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO@a3001041.bnc3.mailjet.com designates 185.189.236.36 as permitted sender) smtp.mailfrom=91e2a345.BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO@a3001041.bnc3.mailjet.com;
+	dmarc=pass (policy=none) header.from=boostai.at
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1739896726;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=XnVTWYtpRzTKhZ2nayrEpmV/kevg4lRutPQWY58BgUA=;
+	b=qMGVtUQ2yk1pwf6paqYpoPbvc+DXYc+7hlFduNK/vFBODYiN4BlyWPTWlHoomLIQzAFTgs
+	4RbSnbKdxnvZmxJuxcQoSiH8NBtxrcYermqLPkmVtlujHphAJU84Z9G04gFdQfKAcct+V+
+	hxXIFCf/RyuCaiibxpeMiCq00zyZSshr147IEjtc6HuC0UUPeA7bjL8UJxOeGrAqepeJdR
+	unGV/8Fmw2Vdp/0KSrS/8WtZUFd3JOs1VgG65KeCcNvLUxbFfzyJONbhtRBOLK3isvfZev
+	jBgbH3TowcdC8HZYoDyB8huTCg7czVqR7xIteFqHJXL5Yk1yaO2jn+iW23CPGw==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=boostai.at header.s=mailjet header.b=ost+bV3T;
+	spf=pass (aspmx1.migadu.com: domain of 91e2a345.BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO@a3001041.bnc3.mailjet.com designates 185.189.236.36 as permitted sender) smtp.mailfrom=91e2a345.BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO@a3001041.bnc3.mailjet.com;
+	dmarc=pass (policy=none) header.from=boostai.at
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1739896726; a=rsa-sha256;
+	cv=none;
+	b=kz22Rmg7GHMldv2y+medreImp14SiIz6R7iFE4qZRz1uRs9p/blfoxD//U1sM3Kv+yMTnf
+	T4YuBpsHvk46VcQBTuzVWEnPbrr7eITUABNvMvh0MoXIHX+fneRxWgBaG3Jv1N9kD9lX0I
+	X64JPxAVIjg/4PPD2G2+jEEpjr7RVTp06773tgT69fzkkpvhde7OdmdwYFhWIxQhlvCs2p
+	oa8RmzgoQwPy44bqtWiPlaa44U6LpkbuCbQbJ6tzRjOnZ9Ergo1gizgDGT6p6hRR9w5uH7
+	TXN4d4jRf9Srle5QNQ2txf1km48qI8Gbof9UkHsGvZ0B3XNJlhJUkB76ieFX5g==
+Received: from o36.p25.mailjet.com (o36.p25.mailjet.com [185.189.236.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 1639181D4C
+	for <kontakt@htlwienwest-alumni.at>; Tue, 18 Feb 2025 17:38:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; q=dns/txt;
+  d=boostai.at; i=s_elena@boostai.at; s=mailjet; x=1739903918;
+  h=message-id:from:from:to:to:subject:subject:date:date:list-unsubscribe:list-unsubscribe-post:
+  feedback-id:x-csa-complaints:x-mj-mid:x-report-abuse-to:mime-version:
+  content-type:content-transfer-encoding;
+  bh=Vq4doGSI5N11vRWuI0JncrY43+BpjuSklmpdjJ1SqgM=;
+  b=ost+bV3TIXHkyI7eTz55a37BcZhszEapqDdEYXmaIUbtaC6P94O05M68H
+ +RYCG2VoW7ZOVvRiJnFXyUD1mXN9Z1FvhD0gbo3NQ64wQVBK5Ug4nmxTM6eE
+ 4WK/XlN4CPAf8mOF93rVqacozadNwsolPnSnh6kM2nZKm88GXf9aNeXGSMcM
+ erQFK6FbnXDXjtj88eVx8WWAdn9XrHQQ6eNJ/Bqzd5y2FPCfFyCSMPiIipgc
+ 7TMaQVPv9ehPmAKPsyJrnCBG+Tt4ofNtg8PrMNnKLOcNH++gYdSYsedGOC3o
+ cQK+u/5gT5Asc0BlPMFVNt3TvIrpy9oPmPRKKLzI8z3ZQ==
+Message-Id: <91e2a345.BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO@mailjet.com>
+From: Elena Schmidt <s_elena@boostai.at>
+To: kontakt@htlwienwest-alumni.at
+Subject: Guten Tag
+Date: Tue, 18 Feb 2025 16:38:38 +0000
+List-Unsubscribe:
+	<mailto:unsub-91e2a345.sj1zj.vps6hz4rxl1l@bnc3.mailjet.com>,
+	<https://sj1zj.mjt.lu/unsub2?m=BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO6_0Npxn7Rx-5E6mEEleTtwAqH5I&b=91e2a345&e=91d980ba&x=fH0m31Swam4yx4xVnaCxMz1YgkaThcV-Uzx-54edtzM>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-Id: 42.3001041.2760594:MJ
+X-CSA-Complaints: csa-complaints@eco.de
+X-MJ-Mid:
+	BAAABquHOdkAAAAAAAAAA9fvugwAAYKJYxkAAAAAAC3K0QBntLeO6_0Npxn7Rx-5E6mEEleTtwAqH5I
+X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
+	abuse@mailjet.com with a copy of the message
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Migadu-Country: FR
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx12.migadu.com
+X-Migadu-Spam-Score: -3.46
+X-Spam-Score: -3.46
+X-Migadu-Queue-Id: 1639181D4C
+X-TUID: IEGrGhSQ9O/k
+
+<!DOCTYPE html>
+<html lang=3D"de">
+<head>
+    <meta charset=3D"UTF-8">
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0">
+</head>
+<body>
+<div class=3D"XCL4qfdTIc">
+    <p class=3D"lGa3QlxfBR">Mein Name ist Elena und ich bin Teil des Teams =
+von boostai.at.</p>
+    <p class=3D"mxJpEVrI7l">Ich habe Ihre Website angesehen und wir haben e=
+ine L=C3=B6sung, um bis zu 43.000 relevante Kontakte f=C3=BCr Ihr Unternehm=
+en in =C3=96sterreich zu erreichen.</p>
+    <p class=3D"yP7F86FN1X">Wir bieten lokale L=C3=B6sungen, um Ihr Unterne=
+hmen effektiv zu f=C3=B6rdern, mit der M=C3=B6glichkeit, Ihre Sichtbarkeit =
+sowohl lokal als auch international zu steigern.</p>
+    <p class=3D"cRDzlKvGcO">Wir geh=C3=B6ren zu den Besten in unserem Berei=
+ch, mit einem KI-System, das Millionen von Websites analysiert, potenzielle=
+ Kunden automatisch anspricht und Ihr Unternehmen mit unvergleichlicher Pr=
+=C3=A4zision bewirbt.</p>
+    <p class=3D"Dh3NVneEvg">F=C3=BCr Fragen oder Anliegen steht Ihnen unser=
+ 24/7 Live-Chat-Support auf www.boostai.at zur Verf=C3=BCgung.</p>
+    <p class=3D"8pIdTr7GBw">Ich w=C3=BCnsche Ihnen einen angenehmen Tag.</p=
+>
+    <p class=3D"GUNmAZWtjx">Mit freundlichen Gr=C3=BC=C3=9Fen,</p>
+    <p class=3D"classmail9">Elena Schmidt</p>
+    <p class=3D"XCL4qfdTIc0">www.boostai.at</p>
+</div>
+</body>
+</html>=

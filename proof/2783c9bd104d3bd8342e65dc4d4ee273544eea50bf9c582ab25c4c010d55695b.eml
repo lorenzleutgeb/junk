@@ -1,0 +1,204 @@
+Return-Path: <laurie@prospectsworld.com>
+Received: from mp0.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id YMGoNfh0r2ehDgAAqHPOHw:P1
+	(envelope-from <laurie@prospectsworld.com>); Fri, 14 Feb 2025 17:53:12 +0100
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id YMGoNfh0r2ehDgAAqHPOHw
+	(envelope-from <laurie@prospectsworld.com>); Fri, 14 Feb 2025 17:53:12 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=prospectsworld-com.20230601.gappssmtp.com header.s=20230601 header.b=iVPn+jwY;
+	spf=none (aspmx1.migadu.com: domain of laurie@prospectsworld.com has no SPF policy when checking 2607:f8b0:4864:20::a33) smtp.mailfrom=laurie@prospectsworld.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1739551992;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=VZfuW/PLvC78Rj1JBHxiD0zwq0+cyosdd7U3dUluwTA=;
+	b=M3LMy7ZEHzdwg1XW0TZowwGynrp8mpHNLoItYGbKm7t1zrA2DBwlRtKWo3Dd5vkmx1cb5Q
+	p6ejQSlL3KYaykFjDYCSykCuzXeMTRP97Fm3E85ay2AeoUwU3P1eC7c6i2OibxwBeH9r+0
+	jo7Fs/HpKFa40a6IHBbMkRJ7c/cL3sveL1DETEBCDKu8VJSw8Uj0QKspFeAG/tQCK7GSmu
+	acOs2RNY1IK0BMFRR/DL3WD3FZLfI5GCVWFwgNfjMDBOdyBZbBxZzX28i/6Iku1UJ1AEW2
+	lOCCXTtICpa/iTp3A8Borhf8RrASB71S3qvT4YeILJqUiWRSVjBHqXhbJFdglA==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=prospectsworld-com.20230601.gappssmtp.com header.s=20230601 header.b=iVPn+jwY;
+	spf=none (aspmx1.migadu.com: domain of laurie@prospectsworld.com has no SPF policy when checking 2607:f8b0:4864:20::a33) smtp.mailfrom=laurie@prospectsworld.com;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1739551992; a=rsa-sha256;
+	cv=none;
+	b=v6/9vonbwjBASq6uqHO7s6EjocG/+a92qwIrhRBkFQayUzNAo4aIc4cZ/iI2qtJMJC8mX+
+	MvN+ncsWDfD4+LrWKX24YAuFlzG3e9hOYt48WEq8yWZNJ+fP+YRfHY0PKpzd4Wuc/Wo7WC
+	z9Q+S6Wf+KEvPGpt/YrMcFPaLoSN+3RAdTrYfFufT9BmCfj5ebluamDmB3ikAtfTLlJrvv
+	TGn+kR2q5qWKuf8pX+39flT/A1QtKjYZItSz8u3nZXu/6U60qc+R9DVX8ZOFlAFasBDK9Y
+	6su9X8eebWjYLcn3g5VcDXa5ZAAFcx9KUnF2H8IK54zb7fKIi+h1UijZ/SFCQg==
+Received: from mail-vk1-xa33.google.com (mail-vk1-xa33.google.com [IPv6:2607:f8b0:4864:20::a33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id EDB0E1B844
+	for <kontakt@htlwienwest-alumni.at>; Fri, 14 Feb 2025 17:53:11 +0100 (CET)
+Received: by mail-vk1-xa33.google.com with SMTP id 71dfb90a1353d-51eb1a714bfso1439824e0c.3
+        for <kontakt@htlwienwest-alumni.at>; Fri, 14 Feb 2025 08:53:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=prospectsworld-com.20230601.gappssmtp.com; s=20230601; t=1739551984; x=1740156784; darn=htlwienwest-alumni.at;
+        h=to:subject:message-id:date:disposition-notification-to:thread-index
+         :mime-version:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=VZfuW/PLvC78Rj1JBHxiD0zwq0+cyosdd7U3dUluwTA=;
+        b=iVPn+jwYvfEemazK1o1lV2aHmxi1cejwkWxRM6X7Z1bYDLZiesNmrj4dFfpRDfrFyJ
+         YYylLOgbWbTUr97yev3/bEkW1+M1tzDvNntrA1/+aCao36ZmaUPtxh/k3Y6vqnyHc6bP
+         BpoZ0+WBu1/OO8HatGvtDxeUQeIzH8kjJmUfQqBGEUUur35b2gM40bz9ghFTjTN6sCoy
+         RClskX66d8W9vo5KdHXXBL3YisczOQyAvbsq44CnwMiB2mrAUat6fz+ZLTPstlEJ8g0C
+         QkUNMUANVwel9+w8MpAISGy59Gn2F6dicQVQOBCUCft+cCIDLc+Vs+OcBmlxgQ6ReQi/
+         MfSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1739551984; x=1740156784;
+        h=to:subject:message-id:date:disposition-notification-to:thread-index
+         :mime-version:from:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=VZfuW/PLvC78Rj1JBHxiD0zwq0+cyosdd7U3dUluwTA=;
+        b=W6wPfeuHtWRkMpzeRtU1FEq4dXsJp/TDpjABJ4HQKfE6IU0FTm7xsLSrQso2Y0dkGf
+         EIaHdjUpDQeYKM+vwtKwZhCLp/fq93cndPWON9l5sobPs5HWBkOQtIVyVkBR/WR9pt9s
+         /4rC3qRjJAkruiBaR4g8RHb+BqgAZ70e1gidnMWL7E24vdF+qWuM+6rZH+1SH2GkFdqW
+         dXhOlI+A61m0XciU4rS/6HVjlym/8ZduFDdAdXpV9/ATPHIuVEbmazXlCSaXw//klZvW
+         xp+GEF+Mzs0zfvDrx5tU3xrjRaYLKrUFeKdbb716BhbCIBD3jpmgVw9LQMMqn1o616vR
+         cKpQ==
+X-Gm-Message-State: AOJu0YxQ83kT9qHBrbGvi8fnsEq+HL4A5c5t6nVCDN2JB8miu8/81aWL
+	e0K7RQiareI7KF/5vltGdXRoYme6AAs8f5eRHL2tV6+xOjCx0yoJTUa98XPsQLVrjTPb2GooU5+
+	i+hE3OqHemDmsmyTznrv/aLRFkQ94+BmxOlBLcihQURxN7lh+
+X-Gm-Gg: ASbGncv9TXvIAO6cul9U7DjnSDEO4cqYvemM+6natJnLcVkNq9C2oH70hGXkFumFwLi
+	9y3hFytR21xnsBoKWTOQIM7Y1MsM0q7+AUYIj2cxva7gt3laczK6ENofQgD5iCrQg9R7cvNLvww
+	==
+X-Google-Smtp-Source: AGHT+IF1pKeJqwfDVweqcEUn2PJ4TrGTsT9DYz0efUcq6kcx/7eBo/beRy+lktMVfcLe2ph9/yaiGp60KE1GTouhBJU=
+X-Received: by 2002:a05:6122:82aa:b0:520:64ea:c474 with SMTP id
+ 71dfb90a1353d-52067bcdf2amr10556069e0c.5.1739551984488; Fri, 14 Feb 2025
+ 08:53:04 -0800 (PST)
+From: Laurie Nagley <laurie@prospectsworld.com>
+MIME-Version: 1.0
+X-Mailer: Microsoft Outlook 15.0
+Thread-Index: Adt+/2s+HIRAd+GaRB61/udlOZ3VcQ==
+Disposition-Notification-To: "Laurie Nagley" <laurie@prospectsworld.com>
+Date: Fri, 14 Feb 2025 10:51:57 -0600
+X-Gm-Features: AWEUYZlXvx49cfDfmklBq5Mklwwhmm5asNVR8OGQnvkSoRc73hLWiZDOfRC5GMw
+Message-ID: <82e70cf454289098213de2207c3629e3@mail.gmail.com>
+Subject: Real Estate Developers and Construction Firms Contacts
+To: kontakt@htlwienwest-alumni.at
+Content-Type: multipart/alternative; boundary="0000000000001aa89b062e1d028a"
+X-Migadu-Country: US
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Scanner: mx12.migadu.com
+X-Migadu-Spam-Score: 1.01
+X-Spam-Score: 1.01
+X-Migadu-Queue-Id: EDB0E1B844
+X-TUID: Jsie3rDFrcHA
+
+--0000000000001aa89b062e1d028a
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+
+
+I was wondering if you would be interested in acquiring verified *Real
+Estate Developers and Construction Firms Contacts*
+
+
+
+Kindly let me know your *target geography* so we can discuss further
+details about available counts and pricing.
+
+
+
+Awaiting your response
+
+
+
+Regards,
+
+Laurie Nagley
+
+Demand Generation Manager
+
+
+
+To opt out, reply with =E2=80=9Cremove me=E2=80=9D in the subject line.
+
+--0000000000001aa89b062e1d028a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3Dus-ascii"><meta name=3D"Generator" content=3D"Microsoft Word 15 (filtere=
+d medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:8.0pt;
+	margin-left:0cm;
+	line-height:107%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri","sans-serif";}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:8.0pt;
+	line-height:107%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style></head><body lang=3D"EN-US"><div class=3D"WordSection1"><p class=
+=3D"MsoNormal" style=3D"margin-bottom:0cm;margin-bottom:.0001pt;line-height=
+:11.55pt"><span style=3D"font-size:10.5pt;color:#2f5496;background:white">H=
+ello,</span></p><p class=3D"MsoNormal" style=3D"margin-bottom:0cm;margin-bo=
+ttom:.0001pt;line-height:11.55pt"><span style=3D"color:#222222;background:w=
+hite">=C2=A0</span></p><p class=3D"MsoNormal" style=3D"margin-bottom:0cm;ma=
+rgin-bottom:.0001pt;line-height:11.55pt"><span style=3D"font-size:10.5pt;co=
+lor:#2f5496;background:white">I was wondering if you would be interested in=
+ acquiring verified=C2=A0</span><b><span lang=3D"EN-IN" style=3D"font-size:=
+10.5pt;color:#2f5496;background:white">Real Estate Developers and Construct=
+ion Firms Contacts</span></b></p><p class=3D"MsoNormal" style=3D"margin-bot=
+tom:0cm;margin-bottom:.0001pt;line-height:11.55pt"><span style=3D"color:#22=
+2222;background:white">=C2=A0</span></p><p class=3D"MsoNormal" style=3D"mar=
+gin-bottom:0cm;margin-bottom:.0001pt;line-height:11.55pt"><span style=3D"fo=
+nt-size:10.5pt;color:#2f5496;background:white">Kindly let me know your <b>t=
+arget geography</b> so we can discuss further details about available count=
+s and pricing.</span></p><p class=3D"MsoNormal" style=3D"margin-bottom:0cm;=
+margin-bottom:.0001pt;line-height:11.55pt"><span style=3D"color:#222222;bac=
+kground:white">=C2=A0</span></p><p class=3D"MsoNormal" style=3D"margin-bott=
+om:0cm;margin-bottom:.0001pt;line-height:11.55pt"><span style=3D"font-size:=
+10.5pt;color:#2f5496;background:white">Awaiting your response</span></p><p =
+class=3D"MsoNormal" style=3D"margin-bottom:0cm;margin-bottom:.0001pt;line-h=
+eight:11.55pt"><span style=3D"color:#222222;background:white">=C2=A0</span>=
+</p><p class=3D"MsoNormal" style=3D"margin-bottom:0cm;margin-bottom:.0001pt=
+;line-height:11.55pt"><span style=3D"font-size:10.5pt;color:#2f5496;backgro=
+und:white">Regards,</span></p><p class=3D"MsoNormal" style=3D"margin-bottom=
+:0cm;margin-bottom:.0001pt;line-height:normal"><span style=3D"font-size:10.=
+5pt;color:#2f5496;background:white">Laurie Nagley</span></p><p class=3D"Mso=
+Normal" style=3D"margin-bottom:0cm;margin-bottom:.0001pt;line-height:normal=
+"><span style=3D"font-size:10.5pt;color:#2f5496;background:white">Demand Ge=
+neration Manager</span></p><p class=3D"MsoNormal" style=3D"margin-bottom:0c=
+m;margin-bottom:.0001pt;line-height:11.55pt"><span style=3D"font-size:9.0pt=
+;color:#2f5496;background:white">=C2=A0</span></p><p class=3D"MsoNormal" st=
+yle=3D"margin-bottom:0cm;margin-bottom:.0001pt;line-height:11.55pt"><span s=
+tyle=3D"font-size:9.0pt;color:#222222;background:white">To opt out, reply w=
+ith =E2=80=9Cremove me=E2=80=9D in the subject line.</span></p></div></body=
+></html>
+
+--0000000000001aa89b062e1d028a--

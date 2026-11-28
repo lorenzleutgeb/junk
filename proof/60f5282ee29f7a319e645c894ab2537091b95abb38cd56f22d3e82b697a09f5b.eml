@@ -1,0 +1,423 @@
+Return-Path: <types-announce-bounces@LISTS.seas.upenn.edu>
+Delivered-To: lorenz
+Received: from maniac.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id ULTlOM1CCGivnQgAPvvapA:P1
+	(envelope-from <types-announce-bounces@LISTS.seas.upenn.edu>)
+	for <lorenz>; Wed, 23 Apr 2025 03:30:54 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac.mpi-klsb.mpg.de with LMTPS
+	id ULTlOM1CCGivnQgAPvvapA
+	(envelope-from <types-announce-bounces@LISTS.seas.upenn.edu>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Wed, 23 Apr 2025 03:30:54 +0200
+Received: from mx0b-00390e01.pphosted.com ([148.163.137.158]:43788)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <types-announce-bounces@LISTS.seas.upenn.edu>) 
+	with esmtps (TLS1.2:ECDHE_SECP256R1__RSA_SHA512__AES_256_GCM:256)
+	(Exim 4.98.2) id 1u7Ows-0000000EXXS-2ynU;
+	Wed, 23 Apr 2025 03:30:53 +0200
+Received: from pps.filterd (m0172793.ppops.net [127.0.0.1])
+	by mx0b-00390e01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 53MKaH20016016;
+	Tue, 22 Apr 2025 20:34:09 -0400
+Received: from ocelot.seas.upenn.edu (ocelot.seas.upenn.edu [158.130.96.46])
+	by mx0b-00390e01.pphosted.com (PPS) with ESMTPS id 466j9vjs3e-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 22 Apr 2025 20:34:08 -0400
+Received: from rhizome.seas.upenn.edu (rhizome.seas.upenn.edu [158.130.69.24])
+	by ocelot.seas.upenn.edu (Postfix) with ESMTPS id 03FDE608B2;
+	Tue, 22 Apr 2025 20:34:06 -0400 (EDT)
+Received: from rhizome.seas.upenn.edu (localhost.upenn.edu [127.0.0.1])
+	by rhizome.seas.upenn.edu (Postfix) with ESMTP id A658CE018C;
+	Tue, 22 Apr 2025 20:34:05 -0400 (EDT)
+X-Notes-Item: [BBBBBBBB]   FORGED_SENDER_MAILLIST  FROM_HAS_DN  FROM_NEQ_ENVFROM  TO_DN_NONE  HAS_LIST_UNSUB  RCVD_COUNT_TWELVE  PREVIOUSLY_DELIVERED  MIME_GOOD  MAILLIST  NEURAL_HAM  REDIRECTOR_URL  R_SPF_ALLOW  ASN  MISSING_XM_UA  REDIRECTOR_FALSE  RCVD_IN_DNSWL_LOW  BAD_REP_POLICIES  DKIM_TRACE  RBL_SENDERSCORE_REPUT_5  R_DKIM_REJECT  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  RCVD_TLS_LAST  DMARC_POLICY_SOFTFAIL  RCVD_IN_DNSWL_MED  GREYLIST  RCPT_COUNT_ONE  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [HH] RCVD_IN_DNSWL_LOW DKIM_SIGNED DKIM_INVALID BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS HTTPS_HTTP_MISMATCH HTML_MESSAGE MAILING_LIST_MULTI ;
+    name=$DNSBLSite
+X-Original-To: types-announce@lists.seas.upenn.edu
+Delivered-To: types-announce@lists.seas.upenn.edu
+Received: from mx0a-00390e01.pphosted.com (mx0a-00390e01.pphosted.com
+ [148.163.133.158])
+ by rhizome.seas.upenn.edu (Postfix) with ESMTPS id A9E58E007B
+ for <types-announce@lists.seas.upenn.edu>;
+ Tue, 22 Apr 2025 10:02:28 -0400 (EDT)
+Received: from pps.filterd (m0172792.ppops.net [127.0.0.1])
+ by mx0a-00390e01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 53M1jLok019363
+ for <types-announce@lists.seas.upenn.edu>; Tue, 22 Apr 2025 10:02:27 -0400
+Received: from mail0004.nap.gsic.titech.ac.jp (mail0004.nap.gsic.titech.ac.jp
+ [131.112.13.39])
+ by mx0a-00390e01.pphosted.com (PPS) with ESMTPS id 464s7bed4f-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+ for <types-announce@lists.seas.upenn.edu>; Tue, 22 Apr 2025 10:02:23 -0400
+Received: from 172.22.36.122
+ by mail0004.nap.gsic.titech.ac.jp with Mail2000 ESMTP Server
+ V8.00(3610:0:AUTH_RELAY)
+ (envelope-from <cong@c.titech.ac.jp>); Tue, 22 Apr 2025 23:02:00 +0900 (JST)
+Received: from mail0003.nap.gsic.titech.ac.jp (mail0003.nap.gsic.titech.ac.jp
+ [131.112.13.38])
+ by drweb005.nap.gsic.titech.ac.jp (Postfix) with SMTP id 1BF70801E3F37
+ for <types-announce@lists.seas.upenn.edu>;
+ Tue, 22 Apr 2025 23:02:00 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=titech.ac.jp;
+ s=titech2024; t=1745330520;
+ bh=Nlq1YiaMAJr3fXqZv/RTyz1n1V4fLXULC9HvLHqUMb4=;
+ h=From:Date:Message-ID:To:Content-Type;
+ b=F1rkzSJaHhKuFKsrK5gI1ipYZ0N0jS98Juw7CEIBLb5G1R3Ttw7pd5Vyx3Giy6fda
+ hbekCCkeUR2lrT0bLt5GJQa81LmK16zt4ezxvZcPq/DjAI5IeNlW2ewKrxeQw714Hu
+ odczAL4slWh7xY0LBEOVZHc9PPQ0mGZg9UxNCjOHhifuWEAzsYFWI+mopmFDs9NGIM
+ VO482YDFG9RNn2/N4P7bQIyQB6gXrKD6wcFg96Cl+f9X/6SrEXiUpW/W0lzJMbsK2W
+ 4xhwRquZ1GZ78uq/J3UcE5zn4378aYyTOnqpFy34mDnUl5gcryVclOInp3T3SJDj0D
+ JDturipNjkBtw==
+Received: from 209.85.219.174
+ by mail0003.nap.gsic.titech.ac.jp with Mail2000 ESMTPA Server
+ V8.00(3757:0:AUTH_LOGIN)
+ (envelope-from <cong@c.titech.ac.jp>); Tue, 22 Apr 2025 23:01:59 +0900 (JST)
+Received: by mail-yb1-f174.google.com with SMTP id
+ 3f1490d57ef6-e53a91756e5so4150231276.1
+ for <types-announce@lists.seas.upenn.edu>;
+ Tue, 22 Apr 2025 07:01:59 -0700 (PDT)
+X-Gm-Message-State: AOJu0YwfrbAM9QFutyQ2ftwCI+Y8PInayws3i1kHz9OoIw0SzVvzJ3Pl
+ uOui5V+9M2zBi0I8WTkJ4j0nZSWCOjr8xzdTDoWYtjGdH98XBzunvLCxHR+MsnT38NMf0SdeKWa
+ Z3WDBoh1bJw3pgNDWKX0tTOW0lw4=
+X-Google-Smtp-Source: AGHT+IFXrOymflp8YF72XRVpujCAyAN9VLCGipDHgNlFo/6KbSDWI3ECUHNOTZ5lMGmWLXw6eVDrIqMrERnPjKJhXu8=
+X-Received: by 2002:a05:6902:200a:b0:e72:85a8:cd1c with SMTP id
+ 3f1490d57ef6-e7297ea361amr22100243276.33.1745330517802; Tue, 22 Apr 2025
+ 07:01:57 -0700 (PDT)
+From: Youyou Cong <cong@c.titech.ac.jp>
+Date: Tue, 22 Apr 2025 23:00:00 +0900
+X-Gmail-Original-Message-ID: <CAD=QVpzZZBoSNgV=C13KnzqRKh8cL6F6cM0tQXt1bEsvjfgj9Q@mail.gmail.com>
+X-Gm-Features: ATxdqUFZp3MfrUmZ1jNxqqLpH-Ub2y0So1OTVCOEuapb3m7JnRtjIbeGsc-uROo
+Message-ID: <CAD=QVpzZZBoSNgV=C13KnzqRKh8cL6F6cM0tQXt1bEsvjfgj9Q@mail.gmail.com>
+To: types-announce@lists.seas.upenn.edu
+MIME-Version: 1.0
+X-Language-Detected: English
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1095,Hydra:6.0.680,FMLib:17.12.68.34
+ definitions=2025-04-22_07,2025-04-22_01,2024-11-22_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 mlxscore=0
+ adultscore=0 clxscore=163 lowpriorityscore=0 suspectscore=0
+ mlxlogscore=999 bulkscore=0 phishscore=0 malwarescore=0 spamscore=0
+ priorityscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2502280000 definitions=main-2504220105 domainage_hfrom=367
+X-Mailman-Approved-At: Tue, 22 Apr 2025 20:34:03 -0400
+Subject: [TYPES/announce] Scheme 2025 - Call for Papers
+X-BeenThere: types-announce@LISTS.SEAS.UPENN.EDU
+X-Mailman-Version: 2.1.30
+Precedence: list
+List-Id: Announcements of interest to the TYPES community
+ <types-announce.LISTS.SEAS.UPENN.EDU>
+List-Unsubscribe: <https://LISTS.SEAS.UPENN.EDU/mailman/options/types-announce>, 
+ <mailto:types-announce-request@LISTS.SEAS.UPENN.EDU?subject=unsubscribe>
+List-Archive: <http://LISTS.SEAS.UPENN.EDU/pipermail/types-announce/>
+List-Post: <mailto:types-announce@LISTS.SEAS.UPENN.EDU>
+List-Help: <mailto:types-announce-request@LISTS.SEAS.UPENN.EDU?subject=help>
+List-Subscribe: <https://LISTS.SEAS.UPENN.EDU/mailman/listinfo/types-announce>, 
+ <mailto:types-announce-request@LISTS.SEAS.UPENN.EDU?subject=subscribe>
+Content-Type: multipart/mixed; boundary="===============8310690147240163676=="
+Errors-To: types-announce-bounces@LISTS.SEAS.UPENN.EDU
+Sender: "Types-announce" <types-announce-bounces@LISTS.SEAS.UPENN.EDU>
+X-Proofpoint-ORIG-GUID: nhR_4MMLyTo8s2m022dWQvfU4CNO-KSR
+X-Proofpoint-GUID: nhR_4MMLyTo8s2m022dWQvfU4CNO-KSR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwNDIzMDAwMSBTYWx0ZWRfX+PECa7pP+fJg 6Yk7KoD1iCwapJPgPU/uOk8rnkoXiH6Rwy+vDvfLNs6aP2YuOLxOIZ2O/tGPUp7VX8+qazW2Jdc rVyi0Tgpi2F+Mk5MFM8ZobUJv5oIVe2O8KkWJ0AgjQuWzAIJXThYks3tYY8ZD5oybWbE0fu8i/E
+ pdbMv0jqgD/SwcL0YMmjk0OfQ/htER+WIgnk5SDI7MCoZctCTsND8+qswCH/iWB26vpgEw3KNux ODa6p4eYaClSMLBpM8Zfkc5FeXDowin/QZ7oYb67M4KfnbLZTXe+Hq8HlnexBWKfFoQLpoYt8gE qdAuUveK651ZAZ5UHLAeXhoUDFmb7dfNiFwoKeRgZYTU+9N/6vC6hFGoeU5illRnjObylfhiL9I C3SIdVHI
+X-Language-Detected: English
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1095,Hydra:6.0.680,FMLib:17.12.68.34
+ definitions=2025-04-22_11,2025-04-22_01,2024-11-22_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0 impostorscore=0 mlxscore=0
+ bulkscore=0 mlxlogscore=999 adultscore=0 clxscore=1011 lowpriorityscore=0
+ suspectscore=0 phishscore=0 priorityscore=1501 spamscore=0 malwarescore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2504070000
+ definitions=main-2504230001
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 8.1 (++++++++)
+X-RSPAMD-Report: Action: add header
+ Symbol: FORGED_SENDER_MAILLIST(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: RCVD_COUNT_TWELVE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MAILLIST(-0.20)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: REDIRECTOR_URL(0.00)
+ Symbol: R_SPF_ALLOW(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: REDIRECTOR_FALSE(0.00)
+ Symbol: RCVD_IN_DNSWL_LOW(-0.20)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: RBL_SENDERSCORE_REPUT_5(1.50)
+ Symbol: R_DKIM_REJECT(1.00)
+ Symbol: SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE(1.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: DMARC_POLICY_SOFTFAIL(0.10)
+ Symbol: RCVD_IN_DNSWL_MED(-0.20)
+ Symbol: GREYLIST(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: BAYES_SPAM(5.10)
+ Message-ID: CAD=QVpzZZBoSNgV=C13KnzqRKh8cL6F6cM0tQXt1bEsvjfgj9Q@mail.gmail.com
+X-RSPAMD-Bar: ++++++++
+X-RSPAMD-Status: Yes
+X-Spam-MPI-Report: Content analysis details:
+ * -0.7 RCVD_IN_DNSWL_LOW RBL: Sender listed at https://www.dnswl.org/, low
+ *      trust
+ *      [148.163.137.158 listed in list.dnswl.org]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ *  0.1 DKIM_INVALID DKIM or DK signature exists, but is not valid
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.1 HTTPS_HTTP_MISMATCH BODY: No description available.
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -1.0 MAILING_LIST_MULTI Multiple indicators imply a widely-seen list
+ *      manager
+ -------------------------------------------------------------------------------
+ * -2.3 Total Score
+X-Spam-MPI-Level: [BBBBBBBB]   FORGED_SENDER_MAILLIST  FROM_HAS_DN  FROM_NEQ_ENVFROM  TO_DN_NONE  HAS_LIST_UNSUB  RCVD_COUNT_TWELVE  PREVIOUSLY_DELIVERED  MIME_GOOD  MAILLIST  NEURAL_HAM  REDIRECTOR_URL  R_SPF_ALLOW  ASN  MISSING_XM_UA  REDIRECTOR_FALSE  RCVD_IN_DNSWL_LOW  BAD_REP_POLICIES  DKIM_TRACE  RBL_SENDERSCORE_REPUT_5  R_DKIM_REJECT  SUSPICIOUS_URL_IN_SUSPICIOUS_MESSAGE  RCVD_TLS_LAST  DMARC_POLICY_SOFTFAIL  RCVD_IN_DNSWL_MED  GREYLIST  RCPT_COUNT_ONE  MIME_TRACE  ARC_NA  RCVD_IN_DNSWL_NONE  BAYES_SPAM  
+    [HH] RCVD_IN_DNSWL_LOW DKIM_SIGNED DKIM_INVALID BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS HTTPS_HTTP_MISMATCH HTML_MESSAGE MAILING_LIST_MULTI 
+X-MPI-Decontamination: 910AE0098BF1DAB2950F5C08753D7CEB7D63707F
+X-TUID: 3uOyyIbAU43c
+
+--===============8310690147240163676==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+[ The Types Forum (announcements only),
+     http://lists.seas.upenn.edu/mailman/listinfo/types-announce ]
+
+
+--===============8310690147240163676==
+Content-Type: multipart/alternative; boundary="000000000000878ea706335e6d8b"
+
+--000000000000878ea706335e6d8b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------------------------------------------------------------------------=
+-----
+ CALL FOR PAPERS
+
+ The 2025 Workshop on Scheme and Functional Programming
+ Co-located with ICFP/SPLASH 2025 (Singapore)
+
+https://urldefense.com/v3/__https://conf.researchr.org/home/icfp-splash-202=
+5/scheme-2025__;!!IBzWLUs!VxyiJMm7TV4UgRg421X9S61ytu2vQiTgAR8nWMM57g-oH_fB4=
+CYCCPNLe1FGfpOVNIFaY4GLmFzcEpL29rXre5ZDMuj-ykWm$=20
+
+---------------------------------------------------------------------------=
+-----
+
+The 2025 Scheme and Functional Programming Workshop is calling
+for submissions.
+
+We invite high-quality papers and talk proposals about novel research
+results, lessons learned from practical experience in an industrial or
+educational setting, and even new insights on old ideas.  We welcome
+and encourage submissions that apply to any dynamic functional
+language, especially those that can be considered a Scheme: from
+strict subsets of RnRS to other "Scheme" implementations, to Racket,
+to Lisp dialects including Clojure, Emacs Lisp, Common Lisp, to
+functional languages with continuations and/or macros (or extended to
+have them) such as Dylan, ECMAScript, Hop, Lua, Scala, Rust, etc.  The
+elegance of the paper and the relevance of its topic to the interests
+of Schemers will matter more than the surface syntax of the examples
+used.
+
+* Topics
+
+Topics of interest include (but are not limited to):
+
+- Interaction: program-development environments, debugging, testing,
+  refactoring
+- Implementation: interpreters, compilers, tools, garbage collectors,
+  benchmarks
+- Extension: macros, hygiene, domain-specific languages, reflection,
+  and how such extension affects interaction
+- Expression: control, modularity, ad hoc and parametric polymorphism,
+  types, aspects, ownership models, concurrency, distribution,
+  parallelism, non-determinism, probabilism, and other programming
+  paradigms
+- Integration: build tools, deployment, interoperation with other
+  languages and systems
+- Formal semantics: theory, analyses and transformations, partial
+  evaluation
+- Human factors: past, present and future history, evolution and
+  sociology of the language Scheme, its standard and its dialects
+- Education: approaches, experiences, curricula
+- Applications: industrial uses of Scheme
+- Scheme pearls: elegant, instructive uses of Scheme
+
+* Important Dates
+
+- Submission deadline is Thursday July 17, 2025.
+- Authors will be notified by Monday August 11, 2025.
+- Camera-ready versions are due Monday August 25, 2025.
+- Workshop will be held in Singapore on Thursday October 16, 2025.
+
+All deadlines are 23:59 UTC-12, anywhere on Earth.
+
+* Submission Information
+
+We welcome the following kinds of submissions.
+
+- Full papers and experience reports: 5-12 pages.  Accepted
+  submissions will be included in the proceedings.
+
+- Position papers: 2-4 pages.  Authors may choose whether to
+  publish their paper in the proceedings.
+
+- Lightning talks: 1 page.  Talk abstracts will not be included in
+  the proceedings.
+
+All submissions should use the new =E2=80=98acmart=E2=80=99 format and the
+two-column =E2=80=98sigplan=E2=80=99 subformat (not to be confused with the
+one-column =E2=80=98acmsmall=E2=80=99 subformat).  Please use the anonymous=
+ and
+review options to obscure author information and enable line numbers.
+The page limits do not include references or optional appendices.
+
+Authors are encouraged to publish any code associated to their papers
+under an open source license, so that reviewers may try the code and
+verify the claims.
+
+Proceedings will be published in the ACM Digital Library.
+
+Please submit papers through the workshop's HotCRP site
+(https://urldefense.com/v3/__https://scheme2025.hotcrp.com/__;!!IBzWLUs!Vxy=
+iJMm7TV4UgRg421X9S61ytu2vQiTgAR8nWMM57g-oH_fB4CYCCPNLe1FGfpOVNIFaY4GLmFzcEp=
+L29rXre5ZDMoLCpNu8$ ).
+
+* Lightweight double-blind reviewing
+
+Scheme 2025 will use lightweight double-blind reviewing.  Submitted
+papers must omit author names and institutions and reference the
+authors=E2=80=99 own related work in the third person (e.g., not =E2=80=9Cw=
+e build on
+our previous work=E2=80=A6=E2=80=9D but rather =E2=80=9Cwe build on the wor=
+k of=E2=80=A6=E2=80=9D).
+
+The purpose is to help the reviewers come to an initial judgment
+about the paper without bias, not to make it impossible for them to
+discover the authors if they were to try.  Nothing should be done in
+the name of anonymity that weakens the submission or makes the job of
+reviewing the paper more difficult (e.g., important background
+references should not be omitted or anonymized).
+
+* Workshop Organization
+
+Program Co-Chairs:
+William E. Byrd (University of Alabama at Birmingham, United States)
+Youyou Cong (Institute of Science Tokyo, Japan)
+
+Local Arrangements Chair:
+Olivier Danvy (Yale-NUS College, Singapore)
+
+Program Committee:
+Robert Gl=C3=BCck (University of Copenhagen, Denmark)
+Ben Greenman (University of Utah, United States)
+Daniel Hillerstr=C3=B6m (Category Labs, United States)
+Paulette Koronkevich (University of British Columbia, Canada)
+Keisuke Nakano (Tohoku University, Japan)
+Olin Shivers (Northeastern University, United States)
+Marco T. Morazan (Seton Hall University, United States)
+
+--000000000000878ea706335e6d8b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr">------------------------=
+--------------------------------------------------------<br>=C2=A0CALL FOR =
+PAPERS<br><br>=C2=A0The 2025 Workshop on Scheme and Functional Programming<=
+br>=C2=A0Co-located with ICFP/SPLASH 2025 (Singapore)<br><br><a href=3D"htt=
+ps://urldefense.com/v3/__https://conf.researchr.org/home/icfp-splash-2025/s=
+cheme-2025__;!!IBzWLUs!VxyiJMm7TV4UgRg421X9S61ytu2vQiTgAR8nWMM57g-oH_fB4CYC=
+CPNLe1FGfpOVNIFaY4GLmFzcEpL29rXre5ZDMuj-ykWm$" target=3D"_blank">https://co=
+nf.researchr.org/home/icfp-splash-2025/scheme-2025</a><br><br>-------------=
+-------------------------------------------------------------------<br><br>=
+The 2025 Scheme and Functional Programming Workshop is calling <br>for subm=
+issions.<br><br>We invite high-quality papers and talk proposals about nove=
+l research<br>results, lessons learned from practical experience in an indu=
+strial or<br>educational setting, and even new insights on old ideas.=C2=A0=
+ We welcome<br>and encourage submissions that apply to any dynamic function=
+al<br>language, especially those that can be considered a Scheme: from<br>s=
+trict subsets of RnRS to other &quot;Scheme&quot; implementations, to Racke=
+t,<br>to Lisp dialects including Clojure, Emacs Lisp, Common Lisp, to<br>fu=
+nctional languages with continuations and/or macros (or extended to<br>have=
+ them) such as Dylan, ECMAScript, Hop, Lua, Scala, Rust, etc.=C2=A0 The<br>=
+elegance of the paper and the relevance of its topic to the interests<br>of=
+ Schemers will matter more than the surface syntax of the examples<br>used.=
+<br><br>* Topics<br><br>Topics of interest include (but are not limited to)=
+:<br><br>- Interaction: program-development environments, debugging, testin=
+g,<br>=C2=A0 refactoring<br>- Implementation: interpreters, compilers, tool=
+s, garbage collectors,<br>=C2=A0 benchmarks<br>- Extension: macros, hygiene=
+, domain-specific languages, reflection,<br>=C2=A0 and how such extension a=
+ffects interaction<br>- Expression: control, modularity, ad hoc and paramet=
+ric polymorphism,<br>=C2=A0 types, aspects, ownership models, concurrency, =
+distribution,<br>=C2=A0 parallelism, non-determinism, probabilism, and othe=
+r programming<br>=C2=A0 paradigms<br>- Integration: build tools, deployment=
+, interoperation with other<br>=C2=A0 languages and systems<br>- Formal sem=
+antics: theory, analyses and transformations, partial<br>=C2=A0 evaluation<=
+br>- Human factors: past, present and future history, evolution and<br>=C2=
+=A0 sociology of the language Scheme, its standard and its dialects<br>- Ed=
+ucation: approaches, experiences, curricula<br>- Applications: industrial u=
+ses of Scheme<br>- Scheme pearls: elegant, instructive uses of Scheme<br><b=
+r>* Important Dates<br><br>- Submission deadline is Thursday July 17, 2025.=
+<br>- Authors will be notified by Monday August 11, 2025.<br>- Camera-ready=
+ versions are due Monday August 25, 2025.<br>- Workshop will be held in Sin=
+gapore on Thursday October 16, 2025.<br><br>All deadlines are 23:59 UTC-12,=
+ anywhere on Earth.<br><br>* Submission Information<br><br>We welcome the f=
+ollowing kinds of submissions.<br><br>- Full papers and experience reports:=
+ 5-12 pages.=C2=A0 Accepted<br>=C2=A0 submissions will be included in the p=
+roceedings.<br><br>- Position papers: 2-4 pages.=C2=A0 Authors may choose w=
+hether to<br>=C2=A0 publish their paper in the proceedings.<br><br>- Lightn=
+ing talks: 1 page.=C2=A0 Talk abstracts will not be included in<br>=C2=A0 t=
+he proceedings.<br><br>All submissions should use the new =E2=80=98acmart=
+=E2=80=99 format and the<br>two-column =E2=80=98sigplan=E2=80=99 subformat =
+(not to be confused with the<br>one-column =E2=80=98acmsmall=E2=80=99 subfo=
+rmat).=C2=A0 Please use the anonymous and<br>review options to obscure auth=
+or information and enable line numbers. <br>The page limits do not include =
+references or optional appendices.<br><br>Authors are encouraged to publish=
+ any code associated to their papers<br>under an open source license, so th=
+at reviewers may try the code and<br>verify the claims.<br><br>Proceedings =
+will be published in the ACM Digital Library.<br><br>Please submit papers t=
+hrough the workshop&#39;s HotCRP site <br>(<a href=3D"https://urldefense.co=
+m/v3/__https://scheme2025.hotcrp.com/__;!!IBzWLUs!VxyiJMm7TV4UgRg421X9S61yt=
+u2vQiTgAR8nWMM57g-oH_fB4CYCCPNLe1FGfpOVNIFaY4GLmFzcEpL29rXre5ZDMoLCpNu8$" t=
+arget=3D"_blank">https://scheme2025.hotcrp.com/</a>).<br><br>* Lightweight =
+double-blind reviewing<br><br>Scheme 2025 will use lightweight double-blind=
+ reviewing.=C2=A0 Submitted<br>papers must omit author names and institutio=
+ns and reference the<br>authors=E2=80=99 own related work in the third pers=
+on (e.g., not =E2=80=9Cwe build on<br>our previous work=E2=80=A6=E2=80=9D b=
+ut rather =E2=80=9Cwe build on the work of=E2=80=A6=E2=80=9D).<br><br>The p=
+urpose is to help the reviewers come to an initial judgment<br>about the pa=
+per without bias, not to make it impossible for them to<br>discover the aut=
+hors if they were to try.=C2=A0 Nothing should be done in<br>the name of an=
+onymity that weakens the submission or makes the job of<br>reviewing the pa=
+per more difficult (e.g., important background<br>references should not be =
+omitted or anonymized).<br><br>* Workshop Organization<br><br>Program Co-Ch=
+airs:<br>William E. Byrd (University of Alabama at Birmingham, United State=
+s)<br>Youyou Cong (Institute of Science Tokyo, Japan)<br><br>Local Arrangem=
+ents Chair:<br>Olivier Danvy (Yale-NUS College, Singapore)<br><br>Program C=
+ommittee:<br>Robert Gl=C3=BCck (University of Copenhagen, Denmark)<br>Ben G=
+reenman (University of Utah, United States)<br>Daniel Hillerstr=C3=B6m (Cat=
+egory Labs, United States)<br>Paulette Koronkevich (University of British C=
+olumbia, Canada)<br>Keisuke Nakano (Tohoku University, Japan)<br>Olin Shive=
+rs (Northeastern University, United States)<br>Marco T. Morazan (Seton Hall=
+ University, United States)<br></div>
+</div>
+</div>
+
+--000000000000878ea706335e6d8b--
+
+--===============8310690147240163676==--

@@ -1,0 +1,255 @@
+Return-Path: <pz+bncBCUIVKWJ2QGRB44Y2LJAMGQEPYRUK6Y@0335boli.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy0.migadu.com ([135.125.222.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id kDu/C+GNVGrbNgAAePqFYg
+	(envelope-from <pz+bncBCUIVKWJ2QGRB44Y2LJAMGQEPYRUK6Y@0335boli.com>)
+	for <lorenz.leutgeb@falsum.org>; Mon, 13 Jul 2026 09:04:01 +0200
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Received: from mail-qv1-xf4d.google.com (2607:f8b0:4864:20::f4d)
+	by mizu2.migadu.com with ESMTPS id 86e951e6ed6ed29b;
+	Mon, 13 Jul 2026 07:04:00 +0000
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Spam-Score: 10.44
+X-Migadu-Scanner: mx13.migadu.com
+X-Spam-Score: 10.44
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1783926240; a=rsa-sha256; cv=pass;
+	b=J7Ih5jG2sreg08Rwrpnno3MJekHf5mS+NV3PqVHbHJBTf5wu4KVhbTgu3/MWvfS9u5SVJh
+	dooKFgKE/dIv04szkx/r+duseCFoOe7UZXzWMejd2dfSlo+sQ7CH7DO8fMiEP7xxiyKQoC
+	CnkyPBTiSC0Lw8fCsb8QrcyFyjbK3aE=
+X-Migadu-Country: US
+ARC-Authentication-Results: i=3;
+	mx13.migadu.com;
+	dkim=pass header.d=0335boli.com header.s=google header.b=ciyfEl4j;
+	spf=pass (mx13.migadu.com: domain of pz+bncBCUIVKWJ2QGRB44Y2LJAMGQEPYRUK6Y@0335boli.com designates 2607:f8b0:4864:20::f4d as permitted sender) smtp.mailfrom=pz+bncBCUIVKWJ2QGRB44Y2LJAMGQEPYRUK6Y@0335boli.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=0335boli.com header.s=google header.b=ciyfEl4j;
+	spf=pass (mx13.migadu.com: domain of pz+bncBCUIVKWJ2QGRB44Y2LJAMGQEPYRUK6Y@0335boli.com designates 2607:f8b0:4864:20::f4d as permitted sender) smtp.mailfrom=pz+bncBCUIVKWJ2QGRB44Y2LJAMGQEPYRUK6Y@0335boli.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1783926240; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-help:list-unsubscribe:
+	 list-subscribe:list-post:dkim-signature;
+	bh=GzB0RbVMLQ+KL5sjIC1CeyTWrARy+Km3+lEXRbM3Ih0=;
+	b=AzqvlQhJJY3zYcQQL9EyxFdpBVx3NdXrv0oc6ymCnLhCGMq8lboMMl3Jy7K/FE6hTKlYP0
+	HRRxTtvy/Xs5rcKfkCXNdNXJVHLKGYZhBH8M3V0gZGNwou/ET3LZXC0RAKTWWpPREWVFHT
+	/TVe6Ps6jSDXXeKUx6WxO7TCnqE5OVg=
+X-Migadu-Queue-Id: 86e951e6ed6ed29b
+Received: by mail-qv1-xf4d.google.com with SMTP id 6a1803df08f44-8f0c46bfb6dsf57702346d6.1
+        for <lorenz.leutgeb@falsum.org>; Mon, 13 Jul 2026 00:03:59 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1783926239; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=DMxUf1ISRTV5Sm3kh3XfojXMbCYRzqXAgpd+EPf8CSr/UFHX341y+GPQsqF0anwCgZ
+         w169YJd9ccORNx7D2ldwJuBqJI0oyhCst78lRjGDHfRsIzfVwYFeLF8sqjyGkAdUX7Bd
+         q1BOGOJgXeR82tQTECv0UU9ZPiAWM/rRofx3nCZGiqml8cH5XpPmDeeNRFKCjNJCH0Ka
+         Wz2ACi3uEi9/QW8LMzI9zIjew6XGRhxD1WS7oMBZ80OmZhvW3ZufDczoCuCfTiRwBypC
+         SKZjun1A1h0kCpun5ygJrnB3Ulff1Bsn5W87N+WuchAcCrlv3Y67g3EjrckScrz/L6Rn
+         fzBw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:reply-to:mime-version:feedback-id
+         :auto-submitted:message-id:to:subject:date:from:dkim-signature;
+        bh=GzB0RbVMLQ+KL5sjIC1CeyTWrARy+Km3+lEXRbM3Ih0=;
+        fh=kKDLkzRnl/vdvq5SJKDJEcjyGAVBuVVYoCxuWgbJjpY=;
+        b=jMEGBWnFId2kxoVL59oWzLlBtQoNWsS5Cjp29GcH3a49KHhlxba/79DnOb1GkkvEcD
+         8cqtlS8mPmAaLN5tzUsslcgpH/ZVRedcQ0enGoc0dIRn1zCaaY3NZlD88u31LzrChk9x
+         TWCPXGNOy8sK3e54tXccElT8q7C4kyDZnsYEwPaEQwOJZkYne+WshvKbhzMjlXj5i1IM
+         crxvtzNPAAFbz4qsONBKc5lMQD+/yNhMAISROVFH/hFZpoQlJjTckkoX7OhtdO6+3rDV
+         lXgbKcZ+wYOnMyadu4lZ1Itcg+od4xy4RASxztAdr+DhxRUHhIHR60D8NrkCqLAEsPLZ
+         6BGw==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=gmpzhvrs;
+       dkim=pass header.i=@kinghills.com header.s=20240125152908pm header.b="Lz3VFk/l";
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.kinghills.com designates 50.31.205.205 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.kinghills.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=kinghills.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=0335boli.com; s=google; t=1783926239; x=1784531039; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:reply-to
+         :x-original-authentication-results:x-original-sender:content-type
+         :mime-version:feedback-id:auto-submitted:message-id:to:subject:date
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GzB0RbVMLQ+KL5sjIC1CeyTWrARy+Km3+lEXRbM3Ih0=;
+        b=ciyfEl4ja23A8ACs/gBu+j8h6ByOeJXibX21IgG1tc47vaw0cPlsc0NdC8ZtVBeOnI
+         QDNsaxj/HptFaFpPYOimZswpOUI+lCfR/vUmH0iYOLeq7psvPFSN+PSKOSCqufX+Vgpk
+         8XscCiSMf0cUknwkuZwp0pECz6V0Wan9UIKIE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1783926239; x=1784531039;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence:reply-to
+         :x-original-authentication-results:x-original-sender:content-type
+         :mime-version:feedback-id:auto-submitted:message-id:to:subject:date
+         :from:x-beenthere:x-beenthere:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GzB0RbVMLQ+KL5sjIC1CeyTWrARy+Km3+lEXRbM3Ih0=;
+        b=c62h6BmKwvMU+RN+Slf9efiCvKltNKFQxaXgJ84lcREL1+yfRRVvMWShDZokcKaHYN
+         AFBPmABzDXx2FwqTZx8PX+fdcwzmtXEDrlBKloi0rHVV8bv8xqGR5bbxTmzKN9OPegzR
+         eINan3bZH0wAY1Q5SIjMqRa6DmDrkrEoTJlQzGFdcMXL+2D6bWQhykw62bOMyjGUR49+
+         j7wtxWzTKZzwSnZrJlXchg78tFqDBqQX+UV2Pa8wq+KX5idWrlJWlW8ADO8i7dvC/DQ0
+         oBs7KD0eAeP7ovdz5QfH2mlulPTTHe8MArI21M2KqhdDQW/Zjh7gANzoTgDWPjrx4BIs
+         ZRdQ==
+X-Forwarded-Encrypted: i=2; AHgh+RoPwGct1ymXxB+Tarhi9mmJUKcOsqRLcIqn5j4jV8vy8KRcEbTLYFp/iECyCr/GG0AIw3NOCqZg/KgT1eSGMA==@falsum.org
+X-Gm-Message-State: AOJu0Yxo6rhbI23f5xjIJEMAydZWMvdbbxso3CHBRdztYosu8rgn/SEv
+	xP6kGYt+Ud8OtYFAGmKSEgMRqn61aK9IJxe41KBf0+hT00D6zUYy7yWqrfcUJxXqesNe
+X-Received: by 2002:ac8:5710:0:b0:51c:24a:ea6b with SMTP id d75a77b69052e-51cbf0c3c48mr74318061cf.4.1783926238281;
+        Mon, 13 Jul 2026 00:03:58 -0700 (PDT)
+X-BeenThere: pz@0335boli.com; h="AX0PUUdgxExeT7ALlKWupj02H/POLwiEPtZxxbuFuYx/r2K5yA=="
+Received: by 2002:a05:622a:58b:b0:51c:1533:7967 with SMTP id
+ d75a77b69052e-51c8862ac02ls118510221cf.2.-pod-prod-06-us; Sun, 12 Jul 2026
+ 23:57:55 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AHgh+Rp2RCH74XIir0JOlap4rfPIGLPGFr4MfsHWeUatmJlPfJAUGBeZlHKslSrP61IoO5LsqA==@0335boli.com
+X-Received: by 2002:a05:622a:1446:b0:51c:8439:14e5 with SMTP id d75a77b69052e-51cbf0c7fe6mr91665061cf.10.1783925875121;
+        Sun, 12 Jul 2026 23:57:55 -0700 (PDT)
+X-BeenThere: thftrt@0335boli.com; h="AX0PUUc9Osp8tyjyzIEI5P3rFzIwv03JZT43NoE1x4oC1ZPTkw=="
+Received: by 2002:a05:622a:58b:b0:51c:1533:7967 with SMTP id
+ d75a77b69052e-51c8862ac02ls118510001cf.2.-pod-prod-06-us; Sun, 12 Jul 2026
+ 23:57:54 -0700 (PDT)
+X-Received: by 2002:a05:622a:1b24:b0:51c:1ecf:436 with SMTP id d75a77b69052e-51cbf2d6a61mr81303801cf.59.1783925874032;
+        Sun, 12 Jul 2026 23:57:54 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783925874; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GY9EgbwS42MVHjWRgudtTk2hDr9HXjCvUPNPtD4DukSqETD3XZKEfAZtyy4p7pwHxI
+         8I4XnqMF9jqPwy6OYROV0pI1XbggL58Rc35IQXRWB+U+wD0udUesM7T6NkSMQ9hPES4c
+         sbsKGIke8NbM0iQPDG6hI58G1xA0XBBGX4/1HeFXKpTH/ftnWuCB2lo32SLfE0F9yc41
+         FZqYOQLtffv2zL8DF+MTIyryfYs0WSDUdhxVuQnCVl1qXgX4ZMfnYgXii/JcUW1MX2+J
+         hKArPO1S+AhkO4m/8uFeZ+HhwQYorXObs7+Q6YV1WFcsa6SpYDUDWoO9du/8cRXMAaML
+         hpzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:feedback-id:auto-submitted:message-id:to:subject:date
+         :from:dkim-signature:dkim-signature;
+        bh=1DESeWdSnXiuXXdoj0fWei4+LiM7dnbgtnzBYE4pQss=;
+        fh=ST/fWmnJlZ0zqbRysHss37t0u+yVsf1YJMRegseBH3c=;
+        b=K6Hd+SSBNJchrxFdgqwKlplZbzblQr4Q9tORnw67ET9GW+dL1ndUuG2KP0pM88Jmhy
+         8PuD2zrvOWccV1xrABS1P8OwL1rP5VAowHlf94TiM79btmRpk5QxZWjQqAYVABR7XDVX
+         l37pORuYgUp+MaD9ZIvj56c1RXOIwv59MsoG5e6zvbYKFj/Tjasie/MEA6OMXOZ0Bj7u
+         XbwrfrPrAxyT3r3Iu3osY20+hdXb5NXIp4u5WOGIIRFZAMmiswOd/pX3gqTsSCA53CPQ
+         ZWbBC0cGkC06ucBGE3/XqItzoHSFVWRIKjrRyBxFjyJiBiolkpfSM486Mf7Aubw7Ksjl
+         dzmQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=gmpzhvrs;
+       dkim=pass header.i=@kinghills.com header.s=20240125152908pm header.b="Lz3VFk/l";
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.kinghills.com designates 50.31.205.205 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.kinghills.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=kinghills.com
+Received: from mta205-ab1.mtasv.net (mta205-ab1.mtasv.net. [50.31.205.205])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8ffd9b3750bsi158594046d6.512.2026.07.12.23.57.53
+        for <info@0335boli.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 12 Jul 2026 23:57:53 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pm_bounces@pm-bounces.kinghills.com designates 50.31.205.205 as permitted sender) client-ip=50.31.205.205;
+X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoiaW5mb0AwMzM1Ym9saS5jb20ifQ==
+Received: from ip-172-26-33-11.us-east-2.compute.internal (172.26.33.11)
+  by production-pmta-useast2.internal.postmarkapp.com (KumoMTA 10.97.242.159) 
+  with ESMTP id 2baa9c227e8811f192a302e9dac41749 for <info@0335boli.com>;
+  Mon, 13 Jul 2026 06:57:53 +0000
+From: "'KingHills' via GHVJ" <thftrt@0335boli.com>
+Date: Mon, 13 Jul 2026 06:57:53 +0000
+Subject: Nachts klar sehen mit PolorVision
+To: info@0335boli.com
+Message-Id: <14b7854c-f40a-44cc-909b-101620ce5044.mxzupq.0d533380@tickets.helpdesk.com>
+X-Helpdesk: YES
+X-Helpdesk-License-ID: 1763085424
+Auto-Submitted: auto-generated
+Feedback-ID: s4697626-YXBpLnRpY2tldHMuY2MubWVzc2FnZQ==:s4697626:a168573:postmark
+X-Complaints-To: abuse@postmarkapp.com
+X-Job: 168573_4697626
+X-PM-Message-Id: 52a97f03-0845-4419-bb76-f93deadb96d7
+X-PM-Tag: api.tickets.cc.message
+X-PM-RCPT: |bTB8MTY4NTczfDQ2OTc2MjZ8aW5mb0AwMzM1Ym9saS5jb20=|
+X-PM-Message-Options: v1;1.UJlwECBQXjSZPYmwYz8ksQ.W_oyS7HotJWuFIEknOFTSrFeEaW2anZUVPXAWJ3RWIA8LPEgMB2CoJmQZNmkDWjXNmepA1445WJ-b6yeCfepniEeLUeJ2CQs-sUjF73oiqSLrFgXLG0MldvXJAX2J0baFPQRjnzQKPBa6CnB0aX3Mqr85aj5kFa9tQYSQq0NIbEO2hLDXEdo1aWngks_RDvQ
+X-PM-Message-Details: v1;1.ZRYCenzHxH4Ly2dD9KPNcg.CdIeCjQcuBTMdUZMxGZ0uy23DIHu3I7154nrGmAhUllODzVtSOpLaK0W10hMYK3lhW3lSX5dgCqYxMnvy5trth8VQ5H1bn8p7OVtwn94zGC6wWFIGTG9kTb20ejTKd8dev-s6zuBe3V5lai0s2NVpg
+MIME-Version: 1.0
+X-virtual-MTA: mta205-ab1
+X-PM-MTA-Pool: transactional-3
+Content-Type: multipart/alternative;
+	boundary=mk3-6e2a83f672884f86b78ec27580e09ecb; charset=UTF-8
+X-Original-Sender: support@kinghills.com
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@pm.mtasv.net header.s=pm20250806 header.b=gmpzhvrs;       dkim=pass
+ header.i=@kinghills.com header.s=20240125152908pm header.b="Lz3VFk/l";
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.kinghills.com
+ designates 50.31.205.205 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.kinghills.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=kinghills.com
+X-Original-From: KingHills <support@kinghills.com>
+Reply-To: KingHills <support@kinghills.com>
+Precedence: list
+Mailing-list: list PZ@0335boli.com; contact PZ+owners@0335boli.com
+List-ID: <PZ.0335boli.com>
+X-Spam-Checked-In-Group: thftrt@0335boli.com
+X-Google-Group-Id: 922962209809
+List-Post: <https://groups.google.com/a/0335boli.com/group/PZ/post>, <mailto:PZ@0335boli.com>
+List-Help: <https://support.google.com/a/0335boli.com/bin/topic.py?topic=25838>,
+ <mailto:PZ+help@0335boli.com>
+List-Archive: <https://groups.google.com/a/0335boli.com/group/PZ/>
+List-Subscribe: <https://groups.google.com/a/0335boli.com/group/thftrt/subscribe>,
+ <mailto:thftrt+subscribe@0335boli.com>
+List-Unsubscribe: <mailto:googlegroups-manage+922962209809+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/0335boli.com/group/PZ/subscribe>
+X-TUID: tMmQLLlu3F/+
+
+--mk3-6e2a83f672884f86b78ec27580e09ecb
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Author: support@treatsoft.at
+
+Danke f=C3=BCr deine Anfrage an das treatsoft Support Team. =E2=80=8B Wir w=
+erden uns in K=C3=BCrze um dein Anliegen k=C3=BCmmern. In der Zwischenzeit =
+m=C3=B6chten wir dich auf die treatsoft Hilfe hinweisen - Vielleicht wirst =
+du dort zu deinem Anliegen f=C3=BCndig. =E2=80=8B=20
+ Gr=C3=B6=C3=9Feres Problem? Wenn du vermutest, dass es sich um ein gr=C3=
+=B6=C3=9Feres Problem handelt, kannst du den Status von treatsoft unter htt=
+ps://status.treatsoft.at pr=C3=BCfen. Dort werden aktuelle Probleme dokumen=
+tiert und Informationen =C3=BCber den L=C3=B6sungsverlauf angezeigt.
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to TH+unsubscribe@0335boli.com.
+
+Ticket ID: hd.1783925871911.mxzupq.5aef9f00
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to PZ+unsubscribe@0335boli.com.
+
+--mk3-6e2a83f672884f86b78ec27580e09ecb
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns=3D"http://www.w3.=
+org/1999/xhtml"><head>
+		<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+		<title>Nachts klar sehen mit PolorVision</title>
+	</head>
+	<body>
+		<strong>In the loop:</strong> <a href=3D"mailto:support@0335boli.com">sup=
+port@0335boli.com</a> <a href=3D"mailto:info@0335boli.com">info@0335boli.co=
+m</a> <br>
+		<br>
+		<div dir=3D"auto"><div><strong>Author:</strong> support@treatsoft.at</div=
+><br>Danke f=C3=BCr deine Anfrage an das treatsoft Support Team. =E2=80=8B =
+Wir werden uns in K=C3=BCrze um dein Anliegen k=C3=BCmmern. In der Zwischen=
+zeit m=C3=B6chten wir dich auf die treatsoft Hilfe hinweisen - Vielleicht w=
+irst du dort zu deinem Anliegen f=C3=BCndig. =E2=80=8B <br> Gr=C3=B6=C3=9Fe=
+res Problem? Wenn du vermutest, dass es sich um ein gr=C3=B6=C3=9Feres Prob=
+lem handelt, kannst du den Status von treatsoft unter https://status.treats=
+oft.at pr=C3=BCfen. Dort werden aktuelle Probleme dokumentiert und Informat=
+ionen =C3=BCber den L=C3=B6sungsverlauf angezeigt.<br><br>To unsubscribe fr=
+om this group and stop receiving emails from it, send an email to TH+unsubs=
+cribe@0335boli.com.</div>
+	<div style=3D"color: #ffffff; font-size: 13px; text-align: center;" aria-h=
+idden=3D"true">Ticket ID: hd.1783925871911.mxzupq.5aef9f00</div>
+</body></html>
+
+<p></p>
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to <a href=3D"mailto:PZ+unsubscribe@0335boli.com">PZ+unsubscribe@0335b=
+oli.com</a>.<br />
+
+--mk3-6e2a83f672884f86b78ec27580e09ecb--

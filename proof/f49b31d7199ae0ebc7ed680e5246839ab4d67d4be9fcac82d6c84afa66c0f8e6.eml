@@ -1,0 +1,368 @@
+Return-Path: <noreply+bff61b20-cbcc-11f1-adbf-16423a433ff6_vt1@eu-service.mailer.zohosupport.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([135.125.171.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id MMe2EMcu1mqGzwAAvAYmHA
+	(envelope-from <noreply+bff61b20-cbcc-11f1-adbf-16423a433ff6_vt1@eu-service.mailer.zohosupport.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Mon, 19 Oct 2026 16:52:55 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Received: from system9.eu.zeptomail.net (136.143.168.9)
+	by mizu0.migadu.com with ESMTPS id 40af115362e94b95;
+	Mon, 19 Oct 2026 14:52:55 +0000
+X-Mizu-Trace-ID: 40af115362e94b95
+X-Spam-Score: -3.37
+Authentication-Results: mx13.migadu.com;
+	dkim=pass header.d=eu-service.mailer.zohosupport.com header.s=16152030 header.b=ovL30P5m;
+	arc=pass ("zohomail360.eu:s=zohoarc:i=1");
+	spf=pass (mx13.migadu.com: domain of noreply+bff61b20-cbcc-11f1-adbf-16423a433ff6_vt1@eu-service.mailer.zohosupport.com designates 136.143.168.9 as permitted sender) smtp.mailfrom=noreply+bff61b20-cbcc-11f1-adbf-16423a433ff6_vt1@eu-service.mailer.zohosupport.com;
+	dmarc=none
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: NL
+ARC-Seal: i=2; s=key1; d=htlwienwest-alumni.at; t=1792421571; a=rsa-sha256;
+	cv=pass;
+	b=ky+nW8bPMTANOSTgpvBM/54fvoJQ0qiSy2i9SI54CqM7y3nTiK7I0wDTUC61GO/i7YkCQ7
+	qUatXzthp3WbXVaszqa2T3hx9QiFlypkadITl7DDSrnBuho3k/vP/J20u7/3FjfaXZCkoq
+	pQTUvnl244I5C8HRj6NJckgbSj98e9YIUem9ooG+VCoENDEcQo5pd5vRZCGYFATndxrQwu
+	eO+7ttE4hdF0M9iU+htHvYwJvVbx5ugYZ3RI0M/rDqSETpHUY5kKalR8HXCM7YJ5zA5Lkp
+	tFfhHBGUNbPqyN2fRO6ePYbJ3cyF2EKrjU0ZLLm1nFTiM8fn6/BWz7NkVkizbQ==
+X-Migadu-Scanner: mx13.migadu.com
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1792421571;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=I/Doj5pM8pWLUKDsytyo/00cYgML4CmvkXYpg1BJWUo=;
+	b=w1u65EShYP3hn5KNA2jjLxKTnidzud6VarJNWrrgdYH4gjWh2dzL0xY/40w/BcaTDxEi++
+	QK0a31gFcMzqpI4s5dlQkT1x5g0v1anNPgNF/Q8+wkpG5KaQMMgIG4aYZj2X/lp4vXeOfG
+	KbQQuFcGBNIkQll+T5Wg2TwygDBMHWr2ep+mcLfMBezwc9fr6cv83gnyM+5B7i9opXLWBq
+	qwxDJpJwHdI/PYOqFb2CVPIuguHWWt3qolaOb+t8sBwti1bSbsOS3DiSue0KccobIVPH5u
+	HkEIVtCoxe6XgI510HxmtnVbzNJczbXko+L219ljW765J5+YAZAmtZyVsyBHSw==
+ARC-Authentication-Results: i=2;
+	mx13.migadu.com;
+	dkim=pass header.d=eu-service.mailer.zohosupport.com header.s=16152030 header.b=ovL30P5m;
+	arc=pass ("zohomail360.eu:s=zohoarc:i=1");
+	spf=pass (mx13.migadu.com: domain of noreply+bff61b20-cbcc-11f1-adbf-16423a433ff6_vt1@eu-service.mailer.zohosupport.com designates 136.143.168.9 as permitted sender) smtp.mailfrom=noreply+bff61b20-cbcc-11f1-adbf-16423a433ff6_vt1@eu-service.mailer.zohosupport.com;
+	dmarc=none
+X-Migadu-Queue-Id: 40af115362e94b95
+X-Migadu-Spam-Score: -3.37
+ARC-Seal: i=1; a=rsa-sha256; t=1792421570; cv=none; 
+	d=zohomail360.eu; s=zohoarc; 
+	b=KsY5enoIPRMqMzG/vyti8s9cfS6dOrOcv9RkSfgurw5zBMWVtOpKljWZEXKsj69Uy5RvpEo/aE7vW5yR/LFfa/6B4VONEy6NRdJx6laIltQCf2+/ucTBS2ZQw7ucMmFNBACNZ8XFIEx5ChsbSVvtzpG/By98IQdgd9GEUkp59qk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail360.eu; s=zohoarc; 
+	t=1792421570; h=Content-Type:Date:Date:From:From:MIME-Version:Message-ID:Reply-To:Reply-To:Subject:Subject:To:To:Message-Id:Cc; 
+	bh=I/Doj5pM8pWLUKDsytyo/00cYgML4CmvkXYpg1BJWUo=; 
+	b=JJXr74TZU6TvANmPMYuI8BSWyPcPiu4Pusm1RCvamAU/5MSu0zrJPHIrTT2S8NT5YuOxGhwI5QtEo/Umu+LA6bbyFFLnDwlfBnxaRaAvx2Th/oxbV2wuL75bT65ncfnuu7O/oq8YiFvEkANHq1USksg2qNFVjnKB+MB0Ffme2zw=
+ARC-Authentication-Results: i=1; mx.zohomail360.eu;
+	dkim=pass  header.i=rising3.net;
+	spf=pass  smtp.mailfrom=noreply+bff61b20-cbcc-11f1-adbf-16423a433ff6_vt1@eu-service.mailer.zohosupport.com;
+	dmarc=pass header.from=<yamada@rising3.net>
+Received: by mx.zoho.eu with SMTPS id 1792421570005508.40125514290116;
+	Mon, 19 Oct 2026 16:52:50 +0200 (CEST)
+DKIM-Signature: a=rsa-sha256; b=ovL30P5mhkFEVwR6XVfZgNsJkbdJpC0aQuWx/TLzlLEDc7rKAA6KoYUCL7R7+FtfpqFdcsA2Hd8fh4XqGZ1xA7Z+mkgWBVHlmPtnr3FUqjTn0JhJK/0yBmatMh+W5NLXNLWIOEf9mLXgK2KKugEPePbME2VsZ8GCw6WCjhebY+Y=; c=relaxed/relaxed; s=16152030; d=eu-service.mailer.zohosupport.com; v=1; bh=I/Doj5pM8pWLUKDsytyo/00cYgML4CmvkXYpg1BJWUo=; h=date:from:reply-to:to:message-id:subject:mime-version:content-type:date:from:reply-to:to:message-id:subject;
+Date: Mon, 19 Oct 2026 16:52:49 +0200 (CEST)
+From: =?UTF-8?Q?Die_=D0=9D=C3=B6=D2=BBl=D0=B5_Der_L=C3=B6=D4=9D=D0=B5n?=
+ <yamada@rising3.net>
+Reply-To: =?UTF-8?Q?Die_=D0=9D=C3=B6=D2=BBl=D0=B5_Der_L=C3=B6=D4=9D=D0=B5n?=
+ <yamada@rising3.net>
+To: kontakt@htlwienwest-alumni.at
+Message-ID: <13ef.4a819ecd5.m1.bff61b20-cbcc-11f1-adbf-16423a433ff6.1a154a69dd2@eu-service.mailer.zohosupport.com>
+Subject: =?UTF-8?Q?W=D0=B0r=CF=85m_D=D1=96=D0=B5_L=C3=B6?=
+ =?UTF-8?Q?=D4=9D=D0=B5n_W=D0=95G=D0=9E6_=D0=95=D1=96n?=
+ =?UTF-8?Q?=D1=95t=D1=96mm=D1=96g_G=D0=B5f=C3=B6r?=
+ =?UTF-8?Q?=D4=81=D0=B5rt_=D0=9D=D0=B0b=D0=B5n_=F0=9F=A6=81?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_4403095_2121733507.1792421569946"
+Original-Envelope-Id: 13ef.4a819ecd5.m1.bff61b20-cbcc-11f1-adbf-16423a433ff6.1a154a69dd2
+X-JID: 13ef.4a819ecd5.m1.bff61b20-cbcc-11f1-adbf-16423a433ff6.1a154a69dd2
+TM-MAIL-JID: 13ef.4a819ecd5.m1.bff61b20-cbcc-11f1-adbf-16423a433ff6.1a154a69dd2
+X-App-Message-ID: 13ef.4a819ecd5.m1.bff61b20-cbcc-11f1-adbf-16423a433ff6.1a154a69dd2
+X-Report-Abuse: <abuse+13ef.4a819ecd5.m1.bff61b20-cbcc-11f1-adbf-16423a433ff6.1a154a69dd2@zohocpaas.eu>
+Feedback-ID: zu080312297b60d7eda8100751f5927884000096099959d73cecaecf5fafe0f9044699a637718ed6570eadda07a3:ZohoMail
+X-Zoho-CM-AccountID: b6fdc1d9642d448a60e64454f8c886808138bb7eb46fdbb87d738472421333df
+X-ZohoMailClient: External
+X-TUID: b7KctJE5jxMM
+
+------=_Part_4403095_2121733507.1792421569946
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dokumentierte Labor-Ergebnisse: Warum Das Original-Kontingent Jetzt Fast Ve=
+rgriffen Ist. =CD=8F =E2=80=8C   =C2=AD =CD=8F =E2=80=8C   =C2=AD =CD=8F =
+=E2=80=8C   =C2=AD =CD=8F =E2=80=8C   =C2=AD =CD=8F =E2=80=8C   =C2=AD
+
+Die =D0=9D=C3=B6=D2=BBl=D0=B5 Der L=C3=B6=D4=9D=D0=B5n TV-Investoren Gutach=
+ten =E2=80=A2 Offizielle Pr=C3=BCf-Akte 2026 Einstimmiger Zuschlag=20
+=20
+Autorisierter Empf=C3=A4nger: kontakt@htlwienwest-alumni.at =E2=97=8F Abruf=
+ Status: G=C3=BCltig=20
+=20
+Offizielle TV-Verbraucherakte
+Das Geheimnis Der 3 Schwestern: Warum Die L=C3=B6=D4=9D=D0=B5n WEGO6 Finanz=
+iert Haben
+=E2=98=85=E2=98=85=E2=98=85=E2=98=85=E2=98=85 4.9 / 5.0 =E2=80=A2 =C3=9Cber=
+ 2.840 Best=C3=A4tigte Kundenberichte =E2=97=8F Original-Rezeptur=20
+Guten Tag,
+Der Pitch von WEGO6 bei Die =D0=9D=C3=B6=D2=BBl=D0=B5 Der L=C3=B6=D4=9D=D0=
+=B5n =C3=BCbertraf alle Erwartungen: Drei Schwestern bewiesen vor laufender=
+ Kamera, wie eine rein biologische 1-Kapsel-Methode den Stoffwechsel aktivi=
+eren und Hei=C3=9Fhungerattacken sp=C3=BCrbar bremsen kann =E2=80=93 vollst=
+=C3=A4ndig ohne schmerzhafte Spritzen, ohne Di=C3=A4tstress und ohne Rezept=
+.
+=20
+Zur Dokumentation: Alle Kunden-Erfahrungen &amp; Vorher-Nachher-Daten Anseh=
+en =E2=86=92=20
+Die 3 Kern-Ergebnisse Der TV-Pr=C3=BCfung: S=C3=A4ttigungs-Impuls: Nat=C3=
+=BCrliche Beruhigung des Hungerzentrums ab Tag 1 durch pflanzliche Wirkkomp=
+lexe.=20
+Einfache Routine: Nur 1 Kapsel am Morgen mit Wasser =E2=80=93 keine Vorbere=
+itung und keine Einschr=C3=A4nkungen.=20
+Freier Zugang: 100% ohne Rezept und ohne Arzttermin direkt =C3=BCber die of=
+fizielle Sonderseite bestellbar.=20
+=20
+Die Juroren von Die L=C3=B6=D4=9D=D0=B5n zeigten sich geschlossen =C3=BCber=
+zeugt: Die Formel setzt unmittelbar an den Energiespeichern an =E2=80=93 oh=
+ne die bekannten Nebenwirkungen synthetischer Mittel. 100% schonend, alltag=
+stauglich und sicher.
+Kriterium Herk=C3=B6mmliche Kuren WEGO6 Aktiv-Formel=20
+Wirkprinzip: Schmerzhafte Spritzen 1 Kapsel Am Morgen=20
+Vertr=C3=A4glichkeit: H=C3=A4ufige Nebenwirkungen 100% Nat=C3=BCrlich=20
+Rezept-Pflicht: Streng Verordnet Frei Erh=C3=A4ltlich=20
+Investoren-Votum: Abgelehnt Einstimmiger Rekord-Deal=20
+=E2=80=9EDie vorgelegten Daten und Kundenberichte beweisen: Hier gibt es en=
+dlich eine sichere, wissenschaftliche Alternative f=C3=BCr jeden Alltag.=E2=
+=80=9C =E2=80=94 Aus Dem Protokoll Der Investorenrunde=20
+Das f=C3=BCr die Fernsehausstrahlung freigegebene Sonderkontingent ist ab s=
+ofort auf der zentralen =C3=9Cbersichtsseite verf=C3=BCgbar:
+Jetzt Verf=C3=BCgbarkeit Pr=C3=BCfen &amp; WEGO6 Bestellen =E2=86=92=20
+=F0=9F=A6=81 Die =D0=9D=C3=B6=D2=BBl=D0=B5 Der L=C3=B6=D4=9D=D0=B5n TV-Doku=
+mentation =E2=80=A2 Gepr=C3=BCfte Kundenbewertungen=20
+Freundliche Gr=C3=BC=C3=9Fe,
+ Ihre Redaktion F=C3=BCr TV-Innovationen &amp; Startups=20
+=20
+Sie erhalten diesen Sonderbericht im Rahmen unseres redaktionellen Informat=
+ions-Netzwerks.
+
+ Optionen Bearbeiten =E2=80=A2 Abmelden=20
+=20
+ACCEPT THE INVITATION
+
+=20
+
+
+This email has been sent to you(kontakt@htlwienwest-alumni.at) by yamada@ri=
+sing3.net from yamada rising. Please contact the sender(yamada@rising3.net)=
+ for any clarifications.
+
+------=_Part_4403095_2121733507.1792421569946
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"font-size: 13px; font-family: Arial, Helvetica, Verdana, sans=
+-serif"><div style=3D"display: none; max-height: 0px; overflow: hidden; fon=
+t-size: 1px; line-height: 1px; color: rgb(255, 255, 255); opacity: 0">Dokum=
+entierte Labor-Ergebnisse: Warum Das Original-Kontingent Jetzt Fast Vergrif=
+fen Ist.
+        =CD=8F =E2=80=8C &nbsp;   =C2=AD =CD=8F =E2=80=8C &nbsp;   =C2=AD =
+=CD=8F =E2=80=8C &nbsp;   =C2=AD =CD=8F =E2=80=8C &nbsp;   =C2=AD =CD=8F =
+=E2=80=8C &nbsp;   =C2=AD</div><div><img style=3D"display: none; max-width:=
+ 100%" height=3D"1" width=3D"1" src=3D"https://yamada-691993168149.us-south=
+1.run.app/pixel/03fb8b?email=3Dkontakt@htlwienwest-alumni.at2222"/></div><t=
+able role=3D"presentation" width=3D"100%" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" style=3D"background-color: rgb(241, 245, 249); width: 100%;=
+ max-width: 100%"><tbody><tr><td align=3D"center" style=3D"padding: 24px 12=
+px"><table role=3D"presentation" width=3D"100%" border=3D"0" cellspacing=3D=
+"0" cellpadding=3D"0" style=3D"max-width: 580px; background-color: rgb(255,=
+ 255, 255); border-radius: 8px; overflow: hidden; border: 1px solid rgb(203=
+, 213, 225); box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08)"><tbody><tr><td =
+style=3D"background-color: rgb(11, 19, 41); padding: 20px 24px; border-bott=
+om: 3px solid rgb(245, 158, 11)"><table role=3D"presentation" border=3D"0" =
+cellspacing=3D"0" cellpadding=3D"0" style=3D"width: 100%; max-width: 100%">=
+<tbody><tr><td valign=3D"middle" align=3D"left"><span class=3D"colour" styl=
+e=3D"color: rgb(251, 191, 36)"><b><span class=3D"size" style=3D"font-size: =
+14px">Die =D0=9D=C3=B6=D2=BBl=D0=B5 Der L=C3=B6=D4=9D=D0=B5n</span></b></sp=
+an> <span class=3D"colour" style=3D"color: rgb(148, 163, 184)"><span class=
+=3D"size" style=3D"font-size: 11px">TV-Investoren Gutachten =E2=80=A2 Offiz=
+ielle Pr=C3=BCf-Akte 2026</span></span></td><td valign=3D"middle" align=3D"=
+right"><span class=3D"highlight" style=3D"background-color: rgb(180, 83, 9)=
+"><span class=3D"colour" style=3D"color: rgb(255, 255, 255)"><b><span class=
+=3D"size" style=3D"font-size: 10px">Einstimmiger Zuschlag</span></b></span>=
+</span></td></tr></tbody></table></td></tr><tr><td style=3D"background-colo=
+r: rgb(248, 250, 252); padding: 8px 24px; border-bottom: 1px solid rgb(226,=
+ 232, 240); font-size: 11px; color: rgb(100, 116, 139)"><table role=3D"pres=
+entation" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"width: =
+100%; max-width: 100%"><tbody><tr><td align=3D"left" style=3D"text-transfor=
+m: capitalize">Autorisierter Empf=C3=A4nger: <b>kontakt@htlwienwest-alumni.=
+at</b></td><td align=3D"right" style=3D"color: rgb(22, 163, 74); font-weigh=
+t: bold; text-transform: capitalize">=E2=97=8F Abruf Status: G=C3=BCltig</t=
+d></tr></tbody></table></td></tr><tr><td style=3D"padding: 26px 24px 20px 2=
+4px"><div style=3D"font-size: 11px; font-weight: 800; color: rgb(180, 83, 9=
+); letter-spacing: 0.8px; text-transform: capitalize; margin-bottom: 6px">O=
+ffizielle TV-Verbraucherakte</div><h1 style=3D"margin: 0 0 16px 0; color: r=
+gb(15, 23, 42); font-family: Georgia, serif; font-size: 22px; line-height: =
+1.35; font-weight: bold">Das Geheimnis Der 3 Schwestern: Warum Die L=C3=B6=
+=D4=9D=D0=B5n WEGO6 Finanziert Haben</h1><table role=3D"presentation" width=
+=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"backgro=
+und-color: rgb(248, 250, 252); border: 1px solid rgb(226, 232, 240); border=
+-radius: 4px; margin-bottom: 16px; width: 100%; max-width: 100%"><tbody><tr=
+><td style=3D"padding: 8px 12px; font-size: 12px; color: rgb(51, 65, 85)"><=
+span class=3D"colour" style=3D"color: rgb(245, 158, 11)">=E2=98=85=E2=98=85=
+=E2=98=85=E2=98=85=E2=98=85</span> <b>4.9 / 5.0</b> =E2=80=A2 =C3=9Cber 2.8=
+40 Best=C3=A4tigte Kundenberichte</td><td align=3D"right" style=3D"padding:=
+ 8px 12px; font-size: 11px; color: rgb(22, 163, 74); font-weight: bold; tex=
+t-transform: capitalize">=E2=97=8F Original-Rezeptur</td></tr></tbody></tab=
+le><p style=3D"line-height: 1.6; margin: 0px 0px 12px"><span class=3D"colou=
+r" style=3D"color: rgb(51, 65, 85)"><span class=3D"size" style=3D"font-size=
+: 14px">Guten Tag,</span></span></p><p style=3D"line-height: 1.6; margin: 0=
+px 0px 16px"><span class=3D"colour" style=3D"color: rgb(51, 65, 85)"><span =
+class=3D"size" style=3D"font-size: 14px">Der Pitch von <b>WEGO6</b> bei <i>=
+Die =D0=9D=C3=B6=D2=BBl=D0=B5 Der L=C3=B6=D4=9D=D0=B5n</i> =C3=BCbertraf al=
+le Erwartungen: Drei Schwestern bewiesen vor laufender Kamera, wie eine rei=
+n biologische 1-Kapsel-Methode den Stoffwechsel aktivieren und Hei=C3=9Fhun=
+gerattacken sp=C3=BCrbar bremsen kann =E2=80=93 <b>vollst=C3=A4ndig ohne sc=
+hmerzhafte Spritzen, ohne Di=C3=A4tstress und ohne Rezept</b>.</span></span=
+></p><table role=3D"presentation" width=3D"100%" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" style=3D"margin: 18px 0px; border: 1px solid rgb(2=
+03, 213, 225); border-radius: 6px; overflow: hidden; width: 100%; max-width=
+: 100%"><tbody><tr><td align=3D"center" style=3D"background-color: rgb(0, 0=
+, 0)"><a href=3D"https://yamada-691993168149.us-south1.run.app/click/03fb8b=
+?email=3Dkontakt@htlwienwest-alumni.at" target=3D"_blank" style=3D"display:=
+ block; text-decoration: none" rel=3D"noopener noreferrer"><img alt=3D"Drei=
+ Schwestern im TV-Studio von Die =D0=9D=C3=B6=D2=BBl=D0=B5 Der L=C3=B6=D4=
+=9D=D0=B5n" width=3D"532" style=3D"width: 100%; max-width: 532px; height: a=
+uto; display: block; border: 0" src=3D"https://desk.zoho.eu:443/support/Ima=
+geDisplay?downloadType=3DuploadedFile&amp;fileName=3D1792065503414.png&amp;=
+blockId=3Dedbsne198db202e30a376d4c51f3a55156a2622c4f283e584124ea483e69fa418=
+b1ef&amp;zgId=3Dedbsn6b88024af3ff8a7728e7f46b594757b0&amp;mode=3Dview" data=
+-zdeskdocid=3D"img_4611674855270369" class=3D"docsimage" data-zdeskdocselec=
+tedclass=3D"original"/></a></td></tr><tr><td align=3D"center" style=3D"back=
+ground-color: rgb(11, 19, 41); padding: 12px 16px"><a href=3D"https://yamad=
+a-691993168149.us-south1.run.app/click/03fb8b?email=3Dkontakt@htlwienwest-a=
+lumni.at" target=3D"_blank" style=3D"color: rgb(251, 191, 36); font-size: 1=
+2px; font-weight: bold; text-decoration: none; display: block; text-transfo=
+rm: capitalize; letter-spacing: 0.3px" rel=3D"noopener noreferrer">Zur Doku=
+mentation: Alle Kunden-Erfahrungen &amp; Vorher-Nachher-Daten Ansehen =E2=
+=86=92</a></td></tr></tbody></table><table role=3D"presentation" border=3D"=
+0" cellspacing=3D"0" cellpadding=3D"0" style=3D"background-color: rgb(240, =
+253, 244); border: 1px solid rgb(187, 247, 208); border-radius: 6px; margin=
+: 18px 0px; width: 100%; max-width: 100%"><tbody><tr><td style=3D"padding: =
+16px 18px"><b>Die 3 Kern-Ergebnisse Der TV-Pr=C3=BCfung:</b> <table role=3D=
+"presentation" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"wi=
+dth: 100%; max-width: 100%"><tbody><tr><td style=3D"padding: 5px 0; border-=
+top: 1px dashed rgb(187, 247, 208); font-size: 12px; color: rgb(30, 41, 59)=
+; line-height: 1.55"><b>S=C3=A4ttigungs-Impuls:</b> Nat=C3=BCrliche Beruhig=
+ung des Hungerzentrums ab Tag 1 durch pflanzliche Wirkkomplexe.</td></tr><t=
+r><td style=3D"padding: 5px 0; border-top: 1px dashed rgb(187, 247, 208); f=
+ont-size: 12px; color: rgb(30, 41, 59); line-height: 1.55"><b>Einfache Rout=
+ine:</b> Nur 1 Kapsel am Morgen mit Wasser =E2=80=93 keine Vorbereitung und=
+ keine Einschr=C3=A4nkungen.</td></tr><tr><td style=3D"padding: 5px 0; bord=
+er-top: 1px dashed rgb(187, 247, 208); font-size: 12px; color: rgb(30, 41, =
+59); line-height: 1.55"><b>Freier Zugang:</b> 100% ohne Rezept und ohne Arz=
+ttermin direkt =C3=BCber die offizielle Sonderseite bestellbar.</td></tr></=
+tbody></table></td></tr></tbody></table><p style=3D"line-height: 1.6; margi=
+n: 14px 0px 16px"><span class=3D"colour" style=3D"color: rgb(51, 65, 85)"><=
+span class=3D"size" style=3D"font-size: 14px">Die Juroren von <i>Die L=C3=
+=B6=D4=9D=D0=B5n</i> zeigten sich geschlossen =C3=BCberzeugt: Die Formel se=
+tzt unmittelbar an den Energiespeichern an =E2=80=93 ohne die bekannten Neb=
+enwirkungen synthetischer Mittel. <b>100% schonend, alltagstauglich und sic=
+her</b>.</span></span></p><table role=3D"presentation" width=3D"100%" borde=
+r=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border: 1px solid rgb(=
+226, 232, 240); border-radius: 6px; margin: 16px 0px; font-size: 12px; over=
+flow: hidden; width: 100%; max-width: 100%"><tbody><tr style=3D"background-=
+color: rgb(11, 19, 41); color: rgb(255, 255, 255)"><td style=3D"padding: 9p=
+x 12px; font-weight: bold; text-transform: capitalize; width: 34%">Kriteriu=
+m</td><td style=3D"padding: 9px 12px; color: rgb(248, 113, 113); font-weigh=
+t: bold; text-transform: capitalize">Herk=C3=B6mmliche Kuren</td><td style=
+=3D"padding: 9px 12px; color: rgb(74, 222, 128); font-weight: bold; text-tr=
+ansform: capitalize">WEGO6 Aktiv-Formel</td></tr><tr style=3D"background-co=
+lor: rgb(255, 255, 255)"><td style=3D"padding: 8px 12px; border-bottom: 1px=
+ solid rgb(226, 232, 240); font-weight: 600; color: rgb(51, 65, 85); text-t=
+ransform: capitalize">Wirkprinzip:</td><td style=3D"padding: 8px 12px; bord=
+er-bottom: 1px solid rgb(226, 232, 240); color: rgb(100, 116, 139); text-tr=
+ansform: capitalize">Schmerzhafte Spritzen</td><td style=3D"padding: 8px 12=
+px; border-bottom: 1px solid rgb(226, 232, 240); color: rgb(22, 163, 74); f=
+ont-weight: bold; text-transform: capitalize">1 Kapsel Am Morgen</td></tr><=
+tr style=3D"background-color: rgb(248, 250, 252)"><td style=3D"padding: 8px=
+ 12px; border-bottom: 1px solid rgb(226, 232, 240); font-weight: 600; color=
+: rgb(51, 65, 85); text-transform: capitalize">Vertr=C3=A4glichkeit:</td><t=
+d style=3D"padding: 8px 12px; border-bottom: 1px solid rgb(226, 232, 240); =
+color: rgb(100, 116, 139); text-transform: capitalize">H=C3=A4ufige Nebenwi=
+rkungen</td><td style=3D"padding: 8px 12px; border-bottom: 1px solid rgb(22=
+6, 232, 240); color: rgb(22, 163, 74); font-weight: bold; text-transform: c=
+apitalize">100% Nat=C3=BCrlich</td></tr><tr style=3D"background-color: rgb(=
+255, 255, 255)"><td style=3D"padding: 8px 12px; border-bottom: 1px solid rg=
+b(226, 232, 240); font-weight: 600; color: rgb(51, 65, 85); text-transform:=
+ capitalize">Rezept-Pflicht:</td><td style=3D"padding: 8px 12px; border-bot=
+tom: 1px solid rgb(226, 232, 240); color: rgb(100, 116, 139); text-transfor=
+m: capitalize">Streng Verordnet</td><td style=3D"padding: 8px 12px; border-=
+bottom: 1px solid rgb(226, 232, 240); color: rgb(22, 163, 74); font-weight:=
+ bold; text-transform: capitalize">Frei Erh=C3=A4ltlich</td></tr><tr style=
+=3D"background-color: rgb(248, 250, 252)"><td style=3D"padding: 8px 12px; f=
+ont-weight: 600; color: rgb(51, 65, 85); text-transform: capitalize">Invest=
+oren-Votum:</td><td style=3D"padding: 8px 12px; color: rgb(100, 116, 139); =
+text-transform: capitalize">Abgelehnt</td><td style=3D"padding: 8px 12px; c=
+olor: rgb(22, 163, 74); font-weight: bold; text-transform: capitalize">Eins=
+timmiger Rekord-Deal</td></tr></tbody></table><table role=3D"presentation" =
+width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"bo=
+rder-left: 3px solid rgb(245, 158, 11); background-color: rgb(255, 251, 235=
+); border-radius: 0px 4px 4px 0px; margin: 16px 0px; width: 100%; max-width=
+: 100%"><tbody><tr><td style=3D"padding: 12px 16px; font-style: italic; col=
+or: rgb(146, 64, 14); font-size: 13px; line-height: 1.55">=E2=80=9EDie vorg=
+elegten Daten und Kundenberichte beweisen: Hier gibt es endlich eine sicher=
+e, wissenschaftliche Alternative f=C3=BCr jeden Alltag.=E2=80=9C <span clas=
+s=3D"colour" style=3D"color: rgb(120, 53, 15)"><b><span class=3D"size" styl=
+e=3D"font-size: 11px">=E2=80=94 Aus Dem Protokoll Der Investorenrunde</span=
+></b></span></td></tr></tbody></table><p style=3D"margin: 16px 0px 18px; li=
+ne-height: 1.6"><span class=3D"colour" style=3D"color: rgb(51, 65, 85)"><sp=
+an class=3D"size" style=3D"font-size: 14px">Das f=C3=BCr die Fernsehausstra=
+hlung freigegebene Sonderkontingent ist ab sofort auf der zentralen =C3=9Cb=
+ersichtsseite verf=C3=BCgbar:</span></span></p><table role=3D"presentation"=
+ width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"m=
+argin: 22px 0px 10px; width: 100%; max-width: 100%"><tbody><tr><td align=3D=
+"center"><table role=3D"presentation" border=3D"0" cellspacing=3D"0" cellpa=
+dding=3D"0" style=3D"width: 100%; max-width: 460px"><tbody><tr><td align=3D=
+"center" style=3D"background-color: rgb(2, 132, 199); border-radius: 6px; b=
+ox-shadow: 0 4px 14px rgba(2, 132, 199, 0.35)"><a href=3D"https://yamada-69=
+1993168149.us-south1.run.app/click/03fb8b?email=3Dkontakt@htlwienwest-alumn=
+i.at" target=3D"_blank" style=3D"display: block; padding: 16px 22px; font-s=
+ize: 16px; font-weight: bold; color: rgb(255, 255, 255); text-decoration: n=
+one; text-transform: capitalize; letter-spacing: 0.5px" rel=3D"noopener nor=
+eferrer">Jetzt Verf=C3=BCgbarkeit Pr=C3=BCfen &amp; WEGO6 Bestellen =E2=86=
+=92</a></td></tr></tbody></table><span class=3D"colour" style=3D"color: rgb=
+(100, 116, 139)"><span class=3D"size" style=3D"font-size: 11px">=F0=9F=A6=
+=81 Die =D0=9D=C3=B6=D2=BBl=D0=B5 Der L=C3=B6=D4=9D=D0=B5n TV-Dokumentation=
+ =E2=80=A2 Gepr=C3=BCfte Kundenbewertungen</span></span></td></tr></tbody><=
+/table><table role=3D"presentation" width=3D"100%" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" style=3D"margin-top: 22px; border-top: 1px dashed =
+rgb(203, 213, 225); padding-top: 12px; width: 100%; max-width: 100%"><tbody=
+><tr><td style=3D"font-size: 13px; color: rgb(71, 85, 105); line-height: 1.=
+5">Freundliche Gr=C3=BC=C3=9Fe,<br/> <b>Ihre Redaktion F=C3=BCr TV-Innovati=
+onen &amp; Startups</b></td></tr></tbody></table></td></tr><tr><td style=3D=
+"background-color: rgb(248, 250, 252); border-top: 1px solid rgb(226, 232, =
+240); padding: 14px 20px; text-align: center; font-size: 11px; color: rgb(1=
+48, 163, 184); line-height: 1.5">Sie erhalten diesen Sonderbericht im Rahme=
+n unseres redaktionellen Informations-Netzwerks.<br/><br/> <a href=3D"https=
+://yamada-691993168149.us-south1.run.app/click/03fb8b?email=3Dkontakt@htlwi=
+enwest-alumni.at" target=3D"_blank" style=3D"color: rgb(100, 116, 139); tex=
+t-decoration: underline; text-transform: capitalize" rel=3D"noopener norefe=
+rrer">Optionen Bearbeiten</a> =E2=80=A2 <a href=3D"https://yamada-691993168=
+149.us-south1.run.app/click/03fb8b?email=3Dkontakt@htlwienwest-alumni.at" t=
+arget=3D"_blank" style=3D"color: rgb(100, 116, 139); text-decoration: under=
+line; text-transform: capitalize" rel=3D"noopener noreferrer">Abmelden</a><=
+/td></tr></tbody></table></td></tr></tbody></table><div style=3D"position: =
+absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1=
+px, 1px); white-space: nowrap; border: 0; padding: 0; margin: -1px"><div st=
+yle=3D"padding: 15.0px 46.0px;text-align: center;width: 250.0px;color: whit=
+e;font: 20.0px sans-serif;border: 1.0px solid rgb(240,240,240);background: =
+rgb(11,187,152);cursor: pointer;text-shadow: none;margin: auto;margin-top: =
+60.0px;"><a href=3D"https://yamadarising.zohodesk.eu/portal/yamadarising/Po=
+rtalLoginPage.do?mode=3DinviteAndRegister&servicename=3DZohoSupport&contact=
+=3Dedbsn573ab2814239490b351fe7552dd346629036663d97418b0e4367e43434571dc7&di=
+gest=3DAC-QBM65z10CW0dpLjxvHeSfxDxs&isIAM2=3Dtrue" target=3D"_blank" style=
+=3D"color: white;text-decoration: blink;">ACCEPT THE INVITATION</a><br/></d=
+iv> <br/></div></div><div style=3D"text-align:left; color:#787878;font-size=
+:10px;">This email has been sent to you(kontakt@htlwienwest-alumni.at) by y=
+amada@rising3.net from yamada rising. Please contact the sender(yamada@risi=
+ng3.net) for any clarifications.</div>
+------=_Part_4403095_2121733507.1792421569946--

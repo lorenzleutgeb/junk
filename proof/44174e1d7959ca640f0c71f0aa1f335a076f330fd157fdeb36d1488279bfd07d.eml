@@ -1,0 +1,208 @@
+Return-Path: <hi+bncBD4INLMQT4GRB37PRDHAMGQEFT46DKQ@zuoyoujixie.com>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from soraProxy1.migadu.com ([2001:41d0:403:4876::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id SJjcOGo5wmkGKwAAePqFYg
+	(envelope-from <hi+bncBD4INLMQT4GRB37PRDHAMGQEFT46DKQ@zuoyoujixie.com>)
+	for <lorenz.leutgeb@falsum.org>; Tue, 24 Mar 2026 08:12:43 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=zuoyoujixie.com header.s=google header.b=jaXp3Na9;
+	spf=pass (aspmx1.migadu.com: domain of hi+bncBD4INLMQT4GRB37PRDHAMGQEFT46DKQ@zuoyoujixie.com designates 2a00:1450:4864:20::145 as permitted sender) smtp.mailfrom=hi+bncBD4INLMQT4GRB37PRDHAMGQEFT46DKQ@zuoyoujixie.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Seal: i=3; s=key1; d=falsum.org; t=1774336362; a=rsa-sha256; cv=pass;
+	b=dGWOUtLC2nHrqne/dR5kQuCtl4OUFolBtiKQ7l84IcieJJ8iJRb9Y8EqWg3vNOpPaKDP6x
+	bKWb398T6zTEbY8rUcV/vG6XxDkYFV/qmJY5NsitG9Ph6AhVZGnXRA0hgVSu0I7QlJNWDR
+	qLGbReW5jbgPtahWIuYXqXcsIjXLjGg=
+ARC-Authentication-Results: i=3;
+	aspmx1.migadu.com;
+	dkim=pass header.d=zuoyoujixie.com header.s=google header.b=jaXp3Na9;
+	spf=pass (aspmx1.migadu.com: domain of hi+bncBD4INLMQT4GRB37PRDHAMGQEFT46DKQ@zuoyoujixie.com designates 2a00:1450:4864:20::145 as permitted sender) smtp.mailfrom=hi+bncBD4INLMQT4GRB37PRDHAMGQEFT46DKQ@zuoyoujixie.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20240605:i=2")
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1774336362; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
+	bh=z+21pX5xWw/Lrbny6c9tzskZ3r8PKQPZTTXKQYhZpDs=;
+	b=5MXBypURksFQZEQfaV2i6KvohPW9L7jwmV7qcXQlS69rByjNUW2H2CXeC9PoYRUQUMtw8X
+	AijOUOzJ5vcqh+oDk2UDrUq61a6VNa+ZqJeXRYbMOCWAJd1HXlXRH+z7WmH9lqxbP+ab4C
+	AVLPWRYtkj5ctol1VWMYcTHnt+/+ke4=
+Received: from mail-lf1-x145.google.com (mail-lf1-x145.google.com [IPv6:2a00:1450:4864:20::145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 6714611AAF1
+	for <lorenz.leutgeb@falsum.org>; Tue, 24 Mar 2026 08:12:42 +0100 (CET)
+Received: by mail-lf1-x145.google.com with SMTP id 2adb3069b0e04-5a1349fd6dcsf2335665e87.1
+        for <lorenz.leutgeb@falsum.org>; Tue, 24 Mar 2026 00:12:42 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1774336361; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=FLGSXkRSg0DlNIsbZzvDxb/ud6tSZ7ITUCxzi0cMEIyuuW2CR85/0IF0MX/uBYS+eS
+         GtcGcim5WLO9WiWClZLOukRvjT9I7dGS6S1D7Dzyikif/fZ4cAUEEFoDB31r7Wobr5Rf
+         QDYZxASxzTwmGgmVg3JOF5PZoj/MWiok6cTunskoO96RShKqWLiKOVDrdw+YQOPoUwUN
+         VX1Dy0OdUEfn7/sMSldUqzAkU0KfAdS837/35KduFjBcH4n+gIjniwiIpdLXuYPLhIGV
+         xs87bueWaAEfPuLIESIotNUT04nPV5zgZ/8fFFbRYbo9Wv8+nqzx79n1B04gZF5mmL8Y
+         d5hw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:reply-to:in-reply-to:references
+         :content-transfer-encoding:mime-version:cc:to:from:subject:date
+         :message-id:dkim-signature;
+        bh=z+21pX5xWw/Lrbny6c9tzskZ3r8PKQPZTTXKQYhZpDs=;
+        fh=3RtmCY7FIsdF7H7jQXWiQUIBz/fVPm3ZMvl7eHB6nkw=;
+        b=Yssg9ef5yb7eAOmo03z72s3hCr2/zpvK123JrOk6PQl3xc9zXve4TW56Qk83slBPPY
+         bdIZvw2sINzAXfV6GwJg6hsQVzFSKNfYCAnfDpVS5Xqphpbku4EhCvG1SaFNYI9jR1So
+         xNAliusQbZmUIzWJzS2Mogm5h2LcdJhMmRz5DdViAyR6RgIspoTVdLwe5znzCt4N/cHR
+         EDklQ5hfhczDIG3adHKEMn7IhyQ4wqOTxlT10JtbfmOPVMTLuPp7cFHNi1P+xPY7t+/n
+         UpJbsQoiRC4ZfiHKzcYQYvRzTlm5Uulj6+xdwPeBF800MwSZvIeY+3xDen9B3S2kxUeB
+         imqw==;
+        darn=falsum.org
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@happydesk.ru header.s=mail2 header.b=MxC3Exlw;
+       spf=pass (google.com: domain of noreply@happydesk.ru designates 51.250.61.49 as permitted sender) smtp.mailfrom=noreply@happydesk.ru;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=happydesk.ru
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=zuoyoujixie.com; s=google; t=1774336361; x=1774941161; darn=falsum.org;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :list-id:mailing-list:precedence:reply-to
+         :x-original-authentication-results:x-original-sender:in-reply-to
+         :references:content-transfer-encoding:mime-version:cc:to:from
+         :subject:date:message-id:from:to:cc:subject:date:message-id:reply-to;
+        bh=z+21pX5xWw/Lrbny6c9tzskZ3r8PKQPZTTXKQYhZpDs=;
+        b=jaXp3Na9pFrtC0Fu+CNh5LT51YQx2zDmNoUObXT3lnYBgdUzd9pI/pEAt/9tTpwdMp
+         dcmTeTxxUDkfPynf0/nKwV0IwNUuFkRqyRR5Jl2klFSmxIqwyKjhvU7KuvdG+IFJZsUT
+         9B74m/Q+IJ+UIZ8JMb0vWKMuNy2HZN/lRFCqA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1774336361; x=1774941161;
+        h=list-unsubscribe:list-subscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence:reply-to
+         :x-original-authentication-results:x-original-sender:in-reply-to
+         :references:content-transfer-encoding:mime-version:cc:to:from
+         :subject:date:message-id:x-beenthere:x-beenthere:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=z+21pX5xWw/Lrbny6c9tzskZ3r8PKQPZTTXKQYhZpDs=;
+        b=CWyT7NmSooYJpIpwlKaf3Mp+gbmTQGmjV3w+NgfW2BCckONLEvaRkPj1YiThvtJL4I
+         a3iGAxfn6AlZV2IOBVzSmq/EPAncPiFwUYLTe6BROBr219Vqp7dcXrXvDYrk+iYAAeCt
+         T8vrpGSALQBlSmKekpKzXTsItl3ZkZVAg4x5sh39w5cLwT+g79WtG/TFG1iCHnuRf+OA
+         c9+iGiEi8Ehxxb1gbqL2W5rRhtXyOhThTlpFfeYtZiIvh2/OLhTsICTTHSnoG5rb5O3w
+         tPyoyMGgitpW7jk50S8s+YLlRHtMh1ZxDOLLlqCdPJMxOEr3/398JazWinqdOqHrqLu7
+         ELgA==
+X-Forwarded-Encrypted: i=2; AJvYcCW8WsN4C7bJlQ/T4prO1HPGbat+AxU9npSuduXSf+3qtoKjixQJzrFflMPyj7ttXSjAvVokIYI+es22WGa+tA==@falsum.org
+X-Gm-Message-State: AOJu0YxSYLo509aEHTY8+8Qnri/Kx2oy7zilEEWhkRHeDPXVdXznXf2l
+	8tZIuQBfCnCu42ZlpR3CsG+hzbXwFgvIj0RnXFtL/iwJy6CBSZbNe5YA/UJm1AAjH8M=
+X-Received: by 2002:a05:6512:224b:b0:5a2:7b43:62da with SMTP id 2adb3069b0e04-5a285b61b58mr5428155e87.30.1774336361260;
+        Tue, 24 Mar 2026 00:12:41 -0700 (PDT)
+X-BeenThere: hi@zuoyoujixie.com; h="AYAyTiIGxJzz+cSvOUSH1cHU7B6ZiZ3oPcHPsF7NpgwFNtcG+Q=="
+Received: by 2002:a2e:8e36:0:b0:385:ba7e:10fb with SMTP id 38308e7fff4ca-38be688954als9082051fa.2.-pod-prod-02-eu;
+ Tue, 24 Mar 2026 00:06:22 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AJvYcCXaiIbDv72RhuxFkfzrEyS4a5EiaMoEkVmkwCIEBDzy3QLV7vBiSID8plA+RBo6eGZ6DQ==@zuoyoujixie.com
+X-Received: by 2002:a2e:8011:0:b0:38b:f632:e0fc with SMTP id 38308e7fff4ca-38bf9616ab4mr41854081fa.1.1774335982337;
+        Tue, 24 Mar 2026 00:06:22 -0700 (PDT)
+X-BeenThere: service@zuoyoujixie.com; h="AYAyTiLLHZQIPnG0m1992A6S5qGaZGPAD81Pz1Nqb34sgNWGFQ=="
+Received: by 2002:a05:651c:108:b0:387:1cda:b70 with SMTP id
+ 38308e7fff4ca-38be6869595ls10793691fa.1.-pod-prod-02-eu; Tue, 24 Mar 2026
+ 00:06:20 -0700 (PDT)
+X-Received: by 2002:a05:651c:2109:b0:38b:e639:444f with SMTP id 38308e7fff4ca-38bf9717075mr57484321fa.25.1774335980452;
+        Tue, 24 Mar 2026 00:06:20 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1774335980; cv=none;
+        d=google.com; s=arc-20240605;
+        b=DeyE5hgNqMe0UKmnUe/KE84m5vbHjCSBDAO1RRerzqbHXR0SiGJCCCgAdpG0vvQngT
+         lxcdXUrpzGjRywll4D1RHG5KMCjtERPWfADbCgSv3v7dMi91qC4cqS0L63tiLXOaWh3v
+         a/QqMdRyOGofdlLZK/tVEMCYpPmnlUxB6N0bdj/PktC27qhHcoviLomD12gPVgnlrHUu
+         mRXu9f4WFLgPhwl1odaENEWMNVwx85sKzxuh+4E/Gzdeqb46WJ8Aq4MciyV6OiYF6LXl
+         +X9QggyNAAE+zy7syb+814RiscrQWon92uQu3cB7PtxEYyiypc8NQZpjOoRMk6LiXk7w
+         8adw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=in-reply-to:references:content-transfer-encoding:mime-version:cc:to
+         :from:subject:date:message-id:dkim-signature;
+        bh=z+21pX5xWw/Lrbny6c9tzskZ3r8PKQPZTTXKQYhZpDs=;
+        fh=5ds1g3ZmRl+j60iMW3DzfiQUgXFzTuHSHeBPBXoJ3yw=;
+        b=Bvc7JwEsvoBRvu51IU25X1HHHRBz8P2B3MREiirD8U1nFDkarUy4wDvp7EZsjn+cuC
+         Sjtc7sF3X9OYalWxUtth56GozEE4Qniu3tF0XGC12kTQiWjVjQEq8rsBpjsuEtlAxmfT
+         WeRdTDFHi5AmVBxcS1XkXeF+rgS5q/cZnrOpRnTz1MunSecpuz50eL6HenF5ReOkyleJ
+         vHy3MKQPBrnAEyVqi/6pYQ8suM8TzlKkVHZmZHOsiOl2yR/NcuuuUOAhTlk6SgXYDvGe
+         RIFrSVDbtLTB7qItwLHEmEigVwI+tsljuxziB4giEv7KT+2miep2rP37BFUQtLu5W3og
+         iwzg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@happydesk.ru header.s=mail2 header.b=MxC3Exlw;
+       spf=pass (google.com: domain of noreply@happydesk.ru designates 51.250.61.49 as permitted sender) smtp.mailfrom=noreply@happydesk.ru;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=happydesk.ru
+Received: from mail.happydesk.ru (mail.happydesk.ru. [51.250.61.49])
+        by mx.google.com with ESMTP id 38308e7fff4ca-38bf970a6e0si44144851fa.55.2026.03.24.00.06.20;
+        Tue, 24 Mar 2026 00:06:20 -0700 (PDT)
+Received-SPF: pass (google.com: domain of noreply@happydesk.ru designates 51.250.61.49 as permitted sender) client-ip=51.250.61.49;
+Message-ID: <c70451b6ccadb2ca2c26b3dafb1a19fe@swift.generated>
+Date: Tue, 24 Mar 2026 07:06:19 +0000
+Subject: Re: =?utf-8?Q?H=C3=B6ren?= Sie auf zu schrubben und lassen Sie den
+ Schaum die Arbeit machen !
+From: =?UTF-8?B?J9Cf0YDQuNC90YLQuNC+IC0g0L/QtdGH0LDRgtGMINC90LAg0LfQsNC60LDQtycgdmlhIGZnbg==?=
+	=?UTF-8?B?aHhmZ2g=?= <service@zuoyoujixie.com>
+To: support@zuoyoujixie.com
+Cc: "service@zuoyoujixie.com" <service@zuoyoujixie.com>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Happydesk-Issue-Message-Id: 8787834
+X-Happydesk-Issue-Id: a084f045-a6fd-484a-9342-dbe363d8eb56
+References: <CADQyp8sST9J2D3ROaULCooYkUFHb3bX_6DCJqJz-+3jYepAE0g@mail.gmail.com>
+In-Reply-To: CADQyp8sST9J2D3ROaULCooYkUFHb3bX_6DCJqJz-+3jYepAE0g@mail.gmail.com
+X-Original-Sender: support@printio.happydesk.ru
+X-Original-Authentication-Results: mx.google.com;       dkim=pass
+ header.i=@happydesk.ru header.s=mail2 header.b=MxC3Exlw;       spf=pass
+ (google.com: domain of noreply@happydesk.ru designates 51.250.61.49 as
+ permitted sender) smtp.mailfrom=noreply@happydesk.ru;       dmarc=pass
+ (p=REJECT sp=REJECT dis=NONE) header.from=happydesk.ru
+X-Original-From: =?utf-8?Q?=D0=9F=D1=80=D0=B8=D0=BD=D1=82=D0=B8=D0=BE?= -
+ =?utf-8?Q?=D0=BF=D0=B5=D1=87=D0=B0=D1=82=D1=8C_=D0=BD?=
+ =?utf-8?Q?=D0=B0_=D0=B7=D0=B0=D0=BA=D0=B0=D0=B7?=
+ <support@printio.happydesk.ru>
+Reply-To: =?utf-8?Q?=D0=9F=D1=80=D0=B8=D0=BD=D1=82=D0=B8=D0=BE?= -
+ =?utf-8?Q?=D0=BF=D0=B5=D1=87=D0=B0=D1=82=D1=8C_=D0=BD?=
+ =?utf-8?Q?=D0=B0_=D0=B7=D0=B0=D0=BA=D0=B0=D0=B7?=
+ <support@printio.happydesk.ru>
+Precedence: list
+Mailing-list: list hi@zuoyoujixie.com; contact hi+owners@zuoyoujixie.com
+List-ID: <hi.zuoyoujixie.com>
+X-Google-Group-Id: 542533473520
+List-Post: <https://groups.google.com/a/zuoyoujixie.com/group/hi/post>, <mailto:hi@zuoyoujixie.com>
+List-Help: <https://support.google.com/a/zuoyoujixie.com/bin/topic.py?topic=25838>,
+ <mailto:hi+help@zuoyoujixie.com>
+List-Archive: <https://groups.google.com/a/zuoyoujixie.com/group/hi/>
+List-Subscribe: <https://groups.google.com/a/zuoyoujixie.com/group/service/subscribe>,
+ <mailto:service+subscribe@zuoyoujixie.com>
+List-Unsubscribe: <mailto:googlegroups-manage+542533473520+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/a/zuoyoujixie.com/group/hi/subscribe>
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 3.09
+X-Spam-Score: 3.09
+X-Migadu-Queue-Id: 6714611AAF1
+X-TUID: Sm0BNNP3bFu9
+
+<p>=D0=97=D0=B4=D1=80=D0=B0=D0=B2=D1=81=D1=82=D0=B2=D1=83=D0=B9=D1=82=D0=
+=B5, Haushalts-Nachrichten .!</p>
+<p>=D0=9D=D0=B0 =D0=B2=D0=B0=D1=88 emai=
+l =D0=BD=D0=B0=D0=BF=D1=80=D0=B0=D0=B2=D0=BB=D0=B5=D0=BD=D0=BE =D0=BF=D0=
+=B8=D1=81=D1=8C=D0=BC=D0=BE =D0=B8=D0=B7 =D0=BA=D0=BE=D0=BC=D0=BF=D0=B0=
+=D0=BD=D0=B8=D0=B8  =D0=9F=D1=80=D0=B8=D0=BD=D1=82=D0=B8=D0=BE!&nbsp;</p>=
+
+<p>=D0=9D=D0=BE=D0=BC=D0=B5=D1=80 =D0=BE=D0=B1=D1=80=D0=B0=D1=89=D0=
+=B5=D0=BD=D0=B8=D1=8F  196866 "H=C3=B6ren Sie auf zu schrubben und lassen S=
+ie den Schaum die Arbeit machen !"&nbsp;</p>
+<p>=D0=91=D1=83=D0=B4=D0=
+=B5=D0=BC =D0=B6=D0=B4=D0=B0=D1=82=D1=8C =D0=B2=D0=B0=D1=88=D0=B5=D0=B3=
+=D0=BE =D0=BE=D1=82=D0=B2=D0=B5=D1=82=D0=B0!</p>
+<p>=D0=A1 =D1=83=D0=
+=B2=D0=B0=D0=B6=D0=B5=D0=BD=D0=B8=D0=B5=D0=BC,<br>=D0=9A=D0=BE=D0=BC=D0=
+=B0=D0=BD=D0=B4=D0=B0 =D0=9F=D1=80=D0=B8=D0=BD=D1=82=D0=B8=D0=BE</p>
+<div=
+ style=3D"display: none;">I_S_S_U_E_I_D_a084f045-a6fd-484a-9342-dbe363d8eb5=
+6</div><blockquote type=3D"cite"></blockquote>

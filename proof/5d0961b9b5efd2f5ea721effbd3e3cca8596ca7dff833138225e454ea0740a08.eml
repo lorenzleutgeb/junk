@@ -1,0 +1,107 @@
+Return-Path: <bounces-332563990-3846427236@kg.d.sender-sib.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from mp1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id 8NlyE8E9P2ipXQEA62LTzQ:P1
+	(envelope-from <bounces-332563990-3846427236@kg.d.sender-sib.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Tue, 03 Jun 2025 20:24:01 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:303:e16b::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp1.migadu.com with LMTPS
+	id 8NlyE8E9P2ipXQEA62LTzQ
+	(envelope-from <bounces-332563990-3846427236@kg.d.sender-sib.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Tue, 03 Jun 2025 20:24:01 +0200
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=schnellfolgen.at header.s=brevo2 header.b=J75vpEjn;
+	spf=pass (aspmx1.migadu.com: domain of bounces-332563990-3846427236@kg.d.sender-sib.com designates 77.32.148.111 as permitted sender) smtp.mailfrom=bounces-332563990-3846427236@kg.d.sender-sib.com;
+	dmarc=pass (policy=none) header.from=schnellfolgen.at
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1748975040;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=1DGUAX+2g0Mdq8yFxC6vE5uMwS2WNSVbvDI+8qBtGMs=;
+	b=Wp1+3bU2/vNOyXTcOKPiZaElVjEJPTuQkMhNVu01jo2p597eOnoX6QZW7MbSnFrGfPz6IZ
+	AeD9a05kHDbpSEX2BL5WKOwBc+CJVrImw8R3OVGwR9YGx820WbsJxcEGzXBt547fJ1lNG2
+	yw1tD7OjotSXGNGxd5RWc9kuGzH73NxV+XSnhEJ3NUtAEBXQa++HcvxrX3GW4r3Afs9Omi
+	rg6n8+GW1+f/RTh+Sn1GZHh2lIX/LtEZ+EfbXk+n6OxiivF/S92FmnNvgFL6/xhXeCfYHk
+	Q9/OmWhV+tSdXouUDTAI7DapC+oq4cldcKcq1x3ujrd3gwO9zeo1XcHq36Tg0g==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=schnellfolgen.at header.s=brevo2 header.b=J75vpEjn;
+	spf=pass (aspmx1.migadu.com: domain of bounces-332563990-3846427236@kg.d.sender-sib.com designates 77.32.148.111 as permitted sender) smtp.mailfrom=bounces-332563990-3846427236@kg.d.sender-sib.com;
+	dmarc=pass (policy=none) header.from=schnellfolgen.at
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1748975040; a=rsa-sha256;
+	cv=none;
+	b=ZlCAU7HU2V6TvfZ/Fi+3lxSgmKT+5Z63NGKIGC5jG9Y56x066KGvuU+PyizNGpVCuO15V1
+	9swHuRkZo25qLKm7a//dXb3I2i+HLlzBC6R2vIZ4vsHFnEG92VrIugbPIsEB6kYjFcCLsF
+	dLRhCvfQ/5ecKGR4QHxiuBJ1jOAoqJD6HS8PHKceZDZ+pumx3cXA0czUx9ghX33fK+hq0G
+	allSYGP2J7nqJc8CHnnHf7y/yXmwViFl6YQI5xhSYr2/0sz1YK0l9YJgHEgMu8N/bOSSPx
+	QggP1rtpgZNzplHZJNqh3k6fWLKrjl6JmJCeGlCJf6YEpvHcD4HOKv1J8iY6aw==
+Received: from kg.d.sender-sib.com (kg.d.sender-sib.com [77.32.148.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 20FE58B238
+	for <kontakt@htlwienwest-alumni.at>; Tue, 03 Jun 2025 20:24:00 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schnellfolgen.at;
+ q=dns/txt; s=brevo2; bh=1DGUAX+2g0Mdq8yFxC6vE5uMwS2WNSVbvDI+8qBtGMs=;
+ h=from:subject:date:to:mime-version:content-type:content-transfer-encoding:list-unsubscribe:x-csa-complaints:list-unsubscribe-post:message-id:x-sib-id:feedback-id;
+        b=J75vpEjnvmO75PH5bTHTjIRgEZuVQZSWpxP/OPnHU0+3yzuaEnQCi3vfHsdtBOJVTjzUHe5EuYdB
+        WXr3My4xWqdSsJaVVRbNamOnYo1Yi55IBZGlTRXaYKi81xyVEpdRxeAekDKEBZgEaRgPVU4vO5ZF
+        oVQK0nVEdvUxxjhYuZDalOFLEob07bbF6W7TFQiPRrRRDEXFMWyZYfBzpV2bClHPow8hnKu3TEO3
+        /0E2OM1NKKJqMiwuHIo5fN8eY2WTR/Exx3tFCVr76ZzgCUAgq+LN865l1wzDP/vkAoC1D9DYWvTi
+        pW1EqxAuQzh/di3BKcETLAfnZHKYDeCHFhm1xg==
+To: <kontakt@htlwienwest-alumni.at>
+Date: Tue, 03 Jun 2025 18:23:59 +0000
+X-sib-id: Nr_UP5i8tcYAXbV42Rvr_PyxOZ0HGon2mKoFA32TdPbAUqOHGKtHz-lC3HC3a3IPJ9aP-qFO3ruvO0B6rjtbjwiT_eEQliWgTW3WCqBW56PpDvwE4ZM2Z4jp1opqlaRWKiAX4kQmS_WfbSMy4VseWdUOlx0MhosZgvnewiK93ZlGYjjwz1h1I3f4iQ
+Message-Id: <202506031823.97514107185@smtp-relay.mailin.fr>
+Feedback-ID: 77.32.148.111:9346001_-1:9346001:Sendinblue
+List-Unsubscribe: <https://jdegaab.r.bh.d.sendibt3.com/tr/un/li/ZaN40FgK3ArhsK5FLbvsOEl8SZkXtsB-R5TKdRrhiBSuDdJ-SeR7VV4jYwXoJn4_bX7sd2FBvSBHT8Buvm7M1kAsW_z8OaIvtGhOEBlDlMmK0qnV_VG4s2XHMgf-IoqFfHu5WH-2AI-2wDFr0s5O_kYMYVPb2DH3ON53vFjNN_tyBHazmoecym8E4hI1x8xNDjjcX29H1hCXYly42-pJEYlgGJbvCGE6RrKwlhGl1cwx4rfwDjBX_PY57H5uEcGB>
+X-Mailin-EID: MzMyNTYzOTkwfmtvbnRha3RAaHRsd2llbndlc3QtYWx1bW5pLmF0fjwyMDI1MDYwMzE4MjMuOTc1MTQxMDcxODVAc210cC1yZWxheS5tYWlsaW4uZnI%2BfmtnLmQuc2VuZGVyLXNpYi5jb20%3D
+Subject: Guten Abend
+Origin-messageId: <202506031823.97514107185@smtp-relay.mailin.fr>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+From: "Maria Huber" <m_huber@schnellfolgen.at>
+X-CSA-Complaints: csa-complaints@eco.de
+Mime-Version:1.0
+X-Api-Version:v3
+Content-Transfer-Encoding:quoted-printable
+Content-Type:text/html; charset=utf-8
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: FR
+X-Migadu-Spam-Score: 0.28
+X-Spam-Score: 0.28
+X-Migadu-Queue-Id: 20FE58B238
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: 78UhNL5Ve67B
+
+<!DOCTYPE html><html lang=3D"de"><head> <meta charset=3D"UTF-8"/> <meta htt=
+p-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge"/> <meta name=3D"viewport"=
+ content=3D"width=3Ddevice-width, initial-scale=3D1.0"/>
+</head>
+<body><img width=3D"1" height=3D"1" src=3D"https://jdegaab.r.bh.d.sendibt3.=
+com/tr/op/2BC3SzNfliIB2Gc9Tl-jqdBYEN-mZF4f4NiHiVl5Jj6YlFDhWGwmas932uofvPUGK=
+y6w97DyhYlMl2TNLMI1SMsXByrugyvdlIA3QfOoMkZwKpWlv0rmBkWev9af-Dblrn5_yyMRLIk7=
+zu90vHC5iPg1vIW6sSjTyJCVzNNH2_Sf3eIDIAvCYZN8rEs1_zwfYu2w21D1YueLWMEO6-FqR3B=
+sOcB7QRDc3RIPXKw" style=3D"mso-hide:all"/>
+<div class=3D"Hm0C05llH9">
+<p class=3D"t27jvbvlGB">Mein Name ist Maria und ich bin Teil des schnellfol=
+gen.at Teams. Ich habe Ihre Website =C3=BCberpr=C3=BCft und bin =C3=BCberze=
+ugt, dass wir Ihnen dabei helfen k=C3=B6nnen, Ihre Sichtbarkeit in den sozi=
+alen Medien zu erh=C3=B6hen. Wir bieten Likes, Follower und vieles mehr f=
+=C3=BCr Facebook, Instagram und TikTok.</p>
+<p class=3D"rxoHrURH4c">Wir sind Marktf=C3=BChrer in =C3=96sterreich im Ber=
+eich Social Media Promotion und bieten die besten Preise, mit =C3=BCber 900=
+0 erfolgreich abgewickelten Bestellungen.</p>
+<p class=3D"RNzVzNsC65">Ich w=C3=BCnsche Ihnen einen sch=C3=B6nen Tag.<br/>=
+<br/>Mit freundlichen Gr=C3=BC=C3=9Fen,</p>
+<p class=3D"3Z1pnRVMdb">Maria Huber</p>
+<p class=3D"Ly11J99s6a">www.schnellfolgen.at</p>
+</div>
+
+
+</body></html>

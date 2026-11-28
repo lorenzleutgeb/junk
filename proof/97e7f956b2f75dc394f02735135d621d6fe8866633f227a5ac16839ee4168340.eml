@@ -1,0 +1,173 @@
+Return-Path: <postmaster@3c33a77bb6.nxcli.io>
+Delivered-To: lorenz.leutgeb@falsum.org
+Received: from mp2.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id sG+ZGUxkGmkDKwEAe85BDQ:P1
+	(envelope-from <postmaster@3c33a77bb6.nxcli.io>)
+	for <lorenz.leutgeb@falsum.org>; Mon, 17 Nov 2025 00:54:52 +0100
+Received: from aspmx1.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp2.migadu.com with LMTPS
+	id sG+ZGUxkGmkDKwEAe85BDQ
+	(envelope-from <postmaster@3c33a77bb6.nxcli.io>)
+	for <lorenz.leutgeb@falsum.org>; Mon, 17 Nov 2025 00:54:52 +0100
+X-Envelope-To: lorenz.leutgeb@falsum.org
+Authentication-Results: aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=3c33a77bb6.nxcli.io header.s=default header.b=dyvXOvtL;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of postmaster@3c33a77bb6.nxcli.io has no SPF policy when checking 87.76.28.82) smtp.mailfrom=postmaster@3c33a77bb6.nxcli.io
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=falsum.org;
+	s=key1; t=1763337292; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 dkim-signature; bh=m9qV05gMx+5y8GlA8fdfMxn0YSPMx+2rz4gTc8Uibwk=;
+	b=AEZCZ3MUal5DMfvVjuPsZNYDOtvF+rMoQxVyfUgOGvdfTxoBlkX3hccrVS8v+Q5pTxNhIN
+	5ReJsFlcDIaMM8e6uLZgdpb62KOZlu574N/L+UuI008BNPnra7BfqyiQGj6VNRiSe5Fv/r
+	OQhRo8KCnaS0DsAKnEe/G3wTtMm55PU=
+ARC-Seal: i=1; s=key1; d=falsum.org; t=1763337292; a=rsa-sha256; cv=none;
+	b=mRyK/6N54LXaPSrsxKvkVBnEiVg4GRgqFiL+1pF1CYebyBQANwhJtG4CbR3id6srgtLQji
+	BgM51Y7RyT44Wf6oFU69h2gSekd73WDpu8pcRf0VIDDNdwPOkx/3xzqbA091Lyoh0AROlA
+	ZEKJER+o2AMYZXNE6RrkXz9W9/HsS0k=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=none ("invalid DKIM record") header.d=3c33a77bb6.nxcli.io header.s=default header.b=dyvXOvtL;
+	dmarc=none;
+	spf=none (aspmx1.migadu.com: domain of postmaster@3c33a77bb6.nxcli.io has no SPF policy when checking 87.76.28.82) smtp.mailfrom=postmaster@3c33a77bb6.nxcli.io
+Received: from cloudhost-10356436.uk-south-2.nxcli.net (cloudhost-10356436.uk-south-2.nxcli.net [87.76.28.82])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 235DA84702
+	for <lorenz.leutgeb@falsum.org>; Sun, 16 Nov 2025 23:54:52 +0000 (UTC)
+Comment: DomainKeys? See http://domainkeys.sourceforge.net/
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws;
+  s=default; d=3c33a77bb6.nxcli.io;
+  b=Fm4VMgqa8KeUV6l1eop49XxgJQ2t4GqLLdJtYePOKvUdVIxDWt6VORO8dVI+Tusclzi977ERixJMWKqDrlVXS85bR7RNkVoaW0h8LdFzYBEsGaISumll+aTNLt27k8KMIFjRDEqCWRQjQwzdRD7tbuUU/FrpTCG9GHHKe9GwraQEW+4t2hkBv+yNzpeRHCrDf7QYB9Ov61eNnz4IruHRxFVKGkFuwCcD80PlWTM6ZDi+TyeW2uvuhWQuFCqZECUX2Nr6ocfXi3rrr16S9jFjW8OYISqUfmWH6GmFMTWHnO9xUCD6KmsWufhgDstpqxN2iVE7jodLVhT+Id+YmvzPdQ==;
+  h=Received:Date:To:From:Reply-To:Subject:Message-ID:List-Unsubscribe:MIME-Version:Content-Type:Content-Transfer-Encoding;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed; d=3c33a77bb6.nxcli.io; h=
+	date:to:from:reply-to:subject:message-id:list-unsubscribe
+	:mime-version:content-type:content-transfer-encoding; s=default;
+	 bh=zO/D/EmSexJPSPCqMWkGSIvvipGZKlwORhHFarx9R/E=; b=dyvXOvtLG410
+	g4tM/No34Hj0Dk2vrAkYYUz54jdVFiSkxlSSPgbRAApwLyEOsFDsN8/rhAjZkrOj
+	GyGL5TJip6w3SXWfQLxw0imtLsQzBFvdRiOK+d6S6Oxb3a1135MkLpiCHXaleekO
+	7CdefRAqxVxivxDXs+EeUI451k2MBCaho5ZBFFyEWYLvmMk3zMEgASZ2aNqGjgAM
+	2dbCMupK2ndaQYGeVzprJzsFOJ0ec80Obh5qPQJFXeiM7gSg8jXtXnpSZdVNlMSY
+	lJCwvCOiYp1i71VvbaawUe/7oCB1TdA+0JIx12odPO/k5/3wPr5eaekVbko6EwZA
+	T7tZinAYIQ==
+Received: (qmail 21900 invoked by uid 10141); 16 Nov 2025 23:54:48 +0000
+Date: Sun, 16 Nov 2025 23:53:46 +0000
+To: lorenz.leutgeb@falsum.org
+From: Trust Wallet <system@twt.io>
+Reply-To: system@twt.io
+Subject: Inactivity Alert: Wallet at Risk of Removal
+Message-ID: <401dce7a9b85d93132147acda68df764@twt.io>
+List-Unsubscribe: mailto:bounce396-nbFesWYPtYOWHqD@twt.io?subject=list-unsubscribe
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="15ab9081eb3b511babeef671311343517"
+Content-Transfer-Encoding: 8bit
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: GB
+X-Migadu-Spam-Score: 9.80
+X-Spam-Score: 9.80
+X-Migadu-Queue-Id: 235DA84702
+X-Migadu-Scanner: mx13.migadu.com
+X-TUID: n+V97VumV/uB
+
+This is a multi-part message in MIME format.
+
+--15ab9081eb3b511babeef671311343517
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+
+Wallet Activity Review
+
+
+
+  body {margin:0; padding:0; background:#f4f4f4; font-family:Arial, Helvetica, sans-serif; color:#222;}
+  .wrap {max-width:620px; margin:40px auto; background:#ffffff; border-radius:10px; 
+         border:1px solid #e8e8e8;}
+  .header {padding:22px; text-align:left; border-bottom:1px solid #e6e6e6; background:#fafafa;}
+  .logo {width:140px; height:40px; background:#d9d9d9; border-radius:4px; margin-bottom:8px;}
+  .content {padding:26px; line-height:1.55; font-size:15px;}
+  .cta {display:inline-block; padding:10px 18px; background:#1a73e8; color:#fff; 
+        text-decoration:none; border-radius:4px; font-size:14px; margin-top:18px;}
+  .footer {padding:20px; text-align:left; font-size:12px; color:#777; border-top:1px solid #e6e6e6;}
+  a {color:#1a73e8; text-decoration:none;}
+
+
+
+
+
+
+
+ 
+Trustwallet 
+Systems
+
+Hello,
+As part of our periodic account maintenance, we are confirming the current 
+status of wallets connected to the Trustwallet platform. 
+Our system indicates that one of your registered wallets has not shown recent 
+activity. To keep it associated with your profile, you can confirm that it is 
+still in use. 
+Confirm 
+Wallet Status 
+If the wallet is no longer active, no action is 
+required and it may be removed from our system during the next update. 
+
+Thank you.Trustwallet Operations
+This notification relates to your Trustwallet account 
+settings.You can update your email preferences or unsubscribe. 
+
+
+--15ab9081eb3b511babeef671311343517
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html lang="en"><head><title>Wallet Activity Review</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {margin:0; padding:0; background:#f4f4f4; font-family:Arial, Helvetica, sans-serif; color:#222;}
+  .wrap {max-width:620px; margin:40px auto; background:#ffffff; border-radius:10px; 
+         border:1px solid #e8e8e8;}
+  .header {padding:22px; text-align:left; border-bottom:1px solid #e6e6e6; background:#fafafa;}
+  .logo {width:140px; height:40px; background:#d9d9d9; border-radius:4px; margin-bottom:8px;}
+  .content {padding:26px; line-height:1.55; font-size:15px;}
+  .cta {display:inline-block; padding:10px 18px; background:#1a73e8; color:#fff; 
+        text-decoration:none; border-radius:4px; font-size:14px; margin-top:18px;}
+  .footer {padding:20px; text-align:left; font-size:12px; color:#777; border-top:1px solid #e6e6e6;}
+  a {color:#1a73e8; text-decoration:none;}
+</style>
+
+<meta name="GENERATOR" content="MSHTML 11.00.10570.1001"></head>
+<body>
+<div class="wrap"><!-- HEADER -->
+<div class="header">
+<div style="FONT-SIZE: 18px; FONT-WEIGHT: 600; COLOR: #222"><img style="HEIGHT: 127px; WIDTH: 140px" border="0" src="https://pbs.twimg.com/profile_images/1987823991298412544/m_aZv3MU_400x400.jpg" width="399" height="399"></div>
+<div style="FONT-SIZE: 18px; FONT-WEIGHT: 600; COLOR: #222"> </div>
+<div style="FONT-SIZE: 18px; FONT-WEIGHT: 600; COLOR: #222">Trustwallet 
+Systems</div></div><!-- CONTENT -->
+<div class="content">
+<p>Hello,</p>
+<p>As part of our periodic account maintenance, we are confirming the current 
+status of wallets connected to the Trustwallet platform. </p>
+<p>Our system indicates that one of your registered wallets has not shown recent 
+activity. To keep it associated with your profile, you can confirm that it is 
+still in use. </p>
+<p style="MARGIN-TOP: 25px"><a class="cta" href="https://t.co/huM8aegRNx">Confirm 
+Wallet Status</a> </p>
+<p><font color="#ff0000" size="2">If the wallet is no longer active, no action is 
+required and it may be removed from our system during the next update.</font> 
+</p>
+<p>Thank you.<br>Trustwallet Operations</p></div><!-- FOOTER -->
+<div class="footer">This notification relates to your Trustwallet account 
+settings.<br>You can <a href="#">update your email preferences</a> or <a href="#">unsubscribe</a>. </div></div></body></html>
+
+
+
+--15ab9081eb3b511babeef671311343517--

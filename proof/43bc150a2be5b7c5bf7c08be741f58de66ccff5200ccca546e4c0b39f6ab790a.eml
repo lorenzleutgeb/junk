@@ -1,0 +1,273 @@
+Return-Path: <noreply@sabe3-6178e.firebaseapp.com>
+Delivered-To: lorenz.leutgeb@htlwienwest-alumni.at
+Received: from soraProxy0.migadu.com ([2001:41d0:303:ff4d::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms4.migadu.com with LMTPS
+	id gCzRMbaNvWkSRQAAvAYmHA
+	(envelope-from <noreply@sabe3-6178e.firebaseapp.com>)
+	for <lorenz.leutgeb@htlwienwest-alumni.at>; Fri, 20 Mar 2026 19:11:02 +0100
+X-Envelope-To: kontakt@htlwienwest-alumni.at
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=Y4X7weR5;
+	spf=pass (aspmx1.migadu.com: domain of noreply@sabe3-6178e.firebaseapp.com designates 2607:f8b0:4864:20::c47 as permitted sender) smtp.mailfrom=noreply@sabe3-6178e.firebaseapp.com;
+	dmarc=none
+ARC-Seal: i=1; s=key1; d=htlwienwest-alumni.at; t=1774030261; a=rsa-sha256;
+	cv=none;
+	b=dVPym06+sx9UUZQ8sU0jKsuMdN6B0X698yeekn1fr8ROJnOtHv25QGhivguzoT1WU/9lm2
+	qfzuhEI9IRPulYytJQuM/iqY++9bj7u9Ctgcsedzs0pTJWJMDLN3j14tqDdpNxEBAzv/0c
+	WDp9Anh7UZRdlAEx+z3E0A/82jSsF6bk+sY/Npp49pVTqYk51vuslNyTE0ZMwziCjPVrkX
+	kx19GUZ0aHdHqN2RpHx6Lq9PV4zZO27Ex8pbaYmGEr09cqTiTOiufzW+exKosJvuzR9VGn
+	bGCCyNpgnymMLqv5wkylqOcid+6by1Q8f+Wt/lD0/3Tnw3edayNfp/DTC++crw==
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=firebaseapp.com header.s=20230601 header.b=Y4X7weR5;
+	spf=pass (aspmx1.migadu.com: domain of noreply@sabe3-6178e.firebaseapp.com designates 2607:f8b0:4864:20::c47 as permitted sender) smtp.mailfrom=noreply@sabe3-6178e.firebaseapp.com;
+	dmarc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=htlwienwest-alumni.at; s=key1; t=1774030261;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=JY/gme5cGSzF2D8TQ0MdQvYw+Rgq2hIh2NXb7H/KrnE=;
+	b=Wv0E/jn1AM2Dk8QqBpBGzycrCJX1hs7so6tRFLeLX/3/ilJ4FwE7RzPUqCv12hFrMQU3F9
+	eeIsdPHRa0f41IgaNUnwUY8c2fQU4yHq7/ApfP1vqpScRcL3lgWirjH65YlTgd3ONMogQI
+	HUscwvRZM4kTkhBXOOVDGnzFnkVmczPX5X8n6PhY1JxHwtF+vCEbr+8X8m81T5dZf3G5G4
+	h14rQHQym5HT1c+xe8DN5U2aLnbbiBnsldz5U6naidEijFDEzzSDJaj8VP3JmPyIi7vtkV
+	mm7fZ+ROnLZh8yulUdB25HK2tVRMz/wG+IBcF57g8ilFeS4hqzttTkR6RyegEw==
+Received: from mail-oo1-xc47.google.com (mail-oo1-xc47.google.com [IPv6:2607:f8b0:4864:20::c47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 77DA49A533
+	for <kontakt@htlwienwest-alumni.at>; Fri, 20 Mar 2026 18:10:51 +0000 (UTC)
+Received: by mail-oo1-xc47.google.com with SMTP id 006d021491bc7-672c40f3873so42617877eaf.2
+        for <kontakt@htlwienwest-alumni.at>; Fri, 20 Mar 2026 11:10:51 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=firebaseapp.com; s=20230601; t=1774030241; x=1774635041; darn=htlwienwest-alumni.at;
+        h=to:from:subject:date:message-id:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=JY/gme5cGSzF2D8TQ0MdQvYw+Rgq2hIh2NXb7H/KrnE=;
+        b=Y4X7weR51qd2Q01OOagUxWW9vax8vLagEJDKh7uhPZSJwan086X67CSxzZLzdSwkJq
+         o7tZ77a64BgHcTlr9889Hksay8queRfjaaFNlYNH5iP5EEyAKNtP2ReOWR+9bjW3cuFT
+         cbvL4RLrfB9Tm0U7CzmQINoxWk9dPGMLafPo5V8thJhl9ogbQh7MJcz2rHrD86IWsiZO
+         cYsf2Kzgoa51LgZg38lJNdCHvhwlO2HJukRwPCLqYyx+QRRB05ntDTIhGH0pX9/wOQqS
+         k/vM8ABa4RrQ0cPWO2xUxfgkZNaiU4dwtTT7ULacOTF65lzeCXpvqpaHGzVXG6iSa6D0
+         lhLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1774030241; x=1774635041;
+        h=to:from:subject:date:message-id:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=JY/gme5cGSzF2D8TQ0MdQvYw+Rgq2hIh2NXb7H/KrnE=;
+        b=syRDNssIutb/w/xqlygz+hxd1xfmXZG3lBYPHofzwa/qnM+iD6/fcV6GVbAD1/hltj
+         cJUlfvMipDUGSmRHHWfc6i2M4beNrAOP/SJ1FB9gwHCJymiAa871bb1/gJ1faNgNMEZv
+         Gg1v7qf9cx1CMENPWwpOhWNZp8ZIUryllz5/kgsFyB1bI7dN8UUY3Bs21D+Q4bY/ciL6
+         /hZ9jQXrO5TFIdSXjYRqCZkKk1/pTNJTZTDWbxtIgZyUBMru6A+S4JBhxoZwLN8RchFy
+         KIjwQGYHs9BnRR2NUjLMNxATPSN4OhIJiO/q3rnVKC55aE+C20BMXv0X2GmFZ91o78qg
+         kfVg==
+X-Gm-Message-State: AOJu0Yy8fmv4m4pXh6+hIzUPfZGoxPL403TtLrHnMi+q8zmrSkTmt07X
+	C1XPVJVq3m43V4LX68Qt9jGHVsbqhGxD6vGtKGQGPbQK7gwU3d/Nj56qCikKTMpsUVSRdGjfbCp
+	V1dFeipYrhg==
+MIME-Version: 1.0
+X-Received: by 2002:a05:6820:150a:b0:67b:db23:4f74 with SMTP id
+ 006d021491bc7-67c22ff0011mr2799168eaf.68.1774030240778; Fri, 20 Mar 2026
+ 11:10:40 -0700 (PDT)
+Message-ID: <000000000000528baa064d789a1e@google.com>
+Date: Fri, 20 Mar 2026 18:10:40 +0000
+Subject: =?UTF-8?Q?The_LAST_TV_subscription_you_will_ever_need_=F0=9F=9A=80_kon?=
+	=?UTF-8?Q?takt=40htlwienwest=2Dalumni=2Eat?=
+From: MEGIPTV Official Hub <noreply@sabe3-6178e.firebaseapp.com>
+To: kontakt@htlwienwest-alumni.at
+Content-Type: multipart/alternative; boundary="000000000000528b9f064d789a1b"
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: US
+X-Migadu-Scanner: mx13.migadu.com
+X-Migadu-Spam-Score: 4.86
+X-Spam-Score: 4.86
+X-Migadu-Queue-Id: 77DA49A533
+X-TUID: pVxt+fW5BuPe
+
+--000000000000528b9f064d789a1b
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+RnJvbTogTUVHSVBUViBPZmZpY2lhbCBIdWINClN1YmplY3Q6IFRoZSBMQVNUIFRWIHN1YnNjcmlw
+dGlvbiB5b3Ugd2lsbCBldmVyIG5lZWQg8J+agCAgDQprb250YWt0QGh0bHdpZW53ZXN0LWFsdW1u
+aS5hdA0KDQoNCk1FR0lQVFYNCg0KDQpUSEUgTUFTVEVSIEdBVEVXQVkNCg0KSGkga29udGFrdEBo
+dGx3aWVud2VzdC1hbHVtbmkuYXQsDQpBbGwgY2hhbm5lbHMuIEFsbCBkZXZpY2VzLiBObyBidWZm
+ZXJpbmcuIE5vIGNvbXBhcmlzb24uDQoNCg0K4pyTIDEwLDAwMCsgTGl2ZSBQcmVtaXVtIENoYW5u
+ZWxzDQoNCuKckyAxMDAsMDAwKyBNb3ZpZXMgJiBTZXJpZXMgKDRLLzhLKQ0KDQrinJMgRXZlcnkg
+TWFqb3IgU3BvcnRzIEV2ZW50IFdvcmxkLVdpZGUNCg0K4pyTIEFsbCBEZXZpY2VzIChGaXJlc3Rp
+Y2ssIFNtYXJ0IFRWLCBNb2JpbGUpDQoNCuKckyBBbnRpLUZyZWV6ZSB2Mi4wIFRlY2hub2xvZ3kN
+Cg0KDQoxIE1PTlRIIOKCrDE1Ljk5IEdldCBQbGFuIDEyIE1PTlRIUyDigqw2OS45OSBHZXQgUGxh
+biAyNCBNT05USFMgMTE5Ljk5IEdldCBQbGFuICANCjM2IE1PTlRIUyDigqwxNjkuOTkgR2V0IFBs
+YW4NCg0KU3VwcG9ydGVkIEV2ZXJ5d2hlcmUNCg0KRmlyZXN0aWNrIFNtYXJ0IFRWIEFuZHJvaWQv
+aU9TIEFwcGxlIFRWIE1BRy9FbmlnbWEyDQoNCk91ciBpbmZyYXN0cnVjdHVyZSBpcyBvcHRpbWl6
+ZWQgZm9yIHNwZWVkIGFuZCByZWxpYWJpbGl0eS4gTm8gbWF0dGVyIHdoZXJlICANCnlvdSBhcmUg
+b3Igd2hhdCBkZXZpY2UgeW91IHVzZSwgTUVHSVBUViBkZWxpdmVycyB0aGUgaGlnaGVzdCBiaXRy
+YXRlICANCndpdGhvdXQgdGhlIGJ1ZmZlcmluZyBvZiBsZWdhY3kgcHJvdmlkZXJzLg0KSW5zdGFu
+dCBBY3RpdmF0aW9uIHZpYSBXaGF0c0FwcA0KT25lIHN1YnNjcmlwdGlvbi4gVW5saW1pdGVkIDRL
+IGVudGVydGFpbm1lbnQuDQoNCg0KwqkgMjAyNiBNRUdJUFRWIE9mZmljaWFsLiBFdXJvcGUncyAj
+MSBQcmVtaXVtIFByb3ZpZGVyLg0KDQoNCg==
+--000000000000528b9f064d789a1b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"background: #0f172a; color: #fff; padding: 20px; font-family:=
+ sans-serif; font-size: 14px; border-bottom: 3px solid #6366f1; margin-bott=
+om: 25px;">
+    <strong>From:</strong> MEGIPTV Official Hub<br>
+    <strong>Subject:</strong> The LAST TV subscription you will ever need =
+=F0=9F=9A=80 kontakt@htlwienwest-alumni.at
+</div>
+
+<!DOCTYPE html>
+<html lang=3D"en">
+<head>
+    <meta charset=3D"UTF-8">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0">
+    <style>
+    body { margin: 0; padding: 0; background-color: #0f172a; font-family: '=
+Inter', sans-serif; color: #f1f5f9; }
+    .wrapper { max-width: 600px; margin: 20px auto; background: #1e293b; bo=
+rder-radius: 20px; border: 1px solid #334155; overflow: hidden; }
+    .header { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)=
+; padding: 40px 20px; text-align: center; }
+    .logo { font-size: 2.2rem; font-weight: 900; color: #fff; text-shadow: =
+0 2px 10px rgba(0,0,0,0.2); }
+    .content { padding: 40px 30px; }
+    .content h1 { font-size: 2rem; font-weight: 800; color: #fff; margin-bo=
+ttom: 20px; text-align: center; line-height: 1.2; }
+    .content p { color: #94a3b8; font-size: 1.05rem; line-height: 1.6; marg=
+in-bottom: 25px; text-align: center; }
+    .feature-list { background: #0f172a; border-radius: 15px; padding: 25px=
+; margin-bottom: 30px; }
+    .feature-item { display: flex; align-items: center; gap: 12px; margin-b=
+ottom: 12px; font-size: 1.05rem; display: block; text-align: left; padding-=
+left: 10px; }
+    .feature-item span { color: #10b981; font-weight: bold; }
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15p=
+x; margin-bottom: 30px; }
+    .plan-card { background: #0f172a; border: 1px solid #334155; border-rad=
+ius: 12px; padding: 20px; text-align: center; text-decoration: none; color:=
+ inherit; transition: 0.3s; }
+    .plan-card:hover { border-color: #6366f1; transform: translateY(-4px); =
+box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+    .plan-card.featured { border: 2px solid #6366f1; background: #1e1b4b; }
+    .plan-dur { font-size: 0.85rem; font-weight: 700; color: #64748b; text-=
+transform: uppercase; margin-bottom: 8px; display: block; }
+    .plan-price { font-size: 1.8rem; font-weight: 900; color: #fff; margin-=
+bottom: 8px; display: block; }
+    .btn-card { display: block; background: #6366f1; color: #fff; text-deco=
+ration: none; padding: 10px; border-radius: 6px; font-weight: 700; font-siz=
+e: 0.9rem; }
+    .btn-main { display: block; background: linear-gradient(135deg, #6366f1=
+ 0%, #8b5cf6 100%); color: #fff; text-decoration: none; text-align: center;=
+ padding: 18px; border-radius: 12px; font-weight: 800; font-size: 1.15rem; =
+margin-top: 20px; }
+    .footer { padding: 30px; text-align: center; color: #475569; font-size:=
+ 0.85rem; border-top: 1px solid #334155; }
+    @media (max-width: 500px) { .pricing-grid { grid-template-columns: 1fr;=
+ } }
+</style>
+</head>
+<body>
+    <div class=3D"wrapper">
+        <div class=3D"header">
+            <div class=3D"logo">MEGIPTV</div>
+        </div>
+        <div class=3D"content">
+            <h1>THE MASTER GATEWAY</h1>
+            <p>Hi kontakt@htlwienwest-alumni.at,<br>All channels. All devic=
+es. No buffering. No comparison.</p>
+           =20
+           =20
+        <div class=3D"feature-list">
+            <div class=3D"feature-item"><span>=E2=9C=93</span> 10,000+ Live=
+ Premium Channels</div>
+            <div class=3D"feature-item"><span>=E2=9C=93</span> 100,000+ Mov=
+ies & Series (4K/8K)</div>
+            <div class=3D"feature-item"><span>=E2=9C=93</span> Every Major =
+Sports Event World-Wide</div>
+            <div class=3D"feature-item"><span>=E2=9C=93</span> All Devices =
+(Firestick, Smart TV, Mobile)</div>
+            <div class=3D"feature-item"><span>=E2=9C=93</span> Anti-Freeze =
+v2.0 Technology</div>
+        </div>
+   =20
+           =20
+            <div class=3D"pricing-grid">
+                <a href=3D"https://wa.me/33756757966?text=3DHello%2C%20I%27=
+m%20interested%20in%20the%201%20MONTH%20plan%20for%20%E2%82%AC15.99.%20My%2=
+0email%20is%20kontakt@htlwienwest-alumni.at." class=3D"plan-card ">
+                    <span class=3D"plan-dur">1 MONTH</span>
+                    <span class=3D"plan-price">=E2=82=AC15.99</span>
+                    <span class=3D"btn-card">Get Plan</span>
+                </a>
+           =20
+                <a href=3D"https://wa.me/33756757966?text=3DHello%2C%20I%27=
+m%20interested%20in%20the%2012%20MONTHS%20plan%20for%20%E2%82%AC69.99.%20My=
+%20email%20is%20kontakt@htlwienwest-alumni.at." class=3D"plan-card featured=
+">
+                    <span class=3D"plan-dur">12 MONTHS</span>
+                    <span class=3D"plan-price">=E2=82=AC69.99</span>
+                    <span class=3D"btn-card">Get Plan</span>
+                </a>
+           =20
+                <a href=3D"https://wa.me/33756757966?text=3DHello%2C%20I%27=
+m%20interested%20in%20the%2024%20MONTHS%20plan%20for%20119.99.%20My%20email=
+%20is%20kontakt@htlwienwest-alumni.at." class=3D"plan-card ">
+                    <span class=3D"plan-dur">24 MONTHS</span>
+                    <span class=3D"plan-price">119.99</span>
+                    <span class=3D"btn-card">Get Plan</span>
+                </a>
+           =20
+                <a href=3D"https://wa.me/33756757966?text=3DHello%2C%20I%27=
+m%20interested%20in%20the%2036%20MONTHS%20plan%20for%20%E2%82%AC169.99.%20M=
+y%20email%20is%20kontakt@htlwienwest-alumni.at." class=3D"plan-card ">
+                    <span class=3D"plan-dur">36 MONTHS</span>
+                    <span class=3D"plan-price">=E2=82=AC169.99</span>
+                    <span class=3D"btn-card">Get Plan</span>
+                </a>
+            </div>
+           =20
+           =20
+            <h2 style=3D"font-size: 1.4rem; color: #fff; margin-bottom: 15p=
+x; text-align: center;">Supported Everywhere</h2>
+            <div style=3D"text-align: center; margin-bottom: 25px;">
+                <span style=3D"background: #334155; padding: 5px 10px; bord=
+er-radius: 4px; margin: 3px; display: inline-block;">Firestick</span>
+                <span style=3D"background: #334155; padding: 5px 10px; bord=
+er-radius: 4px; margin: 3px; display: inline-block;">Smart TV</span>
+                <span style=3D"background: #334155; padding: 5px 10px; bord=
+er-radius: 4px; margin: 3px; display: inline-block;">Android/iOS</span>
+                <span style=3D"background: #334155; padding: 5px 10px; bord=
+er-radius: 4px; margin: 3px; display: inline-block;">Apple TV</span>
+                <span style=3D"background: #334155; padding: 5px 10px; bord=
+er-radius: 4px; margin: 3px; display: inline-block;">MAG/Enigma2</span>
+            </div>
+            <p>Our infrastructure is optimized for speed and reliability. N=
+o matter where you are or what device you use, MEGIPTV delivers the highest=
+ bitrate without the buffering of legacy providers.</p>
+       =20
+           =20
+            <a href=3D"https://wa.me/33756757966?text=3DHello%2C%20I%27m%20=
+interested%20in%20the%20IPTV%20service.%20My%20email%20is%20kontakt@htlwien=
+west-alumni.at.%20What%20is%20the%20price%3F" class=3D"btn-main">Instant Ac=
+tivation via WhatsApp</a>
+           =20
+            <p style=3D"margin-top: 30px; font-size: 0.9rem; font-weight: 6=
+00; color: #fff;">
+                One subscription. Unlimited 4K entertainment.
+            </p>
+        </div>
+        <div class=3D"footer">
+            <p>&copy; 2026 MEGIPTV Official. Europe's #1 Premium Provider.<=
+/p>
+        </div>
+    </div>
+    <img src=3D"https://track5-bajmxrtysa-ew.a.run.app/r?id=3Dmegiptvuk&typ=
+e=3Dpixel&u=3Dkontakt@htlwienwest-alumni.at" width=3D"1" height=3D"1" borde=
+r=3D"0" />
+</body>
+</html>
+--000000000000528b9f064d789a1b--

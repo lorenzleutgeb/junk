@@ -1,0 +1,250 @@
+Return-Path: <aipublicationjournal@gmail.com>
+Delivered-To: lorenz
+Received: from maniac ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas with LMTPS
+	id WFUYK3gPsGhpWQgAOyvQ4w:P2
+	(envelope-from <aipublicationjournal@gmail.com>)
+	for <lorenz>; Thu, 28 Aug 2025 10:12:40 +0200
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by maniac with LMTPS
+	id WFUYK3gPsGhpWQgAOyvQ4w
+	(envelope-from <aipublicationjournal@gmail.com>); Thu, 28 Aug 2025 10:12:40 +0200
+Received: from mail-oa1-f49.google.com ([209.85.160.49]:61869)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <aipublicationjournal@gmail.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1urXkL-0000000B8Zy-3nBg;
+	Thu, 28 Aug 2025 10:12:40 +0200
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-30ccec50c0aso625392fac.3;
+        Thu, 28 Aug 2025 01:12:37 -0700 (PDT)
+X-Notes-Item: [G]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  DKIM_TRACE  DMARC_POLICY_ALLOW  RCVD_TLS_LAST  R_DKIM_ALLOW  RWL_MAILSPIKE_GOOD  FREEMAIL_TO  ARC_NA  MIME_TRACE  RCPT_COUNT_TWELVE  FREEMAIL_FROM  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  DWL_DNSWL_NONE  
+    [/] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_VALID DKIM_SIGNED DKIM_VALID_EF BAYES_00 DEAR_SOMETHING FREEMAIL_FROM RCVD_IN_MSPIKE_H3 HTML_MESSAGE RCVD_IN_MSPIKE_WL ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1756368756; x=1756973556; darn=mpi-inf.mpg.de;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=HjwS+b0pxQhZ1GPEYxumshEb1zxosAIjO+X/SOKNvoQ=;
+        b=Q3Sk6/LcZ1C1onOryW6SmM58wkuPkN5XD5QaEIoLuQaKqcip78MvCp2+4em4gm2u2z
+         FfbmZkUSHpbiYrg30X3crW+haMdo1rgv+Kf25dfn0xfKdr/wBac0/J6e3I2UTC4X/WZV
+         n4FZQsDdmJ28JuUVTDZ9ADtNH9ppfWQfGw5UGyEr/R2jF+e97kXJYadDOOZsJcdzt/c2
+         eEBKsVmfpDNt5wVdBvFB0cA46g+s5bD4n4eFgHA9vU5FDzu4ZAJ13pzeNXUdNt5+qoqd
+         5ln4QG9Y8oD/aOJGxupt0PAKtcDM5ee2z6CJIE73kZboNL8U16FbUqYlI9jprWTGaXW1
+         ykbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1756368756; x=1756973556;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=HjwS+b0pxQhZ1GPEYxumshEb1zxosAIjO+X/SOKNvoQ=;
+        b=avP3Vbpl8mjExQYUCqcaeQg+cA53ezxj0E7XwUj2+gyktefgcAfe52rg/C5JuhX6CO
+         j/8WBaailg1CcHV9YaMjSN+NdxAY59eVmpgdu0scfw3gMPU1gCif43xtXqG3qWSLVEDn
+         DgzScQ+2Op9Qr7IrjOfwO7QAD75kA+9Kcu7T963gTG8JoBA9K7WiCM9mvelFLLt8bbAU
+         wMlDXkCQM2WUkE1HDayD25x8Xk8U3dBGzBDr8XW9S0ZXTBHCg/QfjWACS3oNZri0kNBi
+         Hr7KKHt5JDIAr8A1PndeIR1EvaBrtrRZmrFE31HQr87RzAPp0nokrLd3xYB4ufvd75px
+         Rctw==
+X-Forwarded-Encrypted: i=1; AJvYcCU3DKuSBQFvRVyhkG1VeqEoUFpRu0Yrq/6GPd+bzQZVniiPZ0f35o3Fd6MAvX8PVorUSk4+vPQ4i6fikA==@mpi-inf.mpg.de, AJvYcCUI1D6qzBfjA+t8CTiu6HxXHV1ckkl3WIddLKn3aMoENVU/TDS/+CbBBPf/XYN4KgXjZCt60o4=@mpi-inf.mpg.de, AJvYcCVFGKgngdJ1SkpQVE4ngnLpq06aOPs4sAs8jLxD915EfddB75mL8e55wq44XpHFNTlo2NqXYCQodQ==@mpi-inf.mpg.de, AJvYcCViACSOWe9qTohefporzJl54YzYd6YTGdpXst69dzG+1BQ3GREN66dPeTvQW1bfGDYS9MwS2JLbDWY=@mpi-inf.mpg.de
+X-Gm-Message-State: AOJu0YyZZxVvo7cGpIJaKcEmq+rtPQyaM9imPaDuSuyzrmLtT6IRd9ek
+	CqsFkzqpQ38Rt/r1sgC10mickam25Ju/qOYlZaKVIkyysCUXvpJtd8Ux6hQo/1AXrLYUKMNZyan
+	uuTe4BJNLEMdbdlHXNvd+ZhGFJx0O7is=
+X-Gm-Gg: ASbGncu2qWwMkKSOBbi6yQqTKN7geERcXuvaMXJKPtPW7SuedriZAngX3j/h4Gt8xlK
+	Vg7GEZp6q0RF+cWnTdR7X+hwYFw42QhczaFbzSloVRd7ytbf+Y0//cj1We3krXjyK0+79DzFDcz
+	DTnLOyL9yvyBFYiMGSJv3EOL7yvQgn89wwlZ9aOIDFlGZC2Mo8rated9r9TpuyKeqzYgfznut4P
+	guCeiSEf8qRtn3G3BXVnh2cLcgDRC669L1JK+cFbPA7ew==
+X-Google-Smtp-Source: AGHT+IEI+u5yGWFAJdAx4YoGC6DsQ5n1PUezGIXqhfND2MNUo6wqB3EESzK9RHmRvsDHy1M6bpzSiUX9R2eBS38F0AA=
+X-Received: by 2002:a05:6870:204d:b0:306:9e57:9749 with SMTP id
+ 586e51a60fabf-314dcee102amr11214437fac.37.1756368756244; Thu, 28 Aug 2025
+ 01:12:36 -0700 (PDT)
+MIME-Version: 1.0
+References: <CAJqfSvETGA3JhmCOAtYHKAdy2qPE7n4PbbdaKrO-N62n_VGXdw@mail.gmail.com>
+In-Reply-To: <CAJqfSvETGA3JhmCOAtYHKAdy2qPE7n4PbbdaKrO-N62n_VGXdw@mail.gmail.com>
+From: Research Journal <aipublicationjournal@gmail.com>
+Date: Thu, 28 Aug 2025 13:42:22 +0530
+X-Gm-Features: Ac12FXwG3FEwadgAKAoiThohy3OXU1vehgSFUviXmO15JqKrpmpPjQ4PhDQyvQs
+Message-ID: <CAJqfSvERbPac7grL=+=U294LrpmnaAKh=pKmcB9XXPrCstyQJA@mail.gmail.com>
+Subject: Publication and Paper translation Service 28 August 2025
+To: frederic.precioso@univ-cotedazur.fr, julien.muller@ezako.com, 
+	jiyang.zhang@utexas.edu, yuki.liu@utexas.edu, gligoric@utexas.edu, 
+	legunsen@cornell.edu, august@utexas.edu, Olivia.Boorom@ku.edu, 
+	Miriam.Lense@vanderbilt.edu, maria.c.alviar-guzman@vumc.org, 
+	elvira@fdi.ucm.es, gilles.dowek@ens-paris-saclay.fr, yoni206@gmail.com, 
+	ying1123@stanford.edu, axi.weininger@tum.de, ashok@in.tum.de, 
+	Krishnendu.Chatterjee@ist.ac.at, jan.kretinsky@in.tum.de, 
+	mbromber@mpi-inf.mpg.de, lorenz@mpi-inf.mpg.de, weidenb@mpi-inf.mpg.de, 
+	patrick.koopmann@tu-dresden.de, sophie.tourret@inria.fr, 
+	weidenbach@mpi-inf.mpg.de, jayvijay198638@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000cf84fa063d687785"
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: -1.1 (-)
+X-RSPAMD-Report: Action: no action
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: RCVD_COUNT_TWO(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: TO_MATCH_ENVRCPT_SOME(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MID_RHS_MATCH_FROMTLD(0.00)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: RWL_MAILSPIKE_GOOD(-0.10)
+ Symbol: FREEMAIL_TO(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCPT_COUNT_TWELVE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: FREEMAIL_ENVFROM(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Message-ID: CAJqfSvERbPac7grL=+=U294LrpmnaAKh=pKmcB9XXPrCstyQJA@mail.gmail.com
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.160.49 listed in list.dnswl.org]
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  2.0 DEAR_SOMETHING BODY: Contains 'Dear (something)'
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [aipublicationjournal(at)gmail.com]
+ * -0.0 RCVD_IN_MSPIKE_H3 RBL: Good reputation (+3)
+ *      [209.85.160.49 listed in wl.mailspike.net]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -0.0 RCVD_IN_MSPIKE_WL Mailspike good senders
+ -------------------------------------------------------------------------------
+ * -0.1 Total Score
+X-Spam-MPI-Level: [G]   FROM_HAS_DN  FROM_EQ_ENVFROM  RCVD_COUNT_TWO  TO_DN_NONE  TO_MATCH_ENVRCPT_SOME  MIME_GOOD  MID_RHS_MATCH_FROMTLD  NEURAL_HAM  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  DKIM_TRACE  DMARC_POLICY_ALLOW  RCVD_TLS_LAST  R_DKIM_ALLOW  RWL_MAILSPIKE_GOOD  FREEMAIL_TO  ARC_NA  MIME_TRACE  RCPT_COUNT_TWELVE  FREEMAIL_FROM  FREEMAIL_ENVFROM  RCVD_IN_DNSWL_NONE  DWL_DNSWL_NONE  
+    [/] RCVD_IN_DNSWL_NONE DKIM_VALID_AU DKIM_VALID DKIM_SIGNED DKIM_VALID_EF BAYES_00 DEAR_SOMETHING FREEMAIL_FROM RCVD_IN_MSPIKE_H3 HTML_MESSAGE RCVD_IN_MSPIKE_WL 
+X-MPI-Decontamination: 97DB3D530D0A611DD25791275C91311393176779
+X-TUID: dUFUr4eJDfOj
+
+--000000000000cf84fa063d687785
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Sir/Madam,
+
+We invite you and your colleagues to submit research papers for fast-track
+publication in our reputed journal. All accepted papers are published with
+a DOI and are indexed on Google Scholar, ensuring global visibility and
+academic recognition. Kindly share this information with other researchers
+and your colleagues also.
+
+1. International Journal of English Language, Education and Literature
+Studies (IJEEL) ISSN: 2583-3812, www.ijeel.org, Email;
+chiefeditor.ijeel@gmail.com
+
+2. International Journal of Language, Literature and Culture (IJLLC). ISSN:
+2582-9823, https://aipublications.com/, Email:
+editor.aipublications@gmail.com
+
+3. International Journal of Teaching, Learning and Education Development
+(IJTLE), ISSN: 2583-4371, https://ijtle.com, Email: editor.ijtle@gmail.com
+
+4. International Journal of Advanced Engineering, Management, and Science
+(IJAEMS).  ISSN: 2454-1311, https://ijaems.com/, Email:
+ijaems.editor@gmail.com
+
+5. International Journal of Advanced Engineering Research and Science
+(IJAERS), ISSN:2349-6495(P)| 2456-1908(O), CAPES, https://ijaers.com/,
+Email: editor.ijaers@gmail.com
+
+6. International Journal of Environment, Agriculture, and Biotechnology
+(IJEAB). ISSN: 2456-1878, https://ijeab.com/, editor.ijeab@gmail.com
+
+For the upcoming conference (Online) and Registration for Certificate
+requirement of presentation, Session Chair, Speaker, Editor, Reviewer,
+Award of Excellence (in different field), Please visit:
+https://irdcp.org/conferences, Email: conference.irdcp@gmail.com
+
+Queries on WhatSapp: +91-7424950531
+
+You can also avail our professional paper writing assistance services and
+translation services.
+
+Thanks and Regards
+Chitresh Bhati
+Editor
+
+--000000000000cf84fa063d687785
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr"><span style=3D"background-color:transparent;font-family:georgia,se=
+rif">Dear Sir/Madam,<br></span><span style=3D"background-color:transparent;=
+font-family:georgia,serif"><br>We invite you and your colleagues to submit =
+research papers for fast-track publication in our reputed journal. All acce=
+pted papers are published with a DOI and are indexed on Google Scholar, ens=
+uring global visibility and academic recognition. Kindly share this informa=
+tion with other researchers and your colleagues also.<br></span><span style=
+=3D"background-color:transparent;font-family:georgia,serif"><br>1. Internat=
+ional Journal of English Language, Education and Literature Studies (IJEEL)=
+ ISSN: 2583-3812,=C2=A0</span><a href=3D"http://www.ijeel.org/" target=3D"_=
+blank">www.ijeel.org</a><span style=3D"background-color:transparent;font-fa=
+mily:georgia,serif">, Email;=C2=A0</span><a href=3D"mailto:chiefeditor.ijee=
+l@gmail.com" target=3D"_blank">chiefeditor.ijeel@gmail.com</a><br style=3D"=
+font-family:georgia,serif"><span style=3D"background-color:transparent;font=
+-family:georgia,serif"><br>2. International Journal of Language, Literature=
+ and Culture (IJLLC). ISSN: 2582-9823,=C2=A0</span><a href=3D"https://aipub=
+lications.com/" target=3D"_blank">https://aipublications.com/</a><span styl=
+e=3D"background-color:transparent;font-family:georgia,serif">, Email:=C2=A0=
+</span><a href=3D"mailto:editor.aipublications@gmail.com" target=3D"_blank"=
+>editor.aipublications@gmail.com</a><br style=3D"font-family:georgia,serif"=
+><span style=3D"background-color:transparent;font-family:georgia,serif"><br=
+>3. International Journal of Teaching, Learning and Education Development (=
+IJTLE), ISSN: 2583-4371,=C2=A0</span><a href=3D"https://ijtle.com/" target=
+=3D"_blank">https://ijtle.com</a><span style=3D"background-color:transparen=
+t;font-family:georgia,serif">, Email:=C2=A0</span><a href=3D"mailto:editor.=
+ijtle@gmail.com" target=3D"_blank">editor.ijtle@gmail.com</a><br style=3D"f=
+ont-family:georgia,serif"><span style=3D"background-color:transparent;font-=
+family:georgia,serif"><br>4. International Journal of Advanced Engineering,=
+ Management, and Science (IJAEMS).=C2=A0 ISSN: 2454-1311,=C2=A0</span><a hr=
+ef=3D"https://ijaems.com/" target=3D"_blank">https://ijaems.com/</a><span s=
+tyle=3D"background-color:transparent;font-family:georgia,serif">, Email:=C2=
+=A0</span><a href=3D"mailto:ijaems.editor@gmail.com" target=3D"_blank">ijae=
+ms.editor@gmail.com</a><br style=3D"font-family:georgia,serif"><span style=
+=3D"background-color:transparent;font-family:georgia,serif"><br>5. Internat=
+ional Journal of Advanced Engineering Research and Science (IJAERS), ISSN:2=
+349-6495(P)| 2456-1908(O), CAPES,=C2=A0</span><a href=3D"https://ijaers.com=
+/" target=3D"_blank">https://ijaers.com/</a><span style=3D"background-color=
+:transparent;font-family:georgia,serif">, Email:=C2=A0</span><a href=3D"mai=
+lto:editor.ijaers@gmail.com" target=3D"_blank">editor.ijaers@gmail.com</a><=
+br style=3D"font-family:georgia,serif"><span style=3D"background-color:tran=
+sparent;font-family:georgia,serif"><br>6. International Journal of Environm=
+ent, Agriculture, and Biotechnology (IJEAB). ISSN: 2456-1878,=C2=A0</span><=
+a href=3D"https://ijeab.com/" target=3D"_blank">https://ijeab.com/</a><span=
+ style=3D"background-color:transparent;font-family:georgia,serif">,</span><=
+span style=3D"background-color:transparent;font-family:georgia,serif">=C2=
+=A0</span><a href=3D"mailto:editor.ijeab@gmail.com" target=3D"_blank">edito=
+r.ijeab@gmail.com</a><br style=3D"font-family:georgia,serif"><span style=3D=
+"background-color:transparent;font-family:georgia,serif"><br>For the upcomi=
+ng conference (Online) and Registration for Certificate requirement of pres=
+entation, Session Chair, Speaker, Editor, Reviewer, Award of Excellence (in=
+ different field), Please visit:=C2=A0</span><a href=3D"https://irdcp.org/c=
+onferences" target=3D"_blank">https://irdcp.org/conferences</a><span style=
+=3D"background-color:transparent;font-family:georgia,serif">, Email:=C2=A0<=
+/span><a href=3D"mailto:conference.irdcp@gmail.com" target=3D"_blank">confe=
+rence.irdcp@gmail.com</a><br style=3D"font-family:georgia,serif"><span styl=
+e=3D"background-color:transparent;font-family:georgia,serif"><br>Queries on=
+ WhatSapp: +91-7424950531<br></span><span style=3D"background-color:transpa=
+rent;font-family:georgia,serif"><br>You can also avail our professional pap=
+er writing assistance services and translation services.<br></span><span st=
+yle=3D"background-color:transparent;font-family:georgia,serif"><br>Thanks a=
+nd Regards<br></span><span style=3D"background-color:transparent;font-famil=
+y:georgia,serif">Chitresh Bhati<br></span><span style=3D"background-color:t=
+ransparent;font-family:georgia,serif">Editor</span></div>
+</div></div>
+
+--000000000000cf84fa063d687785--

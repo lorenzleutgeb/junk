@@ -1,0 +1,312 @@
+Return-Path: <bounce@esn-press.org>
+Delivered-To: lorenz@leutgeb.xyz
+Received: from mp0.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by ms19.migadu.com with LMTPS
+	id 8GpiONSYv2iM3QAAqHPOHw:P1
+	(envelope-from <bounce@esn-press.org>)
+	for <lorenz@leutgeb.xyz>; Tue, 09 Sep 2025 05:02:45 +0200
+Received: from aspmx1.migadu.com ([2001:41d0:303:e224::])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by mp0.migadu.com with LMTPS
+	id 8GpiONSYv2iM3QAAqHPOHw
+	(envelope-from <bounce@esn-press.org>)
+	for <lorenz@leutgeb.xyz>; Tue, 09 Sep 2025 05:02:44 +0200
+X-Envelope-To: lorenz@leutgeb.xyz
+Authentication-Results: aspmx1.migadu.com;
+	dkim=pass header.d=esn-press.org header.s=dkim header.b=Hnjs1xfF;
+	spf=pass (aspmx1.migadu.com: domain of bounce@esn-press.org designates 94.154.46.129 as permitted sender) smtp.mailfrom=bounce@esn-press.org;
+	dmarc=pass (policy=reject) header.from=esn-press.org
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=leutgeb.xyz;
+	s=key1; t=1757386964; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:list-id:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=5aKL9EJ1PQsPEjFwdm9jgln51kDr2yHEm5zZLtL8BlA=;
+	b=DToWJHefE8+mIWxqlHanf50MMJVG0+SzjD1gRs1ts+o7aEN9iN0Mf94mawZpvuataBMmy3
+	uOa5JYtjyNfVxYALHEBeX8Nsm0gM/NVlOZ46rXGQjcxr3yexXtQEFquvkZztkmUNj/D4Vx
+	Gc8Dc7x+EXtBjywpszd8Vnra5o/VTyw=
+ARC-Authentication-Results: i=1;
+	aspmx1.migadu.com;
+	dkim=pass header.d=esn-press.org header.s=dkim header.b=Hnjs1xfF;
+	spf=pass (aspmx1.migadu.com: domain of bounce@esn-press.org designates 94.154.46.129 as permitted sender) smtp.mailfrom=bounce@esn-press.org;
+	dmarc=pass (policy=reject) header.from=esn-press.org
+ARC-Seal: i=1; s=key1; d=leutgeb.xyz; t=1757386964; a=rsa-sha256; cv=none;
+	b=InfCXXyTbEzDpFRqbMFb1uozKekEE87puiJDr/lz+ORLBDKjbB8m8shhwBTrSaklsW7X7D
+	CwcLWW7Kf8HKv5GBlTIxkPBBGdnRfDRldJhR4S5002HR3YDx9cxZp7yf/0MUP2Cj9+M3xP
+	W+i/dROO8TQx+tCnG5uDp4LLrXwF1Uw=
+Received: from server.esn-press.org (server.esn-press.org [94.154.46.129])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by aspmx1.migadu.com (Postfix) with ESMTPS id 7B9EFA2605
+	for <lorenz@leutgeb.xyz>; Tue, 09 Sep 2025 05:02:33 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=dkim; d=esn-press.org;
+ h=Message-ID:Date:Subject:From:Reply-To:To:MIME-Version:Content-Type:
+ List-Unsubscribe:List-Id; i=admin@esn-press.org;
+ bh=5aKL9EJ1PQsPEjFwdm9jgln51kDr2yHEm5zZLtL8BlA=;
+ b=Hnjs1xfFMvmu9urxnle0Gr8F3ENt4iZrsSsH7b3oI/3U8pRbno2fpwrp7iFqZvjFSMOEeGMwl+0U
+   pZ2crluY90aQyWrKHMjcImxkCpI2nrOJesM/Z8oIZBUdQ5KLiDSJkAlv33cdpd0j9EV1VzJ1lpOZ
+   XAnxrCnqtjHg/HSXND+BUXwcG5hjauhGqJnPRmLjXpv4d79mtQ8m4g+3H2NB9ojOVUw1p85aQvDT
+   WWR2RD4FH+s5A7qUzDpJdhH2JyHbgnZYQopw7+izHprCkSdWD5I4y/r80x40GtPv7lKEjeGhQyz/
+   KLO0pja/n/hAiHvVPL5ukV/MXfsJrJ1VYgMtaA==
+Message-ID: <5265ed113857568438689344f0a010c27a338435@esn-press.org>
+Date: Tue, 09 Sep 2025 03:02:25 +0000
+Subject: Reminder: Session Chair Invitation | Call for Papers | ICDTDE2025
+ (Online)
+From: ICDTDE2025 Committee <admin@esn-press.org>
+Reply-To: ICDTDE2025 Committee <ICDTDE2025@just.edu.jo>
+To: "lorenz@leutgeb.xyz" <lorenz@leutgeb.xyz>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="_=_swift_1757386945_547d4dacc6ffdb4a785d3e3756256773_=_"
+X-Report-Abuse: https://server.esn-press.org/index.php/campaigns/pl393k1pof53d/report-abuse/yd1914t7el57a/lg664ze7ld922
+X-EBS: https://server.esn-press.org/index.php/lists/block-address
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://server.esn-press.org/index.php/lists/yd1914t7el57a/unsubscribe/lg664ze7ld922/pl393k1pof53d?source=email-client-unsubscribe-button>,
+ <mailto:ICDTDE2025@just.edu.jo?subject=Campaign-Uid%3Apl393k1pof53d%20%2F%20Subscriber-Uid%3Alg664ze7ld922%20-%20Unsubscribe%20request&body=Please%20unsubscribe%20me%21>
+List-Id: yd1914t7el57a <List #2>
+Feedback-ID: pl393k1pof53d:lg664ze7ld922:yd1914t7el57a:tj678new4lb69
+X-Migadu-Flow: FLOW_IN
+X-Migadu-Country: TR
+X-Spam-Score: 3.31
+X-Migadu-Queue-Id: 7B9EFA2605
+X-Migadu-Scanner: mx12.migadu.com
+X-Migadu-Spam-Score: 3.31
+X-TUID: hYAZcvyyOFle
+
+
+--_=_swift_1757386945_547d4dacc6ffdb4a785d3e3756256773_=_
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+DEAR PROF./DR. L. LEUTGEB,
+
+In recognition of your contributions and ex=
+pertise, we are pleased to
+invite you to serve as a SESSION CHAIR and to =
+SUBMIT YOUR LATEST
+RESEARCH to the INTERNATIONAL CONFERENCES ON DIGITAL T=
+ECHNOLOGY DRIVEN
+ENGINEERING 2025 (ICDTDE2025) =E2=80=94 an ONLINE-ONLY E=
+VENT hosted by the
+JORDAN UNIVERSITY OF SCIENCE AND TECHNOLOGY (JUST).
+=
+
+This multi-conference event includes FOUR co-hosted conferences:
+
+ =
+=09* OPT-III2025 =E2=80=93 3rd Conference on Engineering, Applied Sciences =
+&
+Optimization
+=F0=9F=94=B9 2024 Proceedings (SpringerLink)
+[https://=
+server.esn-press.org/index.php/campaigns/pl393k1pof53d/track-url/lg664ze7ld=
+922/963f2c60130b4e5c6e914b9a4f85d64108157e01]
+ =09* ADDOPT2025 =E2=80=
+=93 2nd International Conference on ADDitively
+Manufactured OPTimized Str=
+uctures
+=F0=9F=94=B9 2024 Proceedings (SpringerLink)
+[https://server.es=
+n-press.org/index.php/campaigns/pl393k1pof53d/track-url/lg664ze7ld922/9f423=
+39d98bb64123c5b4be1a2f0b91945bc0a4a]
+ =09* OPTARCH2025 =E2=80=93 3rd Inte=
+rnational Conference on Optimization
+Driven Architectural Design
+=
+=F0=9F=94=B9 2024 Proceedings (SpringerLink)
+[https://server.esn-press.or=
+g/index.php/campaigns/pl393k1pof53d/track-url/lg664ze7ld922/8d8263e2d542b1e=
+f9ea92362c601390de94daa00]
+ =09* DIGICES2025 =E2=80=93 1st International =
+Conference on Digital Tools in
+Construction for Efficiency and Sustainabi=
+lity
+
+=F0=9F=93=85 KEY DATES
+
+ =09* Abstract Deadline: 15 OCTOBER 2=
+025
+ =09* Full (12-page) Paper Deadline: 15 FEBRUARY 2026
+ =09* Confere=
+nce Dates: 18=E2=80=9320 DECEMBER 2025
+ =09* EARLY BIRD REGISTRATION DEAD=
+LINE: 15 September 2025=C2=A0=E2=86=92 REGISTER
+HERE
+[https://server.es=
+n-press.org/index.php/campaigns/pl393k1pof53d/track-url/lg664ze7ld922/9f92e=
+ec3e187738d59478692a4c937355a95370e]
+
+=F0=9F=8F=86 All accepted papers =
+will be published in a SPRINGER LNNS VOLUME
+(indexed in SCOPUS and WEB OF=
+ SCIENCE).
+
+=F0=9F=8E=93 INVITATION TO SERVE AS A SESSION CHAIR
+Reply=
+ to this email to express interest. As a Session Chair, you are
+encourage=
+d to invite colleagues from your network and enjoy the
+following benefits=
+:
+
+=E2=9C=94 If 2 PAPERS FROM YOUR NETWORK are accepted and registered,=
+ you may
+present a 3RD ONE FREE OF CHARGE
+=E2=9C=94 An official SESSION=
+ CHAIR CERTIFICATE OF CONTRIBUTION
+
+=F0=9F=93=A8 SUBMIT YOUR PAPER NOW:=
+ HERE
+[https://server.esn-press.org/index.php/campaigns/pl393k1pof53d/tra=
+ck-url/lg664ze7ld922/139609844f508d6432f70af1f239ecbf210062af]
+=E2=9C=
+=94 Presentations may be LIVE OR PRE-RECORDED
+=E2=9C=94 FREE ACCESS to al=
+l sessions across all co-hosted conferences
+=F0=9F=8C=90 MORE INFO:
+htt=
+ps://www.just.edu.jo/Conferences/ICDTDE2025/Pages/default.aspx
+[https://s=
+erver.esn-press.org/index.php/campaigns/pl393k1pof53d/track-url/lg664ze7ld9=
+22/2cd143933d97f3cd4bfe8a55e90215f5e1ecc7a9]
+
+Best regards,
+ORGANIZIN=
+G COMMITTEE
+=F0=9F=93=A7 ICDTDE2025@JUST.EDU.JO
+
+Please click here if=
+ you want to=C2=A0Unsubscribe
+[https://server.esn-press.org/index.php/cam=
+paigns/pl393k1pof53d/track-url/lg664ze7ld922/c404e308113900aa0c1afed67af7ae=
+602355248a]
+
+--_=_swift_1757386945_547d4dacc6ffdb4a785d3e3756256773_=_
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html lang=3D"en">
+<head><meta charset=3D"UTF-8">
+=09<title>Reminder: Session Chair Invitation | Call for Papers | ICDTDE2025=
+ (Online)</title>
+</head>
+<body aria-label=3D"To enrich screen reader interactions, please activate A=
+ccessibility in Grammarly extension settings" data-gr-ext-installed=3D"" da=
+ta-new-gr-c-s-check-loaded=3D"14.1242.0" data-new-gr-c-s-loaded=3D"14.1242.=
+0" style=3D"margin: 0; padding: 20px; background-color: #f7f7f7; font-famil=
+y: Arial, sans-serif; color: #333;">
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"max-width: 700px; backg=
+round-color: #ffffff; margin: auto; padding: 30px; border-radius: 8px; box-=
+shadow: 0 0 6px rgba(0,0,0,0.1);" width=3D"100%">
+=09<tbody>
+=09=09<tr>
+=09=09=09<td>
+=09=09=09<p style=3D"font-size: 16px; color: #000;"><strong>Dear Prof./Dr. =
+L. Leutgeb,</strong></p>
+
+=09=09=09<p style=3D"font-size: 15px;">In recognition of your contributions=
+ and expertise, we are pleased to invite you to serve as a <strong data-end=
+=3D"536" data-start=3D"519">Session Chair</strong> and to <strong data-end=
+=3D"575" data-start=3D"544">submit your latest research</strong> to the <st=
+rong>International Conferences on Digital Technology Driven Engineering 202=
+5 (ICDTDE2025)</strong> =E2=80=94 an <strong>online-only event</strong> hos=
+ted by the <strong>Jordan University of Science and Technology (JUST)</stro=
+ng>.</p>
+
+=09=09=09<p style=3D"font-size: 15px;">This multi-conference event includes=
+ <strong>four</strong> co-hosted conferences:</p>
+
+=09=09=09<ul style=3D"font-size: 15px; padding-left: 20px;">
+=09=09=09=09<li><strong>OPT-iii2025</strong> =E2=80=93 3rd Conference on En=
+gineering, Applied Sciences & Optimization<br />
+=09=09=09=09&#x1f539; <a href=3D"https://server.esn-press.org/index.php/cam=
+paigns/pl393k1pof53d/track-url/lg664ze7ld922/963f2c60130b4e5c6e914b9a4f85d6=
+4108157e01" style=3D"color: #004080;">2024 Proceedings (SpringerLink)</a></=
+li>
+=09=09=09=09<li><strong>ADDOPT2025</strong> =E2=80=93 2nd International Con=
+ference on ADDitively Manufactured OPTimized Structures<br />
+=09=09=09=09&#x1f539; <a href=3D"https://server.esn-press.org/index.php/cam=
+paigns/pl393k1pof53d/track-url/lg664ze7ld922/9f42339d98bb64123c5b4be1a2f0b9=
+1945bc0a4a" style=3D"color: #004080;">2024 Proceedings (SpringerLink)</a></=
+li>
+=09=09=09=09<li><strong>OPTARCH2025</strong> =E2=80=93 3rd International Co=
+nference on Optimization Driven Architectural Design<br />
+=09=09=09=09&#x1f539; <a href=3D"https://server.esn-press.org/index.php/cam=
+paigns/pl393k1pof53d/track-url/lg664ze7ld922/8d8263e2d542b1ef9ea92362c60139=
+0de94daa00" style=3D"color: #004080;">2024 Proceedings (SpringerLink)</a></=
+li>
+=09=09=09=09<li><strong>DiGiCES2025</strong> =E2=80=93 1st International Co=
+nference on Digital Tools in Construction for Efficiency and Sustainability=
+</li>
+=09=09=09</ul>
+
+=09=09=09<p style=3D"font-size: 15px;"><strong>&#x1f4c5; Key Dates</strong>=
+</p>
+
+=09=09=09<ul style=3D"font-size: 15px; padding-left: 20px;">
+=09=09=09=09<li>Abstract Deadline: <strong>15 October 2025</strong></li>
+=09=09=09=09<li>Full (12-page) Paper Deadline: <strong>15 February 2026</st=
+rong></li>
+=09=09=09=09<li>Conference Dates: <strong>18=E2=80=9320 December 2025</stro=
+ng></li>
+=09=09=09=09<li><strong data-end=3D"1697" data-start=3D"1660">Early Bird Re=
+gistration Deadline</strong><strong data-end=3D"1697" data-start=3D"1660">:=
+</strong> 15 September 2025=C2=A0=E2=86=92 <a data-end=3D"1740" data-start=
+=3D"1718" href=3D"https://server.esn-press.org/index.php/campaigns/pl393k1p=
+of53d/track-url/lg664ze7ld922/9f92eec3e187738d59478692a4c937355a95370e" rel=
+=3D"noopener"><strong data-end=3D"1736" data-start=3D"1719">Register here</=
+strong></a></li>
+=09=09=09</ul>
+
+=09=09=09<p style=3D"font-size: 15px;">&#x1f3c6; All accepted papers will b=
+e published in a <strong>Springer LNNS volume</strong> (indexed in <strong>=
+Scopus</strong> and <strong>Web of Science</strong>).</p>
+
+=09=09=09<p style=3D"font-size: 15px;"><strong>&#x1f393; Invitation to Serv=
+e as a Session Chair</strong><br />
+=09=09=09Reply to this email to express interest. As a Session Chair, you a=
+re encouraged to invite colleagues from your network and enjoy the followin=
+g benefits:</p>
+
+=09=09=09<p>=E2=9C=94 <span style=3D"font-size:16px;">If <strong>2 papers f=
+rom your network</strong> are accepted and registered, you may present a <s=
+trong>3rd one free of charge</strong></span><br />
+=09=09=09=E2=9C=94 An official <strong data-end=3D"1907" data-start=3D"1862=
+">Session Chair Certificate of Contribution</strong></p>
+
+=09=09=09<p style=3D"font-size: 15px;"><strong>&#x1f4e8; Submit your paper =
+now:</strong> <a href=3D"https://server.esn-press.org/index.php/campaigns/p=
+l393k1pof53d/track-url/lg664ze7ld922/139609844f508d6432f70af1f239ecbf210062=
+af" style=3D"color: #004080; font-weight: bold;">HERE</a><br />
+=09=09=09=E2=9C=94 Presentations may be <strong>live or pre-recorded</stron=
+g><br />
+=09=09=09=E2=9C=94 <strong data-end=3D"1927" data-start=3D"1912">Free acces=
+s</strong> to all sessions across all co-hosted conferences<br />
+=09=09=09<strong>&#x1f310; More info:</strong> <a href=3D"https://server.es=
+n-press.org/index.php/campaigns/pl393k1pof53d/track-url/lg664ze7ld922/2cd14=
+3933d97f3cd4bfe8a55e90215f5e1ecc7a9" style=3D"color: #004080;">https://www.=
+just.edu.jo/Conferences/ICDTDE2025/Pages/default.aspx</a></p>
+
+=09=09=09<p style=3D"font-size: 15px;">Best regards,<br />
+=09=09=09<strong>Organizing Committee</strong><br />
+=09=09=09&#x1f4e7; <strong>ICDTDE2025@just.edu.jo</strong><br />
+=09=09=09<br />
+=09=09=09<span style=3D"font-size:10px;">Please click here if you want to=
+=C2=A0<a data-unsubtag=3D"_UNSUBSCRIBE_URL_" href=3D"https://server.esn-pre=
+ss.org/index.php/campaigns/pl393k1pof53d/track-url/lg664ze7ld922/c404e30811=
+3900aa0c1afed67af7ae602355248a">Unsubscribe</a></span></p>
+=09=09=09</td>
+=09=09</tr>
+=09</tbody>
+</table>
+<grammarly-desktop-integration data-grammarly-shadow-root=3D"true"></gramma=
+rly-desktop-integration><img width=3D"1" height=3D"1" src=3D"https://server=
+.esn-press.org/index.php/campaigns/pl393k1pof53d/track-opening/lg664ze7ld92=
+2" alt=3D"" />
+</body>
+</html>
+
+--_=_swift_1757386945_547d4dacc6ffdb4a785d3e3756256773_=_--
+

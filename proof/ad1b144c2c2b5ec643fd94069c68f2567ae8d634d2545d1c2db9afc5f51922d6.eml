@@ -1,0 +1,176 @@
+Return-Path: <cheryl.goh@sin-chn-pub.net>
+Delivered-To: lorenz
+Received: from zak.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by idas.mpi-inf.mpg.de with LMTPS
+	id QI84OV3YK2dLFxoA0JsgaQ:P1
+	(envelope-from <cheryl.goh@sin-chn-pub.net>)
+	for <lorenz>; Wed, 06 Nov 2024 21:58:06 +0100
+Received: from juno.mpi-klsb.mpg.de ([139.19.86.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by zak.mpi-klsb.mpg.de with LMTPS
+	id QI84OV3YK2dLFxoA0JsgaQ
+	(envelope-from <cheryl.goh@sin-chn-pub.net>)
+	for <lorenz@imap-inf0.mpi-inf.mpg.de>; Wed, 06 Nov 2024 21:58:06 +0100
+Received: from mail-wm1-f50.google.com ([209.85.128.50]:58817)
+	by juno.mpi-klsb.mpg.de (envelope-from <cheryl.goh@sin-chn-pub.net>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98) id 1t8n6I-00000001PxB-49cF
+	for lorenz@mpi-inf.mpg.de;
+	Wed, 06 Nov 2024 21:58:05 +0100
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4315f24a6bbso2033295e9.1
+        for <lorenz@mpi-inf.mpg.de>; Wed, 06 Nov 2024 12:58:02 -0800 (PST)
+X-Notes-Item: [/]   R_SPF_NA  FROM_HAS_DN  FROM_EQ_ENVFROM  TO_DN_NONE  PREVIOUSLY_DELIVERED  RECEIVED_SPAMHAUS_PBL  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_POSSIBLE  RCVD_VIA_SMTP_AUTH  ASN  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  REPLYTO_DOM_NEQ_FROM_DOM  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  RBL_SENDERSCORE_REPUT_7  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  DMARC_NA  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [HH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_SIGNED DKIM_VALID BAYES_00 HTML_MESSAGE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sin-chn-pub-net.20230601.gappssmtp.com; s=20230601; t=1730926682; x=1731531482; darn=mpi-inf.mpg.de;
+        h=message-id:date:reply-to:mime-version:to:subject:from:from:to:cc
+         :subject:date:message-id:reply-to;
+        bh=XKVypoCrP76YOZOsvYNLFyRtVsA6YekXOP0AaSxEQac=;
+        b=cOweoRYzQaq9z0KMzRBTQZvnZFwLhEMCi/hOo0AidjiiUmVNn0U/Aj++Fuys1tm6yF
+         dQHmF13ZVDBt7XUe69ZwFYmvvH7w1QjZOSYFJ8JbakhjfO64sFUtGS8oa18iDtpAIJZt
+         YlyAMFi5azsgptZyOpoWvKavdHqNxdvRB4BVyUuTz3g/Y0/EDy60NsIDv5/50qhqMMqn
+         rirT3DROLK3WpvqWE3aCdq7APb1z4q8UYfzER/N5N0oKWSPRk+bdtxstOMM0tqhzOmo7
+         LMvmUx1z1PUs7V7oVEbs9ob7wCglcysRoRZj61JwdXvG0/IeMF/gX8qHg1jdA+tNq6ik
+         6Q3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1730926682; x=1731531482;
+        h=message-id:date:reply-to:mime-version:to:subject:from
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=XKVypoCrP76YOZOsvYNLFyRtVsA6YekXOP0AaSxEQac=;
+        b=BbtUPSvQqXr5AiPA+BDDcQpS7fyYx82TGDhWH2rfPfLhlmBW6LU2SVrTx6sv5AroqF
+         HWPchqONINLgY2htwLEc2aXDKiFyPPmQQ/HvaVFwv2/lEf9b8SGyLiflYHRtElCm/JDT
+         wXroZSlDwtE7qfV7TCveqQtma0/bhEUdPleSnHEXHtafY0KK43ZgUY4i9mLByfmGIn9w
+         AGYbH5WbQIo7AX4o1K6LmbRkKNlG2Dx77aU8w6n/RqIH8kHI+vLsKfkExw4JEn+pr/ZE
+         Q/NOWBMR2IE/Yw7TwJqHyY27+WOJXMYq6OAlHbmzLIrXzv1r7Eq1nmrkHZ8s96fl3kMo
+         mIvg==
+X-Gm-Message-State: AOJu0Yx4mQrm2CMRVSF75I46uuzDY/COIB/mAEEJtx2ErwsWhWpGb9AX
+	1TOYKebKkB/wADFNo8ZwLft0VC3pWikL571IP9k3v7iDZ15xFnXTDcOt5ZD1Vkkrijukbbdi34N
+	a
+X-Google-Smtp-Source: AGHT+IG5YSpojKSJJazxEY80vVMQtKS9xw2ya8BdnqvJi85FqR+2M15uiZz1b14JCIi1EurAo5djQg==
+X-Received: by 2002:a05:600c:511c:b0:42c:a580:71cf with SMTP id 5b1f17b1804b1-4319ad24423mr366936425e9.30.1730926682086;
+        Wed, 06 Nov 2024 12:58:02 -0800 (PST)
+Received: from cheryl.goh ([8.208.117.98])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-432aa6c5fc8sm35258205e9.19.2024.11.06.12.58.01
+        for <lorenz@mpi-inf.mpg.de>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 06 Nov 2024 12:58:01 -0800 (PST)
+From: "Cheryl Goh" <cheryl.goh@sin-chn-pub.net>
+Subject: Publish Your Research in Insight - News
+ =?UTF-8?B?TWVkaWHCoChlSVNTTjo=?= 2661-3107)
+To: lorenz@mpi-inf.mpg.de
+Content-Type: multipart/alternative; charset=UTF-8; boundary="xAinhwMx6ngJGmQv8GxonCEauXjKWX=_jt"
+MIME-Version: 1.0
+Reply-To: "Cheryl Goh" <flora.chan@acad-pub.net>
+Date: Thu, 7 Nov 2024 04:58:01 +0800
+Message-Id: <20241107045801272.241781@sin-chn-pub.net>
+X-Mailer: Foxmail 7.2.21.453[cn]
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 0.7 (/)
+X-RSPAMD-Report: Action: no action
+ Symbol: R_SPF_NA(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_EQ_ENVFROM(0.00)
+ Symbol: TO_DN_NONE(0.00)
+ Symbol: PREVIOUSLY_DELIVERED(0.00)
+ Symbol: RECEIVED_SPAMHAUS_PBL(0.00)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: NEURAL_HAM(0.00)
+ Symbol: MID_RHS_MATCH_FROM(0.00)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: RCVD_VIA_SMTP_AUTH(0.00)
+ Symbol: ASN(0.00)
+ Symbol: BAD_REP_POLICIES(0.10)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: REPLYTO_DOM_NEQ_TO_DOM(0.00)
+ Symbol: REPLYTO_DOM_NEQ_FROM_DOM(0.00)
+ Symbol: REPLYTO_DN_EQ_FROM_DN(0.00)
+ Symbol: TO_MATCH_ENVRCPT_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: RBL_SENDERSCORE_REPUT_7(0.50)
+ Symbol: R_DKIM_ALLOW(0.00)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: MIME_BASE64_TEXT(0.10)
+ Symbol: DMARC_NA(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: ARC_NA(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Symbol: HAS_REPLYTO(0.00)
+ Symbol: BAYES_SPAM(0.05)
+ Message-ID: 20241107045801272.241781@sin-chn-pub.net
+X-RSPAMD-Bar: /
+X-Spam-MPI-Report: Content analysis details:
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [209.85.128.50 listed in list.dnswl.org]
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [209.85.128.50 listed in wl.mailspike.net]
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ -------------------------------------------------------------------------------
+ * -2.9 Total Score
+X-Spam-MPI-Level: [/]   R_SPF_NA  FROM_HAS_DN  FROM_EQ_ENVFROM  TO_DN_NONE  PREVIOUSLY_DELIVERED  RECEIVED_SPAMHAUS_PBL  MIME_GOOD  NEURAL_HAM  MID_RHS_MATCH_FROM  RWL_MAILSPIKE_POSSIBLE  RCVD_VIA_SMTP_AUTH  ASN  BAD_REP_POLICIES  DKIM_TRACE  REPLYTO_DOM_NEQ_TO_DOM  REPLYTO_DOM_NEQ_FROM_DOM  REPLYTO_DN_EQ_FROM_DN  TO_MATCH_ENVRCPT_ALL  RCVD_TLS_LAST  RBL_SENDERSCORE_REPUT_7  R_DKIM_ALLOW  RCVD_COUNT_THREE  MIME_BASE64_TEXT  DMARC_NA  RCPT_COUNT_ONE  ARC_NA  MIME_TRACE  RCVD_IN_DNSWL_NONE  HAS_REPLYTO  BAYES_SPAM  
+    [HH] RCVD_IN_DNSWL_NONE RCVD_IN_MSPIKE_H2 DKIM_SIGNED DKIM_VALID BAYES_00 HTML_MESSAGE 
+X-MPI-Decontamination: BAACC9BD8F4C7DA01C2E4DF8B419B2F4E4A59F37
+X-TUID: zUwqxxfchvVT
+
+This is a multi-part message in MIME format
+
+--xAinhwMx6ngJGmQv8GxonCEauXjKWX=_jt
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: Base64
+Content-Disposition: inline
+
+RGVhciBQcm9mLkxldXRnZWIsDQoNCkhvcGUgdGhpcyBlbWFpbCBmaW5kcyB5b3Ugd2VsbCENCiAN
+CndlIGFyZSBjdXJyZW50bHkgc2Vla2luZyBzdWJtaXNzaW9ucyBmb3Igb3VyIG9wZW4tYWNjZXNz
+IGpvdXJuYWwgSW5zaWdodCAtIE5ld3MgTWVkaWEuIEluc2lnaHQgLSBOZXdzIE1lZGlhIGNvdmVy
+cyBOZXdzIEdhdGhlcmluZyBhbmQgRWRpdGluZywgT25saW5lIE1lZGlhLCBOZXcgU29jaWFsIE1l
+ZGlhLCBKb3VybmFsaXNtLCBJbnRlcm5hdGlvbmFsIGNvbW11bmljYXRpb24sIGV0Yy4gDQoNCkFz
+IHlvdSBhcmUgb25lIG9mIHRoZSBvdXRzdGFuZGluZyBleHBlcnRzIGluIHRoaXMgZmllbGQsIHRo
+ZXJlIGlzIG5vIGNoYXJnZS4gVGhlIHN1Ym1pc3Npb24gZGVhZGxpbmUgaXMgMzEgRGVjZW1iZXIg
+MjAyNC4gUGxlYXNlIGtpbmRseSByZXBseSB3aXRoIOKAnHllc+KAnSwg4oCcaW50ZXJlc3RlZCBi
+dXQgbmVlZCBtb3JlIHRpbWXigJ0sIG9yIOKAnE5v4oCdIGF0IHlvdXIgZWFybGllc3QgY29udmVu
+aWVuY2UuIFNob3VsZCB5b3UgaGF2ZSBhbnkgcXVlc3Rpb25zIG9yIHJlcXVpcmUgZnVydGhlciBp
+bmZvcm1hdGlvbiBhYm91dCBzdWJtaXNzaW9uIGd1aWRlbGluZXMsIHBsZWFzZSBkbyBub3QgaGVz
+aXRhdGUgdG8gY29udGFjdCBtZS4NCg0KV2UgbG9vayBmb3J3YXJkIHRvIHRoZSBwb3NzaWJpbGl0
+eSBvZiBmZWF0dXJpbmcgeW91ciB3b3JrIGluIG91ciB1cGNvbWluZyBpc3N1ZSBhbmQgYXBwcmVj
+aWF0ZSB5b3VyIGNvbnNpZGVyYXRpb24gb2YgdGhpcyBpbnZpdGF0aW9uLg0KDQpXaXRoIG15IGJl
+c3QgcmVnYXJkcw0KRmxvcmEgQ2hhbg0KSW5zaWdodCAtIE5ld3MgTWVkaWENCi0tLS0NCkhpZ2hs
+eS12aWV3ZWQgYXJ0aWNsZXM6DQpSZXNlYXJjaCBvbiBQZWFyIFZpZGVvIEluZm9ybWF0aW9uIENv
+bW11bmljYXRpb24gU3RyYXRlZ3kNCg==
+
+--xAinhwMx6ngJGmQv8GxonCEauXjKWX=_jt
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: Base64
+Content-Disposition: inline
+
+PGh0bWw+PGhlYWQ+PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1UeXBlIiBjb250ZW50PSJ0ZXh0
+L2h0bWw7Y2hhcnNldD1VVEYtOCI+PHRpdGxlPjwvdGl0bGU+PG1ldGEgbmFtZT0iR0VORVJBVE9S
+IiBjb250ZW50PSJNU0hUTUwgMTEuMDAuMTA1NzAuMTAwMSI+PC9oZWFkPjxib2R5PjxwPkRlYXIg
+UHJvZi5MZXV0Z2ViLDwvcD48cD5Ib3BlJm5ic3A7dGhpcyBlbWFpbCBmaW5kcyB5b3Ugd2VsbCE8
+YnI+Jm5ic3A7PGJyPndlIGFyZSBjdXJyZW50bHkgc2Vla2luZyBzdWJtaXNzaW9ucyBmb3Igb3Vy
+IG9wZW4tYWNjZXNzIGpvdXJuYWwmbmJzcDtJbnNpZ2h0IC0gTmV3cyBNZWRpYS4mbmJzcDtJbnNp
+Z2h0IC0gTmV3cyBNZWRpYSZuYnNwO2NvdmVycyZuYnNwO05ld3MgR2F0aGVyaW5nIGFuZCBFZGl0
+aW5nLCBPbmxpbmUgTWVkaWEsIE5ldyBTb2NpYWwgTWVkaWEsIEpvdXJuYWxpc20sIEludGVybmF0
+aW9uYWwgY29tbXVuaWNhdGlvbiwgZXRjLiA8L3A+PHA+QXMgeW91IGFyZSBvbmUgb2YgdGhlIG91
+dHN0YW5kaW5nIGV4cGVydHMgaW4gdGhpcyZuYnNwO2ZpZWxkLCB0aGVyZSBpcyBubyBjaGFyZ2Uu
+Jm5ic3A7VGhlIHN1Ym1pc3Npb24gZGVhZGxpbmUgaXMmbmJzcDszMSBEZWNlbWJlciAyMDI0LiBQ
+bGVhc2Uga2luZGx5IHJlcGx5IHdpdGgg4oCceWVz4oCdLCDigJxpbnRlcmVzdGVkIGJ1dCBuZWVk
+IG1vcmUgdGltZeKAnSwgb3Ig4oCcTm/igJ0gYXQgeW91ciBlYXJsaWVzdCBjb252ZW5pZW5jZS4g
+U2hvdWxkIHlvdSBoYXZlIGFueSBxdWVzdGlvbnMgb3IgcmVxdWlyZSBmdXJ0aGVyIGluZm9ybWF0
+aW9uIGFib3V0IHN1Ym1pc3Npb24gZ3VpZGVsaW5lcywgcGxlYXNlIGRvIG5vdCBoZXNpdGF0ZSB0
+byBjb250YWN0IG1lLjwvcD48cD5XZSBsb29rIGZvcndhcmQgdG8gdGhlIHBvc3NpYmlsaXR5IG9m
+IGZlYXR1cmluZyB5b3VyIHdvcmsgaW4gb3VyIHVwY29taW5nIGlzc3VlIGFuZCBhcHByZWNpYXRl
+IHlvdXIgY29uc2lkZXJhdGlvbiBvZiB0aGlzIGludml0YXRpb24uPC9wPjxwPldpdGggbXkgYmVz
+dCByZWdhcmRzPGJyPkZsb3JhIENoYW48YnI+SW5zaWdodCAtIE5ld3MgTWVkaWE8YnI+LS0tLTxi
+cj5IaWdobHktdmlld2VkIGFydGljbGVzOjxicj5SZXNlYXJjaCBvbiBQZWFyIFZpZGVvIEluZm9y
+bWF0aW9uIENvbW11bmljYXRpb24gU3RyYXRlZ3k8L3A+PC9ib2R5PjwvaHRtbD4NCg==
+
+--xAinhwMx6ngJGmQv8GxonCEauXjKWX=_jt--
+

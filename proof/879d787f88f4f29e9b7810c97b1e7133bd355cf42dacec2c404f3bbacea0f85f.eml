@@ -1,0 +1,235 @@
+Return-Path: <smt-announce+bncBDQ4X5MI5EOBBKU437EAMGQEMPA36WA@googlegroups.com>
+Delivered-To: lorenz
+Received: from sam.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by abas.mpi-inf.mpg.de with LMTPS
+	id WABmDzDOF2kWaDYA2bMhGA:P1
+	(envelope-from <smt-announce+bncBDQ4X5MI5EOBBKU437EAMGQEMPA36WA@googlegroups.com>)
+	for <lorenz>; Sat, 15 Nov 2025 01:49:52 +0100
+Received: from jupiter.mpi-klsb.mpg.de ([139.19.86.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	by sam.mpi-klsb.mpg.de with LMTPS
+	id WABmDzDOF2kWaDYA2bMhGA
+	(envelope-from <smt-announce+bncBDQ4X5MI5EOBBKU437EAMGQEMPA36WA@googlegroups.com>)
+	for <lorenz@imap-inf1.mpi-inf.mpg.de>; Sat, 15 Nov 2025 01:49:52 +0100
+Received: from mail-yx1-f59.google.com ([74.125.224.59]:57379)
+	by jupiter.mpi-klsb.mpg.de (envelope-from <smt-announce+bncBDQ4X5MI5EOBBKU437EAMGQEMPA36WA@googlegroups.com>) 
+	with esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.98.2) id 1vK4U8-00000001nMm-3aKz
+	for lorenz@mpi-inf.mpg.de;
+	Sat, 15 Nov 2025 01:49:52 +0100
+Received: by mail-yx1-f59.google.com with SMTP id 956f58d0204a3-63fac789cdesf3406157d50.2
+        for <lorenz@mpi-inf.mpg.de>; Fri, 14 Nov 2025 16:49:48 -0800 (PST)
+X-Notes-Item: [B]   ARC_NA  FROM_HAS_DN  FROM_NEQ_ENVFROM  FORGED_SENDER_MAILLIST  HAS_LIST_UNSUB  MIME_GOOD  MAILLIST  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  MID_RHS_MATCH_TO  SUBJECT_HAS_CURRENCY  CTYPE_MIXED_BOGUS  FORGED_RECIPIENTS_MAILLIST  DKIM_TRACE  DMARC_POLICY_ALLOW  BAYES_HAM  TAGGED_FROM  TO_DN_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  
+    [HH] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS FREEMAIL_FROM HTML_MESSAGE MAILING_LIST_MULTI FREEMAIL_FORGED_FROMDOMAIN RCVD_IN_MSPIKE_H2 RCVD_IN_DNSWL_NONE ;
+    name=$DNSBLSite
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlegroups.com; s=20230601; t=1763167787; x=1763772587; darn=mpi-inf.mpg.de;
+        h=list-unsubscribe:list-archive:list-help:list-post:list-id
+         :mailing-list:precedence:x-original-sender:mime-version:subject
+         :message-id:to:from:date:sender:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=KE1M5E/Dlm8DOo1MEfn9+gfvWs65pdNiPLFMjPn8pfA=;
+        b=PzoxT+DpONNXLjlBt08u1sgWBn9QfbU/8RnlMZV1ZK+2Cq10F4+senSeIKQPz1NMuS
+         YEXJPaynvaRgLxsYCNRcDe5AqLEMcA9Bxf4Y9CU4vgOSPaREmMAbZ72R5JivUuYPbUm6
+         60sYNmUyyAQ5HZ7Y03NJSpsOctgLVjs+TnnkEXK919WaeM4/Jjk2z1fBgqK22S5C3752
+         MRSo37Hkr3smALQpVVeKTW03BaeVFZU/ZaPTyoYzFUAtxILGWCWsoONpUFof5hKKNN+G
+         OPeuthOG3zf15EFuqvh2NdGSxmlNxhspS+5bNLKe4rKLfFBKyO2tV/+9Sbyspvtwqs4N
+         8qbQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1763167787; x=1763772587; darn=mpi-inf.mpg.de;
+        h=list-unsubscribe:list-archive:list-help:list-post:list-id
+         :mailing-list:precedence:x-original-sender:mime-version:subject
+         :message-id:to:from:date:from:to:cc:subject:date:message-id:reply-to;
+        bh=KE1M5E/Dlm8DOo1MEfn9+gfvWs65pdNiPLFMjPn8pfA=;
+        b=d7+JecJQg5myJMR5df50LUIE8k8hAQ/3T+y2b4zR6d1ZqbrNRlOWq4aRysJ2YdRjOh
+         uHs2cv2RPm4s4XQ7X2A7Mt/DAIbwNOHnMUEE74BEaKNgg1OsbBob36JqXmvYKJb2cJMQ
+         XmwV92HEWE6JjhW18tMjULWOjN3UdHcEWsYCprkEeNFhByelndNkxJwUQOkdu0VgusQt
+         bf4npkQdHdgyV0MdF6UOMh23LGdbGZ0NCbCIezzew/yg/27zEdPKystPm994redRfOJ2
+         jPuqfSw10j6AVLNdKWQWkP+AycrhxV3+Brnc0M1CsdMOW9cKt571M0vsFepZFAjfzIFR
+         h6ew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1763167787; x=1763772587;
+        h=list-unsubscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence
+         :x-original-sender:mime-version:subject:message-id:to:from:date
+         :x-beenthere:x-gm-message-state:sender:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=KE1M5E/Dlm8DOo1MEfn9+gfvWs65pdNiPLFMjPn8pfA=;
+        b=w4NyyJ++lpthRqbcaC/AUf9Ymo6qauWt1ohaNoSW/h5hDlyML68V8qQpCvjNjbygOu
+         RR2tHlq4v893z2OA3bnP6NxWGv+vVEFeYQ/bG1zGck9QksBLNiVUFhvG/osHThojKuBh
+         dJSWJzd2prVsSvDsfuZXDVpWEZBymLI+yaIcNAO32TXzlwQSXM5emKBKPEjNuRBjVVZv
+         noVsDhPsKS2rCPjPIxc6oBuJykkmnjitUomj6FuiTNm7n0uMxL72nbZ+PnKs+EIDJ+ik
+         KmtTYpWmofRvH1tqsw6EmaSzHJWzc/ZvYPqBUxyJqKZtkV/Kg6tlME8Mgund2IT7axze
+         Dy5w==
+Sender: smt-announce@googlegroups.com
+X-Forwarded-Encrypted: i=1; AJvYcCWAubpXwHNQONtV2Itd8b6K/jIS8OER24cv5PW+QLOuIh4Yg6UswENH2Q76qu3OfnaIkOyEWyY=@mpi-inf.mpg.de
+X-Gm-Message-State: AOJu0Yyn9KXuxGJJdx8pfy+diNiJ66jk22ZP4avzhdlERXQKBX9jinHb
+	R6ihhFHRJNzgqksL7eK7KPreKCmlpHEGGrXE6QcXHGCaR7RGqcDnZzAi
+X-Google-Smtp-Source: AGHT+IFU6WpY5EN4EqcvW1RbRUlh/DFB3s29nt5OFbYMB3GDNvHQ/lmp1BHz5tk+SPiSlzDTkU+D0Q==
+X-Received: by 2002:a05:690e:1589:10b0:63f:b4ee:7920 with SMTP id 956f58d0204a3-641e74b0472mr3753720d50.11.1763167787366;
+        Fri, 14 Nov 2025 16:49:47 -0800 (PST)
+X-BeenThere: smt-announce@googlegroups.com; h="Ae8XA+a1p5UvYez+0XJmkTqL85mWZ2MWSxXS0CoDIL046Reg3A=="
+Received: by 2002:a05:690e:1609:b0:63f:be57:ba90 with SMTP id
+ 956f58d0204a3-6410cdb028als231611d50.1.-pod-delta-01-us; Fri, 14 Nov 2025
+ 16:49:46 -0800 (PST)
+X-Received: by 2002:a05:690c:608a:b0:786:5fdc:1d53 with SMTP id 00721157ae682-7892ac31b5amr28725607b3.3.1763167786057;
+        Fri, 14 Nov 2025 16:49:46 -0800 (PST)
+Date: Fri, 14 Nov 2025 16:49:45 -0800 (PST)
+From: Eva John <ej1181ej@gmail.com>
+To: SMT-announce <smt-announce@googlegroups.com>
+Message-Id: <59831ccb-5e90-4392-a366-8c31c8764f28n@googlegroups.com>
+Subject: =?UTF-8?B?W3NtdC1hbm5vdW5jZV0gJDE5OSBHcm91cCBSYXRlIOKAlCBEdWN0ICYgVmVudCBDbGVhbg==?=
+	=?UTF-8?B?aW5nIChNaWtl4oCZcyBUZWFtKQ==?=
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_225310_784845431.1763167785058"
+X-Original-Sender: ej1181ej@gmail.com
+Precedence: list
+Mailing-list: list smt-announce@googlegroups.com; contact smt-announce+owners@googlegroups.com
+List-ID: <smt-announce.googlegroups.com>
+X-Spam-Checked-In-Group: smt-announce@googlegroups.com
+X-Google-Group-Id: 1025312574237
+List-Post: <https://groups.google.com/group/smt-announce/post>, <mailto:smt-announce@googlegroups.com>
+List-Help: <https://groups.google.com/support/>, <mailto:smt-announce+help@googlegroups.com>
+List-Archive: <https://groups.google.com/group/smt-announce
+List-Unsubscribe: <mailto:googlegroups-manage+1025312574237+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/group/smt-announce/subscribe>
+X-MPI-No-Header-Rewrite: yes
+X-RSPAMD-Score: 1.8 (+)
+X-RSPAMD-Report: Action: no action
+ Symbol: ARC_NA(0.00)
+ Symbol: FROM_HAS_DN(0.00)
+ Symbol: FROM_NEQ_ENVFROM(0.00)
+ Symbol: FORGED_SENDER_MAILLIST(0.00)
+ Symbol: HAS_LIST_UNSUB(-0.01)
+ Symbol: MIME_GOOD(-0.10)
+ Symbol: MAILLIST(-0.20)
+ Symbol: RWL_MAILSPIKE_POSSIBLE(0.00)
+ Symbol: R_SPF_ALLOW(-0.20)
+ Symbol: MPI_FROM_GMAIL_MAILRU(0.00)
+ Symbol: ASN(0.00)
+ Symbol: MISSING_XM_UA(0.00)
+ Symbol: MID_RHS_MATCH_TO(1.00)
+ Symbol: SUBJECT_HAS_CURRENCY(1.00)
+ Symbol: CTYPE_MIXED_BOGUS(1.00)
+ Symbol: FORGED_RECIPIENTS_MAILLIST(0.00)
+ Symbol: DKIM_TRACE(0.00)
+ Symbol: DMARC_POLICY_ALLOW(-0.50)
+ Symbol: BAYES_HAM(-0.00)
+ Symbol: TAGGED_FROM(0.00)
+ Symbol: TO_DN_ALL(0.00)
+ Symbol: RCVD_TLS_LAST(0.00)
+ Symbol: R_DKIM_ALLOW(-0.20)
+ Symbol: RCVD_COUNT_THREE(0.00)
+ Symbol: RCPT_COUNT_ONE(0.00)
+ Symbol: MIME_TRACE(0.00)
+ Symbol: FREEMAIL_FROM(0.00)
+ Symbol: DWL_DNSWL_NONE(0.00)
+ Symbol: RCVD_IN_DNSWL_NONE(0.00)
+ Message-ID: 59831ccb-5e90-4392-a366-8c31c8764f28n@googlegroups.com
+X-RSPAMD-Bar: +
+X-Spam-MPI-Report: Content analysis details:
+ *  0.1 DKIM_SIGNED Message has a DKIM or DK signature, not necessarily
+ *      valid
+ * -0.1 DKIM_VALID_AU Message has a valid DKIM or DK signature from author's
+ *       domain
+ * -0.1 DKIM_VALID_EF Message has a valid DKIM or DK signature from
+ *      envelope-from domain
+ * -0.1 DKIM_VALID Message has at least one valid DKIM or DK signature
+ * -1.9 BAYES_00 BODY: Bayes spam probability is 0 to 1%
+ *      [score: 0.0000]
+ *  1.0 HEADER_FROM_DIFFERENT_DOMAINS From and EnvelopeFrom 2nd level mail
+ *      domains are different
+ *  0.0 FREEMAIL_FROM Sender email is commonly abused enduser mail provider
+ *      [ej1181ej(at)gmail.com]
+ *  0.0 HTML_MESSAGE BODY: HTML included in message
+ * -1.0 MAILING_LIST_MULTI Multiple indicators imply a widely-seen list
+ *      manager
+ *  1.0 FREEMAIL_FORGED_FROMDOMAIN 2nd level domains in From and
+ *      EnvelopeFrom freemail headers are different
+ * -1.0 RCVD_IN_MSPIKE_H2 RBL: Average reputation (+2)
+ *      [74.125.224.59 listed in wl.mailspike.net]
+ * -0.0 RCVD_IN_DNSWL_NONE RBL: Sender listed at https://www.dnswl.org/, no
+ *      trust
+ *      [74.125.224.59 listed in list.dnswl.org]
+ -------------------------------------------------------------------------------
+ * -2.1 Total Score
+X-Spam-MPI-Level: [B]   ARC_NA  FROM_HAS_DN  FROM_NEQ_ENVFROM  FORGED_SENDER_MAILLIST  HAS_LIST_UNSUB  MIME_GOOD  MAILLIST  RWL_MAILSPIKE_POSSIBLE  R_SPF_ALLOW  MPI_FROM_GMAIL_MAILRU  ASN  MISSING_XM_UA  MID_RHS_MATCH_TO  SUBJECT_HAS_CURRENCY  CTYPE_MIXED_BOGUS  FORGED_RECIPIENTS_MAILLIST  DKIM_TRACE  DMARC_POLICY_ALLOW  BAYES_HAM  TAGGED_FROM  TO_DN_ALL  RCVD_TLS_LAST  R_DKIM_ALLOW  RCVD_COUNT_THREE  RCPT_COUNT_ONE  MIME_TRACE  FREEMAIL_FROM  DWL_DNSWL_NONE  RCVD_IN_DNSWL_NONE  
+    [HH] DKIM_SIGNED DKIM_VALID_AU DKIM_VALID_EF DKIM_VALID BAYES_00 HEADER_FROM_DIFFERENT_DOMAINS FREEMAIL_FROM HTML_MESSAGE MAILING_LIST_MULTI FREEMAIL_FORGED_FROMDOMAIN RCVD_IN_MSPIKE_H2 RCVD_IN_DNSWL_NONE 
+X-MPI-Decontamination: 242E2C23D6AB7E65C24FC33F579BD7820B11B9E1
+X-TUID: znkcvOHlmbV7
+
+------=_Part_225310_784845431.1763167785058
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_225311_1757629992.1763167785058"
+
+------=_Part_225311_1757629992.1763167785058
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+Hi everyone,
+
+I=E2=80=99ve been having airflow and dust issues around the house, so I=E2=
+=80=99m getting=20
+my vents cleaned. A friend recommended a great cleaning service, and I=20
+managed to get a *group discount* with them =E2=80=94 *$150 per household*.
+
+If you=E2=80=99d like to join in on the *group rate*, just send me your *ad=
+dress*
+ and *phone number*, and Mike will add you to the list of interested homes.
+They=E2=80=99ll schedule visits based on each person=E2=80=99s availability=
+.
+
+You can also *call or text Mike directly* at *(786) 952-3671*.
+
+Thanks!
+
+--=20
+You received this message because you are subscribed to the Google Groups "=
+SMT-announce" group.
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to smt-announce+unsubscribe@googlegroups.com.
+To view this discussion visit https://groups.google.com/d/msgid/smt-announc=
+e/59831ccb-5e90-4392-a366-8c31c8764f28n%40googlegroups.com.
+
+------=_Part_225311_1757629992.1763167785058
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<p style=3D"color: rgb(34, 34, 34); font-family: Arial, Helvetica, sans-ser=
+if; font-size: small;">Hi everyone,</p><p style=3D"color: rgb(34, 34, 34); =
+font-family: Arial, Helvetica, sans-serif; font-size: small;">I=E2=80=99ve =
+been having airflow and dust issues around the house, so I=E2=80=99m gettin=
+g my vents cleaned. A friend recommended a great cleaning service, and I ma=
+naged to get a=C2=A0<strong>group discount</strong>=C2=A0with them =E2=80=
+=94=C2=A0<strong>$150 per household</strong>.</p><p style=3D"color: rgb(34,=
+ 34, 34); font-family: Arial, Helvetica, sans-serif; font-size: small;">If =
+you=E2=80=99d like to join in on the=C2=A0<strong>group rate</strong>, just=
+ send me your=C2=A0<strong>address</strong>=C2=A0and=C2=A0<strong>phone num=
+ber</strong>, and Mike will add you to the list of interested homes.<br />T=
+hey=E2=80=99ll schedule visits based on each person=E2=80=99s availability.=
+</p><p style=3D"color: rgb(34, 34, 34); font-family: Arial, Helvetica, sans=
+-serif; font-size: small;">You can also=C2=A0<strong>call or text Mike dire=
+ctly</strong>=C2=A0at=C2=A0<strong>(786) 952-3671</strong>.</p><p style=3D"=
+color: rgb(34, 34, 34); font-family: Arial, Helvetica, sans-serif; font-siz=
+e: small;">Thanks!</p>
+
+<p></p>
+
+-- <br />
+You received this message because you are subscribed to the Google Groups &=
+quot;SMT-announce&quot; group.<br />
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to <a href=3D"mailto:smt-announce+unsubscribe@googlegroups.com">smt-an=
+nounce+unsubscribe@googlegroups.com</a>.<br />
+To view this discussion visit <a href=3D"https://groups.google.com/d/msgid/=
+smt-announce/59831ccb-5e90-4392-a366-8c31c8764f28n%40googlegroups.com?utm_m=
+edium=3Demail&utm_source=3Dfooter">https://groups.google.com/d/msgid/smt-an=
+nounce/59831ccb-5e90-4392-a366-8c31c8764f28n%40googlegroups.com</a>.<br />
+
+------=_Part_225311_1757629992.1763167785058--
+
+------=_Part_225310_784845431.1763167785058--
